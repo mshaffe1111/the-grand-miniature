@@ -1,0 +1,104 @@
+{
+  "id": "p06-word-search",
+  "kind": "word-search",
+  "title": "The Watchmaker's Apron Pockets",
+  "theme": "Watchmaker's Apron Pockets",
+  "editorialIntro": "Ten tiny treasures rattling inside the Chief Architect's velvet apron pockets.",
+  "revealToast": "Pockets emptied! Somehow a spare brass gear and half a pretzel still fell out.",
+  "rows": 10,
+  "cols": 10,
+  "grid": [
+    "FKNZBAPSDQ",
+    "SYTLOUPELE",
+    "QCHALKTSLM",
+    "KHIFYZBTBA",
+    "COMPASSEOG",
+    "TFBHRINIHN",
+    "QULXHIQKRE",
+    "YFEWWESOVT",
+    "GWWTZFCMYY",
+    "IQPHGABTAS"
+  ],
+  "words": [
+    {
+      "word": "COMPASS",
+      "startRow": 4,
+      "startCol": 0,
+      "endRow": 4,
+      "endCol": 6,
+      "highlightHex": "#E5BE67"
+    },
+    {
+      "word": "MAGNET",
+      "startRow": 2,
+      "startCol": 9,
+      "endRow": 7,
+      "endCol": 9,
+      "highlightHex": "#E39684"
+    },
+    {
+      "word": "TWINE",
+      "startRow": 8,
+      "startCol": 3,
+      "endRow": 4,
+      "endCol": 7,
+      "highlightHex": "#9AC29D"
+    },
+    {
+      "word": "BUTTON",
+      "startRow": 0,
+      "startCol": 4,
+      "endRow": 5,
+      "endCol": 9,
+      "highlightHex": "#8BB7D4"
+    },
+    {
+      "word": "LOUPE",
+      "startRow": 1,
+      "startCol": 3,
+      "endRow": 1,
+      "endCol": 7,
+      "highlightHex": "#D9A875"
+    },
+    {
+      "word": "WHISTLE",
+      "startRow": 7,
+      "startCol": 3,
+      "endRow": 1,
+      "endCol": 9,
+      "highlightHex": "#B5A6CE"
+    },
+    {
+      "word": "CHALK",
+      "startRow": 2,
+      "startCol": 1,
+      "endRow": 2,
+      "endCol": 5,
+      "highlightHex": "#8CC2B4"
+    },
+    {
+      "word": "PRISM",
+      "startRow": 4,
+      "startCol": 3,
+      "endRow": 8,
+      "endCol": 7,
+      "highlightHex": "#DF94A2"
+    },
+    {
+      "word": "ACORN",
+      "startRow": 9,
+      "startCol": 5,
+      "endRow": 5,
+      "endCol": 9,
+      "highlightHex": "#C0C684"
+    },
+    {
+      "word": "THIMBLE",
+      "startRow": 1,
+      "startCol": 2,
+      "endRow": 7,
+      "endCol": 2,
+      "highlightHex": "#A6B5C9"
+    }
+  ]
+}

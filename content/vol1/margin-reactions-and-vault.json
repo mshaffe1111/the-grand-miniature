@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 1,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "Inside the Brass Pocket Watch",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Ruby Escapement (#C23B2B) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "INKED",
+      "reaction": "Thumb warmed up—the brass letterpress approves every clean square."
+    },
+    {
+      "pageId": "p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "10/10 FLAGGED",
+      "reaction": "All ten sly absurdities caught—not even the choir penguins escaped."
+    },
+    {
+      "pageId": "p03-dot-to-dot-moth",
+      "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "GLAZED",
+      "reaction": "Stained-glass wings unfurled—fit for the Royal Aviators' skylight."
+    },
+    {
+      "pageId": "p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "ON TIME",
+      "reaction": "Twelve-fifteen stamped to the pixel—dead on Pocket-Watch time."
+    },
+    {
+      "pageId": "p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "LOCKED",
+      "reaction": "Five brass stamps aligned cleanly—zero spare ink wasted."
+    },
+    {
+      "pageId": "p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SWEPT",
+      "reaction": "Apron pockets swept spotless—keep that spare brass cog safe."
+    },
+    {
+      "pageId": "p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SAVED",
+      "reaction": "All six bolts held! The Ringmaster bows while the octopus pouts."
+    },
+    {
+      "pageId": "p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "Saw straight past the smartphone decoys—sharp press-room eyes."
+    },
+    {
+      "pageId": "p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "CRACKED",
+      "reaction": "Five brass sight-puns cracked—not a single hair left unsplit."
+    },
+    {
+      "pageId": "p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CASE CLOSED",
+      "reaction": "Inspector Bramwell caught oil-handed—the Golden Gear ticks again!"
+    },
+    {
+      "pageId": "p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "TYPESET",
+      "reaction": "Seven-by-seven centerpiece inked clean—frame it beside the press."
+    },
+    {
+      "pageId": "p12-showcase-coloring",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "FRAMED",
+      "reaction": "Brass airship glowing over cloud islands—pinned to Keepsake folio."
+    },
+    {
+      "pageId": "p13-spot-diff",
+      "pageNumber": 13,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "8/8 SPOTTED",
+      "reaction": "Every shifted dial, snuffed flame, and turned owl caught cold."
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol1-watchmaker-vault",
+    "vaultTitle": "The Watchmaker's Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five dial letters—then wind the final riddle.",
+    "requiredSealsCount": 5,
+    "scrambledDialOrder": ["M", "C", "E", "I", "H"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "p01-mini-crossword",
+        "dialPosition": 2,
+        "engravedLetter": "C",
+        "clueLine": "First letter of 1-Across's pencil-shoving desk roommate."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "p02-whats-wrong",
+        "dialPosition": 5,
+        "engravedLetter": "H",
+        "clueLine": "First letter of the piano's felt hammers—and its frantic Rush Hour."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "p03-dot-to-dot-moth",
+        "dialPosition": 4,
+        "engravedLetter": "I",
+        "clueLine": "Ink line that bloomed into Tiffany glass when Dot 38 closed."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "M",
+        "clueLine": "First letter of Midday—and the minute hand ticking at 12:15 sharp."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "p05-wordle",
+        "dialPosition": 3,
+        "engravedLetter": "E",
+        "clueLine": "Emerald press ink stamped on every exact five-letter bullseye."
+      }
+    ],
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what rings from the Pocket-Watch Belltower at 12:15 sharp?",
+      "answer": "CHIME",
+      "acceptedAnswers": ["CHIME", "THE CHIME"],
+      "hint": "Arrange M, C, E, I, H into a crisp five-letter bell sound."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN ESCAPEMENT",
+      "headline": "THE GRAND BELLTOWER CHIMES!",
+      "epilogueNote": "Twelve-fifteen rings across the brass gears! The Chief Architect tips his goggles—your name is inked into the Royal Horologists' Ledger.",
+      "fullIssueHonors": {
+        "requiredPages": 13,
+        "stampLabel": "MASTER HOROLOGIST 13/13",
+        "note": "Every gear, dial, wing, and cipher in Issue No. 1 cleared—ready for the Ship-in-a-Bottle!"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "v2-p01-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "Harbor Master's Drydock Inside the Bottle",
+  "prompt": "Compare both glass-bottle drydock plates closely and tap all 7 hilarious shipyard swaps!",
+  "imageAUrl": "./assets/art/vol2-drydock-a.webp",
+  "imageBUrl": "./assets/art/vol2-drydock-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "dd01-crane-hook",
+      "x": 0.278,
+      "y": 0.425,
+      "radius": 0.105,
+      "label": "Pretzel Hoist",
+      "caption": "Somebody swapped the ship's carved timber anchor for a giant glazed pretzel."
+    },
+    {
+      "id": "dd02-figurehead",
+      "x": 0.255,
+      "y": 0.65,
+      "radius": 0.09,
+      "label": "Captain Ducky Prow",
+      "caption": "The proud brass lion retired\u2014Captain Rubber Ducky commands the bowsprit now."
+    },
+    {
+      "id": "dd03-sail-patch",
+      "x": 0.52,
+      "y": 0.445,
+      "radius": 0.12,
+      "label": "Polka-Dot Mainsail",
+      "caption": "Traded crisp crimson regatta stripes for five jaunty emerald polka dots."
+    },
+    {
+      "id": "dd04-painter-bucket",
+      "x": 0.74,
+      "y": 0.4,
+      "radius": 0.085,
+      "label": "Stowaway Paint Tentacle",
+      "caption": "A cheeky coral octopus snuck into the teal paint pail wearing a sailor cap."
+    },
+    {
+      "id": "dd05-cork-gate",
+      "x": 0.835,
+      "y": 0.52,
+      "radius": 0.095,
+      "label": "Gift-Wrapped Floodgate",
+      "caption": "A bright ruby ribbon bow turned the heavy cork lock wheel into a launch gift."
+    },
+    {
+      "id": "dd06-blueprint-dog",
+      "x": 0.195,
+      "y": 0.88,
+      "radius": 0.13,
+      "label": "Blueprint Bandit Pup",
+      "caption": "The wind-up terrier bolted across the desk with the shipwright's rolled plans!"
+    },
+    {
+      "id": "dd07-porthole-count",
+      "x": 0.535,
+      "y": 0.735,
+      "radius": 0.075,
+      "label": "12:15 Clock Porthole",
+      "caption": "The middle brass porthole secretly doubled as a 12:15 pocket-watch dial."
+    }
+  ]
+}

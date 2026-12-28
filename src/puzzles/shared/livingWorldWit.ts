@@ -1,0 +1,461 @@
+/**
+ * Living-World Wit & Personality Registry for FOLDED BACK — Vol. 1 ("THE GRAND MINIATURE")
+ * & Vol. 2 ("THE SHIP-IN-A-BOTTLE ARCHIPELAGO").
+ * Mirrors content/vol1/living-world-wit.json & imports content/vol2/living-world-wit-vol2.json
+ * with graceful null/fallback returns for non-matching packs and unit-test fixtures.
+ */
+
+import vol2WitRaw from '../../../content/vol2/living-world-wit-vol2.json';
+
+export interface RingmasterStageQuip {
+  wrongCount: number;
+  label: string;
+  quip: string;
+}
+
+export interface ConnectionsRedHerring {
+  id: string;
+  triggerTiles: string[];
+  taunt: string;
+}
+
+export interface WordleRankReaction {
+  rankTitle: string;
+  line: string;
+}
+
+export const VOL1_LIVING_WORLD_WIT = {
+  ringmasterQuips: {
+    pageId: 'p07-hangman',
+    stages: [
+      {
+        wrongCount: 0,
+        label: 'Smug Showman',
+        quip: 'Six brass bolts locked tight. Try to ruffle my top hat.',
+      },
+      {
+        wrongCount: 1,
+        label: 'First Bolt Pops!',
+        quip: 'Was that Bolt One? Pure acoustics—this plank never creaks.',
+      },
+      {
+        wrongCount: 2,
+        label: 'Sweating Buckets',
+        quip: 'Two bolts gone. Funny, my bow tie feels tighter suddenly.',
+      },
+      {
+        wrongCount: 3,
+        label: 'Halfway Tilted!',
+        quip: 'Whoa—my monocle slipped! Someone spell a vowel, quickly!',
+      },
+      {
+        wrongCount: 4,
+        label: 'White-Knuckle Cliffhanger',
+        quip: 'Four bolts snapped! That octopus is waving a tickle feather!',
+      },
+      {
+        wrongCount: 5,
+        label: 'One Finger Left!',
+        quip: 'One glowing brass bolt left! Think before my boot gets wet!',
+      },
+      {
+        wrongCount: 6,
+        label: 'KER-SPLOSH!',
+        quip: 'KER-SPLOSH! Eight coral arms and a peacock feather—mercy!',
+      },
+    ] as RingmasterStageQuip[],
+    win: 'Not a drop spilled! The Ringmaster bows while the octopus pouts.',
+    splash: 'Soggy top hat, tickled nose—dry the plank and try again!',
+  },
+  pianoGagPunchlines: {
+    pageId: 'p02-whats-wrong',
+    byId: {
+      // Canonical 10 Grand Piano gags (content/vol1/living-world-wit.json v2)
+      'piano-baguette': 'Crispy French phrasing—slightly stale in the upper register.',
+      'piano-noodles': 'Allegro lo mein—conducting strictly in two-chopstick time.',
+      'piano-mallet': 'Regulation mahogany mallet—hits B-flat through wicket six.',
+      'piano-teapot': 'Suspended brass Earl Grey—steeps gently at balcony height.',
+      'piano-flippers': 'Black-tie dress code stops sharply right above the ankles.',
+      'piano-penguins': 'Impeccable formal wear; suspiciously silent on high notes.',
+      'piano-plunger': 'Velvet-rope elegance—with emergency mezzanine suction.',
+      'piano-tuba-cat': 'Perfect brass acoustics for an unplanned soprano purr.',
+      'piano-cello-broom': 'Dusting the rafters in silky rosin-scented legato strokes.',
+      'piano-book-leg': 'Load-bearing Russian novels—holding up the finale quietly.',
+      // Legacy 8 aliases retained for backward-compatible unit fixtures
+      'piano-lawnmower': 'Acoustics crew swears it trims the sharp notes cleanly.',
+      'piano-toaster': 'Balcony Express—pops up golden brown in ninety seconds.',
+      'piano-skillet': 'Front-row heat lamps—serving sunny-side eggs for Act Two.',
+      'piano-carrot': 'Strictly organic tempo—keeps the string section crunchy.',
+      'piano-bananas': 'Half past potassium! The 4:15 symphony peels out on time.',
+      'piano-lobster': 'Crustacean suction—pinches every stray speck of rosin.',
+      'piano-rowboat': "Wrong sea—somebody misread the sheet music for 'High C'.",
+      'piano-donut': 'Load-bearing glaze. Strictly no nibbling during the finale.',
+    } as Record<string, string>,
+  },
+  observatorySpotDiffPunchlines: {
+    pageId: 'p13-spot-diff',
+    byId: {
+      'obs-clock-hands': {
+        shortLabel: 'Shifted Dial Hands',
+        punchline: 'Three hours and thirty minutes lost without a single chime.',
+      },
+      'obs-brass-key': {
+        shortLabel: 'Flipped Winding Key',
+        punchline: 'Flipped on the walnut blotter—somebody wound it left-handed.',
+      },
+      'obs-ruby-jewel': {
+        shortLabel: 'Missing Pivot Jewel',
+        punchline: "A missing synthetic ruby—friction's favorite backstage guest.",
+      },
+      'obs-candle-flame': {
+        shortLabel: 'Snuffed Chamberstick',
+        punchline: 'Snuffed to a ghostly wisp—no wax dripped in the process.',
+      },
+      'obs-compass-swap': {
+        shortLabel: 'Lens vs. Compass',
+        punchline: "Swapped a jeweler's lens for true north—handy if lost indoors.",
+      },
+      'obs-teacup-handle': {
+        shortLabel: 'Rotated Espresso Handle',
+        punchline: 'Handle spun 180 degrees—quiet sabotage for right-handed sips.',
+      },
+      'obs-book-stripes': {
+        shortLabel: 'Missing Spine Bands',
+        punchline: 'Gilded horology ribs vanished—now it reads like a first draft.',
+      },
+      'obs-brass-owl': {
+        shortLabel: 'Turned Brass Owl',
+        punchline: 'Turned its brass gaze away—clearly refusing to testify.',
+      },
+    } as Record<string, { shortLabel: string; punchline: string }>,
+    nearMiss: 'Look closer—check angles, handles, shadows, and gilded trim.',
+    halfway: 'Four observatory anomalies logged—four sly tweaks remain.',
+    allFound: 'Eight for eight! Not a single shifted dial escaped your loupe.',
+  },
+  connectionsWit: {
+    pageId: 'p08-connections',
+    oneAway: 'Three brass gears meshed—only one sly tile is out of place!',
+    alreadyGuessed: 'Already stamped that quartet—try a fresh combo of four.',
+    redHerrings: [
+      {
+        id: 'rh-touchscreen-overflow',
+        triggerTiles: ['DRAG', 'SCROLL', 'TAP', 'ZOOM', 'SWIPE', 'PINCH'],
+        taunt: 'Six screen gestures on deck—two belong to a sneaky thief!',
+      },
+      {
+        id: 'rh-smartphone-decoy',
+        triggerTiles: ['CALL', 'CONTACT', 'TAP', 'SWIPE'],
+        taunt: 'CALL and CONTACT look phone-friendly, but think paper sheets!',
+      },
+      {
+        id: 'rh-pocket-watch-trap',
+        triggerTiles: ['POCKET', 'WATCH', 'HAT', 'TOOTH'],
+        taunt: 'Careful—POCKET and WATCH love teaming up, but check crowns!',
+      },
+    ] as ConnectionsRedHerring[],
+    tierCelebrations: {
+      1: 'Caught red-handed! Four light-fingered verbs locked away.',
+      2: 'Smooth thumbwork—all four true screen moves sorted clean.',
+      3: 'Royally spotted! Every last hidden crown accounted for.',
+      4: 'Stop the press! Four slick ___ SHEET idioms stamped home.',
+    } as Record<number, string>,
+  },
+  wordleReactions: {
+    pageId: 'p05-wordle',
+    byGuessCount: {
+      1: {
+        rankTitle: "Clockmaker's Miracle",
+        line: "Clockmaker's Miracle! First stamp bullseye—frame this slip!",
+      },
+      2: {
+        rankTitle: 'Brass-Pin Deduction',
+        line: 'Two-stamp deduction! Royal Press editors just spilled tea.',
+      },
+      3: {
+        rankTitle: 'Swiss-Jewel Precision',
+        line: 'Three clean strikes—dead on the tick like a ruby jewel.',
+      },
+      4: {
+        rankTitle: 'Steady Horologist',
+        line: 'Four crisp rows—steady brass gears turning right on cue.',
+      },
+      5: {
+        rankTitle: 'Mainspring Save',
+        line: 'Phew! Locked it in on Row Five before the spring unwound.',
+      },
+      6: {
+        rankTitle: 'Beat the Chime',
+        line: 'Beat the Chime! Saved on Row Six with zero ink to spare.',
+      },
+    } as Record<number, WordleRankReaction>,
+    loss: 'That sneaky word slipped past the gears—wind a fresh stamp!',
+  },
+  murdleSuspectVoices: {
+    pageId: 'p10-murdle',
+    byId: {
+      bellini: 'Grease on my soprano gloves? Darling, I stayed high above.',
+      bramwell: 'My monocle merely inspected the coatroom—routine calibration!',
+      pippa: 'I darted out of the Gear Bakery for a warm croissant, honest!',
+    } as Record<string, string>,
+    caseClosedVerdict: 'Oil-handed in the Coatroom! Bramwell folds—the Golden Gear ticks!',
+  },
+  nonogramMilestones: {
+    pageId: 'p04-nonogram',
+    25: 'First brass outline emerging—keep stamping those clean runs!',
+    50: 'Halfway inked! A familiar ticking silhouette is taking shape.',
+    75: 'Three-quarters stamped—just a few crisp watch teeth left.',
+    100: 'Twelve-fifteen on the dot! The Grand Pocket Watch gleams!',
+  } as Record<number, string>,
+  crosswordToast: {
+    miniSolved: 'Five-by-five inked spotless! Your thumb is officially warmed up.',
+    classicSolved: 'Seven-by-seven Royal Press centerpiece—zero smudges, pure wit.',
+    pivotHint: 'Flipped direction—crossing letters are your best press-room ally.',
+  },
+  wordSearchToast: {
+    pageId: 'p06-word-search',
+    wordFound: "Pocketed! Another watchmaker's tool rescued from the lint.",
+    halfway: 'Five apron tools found—five more hiding in the brass stitching.',
+    allFound: "Apron pockets swept clean! Every watchmaker's tool accounted for.",
+  },
+  rebusHintNudges: {
+    pageId: 'p09-rebus',
+    byFrameId: {
+      'rb01-dawn': 'Name the jagged split first, then say what word it slices.',
+      'rb02-chase': "What verb do tailor's shears perform right before those words?",
+      'rb03-hairs': 'Notice the word breaking into two branches—what action is that?',
+      'rb04-thumb': "Don't skip the ink color! Say the shade before the finger.",
+      'rb05-time': 'Spot which small name sits tucked strictly inside the big word.',
+    } as Record<string, string>,
+    universalFallbackNudge: "Say the position, color, or split out loud—it's a spoken idiom!",
+  },
+} as const;
+
+export function getRingmasterStageQuip(
+  puzzleId: string,
+  wrongGuesses: number,
+): RingmasterStageQuip | null {
+  if (!puzzleId.startsWith('p07-hangman')) return null;
+  const clamped = Math.max(
+    0,
+    Math.min(VOL1_LIVING_WORLD_WIT.ringmasterQuips.stages.length - 1, wrongGuesses),
+  );
+  return VOL1_LIVING_WORLD_WIT.ringmasterQuips.stages[clamped] ?? null;
+}
+
+export function getPianoGagPunchline(targetId: string, fallbackCaption: string): string {
+  return VOL1_LIVING_WORLD_WIT.pianoGagPunchlines.byId[targetId] ?? fallbackCaption;
+}
+
+export function getObservatorySpotDiffPunchline(
+  targetId: string,
+  fallbackCaption: string,
+): string {
+  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.punchline ?? fallbackCaption;
+}
+
+export function getObservatorySpotDiffLabel(targetId: string, fallbackLabel: string): string {
+  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.shortLabel ?? fallbackLabel;
+}
+
+export function getObservatorySpotDiffLine(
+  puzzleId: string,
+  kind: 'nearMiss' | 'halfway' | 'allFound',
+): string | null {
+  if (!puzzleId.startsWith('p13-spot-diff')) return null;
+  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines[kind];
+}
+
+/**
+ * Matches a wrong 4-tile Connections guess against board-specific Vol 1 red-herring traps.
+ * Triggers when at least 3 of the 4 submitted tiles fall into a red-herring decoy set (or all 4
+ * for 6-tile overflow sets like touchscreen gestures!).
+ */
+export function matchConnectionsRedHerringTaunt(
+  puzzleId: string,
+  selectedWords: string[],
+): string | null {
+  if (!puzzleId.startsWith('p08-connections')) return null;
+  const normalized = selectedWords.map((w) => w.trim().toUpperCase());
+  for (const rh of VOL1_LIVING_WORLD_WIT.connectionsWit.redHerrings) {
+    const triggerSet = new Set(rh.triggerTiles.map((t) => t.toUpperCase()));
+    const overlap = normalized.filter((w) => triggerSet.has(w)).length;
+    const needed = rh.triggerTiles.length > 4 ? 4 : 3;
+    if (overlap >= needed) {
+      return rh.taunt;
+    }
+  }
+  return null;
+}
+
+export function getConnectionsTierCelebration(
+  puzzleId: string,
+  difficultyTier: number,
+): string | null {
+  if (!puzzleId.startsWith('p08-connections')) return null;
+  return VOL1_LIVING_WORLD_WIT.connectionsWit.tierCelebrations[difficultyTier] ?? null;
+}
+
+export function getWordleRankReaction(
+  puzzleId: string,
+  guessCount: number,
+): WordleRankReaction | null {
+  if (!puzzleId.startsWith('p05-wordle')) return null;
+  const clamped = Math.max(1, Math.min(6, guessCount));
+  return VOL1_LIVING_WORLD_WIT.wordleReactions.byGuessCount[clamped] ?? null;
+}
+
+export function getMurdleSuspectVoice(suspectId: string, suspectName?: string): string | null {
+  const byId = VOL1_LIVING_WORLD_WIT.murdleSuspectVoices.byId;
+  const key = suspectId.trim().toLowerCase();
+  if (byId[key]) return byId[key];
+  if (suspectName) {
+    const lowerName = suspectName.toLowerCase();
+    for (const [id, quote] of Object.entries(byId)) {
+      if (lowerName.includes(id)) return quote;
+    }
+  }
+  return null;
+}
+
+export function getNonogramMilestoneLine(
+  puzzleId: string,
+  milestonePct: 25 | 50 | 75 | 100,
+): string | null {
+  if (!puzzleId.startsWith('p04-nonogram')) return null;
+  return VOL1_LIVING_WORLD_WIT.nonogramMilestones[milestonePct] ?? null;
+}
+
+export function getRebusWrongNudge(frameId: string): string {
+  return (
+    VOL1_LIVING_WORLD_WIT.rebusHintNudges.byFrameId[frameId] ??
+    VOL1_LIVING_WORLD_WIT.rebusHintNudges.universalFallbackNudge
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Volume 2 ("The Ship-in-a-Bottle Archipelago") Living-World Wit Registry
+// ---------------------------------------------------------------------------
+
+export const VOL2_LIVING_WORLD_WIT = vol2WitRaw;
+
+const VOL2_SPOT_DIFF_BY_ID: Record<string, { shortLabel: string; punchline: string }> =
+  Object.fromEntries(
+    vol2WitRaw.spotDiffPunchlines.items.map((item) => [
+      item.id,
+      { shortLabel: item.shortLabel, punchline: item.punchline },
+    ]),
+  );
+
+const VOL2_HIDDEN_BY_ID: Record<string, { name: string; discoveryQuip: string }> =
+  Object.fromEntries(
+    vol2WitRaw.hiddenPicturesWit.items.map((item) => [
+      item.id,
+      { name: item.name, discoveryQuip: item.discoveryQuip },
+    ]),
+  );
+
+const VOL2_CRYPTO_BY_ID: Record<string, string> = vol2WitRaw.cryptogramWit.byPuzzleId;
+const VOL2_LADDER_BY_ID: Record<string, string> = vol2WitRaw.wordLadderWit.byLadderId;
+const VOL2_MAZE_BY_ID: Record<string, string> = vol2WitRaw.mazeZipWit.byPuzzleId;
+
+function isVol2Puzzle(puzzleId: string): boolean {
+  return puzzleId.startsWith('v2-');
+}
+
+export function getVol2SpotDiffPunchline(targetId: string, fallbackCaption: string): string {
+  return VOL2_SPOT_DIFF_BY_ID[targetId]?.punchline ?? fallbackCaption;
+}
+
+export function getVol2SpotDiffLabel(targetId: string, fallbackLabel: string): string {
+  return VOL2_SPOT_DIFF_BY_ID[targetId]?.shortLabel ?? fallbackLabel;
+}
+
+export function getVol2SpotDiffLine(
+  puzzleId: string,
+  kind: 'nearMiss' | 'halfway' | 'allFound',
+): string | null {
+  if (!puzzleId.startsWith('v2-p01-spot-diff')) return null;
+  return vol2WitRaw.spotDiffPunchlines[kind];
+}
+
+export function getHiddenPictureDiscoveryQuip(objectId: string, fallbackText: string): string {
+  return VOL2_HIDDEN_BY_ID[objectId]?.discoveryQuip ?? fallbackText;
+}
+
+export function getHiddenPicturesMilestoneLine(
+  puzzleId: string,
+  kind: 'halfway' | 'allFound',
+): string | null {
+  if (!puzzleId.startsWith('v2-p02-hidden-pictures')) return null;
+  return vol2WitRaw.hiddenPicturesWit[kind];
+}
+
+export function getSudokuWitLine(
+  puzzleId: string,
+  kind: 'conflictNudge' | 'pencilModeOn' | 'halfway6x6' | 'halfway9x9' | 'solved6x6' | 'solved9x9',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.sudokuWit[kind];
+}
+
+export function getQueensWitLine(
+  puzzleId: string,
+  kind: 'touchClash' | 'rowColClash' | 'firstCrown' | 'halfway' | 'solved',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.queensWit[kind];
+}
+
+export function getCryptogramWitLine(
+  puzzleId: string,
+  kind: 'selfMapNudge' | 'halfwayDecode',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.cryptogramWit[kind];
+}
+
+export function getCryptogramSolvedLine(entryId: string): string | null {
+  return VOL2_CRYPTO_BY_ID[entryId] ?? null;
+}
+
+export function getCodewordWitLine(
+  puzzleId: string,
+  kind: 'duplicateLetter' | 'milestone6' | 'milestone12' | 'solved',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.codewordWit[kind];
+}
+
+export function getWordLadderWitLine(
+  puzzleId: string,
+  kind: 'twoLetterDiff' | 'notAWord',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.wordLadderWit[kind];
+}
+
+export function getWordLadderSolvedLine(puzzleId: string): string | null {
+  for (const [key, line] of Object.entries(VOL2_LADDER_BY_ID)) {
+    if (puzzleId === key || puzzleId.includes(key)) {
+      return line;
+    }
+  }
+  return null;
+}
+
+export function getMazeZipWitLine(
+  puzzleId: string,
+  kind: 'deadEnd' | 'missedCellsZip' | 'wrongOrderZip',
+): string | null {
+  if (!isVol2Puzzle(puzzleId)) return null;
+  return vol2WitRaw.mazeZipWit[kind];
+}
+
+export function getMazeZipSolvedLine(puzzleId: string): string | null {
+  for (const [key, line] of Object.entries(VOL2_MAZE_BY_ID)) {
+    if (puzzleId === key || puzzleId.includes(key)) {
+      return line;
+    }
+  }
+  return null;
+}

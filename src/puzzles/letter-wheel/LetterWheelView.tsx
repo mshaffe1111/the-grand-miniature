@@ -1,0 +1,753 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  PRINT_PALETTE,
+  PRINT_TYPOGRAPHY,
+  type PuzzlePageProps,
+} from '../../contracts';
+import {
+  appendLetterWheelChar,
+  applyLetterWheelHint,
+  backspaceLetterWheel,
+  createInitialLetterWheelState,
+  evaluateLetterWheelProgress,
+  getActiveHive,
+  getLetterWheelSeedData,
+  hydrateLetterWheelState,
+  isLetterWheelPangram,
+  LETTER_WHEEL_WIT,
+  resolveLetterWheelRanks,
+  shuffleLetterWheelOuter,
+  submitLetterWheelWord,
+  type LetterWheelData,
+  type LetterWheelState,
+} from './engine';
+
+const HEX_CLIP_PATH = 'polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%)';
+
+/** 6 regular honeycomb petal angles around the center gold hexagon */
+const PETAL_ANGLES_DEG = [-90, -30, 30, 90, 150, 210] as const;
+
+export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWheelState>> = ({
+  puzzle,
+  savedState,
+  solved: externalSolved,
+  viewportMode,
+  onStateChange,
+  onKeyboardSpecChange,
+  onCapabilitiesChange,
+  onContextStripChange,
+  onPlayFoley,
+  onSolved,
+  registerHandle,
+}) => {
+  const fullData = useMemo(() => getLetterWheelSeedData(puzzle), [puzzle]);
+  const [state, setState] = useState<LetterWheelState>(() =>
+    hydrateLetterWheelState(fullData, savedState, savedState?.hiveIndex ?? 0),
+  );
+
+  const activeHive = useMemo(() => getActiveHive(fullData, state.hiveIndex), [fullData, state.hiveIndex]);
+  const ranks = useMemo(() => resolveLetterWheelRanks(fullData), [fullData]);
+  const progress = useMemo(
+    () => evaluateLetterWheelProgress(state, fullData),
+    [fullData, state],
+  );
+
+  const [toastText, setToastText] = useState<string>('');
+  const [toastTone, setToastTone] = useState<'gold' | 'emerald' | 'crimson'>('gold');
+  const [shaking, setShaking] = useState(false);
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const fullDataRef = useRef(fullData);
+  fullDataRef.current = fullData;
+  const solvedFiredRef = useRef(externalSolved || progress.isMastered);
+  const startedAtRef = useRef(Date.now());
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = useCallback(() => {
+    for (const id of timersRef.current) window.clearTimeout(id);
+    timersRef.current = [];
+  }, []);
+
+  const schedule = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
+  useEffect(() => () => clearTimers(), [clearTimers]);
+
+  useEffect(() => {
+    clearTimers();
+    const next = hydrateLetterWheelState(fullData, savedState, savedState?.hiveIndex ?? 0);
+    setState(next);
+    stateRef.current = next;
+    fullDataRef.current = fullData;
+    setToastText('');
+    setShaking(false);
+    solvedFiredRef.current =
+      evaluateLetterWheelProgress(next, fullData).isMastered ||
+      (next.hiveIndex === 0 && externalSolved);
+    startedAtRef.current = Date.now();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [puzzle.id]);
+
+  // Tactile 7-tile honeycomb wheel — zero OS keyboard needed!
+  useEffect(() => {
+    onKeyboardSpecChange({ kind: 'none' });
+  }, [onKeyboardSpecChange]);
+
+  const showToast = useCallback(
+    (msg: string, tone: 'gold' | 'emerald' | 'crimson', ms = 2200) => {
+      setToastText(msg);
+      setToastTone(tone);
+      schedule(() => {
+        setToastText((cur) => (cur === msg ? '' : cur));
+      }, ms);
+    },
+    [schedule],
+  );
+
+  const persistState = useCallback(
+    (next: LetterWheelState) => {
+      const data = fullDataRef.current;
+      stateRef.current = next;
+      setState(next);
+      const prog = evaluateLetterWheelProgress(next, data);
+      onStateChange(next, prog.percentToMaster);
+    },
+    [onStateChange],
+  );
+
+  const handleSubmit = useCallback(() => {
+    const data = fullDataRef.current;
+    const hive = getActiveHive(data, stateRef.current.hiveIndex);
+    const { state: next, outcome } = submitLetterWheelWord(stateRef.current, data);
+
+    if (outcome.kind === 'accepted') {
+      persistState(next);
+      if (outcome.isPangram) {
+        onPlayFoley('success_chime');
+        showToast(`★ PANGRAM! ${outcome.word} (+${outcome.points} pts)`, 'gold', 2800);
+      } else {
+        onPlayFoley('reveal_pop', {
+          pitchRate: Math.min(1.35, 1.0 + outcome.points * 0.03),
+        });
+        showToast(`${outcome.word} +${outcome.points} ${outcome.points === 1 ? 'pt' : 'pts'}`, 'emerald', 1500);
+      }
+
+      if (outcome.reachedMasterRank && !solvedFiredRef.current) {
+        solvedFiredRef.current = true;
+        const hiveWinLine =
+          LETTER_WHEEL_WIT.byHiveId[hive.id] ??
+          `Reached ${resolveLetterWheelRanks(data)[3]?.label ?? 'Watchmaker'} rank on ${hive.title}!`;
+        onSolved({
+          puzzleId: puzzle.id,
+          elapsedMs: Date.now() - startedAtRef.current,
+          hintsUsed: next.hintsUsed,
+          summaryLine: hiveWinLine,
+        });
+      }
+      return;
+    }
+
+    onPlayFoley('error_thud');
+    setShaking(true);
+    schedule(() => setShaking(false), 340);
+    persistState(next);
+
+    if (outcome.kind === 'too-short') {
+      showToast(LETTER_WHEEL_WIT.tooShort, 'crimson', 1900);
+    } else if (outcome.kind === 'missing-center') {
+      showToast(LETTER_WHEEL_WIT.missingCenter, 'crimson', 2000);
+    } else if (outcome.kind === 'already-found') {
+      showToast(LETTER_WHEEL_WIT.alreadyFound, 'crimson', 1900);
+    } else if (outcome.kind === 'invalid-letters') {
+      showToast('Use only the seven brass wheel letters.', 'crimson', 1800);
+    } else {
+      showToast(`"${outcome.word}" isn't in this hive's lexicon.`, 'crimson', 1800);
+    }
+  }, [onPlayFoley, onSolved, persistState, puzzle.id, schedule, showToast]);
+
+  // Physical PC keyboard support (A-Z wheel letters, Backspace, Enter, Space to shuffle!)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        const next = appendLetterWheelChar(stateRef.current, fullDataRef.current, e.key);
+        if (next !== stateRef.current) {
+          e.preventDefault();
+          onPlayFoley('key_tap');
+          persistState(next);
+        }
+      } else if (e.key === 'Backspace') {
+        const next = backspaceLetterWheel(stateRef.current);
+        if (next !== stateRef.current) {
+          e.preventDefault();
+          onPlayFoley('key_backspace');
+          persistState(next);
+        }
+      } else if (e.key === 'Enter') {
+        if (stateRef.current.currentInput.length > 0) {
+          e.preventDefault();
+          handleSubmit();
+        }
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        onPlayFoley('page_flip');
+        persistState(shuffleLetterWheelOuter(stateRef.current));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleSubmit, onPlayFoley, persistState]);
+
+  useEffect(() => {
+    onCapabilitiesChange({
+      canUndo: false,
+      canRedo: false,
+      canHint: !progress.isCompleteHive,
+      isZoomed: false,
+    });
+  }, [onCapabilitiesChange, progress.isCompleteHive]);
+
+  useEffect(() => {
+    const wheelTag = fullData.hives.length > 1 ? ` · #${state.hiveIndex + 1}/${fullData.hives.length}` : '';
+    onContextStripChange({
+      label: `${progress.rank.label.toUpperCase()}${wheelTag}`,
+      text: progress.isMastered
+        ? `${activeHive.title} mastered! Keep hunting or switch hives.`
+        : `Build 4+ letter words using "${activeHive.center}" every time.`,
+      counter: `${progress.score} pts`,
+    });
+  }, [
+    activeHive.center,
+    activeHive.title,
+    fullData.hives.length,
+    onContextStripChange,
+    progress.isMastered,
+    progress.rank.label,
+    progress.score,
+    state.hiveIndex,
+  ]);
+
+  const handlePlayNextHive = useCallback(() => {
+    if (fullData.hives.length <= 1) return;
+    const nextIdx = (stateRef.current.hiveIndex + 1) % fullData.hives.length;
+    clearTimers();
+    solvedFiredRef.current = false;
+    setToastText('');
+    setShaking(false);
+    startedAtRef.current = Date.now();
+    onPlayFoley('page_flip');
+    persistState(createInitialLetterWheelState(fullData, nextIdx));
+  }, [clearTimers, fullData, onPlayFoley, persistState]);
+
+  useEffect(() => {
+    registerHandle({
+      requestHint() {
+        const { state: next, hintMessage } = applyLetterWheelHint(
+          stateRef.current,
+          fullDataRef.current,
+        );
+        if (!hintMessage) return;
+        onPlayFoley('hint_rustle');
+        persistState(next);
+        showToast(hintMessage, 'gold', 2600);
+      },
+      undo() {
+        // Use Delete / Clear for current word
+      },
+      redo() {
+        // Not applicable
+      },
+      reset() {
+        clearTimers();
+        solvedFiredRef.current = false;
+        setToastText('');
+        setShaking(false);
+        startedAtRef.current = Date.now();
+        onPlayFoley('page_flip');
+        persistState(createInitialLetterWheelState(fullDataRef.current, stateRef.current.hiveIndex));
+      },
+      zoomReset() {
+        // Fits natively
+      },
+    });
+    return () => registerHandle(null);
+  }, [clearTimers, onPlayFoley, persistState, registerHandle, showToast]);
+
+  const isTight = viewportMode === 'portrait-tight';
+  const isLandscape = viewportMode === 'landscape';
+
+  const hexW = isLandscape ? 54 : isTight ? 54 : 62;
+  const hexH = Math.round(hexW * 0.88);
+  const orbitR = Math.round(hexW * 0.94);
+  const wheelBox = orbitR * 2 + hexW + 10;
+  const centerXY = wheelBox / 2;
+
+  const tapLetter = (letter: string) => {
+    const next = appendLetterWheelChar(stateRef.current, fullDataRef.current, letter);
+    if (next !== stateRef.current) {
+      onPlayFoley('key_tap', { pitchRate: letter === activeHive.center ? 1.12 : 1.0 });
+      persistState(next);
+    }
+  };
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: isLandscape ? 'row' : 'column',
+        alignItems: 'center',
+        justifyContent: isLandscape ? 'center' : 'flex-start',
+        gap: isLandscape ? '14px' : isTight ? '5px' : '8px',
+        width: '100%',
+        height: '100%',
+        padding: isTight ? '3px 6px' : '6px 10px',
+        boxSizing: 'border-box',
+        backgroundColor: PRINT_PALETTE.paper,
+        color: PRINT_PALETTE.ink,
+        fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+        userSelect: 'none',
+        overflow: 'hidden',
+      }}
+    >
+      <style>{`
+        @keyframes fb-lw-shake {
+          0%, 100% { transform: translateX(0); }
+          25% { transform: translateX(-6px); }
+          50% { transform: translateX(6px); }
+          75% { transform: translateX(-4px); }
+        }
+      `}</style>
+
+      {/* Left / Top: Sculpted Walnut & Brass Honeycomb Astrolabe Wheel */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: isTight || isLandscape ? '4px' : '6px',
+          flexShrink: 0,
+        }}
+      >
+        {/* Live Typed Word Display + Feedback Hairline */}
+        <div
+          aria-live="polite"
+          data-wheel-input="true"
+          style={{
+            minHeight: '34px',
+            minWidth: '210px',
+            padding: '2px 12px',
+            borderBottomWidth: '2px',
+            borderBottomStyle: 'solid',
+            borderBottomColor: shaking ? PRINT_PALETTE.vermilion : '#9B7426',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+            fontSize: '22px',
+            fontWeight: 900,
+            letterSpacing: '0.12em',
+            animation: shaking ? 'fb-lw-shake 320ms ease-in-out' : 'none',
+          }}
+        >
+          {state.currentInput ? (
+            state.currentInput.split('').map((ch, idx) => (
+              <span
+                key={idx}
+                style={{
+                  color: ch === activeHive.center ? '#A66F0A' : PRINT_PALETTE.ink,
+                }}
+              >
+                {ch}
+              </span>
+            ))
+          ) : (
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+                fontSize: '12.5px',
+                fontWeight: 600,
+                letterSpacing: '0.02em',
+                color: PRINT_PALETTE.graphite,
+                opacity: 0.78,
+              }}
+            >
+              Tap petals to form a word…
+            </span>
+          )}
+        </div>
+
+        <div
+          aria-live="polite"
+          data-wheel-toast="true"
+          style={{
+            minHeight: '20px',
+            fontSize: '12px',
+            fontWeight: 700,
+            textAlign: 'center',
+            color:
+              toastTone === 'crimson'
+                ? PRINT_PALETTE.vermilion
+                : toastTone === 'emerald'
+                  ? PRINT_PALETTE.pressGreen
+                  : '#8F5E1E',
+          }}
+        >
+          {toastText}
+        </div>
+
+        {/* Walnut & Burnished-Brass Honeycomb Medallion */}
+        <div
+          data-bezel="walnut-brass"
+          style={{
+            padding: isTight || isLandscape ? '6px' : '9px',
+            borderRadius: '50%',
+            background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
+            borderWidth: '2px',
+            borderStyle: 'solid',
+            borderColor: '#C9A045',
+            boxShadow:
+              'inset 0 1px 0 rgba(255, 240, 198, 0.28), 0 0 0 1.5px #735318, 0 8px 20px rgba(28, 27, 25, 0.22)',
+          }}
+        >
+          <div
+            role="group"
+            aria-label={`${activeHive.title} letter wheel`}
+            style={{
+              position: 'relative',
+              width: `${wheelBox}px`,
+              height: `${wheelBox}px`,
+              borderRadius: '50%',
+              backgroundColor: '#F5EFE2',
+              borderWidth: '1px',
+              borderStyle: 'solid',
+              borderColor: '#9B7426',
+              boxShadow: 'inset 0 2px 8px rgba(28, 27, 25, 0.12)',
+            }}
+          >
+            {/* Center Burnished Gold Jewel Hexagon */}
+            <button
+              type="button"
+              data-wheel-center={activeHive.center}
+              aria-label={`Center required letter ${activeHive.center}`}
+              onClick={() => tapLetter(activeHive.center)}
+              style={{
+                position: 'absolute',
+                left: `${centerXY - hexW / 2}px`,
+                top: `${centerXY - hexH / 2}px`,
+                width: `${hexW}px`,
+                height: `${hexH}px`,
+                clipPath: HEX_CLIP_PATH,
+                border: 'none',
+                padding: 0,
+                background: 'linear-gradient(155deg, #F4C44E 0%, #D4941E 100%)',
+                color: PRINT_PALETTE.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: `${isTight || isLandscape ? 21 : 24}px`,
+                fontWeight: 900,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              {activeHive.center}
+            </button>
+
+            {/* 6 Ivory Outer Honeycomb Petals */}
+            {state.outerOrder.slice(0, 6).map((letter, idx) => {
+              const rad = (PETAL_ANGLES_DEG[idx] * Math.PI) / 180;
+              const px = centerXY + Math.cos(rad) * orbitR;
+              const py = centerXY + Math.sin(rad) * orbitR;
+              return (
+                <button
+                  key={`${idx}-${letter}`}
+                  type="button"
+                  data-wheel-outer={letter}
+                  aria-label={`Outer letter ${letter}`}
+                  onClick={() => tapLetter(letter)}
+                  style={{
+                    position: 'absolute',
+                    left: `${px - hexW / 2}px`,
+                    top: `${py - hexH / 2}px`,
+                    width: `${hexW}px`,
+                    height: `${hexH}px`,
+                    clipPath: HEX_CLIP_PATH,
+                    border: 'none',
+                    padding: 0,
+                    background: 'linear-gradient(155deg, #FAF6EC 0%, #E7DCC5 100%)',
+                    color: PRINT_PALETTE.ink,
+                    fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                    fontSize: `${isTight || isLandscape ? 20 : 22}px`,
+                    fontWeight: 800,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {letter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* >= 44px Wheel Action Bar: Clear · Shuffle · Submit */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            width: '100%',
+            maxWidth: '300px',
+          }}
+        >
+          <button
+            type="button"
+            data-wheel-delete="true"
+            disabled={state.currentInput.length === 0}
+            onClick={() => {
+              onPlayFoley('key_backspace');
+              persistState(backspaceLetterWheel(stateRef.current));
+            }}
+            style={{
+              minHeight: '44px',
+              flex: 1,
+              padding: '0 10px',
+              borderWidth: '1.5px',
+              borderStyle: 'solid',
+              borderColor: state.currentInput.length > 0 ? PRINT_PALETTE.ink : '#9E9382',
+              backgroundColor: state.currentInput.length > 0 ? PRINT_PALETTE.paper : '#F2ECE0',
+              color: state.currentInput.length > 0 ? PRINT_PALETTE.ink : '#5B554A',
+              fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+              fontSize: '13px',
+              fontWeight: 700,
+              cursor: state.currentInput.length > 0 ? 'pointer' : 'default',
+            }}
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            data-wheel-shuffle="true"
+            onClick={() => {
+              onPlayFoley('page_flip');
+              persistState(shuffleLetterWheelOuter(stateRef.current));
+            }}
+            style={{
+              minHeight: '44px',
+              flex: 1,
+              padding: '0 10px',
+              borderWidth: '1.5px',
+              borderStyle: 'solid',
+              borderColor: '#9B7426',
+              backgroundColor: '#EFE4CE',
+              color: '#5A3E10',
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: '13px',
+              fontWeight: 800,
+              cursor: 'pointer',
+            }}
+          >
+            Shuffle
+          </button>
+          <button
+            type="button"
+            data-wheel-submit="true"
+            disabled={state.currentInput.length === 0}
+            onClick={handleSubmit}
+            style={{
+              minHeight: '44px',
+              flex: 1.15,
+              padding: '0 12px',
+              borderWidth: '1.5px',
+              borderStyle: 'solid',
+              borderColor:
+                state.currentInput.length > 0 ? PRINT_PALETTE.pressGreen : '#9E9382',
+              backgroundColor:
+                state.currentInput.length > 0 ? PRINT_PALETTE.pressGreen : '#F2ECE0',
+              color: state.currentInput.length > 0 ? PRINT_PALETTE.inkOnAccent : '#5B554A',
+              fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+              fontSize: '13px',
+              fontWeight: 700,
+              cursor: state.currentInput.length > 0 ? 'pointer' : 'default',
+            }}
+          >
+            Enter
+          </button>
+        </div>
+      </div>
+
+      {/* Right / Bottom: Stepped 4-Tier Rank Meter + Live Found Word-Bank Ledger */}
+      <div
+        style={{
+          flex: '1 1 0',
+          minWidth: 0,
+          minHeight: 0,
+          width: isLandscape ? 'auto' : '100%',
+          maxWidth: isLandscape ? '340px' : '400px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '6px',
+          borderTopWidth: isLandscape ? '0px' : '1.5px',
+          borderLeftWidth: isLandscape ? '1.5px' : '0px',
+          borderRightWidth: '0px',
+          borderBottomWidth: '0px',
+          borderStyle: 'solid',
+          borderTopColor: '#C9A045',
+          borderLeftColor: '#C9A045',
+          borderRightColor: 'transparent',
+          borderBottomColor: 'transparent',
+          paddingTop: isLandscape ? '0px' : '6px',
+          paddingLeft: isLandscape ? '12px' : '2px',
+          boxSizing: 'border-box',
+        }}
+      >
+        {/* Stepped Rank Meter (Novice -> Tinkerer -> Artisan -> Watchmaker) */}
+        <div
+          data-wheel-rank={progress.rank.label}
+          style={{ display: 'flex', flexDirection: 'column', gap: '4px', flexShrink: 0 }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: '6px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13.5px',
+                fontWeight: 800,
+                color: '#5A3E10',
+              }}
+            >
+              {progress.rank.label} · {progress.score} pts
+            </span>
+            <span
+              style={{
+                fontSize: '12px',
+                fontWeight: 700,
+                color: PRINT_PALETTE.graphite,
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {progress.nextRank
+                ? `${progress.pointsToNextRank} to ${progress.nextRank.label}`
+                : `${state.foundWords.length}/${activeHive.validWords.length} words`}
+            </span>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${ranks.length}, 1fr)`, gap: '4px' }}>
+            {ranks.map((r, idx) => {
+              const reached = idx <= progress.rankIndex;
+              return (
+                <div
+                  key={r.id}
+                  style={{
+                    height: '6px',
+                    backgroundColor: reached
+                      ? idx === ranks.length - 1
+                        ? PRINT_PALETTE.pressGreen
+                        : '#C9A045'
+                      : '#DFD5C0',
+                    transition: 'background-color 220ms ease',
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Scrollable Found Word-Bank Tags (Pangrams highlighted with ★ gold rule!) */}
+        <div
+          data-wheel-wordbank="true"
+          style={{
+            flex: '1 1 0',
+            minHeight: '44px',
+            overflowY: 'auto',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignContent: 'flex-start',
+            gap: '5px',
+            paddingTop: '2px',
+          }}
+        >
+          {state.foundWords.length === 0 ? (
+            <div
+              style={{
+                fontSize: '12px',
+                fontStyle: 'italic',
+                color: PRINT_PALETTE.graphite,
+              }}
+            >
+              {activeHive.flavorNote ?? `Find 4+ letter words using "${activeHive.center}".`}
+            </div>
+          ) : (
+            state.foundWords.map((word) => {
+              const isPan = isLetterWheelPangram(word, activeHive);
+              return (
+                <span
+                  key={word}
+                  data-pangram-chip={isPan ? 'true' : undefined}
+                  style={{
+                    padding: '2px 8px',
+                    borderWidth: isPan ? '1.5px' : '1px',
+                    borderStyle: 'solid',
+                    borderColor: isPan ? '#C9A045' : '#C9BEA7',
+                    backgroundColor: isPan ? '#FBF0C9' : PRINT_PALETTE.paperWarm,
+                    color: isPan ? '#5A3E10' : PRINT_PALETTE.ink,
+                    fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+                    fontSize: '12px',
+                    fontWeight: isPan ? 800 : 700,
+                    letterSpacing: '0.03em',
+                  }}
+                >
+                  {isPan ? `★ ${word}` : word}
+                </span>
+              );
+            })
+          )}
+        </div>
+
+        {progress.isMastered && fullData.hives.length > 1 && (
+          <div style={{ display: 'flex', justifyContent: 'center', flexShrink: 0 }}>
+            <button
+              type="button"
+              data-wheel-next="true"
+              onClick={handlePlayNextHive}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PRINT_PALETTE.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              {state.hiveIndex + 1 < fullData.hives.length ? 'Next Letter Wheel →' : 'Replay First Wheel →'}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

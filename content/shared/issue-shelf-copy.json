@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "shelfTitle": "The Royal Collector's Shelf",
+  "shelfSubtitle": "Hand-inked variety puzzle folios set inside impossible miniature worlds.",
+  "designContract": {
+    "totalIssues": 3,
+    "maxTaglineChars": 52,
+    "maxEditionStampChars": 24,
+    "maxTeaserNoteChars": 68,
+    "maxPostscriptChars": 90,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "presentation": "Cloth-bound collector spine cards along a walnut shelf rule—zero blocky SaaS grids or bubbly pill badges."
+  },
+  "issues": [
+    {
+      "issueNumber": 1,
+      "id": "issue-01-brass-pocket-watch",
+      "shortLabel": "Issue No. 01",
+      "title": "Inside the Brass Pocket Watch",
+      "tagline": "Thirteen clockwork pages, one grand piano, pure wit.",
+      "editionStamp": "FIRST PRESSING · NO. 01",
+      "teaserNote": "Crack crosswords, spot piano gags, glaze stained glass, wind CHIME.",
+      "grandCompletePostscript": "Twelve-fifteen rings proud across the brass rooftops—your name shines in the Royal Ledger!",
+      "pageCount": 13,
+      "availability": "phase1-live",
+      "accentHex": "#C23B2B",
+      "textOnAccentHex": "#F7F3E9",
+      "coverAssetSlug": "vol1-cover-pocket-watch"
+    },
+    {
+      "issueNumber": 2,
+      "id": "issue-02-ship-in-a-bottle",
+      "shortLabel": "Issue No. 02",
+      "title": "Ship-in-a-Bottle Archipelago",
+      "tagline": "Nautical logic, twin-zoom regattas, and reef curios.",
+      "editionStamp": "HARBOR EDITION · NO. 02",
+      "teaserNote": "Chart Sudokus, Queens, Cryptograms, Ladders, and Glass Bottle Isles.",
+      "grandCompletePostscript": "Every lighthouse lit and cipher uncorked—the bottle fleet fires a golden confetti salute!",
+      "pageCount": 11,
+      "availability": "phase2-upcoming",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9",
+      "coverAssetSlug": "vol2-cover-ship-bottle"
+    },
+    {
+      "issueNumber": 3,
+      "id": "issue-03-gramophone-conservatory",
+      "shortLabel": "Issue No. 03",
+      "title": "The Brass Gramophone Conservatory",
+      "tagline": "Swinging jazz wordplay inside a glasshouse horn.",
+      "editionStamp": "ENCORE EDITION · NO. 03",
+      "teaserNote": "Flag typewriter chaos, save the Maestra, and glaze the Dragonfly.",
+      "grandCompletePostscript": "A triumphant brass chorus rings out—three miniature worlds solved, framed, and legendary!",
+      "pageCount": 10,
+      "availability": "phase3-upcoming",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9",
+      "coverAssetSlug": "vol3-cover-gramophone"
+    }
+  ],
+  "customFolioShelfCard": {
+    "id": "custom-pocket-folio",
+    "shortLabel": "Custom Folio",
+    "title": "Build Your Own Pocket Folio",
+    "tagline": "Mix and match any of our twenty puzzle presses.",
+    "editionStamp": "CUSTOM FOLIO PRESS",
+    "teaserNote": "Pick favorite moods or launch a curated five-minute sprint anytime.",
+    "accentHex": "#8F5E1E",
+    "textOnAccentHex": "#F7F3E9"
+  },
+  "arcadeVolumeMeta": {
+    "id": "bonus-volume-brass-arcade",
+    "shortLabel": "Bonus Volume",
+    "title": "THE BRASS ARCADE",
+    "subtitle": "Five New Clockwork Brain Games",
+    "tagline": "Forty clever boards—bridges, cages, lamps, and wit.",
+    "editionStamp": "ARCADE EDITION · BONUS",
+    "teaserNote": "Five original clockwork brain games—eight proven boards each.",
+    "grandCompletePostscript": "All forty Arcade boards mastered—the Watchmaker hands you the master brass key!",
+    "totalGames": 5,
+    "totalBoards": 40,
+    "gameNumbers": [21, 22, 23, 24, 25],
+    "availability": "sprint3-arcade",
+    "accentHex": "#8F5E1E",
+    "textOnAccentHex": "#F7F3E9",
+    "coverAssetSlug": "bonus-cover-brass-arcade",
+    "marginReactions": [
+      {
+        "gameNumber": 21,
+        "type": "clockwork-bridges",
+        "stampLabel": "LINKED",
+        "inkAccentHex": "#8F5E1E",
+        "reaction": "Every brass strut spanned clean—one unbroken clockwork web."
+      },
+      {
+        "gameNumber": 22,
+        "type": "gilded-calcudoku",
+        "stampLabel": "BALANCED",
+        "inkAccentHex": "#1D4E89",
+        "reaction": "Every brass cage reconciled—pure deduction, zero guesswork."
+      },
+      {
+        "gameNumber": 23,
+        "type": "lantern-gallery",
+        "stampLabel": "LIT",
+        "inkAccentHex": "#8F5E1E",
+        "reaction": "Corridors bathed in golden glasslight—zero lamp glare left."
+      },
+      {
+        "gameNumber": 24,
+        "type": "cross-wordle",
+        "stampLabel": "ALIGNED",
+        "inkAccentHex": "#266541",
+        "reaction": "Six crossing words locked in emerald under fifteen brass swaps."
+      },
+      {
+        "gameNumber": 25,
+        "type": "clockwork-jumble",
+        "stampLabel": "PUNNED",
+        "inkAccentHex": "#C23B2B",
+        "reaction": "Four brass gears unscrambled—our cartoonist tips his hat."
+      }
+    ]
+  }
+}

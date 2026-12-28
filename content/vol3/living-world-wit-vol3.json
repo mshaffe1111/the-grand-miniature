@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 3,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Brass Gramophone Conservatory",
+  "editorialContract": {
+    "voice": "Professor Layton x You Don't Know Jack x Murdle — lively conservatory jazz, dry wit, and press-room charm.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "maestraQuips": {
+    "pageId": "v3-p08-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Smooth 33 RPM",
+        "quip": "Smooth thirty-three RPM! Ready to swing with zero skips?"
+      },
+      {
+        "wrongCount": 1,
+        "label": "Pin #1 Pops!",
+        "quip": "Pin One pinged loose! Just a brisker tempo—watch my hat."
+      },
+      {
+        "wrongCount": 2,
+        "label": "45 RPM Wobble",
+        "quip": "Forty-five RPM! Grabbing my music stand before it waltzes!"
+      },
+      {
+        "wrongCount": 3,
+        "label": "78 RPM Whirligig",
+        "quip": "Seventy-eight RPM! Someone drop a vowel—the ferns are blurring!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Horizontal Flagpole!",
+        "quip": "Four pins gone! My coattails are flying like a wind sock!"
+      },
+      {
+        "wrongCount": 5,
+        "label": "One Pin Left!",
+        "quip": "One glowing ruby pin left! Think before I launch into velvet!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "WHOOSH Into the Cushions!",
+        "quip": "WHOOSH! Straight into the horn cushions—softest wipeout ever!"
+      }
+    ],
+    "win": "Needle lifted clean! The Maestra hits a victory trumpet riff!",
+    "tumble": "Feather plume ruffled, pride bruised—reset the platter and spin!"
+  },
+  "typewriterGagPunchlines": {
+    "pageId": "v3-p02-whats-wrong",
+    "items": [
+      {
+        "id": "tw-tablecloth",
+        "shortLabel": "Picnic Tablecloth Feed",
+        "punchline": "Paper jam? Worse—somebody loaded the Sunday picnic cloth!"
+      },
+      {
+        "id": "tw-penguin",
+        "shortLabel": "Trapeze Penguin",
+        "punchline": "Our Antarctic correspondent always makes a flying entrance."
+      },
+      {
+        "id": "tw-duck",
+        "shortLabel": "Rubber Duck Bell",
+        "punchline": "Forget the margin ding—every line ends with a proud squeak."
+      },
+      {
+        "id": "tw-marshmallow",
+        "shortLabel": "Marshmallow Type-Bar",
+        "punchline": "Hot off the press—literally gooey between paragraphs three!"
+      },
+      {
+        "id": "tw-watermelon",
+        "shortLabel": "Watermelon Ribbon Spool",
+        "punchline": "Prints every morning scoop in crisp seed-speckled magenta."
+      },
+      {
+        "id": "tw-cherry",
+        "shortLabel": "Cherry Rodeo",
+        "punchline": "Hold onto your capitals—this shift key bucks like a bronco!"
+      },
+      {
+        "id": "tw-gnome",
+        "shortLabel": "Keyboard Garden Gnome",
+        "punchline": "Refuses to budge until editors grant him a Sunday column."
+      },
+      {
+        "id": "tw-icecream",
+        "shortLabel": "Waffle-Cone Crank",
+        "punchline": "Smooth carriage return—just finish your story before melt!"
+      }
+    ]
+  },
+  "connectionsWit": {
+    "pageId": "v3-p06-connections",
+    "oneAway": "Three brass notes in tune—just one sneaky tile is flat!",
+    "alreadyGuessed": "Already played that chord—try a fresh four-tile mix.",
+    "redHerrings": [
+      {
+        "id": "rh-dash-double-trap",
+        "triggerTiles": ["BOLT", "DART", "SPRINT", "DASH"],
+        "taunt": "DASH loves sprinting—and dashboards—but check punctuation!"
+      },
+      {
+        "id": "rh-dartboard-decoy",
+        "triggerTiles": ["BILL", "CARD", "KEY", "DART"],
+        "taunt": "Tempting dartboard! Pull DART back to quick-motion verbs."
+      },
+      {
+        "id": "rh-music-key-trap",
+        "triggerTiles": ["KEY", "DASH", "COLON", "TONGUE"],
+        "taunt": "Watch KEY closely—it teams up with ___ BOARD, not shoes!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Move in a Big Hurry",
+        "line": "Zoomed right past the traps—four speedy verbs locked in!"
+      },
+      {
+        "tier": 2,
+        "category": "Punctuation Marks",
+        "line": "Copy editor's applause! Every dash and comma sorted sharp."
+      },
+      {
+        "tier": 3,
+        "category": "Parts of a Shoe",
+        "line": "Laced up spotless—all four footwear pieces stepped in line!"
+      },
+      {
+        "tier": 4,
+        "category": "___ BOARD",
+        "line": "All aboard! Four clever ___ BOARD compounds stamped clean."
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v3-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Perfect Pitch",
+        "line": "Perfect Pitch! One-stamp solo—the brass section stands up!"
+      },
+      "2": {
+        "rankTitle": "Virtuoso Ears",
+        "line": "Two-beat brilliance! The Conservatory Maestro tips her horn."
+      },
+      "3": {
+        "rankTitle": "Crisp Harmony",
+        "line": "Three clean bars—tight as a velvet-lined jazz trio!"
+      },
+      "4": {
+        "rankTitle": "Steady Tempo",
+        "line": "Four neat stamps—right in the pocket at seventy-eight RPM."
+      },
+      "5": {
+        "rankTitle": "Crescendo Save",
+        "line": "Phew! Stuck the landing on Row Five right before the coda."
+      },
+      "6": {
+        "rankTitle": "Beat the Downbeat",
+        "line": "Beat the Downbeat! Saved on the final measure with style."
+      }
+    },
+    "loss": "That tricky riff slipped past the stylus—spin a fresh track!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v3-p07-murdle",
+    "caseTitle": "Case #02: The Sabotaged Vinyl Record",
+    "suspects": [
+      {
+        "id": "finnegan",
+        "name": "Maestro Finnegan",
+        "quote": "I was warming up brass scales in the Horn Gallery, check my mute!"
+      },
+      {
+        "id": "ivy",
+        "name": "Duchess Ivy",
+        "quote": "Pruning near the turntable? Nonsense—my orchids demand peace!"
+      },
+      {
+        "id": "barnaby",
+        "name": "Barnaby Brass",
+        "quote": "Garden shears? Never touched them—I stick strictly to acoustics."
+      }
+    ],
+    "caseClosedVerdict": "Caught snip-handed! Duchess Ivy silenced the jazz for her orchids!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v3-p04-nonogram",
+    "25": "First brass horn curve appearing—keep stamping those crisp runs!",
+    "50": "Halfway inked! The Conservatory's turntable is taking shape.",
+    "75": "Three-quarters stamped—just the brass acoustic rim left!",
+    "100": "Drop the needle! The Brass Gramophone swings on 78 RPM!"
+  },
+  "crosswordToast": {
+    "miniSolved": "Conservatory 5×5 tuned spotless—your thumbs are swinging!",
+    "classicSolved": "Seven-by-seven finale inked clean—standing ovation in brass!",
+    "pivotHint": "Flipped Across and Down—let crossing letters carry the tune."
+  },
+  "dragonflyStudioToast": {
+    "pageId": "v3-p03-dot-to-dot-dragonfly",
+    "dotsConnected": "Dot 36 snapped! Four Tiffany dragonfly wings open for gouache.",
+    "framed": "Clockwork Glass Dragonfly framed—glinting under the skylight!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v3-p09-rebus",
+    "byFrameId": {
+      "rb06-highfive": "Check how close to the top ceiling that number is floating!",
+      "rb07-sidekick": "Notice how the word is tipped on its edge—say that aloud.",
+      "rb08-squaremeal": "Read the four corner letters, then name the shape they build.",
+      "rb09-mixedfeelings": "Unscramble those tilted blocks—why are they jumbled up?",
+      "rb10-goldensilence": "Name the gleaming yellow-gold ink color along with the word!"
+    },
+    "universalFallbackNudge": "Say the position, rotation, scramble, or ink shade out loud!"
+  },
+  "issue3Epilogue": {
+    "headline": "THE GRAND MAESTRA'S ENCORE POSTSCRIPT",
+    "body": "As a triumphant brass trumpet chorus echoes out of the conservatory horn, every two-inch citizen from the Pocket Watch, Bottle Harbor, and Gramophone Garden raises a tiny thimble in your honor. Three miniature worlds solved, framed, and stamped—your Royal Collector's Folio is officially legendary."
+  }
+}

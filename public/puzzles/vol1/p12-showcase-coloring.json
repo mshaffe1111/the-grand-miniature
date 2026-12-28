@@ -1,0 +1,534 @@
+{
+  "id": "p12-showcase-coloring",
+  "kind": "coloring",
+  "title": "The Nautilus Brass Airship",
+  "subtitle": "Paint with Colored Pencil, Wax Crayon, Watercolor, or Tap-to-Fill to launch toward Issue No. 2.",
+  "width": 1536,
+  "height": 2048,
+  "regionMapUrl": "./assets/art/nautilus-region-map.png",
+  "inkOverlayUrl": "./assets/art/nautilus-ink.png",
+  "palette": [
+    {
+      "index": 1,
+      "name": "Sunburst Gold",
+      "hex": "#F0B841"
+    },
+    {
+      "index": 2,
+      "name": "Ruby Escapement",
+      "hex": "#C23B2B"
+    },
+    {
+      "index": 3,
+      "name": "Peacock Teal",
+      "hex": "#1B6B6E"
+    },
+    {
+      "index": 4,
+      "name": "Sapphire Night",
+      "hex": "#1D4E89"
+    },
+    {
+      "index": 5,
+      "name": "Emerald Wing",
+      "hex": "#266541"
+    },
+    {
+      "index": 6,
+      "name": "Apricot Lantern",
+      "hex": "#E8833A"
+    },
+    {
+      "index": 7,
+      "name": "Royal Amethyst",
+      "hex": "#653C78"
+    },
+    {
+      "index": 8,
+      "name": "Burnished Brass",
+      "hex": "#8F5E1E"
+    }
+  ],
+  "regions": [
+    {
+      "id": 1,
+      "labelX": 0.8039,
+      "labelY": 0.3933,
+      "targetColorIndex": 7,
+      "areaPx": 339721,
+      "maxInscribedRadiusPx": 74.15
+    },
+    {
+      "id": 2,
+      "labelX": 0.4808,
+      "labelY": 0.1192,
+      "targetColorIndex": 4,
+      "areaPx": 288034,
+      "maxInscribedRadiusPx": 90.8
+    },
+    {
+      "id": 3,
+      "labelX": 0.6925,
+      "labelY": 0.5437,
+      "targetColorIndex": 4,
+      "areaPx": 227769,
+      "maxInscribedRadiusPx": 90.0
+    },
+    {
+      "id": 4,
+      "labelX": 0.858,
+      "labelY": 0.5642,
+      "targetColorIndex": 6,
+      "areaPx": 125775,
+      "maxInscribedRadiusPx": 78.1
+    },
+    {
+      "id": 5,
+      "labelX": 0.1316,
+      "labelY": 0.8935,
+      "targetColorIndex": 1,
+      "areaPx": 107409,
+      "maxInscribedRadiusPx": 64.38
+    },
+    {
+      "id": 6,
+      "labelX": 0.8404,
+      "labelY": 0.8901,
+      "targetColorIndex": 1,
+      "areaPx": 101688,
+      "maxInscribedRadiusPx": 71.55
+    },
+    {
+      "id": 7,
+      "labelX": 0.142,
+      "labelY": 0.5838,
+      "targetColorIndex": 6,
+      "areaPx": 83680,
+      "maxInscribedRadiusPx": 77.49
+    },
+    {
+      "id": 8,
+      "labelX": 0.5329,
+      "labelY": 0.786,
+      "targetColorIndex": 1,
+      "areaPx": 78286,
+      "maxInscribedRadiusPx": 69.57
+    },
+    {
+      "id": 9,
+      "labelX": 0.2958,
+      "labelY": 0.7782,
+      "targetColorIndex": 5,
+      "areaPx": 43533,
+      "maxInscribedRadiusPx": 55.0
+    },
+    {
+      "id": 10,
+      "labelX": 0.5107,
+      "labelY": 0.5442,
+      "targetColorIndex": 2,
+      "areaPx": 38413,
+      "maxInscribedRadiusPx": 33.0
+    },
+    {
+      "id": 11,
+      "labelX": 0.6208,
+      "labelY": 0.4255,
+      "targetColorIndex": 8,
+      "areaPx": 36989,
+      "maxInscribedRadiusPx": 42.95
+    },
+    {
+      "id": 12,
+      "labelX": 0.714,
+      "labelY": 0.3004,
+      "targetColorIndex": 1,
+      "areaPx": 32626,
+      "maxInscribedRadiusPx": 43.86
+    },
+    {
+      "id": 13,
+      "labelX": 0.3511,
+      "labelY": 0.8354,
+      "targetColorIndex": 7,
+      "areaPx": 28278,
+      "maxInscribedRadiusPx": 66.19
+    },
+    {
+      "id": 14,
+      "labelX": 0.2632,
+      "labelY": 0.8334,
+      "targetColorIndex": 8,
+      "areaPx": 28269,
+      "maxInscribedRadiusPx": 59.3
+    },
+    {
+      "id": 15,
+      "labelX": 0.6788,
+      "labelY": 0.1617,
+      "targetColorIndex": 3,
+      "areaPx": 28710,
+      "maxInscribedRadiusPx": 24.04
+    },
+    {
+      "id": 16,
+      "labelX": 0.3479,
+      "labelY": 0.6546,
+      "targetColorIndex": 1,
+      "areaPx": 26209,
+      "maxInscribedRadiusPx": 37.0
+    },
+    {
+      "id": 17,
+      "labelX": 0.7524,
+      "labelY": 0.787,
+      "targetColorIndex": 7,
+      "areaPx": 24665,
+      "maxInscribedRadiusPx": 56.85
+    },
+    {
+      "id": 18,
+      "labelX": 0.5309,
+      "labelY": 0.4846,
+      "targetColorIndex": 7,
+      "areaPx": 24392,
+      "maxInscribedRadiusPx": 50.45
+    },
+    {
+      "id": 19,
+      "labelX": 0.6573,
+      "labelY": 0.788,
+      "targetColorIndex": 8,
+      "areaPx": 22291,
+      "maxInscribedRadiusPx": 61.77
+    },
+    {
+      "id": 20,
+      "labelX": 0.3381,
+      "labelY": 0.3713,
+      "targetColorIndex": 2,
+      "areaPx": 24573,
+      "maxInscribedRadiusPx": 25.06
+    },
+    {
+      "id": 21,
+      "labelX": 0.7094,
+      "labelY": 0.7465,
+      "targetColorIndex": 5,
+      "areaPx": 22053,
+      "maxInscribedRadiusPx": 31.0
+    },
+    {
+      "id": 22,
+      "labelX": 0.8814,
+      "labelY": 0.1627,
+      "targetColorIndex": 3,
+      "areaPx": 19382,
+      "maxInscribedRadiusPx": 41.11
+    },
+    {
+      "id": 23,
+      "labelX": 0.1107,
+      "labelY": 0.5261,
+      "targetColorIndex": 3,
+      "areaPx": 19976,
+      "maxInscribedRadiusPx": 32.65
+    },
+    {
+      "id": 24,
+      "labelX": 0.8893,
+      "labelY": 0.445,
+      "targetColorIndex": 3,
+      "areaPx": 18276,
+      "maxInscribedRadiusPx": 32.25
+    },
+    {
+      "id": 25,
+      "labelX": 0.2156,
+      "labelY": 0.7123,
+      "targetColorIndex": 5,
+      "areaPx": 16326,
+      "maxInscribedRadiusPx": 51.48
+    },
+    {
+      "id": 26,
+      "labelX": 0.284,
+      "labelY": 0.3429,
+      "targetColorIndex": 8,
+      "areaPx": 17304,
+      "maxInscribedRadiusPx": 51.92
+    },
+    {
+      "id": 27,
+      "labelX": 0.4593,
+      "labelY": 0.7572,
+      "targetColorIndex": 6,
+      "areaPx": 15736,
+      "maxInscribedRadiusPx": 26.48
+    },
+    {
+      "id": 28,
+      "labelX": 0.5446,
+      "labelY": 0.2887,
+      "targetColorIndex": 1,
+      "areaPx": 14434,
+      "maxInscribedRadiusPx": 30.15
+    },
+    {
+      "id": 29,
+      "labelX": 0.729,
+      "labelY": 0.7015,
+      "targetColorIndex": 1,
+      "areaPx": 13714,
+      "maxInscribedRadiusPx": 42.58
+    },
+    {
+      "id": 30,
+      "labelX": 0.4339,
+      "labelY": 0.4895,
+      "targetColorIndex": 7,
+      "areaPx": 14132,
+      "maxInscribedRadiusPx": 44.28
+    },
+    {
+      "id": 31,
+      "labelX": 0.7993,
+      "labelY": 0.6781,
+      "targetColorIndex": 5,
+      "areaPx": 14013,
+      "maxInscribedRadiusPx": 30.0
+    },
+    {
+      "id": 32,
+      "labelX": 0.4743,
+      "labelY": 0.3371,
+      "targetColorIndex": 1,
+      "areaPx": 12274,
+      "maxInscribedRadiusPx": 36.69
+    },
+    {
+      "id": 33,
+      "labelX": 0.187,
+      "labelY": 0.2311,
+      "targetColorIndex": 2,
+      "areaPx": 12416,
+      "maxInscribedRadiusPx": 49.68
+    },
+    {
+      "id": 34,
+      "labelX": 0.4873,
+      "labelY": 0.3913,
+      "targetColorIndex": 3,
+      "areaPx": 11487,
+      "maxInscribedRadiusPx": 34.79
+    },
+    {
+      "id": 35,
+      "labelX": 0.542,
+      "labelY": 0.4441,
+      "targetColorIndex": 8,
+      "areaPx": 12127,
+      "maxInscribedRadiusPx": 21.84
+    },
+    {
+      "id": 36,
+      "labelX": 0.6254,
+      "labelY": 0.2833,
+      "targetColorIndex": 2,
+      "areaPx": 11805,
+      "maxInscribedRadiusPx": 26.0
+    },
+    {
+      "id": 37,
+      "labelX": 0.7225,
+      "labelY": 0.1378,
+      "targetColorIndex": 6,
+      "areaPx": 11145,
+      "maxInscribedRadiusPx": 46.67
+    },
+    {
+      "id": 38,
+      "labelX": 0.4808,
+      "labelY": 0.3,
+      "targetColorIndex": 2,
+      "areaPx": 10397,
+      "maxInscribedRadiusPx": 30.36
+    },
+    {
+      "id": 39,
+      "labelX": 0.2769,
+      "labelY": 0.1886,
+      "targetColorIndex": 1,
+      "areaPx": 10248,
+      "maxInscribedRadiusPx": 23.35
+    },
+    {
+      "id": 40,
+      "labelX": 0.37,
+      "labelY": 0.3254,
+      "targetColorIndex": 3,
+      "areaPx": 10179,
+      "maxInscribedRadiusPx": 36.89
+    },
+    {
+      "id": 41,
+      "labelX": 0.5368,
+      "labelY": 0.3244,
+      "targetColorIndex": 2,
+      "areaPx": 9326,
+      "maxInscribedRadiusPx": 35.9
+    },
+    {
+      "id": 42,
+      "labelX": 0.342,
+      "labelY": 0.4001,
+      "targetColorIndex": 8,
+      "areaPx": 11380,
+      "maxInscribedRadiusPx": 24.02
+    },
+    {
+      "id": 43,
+      "labelX": 0.2769,
+      "labelY": 0.4152,
+      "targetColorIndex": 1,
+      "areaPx": 10259,
+      "maxInscribedRadiusPx": 33.0
+    },
+    {
+      "id": 44,
+      "labelX": 0.6958,
+      "labelY": 0.3986,
+      "targetColorIndex": 3,
+      "areaPx": 9638,
+      "maxInscribedRadiusPx": 33.84
+    },
+    {
+      "id": 45,
+      "labelX": 0.286,
+      "labelY": 0.4783,
+      "targetColorIndex": 8,
+      "areaPx": 9886,
+      "maxInscribedRadiusPx": 36.36
+    },
+    {
+      "id": 46,
+      "labelX": 0.5036,
+      "labelY": 0.4231,
+      "targetColorIndex": 2,
+      "areaPx": 9307,
+      "maxInscribedRadiusPx": 31.05
+    },
+    {
+      "id": 47,
+      "labelX": 0.5453,
+      "labelY": 0.3791,
+      "targetColorIndex": 1,
+      "areaPx": 8988,
+      "maxInscribedRadiusPx": 34.79
+    },
+    {
+      "id": 48,
+      "labelX": 0.2958,
+      "labelY": 0.7303,
+      "targetColorIndex": 6,
+      "areaPx": 8533,
+      "maxInscribedRadiusPx": 29.97
+    },
+    {
+      "id": 49,
+      "labelX": 0.1107,
+      "labelY": 0.2399,
+      "targetColorIndex": 3,
+      "areaPx": 8032,
+      "maxInscribedRadiusPx": 32.65
+    },
+    {
+      "id": 50,
+      "labelX": 0.6306,
+      "labelY": 0.3586,
+      "targetColorIndex": 2,
+      "areaPx": 7400,
+      "maxInscribedRadiusPx": 29.07
+    },
+    {
+      "id": 51,
+      "labelX": 0.6195,
+      "labelY": 0.3122,
+      "targetColorIndex": 3,
+      "areaPx": 7359,
+      "maxInscribedRadiusPx": 29.43
+    },
+    {
+      "id": 52,
+      "labelX": 0.6489,
+      "labelY": 0.384,
+      "targetColorIndex": 1,
+      "areaPx": 6873,
+      "maxInscribedRadiusPx": 26.83
+    },
+    {
+      "id": 53,
+      "labelX": 0.7388,
+      "labelY": 0.6566,
+      "targetColorIndex": 3,
+      "areaPx": 8325,
+      "maxInscribedRadiusPx": 31.32
+    },
+    {
+      "id": 54,
+      "labelX": 0.3179,
+      "labelY": 0.445,
+      "targetColorIndex": 8,
+      "areaPx": 7363,
+      "maxInscribedRadiusPx": 27.86
+    },
+    {
+      "id": 55,
+      "labelX": 0.8117,
+      "labelY": 0.2032,
+      "targetColorIndex": 1,
+      "areaPx": 6983,
+      "maxInscribedRadiusPx": 34.13
+    },
+    {
+      "id": 56,
+      "labelX": 0.2951,
+      "labelY": 0.6502,
+      "targetColorIndex": 1,
+      "areaPx": 5798,
+      "maxInscribedRadiusPx": 25.32
+    },
+    {
+      "id": 57,
+      "labelX": 0.5681,
+      "labelY": 0.4089,
+      "targetColorIndex": 3,
+      "areaPx": 5324,
+      "maxInscribedRadiusPx": 31.02
+    },
+    {
+      "id": 58,
+      "labelX": 0.4638,
+      "labelY": 0.8149,
+      "targetColorIndex": 6,
+      "areaPx": 5237,
+      "maxInscribedRadiusPx": 25.5
+    },
+    {
+      "id": 59,
+      "labelX": 0.402,
+      "labelY": 0.4367,
+      "targetColorIndex": 1,
+      "areaPx": 5033,
+      "maxInscribedRadiusPx": 25.94
+    },
+    {
+      "id": 60,
+      "labelX": 0.2938,
+      "labelY": 0.682,
+      "targetColorIndex": 2,
+      "areaPx": 4668,
+      "maxInscribedRadiusPx": 32.0
+    }
+  ]
+}

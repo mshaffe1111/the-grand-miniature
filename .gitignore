@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Raw source masters, QA contact sheets & temporary artifacts
+assets-raw/
+reports/
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

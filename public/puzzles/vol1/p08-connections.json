@@ -1,0 +1,83 @@
+{
+  "id": "p08-connections",
+  "kind": "connections",
+  "title": "Four-Way Press Sort",
+  "subtitle": "Sort 16 letterpress tiles into four hidden groups\u2014watch out for the smartphone decoys.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "tier-1-yellow",
+      "difficulty": 1,
+      "category": "Casual Verbs for Stealing",
+      "explanation": "Sly everyday ways to say you walked off with something\u2014SWIPE and PINCH aren't phone moves here.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "LIFT",
+        "PINCH",
+        "POCKET",
+        "SWIPE"
+      ]
+    },
+    {
+      "id": "tier-2-green",
+      "difficulty": 2,
+      "category": "Touchscreen Gestures",
+      "explanation": "The four genuine screen motions left standing once SWIPE and PINCH peel off into petty theft.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "DRAG",
+        "SCROLL",
+        "TAP",
+        "ZOOM"
+      ]
+    },
+    {
+      "id": "tier-3-blue",
+      "difficulty": 3,
+      "category": "Things That Have a \"Crown\"",
+      "explanation": "A hat's top dome, a tooth's enamel cap, a tree's leafy canopy, and a watch's winding knob.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "HAT",
+        "TOOTH",
+        "TREE",
+        "WATCH"
+      ]
+    },
+    {
+      "id": "tier-4-purple",
+      "difficulty": 4,
+      "category": "___ SHEET",
+      "explanation": "Film call sheet, photo contact sheet, baking cookie sheet, and police rap sheet.",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CALL",
+        "CONTACT",
+        "COOKIE",
+        "RAP"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "CONTACT",
+    "PINCH",
+    "TREE",
+    "TAP",
+    "DRAG",
+    "COOKIE",
+    "SWIPE",
+    "TOOTH",
+    "WATCH",
+    "SCROLL",
+    "CALL",
+    "LIFT",
+    "POCKET",
+    "HAT",
+    "ZOOM",
+    "RAP"
+  ]
+}

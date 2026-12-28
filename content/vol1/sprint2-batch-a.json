@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 1,
+  "sprint": "sprint-2-batch-a",
+  "issueTitle": "FOLDED BACK",
+  "issueLabel": "ISSUE NO. 1 — The Kitchen-Table Edition",
+  "pages": [
+    {
+      "id": "p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Wordle",
+      "title": "Five-Letter Press Stamp",
+      "subtitle": "Six tries to lock the five-letter word—press green for exact spot, ochre for misplaced.",
+      "maxGuesses": 6,
+      "wordLength": 5,
+      "targets": [
+        {
+          "id": "w01-crisp",
+          "order": 1,
+          "role": "starter",
+          "word": "CRISP",
+          "revealNote": "Fresh out of the toaster, freshly folded, or an October breeze that earns a sweater."
+        },
+        {
+          "id": "w02-maple",
+          "order": 2,
+          "role": "replay",
+          "word": "MAPLE",
+          "revealNote": "Tall backyard shade tree doing heavy lifting on every Sunday pancake stack."
+        },
+        {
+          "id": "w03-whisk",
+          "order": 3,
+          "role": "replay",
+          "word": "WHISK",
+          "revealNote": "Wire-loop hero of scrambled eggs, pancake batter, and frantic last-minute gravy."
+        },
+        {
+          "id": "w04-quilt",
+          "order": 4,
+          "role": "replay",
+          "word": "QUILT",
+          "revealNote": "Patchwork proof that old flannel scraps can outlast every store-bought blanket."
+        },
+        {
+          "id": "w05-otter",
+          "order": 5,
+          "role": "replay",
+          "word": "OTTER",
+          "revealNote": "River acrobat who floats on its back, cracks clams on its belly, and holds hands to nap."
+        }
+      ]
+    },
+    {
+      "id": "p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Word Search",
+      "title": "Inside the Kitchen Junk Drawer",
+      "editorialIntro": "Ten household mysteries hiding behind the stray brass keys and expired takeout menus.",
+      "revealToast": "Drawer tidy! You still have no idea what that tiny brass key unlocks, though.",
+      "recommendedGridSize": 10,
+      "words": [
+        "TWINE",
+        "TAPE",
+        "MAGNET",
+        "BATTERY",
+        "COUPON",
+        "CANDLE",
+        "STAMP",
+        "CLIP",
+        "KEYRING",
+        "SCISSORS"
+      ]
+    },
+    {
+      "id": "p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Hangman",
+      "title": "Hold the Mooring Lines!",
+      "subtitle": "Guess the phrase before six wrong letters snap the meadow peg and send the balloon drifting away.",
+      "maxWrongGuesses": 6,
+      "rounds": [
+        {
+          "id": "hm01-beans",
+          "order": 1,
+          "category": "Kitchen Wisdom",
+          "phrase": "SPILL THE BEANS",
+          "mobileWrapLines": [
+            "SPILL THE",
+            "BEANS"
+          ],
+          "hint": "Accidentally let a surprise slip right before the party.",
+          "flavorNote": "Ancient Greeks voted with colored beans—tipping the jar ruined the whole tally."
+        },
+        {
+          "id": "hm02-moon",
+          "order": 2,
+          "category": "Weather & Luck",
+          "phrase": "ONCE IN A BLUE MOON",
+          "mobileWrapLines": [
+            "ONCE IN A",
+            "BLUE MOON"
+          ],
+          "hint": "Happens so rarely you practically mark it on the kitchen calendar.",
+          "flavorNote": "A calendar quirk giving one month two full moons—sadly, never actually cobalt blue."
+        },
+        {
+          "id": "hm03-bush",
+          "order": 3,
+          "category": "Polite Dodging",
+          "phrase": "BEAT AROUND THE BUSH",
+          "mobileWrapLines": [
+            "BEAT AROUND",
+            "THE BUSH"
+          ],
+          "hint": "Talk in polite circles instead of getting straight to the point.",
+          "flavorNote": "Medieval bird-hunters whacked hedgerows to flush cautious game out into the open."
+        }
+      ],
+      "artBrief": {
+        "conceptTitle": "The Runaway Hot-Air Balloon",
+        "zeroGallowsRule": true,
+        "aspectRatio": "4:3",
+        "recommendedFramePx": "480x360",
+        "styleAnchor": "Mid-century editorial spot illustration in crisp Franco-Belgian ligne claire ink and flat matte gouache wash on uncoated cotton-rag paper (#F7F3E9), uniform Press Charcoal outlines (#1C1B19), vermilion-and-cream striped hot-air balloon (#C23B2B / #F7F3E9), warm wicker basket (#D49A2A), Press Green hillside meadow (#266541), Press Cobalt wind wisps (#1D4E89). Fixed camera framing across all 7 states (0 to 6 wrong guesses). ZERO text, ZERO numerals, ZERO morbid gallows, ZERO 3D gloss.",
+        "negativePrompt": "gallows, noose, rope hanging, stick figure, dark macabre tone, text, letters, numbers, 3D render, Pixar gloss, neon glow, blurry bokeh, changing camera angle",
+        "stages": [
+          {
+            "wrongCount": 0,
+            "label": "Snug on the Meadow",
+            "visualSpec": "Calm striped vermilion-and-cream hot-air balloon resting gently on a small Press Green grassy hill, wicker basket anchored snugly by a slack hemp rope to a sturdy wooden peg, six neat little ochre sandbags tucked around the basket rim."
+          },
+          {
+            "wrongCount": 1,
+            "label": "Burner Puffs Up",
+            "visualSpec": "Small bright ochre-and-vermilion flame puffs under the envelope; the striped balloon swells taut and floats a few inches above the meadow, pulling the anchor rope tight as one sandbag tumbles onto the grass."
+          },
+          {
+            "wrongCount": 2,
+            "label": "Tugging the Peg",
+            "visualSpec": "Balloon rises noticeably higher into the middle of the frame; wicker basket tilts slightly while a cobalt-blue scarf flutters from the rim and the wooden ground peg starts leaning at a sharp angle."
+          },
+          {
+            "wrongCount": 3,
+            "label": "Loose Turf",
+            "visualSpec": "Halfway gone: the wooden anchor peg pulls halfway out of the meadow turf with tiny inked clods of soil popping up; the balloon climbs past a surprised little charcoal bird flapping sideways."
+          },
+          {
+            "wrongCount": 4,
+            "label": "Peg Pulled Free",
+            "visualSpec": "Anchor peg pops completely free from the ground and dangles awkwardly from the trailing rope; the striped balloon drifts up near puffy inked clouds while a tiny passenger grabs onto a brass straw hat."
+          },
+          {
+            "wrongCount": 5,
+            "label": "One Gust Left",
+            "visualSpec": "Final warning: the top curve of the balloon presses tightly against the upper frame edge surrounded by brisk cobalt wind-gust swirls and one last dramatic vermilion flame puff from the burner."
+          },
+          {
+            "wrongCount": 6,
+            "label": "Drifted Away",
+            "visualSpec": "Comic loss state: the striped balloon sails cheerfully off the top-right corner into the clouds, leaving only the empty hole in the grassy meadow below, a drifting straw hat, and a curling puff of ink smoke."
+          }
+        ]
+      }
+    }
+  ]
+}

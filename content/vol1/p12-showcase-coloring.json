@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 1,
+  "pageNumber": 12,
+  "id": "p12-showcase-coloring",
+  "type": "coloring",
+  "shortTitle": "Bookshop Window",
+  "title": "The Midnight Bookshop Window",
+  "subtitle": "Closing showcase plate—settle into warm nocturnal gouache washes on heavy cotton-rag stock.",
+  "mobilePrompt": "Tap any pane to color—or switch to Paint-by-Number.",
+  "aspectRatio": "3:4",
+  "zeroTextRule": true,
+  "completionStamp": "FRAMED",
+  "completionToast": "Lights glowing, cobbles wet—your Midnight Bookshop plate is pinned to the back-cover gallery.",
+  "nanoBananaLineArtPrompt": "Vertical 3:4 pure monochrome Franco-Belgian ligne claire coloring-book ink line art on clean warm cotton-rag ground (#F7F3E9), uniform crisp Press Charcoal outlines (#1C1B19) only. Subject: a cozy European corner bookshop storefront seen from a quiet cobblestone lane at midnight, featuring a scalloped striped fabric awning, a glowing arched display window divided into tidy mullions, stacked blank-spine hardcovers, a brass banker's reading lamp, an antique terrestrial globe on a wooden stand, a potted fern, a carved wooden owl bookend on the sill, cobbled sidewalk stones, and a clear crescent moon with tiny geometric stars above slate rooftops. STRICT PIPELINE RULES: ZERO English text, ZERO shop signs, ZERO book titles, ZERO spine letters, ZERO numerals anywhere in the drawing; 100% closed, leak-free solid ink loops enclosing 30 to 42 generously sized colorable regions (zero microscopic slivers), ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill.",
+  "negativePrompt": "text, words, letters, shop signs, awning lettering, book titles, spine text, numerals, color fill, gray shading, cross-hatching, stippling, broken contours, leaky line gaps, 3D render, watermark",
+  "palette": [
+    {
+      "index": 1,
+      "name": "Lamplight Amber",
+      "hex": "#F2BE54",
+      "textOnSwatch": "#1C1B19",
+      "useHint": "Warm window glow, banker's lamp & crescent moon"
+    },
+    {
+      "index": 2,
+      "name": "Velvet Emerald",
+      "hex": "#266541",
+      "textOnSwatch": "#F7F3E9",
+      "useHint": "Lamp shade, potted fern & clothbound covers"
+    },
+    {
+      "index": 3,
+      "name": "Mahogany Shelf",
+      "hex": "#6E3829",
+      "textOnSwatch": "#F7F3E9",
+      "useHint": "Shopfront timber trim, shelves & owl bookend"
+    },
+    {
+      "index": 4,
+      "name": "Midnight Indigo",
+      "hex": "#1D3B6B",
+      "textOnSwatch": "#F7F3E9",
+      "useHint": "Night sky, slate eaves & deep hardcover spines"
+    },
+    {
+      "index": 5,
+      "name": "Vermilion Awning",
+      "hex": "#C23B2B",
+      "textOnSwatch": "#F7F3E9",
+      "useHint": "Alternating awning stripes & ribbon bookmarks"
+    },
+    {
+      "index": 6,
+      "name": "Cream Parchment",
+      "hex": "#EDE3C8",
+      "textOnSwatch": "#1C1B19",
+      "useHint": "Open book pages, pale awning stripes & stucco wall"
+    },
+    {
+      "index": 7,
+      "name": "Slate Cobbles",
+      "hex": "#4B5662",
+      "textOnSwatch": "#F7F3E9",
+      "useHint": "Street cobblestones, iron railings & window frames"
+    },
+    {
+      "index": 8,
+      "name": "Antique Brass",
+      "hex": "#B88428",
+      "textOnSwatch": "#1C1B19",
+      "useHint": "Globe stand, door handle & lamp hardware"
+    }
+  ]
+}

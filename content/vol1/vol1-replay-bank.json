@@ -1,0 +1,1262 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 1,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "bankPurpose": "Issue No. 1 Replayability Depth — 25 Extra Wordles (30 total w/ p05), 8 Extra Hangmans (11 total), 4 Bonus 5x5 Minis, 1 Bonus 7x7 Classic Crossword, 2 Connections Boards, 2 Murdle Micro-Cases, 2 Rebus Sight-Puns, 2 Bonus 8x8 Nonograms, and 2 Bonus 9x9 Word Searches.",
+  "wordleReplayTargets": [
+    {
+      "id": "w06-spark",
+      "order": 6,
+      "role": "replay",
+      "word": "SPARK",
+      "revealNote": "One golden flash off a brass gear—or the first grin of a fresh idea."
+    },
+    {
+      "id": "w07-mango",
+      "order": 7,
+      "role": "replay",
+      "word": "MANGO",
+      "revealNote": "Juicy golden fruit guaranteed to demand three extra napkins every time."
+    },
+    {
+      "id": "w08-waltz",
+      "order": 8,
+      "role": "replay",
+      "word": "WALTZ",
+      "revealNote": "Sweeping three-quarter ballroom whirl—one-two-three, dodge the chandelier."
+    },
+    {
+      "id": "w09-crumb",
+      "order": 9,
+      "role": "replay",
+      "word": "CRUMB",
+      "revealNote": "Tiny pastry clue that immediately ruins any midnight biscuit alibi."
+    },
+    {
+      "id": "w10-tulip",
+      "order": 10,
+      "role": "replay",
+      "word": "TULIP",
+      "revealNote": "Cup-shaped spring bulb that once cost more than a whole Dutch townhouse."
+    },
+    {
+      "id": "w11-badge",
+      "order": 11,
+      "role": "replay",
+      "word": "BADGE",
+      "revealNote": "Polished enamel pin proving you survived the Grand Piano rush hour."
+    },
+    {
+      "id": "w12-panda",
+      "order": 12,
+      "role": "replay",
+      "word": "PANDA",
+      "revealNote": "Tuxedoed bamboo specialist who turns rolling down a hill into fine art."
+    },
+    {
+      "id": "w13-globe",
+      "order": 13,
+      "role": "replay",
+      "word": "GLOBE",
+      "revealNote": "Spinning tabletop sphere you always flick once just to hear it hum."
+    },
+    {
+      "id": "w14-cargo",
+      "order": 14,
+      "role": "replay",
+      "word": "CARGO",
+      "revealNote": "Precious crates hauled aboard a miniature clipper—usually spare pretzels."
+    },
+    {
+      "id": "w15-basil",
+      "order": 15,
+      "role": "replay",
+      "word": "BASIL",
+      "revealNote": "Fragrant green herb doing heroic heavy lifting on every fresh pizza."
+    },
+    {
+      "id": "w16-lilac",
+      "order": 16,
+      "role": "replay",
+      "word": "LILAC",
+      "revealNote": "Sweet pale-violet spring blossom that perfumes the whole street corner."
+    },
+    {
+      "id": "w17-yacht",
+      "order": 17,
+      "role": "replay",
+      "word": "YACHT",
+      "revealNote": "Gleaming pleasure cruiser with a silent CH purely to test spellers."
+    },
+    {
+      "id": "w18-pearl",
+      "order": 18,
+      "role": "replay",
+      "word": "PEARL",
+      "revealNote": "Oyster's patient jewel—turning one annoying speck of grit into treasure."
+    },
+    {
+      "id": "w19-fjord",
+      "order": 19,
+      "role": "replay",
+      "word": "FJORD",
+      "revealNote": "Steep glacier-carved sea inlet—and a glorious high-value tile word."
+    },
+    {
+      "id": "w20-gecko",
+      "order": 20,
+      "role": "replay",
+      "word": "GECKO",
+      "revealNote": "Cheerful ceiling-walking lizard who laughs politely at ordinary gravity."
+    },
+    {
+      "id": "w21-anvil",
+      "order": 21,
+      "role": "replay",
+      "burstId": "burst-01-clockwork",
+      "word": "ANVIL",
+      "hint": "Heavy iron block beloved by blacksmiths and cartoon coyotes.",
+      "revealNote": "Tiny iron workbench—clang, spark, and one perfect brass coil."
+    },
+    {
+      "id": "w22-lathe",
+      "order": 22,
+      "role": "replay",
+      "burstId": "burst-01-clockwork",
+      "word": "LATHE",
+      "hint": "Spinning turner's rig that shapes raw walnut into sleek balusters.",
+      "revealNote": "Whirring turner's tool—shaving crisp ribbons off walnut rods."
+    },
+    {
+      "id": "w23-rivet",
+      "order": 23,
+      "role": "replay",
+      "burstId": "burst-01-clockwork",
+      "word": "RIVET",
+      "hint": "Sturdy metal pin hammered flat to fasten hull plates tight.",
+      "revealNote": "Permanent copper pin holding every miniature airship seam shut."
+    },
+    {
+      "id": "w24-hinge",
+      "order": 24,
+      "role": "replay",
+      "burstId": "burst-01-clockwork",
+      "word": "HINGE",
+      "hint": "Pivoting hardware that doors—and fragile legal cases—turn on.",
+      "revealNote": "Squeak-free golden joint—never grease it near the Ringmaster!"
+    },
+    {
+      "id": "w25-bevel",
+      "order": 25,
+      "role": "replay",
+      "burstId": "burst-01-clockwork",
+      "word": "BEVEL",
+      "hint": "Slanted polished edge cut around crystal glass or brass.",
+      "revealNote": "Angled glass edge that catches afternoon sun like a prism."
+    },
+    {
+      "id": "w26-scone",
+      "order": 26,
+      "role": "replay",
+      "burstId": "burst-02-stage-pantry",
+      "word": "SCONE",
+      "hint": "Crumbly afternoon tea pastry sparking fierce cream-vs-jam debates.",
+      "revealNote": "Warm Gear Bakery favorite—debate jam-first at your own risk."
+    },
+    {
+      "id": "w27-plume",
+      "order": 27,
+      "role": "replay",
+      "burstId": "burst-02-stage-pantry",
+      "word": "PLUME",
+      "hint": "Showy curled feather perched atop a showman's top hat.",
+      "revealNote": "Fluffy hat crest—also the coral octopus's favorite tickler."
+    },
+    {
+      "id": "w28-cider",
+      "order": 28,
+      "role": "replay",
+      "burstId": "burst-02-stage-pantry",
+      "word": "CIDER",
+      "hint": "Pressed orchard brew served spiced in thimble-sized mugs.",
+      "revealNote": "Tart pressed apple cheer—best sipped beside the belltower."
+    },
+    {
+      "id": "w29-blimp",
+      "order": 29,
+      "role": "replay",
+      "burstId": "burst-02-stage-pantry",
+      "word": "BLIMP",
+      "hint": "Plump lighter-than-air cruiser drifting past the chandeliers.",
+      "revealNote": "Cousin to our Nautilus Airship—all helium, zero rigid ribs."
+    },
+    {
+      "id": "w30-fable",
+      "order": 30,
+      "role": "replay",
+      "burstId": "burst-02-stage-pantry",
+      "word": "FABLE",
+      "hint": "Aesop's specialty: concise allegories starring articulate beasts.",
+      "revealNote": "Tall moral tale—ours always star tiny clockwork heroes."
+    }
+  ],
+  "wordleReplayBursts": [
+    {
+      "id": "burst-01-clockwork",
+      "title": "Burst #1: Brass Foundry Bench",
+      "wordIds": ["w21-anvil", "w22-lathe", "w23-rivet", "w24-hinge", "w25-bevel"]
+    },
+    {
+      "id": "burst-02-stage-pantry",
+      "title": "Burst #2: Stage & Gear Bakery",
+      "wordIds": ["w26-scone", "w27-plume", "w28-cider", "w29-blimp", "w30-fable"]
+    }
+  ],
+  "hangmanReplayRounds": [
+    {
+      "id": "hm04-show",
+      "order": 4,
+      "category": "Vaudeville Spotlight",
+      "phrase": "STEAL THE SHOW",
+      "mobileWrapLines": [
+        "STEAL THE",
+        "SHOW"
+      ],
+      "hint": "Upstage the headliner and win the loudest applause of the night.",
+      "flavorNote": "Every supporting comic dreams of walking off with the curtain call."
+    },
+    {
+      "id": "hm05-sleeve",
+      "order": 5,
+      "category": "Stage Magic",
+      "phrase": "UP YOUR SLEEVE",
+      "mobileWrapLines": [
+        "UP YOUR",
+        "SLEEVE"
+      ],
+      "hint": "Where a sly illusionist hides one final surprise trick.",
+      "flavorNote": "Tailors sewed hidden silk pockets into cuffs back in the 1800s."
+    },
+    {
+      "id": "hm06-shark",
+      "order": 6,
+      "category": "Showbiz Spectacle",
+      "phrase": "JUMP THE SHARK",
+      "mobileWrapLines": [
+        "JUMP THE",
+        "SHARK"
+      ],
+      "hint": "Pull a stunt so wildly over-the-top that a hit show peaks for good.",
+      "flavorNote": "Born when Fonzie actually water-skied over a penned shark on TV."
+    },
+    {
+      "id": "hm07-horses",
+      "order": 7,
+      "category": "Curtain Control",
+      "phrase": "HOLD YOUR HORSES",
+      "mobileWrapLines": [
+        "HOLD YOUR",
+        "HORSES"
+      ],
+      "hint": "Slow down and wait a beat before charging straight onto stage.",
+      "flavorNote": "Started as literal advice for impatient nineteenth-century wagon drivers."
+    },
+    {
+      "id": "hm08-bullet",
+      "order": 8,
+      "category": "High-Stakes Dare",
+      "phrase": "BITE THE BULLET",
+      "mobileWrapLines": [
+        "BITE THE",
+        "BULLET"
+      ],
+      "hint": "Brace yourself and tackle a tough chore without flinching.",
+      "flavorNote": "Old battlefield folklore about clenching a soft lead musket ball."
+    },
+    {
+      "id": "hm09-ice",
+      "order": 9,
+      "category": "Trapdoor Peril",
+      "phrase": "SKATE ON THIN ICE",
+      "mobileWrapLines": [
+        "SKATE ON",
+        "THIN ICE"
+      ],
+      "hint": "Tiptoe dangerously close to a cold, sudden splash—just like our Ringmaster.",
+      "flavorNote": "Ralph Waldo Emerson popularized the phrase in an 1841 essay on prudence."
+    },
+    {
+      "id": "hm10-hat",
+      "order": 10,
+      "category": "Instant Encore",
+      "phrase": "AT THE DROP OF A HAT",
+      "mobileWrapLines": [
+        "AT THE DROP",
+        "OF A HAT"
+      ],
+      "hint": "Spring into action immediately—zero warning or rehearsal needed.",
+      "flavorNote": "Nineteenth-century race starters literally dropped a tilted hat as the signal."
+    },
+    {
+      "id": "hm11-handed",
+      "order": 11,
+      "category": "Detective Nab",
+      "phrase": "CAUGHT RED HANDED",
+      "mobileWrapLines": [
+        "CAUGHT RED",
+        "HANDED"
+      ],
+      "hint": "Busted right in the middle of mischief with clear proof on your fingers.",
+      "flavorNote": "First recorded in fifteenth-century Scotland—and Inspector Bramwell's worst fear."
+    }
+  ],
+  "bonusMiniCrosswords": [
+    {
+      "id": "p01b-mini-train-scale",
+      "type": "mini-crossword",
+      "shortTitle": "Bonus Mini #1",
+      "title": "Pocket-Press Bonus 5×5: Express Line",
+      "authorNote": "Ten crisp everyday words crossing TRAIN and SCALE—zero obscure fill.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##SIT",
+        "#ACRE",
+        "TRAIN",
+        "OILS#",
+        "ODE##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "SIT",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Hold a parliament seat—or stay put on command"
+          },
+          {
+            "number": 4,
+            "answer": "ACRE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Surveyor's 43,560-square-foot parcel—or Milne's famous wood"
+          },
+          {
+            "number": 5,
+            "answer": "TRAIN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Express on steel rails—or the trailing silk of a bridal gown"
+          },
+          {
+            "number": 6,
+            "answer": "OILS",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Rich gallery pigments—or drops keeping pocket gears humming"
+          },
+          {
+            "number": 7,
+            "answer": "ODE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Flowery lyric poem praising a Grecian urn or fine pastry"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "SCALE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Brass balance pan—or do-re-mi ascending up a piano"
+          },
+          {
+            "number": 2,
+            "answer": "IRIS",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Colored ring around your pupil—or a bearded garden bloom"
+          },
+          {
+            "number": 3,
+            "answer": "TEN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Flawless gymnast score—and our studio's target bar"
+          },
+          {
+            "number": 4,
+            "answer": "ARID",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Parched as Atacama—or an especially dry lecture"
+          },
+          {
+            "number": 5,
+            "answer": "TOO",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Excessively—as in \"___ clever by half\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01c-mini-lemon-comet",
+      "type": "mini-crossword",
+      "shortTitle": "Bonus Mini #2",
+      "title": "Pocket-Press Bonus 5×5: Zesty Sky",
+      "authorNote": "Bright everyday words crossing LEMON and COMET—crisp 90-second sprint.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##CUD",
+        "#MOPE",
+        "LEMON",
+        "OMEN#",
+        "BET##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "CUD",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "What a ruminating bovine chews over at leisure"
+          },
+          {
+            "number": 4,
+            "answer": "MOPE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Sulk around dramatically after losing a board game"
+          },
+          {
+            "number": 5,
+            "answer": "LEMON",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Tart yellow citrus—or a sputtering secondhand jalopy"
+          },
+          {
+            "number": 6,
+            "answer": "OMEN",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Portentous augury—black cat or sudden eclipse"
+          },
+          {
+            "number": 7,
+            "answer": "BET",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Stake at the felt table—or a confident \"you ___!\""
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "COMET",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Halley's punctual icy visitor trailing a glowing dust tail"
+          },
+          {
+            "number": 2,
+            "answer": "UPON",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Classic second word opening almost every fairy tale"
+          },
+          {
+            "number": 3,
+            "answer": "DEN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Fox's lair—or a quiet wood-paneled reading study"
+          },
+          {
+            "number": 4,
+            "answer": "MEME",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Captioned joke pic texted back and forth all week"
+          },
+          {
+            "number": 5,
+            "answer": "LOB",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "High arcing tennis shot sailing cleanly over the net"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01d-mini-clock-boost",
+      "type": "mini-crossword",
+      "shortTitle": "Bonus Mini #3",
+      "title": "Pocket-Press Bonus 5×5: Tick-Tock Rush",
+      "authorNote": "Ten everyday words crossing CLOCK and BOOST—brass-watch rhythm.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##BEE",
+        "#COAL",
+        "CLOCK",
+        "RUSH#",
+        "YET##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "BEE",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Pollinating hive worker—or a fierce spelling contest"
+          },
+          {
+            "number": 4,
+            "answer": "COAL",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Fossil seam mined in Newcastle—or December's sternest gift"
+          },
+          {
+            "number": 5,
+            "answer": "CLOCK",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Ticking tower dial keeping our two-inch city on time"
+          },
+          {
+            "number": 6,
+            "answer": "RUSH",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Mad morning dash inside the Grand Piano concert hall"
+          },
+          {
+            "number": 7,
+            "answer": "YET",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Nevertheless—or \"best is ___ to come\""
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "BOOST",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Quick leg-up over a tall brass gear or stone wall"
+          },
+          {
+            "number": 2,
+            "answer": "EACH",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Per person—how fair bakers divide the last warm tart"
+          },
+          {
+            "number": 3,
+            "answer": "ELK",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Antlered woodland giant bugling across mountain valleys"
+          },
+          {
+            "number": 4,
+            "answer": "CLUE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Sly detective breadcrumb that cracks a Murdle wide open"
+          },
+          {
+            "number": 5,
+            "answer": "CRY",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Town herald's proclamation—or a \"far ___\" from ordinary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01e-mini-press-crest",
+      "type": "mini-crossword",
+      "shortTitle": "Bonus Mini #4",
+      "title": "Pocket-Press Bonus 5×5: Royal Crest",
+      "authorNote": "Ten crisp everyday words crossing PRESS and CREST—zero obscure fill.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##COY",
+        "#TRUE",
+        "PRESS",
+        "EAST#",
+        "APT##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "COY",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Playfully shy—pretending you didn't swipe the last cookie"
+          },
+          {
+            "number": 4,
+            "answer": "TRUE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Aligned dead-on—like a calibrated plumb line or compass north"
+          },
+          {
+            "number": 5,
+            "answer": "PRESS",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Inky brass machine stamping every page of our folio"
+          },
+          {
+            "number": 6,
+            "answer": "EAST",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Direction of the Orient—and the horizon at dawn"
+          },
+          {
+            "number": 7,
+            "answer": "APT",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Cleverly fitting—like naming a fast greyhound \"Bolt\""
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "CREST",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Heraldic shield emblem—or the foaming top of a wave"
+          },
+          {
+            "number": 2,
+            "answer": "OUST",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Unseat a rival executive in a brisk boardroom coup"
+          },
+          {
+            "number": 3,
+            "answer": "YES",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Affirmative vote in Parliament—or Joyce's final word in Ulysses"
+          },
+          {
+            "number": 4,
+            "answer": "TRAP",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Crafty snare—or the door beneath our nervous Ringmaster"
+          },
+          {
+            "number": 5,
+            "answer": "PEA",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Tiny green sphere hiding under twenty royal mattresses"
+          }
+        ]
+      }
+    }
+  ],
+  "connectionsReplayBoards": [
+    {
+      "id": "conn02-watch-bench",
+      "type": "connections",
+      "shortTitle": "Watchmaker Sort",
+      "title": "Inside the Watchmaker's Bench",
+      "subtitle": "Sort 16 workshop tiles into four sharp sets—dodge the clockwork decoys.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "DIAL", "PEAL", "CLAMP", "FIRE",
+        "GONG", "SPRING", "FRAME", "AWL",
+        "CLOCK", "CLASP", "TOLL", "VISE",
+        "FILE", "PATCH", "GEAR", "CLANG"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Parts of a Pocket Watch",
+          "words": ["CLASP", "DIAL", "GEAR", "SPRING"],
+          "celebrationLine": "Ticking cleanly! Four genuine pocket-watch internals sorted."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Bell & Tower Sounds",
+          "words": ["CLANG", "GONG", "PEAL", "TOLL"],
+          "celebrationLine": "Loud and clear across the brass rooftops—four tower rings!"
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Tiny Workbench Tools",
+          "words": ["AWL", "CLAMP", "FILE", "VISE"],
+          "celebrationLine": "Bench swept neat! Every miniature clamp and file returned."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___WORK",
+          "words": ["CLOCK", "FIRE", "FRAME", "PATCH"],
+          "celebrationLine": "Runs like CLOCKWORK! All four hidden compounds cracked."
+        }
+      ],
+      "redHerrings": [
+        "CLOCK tempts players into Parts of a Pocket Watch, but belongs strictly in ___WORK (CLOCKWORK).",
+        "CLASP, CLAMP, VISE, and FRAME look like four gripping devices, splitting across three distinct categories."
+      ]
+    },
+    {
+      "id": "conn03-pocket-press",
+      "type": "connections",
+      "shortTitle": "Press-Room Sort",
+      "title": "Backstage at the Royal Pocket Press",
+      "subtitle": "Four sets of four hiding across type trays, magic props, and paper rolls.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "FONT", "WAND", "OUNCE", "WAX",
+        "RICE", "MARGIN", "CANE", "DASH",
+        "DROP", "GRAPH", "CAPE", "SERIF",
+        "TISSUE", "HEADER", "INCH", "MASK"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Printed-Page Typography Terms",
+          "words": ["FONT", "HEADER", "MARGIN", "SERIF"],
+          "celebrationLine": "Typeset to perfection—the Royal Press proofreader approves!"
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Vaudeville Stage Props",
+          "words": ["CANE", "CAPE", "MASK", "WAND"],
+          "celebrationLine": "Curtain up! All four backstage showman props accounted for."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Small Units of Measure",
+          "words": ["DASH", "DROP", "INCH", "OUNCE"],
+          "celebrationLine": "Measured to the millimeter—not a single drop spilled."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ PAPER",
+          "words": ["GRAPH", "RICE", "TISSUE", "WAX"],
+          "celebrationLine": "Fresh sheets off the press—all four ___ PAPER types nailed!"
+        }
+      ],
+      "redHerrings": [
+        "DASH tempts players into Printed-Page Typography Terms (em-dash), forcing them to spot SERIF and place DASH with Small Units of Measure.",
+        "GRAPH looks like a page layout element alongside FONT, HEADER, and MARGIN, but belongs strictly in ___ PAPER."
+      ]
+    }
+  ],
+  "murdleReplayCases": [
+    {
+      "id": "murdle02-missing-monocle",
+      "type": "murdle",
+      "shortTitle": "Murdle Case #02",
+      "title": "Case #02: The Vanished Brass Monocle",
+      "setupBlurb": "Right before the 3:00 chime, the Chief Architect's brass monocle vanished—leaving tiny silver pinch-marks and three suspects.",
+      "suspects": [
+        {
+          "id": "gideon",
+          "name": "Gideon Tick",
+          "role": "Head Bell-Ringer",
+          "quote": "Merely checking the clapper pitch—the watchmaker's lens stayed put!"
+        },
+        {
+          "id": "clara",
+          "name": "Clara Spindle",
+          "role": "Paper-Wing Tailor",
+          "quote": "Heights make my thimble wobble—keep me near the floor."
+        },
+        {
+          "id": "barnaby",
+          "name": "Chef Barnaby",
+          "role": "Gear Bakery Baker",
+          "quote": "Smell that soup? I never stepped past the canteen door."
+        }
+      ],
+      "items": [
+        { "id": "tweezers", "name": "Silver Tweezers" },
+        { "id": "spool", "name": "Crimson Thread Spool" },
+        { "id": "ladle", "name": "Brass Soup Ladle" }
+      ],
+      "locations": [
+        { "id": "belfry", "name": "Escapement Belfry" },
+        { "id": "atelier", "name": "Thimble Atelier" },
+        { "id": "canteen", "name": "Mainspring Canteen" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Silver Tweezers were spotted inside the Escapement Belfry—and Clara Spindle hates heights."
+        },
+        {
+          "index": 2,
+          "text": "Whoever stood inside the Mainspring Canteen was stirring with the Brass Soup Ladle."
+        },
+        {
+          "index": 3,
+          "text": "Chef Barnaby never left the Mainspring Canteen all afternoon."
+        }
+      ],
+      "finalQuestion": "Silver pinch-marks gleamed inside the Escapement Belfry. Who took the monocle, and with what tool?",
+      "solution": {
+        "culprit": "gideon",
+        "item": "tweezers",
+        "location": "belfry",
+        "assignments": {
+          "gideon": { "item": "tweezers", "location": "belfry" },
+          "clara": { "item": "spool", "location": "atelier" },
+          "barnaby": { "item": "ladle", "location": "canteen" }
+        }
+      },
+      "revealNote": "Caught on the chimes! Gideon borrowed it to inspect a loose gear.",
+      "verification": {
+        "solutionCount": 1,
+        "minimalClueDropCounts": [4, 2, 4]
+      }
+    },
+    {
+      "id": "murdle03-stolen-tart",
+      "type": "murdle",
+      "shortTitle": "Murdle Case #03",
+      "title": "Case #03: The Missing Apricot Tart",
+      "setupBlurb": "Fresh off the Gear Bakery rack, the prize apricot tart vanished—leaving golden crumbs and three suspiciously cheerful alibis.",
+      "suspects": [
+        {
+          "id": "otto",
+          "name": "Otto Cog",
+          "role": "Tramway Conductor",
+          "quote": "Check my dusty tram boots—zero velvet lint on these soles."
+        },
+        {
+          "id": "margo",
+          "name": "Margo Quirk",
+          "role": "Press-Room Typesetter",
+          "quote": "Apricot glaze on my cuffs? Pure editorial sunset ink, darling!"
+        },
+        {
+          "id": "felix",
+          "name": "Felix Plume",
+          "role": "Stage Illusionist",
+          "quote": "Ask the commuters—I practiced card fans by the pendulum all noon."
+        }
+      ],
+      "items": [
+        { "id": "punch", "name": "Brass Ticket Punch" },
+        { "id": "inkpot", "name": "Emerald Inkpot" },
+        { "id": "kerchief", "name": "Silk Kerchief" }
+      ],
+      "locations": [
+        { "id": "platform", "name": "Pendulum Platform" },
+        { "id": "pressroom", "name": "Pocket Pressroom" },
+        { "id": "greenroom", "name": "Velvet Greenroom" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Brass Ticket Punch sat in the Velvet Greenroom—far from Otto Cog's dusty boots."
+        },
+        {
+          "index": 2,
+          "text": "Whoever waited on the Pendulum Platform was gripping the Emerald Inkpot."
+        },
+        {
+          "index": 3,
+          "text": "Felix Plume spent all noon rehearsing card tricks on the Pendulum Platform."
+        }
+      ],
+      "finalQuestion": "Sticky apricot glaze marked the Velvet Greenroom. Who swiped the tart, and what did they carry?",
+      "solution": {
+        "culprit": "margo",
+        "item": "punch",
+        "location": "greenroom",
+        "assignments": {
+          "otto": { "item": "kerchief", "location": "pressroom" },
+          "margo": { "item": "punch", "location": "greenroom" },
+          "felix": { "item": "inkpot", "location": "platform" }
+        }
+      },
+      "revealNote": "Glaze on the punch! Margo snuck the tart backstage before Act Two.",
+      "verification": {
+        "solutionCount": 1,
+        "minimalClueDropCounts": [4, 2, 4]
+      }
+    }
+  ],
+  "rebusReplayPuzzles": [
+    {
+      "id": "rb06-second-hand",
+      "order": 6,
+      "layoutCue": "HIGHLIGHT_ORDINAL: Two identical bold serif words 'HAND' side-by-side—first 'HAND' muted light parchment-gray, second 'HAND' boldly stamped in Ruby Escapement (#C23B2B) with a clean brass pointer tick above it",
+      "displaySpec": {
+        "primitive": "ORDINAL_HIGHLIGHT",
+        "items": ["HAND", "HAND"],
+        "highlightedIndex": 1,
+        "mutedHex": "#9A9182",
+        "accentHex": "#C23B2B"
+      },
+      "acceptedAnswers": ["SECOND HAND", "SECONDHAND", "THE SECOND HAND"],
+      "hint": "Sweeps sixty ticks a minute—or fills an estate-sale showroom.",
+      "lateralNudge": "Count which of the two identical words is highlighted in ruby!",
+      "revealNote": "Literally the second 'HAND'—ticking on watches and thrift racks!"
+    },
+    {
+      "id": "rb07-between-us",
+      "order": 7,
+      "layoutCue": "NESTED: Bold Press Charcoal 'U' and 'S' bracketing Ruby Escapement 'JUST' tucked cleanly in the middle (U [JUST] S)",
+      "displaySpec": {
+        "primitive": "NESTED_WORD",
+        "outerLeft": "U",
+        "inner": "JUST",
+        "outerRight": "S",
+        "outerHex": "#1C1B19",
+        "innerHex": "#C23B2B"
+      },
+      "acceptedAnswers": ["JUST BETWEEN US", "STRICTLY BETWEEN US"],
+      "hint": "Off-the-record confidence shared strictly under Chatham House rules.",
+      "lateralNudge": "Say the middle word, then notice which two letters bracket it!",
+      "revealNote": "U + S = US, with JUST tucked right in the middle—mum's the word!"
+    }
+  ],
+  "nonogramReplayBoards": [
+    {
+      "id": "nono02-loupe",
+      "type": "nonogram",
+      "shortTitle": "Brass Loupe",
+      "title": "The Brass Magnifying Glass",
+      "subtitle": "Decode the run numbers to ink the Detective's gleaming watchmaker loupe.",
+      "revealTitle": "Brass Magnifying Glass",
+      "flavorNote": "Spot that crisp glass glint inside the lens—ready to hunt tiny clues!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 0, 0, 1, 1, 0, 0],
+        [1, 0, 1, 0, 0, 1, 0, 0],
+        [1, 0, 0, 0, 0, 1, 0, 0],
+        [1, 1, 0, 0, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 0, 0, 0, 1, 1, 1],
+        [0, 0, 0, 0, 0, 0, 1, 1]
+      ],
+      "rowClues": [[4], [2, 2], [1, 1, 1], [1, 1], [2, 2], [6], [3], [2]],
+      "colClues": [[4], [2, 2], [1, 1, 1], [1, 1], [2, 2], [6], [3], [2]],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 5,
+        "filledCells": 28
+      }
+    },
+    {
+      "id": "nono03-tophat",
+      "type": "nonogram",
+      "shortTitle": "Showman Hat",
+      "title": "The Ringmaster's Top Hat",
+      "subtitle": "Ink the crisp stovepipe silhouette—complete with silk ribbon band!",
+      "revealTitle": "Ringmaster's Top Hat",
+      "flavorNote": "Dry, brushed, and miraculously free of coral-octopus splash marks!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 0, 0, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 0]
+      ],
+      "rowClues": [[6], [4], [4], [4], [1, 1], [4], [8], [6]],
+      "colClues": [[1], [1, 2], [8], [4, 3], [4, 3], [8], [1, 2], [1]],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 3,
+        "filledCells": 38
+      }
+    }
+  ],
+  "wordSearchReplayBoards": [
+    {
+      "id": "ws02-vaudeville",
+      "type": "word-search",
+      "shortTitle": "Stage Props",
+      "title": "Backstage Vaudeville Props",
+      "editorialIntro": "Eight gleaming stage props tucked behind the Ringmaster's velvet wing.",
+      "revealToast": "Backstage trunk packed! Curtain rises in five brass ticks.",
+      "recommendedGridSize": 9,
+      "words": ["CURTAIN", "MONOCLE", "TRAPEZE", "FEATHER", "TICKET", "BOWTIE", "TOPHAT", "STAGE"],
+      "grid": [
+        "RCTBOWTIE",
+        "EMUEGATSE",
+        "HDTRAPEZE",
+        "TLAITDODL",
+        "AMHLCAPEC",
+        "EYPLSKIYO",
+        "FTOONBENN",
+        "OOTTIGCTO",
+        "BVVDEMPIM"
+      ],
+      "placements": [
+        { "word": "CURTAIN", "start": [0, 1], "end": [6, 7] },
+        { "word": "MONOCLE", "start": [8, 8], "end": [2, 8] },
+        { "word": "TRAPEZE", "start": [2, 2], "end": [2, 8] },
+        { "word": "FEATHER", "start": [6, 0], "end": [0, 0] },
+        { "word": "TICKET", "start": [2, 2], "end": [7, 7] },
+        { "word": "BOWTIE", "start": [0, 3], "end": [0, 8] },
+        { "word": "TOPHAT", "start": [7, 2], "end": [2, 2] },
+        { "word": "STAGE", "start": [1, 7], "end": [1, 3] }
+      ]
+    },
+    {
+      "id": "ws03-stained-glass",
+      "type": "word-search",
+      "shortTitle": "Studio Bench",
+      "title": "Stained-Glass Studio Bench",
+      "editorialIntro": "Eight artist studio essentials scattered beside the Tiffany workbench.",
+      "revealToast": "Artist tray spotless! Every brush, crayon, and smudger accounted for.",
+      "recommendedGridSize": 9,
+      "words": ["GOUACHE", "PALETTE", "SMUDGER", "CRAYON", "PENCIL", "TIFFANY", "MULLION", "GLASS"],
+      "grid": [
+        "PENCILFTS",
+        "ETTELAPMY",
+        "HMBISFURO",
+        "CUOPFDCVA",
+        "ALTSGFRTT",
+        "ULBEGLASS",
+        "OIRHPPYNS",
+        "GOGLEWOFY",
+        "BNCTKKNRA"
+      ],
+      "placements": [
+        { "word": "GOUACHE", "start": [7, 0], "end": [1, 0] },
+        { "word": "PALETTE", "start": [1, 6], "end": [1, 0] },
+        { "word": "SMUDGER", "start": [0, 8], "end": [6, 2] },
+        { "word": "CRAYON", "start": [3, 6], "end": [8, 6] },
+        { "word": "PENCIL", "start": [0, 0], "end": [0, 5] },
+        { "word": "TIFFANY", "start": [1, 2], "end": [7, 8] },
+        { "word": "MULLION", "start": [2, 1], "end": [8, 1] },
+        { "word": "GLASS", "start": [5, 4], "end": [5, 8] }
+      ]
+    }
+  ],
+  "bonusClassicCrosswords": [
+    {
+      "id": "p11b-classic-encores",
+      "type": "classic-crossword",
+      "shortTitle": "Encore 7x7",
+      "title": "Royal Press Bonus 7×7: Standing Encores",
+      "authorNote": "180° symmetrical 7×7 anchored by ENCORES—fourteen crisp everyday words.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "HUE####",
+        "ODDS###",
+        "POINT##",
+        "ENCORES",
+        "##TROUT",
+        "###TORE",
+        "####POW"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "HUE",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Distinct jewel shade on our Studio artist palette"
+          },
+          {
+            "number": 4,
+            "answer": "ODDS",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Bookmaker's quoted probability—or things forever \"at ___\""
+          },
+          {
+            "number": 6,
+            "answer": "POINT",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Sharp tip of a colored pencil—or a compass heading"
+          },
+          {
+            "number": 8,
+            "answer": "ENCORES",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Bonus curtain calls demanded by a cheering crowd"
+          },
+          {
+            "number": 11,
+            "answer": "TROUT",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Speckled mountain-stream swimmer prized by anglers"
+          },
+          {
+            "number": 12,
+            "answer": "TORE",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Shredded an unpaid bill—or sped furiously down the lane"
+          },
+          {
+            "number": 13,
+            "answer": "POW",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Lichtenstein pop-art exclamation bursting off the canvas"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "HOPE",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Bright optimism keeping our Ringmaster smiling on Bolt Five"
+          },
+          {
+            "number": 2,
+            "answer": "UDON",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Thick, chewy Japanese wheat noodle in savory broth"
+          },
+          {
+            "number": 3,
+            "answer": "EDICT",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Official royal decree proclaimed from the brass belltower"
+          },
+          {
+            "number": 5,
+            "answer": "SNORT",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Involuntary derisive chuckle over an absurd alibi"
+          },
+          {
+            "number": 7,
+            "answer": "TROOP",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Marching company of scouts—or lively stage performers"
+          },
+          {
+            "number": 9,
+            "answer": "EURO",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Continental currency printed with famous bridges and arches"
+          },
+          {
+            "number": 10,
+            "answer": "STEW",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Simmered bistro ragout—or fret quietly over a bad hand"
+          }
+        ]
+      }
+    }
+  ]
+}

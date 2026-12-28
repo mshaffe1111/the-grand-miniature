@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "galleryTitle": "Watchmaker's Collector Stamps",
+  "gallerySubtitle": "Earn brass-embossed folio seals through sharp deduction, spotless saves, and framed studio art.",
+  "designContract": {
+    "totalStamps": 12,
+    "maxTitleChars": 24,
+    "maxCriteriaChars": 42,
+    "maxRibbonQuipChars": 56,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "presentation": "Engraved circular brass wax-and-ink seals paired with narrow cloth ribbons—zero bubbly trophy badges or boxy SaaS cards."
+  },
+  "stamps": [
+    {
+      "id": "award-01-first-stamp",
+      "order": 1,
+      "title": "First Page Stamped",
+      "criteria": "Complete any puzzle in Issue No. 1",
+      "ribbonQuip": "Fresh ink on cotton rag—your pocket folio awakens!",
+      "motif": "Engraved brass wax-seal stamp pressing an open pocket folio",
+      "accentHex": "#8F5E1E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-02-zero-hint",
+      "order": 2,
+      "title": "Zero-Hint Watchmaker",
+      "criteria": "Solve three puzzles without using a hint",
+      "ribbonQuip": "Pure deductive brass—not a single peek needed!",
+      "motif": "Crowned brass escapement wheel crossed by twin precision calipers",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-03-glass-artisan",
+      "order": 3,
+      "title": "Stained-Glass Artisan",
+      "criteria": "Frame a hand-colored Studio canvas",
+      "ribbonQuip": "Sunlit gouache sealed cleanly for the skylight hall.",
+      "motif": "Mini Gothic pointed-arch window framed with a fine artist brush",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-04-piano-eagle",
+      "order": 4,
+      "title": "Grand Piano Eagle Eye",
+      "criteria": "Spot all 10 Grand Piano absurdities",
+      "ribbonQuip": "Caught the tuxedo penguins before the overture!",
+      "motif": "Watchmaker's magnifying loupe framing curved grand piano strings",
+      "accentHex": "#C23B2B",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-05-octopus-dodger",
+      "order": 5,
+      "title": "Octopus Dodger",
+      "criteria": "Save the Ringmaster with 0 bolts popped",
+      "ribbonQuip": "All six brass bolts held—the coral octopus pouts!",
+      "motif": "Jaunty brass-trimmed top hat perched above six locked hex bolts",
+      "accentHex": "#C23B2B",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-06-vault-cracker",
+      "order": 6,
+      "title": "CHIME Vault Cracker",
+      "criteria": "Unlock the Back-Cover Watchmaker's Vault",
+      "ribbonQuip": "Twelve-fifteen rings proud across the brass towers!",
+      "motif": "Five interlocking Roman-numeral seals ringing a golden belltower",
+      "accentHex": "#F0B841",
+      "textOnAccentHex": "#1C1B19"
+    },
+    {
+      "id": "award-07-full-issue",
+      "order": 7,
+      "title": "Full Issue Collector",
+      "criteria": "Stamp every page in Issue No. 1",
+      "ribbonQuip": "Every gear, wing, and cipher in the watch cleared!",
+      "motif": "Laurel-wreathed open brass pocket watch displaying 12:15 sharp",
+      "accentHex": "#F0B841",
+      "textOnAccentHex": "#1C1B19"
+    },
+    {
+      "id": "award-08-blender-virtuoso",
+      "order": 8,
+      "title": "Blender Virtuoso",
+      "criteria": "Blend art with Smudger or Blender Marker",
+      "ribbonQuip": "Silky jewel gradients worthy of a gallery plinth.",
+      "motif": "Crossed paper tortillon stump and wet-tip blender over a prism",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-09-midnight-streak",
+      "order": 9,
+      "title": "Midnight Chime Streak",
+      "criteria": "Solve five puzzles in one sitting",
+      "ribbonQuip": "Steady escapement rhythm—five crisp stamps in a row!",
+      "motif": "Crescent moon cradling five gleaming pendulum clock weights",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-10-replay-enthusiast",
+      "order": 10,
+      "title": "Replay Enthusiast",
+      "criteria": "Clear five bonus puzzles from the bank",
+      "ribbonQuip": "Back for encores—the Royal Press loves a regular!",
+      "motif": "Double-winding brass pocket key encircled by letterpress stars",
+      "accentHex": "#E8833A",
+      "textOnAccentHex": "#1C1B19"
+    },
+    {
+      "id": "award-11-murdle-inspector",
+      "order": 11,
+      "title": "Murdle Chief Inspector",
+      "criteria": "Crack all three Pocket-Watch Murdle cases",
+      "ribbonQuip": "Not a single brass-oil alibi slipped past your loupe!",
+      "motif": "Monocled detective crest flanked by a brass wrench and inkpot",
+      "accentHex": "#266541",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-12-connections-master",
+      "order": 12,
+      "title": "Connections Grandmaster",
+      "criteria": "Clear a Connections board with 0 mistakes",
+      "ribbonQuip": "Saw straight past every sneaky decoy on try one!",
+      "motif": "Four interlocked jewel letterpress blocks in symmetrical diamond",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9"
+    }
+  ]
+}

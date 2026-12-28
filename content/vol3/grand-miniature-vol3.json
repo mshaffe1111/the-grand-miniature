@@ -1,0 +1,832 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 3,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issue": {
+    "title": "THE GRAND MINIATURE",
+    "issueNumber": 3,
+    "issueLabel": "ISSUE NO. 3",
+    "subtitle": "The Brass Gramophone Conservatory",
+    "editionLabel": "Pocket Almanac • Vol. 3",
+    "coverTagline": "Spinning vinyl gardens, clattering typewriter newsrooms, and crisp puzzles off the Royal Pocket Press.",
+    "tocTitle": "Inside Issue No. 3",
+    "completionStamp": "ENCORE",
+    "coverArt": {
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "titleContrastOption": "Option A — Luminous warm ivory upper 28% sky (#F6EFE0) behind frameless Press Charcoal (#1C1B19) Fraunces title (>11:1 WCAG-AAA) + subtle Burnished Brass (#8F5E1E) and Ruby Escapement (#C23B2B) hairline rule.",
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical museum-grade storybook painting (Studio Ghibli luminous sunlit wonder meets James Gurney architectural detail) depicting a colossal gleaming antique Morning-Glory Brass Horn Gramophone propped proudly on a polished walnut credenza in the lower 72% of the frame, with a bustling, joyful miniature Glasshouse Botanical Conservatory and Jazz Pavilion bursting straight out of its sweeping golden horn and spinning black vinyl turntable. Explosive kinetic motion everywhere: right on the spinning vinyl plaza, two grinning two-inch-tall jazz trumpeters in emerald tailcoats ride a gliding brass phonograph needle-cart leaning into a dramatic turn; clinging to the curving golden acoustic ribs of the giant brass horn, giggling tiny botanists swing on flowering vine zip-lines tossing glowing saffron orchid blooms across a tiny stained-glass dome; perched atop the wooden hand-crank, a cheeky gleaming copper wind-up frog leaps mid-air chasing a soaring paper treble-clef kite. Warm volumetric golden sunbeams, crisp fine Press Charcoal architectural ink outlines paired cleanly with rich luminous painterly gouache, jewel-toned blossoms and brass reflections. STRICT COMPOSITION RULE: Keep the entire upper 28% open in clean luminous warm ivory sky (#F6EFE0) with zero dark clutter so Press Charcoal Fraunces typography achieves >11:1 contrast. STRICT RULES: ZERO text, ZERO record labels, ZERO letters, ZERO speech bubbles, ZERO sleeping cats, ZERO borders or boxes.",
+      "negativePrompt": "text, words, letters, record labels, signs, numerals, speech bubbles, sleeping cat, coffee mug, flat vector clip-art, muddy watercolor blotches, glossy 3D plastic render, busy cluttered top sky, watermark"
+    }
+  },
+  "pages": [
+    {
+      "id": "v3-p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Mini Crossword",
+      "title": "Conservatory 5×5 Warm-Up",
+      "authorNote": "Five brisk rows built around a musical center—tune up your thumb pencil.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##SPA",
+        "#STAG",
+        "PIANO",
+        "EDGE#",
+        "TEE##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "SPA",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Mineral-spring retreat—or a Belgian Grand Prix circuit"
+          },
+          {
+            "number": 4,
+            "answer": "STAG",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Antlered monarch of the glen, or attending a gala solo"
+          },
+          {
+            "number": 5,
+            "answer": "PIANO",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Softly on sheet music, or Issue One's 88-key opera hall"
+          },
+          {
+            "number": 6,
+            "answer": "EDGE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Hair's-breadth advantage, or the bevel of a chisel"
+          },
+          {
+            "number": 7,
+            "answer": "TEE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Plumber's three-way joint, or a fairway peg"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "STAGE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Phase of a rocket launch, or boards beneath the footlights"
+          },
+          {
+            "number": 2,
+            "answer": "PANE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Single leaded diamond inside a conservatory skylight"
+          },
+          {
+            "number": 3,
+            "answer": "AGO",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Back from the present, as in \"four score and seven years ___\""
+          },
+          {
+            "number": 4,
+            "answer": "SIDE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "B-track on vintage vinyl, or a brisk steakhouse accompaniment"
+          },
+          {
+            "number": 5,
+            "answer": "PET",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Favorite peeve, or a terrier claiming the leather ottoman"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v3-p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Typewriter Hall",
+      "title": "Deadline Panic Inside the Vintage Typewriter",
+      "subtitle": "Zoom inside the Pocket-Press newsroom and flag all 8 print gags.",
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical cutaway storybook painting (Studio Ghibli luminous golden daylight meets Sergio Aragones kinetic slapstick comedy) looking inside a colossal gleaming emerald-enamel and chrome 1920s Mechanical Typewriter transformed into the Tiny Citizens' frantic Royal Pocket-Press Newsroom and Ink-Bridge Terminal. Lively two-inch-tall reporters in green visors, inked aprons, and crimson waistcoats dash across gleaming steel key-bridges amid warm sunlit dust motes, rich painterly depth, crisp Press Charcoal fine ink outlines, zero flat clip-art, zero speech bubbles, zero blotches. STRICT RULE: ZERO English text, ZERO letters on typewriter keys (draw clean simple brass geometric dots on round glass keys instead!), ZERO printed words on paper, ZERO numerals anywhere. Place these exact 8 unmistakable high-contrast comedic oddities in 8 cleanly separated octants: (1) Top-Left rolling straight out of the chrome paper platen roller: a giant crimson-and-white checkered picnic tablecloth with two tiny white ceramic plates sliding dramatically down it; (2) Top-Center swinging joyfully like a trapeze acrobat from the taut blue-and-red overhead ink ribbon: a plump tuxedoed penguin wearing gleaming brass aviator goggles; (3) Top-Right bolted onto the brass margin-bell bracket being struck by a tiny silver hammer: a bright sunshine-yellow glazed rubber duck instead of a brass bell; (4) Mid-Left popping upward among the fanned steel type-bars: one raised metal striker arm holding a tiny smoking barbecue fork spearing a plump toasted marshmallow; (5) Center mounted sideways as the spinning left ribbon spool while a wide-eyed press worker leans back turning it: a colossal bright-lime-green-and-pink slice of fresh watermelon; (6) Mid-Right perched excitedly atop the rising steel shift-key lever like a rodeo cowboy: a tiny dapper reporter riding a giant glossy bright-red cherry gripping its green stem as handlebars; (7) Bottom-Left standing right in the middle of the gleaming round chrome keyboard deck while two startled typists vault past: a bright turquoise ceramic garden gnome tipping its pointed cap; (8) Bottom-Right jammed straight onto the curved metal carriage-return crank handle: a giant golden waffle cone piled high with three pastel scoops of ice cream.",
+      "negativePrompt": "text, words, letters, keyboard letters, QWERTY letters, newspaper headlines, signs, numbers, speech bubbles, static boring poses, flat vector clip-art, muddy blotches, glossy 3D plastic render, watermark",
+      "absurdities": [
+        {
+          "id": "tw-tablecloth",
+          "index": 1,
+          "zone": "top-left",
+          "shortLabel": "Picnic Tablecloth Feed",
+          "visualSpec": "Crimson-and-white checkered picnic tablecloth rolling straight out of the typewriter platen roller with two ceramic plates sliding down.",
+          "revealCaption": "Paper jam? Worse—someone fed in the gingham picnic cloth."
+        },
+        {
+          "id": "tw-penguin",
+          "index": 2,
+          "zone": "top-center",
+          "shortLabel": "Trapeze Penguin",
+          "visualSpec": "Plump tuxedoed penguin in brass aviator goggles swinging dramatically from the stretched cobalt-and-ruby overhead ink ribbon.",
+          "revealCaption": "Our Antarctic correspondent insists on arriving by ribbon."
+        },
+        {
+          "id": "tw-duck",
+          "index": 3,
+          "zone": "top-right",
+          "shortLabel": "Rubber Duck Bell",
+          "visualSpec": "Bright sunshine-yellow rubber duck bolted onto the margin-bell bracket getting tapped by a tiny brass striker hammer.",
+          "revealCaption": "Margins now end with a bath-toy squeak—editors are tense."
+        },
+        {
+          "id": "tw-marshmallow",
+          "index": 4,
+          "zone": "mid-left",
+          "shortLabel": "Marshmallow Type-Bar",
+          "visualSpec": "Raised steel striker bar carrying a tiny smoking barbecue fork skewering a plump toasted marshmallow.",
+          "revealCaption": "Hot off the press—and sticky before paragraph two dries."
+        },
+        {
+          "id": "tw-watermelon",
+          "index": 5,
+          "zone": "center",
+          "shortLabel": "Watermelon Ribbon Spool",
+          "visualSpec": "Giant bright-lime-and-pink watermelon slice mounted sideways as the spinning ink-ribbon spool cranked by a straining worker.",
+          "revealCaption": "Leaves the morning edition faintly pink and full of seeds."
+        },
+        {
+          "id": "tw-cherry",
+          "index": 6,
+          "zone": "mid-right",
+          "shortLabel": "Cherry Rodeo",
+          "visualSpec": "Tiny dapper reporter riding a giant glossy red cherry perched atop the rising steel shift lever, clutching its green stem.",
+          "revealCaption": "Shift-key rodeo: capital letters now require stirrups."
+        },
+        {
+          "id": "tw-gnome",
+          "index": 7,
+          "zone": "bottom-left",
+          "shortLabel": "Keyboard Garden Gnome",
+          "visualSpec": "Bright turquoise ceramic garden gnome standing proudly amid the round chrome typewriter keys while startled typists leap past.",
+          "revealCaption": "Refusing to clear the home row without his own byline."
+        },
+        {
+          "id": "tw-icecream",
+          "index": 8,
+          "zone": "bottom-right",
+          "shortLabel": "Waffle-Cone Crank",
+          "visualSpec": "Oversized golden waffle cone stacked with three pastel ice-cream scoops jammed straight onto the carriage-return lever.",
+          "revealCaption": "Carriage return runs cold—file your copy before it melts."
+        }
+      ]
+    },
+    {
+      "id": "v3-p03-dot-to-dot-dragonfly",
+      "pageNumber": 3,
+      "type": "dot-to-dot-coloring",
+      "shortTitle": "Glass Dragonfly",
+      "title": "The Clockwork Glass Dragonfly",
+      "subtitle": "Trace 36 brass pins, then color four glass wings freehand or by number.",
+      "revealTitle": "Ink Complete: Clockwork Glass Dragonfly",
+      "unlockCta": "Paint Your Stained Glass",
+      "coloringModeHint": "Switch anytime between Free Color tools and By Number ink.",
+      "dotCountTarget": 36,
+      "dotMinDistance": 0.028,
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "nanoBananaLineArtPrompt": "Ultra-HD 3:4 vertical pure monochrome Press Charcoal (#1C1B19) Art-Nouveau Tiffany stained-glass and clockwork ink line art on clean warm cotton-rag paper (#F7F3E9). Subject: a magnificent symmetrical mechanical Clockwork Glass Dragonfly soaring dramatically upward across stylized botanical leaf swirls, with four sweeping arched Tiffany stained-glass wings, faceted jewel compound eyes, smooth teardrop antennae, and a segmented jeweled tail tapering cleanly toward the base. STRICT ANTI-SLIVER RULES: Use bold uniform >= 6px Press Charcoal Tiffany leadlines dividing the four wings and tail into 34 to 44 large cleanly closed colorable panes; draw SMOOTH TEARDROP ANTENNAE (zero fine bristles!); render tiny interior gear teeth strictly as SOLID-BLACK (#1C1B19) silhouette ornaments so zero microscopic flood-fill slivers form; keep 10% clear breathing margin all around so zero wingtips clip. ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill, ZERO text or numbers.",
+      "negativePrompt": "color, gray shading, cross-hatching, stippling, feathery antenna barbs, thin hairline strokes, tiny gear-tooth slivers, muddy blotches, broken contours, clipped wingtips, 3D render, text, numbers, watermark",
+      "palette": [
+        { "index": 1, "name": "Sunburst Gold", "hex": "#F0B841", "textOnSwatch": "#1C1B19", "useHint": "Wing sunburst panes & gleaming brass joints" },
+        { "index": 2, "name": "Ruby Escapement", "hex": "#C23B2B", "textOnSwatch": "#F7F3E9", "useHint": "Jewel compound eyes & tail-ring accents" },
+        { "index": 3, "name": "Peacock Teal", "hex": "#1B6B6E", "textOnSwatch": "#F7F3E9", "useHint": "Upper arched Tiffany stained-glass wing tips" },
+        { "index": 4, "name": "Sapphire Night", "hex": "#1D4E89", "textOnSwatch": "#F7F3E9", "useHint": "Deep iridescent tail segments & lower wings" },
+        { "index": 5, "name": "Emerald Wing", "hex": "#266541", "textOnSwatch": "#F7F3E9", "useHint": "Conservatory leaf swirls & inner wing panes" },
+        { "index": 6, "name": "Apricot Lantern", "hex": "#E8833A", "textOnSwatch": "#1C1B19", "useHint": "Warm glass highlights & teardrop antenna tips" },
+        { "index": 7, "name": "Royal Amethyst", "hex": "#653C78", "textOnSwatch": "#F7F3E9", "useHint": "Faceted jewel diamonds along the wing spine" },
+        { "index": 8, "name": "Burnished Brass", "hex": "#8F5E1E", "textOnSwatch": "#F7F3E9", "useHint": "Clockwork thorax casing & wing-hinge collars" }
+      ]
+    },
+    {
+      "id": "v3-p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "8x8 Nonogram",
+      "title": "The Brass Gramophone",
+      "subtitle": "Follow the row and column counts to ink the Conservatory's brass horn.",
+      "revealTitle": "Brass Gramophone",
+      "flavorNote": "Drop the needle—the whole conservatory swings on 78 RPM.",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 1, 1, 1, 0, 0, 0],
+        [0, 1, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 0, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 0, 0, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 0]
+      ],
+      "rowClues": [
+        [3],
+        [5],
+        [6],
+        [5],
+        [2],
+        [7],
+        [8],
+        [6]
+      ],
+      "colClues": [
+        [2],
+        [2, 3],
+        [3, 3],
+        [4, 3],
+        [4, 3],
+        [3, 3],
+        [6],
+        [2, 1]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "filledCells": 42
+      }
+    },
+    {
+      "id": "v3-p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Wordle",
+      "title": "Conservatory Five-Letter Press",
+      "subtitle": "Six tries to stamp the five-letter word—Emerald for exact spot, Sunburst Gold for misplaced.",
+      "maxGuesses": 6,
+      "wordLength": 5,
+      "targets": [
+        {
+          "id": "v3w01-tempo",
+          "order": 1,
+          "role": "starter",
+          "word": "TEMPO",
+          "revealNote": "Symphonic pacing—or how fast you walk when the last tram rings."
+        },
+        {
+          "id": "v3w02-flute",
+          "order": 2,
+          "role": "replay",
+          "word": "FLUTE",
+          "revealNote": "Silver woodwind—or the tall stemware built for dry champagne."
+        },
+        {
+          "id": "v3w03-orbit",
+          "order": 3,
+          "role": "replay",
+          "word": "ORBIT",
+          "revealNote": "Gravitational loop—or how moths treat any unshaded desk lamp."
+        },
+        {
+          "id": "v3w04-chime",
+          "order": 4,
+          "role": "replay",
+          "word": "CHIME",
+          "revealNote": "Clear horological ring echoing straight from Issue One's Vault."
+        },
+        {
+          "id": "v3w05-plaza",
+          "order": 5,
+          "role": "replay",
+          "word": "PLAZA",
+          "revealNote": "Sunlit civic square built for brass quartets and bold pigeons."
+        }
+      ]
+    },
+    {
+      "id": "v3-p06-connections",
+      "pageNumber": 6,
+      "type": "connections",
+      "shortTitle": "Connections",
+      "title": "Conservatory Four-Way Sort",
+      "subtitle": "Sort 16 letterpress tiles into four hidden sets—watch closely where DASH and DART truly belong.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "DASH", "KEY", "SOLE", "BOLT",
+        "COMMA", "BILL", "DART", "HEEL",
+        "HYPHEN", "CARD", "ZIP", "TONGUE",
+        "SPRINT", "STORY", "COLON", "LACE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "difficulty": "easy",
+          "colorKey": "yellow",
+          "swatchHex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "title": "Move at Full Tilt",
+          "words": ["BOLT", "DART", "SPRINT", "ZIP"],
+          "explanation": "Four brisk verbs for clearing out—DASH belongs down in Punctuation."
+        },
+        {
+          "tier": 2,
+          "difficulty": "tricky",
+          "colorKey": "green",
+          "swatchHex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Punctuation Marks",
+          "words": ["COLON", "COMMA", "DASH", "HYPHEN"],
+          "explanation": "The Royal Pocket Press typesetters' favorite pausing and joining marks."
+        },
+        {
+          "tier": 3,
+          "difficulty": "clever",
+          "colorKey": "blue",
+          "swatchHex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Parts of a Shoe",
+          "words": ["HEEL", "LACE", "SOLE", "TONGUE"],
+          "explanation": "Parts holding a well-cobbled oxford together from tread to knot."
+        },
+        {
+          "tier": 4,
+          "difficulty": "spicy",
+          "colorKey": "purple",
+          "swatchHex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "title": "___ BOARD",
+          "words": ["BILL", "CARD", "KEY", "STORY"],
+          "explanation": "Billboard, cardboard, keyboard, and storyboard—with DART and DASH trying to crash the set."
+        }
+      ],
+      "redHerrings": [
+        "DASH tempts players as a 5th Quick-Motion verb AND as 'dashboard', while belonging strictly to Punctuation.",
+        "DART tempts players as 'dartboard', while belonging uniquely to Quick-Motion verbs."
+      ]
+    },
+    {
+      "id": "v3-p07-murdle",
+      "pageNumber": 7,
+      "type": "murdle",
+      "shortTitle": "Mini Murdle",
+      "title": "Case #02: The Sabotaged Vinyl Record",
+      "setupBlurb": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl went missing—leaving three orchid petals and three suspects.",
+      "suspects": [
+        { "id": "finnegan", "name": "Maestro Finnegan", "role": "Jazz Trumpeter", "iconHint": "Mini brass mute" },
+        { "id": "ivy", "name": "Duchess Ivy", "role": "Head Botanist", "iconHint": "Pressed fern brooch" },
+        { "id": "barnaby", "name": "Barnaby Brass", "role": "Sound Engineer", "iconHint": "Coiled tuning fork" }
+      ],
+      "items": [
+        { "id": "needle", "name": "Brass Needle" },
+        { "id": "shears", "name": "Orchid Shears" },
+        { "id": "duster", "name": "Velvet Duster" }
+      ],
+      "locations": [
+        { "id": "gallery", "name": "Horn Gallery" },
+        { "id": "pit", "name": "Turntable Pit" },
+        { "id": "dome", "name": "Glasshouse Dome" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Orchid Shears were in the Turntable Pit—and Barnaby Brass never touches garden tools."
+        },
+        {
+          "index": 2,
+          "text": "Whoever stood inside the Glasshouse Dome was clutching the Brass Needle."
+        },
+        {
+          "index": 3,
+          "text": "Maestro Finnegan was spotted tuning up inside the Horn Gallery."
+        }
+      ],
+      "finalQuestion": "Fresh clipped petals were discovered inside the Turntable Pit. Who hid the record, and what did they hold?",
+      "solution": {
+        "culprit": "ivy",
+        "item": "shears",
+        "location": "pit",
+        "assignments": {
+          "finnegan": { "item": "duster", "location": "gallery" },
+          "ivy": { "item": "shears", "location": "pit" },
+          "barnaby": { "item": "needle", "location": "dome" }
+        }
+      },
+      "revealNote": "Caught petal-handed—Duchess Ivy swore the trumpet solos were bruising her begonias.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    },
+    {
+      "id": "v3-p08-hangman",
+      "pageNumber": 8,
+      "type": "hangman",
+      "shortTitle": "Hangman",
+      "title": "Hold the Turntable!",
+      "subtitle": "Crack the idiom before six loose pins spin the Maestra off the platter.",
+      "maxWrongGuesses": 6,
+      "rounds": [
+        {
+          "id": "v3hm01-music",
+          "order": 1,
+          "category": "Encore Courage",
+          "phrase": "FACE THE MUSIC",
+          "mobileWrapLines": [
+            "FACE THE",
+            "MUSIC"
+          ],
+          "hint": "Step onto the bandstand and answer squarely for the fallout.",
+          "flavorNote": "Likely born in theater pits where nervous actors stood straight facing the orchestra."
+        },
+        {
+          "id": "v3hm02-ear",
+          "order": 2,
+          "category": "Improvisation",
+          "phrase": "PLAY IT BY EAR",
+          "mobileWrapLines": [
+            "PLAY IT",
+            "BY EAR"
+          ],
+          "hint": "Leave the printed score behind and improvise on instinct.",
+          "flavorNote": "Musicians who skip the score and follow melody purely by listening coined it first."
+        },
+        {
+          "id": "v3hm03-chord",
+          "order": 3,
+          "category": "Crowd Favorite",
+          "phrase": "STRIKE THE RIGHT CHORD",
+          "mobileWrapLines": [
+            "STRIKE THE",
+            "RIGHT CHORD"
+          ],
+          "hint": "Hit the exact emotional register that wins over the room.",
+          "flavorNote": "When three brass notes ring together in clean harmony, everybody leans in."
+        }
+      ],
+      "artBrief": {
+        "conceptTitle": "The Accelerating Turntable Over the Cushion Horn",
+        "stageContract": {
+          "pngCount": 7,
+          "anchoredToStage0ViaImg2Img": true,
+          "minTopHeadroomPct": 12,
+          "requiresEighthWinPng": false
+        },
+        "zeroGallowsRule": true,
+        "zeroBalloonRule": true,
+        "aspectRatio": "4:3",
+        "minResolution": "1600x1200",
+        "styleAnchor": "Ultra-HD 4:3 museum-grade theatrical storybook painting (Studio Ghibli luminous golden conservatory lighting meets expressive Sergio Aragones slapstick character acting, rendered in crisp fine Press Charcoal ink and rich matte painterly gouache). Fixed centered camera with generous 12% margin headroom on all four sides so hats and fluttering sheet music NEVER touch frame edges. Center stage on a giant gleaming black-and-brass gramophone vinyl turntable stands a lively, expressive two-inch-tall Jazz Maestra in a sapphire velvet blazer and feathered beret holding a tiny gleaming brass trumpet beside a stacked brass music stand locked down by 6 gleaming ruby speed-pins; right beside the platter sits the giant velvet-cushioned mouth of the tilted brass horn. Warm golden stage spotlights, ZERO speech bubbles, ZERO text, ZERO numerals, ZERO gallows, ZERO balloons, ZERO muddy blotches.",
+        "negativePrompt": "hot-air balloon, gallows, noose, octopus, speech bubbles, text, letters, numbers, cropped hat, flat vector clip-art, muddy blotches, glossy 3D plastic render, changing camera angle, watermark",
+        "stages": [
+          {
+            "wrongCount": 0,
+            "label": "Smooth 33 RPM",
+            "visualSpec": "Jazz Maestra stands confidently center-platter beaming with her brass trumpet tucked proudly under one arm; all 6 gleaming ruby speed-pins sit firmly locked along the turntable rim."
+          },
+          {
+            "wrongCount": 1,
+            "label": "Pin #1 Pops!",
+            "visualSpec": "First ruby speed-pin pings loose in a golden spark; vinyl starts spinning faster as Maestra's confident grin freezes into a startled wide-eyed glance at her sliding shoes."
+          },
+          {
+            "wrongCount": 2,
+            "label": "45 RPM Wobble",
+            "visualSpec": "Second pin flies off; Maestra grabs her wobbling brass music stand with one hand while her feathered beret tilts sideways and sheet-music pages lift into the breeze."
+          },
+          {
+            "wrongCount": 3,
+            "label": "78 RPM Whirligig",
+            "visualSpec": "Three pins gone; turntable blurs with concentric golden speed-streaks as wide-eyed Maestra leans inward at a wild 25-degree angle clinging tight to the music stand pole."
+          },
+          {
+            "wrongCount": 4,
+            "label": "Horizontal Flagpole!",
+            "visualSpec": "Four pins popped; centrifugal wind blows Maestra's velvet coattails and legs straight out horizontally like a flapping flag while both gloved hands clutch the bending music stand."
+          },
+          {
+            "wrongCount": 5,
+            "label": "One Pin Left!",
+            "visualSpec": "Five pins popped—last speed-pin glows ruby-hot! Hilariously bug-eyed Maestra dangles off the outer platter edge clutching her brass trumpet between her knees as sheet music swirls overhead."
+          },
+          {
+            "wrongCount": 6,
+            "label": "WHOOSH Into the Cushions!",
+            "visualSpec": "Final pin snaps! Maestra tumbles harmlessly head-over-heels straight into the giant pile of plush crimson velvet cushions tucked inside the tilted brass horn, boots poking hilariously up amid floating confetti music sheets while her trumpet lets out a tiny golden comedic honk-spark."
+          }
+        ],
+        "winCelebration": {
+          "requiresEighthWinPng": false,
+          "stampLabel": "ENCORE!",
+          "visualEffect": "Golden brass-note confetti burst + triumphant stamp drop over the steady turntable.",
+          "epilogueToasts": [
+            "Needle steady—the Maestra bows to thunderous balcony applause.",
+            "Saved right on the downbeat; the brass section claims credit."
+          ]
+        }
+      }
+    },
+    {
+      "id": "v3-p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Rebus Gallery",
+      "title": "Conservatory Sight-Puns",
+      "subtitle": "Read the height, tilt, geometry, and ink—five brand-new letterpress sight-puns.",
+      "puzzles": [
+        {
+          "id": "rb06-highfive",
+          "order": 1,
+          "layoutCue": "HIGH_POS: Bold serif 'FIVE' perched cleanly near the top ceiling edge above delicate engraved altitude tick-marks",
+          "displaySpec": {
+            "primitive": "HIGH_POS",
+            "text": "FIVE",
+            "accentHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["HIGH FIVE", "A HIGH FIVE"],
+          "hint": "Classic mid-air palm slap after nailing an impossible shot.",
+          "revealNote": "Up top—five perched cleanly at nosebleed altitude."
+        },
+        {
+          "id": "rb07-sidekick",
+          "order": 2,
+          "layoutCue": "SIDEWAYS: Bold Press Charcoal word 'KICK' rotated 90 degrees standing vertically along the left margin",
+          "displaySpec": {
+            "primitive": "SIDEWAYS",
+            "text": "KICK",
+            "rotationDeg": -90,
+            "accentHex": "#1C1B19"
+          },
+          "acceptedAnswers": ["SIDEKICK", "SIDE KICK"],
+          "hint": "Wry number-two trailing every eccentric detective.",
+          "revealNote": "Turned ninety degrees on edge—no sleuth solves alone."
+        },
+        {
+          "id": "rb08-squaremeal",
+          "order": 3,
+          "layoutCue": "SQUARE_FRAME: Four bold letters 'M', 'E', 'A', 'L' printed neatly along the four sides of an engraved brass square",
+          "displaySpec": {
+            "primitive": "SQUARE_FRAME",
+            "top": "M",
+            "right": "E",
+            "bottom": "A",
+            "left": "L",
+            "accentHex": "#8F5E1E"
+          },
+          "acceptedAnswers": ["SQUARE MEAL", "A SQUARE MEAL"],
+          "hint": "Honest three-course supper with all four corners accounted for.",
+          "revealNote": "Named for wooden naval trenchers cut in true right angles."
+        },
+        {
+          "id": "rb09-mixedfeelings",
+          "order": 4,
+          "layoutCue": "SCRAMBLED: Playfully tilted letterpress blocks spelling 'E L F G E N I S' (exact anagram of FEELINGS)",
+          "displaySpec": {
+            "primitive": "SCRAMBLED",
+            "scrambledText": "ELFGENIS",
+            "accentHex": "#653C78"
+          },
+          "acceptedAnswers": ["MIXED FEELINGS"],
+          "hint": "Equal parts thrilled and uneasy, tossed in one bowl.",
+          "revealNote": "FEELINGS thoroughly scrambled—simultaneously proud and suspicious."
+        },
+        {
+          "id": "rb10-goldensilence",
+          "order": 5,
+          "layoutCue": "COLOR_WORD: Bold serif word 'SILENCE' printed in gleaming Sunburst Gold (#F0B841) with crisp Press Charcoal outline (#1C1B19)",
+          "displaySpec": {
+            "primitive": "COLOR_WORD",
+            "text": "SILENCE",
+            "textHex": "#F0B841",
+            "outlineHex": "#1C1B19"
+          },
+          "acceptedAnswers": ["SILENCE IS GOLDEN", "GOLDEN SILENCE"],
+          "hint": "Proverbial luxury when the brass quartet finally takes five.",
+          "revealNote": "Set in solid Sunburst Gold—speech is silver, quiet wins."
+        }
+      ]
+    },
+    {
+      "id": "v3-p10-classic-crossword",
+      "pageNumber": 10,
+      "type": "classic-crossword",
+      "shortTitle": "Classic Crossword",
+      "title": "Conservatory 7×7 Finale",
+      "authorNote": "Four crisp seven-letter marquees closing the trilogy—zero Vol 1 or Vol 2 repeats.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "BOO#FAN",
+        "EAR#EGO",
+        "DRESSER",
+        "##GUT##",
+        "FRAMING",
+        "ION#VIA",
+        "TWO#EBB"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "BOO",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Gallery jeer from the cheap seats—or a sudden fright"
+          },
+          {
+            "number": 4,
+            "answer": "FAN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Pleated opera-box cooler, or a devoted regular"
+          },
+          {
+            "number": 7,
+            "answer": "EAR",
+            "row": 1,
+            "col": 0,
+            "length": 3,
+            "clue": "Husked sweet-corn cob, or a violinist's pitch sense"
+          },
+          {
+            "number": 8,
+            "answer": "EGO",
+            "row": 1,
+            "col": 4,
+            "length": 3,
+            "clue": "Backstage vanity that refuses to share top billing"
+          },
+          {
+            "number": 9,
+            "answer": "DRESSER",
+            "row": 2,
+            "col": 0,
+            "length": 7,
+            "clue": "Theater wardrobe attendant, or a walnut chest of drawers"
+          },
+          {
+            "number": 11,
+            "answer": "GUT",
+            "row": 3,
+            "col": 2,
+            "length": 3,
+            "clue": "Instinctive hunch trusted before running the numbers"
+          },
+          {
+            "number": 12,
+            "answer": "FRAMING",
+            "row": 4,
+            "col": 0,
+            "length": 7,
+            "clue": "Setting an etching under glass—or pinning a felony on a patsy"
+          },
+          {
+            "number": 16,
+            "answer": "ION",
+            "row": 5,
+            "col": 0,
+            "length": 3,
+            "clue": "Atom short an electron—or carrying a spare"
+          },
+          {
+            "number": 17,
+            "answer": "VIA",
+            "row": 5,
+            "col": 4,
+            "length": 3,
+            "clue": "By way of, on a stamped railway timetable"
+          },
+          {
+            "number": 18,
+            "answer": "TWO",
+            "row": 6,
+            "col": 0,
+            "length": 3,
+            "clue": "Minimum headcount for a tango or a conspiracy"
+          },
+          {
+            "number": 19,
+            "answer": "EBB",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Tidal retreat—or what enthusiasm does by hour three"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "BED",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Oyster colony's floor, or a manicured tulip plot"
+          },
+          {
+            "number": 2,
+            "answer": "OAR",
+            "row": 0,
+            "col": 1,
+            "length": 3,
+            "clue": "Sculler's ash shaft resting in a brass lock"
+          },
+          {
+            "number": 3,
+            "answer": "OREGANO",
+            "row": 0,
+            "col": 2,
+            "length": 7,
+            "clue": "Pungent Aegean herb essential to Greek salads and pizza"
+          },
+          {
+            "number": 4,
+            "answer": "FESTIVE",
+            "row": 0,
+            "col": 4,
+            "length": 7,
+            "clue": "Strung with lanterns and champagne-ready for a gala"
+          },
+          {
+            "number": 5,
+            "answer": "AGE",
+            "row": 0,
+            "col": 5,
+            "length": 3,
+            "clue": "What Barolo, cheddar, and vintage vinyl all demand"
+          },
+          {
+            "number": 6,
+            "answer": "NOR",
+            "row": 0,
+            "col": 6,
+            "length": 3,
+            "clue": "Neither's non-negotiable partner in formal prose"
+          },
+          {
+            "number": 10,
+            "answer": "SUM",
+            "row": 2,
+            "col": 3,
+            "length": 3,
+            "clue": "Bottom-line ledger tally—or the whole of its parts"
+          },
+          {
+            "number": 12,
+            "answer": "FIT",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Mayfair tailoring standard, or an abrupt tantrum"
+          },
+          {
+            "number": 13,
+            "answer": "ROW",
+            "row": 4,
+            "col": 1,
+            "length": 3,
+            "clue": "Tier of balcony stalls, or a loud parlor quarrel"
+          },
+          {
+            "number": 14,
+            "answer": "NIB",
+            "row": 4,
+            "col": 5,
+            "length": 3,
+            "clue": "Split gold point at the business end of a fountain pen"
+          },
+          {
+            "number": 15,
+            "answer": "GAB",
+            "row": 4,
+            "col": 6,
+            "length": 3,
+            "clue": "Gift associated with the Blarney Stone and loquacious hosts"
+          }
+        ]
+      }
+    }
+  ]
+}

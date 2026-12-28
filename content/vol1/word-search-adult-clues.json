@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 1,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "featureTitle": "Word Search Adult Clue Mode",
+  "uiContract": {
+    "toggleOptions": [
+      {
+        "id": "words",
+        "label": "Words",
+        "tooltip": "Classic list—scan directly for each tool."
+      },
+      {
+        "id": "clues",
+        "label": "Clues",
+        "tooltip": "Adult mode—decode brief clues, then hunt."
+      }
+    ],
+    "defaultMode": "words",
+    "revealWordOnFind": true,
+    "maxClueChars": 38,
+    "zeroAnswerLeaks": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "boards": [
+    {
+      "boardId": "p06-word-search",
+      "sourceFile": "content/vol1/grand-miniature-vol1.json",
+      "title": "The Watchmaker's Apron Pockets",
+      "wordCount": 10,
+      "clues": [
+        { "word": "COMPASS", "clue": "Draws crisp arcs—or finds true north" },
+        { "word": "MAGNET", "clue": "Retrieves dropped screws on sight" },
+        { "word": "TWINE", "clue": "Twisted hemp for brown-paper parcels" },
+        { "word": "BUTTON", "clue": "Mother-of-pearl waistcoat fastener" },
+        { "word": "LOUPE", "clue": "Jeweler's squinting brass eyepiece" },
+        { "word": "WHISTLE", "clue": "Referee's shrill pea-filled pipe" },
+        { "word": "CHALK", "clue": "Tailor's dusty slate marking wedge" },
+        { "word": "PRISM", "clue": "Crystal facet splitting white light" },
+        { "word": "ACORN", "clue": "Capped oak nut, squirrel's savings" },
+        { "word": "THIMBLE", "clue": "Pitted silver shield for sewing" }
+      ]
+    },
+    {
+      "boardId": "ws02-vaudeville",
+      "sourceFile": "content/vol1/vol1-replay-bank.json",
+      "title": "Backstage Vaudeville Props",
+      "wordCount": 8,
+      "clues": [
+        { "word": "CURTAIN", "clue": "Velvet drape parting at overture" },
+        { "word": "MONOCLE", "clue": "Single aristocratic glass lens" },
+        { "word": "TRAPEZE", "clue": "High-wire bar for swinging acrobats" },
+        { "word": "FEATHER", "clue": "Quill plume tucked inside a fedora" },
+        { "word": "TICKET", "clue": "Perforated stub for orchestra seats" },
+        { "word": "BOWTIE", "clue": "Knotted silk twin-wing at the collar" },
+        { "word": "TOPHAT", "clue": "Tall stovepipe hiding a rabbit" },
+        { "word": "STAGE", "clue": "Footlit boards where encores happen" }
+      ]
+    },
+    {
+      "boardId": "ws03-stained-glass",
+      "sourceFile": "content/vol1/vol1-replay-bank.json",
+      "title": "Stained-Glass Studio Bench",
+      "wordCount": 8,
+      "clues": [
+        { "word": "GOUACHE", "clue": "Opaque matte watercolor's bolder kin" },
+        { "word": "PALETTE", "clue": "Thumb-holed tray holding studio hues" },
+        { "word": "SMUDGER", "clue": "Rolled paper stump softening shade" },
+        { "word": "CRAYON", "clue": "Toothy wax stick from the art box" },
+        { "word": "PENCIL", "clue": "Cedar-cased graphite for margin drafts" },
+        { "word": "TIFFANY", "clue": "Famed New York master of leaded lamps" },
+        { "word": "MULLION", "clue": "Vertical rib dividing cathedral panes" },
+        { "word": "GLASS", "clue": "Kiln-fired silica lit by morning sun" }
+      ]
+    }
+  ]
+}

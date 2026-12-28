@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 2,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issue": {
+    "title": "THE GRAND MINIATURE",
+    "issueNumber": 2,
+    "issueLabel": "ISSUE NO. 2",
+    "subtitle": "The Ship-in-a-Bottle Archipelago",
+    "editionLabel": "Pocket Almanac • Vol. 2",
+    "coverTagline": "Glass-bottle tides, brass telescopes, and sharp island ciphers—fresh off the Royal Pocket Press.",
+    "tocTitle": "Inside Issue No. 2",
+    "completionStamp": "CHARTED",
+    "coverArt": {
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "titleContrastOption": "Option A — Luminous warm ivory upper 28% sky (#F6EFE0) behind frameless Press Charcoal (#1C1B19) Fraunces title (>11:1 WCAG-AAA) + subtle Burnished Brass (#8F5E1E) and Ruby Escapement (#C23B2B) hairline rule.",
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical museum-grade storybook painting (Studio Ghibli luminous coastal daylight meets James Gurney architectural wonder) depicting a colossal gleaming emerald-tinted blown-glass apothecary bottle resting sideways on an antique brass navigator's cradle in the lower 72% of the frame, revealing a bustling, sunlit tropical miniature harbor archipelago thriving inside the curved glass walls. Explosive joyful motion everywhere: a tiny brass-boilered wooden clipper ship heels dramatically past terraced terracotta-and-cobalt island balconies built atop floating wine-corks; through the open bottle neck, a grinning miniature harbormaster swings on a braided rope pulley hauling a swaying basket of bright orange tangerines; off a cork-dock diving board, two excited tiny divers in gleaming brass bell-helmets leap mid-splash while a tiny origami sailboat races a cheerful copper wind-up mechanical seahorse across sparkling turquoise bottle waves. Crisp fine architectural Press Charcoal ink outlines paired cleanly with luminous painterly gouache, glistening glass refractions, warm golden sunbeams, jewel-toned roofs. STRICT COMPOSITION RULE: Keep the entire upper 28% open in clean luminous warm ivory drafting-room sky (#F6EFE0) with zero dark clutter so Press Charcoal Fraunces typography achieves >11:1 contrast. STRICT RULES: ZERO text, ZERO letters, ZERO ship names, ZERO speech bubbles, ZERO stock lighthouses, ZERO borders or boxes.",
+      "negativePrompt": "text, words, letters, ship names, signs, numerals, speech bubbles, stock lighthouse, New England pier, flat vector clip-art, muddy watercolor blotches, glossy 3D plastic render, busy cluttered top sky, watermark"
+    }
+  },
+  "pages": [
+    {
+      "id": "v2-p01-spot-diff",
+      "pageNumber": 1,
+      "type": "spot-the-difference",
+      "shortTitle": "Bottle Harbor",
+      "title": "Regatta Rush Inside the Ship-in-a-Bottle",
+      "subtitle": "Spot all 7 harbor shifts hiding across these twin bottle plates.",
+      "aspectRatio": "16:10",
+      "minResolution": "1600x1000",
+      "layoutMode": {
+        "portrait": "top-vs-bottom",
+        "landscape": "side-by-side",
+        "desktop": "side-by-side"
+      },
+      "zeroTextRule": true,
+      "nanoBananaBasePrompt": "Ultra-HD 16:10 wide panoramic museum-grade cutaway storybook painting (Studio Ghibli luminous sunlight meets Sergio Aragones slapstick character acting) looking straight inside a giant sideways clear-emerald glass bottle filled with a bustling miniature harbor regatta, terraced floating cork balconies, and expressive two-inch sailors in cobalt, saffron, emerald, and vermilion coats. Crisp fine Press Charcoal ink outlines paired cleanly with luminous painterly gouache, sparkling turquoise water, zero flat clip-art, zero speech bubbles, zero blotches. STRICT RULE: ZERO English text, ZERO boat names, ZERO signs, ZERO numbers anywhere in either panel. Place these exact 7 bold high-contrast props in 7 distinct non-overlapping zones for Panel A: (1) Far-Left open glass bottle neck: a giant cork stopper suspended from a brass hook wearing a bright Ruby Escapement (#C23B2B) ribbon bow tied around its waist; (2) Upper-Center-Left harbor waves: a miniature wooden clipper ship with a billowing white mainsail bearing one bold Sapphire Night (#1D4E89) horizontal compass-star stripe; (3) Center-Top floating wine-cork balcony: a wildly grinning miniature chef leaning over the railing juggling THREE glowing bright-orange tangerines high in mid-air; (4) Far-Right brass dockside crane: a dangling antique round brass diving helmet displaying exactly THREE circular glass viewports; (5) Lower-Left cork-dock diving board: an exuberant miniature swimmer leaping mid-cannonball wearing a bright Sunburst Gold (#F0B841) striped swim cap; (6) Lower-Center sparkling bottle cove: a cheerful copper wind-up mechanical seahorse splashing forward with a gleaming oversized brass wind-up key sticking prominently out of its back; (7) Lower-Right sunken brass compass rock: a bright turquoise miniature submarine periscope poking cleanly above the waves.",
+      "nanoBananaVariantDiffInstructions": "Anchor Panel B directly to Panel A via image-to-image edit keeping 100% identical camera framing, glass reflections, lighting, and characters, changing ONLY these 7 unmistakable high-contrast details: (1) Remove the bright Ruby Escapement ribbon bow from the cork stopper completely; (2) Recolor the clipper ship's mainsail stripe from Sapphire Night (#1D4E89) to Emerald Wing (#266541); (3) Remove one tangerine so the grinning chef juggles only TWO tangerines; (4) Change the dangling brass diving helmet from three glass viewports to exactly TWO viewports; (5) Recolor the leaping cannonball swimmer's cap from Sunburst Gold (#F0B841) to Ruby Escapement (#C23B2B); (6) Remove the giant brass wind-up key from the mechanical seahorse's back completely; (7) Replace the turquoise submarine periscope on the lower-right compass rock with a bright vermilion-and-gold five-pointed starfish.",
+      "negativePrompt": "text, words, boat names, signs, numerals, speech bubbles, stock lighthouse, flat vector clip-art, muddy blotches, glossy 3D plastic render, mismatched crops between panels, watermark",
+      "differences": [
+        {
+          "id": "sd01-cork-bow",
+          "index": 1,
+          "zone": "far-left",
+          "shortLabel": "Cork Ribbon Bow",
+          "panelADetail": "Giant cork stopper wearing a bright Ruby Escapement ribbon bow.",
+          "panelBDetail": "Cork stopper hangs completely bare with no bow.",
+          "revealCaption": "Uncorked the ribbon—nobody filed a harbor flood waiver."
+        },
+        {
+          "id": "sd02-sail-stripe",
+          "index": 2,
+          "zone": "upper-center-left",
+          "shortLabel": "Clipper Sail Stripe",
+          "panelADetail": "Billowing white mainsail bearing a bold Sapphire Night stripe.",
+          "panelBDetail": "Mainsail stripe switches cleanly to Emerald Wing.",
+          "revealCaption": "Swapped mainsail colors mid-tack—the stewards are furious."
+        },
+        {
+          "id": "sd03-juggling-chef",
+          "index": 3,
+          "zone": "center-top",
+          "shortLabel": "Missing Tangerine",
+          "panelADetail": "Grinning balcony chef juggling three bright orange tangerines.",
+          "panelBDetail": "Only two tangerines remain airborne above the chef.",
+          "revealCaption": "Down one tangerine—lunch service is officially off-beat."
+        },
+        {
+          "id": "sd04-diving-helmet",
+          "index": 4,
+          "zone": "far-right",
+          "shortLabel": "Helmet Viewports",
+          "panelADetail": "Dangling brass diving helmet fitted with three glass viewports.",
+          "panelBDetail": "Only two circular viewports remain on the helmet.",
+          "revealCaption": "Budget cuts claimed one-third of the diver's peripheral view."
+        },
+        {
+          "id": "sd05-swim-cap",
+          "index": 5,
+          "zone": "lower-left",
+          "shortLabel": "Cannonball Cap",
+          "panelADetail": "Leaping miniature swimmer wearing a Sunburst Gold striped cap.",
+          "panelBDetail": "Swim cap swaps cleanly to bright Ruby Escapement.",
+          "revealCaption": "Changed swim caps mid-cannonball—scored a 9.4 for vanity."
+        },
+        {
+          "id": "sd06-seahorse-key",
+          "index": 6,
+          "zone": "lower-center",
+          "shortLabel": "Seahorse Wind-Up Key",
+          "panelADetail": "Copper mechanical seahorse sporting a big brass wind-up key.",
+          "panelBDetail": "Wind-up key is completely missing from the seahorse's back.",
+          "revealCaption": "Dropped its winding key mid-heat—coasting on pure bluff."
+        },
+        {
+          "id": "sd07-periscope-starfish",
+          "index": 7,
+          "zone": "lower-right",
+          "shortLabel": "Periscope Swap",
+          "panelADetail": "Bright turquoise submarine periscope poking above the compass rock.",
+          "panelBDetail": "A bright vermilion-and-gold starfish perches in its place.",
+          "revealCaption": "Submarine slipped below; a starfish took over harbor watch."
+        }
+      ]
+    },
+    {
+      "id": "v2-p02-hidden-pictures",
+      "pageNumber": 2,
+      "type": "hidden-pictures",
+      "shortTitle": "Brass Telescope",
+      "title": "Starlight Clutter Inside the Brass Telescope",
+      "subtitle": "Ten misplaced curios hide inside the lens loft—zoom and tap each.",
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical classic architectural storybook hidden-pictures engraving in razor-sharp Press Charcoal ink (#1C1B19) on warm uncoated cotton-rag parchment (#F7F3E9) with restrained translucent Sunburst Gold and Sapphire Night lighting accents. Subject: a wildly imaginative cutaway inside the giant open brass barrel of an antique Observatory Telescope turned into the Tiny Citizens' bustling Celestial Loft—spiraling catwalks hugging crystal lenses, dangling brass planet mobiles, giant gear focus-wheels, rolling star-chart ladders, and lively wide-eyed tiny stargazers chasing floating paper star-lanterns. STRICT RULES: ZERO English text, ZERO signs, ZERO numbers, ZERO speech bubbles, ZERO muddy blotches, crisp readable linework hiding these exact 10 unmistakable camouflaged objects across 10 cleanly separated zones: (1) Banana forming the lower arc of a hanging brass crescent-moon mobile near the center lens; (2) Toothbrush disguised lengthwise along the horizontal brass telescope focus rail at mid-left; (3) Safety Pin formed by the coiled rigging latch securing a rope hoist at lower-mid-left; (4) Slice of Pizza disguised as a triangular riveted bracket supporting the upper dome truss at upper-mid-left; (5) Eyeglasses formed by twin round counterweight rings joined by a brass bar beneath the lower lens at bottom-right; (6) Paintbrush blended into the bristled tail of a tiny hanging clockwork comet at top-right; (7) Teaspoon nestled lengthwise inside the curved arm of the brass elevation crank at mid-right; (8) Crown outlined by the three-pointed starburst clasp atop the central brass astrolabe at top-center; (9) Feather camouflaged along the swept tailfin of a soaring observatory paper glider at upper-left; (10) Umbrella folded neatly into the ribbed spokes of the bottom-left spiral staircase handrail.",
+      "negativePrompt": "text, words, letters, star chart labels, signs, numbers, speech bubbles, stock campfire, forest woods, heavy dark muddiness, blurry sketch smudges, 3D render, watermark",
+      "hiddenObjects": [
+        {
+          "id": "hp01-banana",
+          "index": 1,
+          "name": "Banana",
+          "zone": "center",
+          "camouflageSpec": "Curved naturally along the lower brass crescent-moon mobile near the center lens.",
+          "hint": "Trace the lower arc of the hanging crescent moon.",
+          "revealCaption": "A crescent moon with suspiciously high potassium levels."
+        },
+        {
+          "id": "hp02-toothbrush",
+          "index": 2,
+          "name": "Toothbrush",
+          "zone": "mid-left",
+          "camouflageSpec": "Blended horizontally along the gleaming brass telescope focus rail.",
+          "hint": "Scan the horizontal focus rail along the left catwalk.",
+          "revealCaption": "Optics department insists it's strictly for lens grooming."
+        },
+        {
+          "id": "hp03-safety-pin",
+          "index": 3,
+          "name": "Safety Pin",
+          "zone": "lower-mid-left",
+          "camouflageSpec": "Coiled wire rigging clasp securing the stargazer's rope hoist pulley.",
+          "hint": "Follow the taut hoist rope down to its floor clasp.",
+          "revealCaption": "Holding a brass telescope rig together on sheer optimism."
+        },
+        {
+          "id": "hp04-pizza-slice",
+          "index": 4,
+          "name": "Slice of Pizza",
+          "zone": "upper-mid-left",
+          "camouflageSpec": "Triangular riveted dome-truss bracket dotted with round brass bolt heads.",
+          "hint": "Inspect the triangular riveted bracket bracing the dome.",
+          "revealCaption": "Midnight shift dinner, now listed as a load-bearing strut."
+        },
+        {
+          "id": "hp05-eyeglasses",
+          "index": 5,
+          "name": "Eyeglasses",
+          "zone": "bottom-right",
+          "camouflageSpec": "Twin circular counterweight rings linked by a slender arched bridge below the main lens.",
+          "hint": "Study the twin counterweight rings below the main lens.",
+          "revealCaption": "An entire observatory, and someone still lost their specs."
+        },
+        {
+          "id": "hp06-paintbrush",
+          "index": 6,
+          "name": "Paintbrush",
+          "zone": "top-right",
+          "camouflageSpec": "Tapered wooden handle and flared bristles forming the streaming tail of a hanging model comet.",
+          "hint": "Examine the flared tail of the model comet overhead.",
+          "revealCaption": "Evidence the Milky Way gets periodic touch-up coats."
+        },
+        {
+          "id": "hp07-teaspoon",
+          "index": 7,
+          "name": "Teaspoon",
+          "zone": "mid-right",
+          "camouflageSpec": "Nestled lengthwise inside the curved brass arm of the elevation crank wheel.",
+          "hint": "Curve your eye along the big elevation crank on the right.",
+          "revealCaption": "Espresso duty at thirty degrees north—strictly off-ledger."
+        },
+        {
+          "id": "hp08-crown",
+          "index": 8,
+          "name": "Crown",
+          "zone": "top-center",
+          "camouflageSpec": "Three-pointed royal crown outlined cleanly atop the hanging central brass astrolabe.",
+          "hint": "Check the three-pointed finial topping the astrolabe.",
+          "revealCaption": "Unofficial headgear of whoever controls the focus dial."
+        },
+        {
+          "id": "hp09-feather",
+          "index": 9,
+          "name": "Feather",
+          "zone": "upper-left",
+          "camouflageSpec": "Notched plume curving cleanly along the tailfin of a banking observatory paper glider.",
+          "hint": "Spot the notched tailfin on the upper-left paper glider.",
+          "revealCaption": "Dropped mid-flight; aerodynamics improved by twelve percent."
+        },
+        {
+          "id": "hp10-umbrella",
+          "index": 10,
+          "name": "Umbrella",
+          "zone": "bottom-left",
+          "camouflageSpec": "Slim folded ribbed shaft tucked upright inside the spiral staircase railing spokes.",
+          "hint": "Count the vertical spindles lining the bottom-left stairs.",
+          "revealCaption": "Packed for weather inside an airtight dome—classic caution."
+        }
+      ]
+    },
+    {
+      "id": "v2-p03-sudoku-mini",
+      "pageNumber": 3,
+      "type": "sudoku",
+      "variant": "6x6",
+      "shortTitle": "6x6 Sudoku",
+      "title": "Compass-Rose 6×6",
+      "editorialIntro": "Stamp 1 through 6 into every row, column, and 2×3 chart box—brisk island logic built for one thumb.",
+      "pencilTip": "Toggle Graphite Mode to sketch quiet candidates before locking Sapphire Night press ink.",
+      "keypadNote": "Custom 1–6 ivory-and-brass thumb keypad docked cleanly below the grid (zero OS keyboard).",
+      "difficultyTiers": [
+        { "id": "calm-tide", "label": "Calm Tide", "flavor": "Smooth harbor sailing—crisp single-candidate cascades." },
+        { "id": "brisk-breeze", "label": "Brisk Breeze", "flavor": "Crisp pointing pairs to keep your margin pencil honest." },
+        { "id": "deep-sounding", "label": "Deep Sounding", "flavor": "Compact 6×6 chart with genuine naked-pair bite." }
+      ],
+      "completionStamp": "CHARTED",
+      "completionToasts": [
+        "Six bearings inked with zero clashes—clear passage out of the bottle.",
+        "Every 2×3 chart box reconciled before the noon bell cleared."
+      ]
+    },
+    {
+      "id": "v2-p04-sudoku-classic",
+      "pageNumber": 4,
+      "type": "sudoku",
+      "variant": "9x9",
+      "shortTitle": "9x9 Sudoku",
+      "title": "Navigator's Chart 9×9",
+      "editorialIntro": "Full classic 9×9 Royal Press chart—mathematically proven unique and solvable without guessing.",
+      "pencilTip": "Tap any digit on the brass-trimmed tray to spotlight matching lanes and cross-hatch cleanly.",
+      "keypadNote": "Custom 1–9 paper keypad + Pencil/Ink toggle docked in Portrait thumb zone or Landscape margin.",
+      "difficultyTiers": [
+        { "id": "calm-tide", "label": "Calm Tide", "flavor": "Steady logic cadence—clean singles, zero guesswork." },
+        { "id": "brisk-breeze", "label": "Brisk Breeze", "flavor": "Box-line eliminations and sharp hidden singles." },
+        { "id": "deep-sounding", "label": "Deep Sounding", "flavor": "Full navigator's gauntlet—tight candidate chains, zero guesswork." }
+      ],
+      "completionStamp": "VERIFIED",
+      "completionToasts": [
+        "Eighty-one coordinates stamped in crisp ink—not a duplicate anywhere on the chart.",
+        "Pure deduction from bow to stern; the chartroom concedes gracefully."
+      ]
+    },
+    {
+      "id": "v2-p05-queens",
+      "pageNumber": 5,
+      "type": "queens",
+      "shortTitle": "Queens",
+      "title": "Crowns of the Archipelago",
+      "editorialIntro": "Seat one brass crown in every row, column, and jewel-tinted island—never letting two crowns touch.",
+      "rulesOneLiner": "1 crown per row, column, and colored island; crowns may never touch horizontally, vertically, or diagonally.",
+      "tapCycleNote": "1-tap cycles Empty → Graphite X → Charcoal Crown (toggle or long-press stamps a Crown directly).",
+      "regionPaletteGuidance": "Use luminous pale archival jewel tints (~26% tint over #F7F3E9) of Gold, Emerald, Peacock Teal, Ruby Rose, Amethyst, Apricot, and Sapphire Mist so #1C1B19 crowns hold >= 7:1 contrast.",
+      "variants": [
+        {
+          "size": 6,
+          "title": "Six-Isle Atoll (6×6)",
+          "subtitle": "Brisk six-island opener—sharp corner eliminations and clean lines.",
+          "completionToast": "Six crowns seated; nobody shares a border or a grudge."
+        },
+        {
+          "size": 7,
+          "title": "Seven-Reef Regatta (7×7)",
+          "subtitle": "Seven-region deduction—spot the narrow row lock to crack the chart.",
+          "completionToast": "Seven islands crowned without a single diplomatic incident."
+        }
+      ],
+      "completionStamp": "CROWNED"
+    },
+    {
+      "id": "v2-p06-cryptogram",
+      "pageNumber": 6,
+      "type": "cryptogram",
+      "shortTitle": "Cryptogram",
+      "title": "Message-in-a-Bottle Ciphers",
+      "subtitle": "Monoalphabetic ciphers (no letter encodes itself)—crack five dispatches.",
+      "keypadNote": "Tap any cipher slot and pick a letter from the custom ivory A–Z tray; twin slots fill live in graphite.",
+      "quotes": [
+        {
+          "id": "cr01-pencil",
+          "order": 1,
+          "difficulty": "warm-up",
+          "plaintext": "A GOOD PENCIL FORGIVES EVERY BAD GUESS; A GREAT ERASER FORGETS YOU EVER MADE ONE.",
+          "ciphertext": "W TXXC VKPYLE NXATLJKM KJKAO IWC TQKMM; W TAKWZ KAWMKA NXATKZM OXQ KJKA GWCK XPK.",
+          "attribution": "Margin Note, The Grand Miniature Issue No. 1",
+          "hint": "Pin the two single-letter words first, then spot a 4-letter stem inside a 5-letter cousin."
+        },
+        {
+          "id": "cr02-map",
+          "order": 2,
+          "difficulty": "standard",
+          "plaintext": "A PAPER MAP NEVER LOSES SIGNAL, NEVER NEEDS A CHARGER, AND ALWAYS REFUSES TO FOLD BACK PROPERLY.",
+          "ciphertext": "N HNHCD JNH WCUCD ISZCZ ZBFWNI, WCUCD WCCXZ N YVNDFCD, NWX NIRNQZ DCKEZCZ AS KSIX LNYO HDSHCDIQ.",
+          "attribution": "Ship-in-a-Bottle Chartroom, Issue No. 2",
+          "hint": "Look for the repeated five-letter word with matching 2nd and 4th letters."
+        },
+        {
+          "id": "cr03-detour",
+          "order": 3,
+          "difficulty": "standard",
+          "plaintext": "THE BEST SCENIC DETOURS BEGIN WITH SOMEONE INSISTING THEY KNOW A MUCH FASTER BACK ROAD.",
+          "ciphertext": "WSV ZVQW QRVLHR PVWMBOQ ZVUHL KHWS QMEVMLV HLQHQWHLU WSVF ILMK G EBRS AGQWVO ZGRI OMGP.",
+          "attribution": "Origami Glider Logbook, Issue No. 2",
+          "hint": "Notice how the very first three-letter word also opens a four-letter word later in the sentence."
+        },
+        {
+          "id": "cr04-clues",
+          "order": 4,
+          "difficulty": "clever",
+          "plaintext": "EVERY HARD PUZZLE IS JUST AN EASY PUZZLE WEARING A CLEVER DISGUISE AND BORROWED SUNGLASSES.",
+          "ciphertext": "DADTR SWTX NVMMUD QK FVKG WZ DWKR NVMMUD ODWTQZB W LUDADT XQKBVQKD WZX CHTTHODX KVZBUWKKDK.",
+          "attribution": "Royal Pocket Press Desk, Issue No. 2",
+          "hint": "Notice the repeated six-letter double-letter word—it's literally what you're cracking right now."
+        },
+        {
+          "id": "cr05-tide",
+          "order": 5,
+          "difficulty": "clever",
+          "plaintext": "PACK TWO PAPERBACKS, ONE STUBBY PENCIL, AND ZERO PLANS WHENEVER THE COASTAL FERRY RUNS LATE.",
+          "ciphertext": "BUWH NVI BUBZGDUWHK, ILZ KNSDDJ BZLWAE, ULY MZGI BEULK VQZLZXZG NQZ WIUKNUE OZGGJ GSLK EUNZ.",
+          "attribution": "Cork-Dock Dispatches, Issue No. 2",
+          "hint": "The third word borrows the first word's opening two letters—and hides its last three near the end."
+        }
+      ]
+    },
+    {
+      "id": "v2-p07-codeword",
+      "pageNumber": 7,
+      "type": "codeword",
+      "shortTitle": "Codeword",
+      "title": "Bottle-Chart Cipher 7×7",
+      "editorialIntro": "Zero written clues—deduce all 18 numbered letters across an interlocking 7×7 cipher grid.",
+      "strategyTips": [
+        "Start with your three brass-stamped letters (E, D, S) and hunt for common vowels.",
+        "Spot the twin seven-letter rows sharing matching opening and closing letters.",
+        "Every number maps to one unique letter—assign one cell and all matching squares update live."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "TOE#DAY",
+        "ARM#OWE",
+        "BEETLES",
+        "##RIP##",
+        "BEACHES",
+        "OWL#IRK",
+        "WED#NAY"
+      ],
+      "starterLetters": ["E", "D", "S"],
+      "distinctLetterCount": 18,
+      "marqueeWords": ["BEETLES", "BEACHES", "EMERALD", "DOLPHIN"],
+      "completionStamp": "DECODED",
+      "completionToast": "All eighteen cipher numbers cracked—zero written clues required."
+    },
+    {
+      "id": "v2-p08-word-ladder",
+      "pageNumber": 8,
+      "type": "word-ladder",
+      "shortTitle": "Word Ladder",
+      "title": "Island-Hopping Ladders",
+      "subtitle": "Swap exactly one letter per rung to sail cleanly from the launch word to the finale.",
+      "completionStamp": "DOCKED",
+      "ladders": [
+        {
+          "id": "wl01-hearth",
+          "order": 1,
+          "title": "Glass-Sea Crossing",
+          "startWord": "COLD",
+          "endWord": "WARM",
+          "rungs": [
+            { "word": "COLD", "clue": "Like a trail gone stale, or an unheated dining car" },
+            { "word": "CORD", "clue": "128 cubic feet of firewood, or a braided parcel tie" },
+            { "word": "WORD", "clue": "Solemn pledge of honor—or one entry in the lexicon" },
+            { "word": "WORM", "clue": "Teeth-and-spiral gear, or what the early bird claims" },
+            { "word": "WARM", "clue": "Close in a parlor hunt, or how claret should be poured" }
+          ],
+          "revealToast": "Four clean swaps—the cabin stove finally earns its brass."
+        },
+        {
+          "id": "wl02-camp",
+          "order": 2,
+          "title": "Ship to Island Pavilion",
+          "startWord": "BOAT",
+          "endWord": "TENT",
+          "rungs": [
+            { "word": "BOAT", "clue": "Gravy vessel at Sunday roast, or a harbor tender" },
+            { "word": "BOLT", "clue": "Standard roll of drapery cloth, or a sudden sprint" },
+            { "word": "BELT", "clue": "Orion's three-star sash, or a stiff pour of scotch" },
+            { "word": "BENT", "clue": "Natural inclination, or a compass needle gone crooked" },
+            { "word": "TENT", "clue": "Staked canvas shelter, or a foil dome over prime rib" }
+          ],
+          "revealToast": "Four swift swaps—from harbor launch to canvas quarters."
+        },
+        {
+          "id": "wl03-dune",
+          "order": 3,
+          "title": "Sunken Treasure",
+          "startWord": "SAND",
+          "endWord": "GOLD",
+          "rungs": [
+            { "word": "SAND", "clue": "Hourglass measure, or smooth mahogany with fine grit" },
+            { "word": "BAND", "clue": "Shortwave radio slice, or a pit-orchestra ensemble" },
+            { "word": "BOND", "clue": "Municipal debt note, or a license-to-kill tuxedo" },
+            { "word": "BOLD", "clue": "Full-bodied Cabernet trait, or heavy lead-type weight" },
+            { "word": "GOLD", "clue": "Element 79, or a pocket-watch case's favorite alloy" }
+          ],
+          "revealToast": "Four swaps from hourglass grit to twenty-four-karat ink."
+        },
+        {
+          "id": "wl04-coin",
+          "order": 4,
+          "title": "Harbor Coin Toss",
+          "startWord": "HEAD",
+          "endWord": "TAIL",
+          "rungs": [
+            { "word": "HEAD", "clue": "Foam collar atop a poured stout, or a coin's obverse" },
+            { "word": "HEAL", "clue": "Knit back together, as a fractured bone or old feud" },
+            { "word": "TEAL", "clue": "Blue-green fresco pigment named for a dabbling duck" },
+            { "word": "TELL", "clue": "Involuntary poker blink, or a Swiss crossbow legend" },
+            { "word": "TALL", "clue": "Hard to swallow, like a sailor's barroom yarn" },
+            { "word": "TAIL", "clue": "Shadow a suspect on foot, or the flip side of a sovereign" }
+          ],
+          "revealToast": "Five clean swaps from obverse to reverse—call it in the air."
+        }
+      ]
+    },
+    {
+      "id": "v2-p09-letter-wheel",
+      "pageNumber": 9,
+      "type": "letter-wheel",
+      "shortTitle": "Letter Wheel",
+      "title": "The Brass Astrolabe Wheel",
+      "subtitle": "Build 4+ letter words using the center jewel tile every time—spot the 7-letter pangram for bonus ink.",
+      "ranks": [
+        { "id": "apprentice", "label": "Apprentice" },
+        { "id": "cartographer", "label": "Cartographer" },
+        { "id": "clockmaster", "label": "Clockmaster" },
+        { "id": "grand-architect", "label": "Grand Architect" }
+      ],
+      "pangramToast": "PANGRAM STAMPED! Every single petal on the brass wheel put to work.",
+      "hives": [
+        {
+          "id": "lw01-charts",
+          "order": 1,
+          "title": "Observatory Reading Deck",
+          "center": "G",
+          "outer": ["A", "D", "E", "I", "N", "R"],
+          "featuredPangrams": ["READING", "GARDENING", "DRAINAGE"],
+          "flavorNote": "Three everyday pangrams tucked into one airy astrolabe wheel—zero cheap S-plurals."
+        },
+        {
+          "id": "lw02-squall",
+          "order": 2,
+          "title": "Sunshower in the Bottle",
+          "center": "B",
+          "outer": ["A", "I", "N", "O", "R", "W"],
+          "featuredPangrams": ["RAINBOW"],
+          "flavorNote": "One clean seven-letter arch waiting inside a tight vowel cluster."
+        },
+        {
+          "id": "lw03-bunk",
+          "order": 3,
+          "title": "Captain's Sea Chest",
+          "center": "K",
+          "outer": ["A", "B", "E", "L", "N", "T"],
+          "featuredPangrams": ["BLANKET"],
+          "flavorNote": "Sharp consonant K in the center keeps every four-letter find crisp and honest."
+        }
+      ]
+    },
+    {
+      "id": "v2-p10-maze-zip",
+      "pageNumber": 10,
+      "type": "maze-zip",
+      "shortTitle": "Mazes & Zip",
+      "title": "Bottle-Harbor Ink Routes",
+      "subtitle": "Drag one continuous press-ink path with your thumb—lift and backtrack cleanly anytime.",
+      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant undo-backtrack.",
+      "puzzles": [
+        {
+          "id": "mz01-coral",
+          "order": 1,
+          "mode": "maze",
+          "title": "The Coral-Arch Bottle Maze",
+          "themeInkHex": "#1B6B6E",
+          "editorialIntro": "Wind through blown-glass arches and branching coral bridges to reach the sunken brass diving bell.",
+          "rulesOneLiner": "Trace a single unbroken passage from the bottle-neck gate to the diving bell without crossing coral walls.",
+          "completionStamp": "NAVIGATED",
+          "completionToast": "Reached the diving bell with dry boots and zero false turns."
+        },
+        {
+          "id": "mz02-tramway",
+          "order": 2,
+          "mode": "zip",
+          "title": "Cork-Dock Tramway Zip",
+          "themeInkHex": "#1D4E89",
+          "editorialIntro": "Route the midday clockwork harbor trolley through stations 1 to N—visiting every dock square once.",
+          "rulesOneLiner": "Connect numbered stops 1 through N in sequence while covering every open dock tile without crossing your track.",
+          "completionStamp": "ON TIME",
+          "completionToast": "Harbor loop cleared on the dot—zero commuters stranded."
+        },
+        {
+          "id": "mz03-telescope",
+          "order": 3,
+          "mode": "zip",
+          "title": "Telescope Spiral Zip",
+          "themeInkHex": "#C23B2B",
+          "editorialIntro": "Link every stargazing deck from eyepiece to objective lens in one unbroken observatory trail.",
+          "rulesOneLiner": "Pass through deck markers 1 through N in order while filling every grid square exactly once.",
+          "completionStamp": "ALIGNED",
+          "completionToast": "Every lens deck linked cleanly—Saturn's rings in razor focus."
+        }
+      ]
+    },
+    {
+      "id": "v2-p11-coloring-jellyfish",
+      "pageNumber": 11,
+      "type": "coloring",
+      "shortTitle": "Glass Jellyfish",
+      "title": "The Clockwork Glass Jellyfish",
+      "subtitle": "Closing stained-glass plate—paint the sea lantern freehand or by number.",
+      "mobilePrompt": "Tap any dome pane—paint freehand or by number.",
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "completionStamp": "FRAMED",
+      "completionToast": "Stained dome lit, brass ribbons set—mounted in your keepsake gallery.",
+      "nanoBananaLineArtPrompt": "Ultra-HD 3:4 vertical pure monochrome Press Charcoal (#1C1B19) Art-Nouveau Tiffany stained-glass and clockwork coloring-book ink line art on clean warm cotton-rag paper (#F7F3E9). Subject: a magnificent glowing mechanical Clockwork Glass Jellyfish soaring dynamically upward through stylized swirling bottle currents, featuring a sweeping scalloped dome bell divided into luminous stained-glass sunbursts and scalloped jewel ribs, solid-black mechanical hub silhouettes inside the bell, and gracefully curving broad ribbon-like stained-glass tentacles ending in smooth teardrop lanterns (ZERO wispy thin hair filaments!). STRICT ANTI-SLIVER RULES: Use bold uniform >= 6px Press Charcoal Tiffany leadlines enclosing 34 to 44 large cleanly closed colorable regions; render tiny interior clockwork teeth strictly as solid-black (#1C1B19) silhouette ornaments so zero microscopic slivers form; keep 10% clear breathing margin all around so zero tentacles clip. ZERO English text, ZERO letters, ZERO numerals, ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill.",
+      "negativePrompt": "text, words, letters, numbers, thin wispy filaments, hairline strokes, tiny gear-tooth slivers, color fill, gray shading, cross-hatching, stippling, muddy blotches, broken contours, clipped tentacles, 3D render, watermark",
+      "palette": [
+        {
+          "index": 1,
+          "name": "Sunburst Gold",
+          "hex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Glowing teardrop tentacle lanterns & dome sunbursts"
+        },
+        {
+          "index": 2,
+          "name": "Ruby Escapement",
+          "hex": "#C23B2B",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Scalloped bell trim & coral jewel medallions"
+        },
+        {
+          "index": 3,
+          "name": "Peacock Teal",
+          "hex": "#1B6B6E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Luminous inner glass bell panes & swirling water arcs"
+        },
+        {
+          "index": 4,
+          "name": "Sapphire Night",
+          "hex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep bottle currents & outer scalloped dome bands"
+        },
+        {
+          "index": 5,
+          "name": "Emerald Wing",
+          "hex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Broad stained-glass ribbon panels & sea-glass crests"
+        },
+        {
+          "index": 6,
+          "name": "Apricot Lantern",
+          "hex": "#E8833A",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Warm glowing core facets & scalloped underside"
+        },
+        {
+          "index": 7,
+          "name": "Royal Amethyst",
+          "hex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep twilight ribbon accents & diamond glass tiles"
+        },
+        {
+          "index": 8,
+          "name": "Burnished Brass",
+          "hex": "#8F5E1E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Mechanical dome ribs, lantern caps & hub casing"
+        }
+      ]
+    }
+  ]
+}

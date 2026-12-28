@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 1,
+  "sprint": "sprint-1-vertical-slice",
+  "issue": {
+    "title": "FOLDED BACK",
+    "issueNumber": 1,
+    "issueLabel": "ISSUE NO. 1",
+    "subtitle": "The Kitchen-Table Edition",
+    "editionLabel": "Pocket Variety Digest • Vol. 1",
+    "coverTagline": "Four tactile print puzzles—crisp ink, dry wit, zero screen clutter.",
+    "tocTitle": "Inside This Issue",
+    "completionStamp": "SOLVED",
+    "inkCompleteStamp": "INK COMPLETE"
+  },
+  "pages": [
+    {
+      "id": "p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Mini Crossword",
+      "title": "5×5 Warm-Up Mini",
+      "authorNote": "Five snappy rows, zero obscure crosswordese—warm up your thumb pencil.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##CAT",
+        "#BRIE",
+        "DRAMA",
+        "OATS#",
+        "EYE##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "CAT",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Furry roommate who shoves your pencil off the desk to test gravity"
+          },
+          {
+            "number": 4,
+            "answer": "BRIE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Soft French wheel that mysteriously empties a box of crackers"
+          },
+          {
+            "number": 5,
+            "answer": "DRAMA",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Theatrical flair—or what follows \"I hate to cause a scene, but...\""
+          },
+          {
+            "number": 6,
+            "answer": "OATS",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Breakfast grains you can roll, steel-cut, or soak overnight in a jar"
+          },
+          {
+            "number": 7,
+            "answer": "EYE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Calm center of a hurricane, or the tiny target on a sewing needle"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "CRATE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Slatted wooden box for hauling vinyl records or orchard apples"
+          },
+          {
+            "number": 2,
+            "answer": "AIMS",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Lines up the dartboard right before letting fly"
+          },
+          {
+            "number": 3,
+            "answer": "TEA",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Hot brew steeped in a pot, or fresh neighborhood gossip you \"spill\""
+          },
+          {
+            "number": 4,
+            "answer": "BRAY",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "A donkey's loud, unmistakable vocal protest"
+          },
+          {
+            "number": 5,
+            "answer": "DOE",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Female deer who opens Maria's singing lesson in \"The Sound of Music\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Maplewood Library",
+      "title": "Quiet Hour at Maplewood Public Library",
+      "subtitle": "Pinch to zoom and tap all 8 things that have no business being in a quiet reading room.",
+      "zeroTextRule": true,
+      "aspectRatio": "3:4",
+      "nanoBananaPrompt": "Vertical 3:4 mid-century editorial book illustration of a sunlit vintage public library reading room in crisp Franco-Belgian ligne claire ink and flat matte gouache wash, uniform warm press-charcoal outlines (#1C1B19), uncoated cotton-rag cream walls (#F7F3E9), restrained print palette of warm oak, Press Cobalt (#1D4E89), Press Green (#266541), Editor's Vermilion (#C23B2B), and Press Ochre (#D49A2A). STRICT RULE: ZERO English words, ZERO signage, ZERO numerals, ZERO readable letters on any books, posters, clocks, or carts. Include these exact 8 visually unmistakable, spatially separated oddities: (1) Top-Left wall above archway: an oversized round cream-faced wall clock with charcoal rim and 12 simple dot markers (no numbers) using a large gleaming silver dinner fork and silver table knife as its clock hands; (2) Top-Center vaulted ceiling: a brass hanging library chandelier holding two glowing round glass goldfish bowls with bright tangerine goldfish swimming inside instead of lamp globes; (3) Top-Right tall oak bookcase with rolling ladder: a cardigan-clad patron on the ladder calmly watering top-shelf hardcover books with a bright Press Green tin watering can as tiny white daisies sprout from the books; (4) Mid-Left oak check-out counter: a stern bespectacled librarian pressing a bright red wooden rubber stamp onto a long crusty golden French baguette on a dark blotter pad; (5) Center long oak reading table: a tweed-vested scholar leaning inches over an open illustrated atlas while peering straight down through oversized brass-and-black binoculars; (6) Mid-Right deep Press Cobalt (#1D4E89) wingback armchair: a fluffy cream-white sheep wearing round brass spectacles sitting politely upright holding an open blank-column newspaper; (7) Bottom-Left plain unlabelled wooden rolling book cart: a pair of bright sunshine-yellow rubber rain boots standing upright neatly between dark cobalt and forest-green hardcover books; (8) Bottom-Right brass umbrella stand by the foyer door: a full-sized wooden canoe paddle standing beside two folded dark umbrellas, dripping bright blue water droplets onto the parquet floor. Flat even daylight, clean readable silhouettes, zero 3D gloss.",
+      "negativePrompt": "text, words, letters, signs, labels, numbers, Roman numerals, book titles, RETURNS sign, QUIET sign, 3D render, Pixar style, glossy plastic shading, neon cyan, purple glow, soft airbrush gradients, photographic blur, depth of field bokeh, dark moody shadows, muddy colors, extra fingers, distorted faces, accidental anatomy errors",
+      "absurdities": [
+        {
+          "id": "clock-cutlery",
+          "index": 1,
+          "zone": "top-left",
+          "shortLabel": "Fork & Knife Clock",
+          "visualSpec": "Oversized cream-faced round wall clock with simple dot markers (zero numerals) using a large silver dinner fork and table knife as its hands.",
+          "revealCaption": "Quarter past lunch. The head librarian swears it still runs like clockwork."
+        },
+        {
+          "id": "goldfish-chandelier",
+          "index": 2,
+          "zone": "top-center",
+          "shortLabel": "Goldfish Chandelier",
+          "visualSpec": "Brass hanging ceiling chandelier fitted with two glowing glass goldfish bowls containing bright orange fish instead of lamp globes.",
+          "revealCaption": "Warm ambient lighting, terrible reading retention—about three seconds max."
+        },
+        {
+          "id": "watering-books",
+          "index": 3,
+          "zone": "top-right",
+          "shortLabel": "Watering the Books",
+          "visualSpec": "Patron on a rolling ladder watering top-shelf encyclopedias with a bright Press Green tin watering can as white daisies sprout from the bindings.",
+          "revealCaption": "The Dewey Decimal System only flourishes if you mist it twice a week."
+        },
+        {
+          "id": "baguette-stamp",
+          "index": 4,
+          "zone": "mid-left",
+          "shortLabel": "Baguette Check-Out",
+          "visualSpec": "Stern librarian at the oak check-out counter stamping a long crusty golden French baguette with a bright vermilion wooden stamp.",
+          "revealCaption": "Overdue sourdough carries a fine of ten cents a day and one pat of butter."
+        },
+        {
+          "id": "atlas-binoculars",
+          "index": 5,
+          "zone": "center",
+          "shortLabel": "Close-Range Binoculars",
+          "visualSpec": "Tweed-vested scholar at the central reading table studying an open atlas from two inches away through oversized brass-and-black binoculars.",
+          "revealCaption": "Fine print is fine print, and Arthur still refuses to admit he needs bifocals."
+        },
+        {
+          "id": "reading-sheep",
+          "index": 6,
+          "zone": "mid-right",
+          "shortLabel": "Woolly Patron",
+          "visualSpec": "Fluffy white sheep wearing round spectacles curled politely in a deep Press Cobalt wingback armchair, holding open a morning newspaper.",
+          "revealCaption": "Quiet, polite, and never dog-ears a page. Honestly, our best patron."
+        },
+        {
+          "id": "shelved-rain-boots",
+          "index": 7,
+          "zone": "bottom-left",
+          "shortLabel": "Rain Boots on Cart",
+          "visualSpec": "Pair of bright sunshine-yellow rubber rain boots shelved upright between dark cobalt and forest-green books on the plain unlabelled oak book cart.",
+          "revealCaption": "Shelved firmly under Rainy-Day Reading. Please return them dry."
+        },
+        {
+          "id": "umbrella-stand-paddle",
+          "index": 8,
+          "zone": "bottom-right",
+          "shortLabel": "Canoe Paddle in Stand",
+          "visualSpec": "Full-sized wooden canoe paddle standing upright inside the brass umbrella stand beside two folded umbrellas, dripping blue water onto the floor.",
+          "revealCaption": "The forecast called for scattered showers. Barnaby never takes chances."
+        }
+      ]
+    },
+    {
+      "id": "p03-dot-to-dot-cat",
+      "pageNumber": 3,
+      "type": "dot-to-dot-coloring",
+      "shortTitle": "Greenhouse Cat",
+      "title": "The Rooftop Greenhouse Cat",
+      "subtitle": "Connect dots 1 to 48, watch the ink details bloom, then color your finished plate right on the page.",
+      "revealTitle": "Ink Complete: Rooftop Greenhouse Cat",
+      "unlockCta": "Color Your Drawing",
+      "coloringModeHint": "Switch anytime between Free Color and Color-by-Number.",
+      "dotCountTarget": 48,
+      "nanoBananaLineArtPrompt": "Pure monochrome Franco-Belgian ligne claire coloring-book ink line art on clean warm cream ground (#F7F3E9), uniform crisp Press Charcoal outlines (#1C1B19) only. Subject: a contented chubby tabby cat curled peacefully on a wooden potting bench inside a sunny rooftop glass greenhouse, flanked by two potted geraniums, hanging fern fronds, a ceramic watering can, and arched skylight window panes showing puffy clouds. STRICT PIPELINE RULES: 100% closed, leak-free solid ink loops enclosing 28 to 40 generously sized colorable regions (no microscopic slivers), ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill, ZERO text or numbers.",
+      "negativePrompt": "color, gray shading, cross-hatching, stippling, sketch marks, broken lines, open gaps in contours, thin hairline scratches, 3D render, text, numbers, watermark",
+      "palette": [
+        {
+          "index": 1,
+          "name": "Marmalade Ginger",
+          "hex": "#DF8234",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Cat coat & warm terracotta rim"
+        },
+        {
+          "index": 2,
+          "name": "Geranium Vermilion",
+          "hex": "#C23B2B",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Potted blooms & cat collar"
+        },
+        {
+          "index": 3,
+          "name": "Sunbeam Ochre",
+          "hex": "#D49A2A",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Warm sunlight, collar bell & flower centers"
+        },
+        {
+          "index": 4,
+          "name": "Botanical Sage",
+          "hex": "#7BA67E",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Sunlit eucalyptus & succulent leaves"
+        },
+        {
+          "index": 5,
+          "name": "Conservatory Pine",
+          "hex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep hanging ferns & monstera fronds"
+        },
+        {
+          "index": 6,
+          "name": "Sky Glass Blue",
+          "hex": "#5B92B8",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Greenhouse skylight panes"
+        },
+        {
+          "index": 7,
+          "name": "Cobalt Night",
+          "hex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Painted ceramic pot & tin watering can"
+        },
+        {
+          "index": 8,
+          "name": "Warm Umber",
+          "hex": "#7A5138",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Wooden potting bench & rich soil"
+        }
+      ]
+    },
+    {
+      "id": "p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "8x8 Nonogram",
+      "title": "Kitchen-Table Picture Logic",
+      "subtitle": "Follow the row and column runs to ink a hidden kitchen-table stamp.",
+      "revealTitle": "Steaming Teacup",
+      "flavorNote": "Still too hot to sip—give it a minute while you flip to the next page.",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 1, 0, 1, 0, 0, 0],
+        [0, 0, 0, 1, 0, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 0, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 0]
+      ],
+      "rowClues": [
+        [1, 1],
+        [1, 1],
+        [5],
+        [7],
+        [5, 1],
+        [7],
+        [4],
+        [7]
+      ],
+      "colClues": [
+        [1],
+        [4, 1],
+        [1, 6],
+        [7],
+        [1, 6],
+        [7],
+        [1, 1, 1],
+        [3]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "filledCells": 40
+      }
+    }
+  ]
+}

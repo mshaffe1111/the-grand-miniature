@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "studioTitle": "Royal Pocket-Press Coloring Studio",
+  "benchmarkAnchor": "GOLDEN_BENCHMARK_MOTH.png",
+  "paletteContract": {
+    "totalSwatches": 16,
+    "coreLockedSwatches": 8,
+    "harmoniousAccents": 8,
+    "maxSwatchNameChars": 18,
+    "maxTooltipChars": 42,
+    "maxPlaqueChars": 48,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "swatches": [
+    {
+      "index": 1,
+      "id": "sunburst-gold",
+      "name": "Sunburst Gold",
+      "hex": "#F0B841",
+      "textOnSwatch": "#1C1B19",
+      "family": "gold",
+      "tier": "core",
+      "ariaLabel": "Sunburst Gold — luminous warm yellow-gold gouache swatch"
+    },
+    {
+      "index": 2,
+      "id": "ruby-escapement",
+      "name": "Ruby Escapement",
+      "hex": "#C23B2B",
+      "textOnSwatch": "#F7F3E9",
+      "family": "red",
+      "tier": "core",
+      "ariaLabel": "Ruby Escapement — rich stained-glass vermilion red swatch"
+    },
+    {
+      "index": 3,
+      "id": "peacock-teal",
+      "name": "Peacock Teal",
+      "hex": "#1B6B6E",
+      "textOnSwatch": "#F7F3E9",
+      "family": "teal",
+      "tier": "core",
+      "ariaLabel": "Peacock Teal — deep jewel turquoise-teal gouache swatch"
+    },
+    {
+      "index": 4,
+      "id": "sapphire-night",
+      "name": "Sapphire Night",
+      "hex": "#1D4E89",
+      "textOnSwatch": "#F7F3E9",
+      "family": "blue",
+      "tier": "core",
+      "ariaLabel": "Sapphire Night — rich twilight cathedral blue swatch"
+    },
+    {
+      "index": 5,
+      "id": "emerald-wing",
+      "name": "Emerald Wing",
+      "hex": "#266541",
+      "textOnSwatch": "#F7F3E9",
+      "family": "green",
+      "tier": "core",
+      "ariaLabel": "Emerald Wing — deep botanical stained-glass green swatch"
+    },
+    {
+      "index": 6,
+      "id": "apricot-lantern",
+      "name": "Apricot Lantern",
+      "hex": "#E8833A",
+      "textOnSwatch": "#1C1B19",
+      "family": "orange",
+      "tier": "core",
+      "ariaLabel": "Apricot Lantern — warm glowing sunset amber-orange swatch"
+    },
+    {
+      "index": 7,
+      "id": "royal-amethyst",
+      "name": "Royal Amethyst",
+      "hex": "#653C78",
+      "textOnSwatch": "#F7F3E9",
+      "family": "purple",
+      "tier": "core",
+      "ariaLabel": "Royal Amethyst — regal plum stained-glass violet swatch"
+    },
+    {
+      "index": 8,
+      "id": "burnished-brass",
+      "name": "Burnished Brass",
+      "hex": "#8F5E1E",
+      "textOnSwatch": "#F7F3E9",
+      "family": "brown",
+      "tier": "core",
+      "ariaLabel": "Burnished Brass — warm antique bronze-ochre swatch"
+    },
+    {
+      "index": 9,
+      "id": "champagne-ivory",
+      "name": "Champagne Ivory",
+      "hex": "#EDE1C3",
+      "textOnSwatch": "#1C1B19",
+      "family": "cream",
+      "tier": "highlight",
+      "ariaLabel": "Champagne Ivory — warm leaded-border parchment cream swatch"
+    },
+    {
+      "index": 10,
+      "id": "coral-blush",
+      "name": "Coral Blush",
+      "hex": "#E37D73",
+      "textOnSwatch": "#1C1B19",
+      "family": "pink",
+      "tier": "highlight",
+      "ariaLabel": "Coral Blush — sunlit rose-window warm coral highlight swatch"
+    },
+    {
+      "index": 11,
+      "id": "seafoam-glass",
+      "name": "Seafoam Glass",
+      "hex": "#5CA49B",
+      "textOnSwatch": "#1C1B19",
+      "family": "teal",
+      "tier": "highlight",
+      "ariaLabel": "Seafoam Glass — bright translucent Tiffany aqua highlight swatch"
+    },
+    {
+      "index": 12,
+      "id": "periwinkle-mist",
+      "name": "Periwinkle Mist",
+      "hex": "#6A8EC2",
+      "textOnSwatch": "#1C1B19",
+      "family": "blue",
+      "tier": "highlight",
+      "ariaLabel": "Periwinkle Mist — airy upper-arch skylight blue highlight swatch"
+    },
+    {
+      "index": 13,
+      "id": "moss-acanthus",
+      "name": "Moss Acanthus",
+      "hex": "#6E9652",
+      "textOnSwatch": "#1C1B19",
+      "family": "green",
+      "tier": "highlight",
+      "ariaLabel": "Moss Acanthus — sunlit Art-Nouveau leaf green highlight swatch"
+    },
+    {
+      "index": 14,
+      "id": "lavender-dusk",
+      "name": "Lavender Dusk",
+      "hex": "#A27FB5",
+      "textOnSwatch": "#1C1B19",
+      "family": "purple",
+      "tier": "highlight",
+      "ariaLabel": "Lavender Dusk — soft twilight amethyst highlight swatch"
+    },
+    {
+      "index": 15,
+      "id": "crimson-velvet",
+      "name": "Crimson Velvet",
+      "hex": "#7E1F24",
+      "textOnSwatch": "#F7F3E9",
+      "family": "red",
+      "tier": "shadow",
+      "ariaLabel": "Crimson Velvet — deep theatrical ruby shadow swatch"
+    },
+    {
+      "index": 16,
+      "id": "umber-walnut",
+      "name": "Umber Walnut",
+      "hex": "#4A3121",
+      "textOnSwatch": "#F7F3E9",
+      "family": "brown",
+      "tier": "shadow",
+      "ariaLabel": "Umber Walnut — dark cabinet-wood and deep brass shadow swatch"
+    }
+  ],
+  "brushSizes": [
+    { "id": "fine", "label": "Fine", "tooltip": "Crisp tip for edges and filigree." },
+    { "id": "medium", "label": "Medium", "tooltip": "Balanced nib for everyday shading." },
+    { "id": "broad", "label": "Broad", "tooltip": "Wide sweep for bold glass panels." }
+  ],
+  "toolTooltips": [
+    {
+      "id": "colored-pencil",
+      "label": "Colored Pencil",
+      "tooltip": "Crisp toothy grain for fine shading."
+    },
+    {
+      "id": "wax-crayon",
+      "label": "Wax Crayon",
+      "tooltip": "Rich textured wax with bold tooth."
+    },
+    {
+      "id": "watercolor",
+      "label": "Watercolor",
+      "tooltip": "Luminous translucent pigment wash."
+    },
+    {
+      "id": "paper-smudger",
+      "label": "Paper Smudger",
+      "aka": "Blending Stump / Tortillon",
+      "tooltip": "Softly blends pencil & crayon gradients."
+    },
+    {
+      "id": "blender-marker",
+      "label": "Blender Marker",
+      "aka": "Colorless Blender",
+      "tooltip": "Melts dry pigment into a silky wash."
+    },
+    {
+      "id": "eraser",
+      "label": "Eraser",
+      "tooltip": "Cleanly lifts pigment back to paper."
+    },
+    {
+      "id": "stay-inside-lines",
+      "label": "Stay Inside Lines",
+      "tooltip": "Auto-masks strokes inside tapped pane."
+    },
+    {
+      "id": "undo",
+      "label": "Undo",
+      "tooltip": "Step back one brushstroke cleanly."
+    },
+    {
+      "id": "redo",
+      "label": "Redo",
+      "tooltip": "Restore the stroke you just undid."
+    }
+  ],
+  "galleryFramingPlaques": [
+    {
+      "id": "plaque-01-skylight",
+      "text": "Pinned to the Royal Aviators' Skylight Gallery."
+    },
+    {
+      "id": "plaque-02-tiffany",
+      "text": "Sunlit Tiffany craft—signed by the Artist!"
+    },
+    {
+      "id": "plaque-03-brass-folio",
+      "text": "Framed in brass for the Pocket-Watch Folio."
+    },
+    {
+      "id": "plaque-04-heirloom",
+      "text": "Hand-shaded heirloom—worthy of the front hall."
+    },
+    {
+      "id": "plaque-05-keepsake",
+      "text": "Jewel gouache set—saved to Studio Keepsake!"
+    },
+    {
+      "id": "plaque-06-exhibition",
+      "text": "Original miniature plate—ready for exhibition."
+    }
+  ]
+}

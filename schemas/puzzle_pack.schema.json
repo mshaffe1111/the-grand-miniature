@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://folded-back.local/schemas/puzzle_pack.schema.json",
+  "title": "FOLDED BACK Canonical Puzzle Pack Schemas",
+  "oneOf": [
+    { "$ref": "#/$defs/VolumeManifest" },
+    { "$ref": "#/$defs/MiniCrosswordData" },
+    { "$ref": "#/$defs/WhatsWrongData" },
+    { "$ref": "#/$defs/DotToDotData" },
+    { "$ref": "#/$defs/ColoringPlateData" },
+    { "$ref": "#/$defs/NonogramData" },
+    { "$ref": "#/$defs/WordleData" },
+    { "$ref": "#/$defs/WordSearchData" },
+    { "$ref": "#/$defs/HangmanData" },
+    { "$ref": "#/$defs/ConnectionsData" },
+    { "$ref": "#/$defs/RebusData" },
+    { "$ref": "#/$defs/MurdleData" },
+    { "$ref": "#/$defs/SpotDiffData" },
+    { "$ref": "#/$defs/HiddenPicturesData" },
+    { "$ref": "#/$defs/SudokuData" },
+    { "$ref": "#/$defs/QueensData" },
+    { "$ref": "#/$defs/CryptogramData" },
+    { "$ref": "#/$defs/CodewordData" },
+    { "$ref": "#/$defs/WordLadderData" },
+    { "$ref": "#/$defs/MazeZipData" }
+  ],
+  "$defs": {
+    "VolumeManifest": {
+      "type": "object",
+      "required": ["schemaVersion", "volumeId", "issueNumber", "title", "subtitle", "editionLabel", "coverArtUrl", "pages"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "volumeId": { "type": "string", "minLength": 2 },
+        "issueNumber": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "editionLabel": { "type": "string" },
+        "coverArtUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "pages": {
+          "type": "array",
+          "minLength": 1,
+          "items": {
+            "type": "object",
+            "required": ["pageNumber", "puzzleId", "kind", "title", "shortTitle", "subtitle", "estimatedMinutes", "difficulty", "dataUrl"],
+            "properties": {
+              "pageNumber": { "type": "integer", "minimum": 1 },
+              "puzzleId": { "type": "string", "minLength": 2 },
+              "kind": { "type": "string" },
+              "title": { "type": "string" },
+              "shortTitle": { "type": "string", "maxLength": 20 },
+              "subtitle": { "type": "string" },
+              "estimatedMinutes": { "type": "integer", "minimum": 1 },
+              "difficulty": { "type": "string", "enum": ["easy", "medium", "spicy"] },
+              "dataUrl": { "type": "string", "pattern": "^\\./puzzles/" }
+            }
+          }
+        }
+      }
+    },
+    "MiniCrosswordData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "authorNote", "rows", "cols", "solutionGrid", "clues"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["mini-crossword", "classic-crossword"] },
+        "title": { "type": "string" },
+        "authorNote": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 11 },
+        "cols": { "type": "integer", "minimum": 5, "maximum": 11 },
+        "solutionGrid": { "type": "array", "items": { "type": "string" } },
+        "clues": {
+          "type": "array",
+          "minLength": 4,
+          "items": {
+            "type": "object",
+            "required": ["number", "direction", "row", "col", "answer", "clue"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1 },
+              "direction": { "enum": ["across", "down"] },
+              "row": { "type": "integer", "minimum": 0 },
+              "col": { "type": "integer", "minimum": 0 },
+              "answer": { "type": "string", "pattern": "^[A-Z]{2,}$" },
+              "clue": { "type": "string", "minLength": 3, "maxLength": 72 }
+            }
+          }
+        }
+      }
+    },
+    "WhatsWrongData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "prompt", "imageUrl", "imageWidth", "imageHeight", "targets"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "whats-wrong" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "imageUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "imageWidth": { "type": "integer", "minimum": 512 },
+        "imageHeight": { "type": "integer", "minimum": 512 },
+        "targets": {
+          "type": "array",
+          "minLength": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "x", "y", "radius", "label", "caption"],
+            "properties": {
+              "id": { "type": "string" },
+              "x": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "y": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "radius": { "type": "number", "minimum": 0.03, "maximum": 0.25 },
+              "label": { "type": "string", "maxLength": 48 },
+              "caption": { "type": "string", "maxLength": 140 }
+            }
+          }
+        }
+      }
+    },
+    "ColoringPlateData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "width", "height", "regionMapUrl", "inkOverlayUrl", "palette", "regions"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "coloring" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "width": { "type": "integer", "minimum": 512 },
+        "height": { "type": "integer", "minimum": 512 },
+        "regionMapUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "inkOverlayUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "palette": {
+          "type": "array",
+          "minLength": 4,
+          "items": {
+            "type": "object",
+            "required": ["index", "name", "hex"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 1 },
+              "name": { "type": "string" },
+              "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+            }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "minLength": 8,
+          "items": {
+            "type": "object",
+            "required": ["id", "labelX", "labelY", "targetColorIndex", "areaPx", "maxInscribedRadiusPx"],
+            "properties": {
+              "id": { "type": "integer", "minimum": 1 },
+              "labelX": { "type": "number", "minimum": 0, "maximum": 1 },
+              "labelY": { "type": "number", "minimum": 0, "maximum": 1 },
+              "targetColorIndex": { "type": "integer", "minimum": 1 },
+              "areaPx": { "type": "integer", "minimum": 200 },
+              "maxInscribedRadiusPx": { "type": "number", "minimum": 5 }
+            }
+          }
+        }
+      }
+    },
+    "DotToDotData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "revealTitle", "width", "height", "completedInkUrl", "closedLoop", "dots", "coloringPlate"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "dot-to-dot" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "revealTitle": { "type": "string" },
+        "width": { "type": "integer", "minimum": 512 },
+        "height": { "type": "integer", "minimum": 512 },
+        "underlayUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "completedInkUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "closedLoop": { "type": "boolean" },
+        "dots": {
+          "type": "array",
+          "minLength": 15,
+          "items": {
+            "type": "object",
+            "required": ["number", "x", "y", "labelAngleDeg"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1 },
+              "x": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "y": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "labelAngleDeg": { "type": "number" },
+              "curveToNext": {
+                "type": "object",
+                "required": ["cp1x", "cp1y", "cp2x", "cp2y"],
+                "properties": {
+                  "cp1x": { "type": "number" },
+                  "cp1y": { "type": "number" },
+                  "cp2x": { "type": "number" },
+                  "cp2y": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "coloringPlate": { "$ref": "#/$defs/ColoringPlateData" }
+      }
+    },
+    "NonogramData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "revealTitle", "rows", "cols", "rowClues", "colClues", "solution", "flavorNote"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "nonogram" },
+        "title": { "type": "string" },
+        "revealTitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 15 },
+        "cols": { "type": "integer", "minimum": 5, "maximum": 15 },
+        "rowClues": { "type": "array", "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } } },
+        "colClues": { "type": "array", "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } } },
+        "solution": { "type": "array", "items": { "type": "array", "items": { "enum": [0, 1] } } },
+        "flavorNote": { "type": "string" }
+      }
+    },
+    "WordleData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "maxGuesses", "wordLength", "entries", "allowedGuesses"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "wordle" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "maxGuesses": { "type": "integer", "minimum": 5, "maximum": 6 },
+        "wordLength": { "type": "integer", "const": 5 },
+        "entries": {
+          "type": "array",
+          "minLength": 1,
+          "items": {
+            "type": "object",
+            "required": ["word", "definition"],
+            "properties": {
+              "word": { "type": "string", "pattern": "^[A-Z]{5}$" },
+              "definition": { "type": "string", "minLength": 5, "maxLength": 95 }
+            }
+          }
+        },
+        "allowedGuesses": {
+          "type": "array",
+          "minLength": 200,
+          "items": { "type": "string", "pattern": "^[A-Z]{5}$" }
+        }
+      }
+    },
+    "WordSearchData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "theme", "editorialIntro", "revealToast", "rows", "cols", "grid", "words"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "word-search" },
+        "title": { "type": "string" },
+        "theme": { "type": "string" },
+        "editorialIntro": { "type": "string", "maxLength": 110 },
+        "revealToast": { "type": "string", "maxLength": 110 },
+        "rows": { "type": "integer", "minimum": 8, "maximum": 12 },
+        "cols": { "type": "integer", "minimum": 8, "maximum": 12 },
+        "grid": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]+$" } },
+        "words": {
+          "type": "array",
+          "minLength": 6,
+          "items": {
+            "type": "object",
+            "required": ["word", "startRow", "startCol", "endRow", "endCol", "highlightHex"],
+            "properties": {
+              "word": { "type": "string", "pattern": "^[A-Z]{3,}$" },
+              "startRow": { "type": "integer", "minimum": 0 },
+              "startCol": { "type": "integer", "minimum": 0 },
+              "endRow": { "type": "integer", "minimum": 0 },
+              "endCol": { "type": "integer", "minimum": 0 },
+              "highlightHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+            }
+          }
+        }
+      }
+    },
+    "HangmanData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "maxWrongGuesses", "stageImageUrls", "entries"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "hangman" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "maxWrongGuesses": { "type": "integer", "const": 6 },
+        "stageImageUrls": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": { "type": "string", "pattern": "^\\./assets/" }
+        },
+        "entries": {
+          "type": "array",
+          "minLength": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "phrase", "category", "hint", "flavorNote"],
+            "properties": {
+              "id": { "type": "string" },
+              "phrase": { "type": "string", "pattern": "^[A-Z ]{6,32}$" },
+              "category": { "type": "string" },
+              "hint": { "type": "string", "maxLength": 95 },
+              "flavorNote": { "type": "string", "maxLength": 110 }
+            }
+          }
+        }
+      }
+    },
+    "ConnectionsData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "maxMistakes", "groups", "initialOrder"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "connections" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "maxMistakes": { "type": "integer", "minimum": 3, "maximum": 5 },
+        "groups": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "difficulty", "category", "explanation", "bandHex", "textHex", "words"],
+            "properties": {
+              "id": { "type": "string" },
+              "difficulty": { "type": "integer", "minimum": 1, "maximum": 4 },
+              "category": { "type": "string" },
+              "explanation": { "type": "string" },
+              "bandHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "textHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "words": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } }
+            }
+          }
+        },
+        "initialOrder": { "type": "array", "minItems": 16, "maxItems": 16, "items": { "type": "string" } }
+      }
+    },
+    "RebusData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "items"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "rebus" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "items": {
+          "type": "array",
+          "minLength": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "layoutType", "primaryText", "acceptedAnswers", "hint", "revealNote"],
+            "properties": {
+              "id": { "type": "string" },
+              "layoutType": { "enum": ["stack", "split", "inside", "crossed", "color-word", "repeat"] },
+              "primaryText": { "type": "string" },
+              "secondaryText": { "type": "string" },
+              "accentHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "acceptedAnswers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "hint": { "type": "string" },
+              "revealNote": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "MurdleData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "caseNumber", "intro", "suspects", "items", "locations", "clues", "solution", "culpritSuspectId", "epilogue"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "murdle" },
+        "title": { "type": "string" },
+        "caseNumber": { "type": "string" },
+        "intro": { "type": "string" },
+        "suspects": { "type": "array", "minItems": 3, "maxItems": 4 },
+        "items": { "type": "array", "minItems": 3, "maxItems": 4 },
+        "locations": { "type": "array", "minItems": 3, "maxItems": 4 },
+        "clues": { "type": "array", "minItems": 3, "items": { "type": "string", "maxLength": 95 } },
+        "solution": { "type": "object" },
+        "culpritSuspectId": { "type": "string" },
+        "epilogue": { "type": "string" }
+      }
+    },
+    "SpotDiffData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "prompt", "imageAUrl", "imageBUrl", "imageWidth", "imageHeight", "targets"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "spot-the-difference" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "imageAUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "imageBUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "imageWidth": { "type": "integer", "minimum": 512 },
+        "imageHeight": { "type": "integer", "minimum": 512 },
+        "targets": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "x", "y", "radius", "label", "caption"],
+            "properties": {
+              "id": { "type": "string" },
+              "x": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "y": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "radius": { "type": "number", "minimum": 0.03, "maximum": 0.25 },
+              "label": { "type": "string", "maxLength": 48 },
+              "caption": { "type": "string", "maxLength": 140 }
+            }
+          }
+        }
+      }
+    },
+    "HiddenPicturesData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "prompt", "imageUrl", "imageWidth", "imageHeight", "objects"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "hidden-pictures" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "imageUrl": { "type": "string", "pattern": "^\\./assets/" },
+        "imageWidth": { "type": "integer", "minimum": 512 },
+        "imageHeight": { "type": "integer", "minimum": 512 },
+        "objects": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "x", "y", "radius", "clue"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string", "maxLength": 48 },
+              "x": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "y": { "type": "number", "minimum": 0.02, "maximum": 0.98 },
+              "radius": { "type": "number", "minimum": 0.03, "maximum": 0.25 },
+              "clue": { "type": "string", "maxLength": 140 }
+            }
+          }
+        }
+      }
+    },
+    "SudokuData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "size", "boxRows", "boxCols", "givens", "solution", "flavorNote"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "sudoku" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "enum": [6, 9] },
+        "boxRows": { "type": "integer", "minimum": 2, "maximum": 3 },
+        "boxCols": { "type": "integer", "minimum": 2, "maximum": 3 },
+        "givens": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 9 } }
+        },
+        "solution": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 9 } }
+        },
+        "flavorNote": { "type": "string" }
+      }
+    },
+    "QueensData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "size", "regions", "regionHexes", "solutionCols", "flavorNote"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "queens" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "type": "integer", "minimum": 5, "maximum": 9 },
+        "regions": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+        },
+        "regionHexes": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "solutionCols": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "flavorNote": { "type": "string" }
+      }
+    },
+    "CryptogramData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "entries"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "cryptogram" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "author", "plaintext", "ciphertext", "starterLetters", "hint"],
+            "properties": {
+              "id": { "type": "string" },
+              "author": { "type": "string" },
+              "plaintext": { "type": "string", "minLength": 10 },
+              "ciphertext": { "type": "string", "minLength": 10 },
+              "starterLetters": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[A-Z]$" }
+              },
+              "hint": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "CodewordData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "rows", "cols", "solutionGrid", "letterToCode", "starterLetters", "flavorNote"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "codeword" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 13 },
+        "cols": { "type": "integer", "minimum": 5, "maximum": 13 },
+        "solutionGrid": { "type": "array", "items": { "type": "string" } },
+        "letterToCode": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 26 }
+        },
+        "starterLetters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]$" }
+        },
+        "flavorNote": { "type": "string" }
+      }
+    },
+    "WordLadderData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "startWord", "endWord", "rungs", "allowedWords"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "word-ladder" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "startWord": { "type": "string", "pattern": "^[A-Z]{3,7}$" },
+        "endWord": { "type": "string", "pattern": "^[A-Z]{3,7}$" },
+        "rungs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["word", "clue"],
+            "properties": {
+              "word": { "type": "string", "pattern": "^[A-Z]{3,7}$" },
+              "clue": { "type": "string", "minLength": 3 }
+            }
+          }
+        },
+        "allowedWords": {
+          "type": "array",
+          "minItems": 10,
+          "items": { "type": "string", "pattern": "^[A-Z]{3,7}$" }
+        }
+      }
+    },
+    "MazeZipData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "mode", "rows", "cols", "waypoints", "solutionPath", "flavorNote"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "maze-zip" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "mode": { "enum": ["zip", "maze"] },
+        "rows": { "type": "integer", "minimum": 4, "maximum": 20 },
+        "cols": { "type": "integer", "minimum": 4, "maximum": 20 },
+        "waypoints": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["number", "row", "col"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1 },
+              "row": { "type": "integer", "minimum": 0 },
+              "col": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 15 } }
+        },
+        "solutionPath": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "flavorNote": { "type": "string" }
+      }
+    }
+  }
+}

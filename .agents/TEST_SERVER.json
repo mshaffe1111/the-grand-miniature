@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "host": "127.0.0.1",
+  "port": 4173,
+  "mode": "vite-dev-live-reload",
+  "sprint": 1,
+  "sprintDurationMinutes": 60,
+  "status": "running",
+  "notes": "Canonical real-time test machine URL for the External Independent Real-Time Game Tester. Always provide this exact URL whenever the external tester contacts the Project Manager."
+}

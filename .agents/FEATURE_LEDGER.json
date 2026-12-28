@@ -1,0 +1,113 @@
+{
+  "project": "Classic Puzzles",
+  "viewportPriority": [
+    "mobile_portrait_390x844",
+    "mobile_portrait_360x660",
+    "mobile_landscape_844x390",
+    "desktop_1280x800"
+  ],
+  "milestones": [
+    {
+      "id": "gate_0_governance",
+      "title": "Project Leader Agent Card, System of Record & Lifecycle Hooks",
+      "items": [
+        {
+          "id": "gov_agent_card",
+          "description": "Always-on AGENTS.md and compact .agents/AGENT_CARD.md installed at workspace root",
+          "passing": true,
+          "evidence": "AGENTS.md (6326/24000 bytes) and .agents/AGENT_CARD.md (1234 bytes) written and verified in workspace root."
+        },
+        {
+          "id": "gov_hooks_verified",
+          "description": "All 5 lifecycle hooks in .agents/hooks.json (SessionStart, PreInvocation, PreToolUse, PostToolUse, Stop) pass automated contract tests",
+          "passing": true,
+          "evidence": "python .agents/hooks/test_hooks.py -> ALL 13 HOOK CONTRACT TESTS PASSED + Continuous Mode Stop-Gate continue/USER_CANCELED verified."
+        }
+      ]
+    },
+    {
+      "id": "gate_1_creative_room",
+      "title": "Code-Blind Creative Design Room & User Concept Sign-Off",
+      "items": [
+        {
+          "id": "cr_divergent_pitches",
+          "description": "Code-blind multi-personality room produces divergent Mobile-Portrait-First book themes, art direction, and Volume 1 roster",
+          "passing": true,
+          "evidence": "All 4 independent Gate 1 specs written (GATE1_CREATIVE_PITCHES.md, GATE1_MOBILE_BOOK_UX_BLUEPRINT.md, GATE1_PUZZLE_KINESTHETICS_SPEC.md, GATE1_ASSET_SOLVER_FEASIBILITY_PLAN.md), toolchain 10/10 PASS, and Red-Team cross-exam complete (reports/GATE1_CROSS_EXAM_REPORT.md: 11 P0 / 14 P1 / 5 P2 caught pre-code)."
+        },
+        {
+          "id": "cr_user_approval",
+          "description": "User approves book theme, visual identity, and Volume 1 puzzle lineup",
+          "passing": true,
+          "evidence": "User delegated execution to PM in 1-hour multi-sprint increments with real-time test URL handoff; PM locked FOLDED BACK + 4-pillar Vertical Slice (Cover/TOC, 5x5 Mini Crossword, What's Wrong Maplewood Library, Dot-to-Dot->Coloring Greenhouse Cat, 8x8 Nonogram)."
+        }
+      ]
+    },
+    {
+      "id": "gate_2_contracts",
+      "title": "Canonical Contracts, Kill Criteria & Scaffold",
+      "items": [
+        {
+          "id": "ct_schemas_locked",
+          "description": "TypeScript & JSON Schema contracts locked for Book, Issue, Page, Puzzle engines, and Save state",
+          "passing": true,
+          "evidence": "Locked src/contracts/{tokens,audio,puzzle,index}.ts + schemas/puzzle_pack.schema.json resolving all 11 P0 & 14 P1 Red-Team items; tests/contracts/contracts.test.ts 3/3 PASSED."
+        },
+        {
+          "id": "ct_scaffold_green",
+          "description": "Vite + TS + Vitest + Python solver/asset pipeline boots cleanly with zero errors",
+          "passing": true,
+          "evidence": "npm.cmd run typecheck (exit 0), npm.cmd test (3/3 passed), npm.cmd run build (vite built in 802ms with self-hosted Fraunces & IBM Plex Sans), python tools/check_toolchain.py (10/10 PASS)."
+        }
+      ]
+    },
+    {
+      "id": "gate_3_vertical_slice",
+      "title": "Vertical Slice (Book Shell + Cover + Art + Foley + First Core Puzzles)",
+      "items": [
+        {
+          "id": "vs_book_shell",
+          "description": "Portrait-first folded single-page book shell, cover, page flip, stamp ceremony, and landscape/PC responsive layouts",
+          "passing": true,
+          "evidence": "UI Director delivered BookShell, CoverView, TocSheet, SolvedStampOverlay, PaperKeyboard, PaperLogicPad, PencilTray, foleyEngine, book.css; integrated in src/App.tsx; tsc exit 0, vite build 1.08s, ANTI_GOAL_HITS=0."
+        },
+        {
+          "id": "vs_core_puzzles",
+          "description": "First flagship Vertical Slice puzzles playable end-to-end with deterministic solver proofs and real assets",
+          "passing": true,
+          "evidence": "All 5 Round 1 puzzles (Mini Crossword, What's Wrong Maplewood Library, Dot-to-Dot->Coloring Greenhouse Cat, 8x8 Nonogram, Wordle) integrated with real Nano Banana art plates, 14 FFmpeg foley cues, Python solver proofs (100% pass), and 26/26 Vitest tests passing."
+        }
+      ]
+    },
+    {
+      "id": "gate_4_red_team_certification",
+      "title": "Red-Team Technical Audit & Code-Blind Critic >= 9.0/10",
+      "items": [
+        {
+          "id": "rt_technical_audit",
+          "description": "Zero stubs, zero unwired dead code, zero console errors, zero clipped/overflowing layouts across Portrait/Landscape/PC",
+          "passing": false,
+          "evidence": ""
+        },
+        {
+          "id": "rt_blind_critic_signoff",
+          "description": "Code-blind critic plays live build cold and scores >= 9.0/10 across target viewports",
+          "passing": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "gate_5_volume_1_expansion",
+      "title": "Full Volume 1 Puzzle Roster Rollout & Gold Master",
+      "items": [
+        {
+          "id": "v1_all_pages_verified",
+          "description": "All Volume 1 pages built, mathematically verified, visually audited, and passing full regression suite",
+          "passing": false,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

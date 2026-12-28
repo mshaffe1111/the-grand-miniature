@@ -1,0 +1,43 @@
+{
+  "id": "v2-p07-codeword",
+  "kind": "codeword",
+  "title": "Bottle-Chart Cipher 7\u00d77",
+  "subtitle": "No written clues\u2014just numbers 1 to 18 replacing letters across a 48px-friendly 7\u00d77 grid.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "TOE#DAY",
+    "ARM#OWE",
+    "BEETLES",
+    "##RIP##",
+    "BEACHES",
+    "OWL#IRK",
+    "WED#NAY"
+  ],
+  "letterToCode": {
+    "A": 3,
+    "B": 13,
+    "C": 5,
+    "D": 4,
+    "E": 7,
+    "H": 8,
+    "I": 17,
+    "K": 9,
+    "L": 11,
+    "M": 10,
+    "N": 12,
+    "O": 6,
+    "P": 1,
+    "R": 14,
+    "S": 15,
+    "T": 18,
+    "W": 2,
+    "Y": 16
+  },
+  "starterLetters": [
+    "E",
+    "D",
+    "S"
+  ],
+  "flavorNote": "All eighteen cipher numbers cracked\u2014zero written clues required."
+}

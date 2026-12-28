@@ -1,0 +1,76 @@
+{
+  "id": "p13-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "The Watchmaker's Observatory Desk",
+  "prompt": "Compare both plates closely and tap all 8 subtle horology differences\u2014zoom into the brass workbench!",
+  "imageAUrl": "./assets/art/observatory-diff-a.webp",
+  "imageBUrl": "./assets/art/observatory-diff-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "obs-clock-hands",
+      "x": 0.262,
+      "y": 0.23,
+      "radius": 0.095,
+      "label": "Shifted Observatory Time",
+      "caption": "Three and a half hours slipped by between plates\u2014from 12:15 straight to 3:45."
+    },
+    {
+      "id": "obs-brass-key",
+      "x": 0.592,
+      "y": 0.392,
+      "radius": 0.11,
+      "label": "Reversed Skeleton Key",
+      "caption": "Somebody spun the master vault key 180 degrees along the mahogany shelf."
+    },
+    {
+      "id": "obs-ruby-jewel",
+      "x": 0.481,
+      "y": 0.62,
+      "radius": 0.072,
+      "label": "Missing Ruby Bearing",
+      "caption": "The crimson escapement ruby popped clean out of the watch's central pivot socket."
+    },
+    {
+      "id": "obs-candle-flame",
+      "x": 0.802,
+      "y": 0.145,
+      "radius": 0.085,
+      "label": "Snuffed Taper Candle",
+      "caption": "A draft from the arched clocktower window blew out the watchmaker's taper."
+    },
+    {
+      "id": "obs-compass-swap",
+      "x": 0.33,
+      "y": 0.82,
+      "radius": 0.13,
+      "label": "Magnifier-to-Compass Swap",
+      "caption": "Traded the bench magnifying glass for a navigator's brass pocket compass."
+    },
+    {
+      "id": "obs-teacup-handle",
+      "x": 0.628,
+      "y": 0.84,
+      "radius": 0.105,
+      "label": "Switched Teacup Handle",
+      "caption": "The gilt porcelain teacup spun around for a left-handed sip between gears."
+    },
+    {
+      "id": "obs-brass-owl",
+      "x": 0.922,
+      "y": 0.538,
+      "radius": 0.095,
+      "label": "Turned Brass Owl",
+      "caption": "The watchmaker's little brass owl turned its head to keep watch out the window."
+    },
+    {
+      "id": "obs-book-stripes",
+      "x": 0.858,
+      "y": 0.855,
+      "radius": 0.105,
+      "label": "Bare Mahogany Spine",
+      "caption": "Every raised gold-gilt band vanished off the middle leather horology volume."
+    }
+  ]
+}

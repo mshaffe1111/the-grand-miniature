@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 2,
+  "sprint": "vol2-batch-b",
+  "issueTitle": "FOLDED BACK",
+  "issueLabel": "ISSUE NO. 2 — The Summer Excursion Issue",
+  "pages": [
+    {
+      "id": "v2-p07-codeword",
+      "pageNumber": 7,
+      "type": "codeword",
+      "shortTitle": "Codeword",
+      "title": "Coastal Cipher 7×7",
+      "editorialIntro": "No written clues—just numbers 1 to 18 replacing letters across a crisp 7×7 grid.",
+      "strategyTips": [
+        "Start with your three given letters (E, D, S) and scan for high-frequency vowels.",
+        "Spot the twin seven-letter rows sharing identical starting and ending patterns.",
+        "Every number stands for one unique letter—assign one cell and all twins fill live."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "TOE#DAY",
+        "ARM#OWE",
+        "BEETLES",
+        "##RIP##",
+        "BEACHES",
+        "OWL#IRK",
+        "WED#NAY"
+      ],
+      "starterLetters": ["E", "D", "S"],
+      "distinctLetterCount": 18,
+      "marqueeWords": ["BEETLES", "BEACHES", "EMERALD", "DOLPHIN"],
+      "completionStamp": "DECODED",
+      "completionToast": "All eighteen numbers cracked—not a single written clue required."
+    },
+    {
+      "id": "v2-p08-word-ladder",
+      "pageNumber": 8,
+      "type": "word-ladder",
+      "shortTitle": "Word Ladder",
+      "title": "One-Letter Trail",
+      "subtitle": "Swap exactly one letter per rung to climb cleanly from the opening word to the finale.",
+      "completionStamp": "CLIMBED",
+      "ladders": [
+        {
+          "id": "wl01-hearth",
+          "order": 1,
+          "title": "Cabin Hearth",
+          "startWord": "COLD",
+          "endWord": "WARM",
+          "rungs": [
+            { "word": "COLD", "clue": "Chilly enough to see your breath on the front porch" },
+            { "word": "CORD", "clue": "Braided parcel string, or a neat stack of split firewood" },
+            { "word": "WORD", "clue": "Single dictionary entry—or a brief spoken promise" },
+            { "word": "WORM", "clue": "Pink soil tunneler surfacing after an April shower" },
+            { "word": "WARM", "clue": "Toasty as cotton socks pulled from a laundry basket" }
+          ],
+          "revealToast": "Four crisp letter swaps and the woodstove is officially roaring."
+        },
+        {
+          "id": "wl02-camp",
+          "order": 2,
+          "title": "Harbor to Campsite",
+          "startWord": "BOAT",
+          "endWord": "TENT",
+          "rungs": [
+            { "word": "BOAT", "clue": "Timber hull bobbing peacefully beside a weathered pier" },
+            { "word": "BOLT", "clue": "Threaded steel fastener—or a sudden lightning flash" },
+            { "word": "BELT", "clue": "Buckled leather strap holding up weekend trousers" },
+            { "word": "BENT", "clue": "Crooked like an iron nail that dodged the hammer" },
+            { "word": "TENT", "clue": "Canvas A-frame shelter pitched under tall conifers" }
+          ],
+          "revealToast": "Docked the dinghy, drove the stakes, and beat the dusk mosquitoes."
+        },
+        {
+          "id": "wl03-dune",
+          "order": 3,
+          "title": "Dune Treasure",
+          "startWord": "SAND",
+          "endWord": "GOLD",
+          "rungs": [
+            { "word": "SAND", "clue": "Fine coastal grit that sneaks into every sneaker" },
+            { "word": "BAND", "clue": "Garage quartet, or a stretchy rubber loop" },
+            { "word": "BOND", "clue": "Firm glue grip, or a tuxedoed secret agent" },
+            { "word": "BOLD", "clue": "Heavy typeface weight—or fearless enough to leap" },
+            { "word": "GOLD", "clue": "Gleaming yellow medal for the top podium finisher" }
+          ],
+          "revealToast": "Sifted a whole shoreline of grit and struck pure twenty-four-karat ink."
+        },
+        {
+          "id": "wl04-coin",
+          "order": 4,
+          "title": "Flip a Coin",
+          "startWord": "HEAD",
+          "endWord": "TAIL",
+          "rungs": [
+            { "word": "HEAD", "clue": "Crowned portrait face of a freshly minted quarter" },
+            { "word": "HEAL", "clue": "Mend smoothly after a scraped knee or stubbed toe" },
+            { "word": "TEAL", "clue": "Deep blue-green shade named after a pond duck" },
+            { "word": "TELL", "clue": "Spin a bedtime fable—or an obvious poker giveaway" },
+            { "word": "TALL", "clue": "Lanky enough to reach the high pantry cupboard" },
+            { "word": "TAIL", "clue": "Reverse coin toss—or what an eager puppy wags" }
+          ],
+          "revealToast": "Five steps from portrait to reverse—call it in the air next time."
+        }
+      ]
+    },
+    {
+      "id": "v2-p09-letter-wheel",
+      "pageNumber": 9,
+      "type": "letter-wheel",
+      "shortTitle": "Letter Wheel",
+      "title": "Paper Beehive",
+      "subtitle": "Build 4+ letter words using the center ink tile every time—spot the 7-letter pangram for bonus ink.",
+      "ranks": [
+        { "id": "scribbler", "label": "Scribbler" },
+        { "id": "wordsmith", "label": "Wordsmith" },
+        { "id": "inkmaster", "label": "Inkmaster" },
+        { "id": "chief-editor", "label": "Chief Editor" }
+      ],
+      "pangramToast": "PANGRAM STAMPED! Every single petal on the wheel put to good use.",
+      "hives": [
+        {
+          "id": "lw01-porch",
+          "order": 1,
+          "title": "Summer Reading Porch",
+          "center": "G",
+          "outer": ["A", "D", "E", "I", "N", "R"],
+          "featuredPangrams": ["READING", "GARDENING", "DRAINAGE"],
+          "flavorNote": "Three everyday pangrams tucked into one airy porch hive—zero cheap S-plurals."
+        },
+        {
+          "id": "lw02-pier",
+          "order": 2,
+          "title": "Sunshower Over the Pier",
+          "center": "B",
+          "outer": ["A", "I", "N", "O", "R", "W"],
+          "featuredPangrams": ["RAINBOW"],
+          "flavorNote": "Follow a quick coastal squall until all seven letters arch across the sky."
+        },
+        {
+          "id": "lw03-pack",
+          "order": 3,
+          "title": "Campfire Packing List",
+          "center": "K",
+          "outer": ["A", "B", "E", "L", "N", "T"],
+          "featuredPangrams": ["BLANKET"],
+          "flavorNote": "Sharp consonant K in the center keeps every four-letter find crisp and honest."
+        }
+      ]
+    },
+    {
+      "id": "v2-p10-maze-zip",
+      "pageNumber": 10,
+      "type": "maze-zip",
+      "shortTitle": "Mazes & Zip",
+      "title": "Ink-Trail Routes",
+      "subtitle": "Drag one continuous press-ink path with your thumb—lift and rewind anytime without smudging.",
+      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant undo-backtrack.",
+      "puzzles": [
+        {
+          "id": "mz01-hedge",
+          "order": 1,
+          "mode": "maze",
+          "title": "Botanical Hedge Maze",
+          "themeInkHex": "#266541",
+          "editorialIntro": "Wind through trimmed Press Green boxwood corridors to reach the sunlit stone gazebo.",
+          "rulesOneLiner": "Trace a single clear footpath from the iron garden gate to the center gazebo without crossing hedges.",
+          "completionStamp": "ESCAPED",
+          "completionToast": "Made it to the stone gazebo with your shoes spotless and zero hedge-hopping."
+        },
+        {
+          "id": "mz02-subway",
+          "order": 2,
+          "mode": "zip",
+          "title": "Subway Line Zip",
+          "themeInkHex": "#1D4E89",
+          "editorialIntro": "Route the midday express through every downtown stop in numbered order—visit every tile once.",
+          "rulesOneLiner": "Connect stations 1 through N in order, filling every open block without ever crossing your own track.",
+          "completionStamp": "ON TIME",
+          "completionToast": "Express loop complete—not a single commuter stranded at Platform 4."
+        },
+        {
+          "id": "mz03-alpine",
+          "order": 3,
+          "mode": "zip",
+          "title": "Alpine Trail Zip",
+          "themeInkHex": "#C23B2B",
+          "editorialIntro": "Link every wooden trailpost from basecamp to ridge overlook in one unbroken switchback loop.",
+          "rulesOneLiner": "Pass through markers 1 through N in sequence while covering every meadow square exactly once.",
+          "completionStamp": "SUMMITED",
+          "completionToast": "Clean switchbacks from trailhead to ridge—saved the thermos cocoa for the view."
+        }
+      ]
+    }
+  ]
+}

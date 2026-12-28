@@ -1,0 +1,207 @@
+/**
+ * Illustrated Stage Preview Plates for the AAA Puzzle Select Hub (ZERO procedural SVG doodles!).
+ * Resolves real Ultra-HD artwork via strict canonical cascade (zero speculative 404 probing!):
+ *   1. manifest page.thumbnailUrl / page.coverUrl (only when explicitly declared in manifest.json)
+ *   2. Real raster artwork extracted directly from loaded puzzle JSON cache
+ *   3. Exact subject-matched flagship Issue No. 1 plate
+ *   4. Minimalist Antique-Brass Roman-Numeral Bookbinder Cloth Emblem (pure typographic fallback)
+ */
+
+import React, { useEffect, useMemo, useState } from 'react';
+import { resolveAssetUrl, type PuzzleKind, type VolumePageRef } from '../contracts/puzzle';
+
+const ROMAN_NUMERALS = [
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII',
+  'XIII',
+  'XIV',
+  'XV',
+];
+
+const BOOKBINDER_CLOTH_BY_KIND: Record<PuzzleKind, string> = {
+  'mini-crossword': 'linear-gradient(145deg, #163052 0%, #244E82 100%)',
+  'classic-crossword': 'linear-gradient(145deg, #122947 0%, #1F4370 100%)',
+  'whats-wrong': 'linear-gradient(145deg, #5A1E1A 0%, #8C2F27 100%)',
+  'dot-to-dot': 'linear-gradient(145deg, #174647 0%, #246858 100%)',
+  coloring: 'linear-gradient(145deg, #194C36 0%, #297353 100%)',
+  nonogram: 'linear-gradient(145deg, #4F3618 0%, #825A28 100%)',
+  wordle: 'linear-gradient(145deg, #1B4A31 0%, #2B6D49 100%)',
+  'word-search': 'linear-gradient(145deg, #4E2448 0%, #75386B 100%)',
+  hangman: 'linear-gradient(145deg, #1E3E5C 0%, #2E628E 100%)',
+  connections: 'linear-gradient(145deg, #272B66 0%, #3E4494 100%)',
+  rebus: 'linear-gradient(145deg, #6E2817 0%, #A33F24 100%)',
+  murdle: 'linear-gradient(145deg, #4F181D 0%, #7B252D 100%)',
+  'spot-the-difference': 'linear-gradient(145deg, #6B1F26 0%, #9E3039 100%)',
+  'hidden-pictures': 'linear-gradient(145deg, #234229 0%, #386640 100%)',
+  sudoku: 'linear-gradient(145deg, #1B3B50 0%, #2B5B78 100%)',
+  queens: 'linear-gradient(145deg, #451F4B 0%, #6A3273 100%)',
+  cryptogram: 'linear-gradient(145deg, #403024 0%, #664D3A 100%)',
+  codeword: 'linear-gradient(145deg, #3C2E24 0%, #5F4938 100%)',
+  'word-ladder': 'linear-gradient(145deg, #5B3318 0%, #894E25 100%)',
+  'maze-zip': 'linear-gradient(145deg, #1F4138 0%, #316456 100%)',
+};
+
+interface ResolvedArtCandidate {
+  src: string;
+  inkOverlay?: string;
+  objectPosition?: string;
+}
+
+function buildArtCandidates(
+  page: VolumePageRef,
+  cachedPuzzleData?: unknown,
+): ResolvedArtCandidate[] {
+  const candidates: ResolvedArtCandidate[] = [];
+  const extPage = page as VolumePageRef & {
+    thumbnailUrl?: string;
+    coverUrl?: string;
+  };
+
+  // 1. Explicit manifest thumbnailUrl / coverUrl takes highest canonical priority (zero speculative 404 probes!)
+  if (typeof extPage.thumbnailUrl === 'string' && extPage.thumbnailUrl.trim().length > 0) {
+    candidates.push({ src: resolveAssetUrl(extPage.thumbnailUrl.trim()) });
+  }
+  if (typeof extPage.coverUrl === 'string' && extPage.coverUrl.trim().length > 0) {
+    candidates.push({ src: resolveAssetUrl(extPage.coverUrl.trim()) });
+  }
+
+  // 2. Real raster artwork extracted directly from loaded puzzle JSON cache (guaranteed 100% subject match)
+  if (cachedPuzzleData && typeof cachedPuzzleData === 'object' && !Array.isArray(cachedPuzzleData)) {
+    const obj = cachedPuzzleData as Record<string, unknown>;
+    if (typeof obj.imageUrl === 'string' && obj.imageUrl.trim()) {
+      candidates.push({ src: resolveAssetUrl(obj.imageUrl.trim()) });
+    } else if (typeof obj.underlayUrl === 'string' && obj.underlayUrl.trim()) {
+      candidates.push({
+        src: resolveAssetUrl(obj.underlayUrl.trim()),
+        inkOverlay:
+          typeof obj.completedInkUrl === 'string' && obj.completedInkUrl.trim()
+            ? resolveAssetUrl(obj.completedInkUrl.trim())
+            : undefined,
+      });
+    } else if (typeof obj.completedInkUrl === 'string' && obj.completedInkUrl.trim()) {
+      candidates.push({ src: resolveAssetUrl(obj.completedInkUrl.trim()) });
+    } else if (Array.isArray(obj.stageImageUrls) && typeof obj.stageImageUrls[0] === 'string') {
+      candidates.push({ src: resolveAssetUrl(String(obj.stageImageUrls[0])) });
+    }
+  }
+
+  // 4. Subject-verified flagship Issue No. 1 plates (ONLY when puzzleId/title matches!)
+  const idLower = page.puzzleId.toLowerCase();
+  const titleLower = `${page.title} ${page.shortTitle}`.toLowerCase();
+  if (page.kind === 'whats-wrong' && (idLower.includes('piano') || titleLower.includes('piano'))) {
+    candidates.push({
+      src: resolveAssetUrl('./assets/art/grand-piano-whats-wrong.webp'),
+      objectPosition: 'center 38%',
+    });
+  } else if (
+    (page.kind === 'dot-to-dot' || page.kind === 'coloring') &&
+    (idLower.includes('moth') || titleLower.includes('moth'))
+  ) {
+    candidates.push({
+      src: resolveAssetUrl('./assets/art/moth-underlay.webp'),
+      inkOverlay: resolveAssetUrl('./assets/art/moth-ink.png'),
+      objectPosition: 'center 42%',
+    });
+  } else if (page.kind === 'hangman') {
+    candidates.push({
+      src: resolveAssetUrl('./assets/art/hangman-ringmaster-0.webp'),
+      objectPosition: 'center 28%',
+    });
+  }
+
+  // Deduplicate by src while preserving strict priority order
+  const seen = new Set<string>();
+  return candidates.filter((c) => {
+    if (seen.has(c.src)) return false;
+    seen.add(c.src);
+    return true;
+  });
+}
+
+export const PuzzleStagePreview: React.FC<{
+  page: VolumePageRef;
+  accentHex: string;
+  cachedPuzzleData?: unknown;
+}> = ({ page, accentHex, cachedPuzzleData }) => {
+  const [fetchedData, setFetchedData] = useState<unknown>(undefined);
+  const resolvedData = cachedPuzzleData ?? fetchedData;
+  const candidates = useMemo(
+    () => buildArtCandidates(page, resolvedData),
+    [page, resolvedData],
+  );
+  const [candidateIdx, setCandidateIdx] = useState(0);
+
+  // If canonical thumbnail 404s and puzzle JSON isn't cached yet, dynamically inspect page.dataUrl for real plate art
+  useEffect(() => {
+    if (resolvedData !== undefined) return;
+    if (candidateIdx < candidates.length) return;
+    if (typeof fetch !== 'function' || !page.dataUrl) return;
+    let cancelled = false;
+    fetch(resolveAssetUrl(page.dataUrl), { cache: 'default' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: unknown) => {
+        if (!cancelled && json) {
+          setFetchedData(json);
+        }
+      })
+      .catch(() => {
+        // Silent graceful fallback to antique-brass Roman-numeral bookbinder cloth plate
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [candidateIdx, candidates.length, page.dataUrl, resolvedData]);
+
+  const activeCandidate = candidates[candidateIdx] ?? null;
+  const roman =
+    ROMAN_NUMERALS[(page.pageNumber - 1) % ROMAN_NUMERALS.length] ??
+    String(page.pageNumber);
+  const clothBg = BOOKBINDER_CLOTH_BY_KIND[page.kind] ?? accentHex;
+
+  return (
+    <div
+      className="fb-hub-card-art"
+      style={{ background: clothBg }}
+      aria-hidden="true"
+    >
+      {activeCandidate ? (
+        <div className="fb-hub-photo-stack">
+          <img
+            key={activeCandidate.src}
+            src={activeCandidate.src}
+            alt=""
+            className="fb-hub-card-photo"
+            style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
+            onError={() => setCandidateIdx((i) => i + 1)}
+          />
+          {activeCandidate.inkOverlay && (
+            <img
+              src={activeCandidate.inkOverlay}
+              alt=""
+              className="fb-hub-card-photo fb-hub-card-ink"
+              style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
+            />
+          )}
+        </div>
+      ) : (
+        /* Graceful minimalist antique-brass bookbinder cloth plate (zero cartoon doodles!) */
+        <div className="fb-hub-brass-plate">
+          <span className="fb-hub-brass-frame" />
+          <span className="fb-hub-brass-ornament">✦</span>
+          <span className="fb-hub-brass-roman">{roman}</span>
+          <span className="fb-hub-brass-rule" />
+        </div>
+      )}
+    </div>
+  );
+};

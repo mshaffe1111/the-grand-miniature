@@ -1,0 +1,2362 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 2,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Ship-in-a-Bottle Archipelago",
+  "bankPurpose": "Issue No. 2 High-Craft Replayability — 3 6x6 Sudokus, 2 9x9 Sudokus, 3 6x6 Queens, 2 7x7 Queens, 2 Zip Hamiltonian Paths, 2 7x7 Classic Crosswords, 3 Cryptograms, 3 Word Ladders, and 2 Letter Wheels.",
+  "sudoku6x6ReplayBoards": [
+    {
+      "id": "sd6-01-calm-lagoon",
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "easy",
+      "tierLabel": "Calm Tide",
+      "shortTitle": "Calm Lagoon 6×6",
+      "title": "Calm Lagoon 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 18,
+      "puzzle": [
+        [
+          4,
+          0,
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          6,
+          3,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          5,
+          3,
+          6,
+          1
+        ],
+        [
+          6,
+          1,
+          0,
+          5,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          5,
+          6,
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          6,
+          4,
+          5
+        ],
+        [
+          1,
+          6,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          6,
+          1
+        ],
+        [
+          6,
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        [
+          5,
+          3,
+          2,
+          4,
+          1,
+          6
+        ]
+      ],
+      "completionToast": "Calm Lagoon charted clean—smooth glass water all the way home!",
+      "verification": {
+        "solutionCount": 1
+      }
+    },
+    {
+      "id": "sd6-02-trade-winds",
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "medium",
+      "tierLabel": "Brisk Breeze",
+      "shortTitle": "Trade Winds 6×6",
+      "title": "Trade Winds 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 14,
+      "puzzle": [
+        [
+          2,
+          0,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          5,
+          3,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          6,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          6,
+          4,
+          3,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          2,
+          6,
+          4
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          6,
+          1,
+          5,
+          3
+        ],
+        [
+          6,
+          4,
+          2,
+          5,
+          3,
+          1
+        ],
+        [
+          1,
+          5,
+          3,
+          6,
+          4,
+          2
+        ]
+      ],
+      "completionToast": "Trade Winds trimmed sharp—every 2×3 compass box locked tight!",
+      "verification": {
+        "solutionCount": 1
+      }
+    },
+    {
+      "id": "sd6-03-deep-reef",
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "spicy",
+      "tierLabel": "Deep Sounding",
+      "shortTitle": "Deep Reef 6×6",
+      "title": "Deep Reef 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 11,
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          5,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          2,
+          6,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          5,
+          2,
+          4,
+          3
+        ],
+        [
+          5,
+          2,
+          3,
+          4,
+          1,
+          6
+        ],
+        [
+          6,
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          6,
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          5,
+          1,
+          3,
+          6,
+          4
+        ]
+      ],
+      "completionToast": "Deep Reef conquered with eleven givens—master navigator work!",
+      "verification": {
+        "solutionCount": 1
+      }
+    }
+  ],
+  "queens6x6ReplayBoards": [
+    {
+      "id": "q6-01-coral-atoll",
+      "type": "queens",
+      "size": 6,
+      "difficulty": "easy",
+      "shortTitle": "Coral Atoll 6×6",
+      "title": "Coral Atoll Archipelago",
+      "subtitle": "Spot the twin two-cell sandbars first—they unlock the whole bay.",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Sand",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Coral",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Lagoon",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Cove",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Reef",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Shoal",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          0,
+          2,
+          2,
+          4
+        ],
+        [
+          3,
+          0,
+          0,
+          2,
+          2,
+          4
+        ],
+        [
+          3,
+          3,
+          2,
+          2,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          2,
+          2,
+          4,
+          4
+        ]
+      ],
+      "solutionColsByRow": [
+        2,
+        5,
+        3,
+        0,
+        4,
+        1
+      ],
+      "completionToast": "All six Coral Atoll crowns seated—zero touching diagonals!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true
+      }
+    },
+    {
+      "id": "q6-02-lantern-isles",
+      "type": "queens",
+      "size": 6,
+      "difficulty": "medium",
+      "shortTitle": "Lantern Isles",
+      "title": "Lantern Isles Chain",
+      "subtitle": "Balanced island regions—use column pinning to prune neighbors.",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Sand",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Coral",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Lagoon",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Cove",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Reef",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Shoal",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          4,
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          4,
+          1,
+          3,
+          3
+        ],
+        [
+          5,
+          4,
+          4,
+          5,
+          5,
+          3
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          3
+        ]
+      ],
+      "solutionColsByRow": [
+        5,
+        2,
+        0,
+        4,
+        1,
+        3
+      ],
+      "completionToast": "Lantern Isles crowned clean—every lighthouse beams uncontested!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true
+      }
+    },
+    {
+      "id": "q6-03-compass-shoals",
+      "type": "queens",
+      "size": 6,
+      "difficulty": "spicy",
+      "shortTitle": "Compass Shoals",
+      "title": "Compass Shoals Challenge",
+      "subtitle": "Zero tiny giveaway islands—pure region-and-corner deduction!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Sand",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Coral",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Lagoon",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Cove",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Reef",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Shoal",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          5,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          4,
+          4
+        ]
+      ],
+      "solutionColsByRow": [
+        4,
+        1,
+        3,
+        5,
+        2,
+        0
+      ],
+      "completionToast": "Compass Shoals solved cold—royal admiralty deduction!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true
+      }
+    }
+  ],
+  "cryptogramReplayPuzzles": [
+    {
+      "id": "cr06-compass",
+      "order": 6,
+      "difficulty": "breezy",
+      "plaintext": "A TRUE COMPASS NEVER ARGUES WITH THE WIND; IT SIMPLY POINTS HOME AND LETS THE SAILS CATCH UP.",
+      "ciphertext": "X OHRT GVFUXEE PTCTH XHYRTE LBOA OAT LBPK; BO EBFUJW UVBPOE AVFT XPK JTOE OAT EXBJE GXOGA RU.",
+      "attribution": "Harbor Master's Logbook, Issue No. 2",
+      "hint": "Start with the lone single-letter word, then spot the repeated three-letter opener."
+    },
+    {
+      "id": "cr07-lighthouse",
+      "order": 7,
+      "difficulty": "clever",
+      "plaintext": "EVEN THE TALLEST LIGHTHOUSE STARTED AS ONE SMALL LANTERN REFUSING TO BLINK IN THE FOG.",
+      "ciphertext": "KYKT CGK CMNNKWC NQSGCGLXWK WCMPCKB MW LTK WUMNN NMTCKPT PKOXWQTS CL RNQTV QT CGK OLS.",
+      "attribution": "Ruby Lighthouse Keeper, Issue No. 2",
+      "hint": "Spot the four-letter opener whose 1st and 3rd letters match, plus the doubled ending."
+    },
+    {
+      "id": "cr08-cork",
+      "order": 8,
+      "difficulty": "sharp",
+      "plaintext": "KEEP ONE HAND ON THE HELM AND THE OTHER ON THE CORK; BOTTLE TIDES NEVER SEND WARNINGS.",
+      "ciphertext": "XUUW NPU DGPO NP RDU DUVC GPO RDU NRDUJ NP RDU KNJX; ZNRRVU RHOUA PUYUJ AUPO FGJPHPEA.",
+      "attribution": "Bottle-Harbor Almanac, Issue No. 2",
+      "hint": "Spot the three-letter word appearing three times—and the shorter two-letter word twice."
+    }
+  ],
+  "wordLadderReplayPuzzles": [
+    {
+      "id": "wl05-sail-port",
+      "order": 5,
+      "title": "Harbor Entry",
+      "startWord": "SAIL",
+      "endWord": "PORT",
+      "stepCount": 5,
+      "rungs": [
+        {
+          "word": "SAIL",
+          "clue": "Canvas wing catching a crisp glass-bottle breeze"
+        },
+        {
+          "word": "WAIL",
+          "clue": "Mournful foghorn howl echoing off the glass neck"
+        },
+        {
+          "word": "WAIT",
+          "clue": "Hold steady at the lock gate until the tide rises"
+        },
+        {
+          "word": "WART",
+          "clue": "Bumpy fairytale blemish blamed unfairly on toads"
+        },
+        {
+          "word": "PART",
+          "clue": "Single gear, theatrical role, or tidy hair line"
+        },
+        {
+          "word": "PORT",
+          "clue": "Safe harbor berth—and the left side of a ship"
+        }
+      ],
+      "revealToast": "Five clean hops and your clipper glides safely into berth!"
+    },
+    {
+      "id": "wl06-cork-ship",
+      "order": 6,
+      "title": "Uncork the Clipper",
+      "startWord": "CORK",
+      "endWord": "SHIP",
+      "stepCount": 5,
+      "rungs": [
+        {
+          "word": "CORK",
+          "clue": "Stopper keeping the whole bottle tide from spilling"
+        },
+        {
+          "word": "CORN",
+          "clue": "Golden summer cob ready for butter and salt"
+        },
+        {
+          "word": "COIN",
+          "clue": "Jingly brass pocket piece flipped to settle bets"
+        },
+        {
+          "word": "CHIN",
+          "clue": "What you keep bravely up—or rest on your palm"
+        },
+        {
+          "word": "CHIP",
+          "clue": "Crisp potato crunch or tiny porcelain nick"
+        },
+        {
+          "word": "SHIP",
+          "clue": "Three-masted walnut vessel sailing the bottle sea"
+        }
+      ],
+      "revealToast": "From bottle cork straight to full-rigged clipper in five swaps!"
+    },
+    {
+      "id": "wl07-wind-calm",
+      "order": 7,
+      "title": "After the Squall",
+      "startWord": "WIND",
+      "endWord": "CALM",
+      "stepCount": 5,
+      "rungs": [
+        {
+          "word": "WIND",
+          "clue": "Gusty breeze puffing every miniature sail full"
+        },
+        {
+          "word": "BIND",
+          "clue": "Stitch folio pages tightly into a collector book"
+        },
+        {
+          "word": "BAND",
+          "clue": "Lively brass ensemble—or a ribbon around a hat"
+        },
+        {
+          "word": "BALD",
+          "clue": "Like a shiny billiard ball or majestic eagle"
+        },
+        {
+          "word": "BALM",
+          "clue": "Soothing herbal salve for chapped sailor hands"
+        },
+        {
+          "word": "CALM",
+          "clue": "Mirror-smooth harbor water right after a storm"
+        }
+      ],
+      "revealToast": "Squall settled! Five smooth rungs from gusty wind to flat calm."
+    }
+  ],
+  "letterWheelReplayHives": [
+    {
+      "id": "lw04-pelican-pier",
+      "order": 4,
+      "title": "Pelican Pier",
+      "center": "P",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "I",
+        "L",
+        "N"
+      ],
+      "featuredPangrams": [
+        "PELICAN",
+        "PINNACLE"
+      ],
+      "flavorNote": "Two crisp coastal pangrams plus forty-three everyday words—zero S-plurals!",
+      "validWords": [
+        "ALPINE",
+        "APPEAL",
+        "APPLE",
+        "CAPE",
+        "CLAP",
+        "CLIP",
+        "EPIC",
+        "LAPEL",
+        "LEAP",
+        "NAPE",
+        "PACE",
+        "PAIL",
+        "PAIN",
+        "PALACE",
+        "PALE",
+        "PALL",
+        "PANE",
+        "PANEL",
+        "PANIC",
+        "PAPA",
+        "PAPAL",
+        "PEACE",
+        "PEAL",
+        "PECAN",
+        "PEEL",
+        "PEEP",
+        "PELICAN",
+        "PENAL",
+        "PENCE",
+        "PENCIL",
+        "PENNE",
+        "PICNIC",
+        "PIECE",
+        "PILE",
+        "PILL",
+        "PINE",
+        "PINNACLE",
+        "PIPE",
+        "PLACE",
+        "PLAIN",
+        "PLAN",
+        "PLANE",
+        "PLEA"
+      ]
+    },
+    {
+      "id": "lw05-barnacle-bay",
+      "order": 5,
+      "title": "Barnacle Bay",
+      "center": "B",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "L",
+        "N",
+        "R"
+      ],
+      "featuredPangrams": [
+        "BARNACLE"
+      ],
+      "flavorNote": "Anchored by BARNACLE with thirty-three punchy words—zero cheap S-plurals!",
+      "validWords": [
+        "ABLE",
+        "BALE",
+        "BALL",
+        "BANAL",
+        "BANANA",
+        "BANE",
+        "BANNER",
+        "BARBER",
+        "BARE",
+        "BARN",
+        "BARNACLE",
+        "BARREL",
+        "BARREN",
+        "BEAN",
+        "BEAR",
+        "BEARER",
+        "BEEN",
+        "BEER",
+        "BELL",
+        "BELLE",
+        "BLAB",
+        "BLARE",
+        "BRACE",
+        "BRAN",
+        "CABAL",
+        "CABANA",
+        "CABLE",
+        "CRAB",
+        "ENABLE",
+        "LABEL",
+        "RABBLE",
+        "REBAR",
+        "REBEL"
+      ]
+    }
+  ],
+  "sudoku9x9ReplayBoards": [
+    {
+      "id": "sd9-01-sextant-chart",
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "medium",
+      "tierLabel": "Brisk Breeze",
+      "shortTitle": "Sextant Chart 9×9",
+      "title": "Sextant Chart 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 34,
+      "puzzle": [
+        [
+          7,
+          0,
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          8,
+          0,
+          9
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          5,
+          6,
+          8
+        ],
+        [
+          2,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          3
+        ],
+        [
+          5,
+          9,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          6,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          8,
+          6,
+          5,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          7,
+          6,
+          9,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          8,
+          3,
+          5,
+          7,
+          4,
+          9,
+          6,
+          1,
+          2
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          6,
+          5,
+          8,
+          7,
+          9
+        ],
+        [
+          1,
+          7,
+          3,
+          2,
+          9,
+          4,
+          5,
+          6,
+          8
+        ],
+        [
+          2,
+          8,
+          4,
+          5,
+          7,
+          6,
+          1,
+          9,
+          3
+        ],
+        [
+          5,
+          9,
+          6,
+          1,
+          3,
+          8,
+          7,
+          2,
+          4
+        ],
+        [
+          6,
+          5,
+          1,
+          9,
+          2,
+          3,
+          4,
+          8,
+          7
+        ],
+        [
+          3,
+          2,
+          7,
+          4,
+          8,
+          1,
+          9,
+          5,
+          6
+        ],
+        [
+          9,
+          4,
+          8,
+          6,
+          5,
+          7,
+          2,
+          3,
+          1
+        ]
+      ],
+      "completionToast": "Sextant Chart plotted clean—every 3×3 bearing locked true.",
+      "verification": {
+        "solutionCount": 1,
+        "zeroGuessingLogicSolvable": true,
+        "techniques": {
+          "naked_single": 42,
+          "hidden_single": 5,
+          "locked_cand": 0,
+          "naked_pair": 0
+        }
+      }
+    },
+    {
+      "id": "sd9-02-abyssal-meridian",
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "spicy",
+      "tierLabel": "Deep Sounding",
+      "shortTitle": "Meridian Chart 9×9",
+      "title": "Abyssal Meridian 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 27,
+      "puzzle": [
+        [
+          9,
+          0,
+          6,
+          7,
+          8,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          4,
+          0,
+          0,
+          2,
+          3,
+          8,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          7,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          7,
+          2,
+          5,
+          0,
+          9
+        ]
+      ],
+      "solution": [
+        [
+          9,
+          5,
+          6,
+          7,
+          8,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          1,
+          8,
+          7,
+          4,
+          2,
+          3,
+          9,
+          5,
+          6
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          7,
+          1,
+          8
+        ],
+        [
+          3,
+          6,
+          2,
+          9,
+          4,
+          7,
+          1,
+          8,
+          5
+        ],
+        [
+          4,
+          1,
+          5,
+          2,
+          3,
+          8,
+          6,
+          9,
+          7
+        ],
+        [
+          7,
+          9,
+          8,
+          1,
+          5,
+          6,
+          3,
+          4,
+          2
+        ],
+        [
+          5,
+          7,
+          3,
+          8,
+          9,
+          4,
+          2,
+          6,
+          1
+        ],
+        [
+          6,
+          2,
+          9,
+          3,
+          1,
+          5,
+          8,
+          7,
+          4
+        ],
+        [
+          8,
+          4,
+          1,
+          6,
+          7,
+          2,
+          5,
+          3,
+          9
+        ]
+      ],
+      "completionToast": "Twenty-seven givens cracked cold—zero guesswork on deck.",
+      "verification": {
+        "solutionCount": 1,
+        "zeroGuessingLogicSolvable": true,
+        "techniques": {
+          "naked_single": 44,
+          "hidden_single": 10,
+          "locked_cand": 9,
+          "naked_pair": 0
+        }
+      }
+    }
+  ],
+  "queens7x7ReplayBoards": [
+    {
+      "id": "q7-01-archipelago-ring",
+      "type": "queens",
+      "size": 7,
+      "difficulty": "medium",
+      "shortTitle": "Archipelago 7×7",
+      "title": "Archipelago Ring 7×7",
+      "subtitle": "Pin the two compact three-cell reefs first to open the whole harbor.",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Sand",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Coral",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Lagoon",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Cove",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Reef",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Shoal",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Atoll",
+          "tintHex": "#F4D9C2",
+          "borderHex": "#E8833A",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          2,
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          6,
+          6,
+          2,
+          5,
+          3,
+          3,
+          3
+        ],
+        [
+          6,
+          2,
+          2,
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          6,
+          6,
+          6,
+          5,
+          5,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          6,
+          6,
+          5,
+          4,
+          4
+        ]
+      ],
+      "solutionColsByRow": [
+        0,
+        5,
+        2,
+        4,
+        6,
+        3,
+        1
+      ],
+      "completionToast": "Seven archipelago crowns seated—zero touching diagonals.",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          3,
+          3,
+          13,
+          6,
+          5,
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "id": "q7-02-admirals-shoals",
+      "type": "queens",
+      "size": 7,
+      "difficulty": "spicy",
+      "shortTitle": "Admiral's Shoals",
+      "title": "Admiral's Shoals 7×7",
+      "subtitle": "Zero tiny giveaway islets—pure row, column, and corner deduction.",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Sand",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Coral",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Lagoon",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Cove",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Reef",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Shoal",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Atoll",
+          "tintHex": "#F4D9C2",
+          "borderHex": "#E8833A",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          6,
+          6,
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionColsByRow": [
+        5,
+        2,
+        4,
+        0,
+        6,
+        3,
+        1
+      ],
+      "completionToast": "Admiral's Shoals crowned without a single border dispute.",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          4,
+          5,
+          6,
+          5,
+          7,
+          12,
+          10
+        ]
+      }
+    }
+  ],
+  "zipReplayBoards": [
+    {
+      "id": "zip-01-harbor-ferry",
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "medium",
+      "shortTitle": "Harbor Ferry 5×5",
+      "title": "Harbor Ferry Loop 5×5",
+      "subtitle": "Trace one unbroken ink route from 1 to 6 visiting all twenty-five squares.",
+      "themeInkHex": "#1D4E89",
+      "rows": 5,
+      "cols": 5,
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 2,
+          "c": 2
+        },
+        {
+          "number": 2,
+          "r": 4,
+          "c": 0
+        },
+        {
+          "number": 3,
+          "r": 3,
+          "c": 1
+        },
+        {
+          "number": 4,
+          "r": 2,
+          "c": 0
+        },
+        {
+          "number": 5,
+          "r": 3,
+          "c": 3
+        },
+        {
+          "number": 6,
+          "r": 4,
+          "c": 4
+        }
+      ],
+      "solutionPath": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "completionToast": "All twenty-five harbor berths hit on schedule—zero crossings.",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 25,
+        "waypointCount": 6
+      }
+    },
+    {
+      "id": "zip-02-astrolabe-circuit",
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "spicy",
+      "shortTitle": "Astrolabe Zip 6×6",
+      "title": "Astrolabe Circuit 6×6",
+      "subtitle": "Connect stops 1 through 8 across every open deck square in one clean line.",
+      "themeInkHex": "#1B6B6E",
+      "rows": 6,
+      "cols": 6,
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 5,
+          "c": 4
+        },
+        {
+          "number": 2,
+          "r": 1,
+          "c": 4
+        },
+        {
+          "number": 3,
+          "r": 3,
+          "c": 2
+        },
+        {
+          "number": 4,
+          "r": 2,
+          "c": 3
+        },
+        {
+          "number": 5,
+          "r": 1,
+          "c": 2
+        },
+        {
+          "number": 6,
+          "r": 0,
+          "c": 3
+        },
+        {
+          "number": 7,
+          "r": 2,
+          "c": 1
+        },
+        {
+          "number": 8,
+          "r": 4,
+          "c": 0
+        }
+      ],
+      "solutionPath": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "completionToast": "Thirty-six astrolabe squares linked in one crisp ink sweep.",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 36,
+        "waypointCount": 8
+      }
+    }
+  ],
+  "classicCrossword7x7ReplayBoards": [
+    {
+      "id": "cw7-01-harbor-press",
+      "type": "classic-crossword",
+      "difficulty": "medium",
+      "shortTitle": "Harbor Press 7×7",
+      "title": "Harbor Press 7×7",
+      "authorNote": "Fourteen fresh everyday answers anchored by twin seven-letter marquees.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "###HOPS",
+        "##MACAW",
+        "#CAMERA",
+        "PARSLEY",
+        "EDITOR#",
+        "TENET##",
+        "STAR###"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "HOPS",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Bunny leaps—or the floral kick in a craft IPA"
+          },
+          {
+            "number": 5,
+            "answer": "MACAW",
+            "row": 1,
+            "col": 2,
+            "length": 5,
+            "clue": "Brightly feathered rainforest parrot"
+          },
+          {
+            "number": 6,
+            "answer": "CAMERA",
+            "row": 2,
+            "col": 1,
+            "length": 6,
+            "clue": "Shutterbug's clicker on holiday"
+          },
+          {
+            "number": 7,
+            "answer": "PARSLEY",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Curly green sprig beside a restaurant steak"
+          },
+          {
+            "number": 8,
+            "answer": "EDITOR",
+            "row": 4,
+            "col": 0,
+            "length": 6,
+            "clue": "Newsroom pro wielding a red pen"
+          },
+          {
+            "number": 9,
+            "answer": "TENET",
+            "row": 5,
+            "col": 0,
+            "length": 5,
+            "clue": "Core principle spelled identically backward"
+          },
+          {
+            "number": 10,
+            "answer": "STAR",
+            "row": 6,
+            "col": 0,
+            "length": 4,
+            "clue": "Twinkling night-sky dot, or a top-billed actor"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "HAMSTER",
+            "row": 0,
+            "col": 3,
+            "length": 7,
+            "clue": "Cheek-stuffing rodent spinning on a wheel"
+          },
+          {
+            "number": 2,
+            "answer": "OCELOT",
+            "row": 0,
+            "col": 4,
+            "length": 6,
+            "clue": "Spotted wildcat of the Central American jungle"
+          },
+          {
+            "number": 3,
+            "answer": "PARER",
+            "row": 0,
+            "col": 5,
+            "length": 5,
+            "clue": "Small kitchen knife made for peeling apples"
+          },
+          {
+            "number": 4,
+            "answer": "SWAY",
+            "row": 0,
+            "col": 6,
+            "length": 4,
+            "clue": "Rock slowly to jazz, or win someone over"
+          },
+          {
+            "number": 5,
+            "answer": "MARINA",
+            "row": 1,
+            "col": 2,
+            "length": 6,
+            "clue": "Sheltered boat basin lined with yachts"
+          },
+          {
+            "number": 6,
+            "answer": "CADET",
+            "row": 2,
+            "col": 1,
+            "length": 5,
+            "clue": "Uniformed student at a military academy"
+          },
+          {
+            "number": 7,
+            "answer": "PETS",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Household dogs and goldfish—or gentle pats"
+          }
+        ]
+      },
+      "completionToast": "Harbor Press locked in ink—fourteen crisp entries, zero snags.",
+      "verification": {
+        "symmetric180": true,
+        "connected": true,
+        "allCellsChecked": true,
+        "wordCount": 14
+      }
+    },
+    {
+      "id": "cw7-02-atlas-parade",
+      "type": "classic-crossword",
+      "difficulty": "spicy",
+      "shortTitle": "Atlas Parade 7×7",
+      "title": "Atlas Parade 7×7",
+      "authorNote": "Fresh symmetrical 7×7 chartroom grid—100% disjoint from Issue 1–3 grids.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "###POST",
+        "##FAUNA",
+        "#SORTER",
+        "ATLASES",
+        "LADDER#",
+        "SLEET##",
+        "OLDS###"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "POST",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Fence pillar, or a quick morning mail run"
+          },
+          {
+            "number": 5,
+            "answer": "FAUNA",
+            "row": 1,
+            "col": 2,
+            "length": 5,
+            "clue": "Wild animals of a region (flora's partner)"
+          },
+          {
+            "number": 6,
+            "answer": "SORTER",
+            "row": 2,
+            "col": 1,
+            "length": 6,
+            "clue": "Desk tray separating bills from loose change"
+          },
+          {
+            "number": 7,
+            "answer": "ATLASES",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Bound books packed with world maps"
+          },
+          {
+            "number": 8,
+            "answer": "LADDER",
+            "row": 4,
+            "col": 0,
+            "length": 6,
+            "clue": "Runged climber propped against a gutter"
+          },
+          {
+            "number": 9,
+            "answer": "SLEET",
+            "row": 5,
+            "col": 0,
+            "length": 5,
+            "clue": "Icy winter mix pinging off car roofs"
+          },
+          {
+            "number": 10,
+            "answer": "OLDS",
+            "row": 6,
+            "col": 0,
+            "length": 4,
+            "clue": "Classic Detroit Cutlass automaker, for short"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "PARADES",
+            "row": 0,
+            "col": 3,
+            "length": 7,
+            "clue": "Marching-band processions rolling down Main Street"
+          },
+          {
+            "number": 2,
+            "answer": "OUTSET",
+            "row": 0,
+            "col": 4,
+            "length": 6,
+            "clue": "The very start of a big project"
+          },
+          {
+            "number": 3,
+            "answer": "SNEER",
+            "row": 0,
+            "col": 5,
+            "length": 5,
+            "clue": "Villain's curled-lip smirk"
+          },
+          {
+            "number": 4,
+            "answer": "TARS",
+            "row": 0,
+            "col": 6,
+            "length": 4,
+            "clue": "Salty old sailors—or fresh road-paving blacktops"
+          },
+          {
+            "number": 5,
+            "answer": "FOLDED",
+            "row": 1,
+            "col": 2,
+            "length": 6,
+            "clue": "Neatly creased, like crisp laundry or origami"
+          },
+          {
+            "number": 6,
+            "answer": "STALL",
+            "row": 2,
+            "col": 1,
+            "length": 5,
+            "clue": "Buy extra time, or a farmer's market booth"
+          },
+          {
+            "number": 7,
+            "answer": "ALSO",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "In addition—or 'not to mention'"
+          }
+        ]
+      },
+      "completionToast": "Atlas Parade inked edge to edge—smooth sailing across all fourteen clues.",
+      "verification": {
+        "symmetric180": true,
+        "connected": true,
+        "allCellsChecked": true,
+        "wordCount": 14
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 2,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Ship-in-a-Bottle Archipelago",
+  "editorialContract": {
+    "voice": "Professor Layton x You Don't Know Jack x Murdle — warm, dry, nautical Royal Pocket-Press wit.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v2-p01-spot-diff",
+    "items": [
+      {
+        "id": "sd01-cork-bow",
+        "shortLabel": "Cork Ribbon Bow",
+        "punchline": "Somebody untied the harbor cork—watch the glass tide!"
+      },
+      {
+        "id": "sd02-sail-stripe",
+        "shortLabel": "Clipper Sail Stripe",
+        "punchline": "Repainted the mainsail mid-race without spilling varnish."
+      },
+      {
+        "id": "sd03-juggling-chef",
+        "shortLabel": "Missing Tangerine",
+        "punchline": "Snagged tangerine number three straight out of mid-air!"
+      },
+      {
+        "id": "sd04-diving-helmet",
+        "shortLabel": "Helmet Viewports",
+        "punchline": "Budget cuts hit the deep-bottle scouting squad hard."
+      },
+      {
+        "id": "sd05-swim-cap",
+        "shortLabel": "Cannonball Cap",
+        "punchline": "Mid-air wardrobe swap right before the big cannonball!"
+      },
+      {
+        "id": "sd06-seahorse-key",
+        "shortLabel": "Seahorse Wind-Up Key",
+        "punchline": "Lost its wind-up key before the finish buoy—paddle fast!"
+      },
+      {
+        "id": "sd07-periscope-starfish",
+        "shortLabel": "Periscope Swap",
+        "punchline": "Sub crew dove deep and left a starfish on watch duty."
+      }
+    ],
+    "nearMiss": "Close! Zoom in on sails, hats, and rigging—no phantom taps.",
+    "halfway": "Four tweaks ringed—three sly harbor pranks still hiding!",
+    "allFound": "All seven regatta tweaks spotted! The bottle harbor cheers!"
+  },
+  "hiddenPicturesWit": {
+    "pageId": "v2-p02-hidden-pictures",
+    "items": [
+      {
+        "id": "hp01-banana",
+        "name": "Banana",
+        "discoveryQuip": "Peeling off the crescent moon—how did that get up there?"
+      },
+      {
+        "id": "hp02-toothbrush",
+        "name": "Toothbrush",
+        "discoveryQuip": "Freshly scrubbed rails—the Captain insists on sparkle."
+      },
+      {
+        "id": "hp03-safety-pin",
+        "name": "Safety Pin",
+        "discoveryQuip": "Emergency pulley clasp! Nothing beats brass haberdashery."
+      },
+      {
+        "id": "hp04-pizza-slice",
+        "name": "Slice of Pizza",
+        "discoveryQuip": "Midnight watch snack wedged right into the ceiling truss."
+      },
+      {
+        "id": "hp05-eyeglasses",
+        "name": "Eyeglasses",
+        "discoveryQuip": "Found the Navigator's spectacles! No wonder we missed land."
+      },
+      {
+        "id": "hp06-paintbrush",
+        "name": "Paintbrush",
+        "discoveryQuip": "Somebody left their comet-tail bristles mid-stroke!"
+      },
+      {
+        "id": "hp07-teaspoon",
+        "name": "Teaspoon",
+        "discoveryQuip": "One teaspoon of stardust tucked right beside the brass crank."
+      },
+      {
+        "id": "hp08-crown",
+        "name": "Crown",
+        "discoveryQuip": "Royalty perched atop a ringed planet—heavy sits the brass!"
+      },
+      {
+        "id": "hp09-feather",
+        "name": "Feather",
+        "discoveryQuip": "Extra lift for the skylight glider—aerodynamic and stylish."
+      },
+      {
+        "id": "hp10-umbrella",
+        "name": "Umbrella",
+        "discoveryQuip": "Rainproof spiral stairs—smart thinking inside a glass bottle!"
+      }
+    ],
+    "halfway": "Five curiosities rescued—five more hiding in the starlight!",
+    "allFound": "Ten for ten! The Brass Telescope deck is finally shipshape!"
+  },
+  "sudokuWit": {
+    "pageIds": ["v2-p03-sudoku-mini", "v2-p04-sudoku-classic"],
+    "conflictNudge": "Whoa—twin digits colliding in that sea lane! Check the row.",
+    "pencilModeOn": "Pencil notes armed—jot tiny chart marks with zero risk.",
+    "halfway6x6": "Half the Compass-Rose charted—steady helm, smooth logic!",
+    "halfway9x9": "Halfway across the 9×9 chart—every box snapping into harbor.",
+    "solved6x6": "Compass-Rose 6×6 locked clean! Zero guesswork, pure bearings.",
+    "solved9x9": "Navigator's 9×9 mastered! The Royal Cartographers salute you."
+  },
+  "queensWit": {
+    "pageId": "v2-p05-queens",
+    "touchClash": "Too close! Two crowns can't share a border or even a corner.",
+    "rowColClash": "Easy, Your Majesty—one crown per row and column only!",
+    "firstCrown": "First island crowned! Drag × across its neighboring tiles.",
+    "halfway": "Half the archipelago ruled—tiny islands fall like dominoes!",
+    "solved": "Every island crowned in peace—not a single border clash!"
+  },
+  "cryptogramWit": {
+    "pageId": "v2-p06-cryptogram",
+    "selfMapNudge": "Cipher rule: no letter ever codes for itself—pick a fresh twin!",
+    "halfwayDecode": "Half the corked parchment cracked—the message is surfacing!",
+    "byPuzzleId": {
+      "cr01-pencil": "Bottle #1 uncorked! Sharp lead always outlasts rusty memory.",
+      "cr02-map": "Bottle #2 decoded! Even folded maps hate sitting upside down.",
+      "cr03-detour": "Bottle #3 cracked! The scenic detour always has better snacks.",
+      "cr04-clues": "Bottle #4 solved! Hidden patterns never fool a keen decoder.",
+      "cr05-tide": "Bottle #5 unlocked! High tide rises right on Royal Press cue."
+    }
+  },
+  "codewordWit": {
+    "pageId": "v2-p07-codeword",
+    "duplicateLetter": "That letter already owns another number—swap cleanly first!",
+    "milestone6": "Six cipher numbers cracked—watch the crossing words bloom!",
+    "milestone12": "Twelve letters locked! The last few numbers are cornered.",
+    "solved": "All eighteen code numbers broken! Full Bottle-Chart decoded!"
+  },
+  "wordLadderWit": {
+    "pageId": "v2-p08-word-ladder",
+    "twoLetterDiff": "One letter per rung only—don't leap two stepping-stones at once!",
+    "notAWord": "Not in the Harbor Lexicon—try an everyday dictionary rung.",
+    "byLadderId": {
+      "wl01-hearth": "COLD to WARM bridged! Somebody pass the harbor cocoa!",
+      "wl02-camp": "BOAT to TENT crossed cleanly—dry land and lantern light ahead!",
+      "wl03-dune": "SAND to GOLD! Pure bottle-beach alchemy in four clean hops.",
+      "wl04-coin": "HEAD to TAIL flipped cleanly—fair coin toss at the pier!"
+    }
+  },
+  "letterWheelWit": {
+    "pageId": "v2-p09-letter-wheel",
+    "missingCenter": "Forgot the brass hub letter—every valid word needs the center!",
+    "tooShort": "Too tiny for the astrolabe—aim for four letters or longer.",
+    "alreadyFound": "Already logged in the deck book—spin Shuffle for fresh eyes!",
+    "pangramFound": "PANGRAM! Every brass astrolabe letter sparked in one word!",
+    "byHiveId": {
+      "lw01-charts": "Observatory Reading Deck cleared—every chart word logged!",
+      "lw02-squall": "Sunshower cleared! Every bright bottle-sky word collected!",
+      "lw03-bunk": "Sea Chest unlocked! Not a single hidden K-word left behind!"
+    }
+  },
+  "mazeZipWit": {
+    "pageId": "v2-p10-maze-zip",
+    "deadEnd": "Coral dead end! Slide backward along your ink trail to rewind.",
+    "missedCellsZip": "Almost! Zip routes must pass through every single open tile.",
+    "wrongOrderZip": "Stay in sequence—touch each numbered buoy in ascending order!",
+    "byPuzzleId": {
+      "mz01-coral": "Coral Arch cleared! Smooth ink sailing straight to the cork!",
+      "mz02-tramway": "Cork-Dock Tramway swept! Every single square visited cleanly!",
+      "mz03-telescope": "Telescope Spiral complete! One unbroken golden ink ribbon!"
+    }
+  },
+  "issue2Epilogue": {
+    "headline": "THE HARBORMASTER'S BOTTLE POSTSCRIPT",
+    "body": "With every lighthouse lit and every cipher uncorked, the twin clippers of the Ship-in-a-Bottle Archipelago fire a brass-confetti salute in your honor. Listen closely past the glass neck—a lively jazz trumpet is already drifting in from Issue Three's Brass Gramophone Conservatory."
+  }
+}

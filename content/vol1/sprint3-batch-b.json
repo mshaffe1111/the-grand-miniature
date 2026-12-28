@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 1,
+  "sprint": "sprint-3-batch-b",
+  "issueTitle": "FOLDED BACK",
+  "issueLabel": "ISSUE NO. 1 — The Kitchen-Table Edition",
+  "pages": [
+    {
+      "id": "p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Connections",
+      "title": "Four-Way Lateral Link",
+      "subtitle": "Sort 16 paper tiles into four hidden groups—watch out for the smartphone decoys.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "CONTACT", "PINCH", "TREE", "TAP",
+        "COOKIE", "TOOTH", "SWIPE", "SCROLL",
+        "CALL", "LIFT", "WATCH", "DRAG",
+        "ZOOM", "HAT", "RAP", "POCKET"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "difficulty": "easy",
+          "colorKey": "yellow",
+          "swatchHex": "#D49A2A",
+          "textOnSwatch": "#1C1B19",
+          "title": "Casual Verbs for Stealing",
+          "words": ["LIFT", "PINCH", "POCKET", "SWIPE"],
+          "explanation": "Sly everyday ways to say you walked off with something—notice SWIPE and PINCH aren't phone moves here."
+        },
+        {
+          "tier": 2,
+          "difficulty": "tricky",
+          "colorKey": "green",
+          "swatchHex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Touchscreen Gestures",
+          "words": ["DRAG", "SCROLL", "TAP", "ZOOM"],
+          "explanation": "The four genuine phone-screen motions left standing once SWIPE and PINCH peel off into petty theft."
+        },
+        {
+          "tier": 3,
+          "difficulty": "clever",
+          "colorKey": "blue",
+          "swatchHex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Things That Have a \"Crown\"",
+          "words": ["HAT", "TOOTH", "TREE", "WATCH"],
+          "explanation": "A hat's top dome, a tooth's enamel cap, a tree's leafy canopy, and a watch's side winding knob."
+        },
+        {
+          "tier": 4,
+          "difficulty": "spicy",
+          "colorKey": "purple",
+          "swatchHex": "#5B3A6E",
+          "textOnSwatch": "#F7F3E9",
+          "title": "___ SHEET",
+          "words": ["CALL", "CONTACT", "COOKIE", "RAP"],
+          "explanation": "Film call sheet, photo contact sheet, baking cookie sheet, and police rap sheet."
+        }
+      ],
+      "redHerrings": [
+        "Six valid touchscreen gestures appear on the board (DRAG, SCROLL, TAP, ZOOM, SWIPE, PINCH), forcing players to spot Petty Theft first.",
+        "CALL and CONTACT sit beside the touchscreen verbs as a false Smartphone Apps group."
+      ]
+    },
+    {
+      "id": "p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Rebus Gallery",
+      "title": "Letterpress Sight-Puns",
+      "subtitle": "Read the ink, the spacing, and the color—five familiar phrases hiding in plain type.",
+      "puzzles": [
+        {
+          "id": "rb01-dawn",
+          "order": 1,
+          "layoutCue": "CRACK: Bold 'DAWN' split down the center by a jagged vertical vermilion crack (DA | WN offset slightly)",
+          "displaySpec": {
+            "primitive": "CRACK",
+            "left": "DA",
+            "right": "WN",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["THE CRACK OF DAWN", "CRACK OF DAWN"],
+          "hint": "Early enough to beat the neighborhood rooster.",
+          "revealNote": "A literal crack straight down DAWN—hopefully you didn't solve this before breakfast."
+        },
+        {
+          "id": "rb02-chase",
+          "order": 2,
+          "layoutCue": "CUT: Dashed vermilion tailor's line with scissors (✂ - - -) slicing right into bold 'TO THE CHASE'",
+          "displaySpec": {
+            "primitive": "CUT_PREFIX",
+            "prefixGlyph": "✂ - - -",
+            "text": "TO THE CHASE",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["CUT TO THE CHASE"],
+          "hint": "Skip the small talk and jump straight to the action.",
+          "revealNote": "Coined in the silent-film era when editors trimmed slow scenes straight to the chase."
+        },
+        {
+          "id": "rb03-hairs",
+          "order": 3,
+          "layoutCue": "FORK: Bold 'HA' on the left forking into two angled diverging branches 'IRS' (up) and 'IRS' (down)",
+          "displaySpec": {
+            "primitive": "FORK_SPLIT",
+            "stem": "HA",
+            "upperBranch": "IRS",
+            "lowerBranch": "IRS",
+            "accentHex": "#1C1B19"
+          },
+          "acceptedAnswers": ["SPLITTING HAIRS", "SPLIT HAIRS"],
+          "hint": "Arguing over a difference way too tiny to matter.",
+          "revealNote": "We accept 'split hairs' too—no sense arguing over three extra letters."
+        },
+        {
+          "id": "rb04-thumb",
+          "order": 4,
+          "layoutCue": "COLOR: Oversized bold serif word 'THUMB' printed entirely in Press Green (#266541)",
+          "displaySpec": {
+            "primitive": "COLOR_WORD",
+            "text": "THUMB",
+            "textHex": "#266541"
+          },
+          "acceptedAnswers": ["GREEN THUMB", "A GREEN THUMB"],
+          "hint": "What every thriving windowsill basil plant wishes its owner had.",
+          "revealNote": "Pure Press Green ink—zero watering can required."
+        },
+        {
+          "id": "rb05-time",
+          "order": 5,
+          "layoutCue": "NESTED: Bold Press Charcoal 'TI' and 'ME' bracketing smaller Press Cobalt 'NICK' tucked inside (TI [NICK] ME)",
+          "displaySpec": {
+            "primitive": "NESTED_WORD",
+            "outerLeft": "TI",
+            "inner": "NICK",
+            "outerRight": "ME",
+            "outerHex": "#1C1B19",
+            "innerHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["IN THE NICK OF TIME", "NICK OF TIME"],
+          "hint": "Barely making the deadline with one second left on the clock.",
+          "revealNote": "Originally meant an actual tally-stick notch carved right on the exact mark."
+        }
+      ]
+    },
+    {
+      "id": "p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Mini Murdle",
+      "title": "Case #01: The Vanishing Saffron Tart",
+      "setupBlurb": "At 3:05 PM, the prize-winning saffron tart vanished from the Maplewood Bake-Off table, leaving a trail of crumbs and three polite suspects.",
+      "suspects": [
+        { "id": "bellini", "name": "Signora Bellini", "role": "Opera Coach", "iconHint": "Treble clef brooch" },
+        { "id": "bramwell", "name": "Dr. Bramwell", "role": "Retired Dentist", "iconHint": "Round brass spectacles" },
+        { "id": "pippa", "name": "Pippa Vance", "role": "Local Beekeeper", "iconHint": "Honeycomb lapel pin" }
+      ],
+      "items": [
+        { "id": "teapot", "name": "Brass Teapot" },
+        { "id": "napkin", "name": "Linen Napkin" },
+        { "id": "trowel", "name": "Garden Trowel" }
+      ],
+      "locations": [
+        { "id": "sunroom", "name": "Sunroom" },
+        { "id": "pantry", "name": "Pantry" },
+        { "id": "coatroom", "name": "Coatroom" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Garden Trowel was in the Coatroom—and Signora Bellini never touched muddy gear."
+        },
+        {
+          "index": 2,
+          "text": "Whoever lingered inside the Sunroom was clutching the Brass Teapot."
+        },
+        {
+          "index": 3,
+          "text": "Pippa Vance was spotted stepping quietly out of the Pantry."
+        }
+      ],
+      "finalQuestion": "Golden saffron crumbs were found inside the Coatroom. Who ate the tart, and what did they carry?",
+      "solution": {
+        "culprit": "bramwell",
+        "item": "trowel",
+        "location": "coatroom",
+        "assignments": {
+          "bellini": { "item": "teapot", "location": "sunroom" },
+          "bramwell": { "item": "trowel", "location": "coatroom" },
+          "pippa": { "item": "napkin", "location": "pantry" }
+        }
+      },
+      "revealNote": "Caught crumb-handed! Dr. Bramwell used the Garden Trowel as an emergency cake server.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    },
+    {
+      "id": "p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Classic Crossword",
+      "title": "Kitchen-Table 7×7 Centerpiece",
+      "authorNote": "Four seven-letter marquee entries crossing a 48px-friendly mobile grid—zero obscure fill.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "PEP#COD",
+        "ORE#RAY",
+        "PANCAKE",
+        "##DAY##",
+        "TEAPOTS",
+        "OWN#NIT",
+        "WET#SPY"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "PEP",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Lively bounce in your morning step"
+          },
+          {
+            "number": 4,
+            "answer": "COD",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Flaky white catch inside classic British fish and chips"
+          },
+          {
+            "number": 7,
+            "answer": "ORE",
+            "row": 1,
+            "col": 0,
+            "length": 3,
+            "clue": "Unrefined metal-rich rock hauled out of a hillside mine"
+          },
+          {
+            "number": 8,
+            "answer": "RAY",
+            "row": 1,
+            "col": 4,
+            "length": 3,
+            "clue": "Single golden beam of late-afternoon sunshine"
+          },
+          {
+            "number": 9,
+            "answer": "PANCAKE",
+            "row": 2,
+            "col": 0,
+            "length": 7,
+            "clue": "Griddle-flipped Sunday breakfast stack staple"
+          },
+          {
+            "number": 11,
+            "answer": "DAY",
+            "row": 3,
+            "col": 2,
+            "length": 3,
+            "clue": "Twenty-four hours—or what you \"call it\" at quitting time"
+          },
+          {
+            "number": 12,
+            "answer": "TEAPOTS",
+            "row": 4,
+            "col": 0,
+            "length": 7,
+            "clue": "Spouted porcelain brewers parked beside the biscuit tin"
+          },
+          {
+            "number": 16,
+            "answer": "OWN",
+            "row": 5,
+            "col": 0,
+            "length": 3,
+            "clue": "Possess outright, or thoroughly dominate a karaoke song"
+          },
+          {
+            "number": 17,
+            "answer": "NIT",
+            "row": 5,
+            "col": 4,
+            "length": 3,
+            "clue": "Tiny detail a fussy critic just loves to \"pick\""
+          },
+          {
+            "number": 18,
+            "answer": "WET",
+            "row": 6,
+            "col": 0,
+            "length": 3,
+            "clue": "Freshly painted—and strictly off-limits to curious thumbs"
+          },
+          {
+            "number": 19,
+            "answer": "SPY",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Trench-coated sleuth peeking over a folded newspaper"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "POP",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Fizzy soda, or the cheerful snap of bubble wrap"
+          },
+          {
+            "number": 2,
+            "answer": "ERA",
+            "row": 0,
+            "col": 1,
+            "length": 3,
+            "clue": "Named stretch of history, like the Roaring Twenties"
+          },
+          {
+            "number": 3,
+            "answer": "PENDANT",
+            "row": 0,
+            "col": 2,
+            "length": 7,
+            "clue": "Hanging charm dangling from a silver chain or ceiling cord"
+          },
+          {
+            "number": 4,
+            "answer": "CRAYONS",
+            "row": 0,
+            "col": 4,
+            "length": 7,
+            "clue": "Paper-wrapped wax sticks that lose their sharp tips first"
+          },
+          {
+            "number": 5,
+            "answer": "OAK",
+            "row": 0,
+            "col": 5,
+            "length": 3,
+            "clue": "Sturdy timber tree that starts life as a humble acorn"
+          },
+          {
+            "number": 6,
+            "answer": "DYE",
+            "row": 0,
+            "col": 6,
+            "length": 3,
+            "clue": "Color bath for Easter eggs or backyard tie-dye shirts"
+          },
+          {
+            "number": 10,
+            "answer": "CAP",
+            "row": 2,
+            "col": 3,
+            "length": 3,
+            "clue": "Brim-fronted baseball lid, or a strict upper budget limit"
+          },
+          {
+            "number": 12,
+            "answer": "TOW",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Haul a stalled hatchback off the shoulder"
+          },
+          {
+            "number": 13,
+            "answer": "EWE",
+            "row": 4,
+            "col": 1,
+            "length": 3,
+            "clue": "Fluffy female sheep (perhaps spotted in Maplewood Library)"
+          },
+          {
+            "number": 14,
+            "answer": "TIP",
+            "row": 4,
+            "col": 5,
+            "length": 3,
+            "clue": "Helpful nudge—or polite bonus left beside the diner check"
+          },
+          {
+            "number": 15,
+            "answer": "STY",
+            "row": 4,
+            "col": 6,
+            "length": 3,
+            "clue": "Muddy barnyard pen, or a famously messy bedroom"
+          }
+        ]
+      }
+    }
+  ]
+}

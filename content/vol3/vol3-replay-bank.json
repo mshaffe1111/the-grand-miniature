@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 3,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Brass Gramophone Conservatory",
+  "bankPurpose": "Issue No. 3 Full Replayability Depth — 10 Wordles, 2 Connections, 2 Bonus 5x5 Minis, 2 8x8 Line-Logic Nonograms, 2 9x9 Word Searches w/ Adult Clues, 2 3x3 Conservatory Murdles, 1 7x7 Classic Crossword, and 2 Grayscale-Solvable Rebus Cards.",
+  "wordleReplayTargets": [
+    {
+      "id": "v3-w06-cello",
+      "order": 6,
+      "role": "replay",
+      "word": "CELLO",
+      "hint": "Deep, warm bowed string instrument resting on an endpin.",
+      "revealNote": "Rich amber resonance—the warm velvet heartbeat of any quartet!"
+    },
+    {
+      "id": "v3-w07-opera",
+      "order": 7,
+      "role": "replay",
+      "word": "OPERA",
+      "hint": "Grand theatrical drama sung from overture to final curtain.",
+      "revealNote": "High notes, velvet balconies, and three dramatic fainting couches."
+    },
+    {
+      "id": "v3-w08-banjo",
+      "order": 8,
+      "role": "replay",
+      "word": "BANJO",
+      "hint": "Round-bodied stringed instrument famous for bright plucky rolls.",
+      "revealNote": "Impossible to stay grumpy once a conservatory banjo starts rolling."
+    },
+    {
+      "id": "v3-w09-chord",
+      "order": 9,
+      "role": "replay",
+      "word": "CHORD",
+      "hint": "Three or more musical notes ringing cleanly in harmony.",
+      "revealNote": "Strike the right one and every conservatory orchid perks up!"
+    },
+    {
+      "id": "v3-w10-baton",
+      "order": 10,
+      "role": "replay",
+      "word": "BATON",
+      "hint": "Slender wand a maestro waves to keep the orchestra together.",
+      "revealNote": "Also passed cleanly during relay sprints—just don't drop it!"
+    },
+    {
+      "id": "v3-w11-organ",
+      "order": 11,
+      "role": "replay",
+      "word": "ORGAN",
+      "hint": "Towering keyboard driven by gleaming rows of brass pipes.",
+      "revealNote": "Pull out all the stops—literally where that classic idiom began!"
+    },
+    {
+      "id": "v3-w12-peony",
+      "order": 12,
+      "role": "replay",
+      "word": "PEONY",
+      "hint": "Lush, layered spring bloom prized in glasshouse flowerbeds.",
+      "revealNote": "Ruffled silk petals big enough to shelter a two-inch trumpeter."
+    },
+    {
+      "id": "v3-w13-petal",
+      "order": 13,
+      "role": "replay",
+      "word": "PETAL",
+      "hint": "Delicate colorful leaf forming the crown of a blossom.",
+      "revealNote": "Soft botanical wing—perfect parachute for a miniature courier."
+    },
+    {
+      "id": "v3-w14-lyric",
+      "order": 14,
+      "role": "replay",
+      "word": "LYRIC",
+      "hint": "Single sung line written to ride a catchy melody.",
+      "revealNote": "Named after the ancient Greek lyre—still getting stuck in heads."
+    },
+    {
+      "id": "v3-w15-viola",
+      "order": 15,
+      "role": "replay",
+      "word": "VIOLA",
+      "hint": "Mellow middle-register string cousin tucked under the chin.",
+      "revealNote": "Slightly deeper than a violin—and also a bright garden pansy!"
+    }
+  ],
+  "connectionsReplayBoards": [
+    {
+      "id": "v3-conn02-symphony",
+      "type": "connections",
+      "shortTitle": "Bandstand Sort",
+      "title": "Backstage at the Brass Bandstand",
+      "subtitle": "Sort 16 conservatory tiles into four crisp sets—watch the note traps.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "BUGLE",
+        "ADAGIO",
+        "FERN",
+        "BANK",
+        "ORCHID",
+        "FOOT",
+        "TUBA",
+        "FORTE",
+        "GRACE",
+        "FIFE",
+        "PALM",
+        "PRESTO",
+        "LARGO",
+        "MOSS",
+        "LOVE",
+        "CORNET"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Brass & Wind Instruments",
+          "words": [
+            "BUGLE",
+            "CORNET",
+            "FIFE",
+            "TUBA"
+          ],
+          "celebrationLine": "Full fanfare! Four shining bandstand horns lined up clean."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Musical Speed & Volume Markings",
+          "words": [
+            "ADAGIO",
+            "FORTE",
+            "LARGO",
+            "PRESTO"
+          ],
+          "celebrationLine": "Bravo! Every tempo and volume mark read straight off the score."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Greenhouse Foliage",
+          "words": [
+            "FERN",
+            "MOSS",
+            "ORCHID",
+            "PALM"
+          ],
+          "celebrationLine": "Duchess Ivy approves—every conservatory specimen potted neat!"
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ NOTE",
+          "words": [
+            "BANK",
+            "FOOT",
+            "GRACE",
+            "LOVE"
+          ],
+          "celebrationLine": "Pitch-perfect! You saw past the GRACE decoy and nailed ___ NOTE."
+        }
+      ],
+      "redHerrings": [
+        "GRACE tempts players as a 5th musical term alongside ADAGIO, FORTE, LARGO, and PRESTO, but belongs strictly in ___ NOTE (GRACE NOTE).",
+        "PALM and FOOT form a cheeky body-parts decoy, splitting cleanly across Greenhouse Foliage and ___ NOTE."
+      ]
+    },
+    {
+      "id": "v3-conn03-conservatory",
+      "type": "connections",
+      "shortTitle": "Vinyl & Garden",
+      "title": "Inside the Vinyl & Garden Vault",
+      "subtitle": "Four sets of four spanning jazz rhythms, glasshouse roots, and bands.",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "BUD",
+        "CRANK",
+        "BEBOP",
+        "GARAGE",
+        "NEEDLE",
+        "WAIST",
+        "LEAF",
+        "SAMBA",
+        "RUBBER",
+        "STEM",
+        "HORN",
+        "TANGO",
+        "MAMBO",
+        "WRIST",
+        "DECK",
+        "ROOT"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Parts of a Plant",
+          "words": [
+            "BUD",
+            "LEAF",
+            "ROOT",
+            "STEM"
+          ],
+          "celebrationLine": "From root to bud—all four botanical basics sprouted cleanly!"
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Parts of an Antique Gramophone",
+          "words": [
+            "CRANK",
+            "DECK",
+            "HORN",
+            "NEEDLE"
+          ],
+          "celebrationLine": "Wound tight and ready to spin—all four gramophone parts set!"
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Lively Dance & Jazz Styles",
+          "words": [
+            "BEBOP",
+            "MAMBO",
+            "SAMBA",
+            "TANGO"
+          ],
+          "celebrationLine": "Clears the vinyl floor—four unmistakable dance rhythms sorted!"
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ BAND",
+          "words": [
+            "GARAGE",
+            "RUBBER",
+            "WAIST",
+            "WRIST"
+          ],
+          "celebrationLine": "Snapped together tight—all four clever ___ BAND pairs cracked!"
+        }
+      ],
+      "redHerrings": [
+        "NEEDLE tempts players into Parts of a Plant (pine needle), forcing them to place NEEDLE on the Antique Gramophone and pair BUD with LEAF, ROOT, and STEM.",
+        "WAIST and WRIST look like body-part neighbors, both belonging strictly in ___ BAND."
+      ]
+    }
+  ],
+  "bonusMiniCrosswords": [
+    {
+      "id": "v3-p01b-mini-music-resin",
+      "type": "mini-crossword",
+      "shortTitle": "Encore Mini #1",
+      "title": "Conservatory Bonus 5×5: Bow & Resin",
+      "authorNote": "Ten crisp everyday words crossing MUSIC and RESIN—tuned for a 90-second sprint.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##ROT",
+        "#SEMI",
+        "MUSIC",
+        "EMIT#",
+        "WON##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ROT",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Spoil in the fruit bowl—or 'tall tale' nonsense"
+          },
+          {
+            "number": 4,
+            "answer": "SEMI",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Big eighteen-wheeler—or prefix for half a circle"
+          },
+          {
+            "number": 5,
+            "answer": "MUSIC",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Sweet brass melody drifting out of the conservatory horn"
+          },
+          {
+            "number": 6,
+            "answer": "EMIT",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Give off lantern light or a startled trumpet squeak"
+          },
+          {
+            "number": 7,
+            "answer": "WON",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Claimed first place and hoisted the shiny trophy"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "RESIN",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Golden pine sap rubbed onto violin bows for crisp grip"
+          },
+          {
+            "number": 2,
+            "answer": "OMIT",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Leave off the guest list—or skip a silent letter"
+          },
+          {
+            "number": 3,
+            "answer": "TIC",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Opening syllable of a classic X-and-O grid duel"
+          },
+          {
+            "number": 4,
+            "answer": "SUMO",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Traditional Japanese wrestling match inside a clay ring"
+          },
+          {
+            "number": 5,
+            "answer": "MEW",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Tiny squeaky hello from a curious kitten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v3-p01c-mini-swing-alive",
+      "type": "mini-crossword",
+      "shortTitle": "Encore Mini #2",
+      "title": "Conservatory Bonus 5×5: Alive With Swing",
+      "authorNote": "Ten everyday words crossing SWING and ALIVE—zero obscure fill.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##ACE",
+        "#SLOG",
+        "SWING",
+        "EAVE#",
+        "ATE##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ACE",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Unreturnable tennis serve—or top card in the deck"
+          },
+          {
+            "number": 4,
+            "answer": "SLOG",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Long, muddy uphill trudge through a tough chore"
+          },
+          {
+            "number": 5,
+            "answer": "SWING",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Bouncy big-band jazz style—or a playground rope ride"
+          },
+          {
+            "number": 6,
+            "answer": "EAVE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Overhanging roof edge where swallows tuck nests"
+          },
+          {
+            "number": 7,
+            "answer": "ATE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Polished off every warm croissant on the plate"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "ALIVE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Bustling with energy—just like our sunlit glasshouse"
+          },
+          {
+            "number": 2,
+            "answer": "CONE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Crisp waffle vessel for two scoops of gelato"
+          },
+          {
+            "number": 3,
+            "answer": "EGG",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Breakfast oval fried under our Grand Piano spotlight"
+          },
+          {
+            "number": 4,
+            "answer": "SWAT",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Quick magazine smack aimed at a pesky mosquito"
+          },
+          {
+            "number": 5,
+            "answer": "SEA",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Salty expanse sailing right inside Issue Two's bottle"
+          }
+        ]
+      }
+    }
+  ],
+  "nonogramReplayBoards": [
+    {
+      "id": "v3-nono02-horn",
+      "type": "nonogram",
+      "shortTitle": "Brass Horn",
+      "title": "The Brass Gramophone Horn",
+      "subtitle": "Shade each row and column run to ink the Conservatory's flaring acoustic bell.",
+      "revealTitle": "Brass Gramophone Horn",
+      "flavorNote": "Polished morning-glory bell—carries a trumpet solo across three greenhouses.",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "colClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "filledCells": 36
+      }
+    },
+    {
+      "id": "v3-nono03-violin",
+      "type": "nonogram",
+      "shortTitle": "Conservatory Violin",
+      "title": "The Conservatory Violin",
+      "subtitle": "Follow the row and column counts to carve a scrolled spruce violin in ink.",
+      "revealTitle": "Conservatory Violin",
+      "flavorNote": "Strung with fresh horsehair and rosin—ready for the midnight encore.",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "colClues": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "filledCells": 36
+      }
+    }
+  ],
+  "wordSearchReplayBoards": [
+    {
+      "id": "v3-ws02-orchestra",
+      "type": "word-search",
+      "shortTitle": "Orchestra Pit",
+      "title": "Orchestra Pit Treasures",
+      "editorialIntro": "Find eight backstage orchestra pieces hidden across all eight directions—toggle Clues for adult mode.",
+      "revealToast": "Every instrument tuned and accounted for—raise the brass baton!",
+      "recommendedGridSize": 9,
+      "words": [
+        "TRUMPET",
+        "VIOLIN",
+        "CYMBAL",
+        "CELLO",
+        "BATON",
+        "FLUTE",
+        "CHORD",
+        "OBOE"
+      ],
+      "adultClues": [
+        {
+          "word": "TRUMPET",
+          "clue": "Three-valved brass horn for fanfares"
+        },
+        {
+          "word": "VIOLIN",
+          "clue": "Bowed soprano nestled under the chin"
+        },
+        {
+          "word": "CYMBAL",
+          "clue": "Crashing bronze disc on a drum kit"
+        },
+        {
+          "word": "CELLO",
+          "clue": "Tall walnut string braced on an endpin"
+        },
+        {
+          "word": "BATON",
+          "clue": "Slender wand waved on the podium"
+        },
+        {
+          "word": "FLUTE",
+          "clue": "Silver side-blown woodwind—or stemware"
+        },
+        {
+          "word": "CHORD",
+          "clue": "Pitches ringing together in harmony"
+        },
+        {
+          "word": "OBOE",
+          "clue": "Double-reed pipe that sets concert A"
+        }
+      ],
+      "grid": [
+        "CXZRCNWTG",
+        "KLNEVHEAK",
+        "NOTABPRLZ",
+        "WICYMBALC",
+        "IFLUTEWVW",
+        "DYROLLECA",
+        "BTDRIOBBO",
+        "MVRIBVPCI",
+        "NDROHCNFF"
+      ],
+      "placements": [
+        {
+          "word": "TRUMPET",
+          "start": [
+            6,
+            1
+          ],
+          "end": [
+            0,
+            7
+          ],
+          "dir": [
+            -1,
+            1
+          ]
+        },
+        {
+          "word": "VIOLIN",
+          "start": [
+            7,
+            5
+          ],
+          "end": [
+            2,
+            0
+          ],
+          "dir": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "word": "CYMBAL",
+          "start": [
+            3,
+            2
+          ],
+          "end": [
+            3,
+            7
+          ],
+          "dir": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "CELLO",
+          "start": [
+            5,
+            7
+          ],
+          "end": [
+            5,
+            3
+          ],
+          "dir": [
+            0,
+            -1
+          ]
+        },
+        {
+          "word": "BATON",
+          "start": [
+            2,
+            4
+          ],
+          "end": [
+            2,
+            0
+          ],
+          "dir": [
+            0,
+            -1
+          ]
+        },
+        {
+          "word": "FLUTE",
+          "start": [
+            4,
+            1
+          ],
+          "end": [
+            4,
+            5
+          ],
+          "dir": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "CHORD",
+          "start": [
+            8,
+            5
+          ],
+          "end": [
+            8,
+            1
+          ],
+          "dir": [
+            0,
+            -1
+          ]
+        },
+        {
+          "word": "OBOE",
+          "start": [
+            8,
+            3
+          ],
+          "end": [
+            5,
+            6
+          ],
+          "dir": [
+            -1,
+            1
+          ]
+        }
+      ],
+      "verification": {
+        "exactSingleOccurrence": true,
+        "wordCount": 8
+      }
+    },
+    {
+      "id": "v3-ws03-glasshouse",
+      "type": "word-search",
+      "shortTitle": "Glasshouse Flora",
+      "title": "Botanical Glasshouse",
+      "editorialIntro": "Spot eight conservatory specimens tucked across the 9×9 grid—or decode brief clues first.",
+      "revealToast": "Every rare glasshouse specimen catalogued cleanly in press ink.",
+      "recommendedGridSize": 9,
+      "words": [
+        "ORCHID",
+        "BONSAI",
+        "CACTUS",
+        "TULIP",
+        "PEONY",
+        "LOTUS",
+        "FERN",
+        "MOSS"
+      ],
+      "adultClues": [
+        {
+          "word": "ORCHID",
+          "clue": "Exotic ruffled bloom prized in domes"
+        },
+        {
+          "word": "BONSAI",
+          "clue": "Miniature sculpted tree in a tray"
+        },
+        {
+          "word": "CACTUS",
+          "clue": "Spiny desert dweller storing rain"
+        },
+        {
+          "word": "TULIP",
+          "clue": "Cup-shaped Dutch bulb bursting in May"
+        },
+        {
+          "word": "PEONY",
+          "clue": "Lush pom-pom blossom for spring vases"
+        },
+        {
+          "word": "LOTUS",
+          "clue": "Floating pond flower with broad pads"
+        },
+        {
+          "word": "FERN",
+          "clue": "Feathery shade frond unfurling curls"
+        },
+        {
+          "word": "MOSS",
+          "clue": "Velvet emerald mat hugging damp stone"
+        }
+      ],
+      "grid": [
+        "ZOSULSHPD",
+        "CUBONSAIS",
+        "DCTWVAHLR",
+        "CYICACTUS",
+        "FPNMRSRTU",
+        "GFMOSSWTT",
+        "HONREFGCO",
+        "XDFFCPETL",
+        "VRSSTCOXU"
+      ],
+      "placements": [
+        {
+          "word": "ORCHID",
+          "start": [
+            5,
+            3
+          ],
+          "end": [
+            0,
+            8
+          ],
+          "dir": [
+            -1,
+            1
+          ]
+        },
+        {
+          "word": "BONSAI",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            1,
+            7
+          ],
+          "dir": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "CACTUS",
+          "start": [
+            3,
+            3
+          ],
+          "end": [
+            3,
+            8
+          ],
+          "dir": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "TULIP",
+          "start": [
+            4,
+            7
+          ],
+          "end": [
+            0,
+            7
+          ],
+          "dir": [
+            -1,
+            0
+          ]
+        },
+        {
+          "word": "PEONY",
+          "start": [
+            7,
+            5
+          ],
+          "end": [
+            3,
+            1
+          ],
+          "dir": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "word": "LOTUS",
+          "start": [
+            7,
+            8
+          ],
+          "end": [
+            3,
+            8
+          ],
+          "dir": [
+            -1,
+            0
+          ]
+        },
+        {
+          "word": "FERN",
+          "start": [
+            6,
+            5
+          ],
+          "end": [
+            6,
+            2
+          ],
+          "dir": [
+            0,
+            -1
+          ]
+        },
+        {
+          "word": "MOSS",
+          "start": [
+            5,
+            2
+          ],
+          "end": [
+            5,
+            5
+          ],
+          "dir": [
+            0,
+            1
+          ]
+        }
+      ],
+      "verification": {
+        "exactSingleOccurrence": true,
+        "wordCount": 8
+      }
+    }
+  ],
+  "murdleReplayCases": [
+    {
+      "id": "v3-murdle02-missing-baton",
+      "type": "murdle",
+      "shortTitle": "Case #03: Baton",
+      "title": "Case #03: The Vanishing Ivory Baton",
+      "noSpoilerOnLoss": true,
+      "setupBlurb": "Five minutes before the Conservatory matinee, the Maestro's ivory baton vanished—leaving brass rosin dust beside the podium.",
+      "suspects": [
+        {
+          "id": "clara",
+          "name": "Clara Reed",
+          "role": "First Oboist",
+          "iconHint": "Double reed case"
+        },
+        {
+          "id": "otto",
+          "name": "Baron Otto",
+          "role": "Cello Virtuoso",
+          "iconHint": "Velvet monocle cord"
+        },
+        {
+          "id": "wren",
+          "name": "Madame Wren",
+          "role": "Stage Florist",
+          "iconHint": "Brass ribbon clip"
+        }
+      ],
+      "items": [
+        {
+          "id": "metronome",
+          "name": "Silver Metronome"
+        },
+        {
+          "id": "rosin",
+          "name": "Rosin Tin"
+        },
+        {
+          "id": "knife",
+          "name": "Pruning Knife"
+        }
+      ],
+      "locations": [
+        {
+          "id": "pit",
+          "name": "Orchestra Pit"
+        },
+        {
+          "id": "box",
+          "name": "Velvet Box"
+        },
+        {
+          "id": "gallery",
+          "name": "Orchid Gallery"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Whoever stood inside the Velvet Box was carrying the Pruning Knife."
+        },
+        {
+          "index": 2,
+          "text": "Madame Wren was spotted inside the Orchid Gallery—and never touches a Rosin Tin."
+        },
+        {
+          "index": 3,
+          "text": "Clara Reed stayed far away from the Orchestra Pit all afternoon."
+        }
+      ],
+      "finalQuestion": "Rosin dust led straight to the Orchestra Pit. Who hid the baton, and what did they carry?",
+      "solution": {
+        "culprit": "otto",
+        "item": "rosin",
+        "location": "pit",
+        "assignments": {
+          "clara": {
+            "item": "knife",
+            "location": "box"
+          },
+          "otto": {
+            "item": "rosin",
+            "location": "pit"
+          },
+          "wren": {
+            "item": "metronome",
+            "location": "gallery"
+          }
+        }
+      },
+      "revealNote": "Busted! Baron Otto swore the baton was throwing off his favorite cello tempo.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    },
+    {
+      "id": "v3-murdle03-midnight-orchid",
+      "type": "murdle",
+      "shortTitle": "Case #04: Orchid",
+      "title": "Case #04: The Swapped Prize Orchid",
+      "noSpoilerOnLoss": true,
+      "setupBlurb": "At dawn, the Conservatory's blue ribbon sat on a painted turnip—someone swapped the prize orchid during the garden gala!",
+      "suspects": [
+        {
+          "id": "finch",
+          "name": "Professor Finch",
+          "role": "Chief Botanist",
+          "iconHint": "Magnifying glass"
+        },
+        {
+          "id": "lola",
+          "name": "Lola Jazz",
+          "role": "Saxophonist",
+          "iconHint": "Brass neck strap"
+        },
+        {
+          "id": "giles",
+          "name": "Giles Crank",
+          "role": "Gramophone Keeper",
+          "iconHint": "Pocket oil can"
+        }
+      ],
+      "items": [
+        {
+          "id": "can",
+          "name": "Brass Watering Can"
+        },
+        {
+          "id": "sheet",
+          "name": "Velvet Sheet Music"
+        },
+        {
+          "id": "trowel",
+          "name": "Glass Trowel"
+        }
+      ],
+      "locations": [
+        {
+          "id": "atrium",
+          "name": "Fern Atrium"
+        },
+        {
+          "id": "booth",
+          "name": "Vinyl Booth"
+        },
+        {
+          "id": "terrace",
+          "name": "Bell Terrace"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Glass Trowel turned up sitting inside the Fern Atrium."
+        },
+        {
+          "index": 2,
+          "text": "Professor Finch worked inside the Vinyl Booth, nowhere near the Brass Watering Can."
+        },
+        {
+          "index": 3,
+          "text": "Giles Crank was seen winding a horn out on the Bell Terrace."
+        }
+      ],
+      "finalQuestion": "Fresh potting soil led straight to the Fern Atrium. Who swapped the prize orchid, and what tool did they hold?",
+      "solution": {
+        "culprit": "lola",
+        "item": "trowel",
+        "location": "atrium",
+        "assignments": {
+          "finch": {
+            "item": "sheet",
+            "location": "booth"
+          },
+          "lola": {
+            "item": "trowel",
+            "location": "atrium"
+          },
+          "giles": {
+            "item": "can",
+            "location": "terrace"
+          }
+        }
+      },
+      "revealNote": "Caught red-handed! Lola Jazz borrowed the orchid to dress up her saxophone stand.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    }
+  ],
+  "bonusClassicCrosswords": [
+    {
+      "id": "v3-p10b-classic-seagull",
+      "type": "classic-crossword",
+      "shortTitle": "Conservatory 7×7 #2",
+      "title": "Conservatory Encore 7×7",
+      "authorNote": "Fourteen lively everyday answers crossing SEAGULL and BADGERS—zero repeats across Issues 1–3.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "###BAKE",
+        "##SAUNA",
+        "#LEDGER",
+        "SEAGULL",
+        "PALEST#",
+        "AVERT##",
+        "TEDS###"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "BAKE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Cook bread or apple pie in a hot oven"
+          },
+          {
+            "number": 5,
+            "answer": "SAUNA",
+            "row": 1,
+            "col": 2,
+            "length": 5,
+            "clue": "Steamy cedar room at a Nordic bathhouse"
+          },
+          {
+            "number": 6,
+            "answer": "LEDGER",
+            "row": 2,
+            "col": 1,
+            "length": 6,
+            "clue": "Ruled accounting book tracking debits and credits"
+          },
+          {
+            "number": 7,
+            "answer": "SEAGULL",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Bold boardwalk bird eyeing your french fries"
+          },
+          {
+            "number": 8,
+            "answer": "PALEST",
+            "row": 4,
+            "col": 0,
+            "length": 6,
+            "clue": "Most faded in color, like sun-bleached linen"
+          },
+          {
+            "number": 9,
+            "answer": "AVERT",
+            "row": 5,
+            "col": 0,
+            "length": 5,
+            "clue": "Steer clear of danger—or look away quickly"
+          },
+          {
+            "number": 10,
+            "answer": "TEDS",
+            "row": 6,
+            "col": 0,
+            "length": 4,
+            "clue": "TV stars Danson and Lasso, for instance"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "BADGERS",
+            "row": 0,
+            "col": 3,
+            "length": 7,
+            "clue": "Striped burrowers—or persistently pesters"
+          },
+          {
+            "number": 2,
+            "answer": "AUGUST",
+            "row": 0,
+            "col": 4,
+            "length": 6,
+            "clue": "Late-summer month named for a Roman emperor"
+          },
+          {
+            "number": 3,
+            "answer": "KNELT",
+            "row": 0,
+            "col": 5,
+            "length": 5,
+            "clue": "Dropped to one knee before proposing"
+          },
+          {
+            "number": 4,
+            "answer": "EARL",
+            "row": 0,
+            "col": 6,
+            "length": 4,
+            "clue": "British noble ranking right above a viscount"
+          },
+          {
+            "number": 5,
+            "answer": "SEALED",
+            "row": 1,
+            "col": 2,
+            "length": 6,
+            "clue": "Stamped tight with crimson envelope wax"
+          },
+          {
+            "number": 6,
+            "answer": "LEAVE",
+            "row": 2,
+            "col": 1,
+            "length": 5,
+            "clue": "Depart the party—or paid vacation days"
+          },
+          {
+            "number": 7,
+            "answer": "SPAT",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Brief petty quarrel, or vintage ankle gaiter"
+          }
+        ]
+      },
+      "verification": {
+        "symmetric180": true,
+        "connected": true,
+        "allCellsChecked": true,
+        "wordCount": 14
+      }
+    }
+  ],
+  "rebusReplayPuzzles": [
+    {
+      "id": "v3-rb11-broken-record",
+      "order": 6,
+      "grayscaleSolvable": true,
+      "layoutCue": "SPLIT_CRACK: Bold Press Charcoal word 'REC  ORD' split jaggedly down the center by a sharp engraved crack line",
+      "displaySpec": {
+        "primitive": "SPLIT_CRACK",
+        "leftText": "REC",
+        "rightText": "ORD",
+        "accentHex": "#1C1B19"
+      },
+      "acceptedAnswers": [
+        "BROKEN RECORD",
+        "A BROKEN RECORD"
+      ],
+      "hint": "Repeating the same complaint endlessly—like a scratched 78 RPM disc.",
+      "lateralNudge": "Look at what happened right down the middle of the word RECORD.",
+      "revealNote": "Split cleanly in two—just don't play this pun over and over."
+    },
+    {
+      "id": "v3-rb12-read-between",
+      "order": 7,
+      "grayscaleSolvable": true,
+      "layoutCue": "STACKED_LINES: Bold Press Charcoal word 'READ' nestled cleanly between two identical bold words 'LINES' stacked above and below",
+      "displaySpec": {
+        "primitive": "STACKED_LINES",
+        "topText": "LINES",
+        "middleText": "READ",
+        "bottomText": "LINES",
+        "accentHex": "#1C1B19"
+      },
+      "acceptedAnswers": [
+        "READ BETWEEN THE LINES"
+      ],
+      "hint": "Catch the unspoken meaning tucked neatly inside a polite note.",
+      "lateralNudge": "Check exactly where the word READ is sitting vertically.",
+      "revealNote": "Literally tucked right between the lines—no decoder glass needed."
+    }
+  ]
+}

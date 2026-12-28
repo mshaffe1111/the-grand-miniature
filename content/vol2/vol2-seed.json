@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "volume": 2,
+  "sprint": "vol2-seed",
+  "issue": {
+    "title": "FOLDED BACK",
+    "issueNumber": 2,
+    "issueLabel": "ISSUE NO. 2",
+    "subtitle": "The Summer Excursion Issue",
+    "editionLabel": "Pocket Variety Digest • Vol. 2",
+    "coverTagline": "Harbor winds, campfire hunts, sharp ciphers, and pure paper logic—built for one hand.",
+    "completionStamp": "CLEARED"
+  },
+  "pages": [
+    {
+      "id": "v2-p01-spot-diff",
+      "pageNumber": 1,
+      "type": "spot-the-difference",
+      "shortTitle": "Spot the Diff",
+      "title": "Low Tide at Gull Cove Pier",
+      "subtitle": "Compare both harbor plates and circle all 7 changes—stack Top-vs-Bottom in Portrait, Side-by-Side in Landscape.",
+      "aspectRatio": "16:10",
+      "layoutMode": {
+        "portrait": "top-vs-bottom",
+        "landscape": "side-by-side",
+        "desktop": "side-by-side"
+      },
+      "zeroTextRule": true,
+      "nanoBananaBasePrompt": "Wide 16:10 mid-century editorial book illustration of a sunny New England wooden harbor pier at low tide in crisp Franco-Belgian ligne claire ink and flat matte gouache wash, uniform Press Charcoal outlines (#1C1B19), warm cotton-rag sky (#F7F3E9), restrained print palette (Press Cobalt #1D4E89, Press Green #266541, Editor's Vermilion #C23B2B, Press Ochre #D49A2A). STRICT RULE: ZERO English text, ZERO boat names, ZERO signs, ZERO numbers anywhere in the scene. Include these exact 7 clean anchor props in distinct non-overlapping zones: (1) Far-Left rocky point: a classic red-and-cream striped lighthouse flying a bright vermilion pennant flag from its roof spire; (2) Upper-Center-Left harbor water: a wooden sailboat with a crisp white mainsail bearing one bold horizontal Press Cobalt (#1D4E89) stripe; (3) Center-Right tall wooden pier piling: a plump gray pelican perched calmly holding a gleaming silver fish crosswise in its beak; (4) Far-Right calm cove water: a stout dark-green-and-cream harbor tugboat displaying exactly THREE round brass portholes along its side hull; (5) Lower-Left wooden pier bench: a woven straw sun hat tied with a bright Editor's Vermilion (#C23B2B) ribbon; (6) Lower-Center boardwalk planks: a woven wicker picnic basket with a tall Press Green (#266541) thermos bottle standing directly to its right; (7) Lower-Right wooden pier edge beside a cobalt tin pail: a cheerful bright vermilion shore crab peeking out on the planks. Flat even coastal daylight, bold readable silhouettes, zero 3D gloss.",
+      "nanoBananaVariantDiffInstructions": "Keep 100% identical camera framing, ink linework, lighting, and background from Panel A, changing ONLY these 7 high-contrast details for Panel B: (1) Remove the vermilion pennant flag from the lighthouse roof spire completely; (2) Recolor the sailboat's horizontal sail stripe from Press Cobalt (#1D4E89) to Press Green (#266541); (3) Remove the silver fish from the pelican's beak so its beak is empty and closed; (4) Change the tugboat hull from three brass portholes to exactly TWO brass portholes; (5) Recolor the sun hat's ribbon from Editor's Vermilion (#C23B2B) to Press Ochre (#D49A2A); (6) Remove the tall green thermos bottle beside the wicker picnic basket; (7) Replace the red shore crab beside the cobalt tin pail with an ochre five-pointed starfish.",
+      "negativePrompt": "text, words, boat names, signs, labels, numerals, 3D render, Pixar gloss, neon glow, blurry bokeh, misty haze hiding details, mismatched camera crops between panels",
+      "differences": [
+        {
+          "id": "sd01-flag",
+          "index": 1,
+          "zone": "far-left",
+          "shortLabel": "Lighthouse Pennant",
+          "panelADetail": "Vermilion pennant flag flying atop the striped lighthouse spire.",
+          "panelBDetail": "Lighthouse spire is bare with no flag.",
+          "revealCaption": "Either the wind died down or a bold gull just decorated its nest."
+        },
+        {
+          "id": "sd02-sail",
+          "index": 2,
+          "zone": "upper-center-left",
+          "shortLabel": "Sailboat Stripe",
+          "panelADetail": "White mainsail with a bold Press Cobalt horizontal stripe.",
+          "panelBDetail": "Mainsail stripe switches to Press Green.",
+          "revealCaption": "Same breeze, fresh coat of summer regatta paint."
+        },
+        {
+          "id": "sd03-pelican",
+          "index": 3,
+          "zone": "center-right",
+          "shortLabel": "Pelican's Lunch",
+          "panelADetail": "Pelican holding a gleaming silver fish in its beak.",
+          "panelBDetail": "Pelican's beak is empty and suspiciously satisfied.",
+          "revealCaption": "Blink once on Gull Cove Pier and lunch is history."
+        },
+        {
+          "id": "sd04-portholes",
+          "index": 4,
+          "zone": "far-right",
+          "shortLabel": "Tugboat Portholes",
+          "panelADetail": "Three round brass portholes along the tugboat hull.",
+          "panelBDetail": "Only two round brass portholes remain on the hull.",
+          "revealCaption": "Somebody downgraded the captain's quarters to an interior cabin."
+        },
+        {
+          "id": "sd05-hat-ribbon",
+          "index": 5,
+          "zone": "lower-left",
+          "shortLabel": "Sun Hat Ribbon",
+          "panelADetail": "Straw sun hat wrapped with an Editor's Vermilion ribbon.",
+          "panelBDetail": "Ribbon color swaps to sunny Press Ochre.",
+          "revealCaption": "Switched ribbons halfway through the afternoon crossword."
+        },
+        {
+          "id": "sd06-thermos",
+          "index": 6,
+          "zone": "lower-center",
+          "shortLabel": "Missing Thermos",
+          "panelADetail": "Press Green thermos standing right beside the wicker picnic basket.",
+          "panelBDetail": "Boardwalk planks beside the basket are completely empty.",
+          "revealCaption": "Who packed the lemonade and walked off with the whole flask?"
+        },
+        {
+          "id": "sd07-crab-starfish",
+          "index": 7,
+          "zone": "lower-right",
+          "shortLabel": "Tidepool Visitor",
+          "panelADetail": "Vermilion shore crab peeking beside the cobalt tin pail.",
+          "panelBDetail": "Ochre five-pointed starfish resting in the exact same spot.",
+          "revealCaption": "Quick shift change on the tidepool inspection crew."
+        }
+      ]
+    },
+    {
+      "id": "v2-p02-hidden-pictures",
+      "pageNumber": 2,
+      "type": "hidden-pictures",
+      "shortTitle": "Hidden Pictures",
+      "title": "Afternoon at Pinecrest Campfire Clearing",
+      "subtitle": "Ten everyday objects are camouflaged inside the ink lines—pinch-zoom and tap each hiding spot.",
+      "aspectRatio": "3:4",
+      "zeroTextRule": true,
+      "nanoBananaPrompt": "Vertical 3:4 classic Highlights-inspired monochrome Press Charcoal (#1C1B19) Franco-Belgian ligne claire hidden-pictures ink illustration on warm uncoated cotton-rag paper (#F7F3E9), with very sparse subtle sage-green and ochre paper-tint accents only. Scene: a cozy sunlit woodland campfire clearing featuring a canvas A-frame tent on the left, tall pine trees framing the top, a bubbling cast-iron camp kettle suspended over stone-ringed campfire flames in the center, an overturned wooden canoe resting on the upper-right bank, a hiking backpack by ferns on the mid-right, a curious striped-tail raccoon peeking near a tree stump on the bottom-left, and a winding stepping-stone brook across the bottom-right. STRICT RULES: ZERO English text, ZERO signs, ZERO numbers, crisp uniform dark ink outlines so all 10 camouflaged objects blend naturally into surrounding contours while staying unmistakable once spotted: (1) Banana forming the curved bottom arc of the hanging kettle handle; (2) Toothbrush disguised along the horizontal wooden ridge pole of the tent; (3) Crescent Moon curled into the bark knot of the top-left pine trunk; (4) Eyeglasses formed by two twin round stepping stones joined by a twig in the bottom-right brook; (5) Paintbrush hidden in the feathered tip of the raccoon's tail; (6) Safety Pin formed by the metal loop of the tent guy-rope at the bottom-left stake; (7) Feather camouflaged as a notched fern frond leaning beside the mid-right backpack; (8) Crown shaped by the three pointed campfire flames at lower-center; (9) Slice of Pizza disguised as the triangular folded cloth flap at the top peak of the tent; (10) Teaspoon nestled lengthwise inside the wood-grain rib of the overturned canoe.",
+      "negativePrompt": "text, letters, signs, numbers, dark muddy shadows, full heavy color fill, 3D render, glossy shading, blurry sketch lines, cluttered chaotic scribbles",
+      "hiddenObjects": [
+        {
+          "id": "hp01-banana",
+          "index": 1,
+          "name": "Banana",
+          "zone": "center",
+          "camouflageSpec": "Curved naturally along the lower arc of the hanging cast-iron kettle handle.",
+          "hint": "Check right above the bubbling stew pot.",
+          "revealCaption": "Campfire cuisine just took an unexpected tropical turn."
+        },
+        {
+          "id": "hp02-toothbrush",
+          "index": 2,
+          "name": "Toothbrush",
+          "zone": "mid-left",
+          "camouflageSpec": "Blended horizontally along the wooden ridge pole at the roof of the canvas tent.",
+          "hint": "Trace the straight wooden beam holding up the tent roof.",
+          "revealCaption": "Even in the deep woods, Dr. Bramwell approves of dental hygiene."
+        },
+        {
+          "id": "hp03-crescent-moon",
+          "index": 3,
+          "name": "Crescent Moon",
+          "zone": "top-left",
+          "camouflageSpec": "Formed cleanly inside the oval bark knot high on the left pine trunk.",
+          "hint": "Look up the bark of the tallest pine on the left.",
+          "revealCaption": "Rising early before the camp lantern even gets lit."
+        },
+        {
+          "id": "hp04-eyeglasses",
+          "index": 4,
+          "name": "Eyeglasses",
+          "zone": "bottom-right",
+          "camouflageSpec": "Two round stepping stones linked by a thin curved twig bridge across the brook.",
+          "hint": "Scan the smooth stones crossing the little stream.",
+          "revealCaption": "Watch your step—somebody misplaced their reading pair at the creek."
+        },
+        {
+          "id": "hp05-paintbrush",
+          "index": 5,
+          "name": "Paintbrush",
+          "zone": "bottom-left",
+          "camouflageSpec": "Tapered wooden handle and bristles tucked right into the tip of the raccoon's striped tail.",
+          "hint": "Inspect the fluffy end of our masked campsite visitor.",
+          "revealCaption": "Explains who touched up the pine cones before sunrise."
+        },
+        {
+          "id": "hp06-safety-pin",
+          "index": 6,
+          "name": "Safety Pin",
+          "zone": "lower-mid-left",
+          "camouflageSpec": "Coiled wire loop disguised along the tent guy-rope tied down to the wooden stake.",
+          "hint": "Follow the taut rope anchoring the tent corner to the grass.",
+          "revealCaption": "Always handy when a canvas flap decides to misbehave."
+        },
+        {
+          "id": "hp07-feather",
+          "index": 7,
+          "name": "Feather",
+          "zone": "mid-right",
+          "camouflageSpec": "Camouflaged as a slender notched fern frond arching beside the canvas backpack.",
+          "hint": "Check the leafy greenery leaning against the hiking pack.",
+          "revealCaption": "Left behind by an unusually stylish blue jay."
+        },
+        {
+          "id": "hp08-crown",
+          "index": 8,
+          "name": "Crown",
+          "zone": "lower-center",
+          "camouflageSpec": "Three-pointed royal crown outlined cleanly by the flickering tips of the campfire flames.",
+          "hint": "Stare closely into the dancing tips of the fire.",
+          "revealCaption": "Official royal seal of the marshmallow-roasting champion."
+        },
+        {
+          "id": "hp09-pizza-slice",
+          "index": 9,
+          "name": "Slice of Pizza",
+          "zone": "upper-mid-left",
+          "camouflageSpec": "Triangular folded canvas peak at the top gable of the tent dotted with round stitch eyelets.",
+          "hint": "Peek at the very top triangular flap above the tent doorway.",
+          "revealCaption": "Delivery takes forever out here, so the tent improvised."
+        },
+        {
+          "id": "hp10-teaspoon",
+          "index": 10,
+          "name": "Teaspoon",
+          "zone": "upper-right",
+          "camouflageSpec": "Nestled lengthwise inside the curved wood-grain rib of the overturned wooden canoe.",
+          "hint": "Run your eyes along the wooden ribs of the resting canoe.",
+          "revealCaption": "Not ideal for paddling upstream, great for stirring camp cocoa."
+        }
+      ]
+    },
+    {
+      "id": "v2-p03-sudoku-mini",
+      "pageNumber": 3,
+      "type": "sudoku",
+      "variant": "6x6",
+      "shortTitle": "6x6 Sudoku",
+      "title": "Morning Porch 6×6",
+      "editorialIntro": "Place 1 through 6 in every row, column, and 2×3 box—brisk warm-up logic built for one thumb.",
+      "pencilTip": "Tap Pencil Mode to jot quiet graphite candidates before locking in cobalt press ink.",
+      "keypadNote": "Uses custom 1–6 cotton-rag number tray docked in bottom thumb zone (zero OS keyboard).",
+      "difficultyTiers": [
+        { "id": "gentle", "label": "Gentle", "flavor": "Easygoing porch breeze—steady single-candidate cascades." },
+        { "id": "brisk", "label": "Brisk", "flavor": "A few cheeky pointing pairs to keep your pencil sharp." },
+        { "id": "knotty", "label": "Knotty", "flavor": "Compact 6×6 frame with genuine naked-pair bite." }
+      ],
+      "completionStamp": "VERIFIED",
+      "completionToasts": [
+        "Six digits, zero conflicts—clean enough to frame on the refrigerator.",
+        "Every 2×3 box squared away before the porch swing even stopped rocking."
+      ]
+    },
+    {
+      "id": "v2-p04-sudoku-classic",
+      "pageNumber": 4,
+      "type": "sudoku",
+      "variant": "9x9",
+      "shortTitle": "9x9 Sudoku",
+      "title": "Rainy-Afternoon 9×9",
+      "editorialIntro": "Full classic 9×9 grid—every puzzle mathematically proven unique and solvable without guessing.",
+      "pencilTip": "Highlight any digit on the paper keypad to spot its twin rows and cross-hatch cleanly.",
+      "keypadNote": "Uses custom 1–9 paper keypad + Pencil/Ink toggle docked in bottom thumb zone or Landscape side rail.",
+      "difficultyTiers": [
+        { "id": "gentle", "label": "Gentle", "flavor": "Warm Sunday morning flow—zero dead ends." },
+        { "id": "brisk", "label": "Brisk", "flavor": "Box-line deductions and clean hidden singles." },
+        { "id": "knotty", "label": "Knotty", "flavor": "Genuine paper-and-pencil workout—bring your sharpest eraser." }
+      ],
+      "completionStamp": "SOLVED",
+      "completionToasts": [
+        "Eighty-one squares locked in ink—not a single duplicate in sight.",
+        "Pure logic from square one to eighty-one. Consider your afternoon officially well spent."
+      ]
+    },
+    {
+      "id": "v2-p05-queens",
+      "pageNumber": 5,
+      "type": "queens",
+      "shortTitle": "Queens",
+      "title": "Crowns on the Quilt",
+      "editorialIntro": "Place one ink crown in each row, column, and tinted patch—and keep every crown out of diagonal touch.",
+      "rulesOneLiner": "1 crown per row, column, and colored region; crowns may never touch horizontally, vertically, or diagonally.",
+      "tapCycleNote": "1-tap cycles Empty → Graphite X → Charcoal Crown (long-press or toggle stamps a Crown directly).",
+      "regionPaletteGuidance": "Use pale archival gouache washes (~28% tint over #F7F3E9) of Ochre, Sage, Sky Blue, Rose Clay, Lavender Gray, Warm Sand, and Soft Mint so #1C1B19 crowns maintain >= 7:1 contrast.",
+      "variants": [
+        {
+          "size": 6,
+          "title": "Six-Patch Courtyard (6×6)",
+          "subtitle": "Snappy six-region warm-up—chunky 54px phone squares and brisk corner eliminations.",
+          "completionToast": "Six crowns seated peacefully—not a single neighbor within elbow range."
+        },
+        {
+          "size": 7,
+          "title": "Seven-Region Regatta (7×7)",
+          "subtitle": "Meaty seven-region deduction—spot the pinched single-row strip to crack the whole board open.",
+          "completionToast": "All seven regions crowned cleanly. Royal etiquette preserved."
+        }
+      ],
+      "completionStamp": "CROWNED"
+    },
+    {
+      "id": "v2-p06-cryptogram",
+      "pageNumber": 6,
+      "type": "cryptogram",
+      "shortTitle": "Cryptogram",
+      "title": "Postcard Ciphers",
+      "subtitle": "Every letter stands consistently for one other letter (never itself)—crack the studio margin notes.",
+      "keypadNote": "Tap any cipher slot and pick a letter from the custom paper A–Z tray; linked slots update live in graphite.",
+      "quotes": [
+        {
+          "id": "cr01-pencil",
+          "order": 1,
+          "difficulty": "warm-up",
+          "plaintext": "A GOOD PENCIL FORGIVES EVERY BAD GUESS; A GREAT ERASER FORGETS YOU EVER MADE ONE.",
+          "ciphertext": "W TXXC VKPYLE NXATLJKM KJKAO IWC TQKMM; W TAKWZ KAWMKA NXATKZM OXQ KJKA GWCK XPK.",
+          "attribution": "Margin Note, Folded Back Issue No. 1",
+          "hint": "Start with the two single-letter words, then spot a four-letter word hiding inside a five-letter word."
+        },
+        {
+          "id": "cr02-map",
+          "order": 2,
+          "difficulty": "standard",
+          "plaintext": "A PAPER MAP NEVER LOSES SIGNAL, NEVER NEEDS A CHARGER, AND ALWAYS REFUSES TO FOLD BACK PROPERLY.",
+          "ciphertext": "N HNHCD JNH WCUCD ISZCZ ZBFWNI, WCUCD WCCXZ N YVNDFCD, NWX NIRNQZ DCKEZCZ AS KSIX LNYO HDSHCDIQ.",
+          "attribution": "Summer Excursion Desk, Issue No. 2",
+          "hint": "Look for the repeated five-letter word with matching 2nd and 4th letters."
+        },
+        {
+          "id": "cr03-detour",
+          "order": 3,
+          "difficulty": "standard",
+          "plaintext": "THE BEST SCENIC DETOURS BEGIN WITH SOMEONE INSISTING THEY KNOW A MUCH FASTER BACK ROAD.",
+          "ciphertext": "WSV ZVQW QRVLHR PVWMBOQ ZVUHL KHWS QMEVMLV HLQHQWHLU WSVF ILMK G EBRS AGQWVO ZGRI OMGP.",
+          "attribution": "Passenger Almanac, Issue No. 2",
+          "hint": "Notice how the very first three-letter word also opens a four-letter word later in the sentence."
+        },
+        {
+          "id": "cr04-clues",
+          "order": 4,
+          "difficulty": "clever",
+          "plaintext": "EVERY HARD PUZZLE IS JUST AN EASY PUZZLE WEARING A CLEVER DISGUISE AND BORROWED SUNGLASSES.",
+          "ciphertext": "DADTR SWTX NVMMUD QK FVKG WZ DWKR NVMMUD ODWTQZB W LUDADT XQKBVQKD WZX CHTTHODX KVZBUWKKDK.",
+          "attribution": "Puzzle Editor's Notebook, Issue No. 2",
+          "hint": "Notice the repeated six-letter double-letter word—it's literally what you're holding."
+        },
+        {
+          "id": "cr05-tide",
+          "order": 5,
+          "difficulty": "clever",
+          "plaintext": "PACK TWO PAPERBACKS, ONE STUBBY PENCIL, AND ZERO PLANS WHENEVER THE COASTAL FERRY RUNS LATE.",
+          "ciphertext": "BUWH NVI BUBZGDUWHK, ILZ KNSDDJ BZLWAE, ULY MZGI BEULK VQZLZXZG NQZ WIUKNUE OZGGJ GSLK EUNZ.",
+          "attribution": "Gull Cove Pier Postscript, Issue No. 2",
+          "hint": "The third word borrows the first word's opening two letters—and hides its last three near the end."
+        }
+      ]
+    }
+  ]
+}

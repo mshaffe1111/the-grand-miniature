@@ -1,0 +1,981 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 1,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issue": {
+    "title": "THE GRAND MINIATURE",
+    "issueNumber": 1,
+    "issueLabel": "ISSUE NO. 1",
+    "subtitle": "Inside the Brass Pocket Watch",
+    "editionLabel": "Pocket Almanac • Vol. 1",
+    "coverTagline": "Giant curiosities. Tiny citizens. Classic puzzles fresh off their Royal Pocket Press.",
+    "tocTitle": "Inside Issue No. 1",
+    "completionStamp": "STAMPED",
+    "inkCompleteStamp": "INK COMPLETE",
+    "coverArt": {
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "titleContrastOption": "Option A — Luminous warm ivory upper 28% sky (#F6EFE0) behind frameless Press Charcoal (#1C1B19) Fraunces title (>11:1 WCAG-AAA) + subtle Burnished Brass (#8F5E1E) and Ruby Escapement (#C23B2B) hairline rule. NEVER gold text on pale dust.",
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical museum-grade storybook painting (Studio Ghibli luminous daylight meets James Gurney architectural wonder) depicting a colossal gleaming antique open brass pocket watch propped upright on a sunlit wooden drafting desk in the lower 72% of the frame, revealing a bustling, joyful, multi-tiered miniature city thriving inside the golden gears. Dynamic kinetic action everywhere: on the central brass balance-wheel bridge, a wild-haired expressive tiny architect in a crimson waistcoat and pushed-up brass goggles leans excitedly forward with a fluttering blueprint while a tiny wind-up brass dachshund pup chases a runaway glowing golden cog; overhead, two grinning miniature daredevils in colorful scarves bank sharply on a folded gold-trimmed origami paper-crane glider dodging a sunny puff of rooftop chimney steam; on a left gear-balcony, an exuberant tiny baker flings a giant golden pretzel across a turning brass cog gap to a leaping miniature bellhop; on a right faceted ruby escapement tower, a wide-eyed monocled clockwork owl peers excitedly through a miniature brass spyglass. Warm golden volumetric sunbeams, sparkling brushed brass reflections, jewel-toned emerald, sapphire, ruby, and saffron glazed tile roofs, crisp fine architectural Press Charcoal ink outlines paired cleanly with luminous painterly gouache and deep sunlit atmospheric depth. STRICT COMPOSITION RULE: Keep the entire upper 28% open in clean, luminous warm ivory drafting-room sky (#F6EFE0) with zero dark gears or busy clutter so Press Charcoal Fraunces typography achieves >11:1 contrast. STRICT RULES: ZERO text, ZERO letters, ZERO clock numerals, ZERO speech bubbles, ZERO sleeping cats, ZERO coffee mugs, ZERO borders or boxes.",
+      "negativePrompt": "text, words, letters, clock numerals, gold title text, busy cluttered top sky, speech bubbles, rectangular frames, boxes, sleeping cat, coffee mug, flat vector clip-art, muddy watercolor blotches, glossy 3D plastic render, neon cyan, purple glow, blurry low-res, cropped crown, watermark"
+    }
+  },
+  "pages": [
+    {
+      "id": "p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Mini Crossword",
+      "title": "Pocket-Press 5×5 Warm-Up",
+      "authorNote": "Fresh off the Pocket-Watch Press—five crisp rows to warm up your thumb.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##CAT",
+        "#BRIE",
+        "DRAMA",
+        "OATS#",
+        "EYE##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "CAT",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Furry roommate who shoves your pencil off the desk to test gravity"
+          },
+          {
+            "number": 4,
+            "answer": "BRIE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Soft French wheel that mysteriously empties a sleeve of crackers"
+          },
+          {
+            "number": 5,
+            "answer": "DRAMA",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Theatrical flair—or what follows \"I hate to cause a scene, but...\""
+          },
+          {
+            "number": 6,
+            "answer": "OATS",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Grains you can roll, steel-cut, or sow when acting wildly"
+          },
+          {
+            "number": 7,
+            "answer": "EYE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "What a storm, a needle, and a sharp art critic all share"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "CRATE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Wooden shipping box prized by vinyl hunters and orchard crews"
+          },
+          {
+            "number": 2,
+            "answer": "AIMS",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Draws a bead on—or hopes to please"
+          },
+          {
+            "number": 3,
+            "answer": "TEA",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Hot brew steeped in a pot, or fresh neighborhood gossip you \"spill\""
+          },
+          {
+            "number": 4,
+            "answer": "BRAY",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Brass-lunged barnyard aria from a stubborn donkey"
+          },
+          {
+            "number": 5,
+            "answer": "DOE",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Anonymous courtroom surname—or Maria's first solfège note"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Grand Piano",
+      "title": "Rush Hour Inside the Grand Piano",
+      "subtitle": "Pinch to zoom inside the open concert grand and circle all 8 slapstick impossibilities!",
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "nanoBananaPrompt": "Ultra-HD 3:4 vertical cutaway storybook painting (Studio Ghibli luminous daylight meets Sergio Aragones kinetic slapstick detail) looking straight inside a gleaming ebony-and-gold Concert Grand Piano with its lid propped high, transformed into a bustling sunlit miniature Grand Opera-House and cable-car station for lively two-inch-tall citizens in emerald, sapphire, saffron, and crimson coats. Expressive faces and joyful motion everywhere, golden volumetric sunbeams streaming across the cast-iron golden harp and shiny ivory-and-ebony keys below, rich painterly depth, fine crisp Press Charcoal ink outlines, zero flat clip-art, zero speech bubbles, zero muddy blotches. STRICT RULE: ZERO English text, ZERO signage, ZERO letters, ZERO clock numerals anywhere in the image. Place these exact 8 unmistakable, high-contrast comedic oddities in 8 cleanly separated octants: (1) Top-Left hanging upside-down from the wooden lid prop like a glowing chandelier: a bright emerald-green push lawnmower shining twin lit brass headlights downward; (2) Top-Center zipping briskly along the taut copper piano wires on tiny brass trolley wheels tossing sparks: a gleaming silver chrome two-slot toaster with two golden toast slices mid-pop; (3) Top-Right inside a crimson-velvet VIP balcony box: an exuberant tuxedoed miniature patron happily frying two bright sunny-side-up eggs inside a heavy black cast-iron skillet balanced directly atop the hot glowing brass balcony spotlight while waving a tiny silver spatula and white steam curls upward; (4) Mid-Left on a tuning-peg orchestra platform: a wild-haired red-faced miniature maestro leaping mid-air off his podium slashing a giant bright-orange leafy carrot while two stunned tiny violinists duck; (5) Center mounted on the golden harp archway: a large cream-faced brass station clock with 12 clean dot markers (no numbers) using two curved bright-yellow bananas as hour and minute hands; (6) Mid-Right on a brass catwalk: a wide-eyed tiny janitor in cobalt overalls bracing both heels back while vacuuming the golden soundboard with an oversized bright-vermilion lobster attached to a coiled cloth hose; (7) Bottom-Left on the gleaming white ivory piano keys: a panicked tiny sailor in a bright yellow rain hat frantically paddling a vivid turquoise wooden rowboat with two oars across the dry ivory keys; (8) Bottom-Right under the gleaming golden sustain-pedal arch: a colossal dripping pink-frosted sprinkle donut standing upright on a carved brass pedestal like a classical support column.",
+      "negativePrompt": "text, words, letters, sheet music letters, signs, labels, clock numerals, speech bubbles, static boring poses, flat vector clip-art, muddy blotches, glossy 3D plastic render, neon cyan, purple glow, dark shadows hiding targets, watermark",
+      "absurdities": [
+        {
+          "id": "piano-lawnmower",
+          "index": 1,
+          "zone": "top-left",
+          "shortLabel": "Lawnmower Chandelier",
+          "visualSpec": "Bright emerald-green push lawnmower hanging upside-down from the wooden piano lid prop with twin glowing brass headlights.",
+          "revealCaption": "The acoustics crew swears it trims the sharp notes cleanly."
+        },
+        {
+          "id": "piano-toaster",
+          "index": 2,
+          "zone": "top-center",
+          "shortLabel": "Toaster Cable-Car",
+          "visualSpec": "Gleaming silver chrome two-slot toaster with two golden toast slices mid-pop zipping along the upper copper piano strings on brass wheels.",
+          "revealCaption": "Balcony Express—arrives golden brown in ninety seconds flat."
+        },
+        {
+          "id": "piano-skillet",
+          "index": 3,
+          "zone": "top-right",
+          "shortLabel": "Spotlight Skillet",
+          "visualSpec": "Tuxedoed miniature patron inside the crimson-velvet VIP box happily frying two sunny-side-up eggs in a black cast-iron skillet over a hot brass spotlight.",
+          "revealCaption": "Front-row heat lamps—serving eggs over easy right before Act Two."
+        },
+        {
+          "id": "piano-carrot",
+          "index": 4,
+          "zone": "mid-left",
+          "shortLabel": "Carrot Maestro",
+          "visualSpec": "Wild-haired red-faced miniature conductor leaping mid-air off his podium slashing a giant bright-orange leafy carrot while violinists duck.",
+          "revealCaption": "Strictly organic tempo—keeps every violin crisp and crunchy."
+        },
+        {
+          "id": "piano-bananas",
+          "index": 5,
+          "zone": "center",
+          "shortLabel": "Banana Clock Hands",
+          "visualSpec": "Large cream-faced brass harp clock with clean dot markers (zero numerals) using two vivid curved yellow bananas as its hands.",
+          "revealCaption": "Half past potassium. The 4:15 symphony is peeling out on time."
+        },
+        {
+          "id": "piano-lobster",
+          "index": 6,
+          "zone": "mid-right",
+          "shortLabel": "Lobster Vacuum",
+          "visualSpec": "Wide-eyed tiny janitor in cobalt overalls bracing back while vacuuming the golden soundboard using a bright vermilion lobster on a hose.",
+          "revealCaption": "Heavy-duty crustacean suction—pinches every stray speck of rosin."
+        },
+        {
+          "id": "piano-rowboat",
+          "index": 7,
+          "zone": "bottom-left",
+          "shortLabel": "High-C Rowboat",
+          "visualSpec": "Panicked tiny sailor in a yellow rain hat frantically paddling a vivid turquoise wooden rowboat with two oars across the dry ivory piano keys.",
+          "revealCaption": "Wrong sea—somebody misread the sheet music for 'High C'."
+        },
+        {
+          "id": "piano-donut",
+          "index": 8,
+          "zone": "bottom-right",
+          "shortLabel": "Load-Bearing Donut",
+          "visualSpec": "Colossal dripping pink-frosted sprinkle donut standing upright on a carved brass pedestal supporting the golden sustain-pedal archway.",
+          "revealCaption": "Load-bearing pastry. Strictly no nibbling during the finale."
+        }
+      ]
+    },
+    {
+      "id": "p03-dot-to-dot-moth",
+      "pageNumber": 3,
+      "type": "dot-to-dot-coloring",
+      "shortTitle": "Sun-Moth",
+      "title": "The Clockwork Sun-Moth",
+      "subtitle": "Connect dots 1 to 38 to awaken the Royal Aviators' mechanical jewel—then paint its stained-glass wings.",
+      "revealTitle": "Ink Complete: Clockwork Sun-Moth",
+      "unlockCta": "Paint Your Stained Glass",
+      "coloringModeHint": "Switch anytime between Freehand Jewel Gouache and Paint-by-Number.",
+      "dotCountTarget": 38,
+      "dotMinDistance": 0.028,
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "nanoBananaLineArtPrompt": "Ultra-HD 3:4 vertical pure monochrome Press Charcoal (#1C1B19) Art-Nouveau Tiffany stained-glass and clockwork ink line art on clean warm cotton-rag paper (#F7F3E9). Subject: a magnificent symmetrical mechanical Clockwork Sun-Moth soaring dynamically upward with wide flared scalloped wings and graceful swallowtail streamers. STRICT ANTI-SLIVER RULES: Use bold uniform >= 6px Press Charcoal Tiffany leadlines dividing the wings into 32 to 46 large, cleanly closed stained-glass panes (celestial sunbursts, crescent arcs, diamond eye-spots); draw SMOOTH TEARDROP ANTENNAE (ZERO fine feathery barbs or thin bristles!); render tiny interior gear teeth strictly as SOLID-BLACK (#1C1B19) silhouette ornaments so zero microscopic flood-fill slivers can form; keep 10% clear breathing margin all around so zero wingtips clip. ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill, ZERO text or numbers.",
+      "negativePrompt": "color, gray shading, cross-hatching, stippling, feathery antenna barbs, thin hairline strokes, tiny gear-tooth slivers, muddy blotches, broken contours, open line gaps, clipped wingtips, 3D render, text, numbers, watermark",
+      "palette": [
+        {
+          "index": 1,
+          "name": "Sunburst Gold",
+          "hex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Sunburst wing medallions & glowing center gears"
+        },
+        {
+          "index": 2,
+          "name": "Ruby Escapement",
+          "hex": "#C23B2B",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Faceted wing eye-spots & thorax centerpiece"
+        },
+        {
+          "index": 3,
+          "name": "Peacock Teal",
+          "hex": "#1B6B6E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Sweeping stained-glass outer wing panes"
+        },
+        {
+          "index": 4,
+          "name": "Sapphire Night",
+          "hex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep celestial crescent arcs & tail borders"
+        },
+        {
+          "index": 5,
+          "name": "Emerald Wing",
+          "hex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Art-Nouveau filigree panels & lower wing tips"
+        },
+        {
+          "index": 6,
+          "name": "Apricot Lantern",
+          "hex": "#E8833A",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Warm inner sun-rays & smooth teardrop antenna tips"
+        },
+        {
+          "index": 7,
+          "name": "Royal Amethyst",
+          "hex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Inner glass mosaic diamonds & scalloped trim"
+        },
+        {
+          "index": 8,
+          "name": "Burnished Brass",
+          "hex": "#8F5E1E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Mechanical wing ribs, rivets & clockwork cogs"
+        }
+      ]
+    },
+    {
+      "id": "p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "8x8 Nonogram",
+      "title": "The Grand Pocket Watch",
+      "subtitle": "Decode the run numbers to stamp our Pocket-Watch emblem in ink.",
+      "revealTitle": "Grand Pocket Watch",
+      "flavorNote": "Twelve-fifteen sharp—right on cue for the Grand Piano rush hour!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 0, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [1, 1, 0, 1, 0, 0, 1, 1],
+        [1, 1, 0, 1, 1, 1, 0, 1],
+        [1, 1, 0, 0, 0, 0, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0]
+      ],
+      "rowClues": [
+        [4],
+        [2],
+        [6],
+        [2, 1, 2],
+        [2, 3, 1],
+        [2, 2],
+        [6],
+        [4]
+      ],
+      "colClues": [
+        [3],
+        [5],
+        [1, 1, 2],
+        [5, 2],
+        [3, 1, 2],
+        [1, 1, 1, 2],
+        [2, 2],
+        [3]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "filledCells": 37
+      }
+    },
+    {
+      "id": "p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Wordle",
+      "title": "The Brass Stamp Press",
+      "subtitle": "Six brass stamps: ✓ exact spot, ◆ misplaced, × absent from word.",
+      "maxGuesses": 6,
+      "wordLength": 5,
+      "targets": [
+        {
+          "id": "w01-crisp",
+          "order": 1,
+          "role": "starter",
+          "word": "CRISP",
+          "revealNote": "Toast fresh off the rack—or an October breeze demanding a sweater."
+        },
+        {
+          "id": "w02-maple",
+          "order": 2,
+          "role": "replay",
+          "word": "MAPLE",
+          "revealNote": "Tall autumn tree doing heroic sweet lifting on Sunday waffles."
+        },
+        {
+          "id": "w03-whisk",
+          "order": 3,
+          "role": "replay",
+          "word": "WHISK",
+          "revealNote": "Wire-loop savior of fluffy omelets and frantic last-minute gravy."
+        },
+        {
+          "id": "w04-quilt",
+          "order": 4,
+          "role": "replay",
+          "word": "QUILT",
+          "revealNote": "Patchwork proof that saved flannel scraps beat store-bought throws."
+        },
+        {
+          "id": "w05-otter",
+          "order": 5,
+          "role": "replay",
+          "word": "OTTER",
+          "revealNote": "River acrobat who cracks clams on its belly and holds paws to nap."
+        }
+      ]
+    },
+    {
+      "id": "p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Word Search",
+      "title": "The Watchmaker's Apron Pockets",
+      "editorialIntro": "Ten watchmaker's tools rattling inside the Chief Architect's apron.",
+      "revealToast": "Apron emptied! Somehow a brass cog and half a pretzel still fell.",
+      "recommendedGridSize": 10,
+      "words": [
+        "COMPASS",
+        "MAGNET",
+        "TWINE",
+        "BUTTON",
+        "LOUPE",
+        "WHISTLE",
+        "CHALK",
+        "PRISM",
+        "ACORN",
+        "THIMBLE"
+      ]
+    },
+    {
+      "id": "p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Hangman",
+      "title": "Don't Drop the Ringmaster!",
+      "subtitle": "Crack the phrase before six snapping brass bolts drop our showman into the ticklish octopus tub!",
+      "maxWrongGuesses": 6,
+      "rounds": [
+        {
+          "id": "hm01-beans",
+          "order": 1,
+          "category": "Backstage Slip-Up",
+          "phrase": "SPILL THE BEANS",
+          "mobileWrapLines": [
+            "SPILL THE",
+            "BEANS"
+          ],
+          "hint": "Ruin an embargoed secret over dinner before dessert arrives.",
+          "flavorNote": "Ancient Greeks voted with colored beans—tipping the jar ruined the whole tally."
+        },
+        {
+          "id": "hm02-moon",
+          "order": 2,
+          "category": "Rare Spectacle",
+          "phrase": "ONCE IN A BLUE MOON",
+          "mobileWrapLines": [
+            "ONCE IN A",
+            "BLUE MOON"
+          ],
+          "hint": "Astronomical rarity—two full lunar cycles inside one calendar month.",
+          "flavorNote": "A calendar quirk giving one month two full moons—sadly, never sapphire blue."
+        },
+        {
+          "id": "hm03-bush",
+          "order": 3,
+          "category": "Polite Dodging",
+          "phrase": "BEAT AROUND THE BUSH",
+          "mobileWrapLines": [
+            "BEAT AROUND",
+            "THE BUSH"
+          ],
+          "hint": "Evade an awkward question with endless diplomatic detours.",
+          "flavorNote": "Medieval bird-hunters whacked hedgerows to flush cautious game into the open."
+        }
+      ],
+      "artBrief": {
+        "conceptTitle": "The Vaudeville Trapdoor Over the Ticklish Octopus",
+        "exclusiveMascotLock": "The Coral Octopus is exclusively the Page 7 Hangman theatrical star—zero appearances on other Volume 1 pages.",
+        "stageContract": {
+          "pngCount": 7,
+          "anchoredToStage0ViaImg2Img": true,
+          "minTopHeadroomPct": 12,
+          "requiresEighthWinPng": false
+        },
+        "zeroGallowsRule": true,
+        "zeroBalloonRule": true,
+        "aspectRatio": "4:3",
+        "minResolution": "1600x1200",
+        "styleAnchor": "Ultra-HD 4:3 museum-grade theatrical storybook painting (Studio Ghibli luminous golden stage lighting meets expressive hand-drawn classic editorial and Sergio Aragones slapstick character acting, rendered in crisp fine Press Charcoal ink and rich matte painterly gouache). Fixed centered stage camera with generous 12% headroom on all four sides so hats and splashes NEVER touch the frame edge. Inside a sunlit miniature brass-and-mahogany vaudeville theater, a hinged wooden trapdoor held by 6 gleaming visible brass bolts spans above a clear brass-rimmed glass bathtub filled with sparkling turquoise water and a gleeful, grinning bright-coral octopus brandishing a giant emerald peacock feather. Center stage stands a wildly expressive two-inch-tall mustachioed Ringmaster in a crimson waistcoat, oversized polka-dot bow tie, and jaunty top hat. Rich golden footlights, fine wood and brass micro-detail, ZERO speech bubbles, ZERO text, ZERO numerals, ZERO morbid gallows, ZERO muddy blotches, ZERO flat vector clip-art.",
+        "negativePrompt": "hot-air balloon, gallows, noose, stick figure, speech bubbles, text, letters, numbers, cropped hat, flat vector clip-art, muddy blotches, glossy 3D plastic render, changing camera angle, watermark",
+        "stages": [
+          {
+            "wrongCount": 0,
+            "label": "Smug Showman",
+            "visualSpec": "Ringmaster stands proudly center-plank with hands on crimson waistcoat hips, beaming a cocky grin under a jaunty brass-trimmed top hat. All 6 gleaming brass bolts sit locked tight along the trapdoor seam; below in the turquoise glass tub, the grinning coral octopus taps its tentacles impatiently with a fluffy emerald peacock feather."
+          },
+          {
+            "wrongCount": 1,
+            "label": "First Bolt Pops!",
+            "visualSpec": "Bolt #1 shoots loose in a golden spark! Ringmaster's cocky grin freezes into a startled wide-eyed side-glance downward, one bushy eyebrow skyrocketing under his tilted top hat."
+          },
+          {
+            "wrongCount": 2,
+            "label": "Sweating Buckets",
+            "visualSpec": "Second bolt snaps and the trapdoor sags slightly! Ringmaster tugs nervously at his oversized bow tie, comedic sweat drops flying as two mischievous coral tentacles reach playfully up to poke the underside of the creaking hinge."
+          },
+          {
+            "wrongCount": 3,
+            "label": "Halfway Tilted!",
+            "visualSpec": "Three bolts gone—trapdoor tips sharply at 20 degrees! Panicked Ringmaster windmills both arms and balances wildly on one boot like a frantic tightrope walker, coat tails flying, pleading wide-eyed straight toward the viewer."
+          },
+          {
+            "wrongCount": 4,
+            "label": "White-Knuckle Cliffhanger",
+            "visualSpec": "Four bolts gone—trapdoor swings halfway open! Ringmaster dives sideways and clings desperately by both white-gloved hands to the brass stage rim, boots kicking wildly inches above the thrilled octopus's waving peacock feather."
+          },
+          {
+            "wrongCount": 5,
+            "label": "One Finger Left!",
+            "visualSpec": "Five bolts popped—final brass hinge glows bright ruby-hot! Hilariously terrified Ringmaster dangles by one slipping gloved hand, top hat hovering mid-air above his head, knees tucked tightly to his chin while the grinning octopus tickles his boot sole."
+          },
+          {
+            "wrongCount": 6,
+            "label": "KER-SPLOSH!",
+            "visualSpec": "Final bolt snaps and the trapdoor drops wide open! Giant sparkling burst of sunlit turquoise water splashes upward (inside safe frame margin) as the triumphant coral octopus hoists our soggy, hair-plastered, dizzy Ringmaster aloft in a cheerful eight-armed hug, merrily tickling his nose with the giant peacock feather."
+          }
+        ],
+        "winCelebration": {
+          "requiresEighthWinPng": false,
+          "stampLabel": "SAVED!",
+          "visualEffect": "Golden brass-spark confetti burst + triumphant stamp drop over final safe stage.",
+          "epilogueToasts": [
+            "Bolts held! The Ringmaster tips his hat while the coral octopus pouts in the tub.",
+            "Not a drop spilled—the vaudeville showman bows cleanly and locks all six brass bolts!"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Connections",
+      "title": "Four-Way Press Sort",
+      "subtitle": "Sort 16 press tiles into four sly groups—beware sneaky overlaps!",
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "CONTACT", "PINCH", "TREE", "TAP",
+        "COOKIE", "TOOTH", "SWIPE", "SCROLL",
+        "CALL", "LIFT", "WATCH", "DRAG",
+        "ZOOM", "HAT", "RAP", "POCKET"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "difficulty": "easy",
+          "colorKey": "yellow",
+          "swatchHex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "title": "Casual Verbs for Stealing",
+          "words": ["LIFT", "PINCH", "POCKET", "SWIPE"],
+          "explanation": "Sly everyday ways to say you walked off with something—SWIPE and PINCH aren't phone moves here."
+        },
+        {
+          "tier": 2,
+          "difficulty": "tricky",
+          "colorKey": "green",
+          "swatchHex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Touchscreen Gestures",
+          "words": ["DRAG", "SCROLL", "TAP", "ZOOM"],
+          "explanation": "The four genuine screen motions left standing once SWIPE and PINCH peel off into petty theft."
+        },
+        {
+          "tier": 3,
+          "difficulty": "clever",
+          "colorKey": "blue",
+          "swatchHex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Things That Have a \"Crown\"",
+          "words": ["HAT", "TOOTH", "TREE", "WATCH"],
+          "explanation": "A hat's top dome, a tooth's enamel cap, a tree's leafy canopy, and a watch's winding knob."
+        },
+        {
+          "tier": 4,
+          "difficulty": "spicy",
+          "colorKey": "purple",
+          "swatchHex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "title": "___ SHEET",
+          "words": ["CALL", "CONTACT", "COOKIE", "RAP"],
+          "explanation": "Film call sheet, photo contact sheet, baking cookie sheet, and police rap sheet."
+        }
+      ],
+      "redHerrings": [
+        "Six valid touchscreen gestures appear on the board (DRAG, SCROLL, TAP, ZOOM, SWIPE, PINCH), forcing players to spot Petty Theft first.",
+        "CALL and CONTACT sit beside the touchscreen verbs as a false Smartphone Apps group."
+      ]
+    },
+    {
+      "id": "p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Rebus Gallery",
+      "title": "Brass-Type Sight-Puns",
+      "subtitle": "Read the spacing, split, and ink—five idioms hiding in plain type.",
+      "puzzles": [
+        {
+          "id": "rb01-dawn",
+          "order": 1,
+          "layoutCue": "CRACK: Bold 'DAWN' cleaved vertically down the center by a hand-inked ruby-vermilion crack (DA | WN offset slightly)",
+          "displaySpec": {
+            "primitive": "CRACK",
+            "left": "DA",
+            "right": "WN",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["THE CRACK OF DAWN", "CRACK OF DAWN"],
+          "hint": "An hour most sensible adults only witness by catching a flight.",
+          "revealNote": "A ruby crack straight down DAWN—hope you had coffee first!"
+        },
+        {
+          "id": "rb02-chase",
+          "order": 2,
+          "layoutCue": "CUT: Custom engraved brass tailor's shears SVG glyph snipping a dashed ruby line right into bold 'TO THE CHASE' (ZERO OS emoji)",
+          "displaySpec": {
+            "primitive": "CUT_PREFIX",
+            "customSvgGlyph": "engraved-brass-shears",
+            "dashedRule": true,
+            "text": "TO THE CHASE",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["CUT TO THE CHASE"],
+          "hint": "Skip the small talk and jump straight to the action.",
+          "revealNote": "Silent-film editing slang: snip the slow buildup straight to action!"
+        },
+        {
+          "id": "rb03-hairs",
+          "order": 3,
+          "layoutCue": "FORK: Bold 'HA' on the left splitting cleanly into two angled diverging branches 'IRS' (up) and 'IRS' (down)",
+          "displaySpec": {
+            "primitive": "FORK_SPLIT",
+            "stem": "HA",
+            "upperBranch": "IRS",
+            "lowerBranch": "IRS",
+            "accentHex": "#1C1B19"
+          },
+          "acceptedAnswers": ["SPLITTING HAIRS", "SPLIT HAIRS"],
+          "hint": "Pedantic courtroom nitpicking over microscopic distinctions.",
+          "revealNote": "We accept 'split hairs' too—why argue over three extra letters?"
+        },
+        {
+          "id": "rb04-thumb",
+          "order": 4,
+          "layoutCue": "COLOR: Oversized bold serif word 'THUMB' printed entirely in Emerald Wing (#266541)",
+          "displaySpec": {
+            "primitive": "COLOR_WORD",
+            "text": "THUMB",
+            "textHex": "#266541"
+          },
+          "acceptedAnswers": ["GREEN THUMB", "A GREEN THUMB"],
+          "hint": "Uncanny botanical gift—keeping supermarket herbs alive past Friday.",
+          "revealNote": "Pure Emerald Wing press ink—zero watering can required."
+        },
+        {
+          "id": "rb05-time",
+          "order": 5,
+          "layoutCue": "NESTED: Bold Press Charcoal 'TI' and 'ME' bracketing smaller Sapphire Night 'NICK' tucked inside (TI [NICK] ME)",
+          "displaySpec": {
+            "primitive": "NESTED_WORD",
+            "outerLeft": "TI",
+            "inner": "NICK",
+            "outerRight": "ME",
+            "outerHex": "#1C1B19",
+            "innerHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["IN THE NICK OF TIME", "NICK OF TIME"],
+          "hint": "Barely making the deadline with one second left on the watch dial.",
+          "revealNote": "Once a real tally-stick notch carved right on the exact mark."
+        }
+      ]
+    },
+    {
+      "id": "p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Mini Murdle",
+      "title": "Case #01: The Missing Golden Gear",
+      "setupBlurb": "At 12:15 sharp, the master Golden Gear vanished from the Pocket-Watch Belltower, leaving three specks of brass oil and three polite suspects.",
+      "suspects": [
+        { "id": "bellini", "name": "Madame Bellini", "role": "Grand Piano Prima Donna", "iconHint": "Engraved treble-clef brooch" },
+        { "id": "bramwell", "name": "Inspector Bramwell", "role": "Monocled Watchmaker", "iconHint": "Gleaming brass monocle" },
+        { "id": "pippa", "name": "Pippa Vance", "role": "Origami Glider Pilot", "iconHint": "Folded paper-wing pin" }
+      ],
+      "items": [
+        { "id": "spyglass", "name": "Brass Spyglass" },
+        { "id": "glove", "name": "Velvet Glove" },
+        { "id": "wrench", "name": "Miniature Wrench" }
+      ],
+      "locations": [
+        { "id": "tower", "name": "Ruby Tower" },
+        { "id": "bakery", "name": "Gear Bakery" },
+        { "id": "coatroom", "name": "Coatroom" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Miniature Wrench was in the Coatroom—and Madame Bellini refuses to touch grease."
+        },
+        {
+          "index": 2,
+          "text": "Whoever perched inside the Ruby Tower was clutching the Brass Spyglass."
+        },
+        {
+          "index": 3,
+          "text": "Pippa Vance was spotted darting out of the Gear Bakery."
+        }
+      ],
+      "finalQuestion": "Fresh brass oil was found inside the Coatroom. Who swiped the Golden Gear, and what did they hold?",
+      "solution": {
+        "culprit": "bramwell",
+        "item": "wrench",
+        "location": "coatroom",
+        "assignments": {
+          "bellini": { "item": "spyglass", "location": "tower" },
+          "bramwell": { "item": "wrench", "location": "coatroom" },
+          "pippa": { "item": "glove", "location": "bakery" }
+        }
+      },
+      "revealNote": "Caught oil-handed! Bramwell hid the Golden Gear in his spare watch.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    },
+    {
+      "id": "p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Classic Crossword",
+      "title": "Royal Press 7×7 Centerpiece",
+      "authorNote": "Four seven-letter marquee entries on chunky 48px squares—zero obscure fill.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "PEP#COD",
+        "ORE#RAY",
+        "PANCAKE",
+        "##DAY##",
+        "TEAPOTS",
+        "OWN#NIT",
+        "WET#SPY"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "PEP",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Breezy vitality—or a pre-game rally speech"
+          },
+          {
+            "number": 4,
+            "answer": "COD",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Cape in Massachusetts—or the catch beside malt vinegar"
+          },
+          {
+            "number": 7,
+            "answer": "ORE",
+            "row": 1,
+            "col": 0,
+            "length": 3,
+            "clue": "Raw metal-bearing rock smelted by dwarfs and Catan players"
+          },
+          {
+            "number": 8,
+            "answer": "RAY",
+            "row": 1,
+            "col": 4,
+            "length": 3,
+            "clue": "Geometric beam, flat ocean glider, or sliver of optimism"
+          },
+          {
+            "number": 9,
+            "answer": "PANCAKE",
+            "row": 2,
+            "col": 0,
+            "length": 7,
+            "clue": "Griddle-flipped flapjack built to absorb half a bottle of syrup"
+          },
+          {
+            "number": 11,
+            "answer": "DAY",
+            "row": 3,
+            "col": 2,
+            "length": 3,
+            "clue": "Twenty-four hours—or what you \"call it\" at quitting time"
+          },
+          {
+            "number": 12,
+            "answer": "TEAPOTS",
+            "row": 4,
+            "col": 0,
+            "length": 7,
+            "clue": "Porcelain vessels famed for tempestuous miniature storms"
+          },
+          {
+            "number": 16,
+            "answer": "OWN",
+            "row": 5,
+            "col": 0,
+            "length": 3,
+            "clue": "Possess outright, or thoroughly dominate a karaoke song"
+          },
+          {
+            "number": 17,
+            "answer": "NIT",
+            "row": 5,
+            "col": 4,
+            "length": 3,
+            "clue": "Tiny detail a fussy critic just loves to \"pick\""
+          },
+          {
+            "number": 18,
+            "answer": "WET",
+            "row": 6,
+            "col": 0,
+            "length": 3,
+            "clue": "Freshly painted—and strictly off-limits to curious thumbs"
+          },
+          {
+            "number": 19,
+            "answer": "SPY",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Deep-cover operative trading secrets across cold park benches"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "POP",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Warhol's art movement—or a champagne cork's debut"
+          },
+          {
+            "number": 2,
+            "answer": "ERA",
+            "row": 0,
+            "col": 1,
+            "length": 3,
+            "clue": "Big chapter of history—or a Taylor Swift stadium tour"
+          },
+          {
+            "number": 3,
+            "answer": "PENDANT",
+            "row": 0,
+            "col": 2,
+            "length": 7,
+            "clue": "Jewel charm swinging from a necklace—or a hanging brass lamp"
+          },
+          {
+            "number": 4,
+            "answer": "CRAYONS",
+            "row": 0,
+            "col": 4,
+            "length": 7,
+            "clue": "Wax pigment sticks sold in boxes sporting a back-panel sharpener"
+          },
+          {
+            "number": 5,
+            "answer": "OAK",
+            "row": 0,
+            "col": 5,
+            "length": 3,
+            "clue": "Cooper's favorite timber for aging bourbon and Bordeaux"
+          },
+          {
+            "number": 6,
+            "answer": "DYE",
+            "row": 0,
+            "col": 6,
+            "length": 3,
+            "clue": "Indigo or saffron bath that turns raw linen into couture"
+          },
+          {
+            "number": 10,
+            "answer": "CAP",
+            "row": 2,
+            "col": 3,
+            "length": 3,
+            "clue": "Brim-fronted baseball lid, or a strict upper budget limit"
+          },
+          {
+            "number": 12,
+            "answer": "TOW",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Expensive fate of a sedan parked near a hydrant"
+          },
+          {
+            "number": 13,
+            "answer": "EWE",
+            "row": 4,
+            "col": 1,
+            "length": 3,
+            "clue": "Woolly meadow mother that sounds just like a pronoun"
+          },
+          {
+            "number": 14,
+            "answer": "TIP",
+            "row": 4,
+            "col": 5,
+            "length": 3,
+            "clue": "Helpful nudge—or polite bonus left on the diner table"
+          },
+          {
+            "number": 15,
+            "answer": "STY",
+            "row": 4,
+            "col": 6,
+            "length": 3,
+            "clue": "Swine enclosure—or an unvarnished critique of a studio apartment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12-showcase-coloring",
+      "pageNumber": 12,
+      "type": "coloring",
+      "shortTitle": "Brass Airship",
+      "title": "The Nautilus Brass Airship",
+      "subtitle": "Closing showcase plate—color the sweeping Jules Verne sky-voyage ink engraving in jewel gouache.",
+      "mobilePrompt": "Tap any inked hull or cloud section—paint freehand or by number.",
+      "aspectRatio": "3:4",
+      "minResolution": "1536x2048",
+      "zeroTextRule": true,
+      "completionStamp": "FRAMED",
+      "completionToast": "Propellers spinning, lanterns lit—your Nautilus Airship is pinned to the keepsake gallery.",
+      "nanoBananaLineArtPrompt": "Ultra-HD 3:4 vertical pure monochrome Press Charcoal (#1C1B19) Art-Nouveau stained-glass and clockwork coloring-book ink line art on clean warm cotton-rag paper (#F7F3E9). Subject: an extraordinary miniature Nautilus-shell and stained-glass dirigible airship soaring dynamically across stylized swirling clouds and crescent stars, featuring a segmented spiral-shell balloon hull divided into bold Tiffany glass panels, twin dragonfly-wing side propellers, a suspended brass observatory gondola with round porthole windows, a dangling brass anchor, and crisp signal pennants. STRICT ANTI-SLIVER RULES: Use bold uniform >= 6px Press Charcoal Tiffany leadlines enclosing 32 to 44 large closed colorable regions; render tiny propeller gears as solid-black (#1C1B19) silhouette ornaments so zero microscopic slivers form; keep 10% clear margin all around so zero ship fins clip. ZERO English text, ZERO letters, ZERO numerals, ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill.",
+      "negativePrompt": "text, words, letters, numbers, color fill, gray shading, cross-hatching, stippling, muddy blotches, broken contours, leaky line gaps, clipped fins, 3D render, watermark",
+      "palette": [
+        {
+          "index": 1,
+          "name": "Sunburst Gold",
+          "hex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Porthole lantern glow, crescent stars & brass trim"
+        },
+        {
+          "index": 2,
+          "name": "Ruby Escapement",
+          "hex": "#C23B2B",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Signal pennants & spiral engraved hull bands"
+        },
+        {
+          "index": 3,
+          "name": "Peacock Teal",
+          "hex": "#1B6B6E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Dragonfly propeller wings & spiral glass ribs"
+        },
+        {
+          "index": 4,
+          "name": "Sapphire Night",
+          "hex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep twilight sky swirls & rudder fins"
+        },
+        {
+          "index": 5,
+          "name": "Emerald Wing",
+          "hex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Observatory dome panes & hull medallions"
+        },
+        {
+          "index": 6,
+          "name": "Apricot Lantern",
+          "hex": "#E8833A",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Sunset cloud rims & copper hull plating"
+        },
+        {
+          "index": 7,
+          "name": "Royal Amethyst",
+          "hex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Upper twilight clouds & mosaic shell facets"
+        },
+        {
+          "index": 8,
+          "name": "Burnished Brass",
+          "hex": "#8F5E1E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Gondola cabin woodwork, anchor & propeller gears"
+        }
+      ]
+    }
+  ]
+}

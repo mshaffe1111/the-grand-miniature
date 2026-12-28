@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "copyContract": {
+    "maxStepsPerPuzzle": 3,
+    "maxWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMenuSubtitleChars": 38,
+    "zeroWallsOfText": true,
+    "zeroOSEmojis": true
+  },
+  "typeAliases": {
+    "mini-crossword": "crossword",
+    "classic-crossword": "crossword",
+    "dot-to-dot": "dot-to-dot-coloring",
+    "logic-grid": "murdle",
+    "sudoku-6x6": "sudoku",
+    "sudoku-9x9": "sudoku",
+    "maze": "maze-zip",
+    "zip": "maze-zip",
+    "beehive": "letter-wheel",
+    "spelling-bee": "letter-wheel"
+  },
+  "puzzleGuides": [
+    {
+      "type": "crossword",
+      "aliases": ["mini-crossword", "classic-crossword"],
+      "displayName": "Crossword",
+      "steps": [
+        "Tap any white square to highlight its word and read the clue.",
+        "Tap the selected square again to pivot between Across and Down.",
+        "Type letters on the bottom paper keyboard; crossing letters double-check you."
+      ],
+      "proTip": "Stuck on Across? Pivot to a crossing Down clue for a free hint."
+    },
+    {
+      "type": "whats-wrong",
+      "aliases": [],
+      "displayName": "What's Wrong?",
+      "steps": [
+        "Pinch to zoom and drag across the illustrated scene like a map.",
+        "Spot every sneaky, impossible gag hiding among the tiny citizens.",
+        "Tap an absurdity directly to circle it in crimson ink."
+      ],
+      "proTip": "Check rafters and corners—pranksters love hiding above the crowd."
+    },
+    {
+      "type": "dot-to-dot-coloring",
+      "aliases": ["dot-to-dot"],
+      "displayName": "Dot-to-Dot & Stained Glass",
+      "steps": [
+        "Stage 1: Tap or drag across numbered brass dots in order from 1.",
+        "Stage 2 By Number: Tap numbered glass panes to snap jewel colors.",
+        "Free Color: Shade by hand with Pencil, Crayon, Watercolor, and Stay Inside Lines."
+      ],
+      "proTip": "Soften shades with Paper Smudger or melt grain with Blender Marker!"
+    },
+    {
+      "type": "coloring",
+      "aliases": [],
+      "displayName": "Fine-Ink Coloring Studio",
+      "steps": [
+        "By Number: Pick a numbered swatch and tap matching inked sections.",
+        "Free Color: Shade with Pencil, Crayon, Watercolor, Paper Smudger, or Blender Marker.",
+        "Toggle Stay Inside Lines, pinch to zoom, and frame finished art."
+      ],
+      "proTip": "Use Paper Smudger for soft gradients or Blender Marker for a wash."
+    },
+    {
+      "type": "nonogram",
+      "aliases": [],
+      "displayName": "8×8 Nonogram",
+      "steps": [
+        "Row and column numbers show consecutive inked blocks in exact order.",
+        "Leave at least one blank square between separate runs, like 3 1.",
+        "Tap to fill ink squares, or switch to × for definite blanks."
+      ],
+      "proTip": "Start with big runs like 6 or 3 3—overlapping cells lock first."
+    },
+    {
+      "type": "wordle",
+      "aliases": [],
+      "displayName": "Wordle",
+      "steps": [
+        "Type any real five-letter word and press Enter to stamp it.",
+        "Read tile stamps: ✓ exact spot, ◆ right letter wrong spot, × absent.",
+        "Crack the hidden five-letter target before all six rows run out."
+      ],
+      "proTip": "Open with five distinct common letters—no target here ends in S."
+    },
+    {
+      "type": "word-search",
+      "aliases": [],
+      "displayName": "Word Search",
+      "steps": [
+        "Scan the letter grid forward, backward, vertically, or along any diagonal.",
+        "Drag straight across a hidden word to highlight it in ink.",
+        "Prefer tapping? Tap the first letter, then tap the final letter."
+      ],
+      "proTip": "Scan for rare letters like P, W, or K—they pop off the grid."
+    },
+    {
+      "type": "hangman",
+      "aliases": [],
+      "displayName": "Vaudeville Hangman",
+      "steps": [
+        "Read the stage category and clue to size up the hidden idiom.",
+        "Tap letters on the A–Z keyboard to fill every matching blank.",
+        "Solve the full phrase before all six trapdoor bolts snap loose."
+      ],
+      "proTip": "Test E, A, T, R, and S early—short two-letter words crack fast."
+    },
+    {
+      "type": "connections",
+      "aliases": [],
+      "displayName": "Connections",
+      "steps": [
+        "Pick four tiles that share one clever hidden category or theme.",
+        "Tap Submit to test your group; only four mistakes are allowed.",
+        "Sort all sixteen tiles into four distinct sets to clear the press."
+      ],
+      "proTip": "Spot five words that fit a theme? One is a decoy—check overlaps."
+    },
+    {
+      "type": "rebus",
+      "aliases": [],
+      "displayName": "Rebus Sight-Puns",
+      "steps": [
+        "Study word position, size, direction, color, and brass symbols on the card.",
+        "Say what you literally see out loud to hear the hidden idiom.",
+        "Type the familiar phrase on the paper keyboard and press Enter."
+      ],
+      "proTip": "Check if words sit OVER, tuck IN, split in HALF, or run BACKWARD."
+    },
+    {
+      "type": "murdle",
+      "aliases": ["logic-grid"],
+      "displayName": "Mini Murdle",
+      "steps": [
+        "Read the detective clues to link each suspect, item, and location.",
+        "Tap any box once for × (impossible) and twice for ✓ (confirmed).",
+        "Confirm one ✓ per row and column, then name the culprit."
+      ],
+      "proTip": "Whenever you place a ✓, immediately mark × down its row and column."
+    },
+    {
+      "type": "spot-the-difference",
+      "aliases": [],
+      "displayName": "Spot the Difference",
+      "steps": [
+        "Compare both illustrated scenes—stacked on phones, side-by-side on wide screens.",
+        "Pinch-zoom either picture; both cameras glide together in lockstep.",
+        "Tap every altered detail on either scene to stamp a ring."
+      ],
+      "proTip": "Sweep left to right in bands—watch hats, flags, sails, and props."
+    },
+    {
+      "type": "hidden-pictures",
+      "aliases": [],
+      "displayName": "Hidden Pictures",
+      "steps": [
+        "Check the bottom strip to see which clever curiosities are missing.",
+        "Pinch to zoom and pan slowly through the illustrated scene.",
+        "Tap each disguised object once you spot it tucked into the art."
+      ],
+      "proTip": "Look for familiar silhouettes camouflaged inside shadows and ropes."
+    },
+    {
+      "type": "sudoku",
+      "aliases": ["sudoku-6x6", "sudoku-9x9"],
+      "displayName": "Sudoku",
+      "steps": [
+        "Fill every row, column, and bold box with each digit once.",
+        "Tap a cell, then tap a number on the bottom pad.",
+        "Toggle Pencil Notes to jot tiny candidates without risking a mistake."
+      ],
+      "proTip": "Scan the most crowded row or box first—single openings fall fast."
+    },
+    {
+      "type": "queens",
+      "aliases": [],
+      "displayName": "Queens",
+      "steps": [
+        "Place one crown in every row, every column, and every color region.",
+        "No two crowns may touch—not horizontally, vertically, or even diagonally.",
+        "Tap once to mark ×, twice for a crown, or drag ×."
+      ],
+      "proTip": "Solve the smallest color region first—it forces instant × marks."
+    },
+    {
+      "type": "cryptogram",
+      "aliases": [],
+      "displayName": "Cryptogram",
+      "steps": [
+        "Every coded letter stands for one consistent real letter throughout.",
+        "Tap any cipher letter and assign your guess—all matching tiles update.",
+        "No letter ever codes for itself; decode the full witty quote."
+      ],
+      "proTip": "Crack 1-letter words (A, I) and contractions ('T, 'S) first."
+    },
+    {
+      "type": "codeword",
+      "aliases": [],
+      "displayName": "Codeword",
+      "steps": [
+        "Every number from 1 up represents one unique letter across the grid.",
+        "Use the pre-filled starter letters to spot familiar word patterns.",
+        "Tap a numbered square and assign a letter; matching numbers fill automatically."
+      ],
+      "proTip": "Look for doubled numbers and common 3-letter words like THE or AND."
+    },
+    {
+      "type": "word-ladder",
+      "aliases": [],
+      "displayName": "Word Ladder",
+      "steps": [
+        "Turn the top word into the bottom word one rung at a time.",
+        "Change exactly one letter per step—every rung must be a real word.",
+        "Tap any rung to type or revise your bridge before advancing."
+      ],
+      "proTip": "Peek from the bottom word upward—meeting in the middle is faster."
+    },
+    {
+      "type": "letter-wheel",
+      "aliases": ["beehive", "spelling-bee"],
+      "displayName": "Letter Wheel",
+      "steps": [
+        "Tap wheel letters to spell everyday words of four or more letters.",
+        "Every valid word must include the central brass letter at least once.",
+        "Letters may repeat—hit Shuffle to spark fresh combos and chase the pangram."
+      ],
+      "proTip": "Hunt the pangram using all seven letters—it scores a huge bonus."
+    },
+    {
+      "type": "maze-zip",
+      "aliases": ["maze", "zip"],
+      "displayName": "Mazes & Zip",
+      "steps": [
+        "In Maze, drag one unbroken ink line from Start to the Exit.",
+        "In Zip, pass through every cell in numbered order without crossing yourself.",
+        "Slide your finger backward along the ink trail anytime to cleanly backtrack."
+      ],
+      "proTip": "Spot corners with two walls first—they lock which way ink turns."
+    }
+  ],
+  "issue1MenuSubtitles": [
+    {
+      "pageId": "p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Mini Crossword",
+      "menuSubtitle": "Crisp 5×5 press-room warm-up"
+    },
+    {
+      "pageId": "p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Grand Piano",
+      "menuSubtitle": "Hunt 10 sly Grand Piano absurdities"
+    },
+    {
+      "pageId": "p03-dot-to-dot-moth",
+      "pageNumber": 3,
+      "type": "dot-to-dot-coloring",
+      "shortTitle": "Sun-Moth",
+      "menuSubtitle": "Connect 38 dots & paint glass wings"
+    },
+    {
+      "pageId": "p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "8x8 Nonogram",
+      "menuSubtitle": "Ink the secret Pocket-Watch emblem"
+    },
+    {
+      "pageId": "p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Wordle",
+      "menuSubtitle": "30 brass-stamp five-letter targets"
+    },
+    {
+      "pageId": "p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Word Search",
+      "menuSubtitle": "Hunt 10 tools in the apron pockets"
+    },
+    {
+      "pageId": "p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Hangman",
+      "menuSubtitle": "Save the Ringmaster from the tank!"
+    },
+    {
+      "pageId": "p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Connections",
+      "menuSubtitle": "Sort 16 tiles past tricky decoys"
+    },
+    {
+      "pageId": "p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Rebus Gallery",
+      "menuSubtitle": "Crack 5 clever brass sight-puns"
+    },
+    {
+      "pageId": "p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Mini Murdle",
+      "menuSubtitle": "Solve the Missing Golden Gear case"
+    },
+    {
+      "pageId": "p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Classic Crossword",
+      "menuSubtitle": "Symmetric 7×7 Royal Press finale"
+    },
+    {
+      "pageId": "p12-showcase-coloring",
+      "pageNumber": 12,
+      "type": "coloring",
+      "shortTitle": "Brass Airship",
+      "menuSubtitle": "Color the brass sky-voyage engraving"
+    },
+    {
+      "pageId": "p13-spot-diff",
+      "pageNumber": 13,
+      "type": "spot-the-difference",
+      "shortTitle": "Observatory Desk",
+      "menuSubtitle": "Spot 8 subtle desk-study tweaks"
+    },
+    {
+      "pageId": "vol1-watchmaker-vault",
+      "pageNumber": 14,
+      "type": "meta-vault",
+      "shortTitle": "Back-Cover Vault",
+      "isMetaVault": true,
+      "menuSubtitle": "Wind 5 brass seals to ring the bell"
+    }
+  ]
+}

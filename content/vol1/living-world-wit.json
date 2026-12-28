@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 1,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "Inside the Brass Pocket Watch",
+  "editorialContract": {
+    "voice": "Professor Layton x You Don't Know Jack x Murdle — warm, dry, theatrical Royal Pocket-Press wit.",
+    "maxStandardQuipChars": 65,
+    "maxPianoPunchlineChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "ringmasterQuips": {
+    "pageId": "p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Smug Showman",
+        "quip": "Six brass bolts locked tight. Try to ruffle my top hat."
+      },
+      {
+        "wrongCount": 1,
+        "label": "First Bolt Pops!",
+        "quip": "Was that Bolt One? Pure acoustics—this plank never creaks."
+      },
+      {
+        "wrongCount": 2,
+        "label": "Sweating Buckets",
+        "quip": "Two bolts gone. Funny, my bow tie feels tighter suddenly."
+      },
+      {
+        "wrongCount": 3,
+        "label": "Halfway Tilted!",
+        "quip": "Whoa—my monocle slipped! Someone spell a vowel, quickly!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "White-Knuckle Cliffhanger",
+        "quip": "Four bolts snapped! That octopus is waving a tickle feather!"
+      },
+      {
+        "wrongCount": 5,
+        "label": "One Finger Left!",
+        "quip": "One glowing brass bolt left! Think before my boot gets wet!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "KER-SPLOSH!",
+        "quip": "KER-SPLOSH! Eight coral arms and a peacock feather—mercy!"
+      }
+    ],
+    "win": "Not a drop spilled! The Ringmaster bows while the octopus pouts.",
+    "splash": "Soggy top hat, tickled nose—dry the plank and try again!"
+  },
+  "pianoGagPunchlines": {
+    "pageId": "p02-whats-wrong",
+    "items": [
+      {
+        "id": "piano-baguette",
+        "shortLabel": "Baguette Violin",
+        "punchline": "Crispy French phrasing—slightly stale in the upper register."
+      },
+      {
+        "id": "piano-noodles",
+        "shortLabel": "Takeout Score",
+        "punchline": "Allegro lo mein—conducting strictly in two-chopstick time."
+      },
+      {
+        "id": "piano-mallet",
+        "shortLabel": "Croquet Hammer",
+        "punchline": "Regulation mahogany mallet—hits B-flat through wicket six."
+      },
+      {
+        "id": "piano-teapot",
+        "shortLabel": "Chandelier Teapot",
+        "punchline": "Suspended brass Earl Grey—steeps gently at balcony height."
+      },
+      {
+        "id": "piano-flippers",
+        "shortLabel": "Balcony Flippers",
+        "punchline": "Black-tie dress code stops sharply right above the ankles."
+      },
+      {
+        "id": "piano-penguins",
+        "shortLabel": "Choir Penguins",
+        "punchline": "Impeccable formal wear; suspiciously silent on high notes."
+      },
+      {
+        "id": "piano-plunger",
+        "shortLabel": "Usher's Plunger",
+        "punchline": "Velvet-rope elegance—with emergency mezzanine suction."
+      },
+      {
+        "id": "piano-tuba-cat",
+        "shortLabel": "Tuba Tabby",
+        "punchline": "Perfect brass acoustics for an unplanned soprano purr."
+      },
+      {
+        "id": "piano-cello-broom",
+        "shortLabel": "Cello-Bow Sweep",
+        "punchline": "Dusting the rafters in silky rosin-scented legato strokes."
+      },
+      {
+        "id": "piano-book-leg",
+        "shortLabel": "Load-Bearing Volumes",
+        "punchline": "Load-bearing Russian novels—holding up the finale quietly."
+      }
+    ]
+  },
+  "observatorySpotDiffPunchlines": {
+    "pageId": "p13-spot-diff",
+    "items": [
+      {
+        "id": "obs-clock-hands",
+        "shortLabel": "Shifted Dial Hands",
+        "punchline": "Three hours and thirty minutes lost without a single chime."
+      },
+      {
+        "id": "obs-brass-key",
+        "shortLabel": "Flipped Winding Key",
+        "punchline": "Flipped on the walnut blotter—somebody wound it left-handed."
+      },
+      {
+        "id": "obs-ruby-jewel",
+        "shortLabel": "Missing Pivot Jewel",
+        "punchline": "A missing synthetic ruby—friction's favorite backstage guest."
+      },
+      {
+        "id": "obs-candle-flame",
+        "shortLabel": "Snuffed Chamberstick",
+        "punchline": "Snuffed to a ghostly wisp—no wax dripped in the process."
+      },
+      {
+        "id": "obs-compass-swap",
+        "shortLabel": "Lens vs. Compass",
+        "punchline": "Swapped a jeweler's lens for true north—handy if lost indoors."
+      },
+      {
+        "id": "obs-teacup-handle",
+        "shortLabel": "Rotated Espresso Handle",
+        "punchline": "Handle spun 180 degrees—quiet sabotage for right-handed sips."
+      },
+      {
+        "id": "obs-book-stripes",
+        "shortLabel": "Missing Spine Bands",
+        "punchline": "Gilded horology ribs vanished—now it reads like a first draft."
+      },
+      {
+        "id": "obs-brass-owl",
+        "shortLabel": "Turned Brass Owl",
+        "punchline": "Turned its brass gaze away—clearly refusing to testify."
+      }
+    ],
+    "nearMiss": "Look closer—check angles, handles, shadows, and gilded trim.",
+    "halfway": "Four observatory anomalies logged—four sly tweaks remain.",
+    "allFound": "Eight for eight! Not a single shifted dial escaped your loupe."
+  },
+  "connectionsWit": {
+    "pageId": "p08-connections",
+    "oneAway": "Three brass gears meshed—only one sly tile is out of place!",
+    "alreadyGuessed": "Already stamped that quartet—try a fresh combo of four.",
+    "redHerrings": [
+      {
+        "id": "rh-touchscreen-overflow",
+        "triggerTiles": ["DRAG", "SCROLL", "TAP", "ZOOM", "SWIPE", "PINCH"],
+        "taunt": "Six screen gestures on deck—two belong to a sneaky thief!"
+      },
+      {
+        "id": "rh-smartphone-decoy",
+        "triggerTiles": ["CALL", "CONTACT", "TAP", "SWIPE"],
+        "taunt": "CALL and CONTACT look phone-friendly, but think paper sheets!"
+      },
+      {
+        "id": "rh-pocket-watch-trap",
+        "triggerTiles": ["POCKET", "WATCH", "HAT", "TOOTH"],
+        "taunt": "Careful—POCKET and WATCH love teaming up, but check crowns!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Casual Verbs for Stealing",
+        "line": "Caught red-handed! Four light-fingered verbs locked away."
+      },
+      {
+        "tier": 2,
+        "category": "Touchscreen Gestures",
+        "line": "Smooth thumbwork—all four true screen moves sorted clean."
+      },
+      {
+        "tier": 3,
+        "category": "Things That Have a \"Crown\"",
+        "line": "Royally spotted! Every last hidden crown accounted for."
+      },
+      {
+        "tier": 4,
+        "category": "___ SHEET",
+        "line": "Stop the press! Four slick ___ SHEET idioms stamped home."
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Clockmaker's Miracle",
+        "line": "Clockmaker's Miracle! First stamp bullseye—frame this slip!"
+      },
+      "2": {
+        "rankTitle": "Brass-Pin Deduction",
+        "line": "Two-stamp deduction! Royal Press editors just spilled tea."
+      },
+      "3": {
+        "rankTitle": "Swiss-Jewel Precision",
+        "line": "Three clean strikes—dead on the tick like a ruby jewel."
+      },
+      "4": {
+        "rankTitle": "Steady Horologist",
+        "line": "Four crisp rows—steady brass gears turning right on cue."
+      },
+      "5": {
+        "rankTitle": "Mainspring Save",
+        "line": "Phew! Locked it in on Row Five before the spring unwound."
+      },
+      "6": {
+        "rankTitle": "Beat the Chime",
+        "line": "Beat the Chime! Saved on Row Six with zero ink to spare."
+      }
+    },
+    "loss": "That sneaky word slipped past the gears—wind a fresh stamp!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "p10-murdle",
+    "caseTitle": "Case #01: The Missing Golden Gear",
+    "suspects": [
+      {
+        "id": "bellini",
+        "name": "Madame Bellini",
+        "quote": "Grease on my soprano gloves? Darling, I stayed high above."
+      },
+      {
+        "id": "bramwell",
+        "name": "Inspector Bramwell",
+        "quote": "My monocle merely inspected the coatroom—routine calibration!"
+      },
+      {
+        "id": "pippa",
+        "name": "Pippa Vance",
+        "quote": "I darted out of the Gear Bakery for a warm croissant, honest!"
+      }
+    ],
+    "caseClosedVerdict": "Oil-handed in the Coatroom! Bramwell folds—the Golden Gear ticks!"
+  },
+  "nonogramMilestones": {
+    "pageId": "p04-nonogram",
+    "25": "First brass outline emerging—keep stamping those clean runs!",
+    "50": "Halfway inked! A familiar ticking silhouette is taking shape.",
+    "75": "Three-quarters stamped—just a few crisp watch teeth left.",
+    "100": "Twelve-fifteen on the dot! The Grand Pocket Watch gleams!"
+  },
+  "crosswordToast": {
+    "miniSolved": "Five-by-five inked spotless! Your thumb is officially warmed up.",
+    "classicSolved": "Seven-by-seven Royal Press centerpiece—zero smudges, pure wit.",
+    "pivotHint": "Flipped direction—crossing letters are your best press-room ally."
+  },
+  "wordSearchToast": {
+    "pageId": "p06-word-search",
+    "wordFound": "Pocketed! Another watchmaker's tool rescued from the lint.",
+    "halfway": "Five apron tools found—five more hiding in the brass stitching.",
+    "allFound": "Apron pockets swept clean! Every watchmaker's tool accounted for."
+  },
+  "rebusHintNudges": {
+    "pageId": "p09-rebus",
+    "note": "Exact 5 canonical frames in grand-miniature-vol1.json p09-rebus + 1 universal fallback for any bonus 6th frame.",
+    "byFrameId": {
+      "rb01-dawn": "Name the jagged split first, then say what word it slices.",
+      "rb02-chase": "What verb do tailor's shears perform right before those words?",
+      "rb03-hairs": "Notice the word breaking into two branches—what action is that?",
+      "rb04-thumb": "Don't skip the ink color! Say the shade before the finger.",
+      "rb05-time": "Spot which small name sits tucked strictly inside the big word."
+    },
+    "universalFallbackNudge": "Say the position, color, or split out loud—it's a spoken idiom!"
+  },
+  "issueEpilogue": {
+    "vaultId": "vol1-watchmaker-vault",
+    "unlockAnswer": "CHIME",
+    "headline": "THE GRAND WATCHMAKER'S POSTSCRIPT",
+    "body": "As the twelve-fifteen chime rings across the brass rooftops, our two-inch citizens raise their inkwells in tribute to the sharpest mind ever to peer inside the watch. Keep your loupe polished—rumor has it a wild harbor inside a glass bottle is already signaling for help."
+  }
+}
