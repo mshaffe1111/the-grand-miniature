@@ -2026,26 +2026,26 @@
   ],
   "rebusReplayItems": [
     {
-      "id": "rb-pack-11-split-second",
+      "id": "rb-pack-11-broken-promise",
       "order": 11,
       "type": "rebus",
       "galleryIndex": 1,
       "layout": "split",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "SPLIT: Bold 'SEC' and 'OND' separated cleanly by a crisp center gap",
+      "layoutCue": "SPLIT: Bold 'PRO' and 'MISE' separated cleanly by a crisp center gap",
       "displaySpec": {
         "layout": "split",
-        "left": "SEC",
-        "right": "OND"
+        "left": "PRO",
+        "right": "MISE"
       },
       "acceptedAnswers": [
-        "SPLIT SECOND",
-        "A SPLIT SECOND"
+        "BROKEN PROMISE",
+        "A BROKEN PROMISE"
       ],
-      "hint": "Blink-and-you-missed-it sliver of time!",
-      "lateralNudge": "Look at what literally happened right down the middle of the word SECOND.",
-      "revealNote": "SECOND broken cleanly in half—a SPLIT SECOND!"
+      "hint": "Two-word vow that did not stay intact!",
+      "lateralNudge": "Look at what literally happened right down the middle of the word PROMISE.",
+      "revealNote": "PROMISE cracked cleanly in two—a BROKEN PROMISE!"
     },
     {
       "id": "rb-pack-12-hand-over-fist",

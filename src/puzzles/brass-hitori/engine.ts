@@ -37,6 +37,7 @@ export interface BrassHitoriState {
   redoStack: HitoriSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface BrassHitoriEvaluation {
@@ -151,7 +152,9 @@ export function hydrateHitoriState(
   saved: BrassHitoriState | null | undefined,
   replayIndex = 0,
 ): BrassHitoriState {
-  if (!saved) return createInitialHitoriState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialHitoriState(board, replayIndex), boardId: board.id };
+  }
   const marks = sanitizeMarks(saved.marks, board.size);
   const tool: HitoriTool =
     saved.tool === 'keep' || saved.tool === 'clear' ? saved.tool : 'shade';

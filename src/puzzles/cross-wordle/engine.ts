@@ -29,6 +29,7 @@ export interface CrossWordleState {
   redoStack: CrossWordleSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface CrossWordleEvaluation {
@@ -236,8 +237,13 @@ export function hydrateCrossWordleState(
   saved: CrossWordleState | null | undefined,
   fallbackReplayIndex = 0,
 ): CrossWordleState {
-  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.grid)) {
-    return createInitialCrossWordleState(puzzle, fallbackReplayIndex);
+  if (
+    !saved ||
+    typeof saved !== 'object' ||
+    !Array.isArray(saved.grid) ||
+    (saved.boardId && saved.boardId !== puzzle.id)
+  ) {
+    return { ...createInitialCrossWordleState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
   }
   const cleanGrid = parseGrid(puzzle.startGrid);
   for (let r = 0; r < puzzle.rows; r++) {

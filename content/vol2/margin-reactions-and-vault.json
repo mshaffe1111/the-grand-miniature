@@ -48,43 +48,57 @@
       "reaction": "Every island crowned cleanly—zero clashing diagonals on the reef."
     },
     {
-      "pageId": "v2-p06-cryptogram",
+      "pageId": "v2-p05b-queens-7x7",
       "pageNumber": 6,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "ROYAL 7×7",
+      "reaction": "Seven harbor coves crowned spotless—admiral's pennant raised!"
+    },
+    {
+      "pageId": "v2-p06-cryptogram",
+      "pageNumber": 7,
       "inkAccentHex": "#C23B2B",
       "stampLabel": "UNCORKED",
       "reaction": "Bottle dispatch decoded—our harbor master tips his cap."
     },
     {
       "pageId": "v2-p07-codeword",
-      "pageNumber": 7,
+      "pageNumber": 8,
       "inkAccentHex": "#8F5E1E",
       "stampLabel": "DECODED",
       "reaction": "Eighteen numbered letters cracked cold with zero written clues."
     },
     {
       "pageId": "v2-p08-word-ladder",
-      "pageNumber": 8,
+      "pageNumber": 9,
       "inkAccentHex": "#266541",
       "stampLabel": "DOCKED",
       "reaction": "Island-hopping rungs bridged cleanly—one crisp swap per step."
     },
     {
       "pageId": "v2-p09-letter-wheel",
-      "pageNumber": 9,
+      "pageNumber": 10,
       "inkAccentHex": "#8F5E1E",
       "stampLabel": "PANGRAMMED",
       "reaction": "Brass astrolabe spun to perfection—pangram stamped in gold."
     },
     {
       "pageId": "v2-p10-maze-zip",
-      "pageNumber": 10,
+      "pageNumber": 11,
       "inkAccentHex": "#1B6B6E",
       "stampLabel": "TRACED",
       "reaction": "Unbroken ink line threaded past every harbor buoy and channel."
     },
     {
+      "pageId": "v2-p10b-zip",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "ZIPPED",
+      "reaction": "Every numbered harbor channel threaded in one continuous sweep!"
+    },
+    {
       "pageId": "v2-p11-coloring-jellyfish",
-      "pageNumber": 11,
+      "pageNumber": 13,
       "inkAccentHex": "#1B6B6E",
       "stampLabel": "GLAZED",
       "reaction": "Luminous glass jellyfish shaded clean—ready for the bottle shelf."
@@ -170,8 +184,8 @@
       "headline": "THE BOTTLE HARBOR SALUTES!",
       "epilogueNote": "The brass cork clicks free as every tiny clipper hoists golden pennants—your name is inked into the Royal Navigators' Ledger!",
       "fullIssueHonors": {
-        "requiredPages": 11,
-        "stampLabel": "MASTER NAVIGATOR 11/11",
+        "requiredPages": 13,
+        "stampLabel": "MASTER NAVIGATOR 13/13",
         "note": "Every reef, crown, ladder, and bottle cipher in Issue No. 2 mastered—set course for the Brass Gramophone!"
       }
     }

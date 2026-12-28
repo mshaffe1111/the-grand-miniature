@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 10,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Grand Carousel Clockwork Fair",
+  "editorialContract": {
+    "voice": "NYT Mon-Wed x Victorian Midway x New Yorker — festive brass-calliope elegance, celebratory dry wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "hangmanRigQuips": {
+    "pageId": "v10-p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Six Valves Open",
+        "quip": "All six calliope valves singing—painted steed prancing high!"
+      },
+      {
+        "wrongCount": 1,
+        "label": "Valve #1 Closes",
+        "quip": "First brass valve shut! Still plenty of calliope melody."
+      },
+      {
+        "wrongCount": 2,
+        "label": "Two Valves Closed",
+        "quip": "Two pipes hushed—hold onto that gleaming brass stirrup!"
+      },
+      {
+        "wrongCount": 3,
+        "label": "Halfway Waltz",
+        "quip": "Three valves closed—drop a crisp vowel to keep the spin!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Tempo Slowing!",
+        "quip": "Four pipes quiet! Festoon lights twinkling for a comeback."
+      },
+      {
+        "wrongCount": 5,
+        "label": "Last Brass Pipe!",
+        "quip": "One lone valve singing—pick that final letter with flair!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "Gentle Midway Stop!",
+        "quip": "WHOOSH! Carousel coasted to rest—grab a fresh ticket!"
+      }
+    ],
+    "win": "Grabbed the golden brass ring! Calliope plays a grand fanfare!",
+    "tumbleNoSpoiler": "That midway phrase spun past—punch a fresh ticket and retry!"
+  },
+  "whatsWrongPunchlines": {
+    "pageId": "v10-p02-whats-wrong",
+    "items": [
+      {
+        "id": "v10ww-giraffe-steed",
+        "shortLabel": "Giraffe Carousel Steed",
+        "punchline": "Painted giraffe ducking neatly under the canopy festoons!"
+      },
+      {
+        "id": "v10ww-bathtub-chariot",
+        "shortLabel": "Claw-Foot Tub Chariot",
+        "punchline": "Porcelain claw-foot tub gliding as a royal fair chariot!"
+      },
+      {
+        "id": "v10ww-bagpipe-calliope",
+        "shortLabel": "Tartan Calliope",
+        "punchline": "Scottish tartan bagpipes blasting our Victorian midway reel!"
+      },
+      {
+        "id": "v10ww-lobster-ticket",
+        "shortLabel": "Lobster Ticket Booth",
+        "punchline": "Bow-tied red lobster punching fair stubs with twin claws!"
+      },
+      {
+        "id": "v10ww-teapot-ferris",
+        "shortLabel": "Teapot Ferris Car",
+        "punchline": "Giant silver teapot swinging high as a Ferris gondola!"
+      },
+      {
+        "id": "v10ww-octopus-juggler",
+        "shortLabel": "Octopus Ring Juggler",
+        "punchline": "Eight-armed juggler winning every ring-toss prize in sight!"
+      },
+      {
+        "id": "v10ww-broccoli-cotton",
+        "shortLabel": "Broccoli Candy Stick",
+        "punchline": "Steamed green broccoli spun proudly on a paper candy cone!"
+      },
+      {
+        "id": "v10ww-anchor-pendulum",
+        "shortLabel": "Ship Anchor Weight",
+        "punchline": "Heavy ship anchor dangling right beneath the gilded canopy!"
+      },
+      {
+        "id": "v10ww-cactus-ringtoss",
+        "shortLabel": "Cactus Ring-Toss",
+        "punchline": "Prickly desert cactus running the midway ring-toss booth!"
+      },
+      {
+        "id": "v10ww-penguin-barker",
+        "shortLabel": "Penguin Ringmaster",
+        "punchline": "Tuxedoed penguin barking midway tickets through a horn!"
+      }
+    ],
+    "halfwayToast": "Five midway pranks spotted—five more spin around the ring.",
+    "completeToast": "All ten Carousel Fair absurdities caught before last spin!"
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v10-p12-spot-diff",
+    "items": [
+      {
+        "id": "v10sd-pennant-stripe",
+        "shortLabel": "Solid Red Pennant",
+        "punchline": "Gold stripe vanished straight off the fluttering canopy flag."
+      },
+      {
+        "id": "v10sd-pipe-count",
+        "shortLabel": "Five Brass Pipes",
+        "punchline": "Sixth calliope pipe went missing—alert the midway sleuth!"
+      },
+      {
+        "id": "v10sd-lantern-bulb",
+        "shortLabel": "Unlit Amber Bulb",
+        "punchline": "One warm festoon bulb flickered out along the booth trim."
+      },
+      {
+        "id": "v10sd-saddle-tassel",
+        "shortLabel": "Twin Gold Tassels",
+        "punchline": "Carver stitched a matching second gold tassel on the saddle!"
+      },
+      {
+        "id": "v10sd-horse-hoof",
+        "shortLabel": "Raised Front Hoof",
+        "punchline": "Painted steed lifted its gilded foreleg higher mid-prance!"
+      },
+      {
+        "id": "v10sd-ticket-roll",
+        "shortLabel": "Half-Used Ticket Roll",
+        "punchline": "Busy midway crowd already tore through half the roll!"
+      },
+      {
+        "id": "v10sd-paintbrush-angle",
+        "shortLabel": "Tilted Gilding Brush",
+        "punchline": "Fine gold-leaf brush pivoted across the carver's jar."
+      },
+      {
+        "id": "v10sd-gear-tooth",
+        "shortLabel": "Double Brass Keys",
+        "punchline": "Spare wind-up key appeared beside the painted cogwheel!"
+      }
+    ],
+    "halfwayToast": "Four carver-booth shifts caught—halfway to the brass ring.",
+    "completeToast": "All eight fairground booth tweaks spotted with sharp eyes!"
+  },
+  "connectionsWit": {
+    "pageId": "v10-p08-connections",
+    "oneAway": "Three carousel steeds aligned—just one tile rides another ring.",
+    "alreadyGuessed": "Already punched that quartet—pick a fresh four-tile mix.",
+    "lossNoSpoiler": "Midway bell chimed! Reset the carousel tiles and sort fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-v10-game-treat-trap",
+        "triggerTiles": ["FUDGE", "POPCORN", "TAFFY", "GAME"],
+        "taunt": "Midway bait! GAME rides with FAIR ___—grab warm PRETZEL!"
+      },
+      {
+        "id": "rh-v10-play-spin-trap",
+        "triggerTiles": ["GYRATE", "TWIRL", "WHIRL", "PLAY"],
+        "taunt": "Leave PLAY for FAIR ___—bring graceful PIROUETTE onstage!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Classic Fairground Treats",
+        "line": "Sweet midway haul—four timeless carnival confections locked!"
+      },
+      {
+        "tier": 2,
+        "category": "Horse Tack & Riding Gear",
+        "line": "Saddled up spotless—every carousel steed ready to prance!"
+      },
+      {
+        "tier": 3,
+        "category": "Words for a Rotating Spin",
+        "line": "Dizzyingly sharp—all four spinning verbs nailed on beat!"
+      },
+      {
+        "tier": 4,
+        "category": "FAIR ___",
+        "line": "Grand prize ribbon! You swept every single FAIR ___ pair!"
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v10-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Golden Ring Ace",
+        "line": "First-row brass ring! The whole midway erupts in cheers!"
+      },
+      "2": {
+        "rankTitle": "Calliope Star",
+        "line": "Two crisp rows—bright as a freshly gilded carousel crown!"
+      },
+      "3": {
+        "rankTitle": "Grand Waltz",
+        "line": "Three clean turns—gliding effortlessly under festoon bulbs."
+      },
+      "4": {
+        "rankTitle": "Steady Stirrup",
+        "line": "Four neat stamps—right on rhythm with the brass organ!"
+      },
+      "5": {
+        "rankTitle": "Encore Spin",
+        "line": "Grabbed the ring on Row Five just as the music swelled!"
+      },
+      "6": {
+        "rankTitle": "Final Fanfare",
+        "line": "Won the grand ribbon on Row Six—sweetest midway finish!"
+      }
+    },
+    "loss": "That five-letter ring swung past—reset and catch it fresh!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v10-p10-murdle",
+    "caseTitle": "Case #29: The Missing Brass Calliope Pipe",
+    "suspects": [
+      {
+        "id": "marcel",
+        "name": "Marcel Finch",
+        "alibiQuip": "Strictly greasing gears and polishing brass bolts all evening!",
+        "accusedWrong": "Blaming the mechanic? Recheck your fairground clues and retry!",
+        "accusedRight": "Impossible—I keep every fair machine humming on schedule!"
+      },
+      {
+        "id": "ruby",
+        "name": "Ruby Velvet",
+        "alibiQuip": "High-C sounded a tiny bit sharp—musicians notice everything!",
+        "accusedWrong": "Hold the encore—check your notebook deductions before pointing!",
+        "accusedRight": "Guilty! I only pulled it for ten minutes to tune High-C flat!"
+      },
+      {
+        "id": "victor",
+        "name": "Victor Brass",
+        "alibiQuip": "Welcoming every midnight guest with crisp stubs and a grin!",
+        "accusedWrong": "Wrong midway suspect! Check every deduction line and retry.",
+        "accusedRight": "Not me—I never left my post greeting the evening crowd!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That fairground alibi holds solid—recheck clues and retry!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v10-p04-nonogram",
+    "25": "Scalloped carnival canopy emerging—keep stamping those runs!",
+    "50": "Halfway inked! Brass center pole and banners come into view.",
+    "75": "Three-quarters lit—just the festoon crown spire left!",
+    "100": "Amber bulbs ablaze! Your Grand Carousel Pavilion spins proud!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v10-p09-rebus",
+    "byFrameId": {
+      "v10-rb01-broken-heart": "Spot what literally split straight down that romantic word!",
+      "v10-rb02-double-check": "Count how many identical inspection marks sit side by side!",
+      "v10-rb03-diamond-in-the-rough": "Find the sparkling gem tucked right inside the coarse texture!",
+      "v10-rb04-under-arrest": "Read the pronoun sitting directly beneath a detective's halt!",
+      "v10-rb05-triple-threat": "Count three identical warnings stacked neatly in a crisp row!"
+    },
+    "universalFallbackNudge": "Say the split, count, nesting, or stacking position out loud!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Midway Ticket 5×5 stamped—carousel lights blinking welcome!",
+    "classicComplete": "Golden Stirrup 7×7 solved cold—grand tenth-issue finale!",
+    "wordSearchHalfway": "Four midway curiosities logged—four more await by the ring.",
+    "wordSearchComplete": "All eight fairground finds cleared—grab your brass ring!",
+    "pivotHint": "Flipped Across and Down—let crisp crossings guide the spin."
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "GRAND FINALE",
+    "headline": "TENTH-ISSUE COLLECTOR'S ANTHOLOGY SEAL",
+    "epilogue": "As amber festoon lights cast warm gold over prancing painted steeds and ten miniature worlds—watch, harbor, horn, express, observatory, lighthouse, theater, patisserie, chalet, and carousel—rise in celebration, your complete ten-issue Grand Miniature Anthology stands officially immortal!"
+  }
+}

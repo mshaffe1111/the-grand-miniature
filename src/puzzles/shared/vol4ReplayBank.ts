@@ -12,6 +12,7 @@
  */
 
 import vol4ReplayRaw from '../../../content/vol4/vol4-replay-bank.json';
+import { isAnthologyVaultCode, stripAnthologyVaultTargets } from './vaultWordGuard';
 import type {
   ConnectionsData,
   ConnectionsGroup,
@@ -23,6 +24,7 @@ import type {
   MurdleEntity,
   RebusData,
   RebusItem,
+  WordleData,
 } from '../../contracts';
 
 interface RawVol4Clue {
@@ -256,7 +258,7 @@ function mapVol4RebusItem(raw: RawVol4Rebus): RebusItem {
   if (spec.primitive === 'INTERSECTED_CROSS') {
     return {
       id: raw.id,
-      layoutType: 'crossed',
+      layoutType: 'intersected-cross',
       primaryText: spec.horizontalWord ?? 'ROADS',
       secondaryText: spec.verticalWord ?? 'ROADS',
       accentHex,
@@ -285,10 +287,10 @@ function mapVol4RebusItem(raw: RawVol4Rebus): RebusItem {
       revealNote: raw.revealNote,
     };
   }
-  // CIRCULAR_TEXT (e.g. APPLAUSE curved into a medallion ring — zero answer word leak)
+  // CIRCULAR_TEXT (e.g. v4-rb05 APPLAUSE curved into a 360° medallion ring — zero answer word leak)
   return {
     id: raw.id,
-    layoutType: 'repeat',
+    layoutType: 'circular-ring',
     primaryText: spec.word ?? 'APPLAUSE',
     accentHex,
     acceptedAnswers: [...raw.acceptedAnswers],
@@ -365,15 +367,39 @@ export function getVol4ConnectionsReplayPool(primary: ConnectionsData): Connecti
   return [primary, ...extras];
 }
 
+function normalizeRebusAnswerKey(raw: string): string {
+  return raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+const VOL4_REBUS_CROSS_VOLUME_BLOCKLIST = new Set<string>([
+  'IUNDERSTAND', // Featured in Vol. 3 Conservatory Rebus
+]);
+
 export function getVol4RebusReplayPool(primary: RebusData): RebusData[] {
   if (!isVol4Id(primary.id)) return [primary];
-  const items = getVol4BonusRebusItems();
+  const seenAnswers = new Set<string>(VOL4_REBUS_CROSS_VOLUME_BLOCKLIST);
+  const seenIds = new Set<string>();
+  for (const item of primary.items) {
+    seenIds.add(item.id);
+    for (const ans of item.acceptedAnswers) {
+      const k = normalizeRebusAnswerKey(ans);
+      if (k) seenAnswers.add(k);
+    }
+  }
+  const items = getVol4BonusRebusItems().filter((item) => {
+    if (seenIds.has(item.id)) return false;
+    const keys = item.acceptedAnswers.map(normalizeRebusAnswerKey).filter(Boolean);
+    if (keys.some((k) => seenAnswers.has(k))) return false;
+    seenIds.add(item.id);
+    for (const k of keys) seenAnswers.add(k);
+    return true;
+  });
   if (items.length === 0) return [primary];
   const bonusGallery: RebusData = {
     id: 'v4-rebus-midnight-express-encore',
     kind: 'rebus',
     title: 'Midnight Express Bonus Sight-Puns',
-    subtitle: 'Six grayscale-crisp visual idioms from Issue No. 4.',
+    subtitle: 'Fresh grayscale-crisp visual idioms from Issue No. 4.',
     items,
   };
   return [primary, bonusGallery];
@@ -384,11 +410,22 @@ export function getVol4HangmanReplayData(primary: HangmanData): HangmanData {
   const existingIds = new Set(primary.entries.map((e) => e.id));
   const existingPhrases = new Set(primary.entries.map((e) => e.phrase.toUpperCase()));
   const extras = getVol4BonusHangmanEntries().filter(
-    (e) => !existingIds.has(e.id) && !existingPhrases.has(e.phrase.toUpperCase()),
+    (e) =>
+      !isAnthologyVaultCode(e.phrase) &&
+      !existingIds.has(e.id) &&
+      !existingPhrases.has(e.phrase.toUpperCase()),
   );
   if (extras.length === 0) return primary;
   return {
     ...primary,
     entries: [...primary.entries, ...extras],
   };
+}
+
+/**
+ * Guards Vol. 4 Wordle against Issue No. 4 vault code ("RAILS") and all sibling anthology vault codes.
+ */
+export function getVol4WordleData(primary: WordleData): WordleData {
+  if (!isVol4Id(primary.id)) return primary;
+  return stripAnthologyVaultTargets(primary);
 }

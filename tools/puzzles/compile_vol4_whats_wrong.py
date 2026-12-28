@@ -17,7 +17,9 @@ import math
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
 
 
 TARGETS = [
@@ -36,14 +38,6 @@ TARGETS = [
         "radius": 0.068,
         "label": "Pineapple Wall Sconce",
         "caption": "Gilded Art Deco pineapple glowing politely as a first-class mahogany sconce.",
-    },
-    {
-        "id": "dc-alpine-balloon",
-        "x": 0.060,
-        "y": 0.365,
-        "radius": 0.065,
-        "label": "Twilight Alpine Balloon",
-        "caption": "Vintage striped hot-air balloon drifting quietly past the snowy mountain pass.",
     },
     {
         "id": "dc-violin-chandelier",
@@ -88,6 +82,50 @@ TARGETS = [
 ]
 
 
+def _erase_left_edge_balloon(im: Image.Image) -> Image.Image:
+    """
+    [P1][V4-P02-ALPINE-BALLOON-TASTE-AND-EDGE] Surgically restore the open Alpine twilight sky
+    over the banned left-edge hot-air balloon (exact 1536x2048 bounds x=43..143, y=649..821):
+      - Left clean dusk-sky anchor:  x=8..35 (100% pure twilight gradient + wispy clouds)
+      - Right clean dusk-sky anchor: x=147..153 (100% pure open sky strictly LEFT of the x=156 steel
+        train flange/pillar and strictly RIGHT of the x=143 balloon edge across y=632..838!)
+      - 100%-opaque solid core mask across x=38..146, y=642..828 so ZERO crown/basket/edge pixels
+        can ever leak through, feathered ONLY across an outer clean-sky collar into matching
+        watercolor paper grain sampled strictly from clean open sky above (x=10..126, y=420..626)!
+    """
+    arr = np.asarray(im, dtype=np.float64).copy()
+    x0, x1 = 30, 154
+    y0, y1 = 632, 838
+    bh, bw = y1 - y0, x1 - x0
+
+    # Smooth row-by-row left & right clean-sky anchors (median rejects any stray speck/grain!)
+    left_col = np.median(arr[y0:y1, 8:35], axis=1)      # (H, 3)
+    right_col = np.median(arr[y0:y1, 147:153], axis=1)  # (H, 3) — pure open sky well left of x=156 steel bracket
+    for c in range(3):
+        left_col[:, c] = ndimage.gaussian_filter1d(left_col[:, c], sigma=3.5)
+        right_col[:, c] = ndimage.gaussian_filter1d(right_col[:, c], sigma=3.5)
+
+    t_x = np.linspace(0.0, 1.0, bw)[None, :, None]
+    horiz_sky = (1.0 - t_x) * left_col[:, None, :] + t_x * right_col[:, None, :]
+
+    # Extract genuine high-frequency watercolor paper grain strictly from clean sky LEFT of pipe (x=10..134, y=426..632)
+    ref_sky = arr[y0 - bh : y0, 10 : 10 + bw]
+    ref_smooth = np.stack([ndimage.gaussian_filter(ref_sky[:, :, c], sigma=9.0) for c in range(3)], axis=-1)
+    paper_grain = ref_sky - ref_smooth
+    restored_patch = np.clip(horiz_sky + paper_grain * 0.85, 0.0, 255.0)
+
+    # 100%-opaque core over the ENTIRE balloon + ropes + basket (x=39..146, y=643..826) -> distance-feathered outward!
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    core = (xx >= 39) & (xx <= 146) & (yy >= 643) & (yy <= 826)
+    dist_out = ndimage.distance_transform_edt(~core)
+    # 1.0 everywhere inside core, smooth cosine falloff over 6px collar outside core, 0.0 outside collar
+    feather = np.clip(1.0 - dist_out / 6.5, 0.0, 1.0)
+    feather = (0.5 - 0.5 * np.cos(np.pi * feather))[:, :, None]
+
+    arr[y0:y1, x0:x1] = (1.0 - feather) * arr[y0:y1, x0:x1] + feather * restored_patch
+    return Image.fromarray(np.clip(np.round(arr), 0, 255).astype(np.uint8), mode="RGB")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--src", required=True)
@@ -95,6 +133,7 @@ def main() -> int:
     args = parser.parse_args()
 
     im = Image.open(args.src).convert("RGB").resize((1536, 2048), Image.Resampling.LANCZOS)
+    im = _erase_left_edge_balloon(im)
     w, h = im.size
     min_side = min(w, h)
 
@@ -158,7 +197,7 @@ def main() -> int:
         "id": "v4-p02-whats-wrong",
         "kind": "whats-wrong",
         "title": "Midnight Rush in the Express Dining Car",
-        "prompt": "Pinch to zoom through the four-deck Pullman dining car and spot all 8 camouflaged impossibilities!",
+        "prompt": "Pinch to zoom through the four-deck Pullman dining car and spot all 7 camouflaged impossibilities!",
         "imageUrl": "./assets/art/vol4-dining-whats-wrong.webp",
         "imageWidth": w,
         "imageHeight": h,

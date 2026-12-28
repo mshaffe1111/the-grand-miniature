@@ -5,6 +5,8 @@
  * publishing their manifests into library.json — zero dead buttons!
  */
 
+import { isArcadeVolume } from './issueShelfCopy';
+
 export const DEFAULT_LIBRARY_URL = './puzzles/library.json';
 
 export interface LibraryVolumeRef {
@@ -88,5 +90,10 @@ export function getPublishedVolumes(library: LibraryManifest | null | undefined)
   if (!library) return [];
   return library.volumes
     .filter((v) => v.published)
-    .sort((a, b) => a.issueNumber - b.issueNumber);
+    .sort((a, b) => {
+      const aArcade = isArcadeVolume(a.volumeId, a.editionLabel) ? 1 : 0;
+      const bArcade = isArcadeVolume(b.volumeId, b.editionLabel) ? 1 : 0;
+      if (aArcade !== bArcade) return aArcade - bArcade;
+      return a.issueNumber - b.issueNumber;
+    });
 }

@@ -38,6 +38,7 @@ export interface ClockworkSkyscrapersState {
   redoStack: SkyscrapersSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface ClockworkSkyscrapersEvaluation {
@@ -197,7 +198,9 @@ export function hydrateSkyscrapersState(
   saved: ClockworkSkyscrapersState | null | undefined,
   replayIndex = 0,
 ): ClockworkSkyscrapersState {
-  if (!saved) return createInitialSkyscrapersState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialSkyscrapersState(board, replayIndex), boardId: board.id };
+  }
   const values = sanitizeValues(saved.values, board.size);
   const notes = sanitizeNotes(saved.notes, board.size);
   const selR =

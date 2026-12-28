@@ -4,7 +4,7 @@
   "shelfTitle": "The Royal Collector's Shelf",
   "shelfSubtitle": "Hand-inked variety puzzle folios set inside impossible miniature worlds.",
   "designContract": {
-    "totalIssues": 3,
+    "totalIssues": 4,
     "maxTaglineChars": 52,
     "maxEditionStampChars": 24,
     "maxTeaserNoteChars": 68,
@@ -58,13 +58,28 @@
       "accentHex": "#653C78",
       "textOnAccentHex": "#F7F3E9",
       "coverAssetSlug": "vol3-cover-gramophone"
+    },
+    {
+      "issueNumber": 4,
+      "id": "issue-04-midnight-express",
+      "shortLabel": "Issue No. 04",
+      "title": "The Midnight Express Dining Car",
+      "tagline": "Sixteen Alpine train puzzles, brass lanterns & pure wit.",
+      "editionStamp": "EXPRESS EDITION · NO. 04",
+      "teaserNote": "Bridge Alpine gorges, crack sleeper mysteries, and trace the Locomotive.",
+      "grandCompletePostscript": "The Alpine express rolls into the summit station—your golden ticket shines in the Royal Ledger!",
+      "pageCount": 16,
+      "availability": "sprint5-live",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9",
+      "coverAssetSlug": "vol4-cover-express"
     }
   ],
   "customFolioShelfCard": {
     "id": "custom-pocket-folio",
     "shortLabel": "Custom Folio",
     "title": "Build Your Own Pocket Folio",
-    "tagline": "Mix and match any of our thirty-five puzzle presses.",
+    "tagline": "Mix and match 68 pages across 6 volumes and all 35 classic puzzle genres.",
     "editionStamp": "CUSTOM FOLIO PRESS",
     "teaserNote": "Pick favorite moods or launch a curated five-minute sprint anytime.",
     "accentHex": "#8F5E1E",

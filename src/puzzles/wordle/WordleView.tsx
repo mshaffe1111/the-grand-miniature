@@ -1,13 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
   type WordleData,
 } from '../../contracts';
-import { getWordleRankReaction, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { getWordleLossWit, getWordleRankReaction } from '../shared/livingWorldWit';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import { getWordleReplayData } from '../shared/vol1ReplayBank';
+import {
+  getCachedWave5cModule,
+  isCampaignPuzzleId,
+  loadWave5cModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   appendWordleChar,
   applyWordleHint,
@@ -35,11 +42,11 @@ const TILE_COLORS: Record<WordleTileEval, { bg: string; fg: string; border: stri
   },
   present: {
     bg: '#E0A128', // Warm lively ochre (7.5:1 contrast with #1C1B19 ink!)
-    fg: PRINT_PALETTE.ink, // #1C1B19
+    fg: PUZZLE_CSS_TOKENS.ink, // #1C1B19
     border: '#B57F18',
   },
   absent: {
-    bg: PRINT_PALETTE.graphite, // #4A4E54
+    bg: PUZZLE_CSS_TOKENS.graphite, // #4A4E54
     fg: PRINT_PALETTE.inkOnAccent, // #FAF7F0
     border: '#373B40',
   },
@@ -59,8 +66,43 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const puzzle = useMemo(() => getWordleReplayData(rawPuzzle), [rawPuzzle]);
+  const basePuzzle = useMemo(() => getWordleReplayData(rawPuzzle), [rawPuzzle]);
+  const { extras: wave5WordleEntries, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(rawPuzzle.id),
+    () => getCachedWave5cModule()?.getWave5WordleEntries() ?? null,
+    () => loadWave5cModule().then((m) => m.getWave5WordleEntries()),
+    `wordle-w5c:${rawPuzzle.id}`,
+  );
+  const puzzle = useMemo(() => {
+    if (wave5WordleEntries.length === 0) return basePuzzle;
+    const seen = new Set(basePuzzle.entries.map((e) => e.word.toUpperCase()));
+    const allowed = new Set(basePuzzle.allowedGuesses.map((w) => w.toUpperCase()));
+    const extras = wave5WordleEntries.filter((e) => {
+      const up = e.word.toUpperCase();
+      allowed.add(up);
+      if (up.length !== basePuzzle.wordLength || seen.has(up)) return false;
+      seen.add(up);
+      return true;
+    });
+    if (extras.length === 0) return basePuzzle;
+    return {
+      ...basePuzzle,
+      entries: [...basePuzzle.entries, ...extras],
+      allowedGuesses: Array.from(allowed),
+    };
+  }, [basePuzzle, wave5WordleEntries]);
   const [state, setState] = useState<WordleState>(() => hydrateWordleState(puzzle, savedState));
+  const deepWordleHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepWordleHydratedRef.current) return;
+    const savedIdx = savedState?.entryIndex ?? 0;
+    if (savedIdx >= basePuzzle.entries.length && savedIdx < puzzle.entries.length) {
+      deepWordleHydratedRef.current = true;
+      const next = hydrateWordleState(puzzle, savedState);
+      setState(next);
+      stateRef.current = next;
+    }
+  }, [basePuzzle.entries.length, lazyLoading, puzzle, savedState]);
   // Tracks how many rows have fully finished flipping so keyboard keyStates update strictly AFTER tile #5!
   const [revealedRowCount, setRevealedRowCount] = useState<number>(() =>
     hydrateWordleState(puzzle, savedState).guesses.length,
@@ -179,6 +221,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
     getEnvelope: () => stateRef.current,
     getProgressPercent: () => computeWordleProgress(stateRef.current, puzzle),
     onStateChange,
+    paused: lazyLoading && (savedState?.entryIndex ?? 0) >= basePuzzle.entries.length,
   });
 
   const showToast = useCallback(
@@ -308,9 +351,9 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       } else {
         onContextStripChange({
           label: 'OUT OF TRIES',
-          text: puzzle.id.startsWith('p05-wordle')
-            ? VOL1_LIVING_WORLD_WIT.wordleReactions.loss
-            : 'Out of presses — the secret word stays locked! Try again fresh.',
+          text:
+            getWordleLossWit(puzzle.id) ??
+            'Out of presses — the secret word stays locked! Try again fresh.',
           counter: guessCounter,
         });
       }
@@ -533,8 +576,8 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
         paddingLeft: isTight || isLandscape ? '6px' : '10px',
         paddingRight: isTight || isLandscape ? '6px' : '10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         touchAction: 'manipulation',
@@ -594,8 +637,8 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
               padding: '1px 10px',
               borderBottomWidth: '2px',
               borderBottomStyle: 'solid',
-              borderBottomColor: PRINT_PALETTE.ink,
-              color: PRINT_PALETTE.ink,
+              borderBottomColor: PUZZLE_CSS_TOKENS.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,
@@ -691,7 +734,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
                         }
                       : {
                           bg: typedLetter !== '' ? '#FAF7F0' : '#EFE6D4',
-                          fg: isGhostOnly ? PRINT_PALETTE.cobalt : PRINT_PALETTE.ink,
+                          fg: isGhostOnly ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.ink,
                           border:
                             typedLetter !== ''
                               ? '#C9A045'
@@ -802,10 +845,10 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
             textAlign: 'center',
             borderTopWidth: '2px',
             borderTopStyle: 'double',
-            borderTopColor: PRINT_PALETTE.ink,
+            borderTopColor: PUZZLE_CSS_TOKENS.ink,
             borderBottomWidth: '1px',
             borderBottomStyle: 'solid',
-            borderBottomColor: PRINT_PALETTE.paperRule,
+            borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
             flexShrink: 0,
           }}
         >
@@ -825,7 +868,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
               <div
                 style={{
                   fontSize: '13px',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   marginTop: '2px',
                   lineHeight: 1.35,
                 }}
@@ -849,7 +892,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
               <div
                 style={{
                   fontSize: '13px',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   marginTop: '2px',
                   lineHeight: 1.35,
                 }}
@@ -897,9 +940,9 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
                   padding: '0 14px',
                   borderWidth: '1.5px',
                   borderStyle: 'solid',
-                  borderColor: PRINT_PALETTE.ink,
-                  backgroundColor: PRINT_PALETTE.paper,
-                  color: PRINT_PALETTE.ink,
+                  borderColor: PUZZLE_CSS_TOKENS.ink,
+                  backgroundColor: PUZZLE_CSS_TOKENS.paper,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                   fontSize: '13px',
                   fontWeight: 700,

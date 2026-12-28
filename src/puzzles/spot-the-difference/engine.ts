@@ -89,10 +89,14 @@ export function clampTwinCamera(
   cam: TwinCamera,
   maxZoom: number = VIEWPORT_BUDGETS.touch.maxArtZoom,
 ): TwinCamera {
-  const scale = Math.max(1, Math.min(maxZoom, cam.scale));
-  const half = 0.5 / scale;
+  const rawScale = Math.max(1, Math.min(maxZoom, cam.scale));
+  // [P0-VETO4-VOL04-P16-360-PLATE-OFFSET]: Hard-snap center to (0.5, 0.5) whenever at 1.0x!
+  if (rawScale <= 1.001) {
+    return { scale: 1, centerNx: 0.5, centerNy: 0.5 };
+  }
+  const half = 0.5 / rawScale;
   return {
-    scale,
+    scale: rawScale,
     centerNx: Math.max(half, Math.min(1 - half, cam.centerNx)),
     centerNy: Math.max(half, Math.min(1 - half, cam.centerNy)),
   };
@@ -127,6 +131,20 @@ export function computeTwinPlateGeometry(
 
   const contentCssWidth = fitWidth * cam.scale;
   const contentCssHeight = fitHeight * cam.scale;
+
+  // [P0-VETO4-VOL04-P16-360-PLATE-OFFSET]: Hard-clamp translation to (0, 0) at <= 1.0x zoom!
+  if (cam.scale <= 1.001) {
+    return {
+      fitWidth,
+      fitHeight,
+      baseLeft,
+      baseTop,
+      tx: 0,
+      ty: 0,
+      contentCssWidth: fitWidth,
+      contentCssHeight: fitHeight,
+    };
+  }
 
   let tx = safePlateW / 2 - baseLeft - cam.centerNx * contentCssWidth;
   let ty = safePlateH / 2 - baseTop - cam.centerNy * contentCssHeight;

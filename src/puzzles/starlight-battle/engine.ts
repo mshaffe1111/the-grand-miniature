@@ -38,6 +38,7 @@ export interface StarlightBattleState {
   redoStack: StarSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface StarlightBattleEvaluation {
@@ -172,7 +173,9 @@ export function hydrateStarlightState(
   saved: StarlightBattleState | null | undefined,
   replayIndex = 0,
 ): StarlightBattleState {
-  if (!saved) return createInitialStarlightState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialStarlightState(board, replayIndex), boardId: board.id };
+  }
   const marks = sanitizeMarks(saved.marks, board.size);
   const tool: StarTool =
     saved.tool === 'mark' || saved.tool === 'erase' ? saved.tool : 'star';

@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  getCachedPack11Module,
+  isCampaignPuzzleId,
+  loadPack11Module,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -25,6 +33,35 @@ import {
 
 const LONG_PRESS_MS = 380;
 
+const VOL4_BERTH_WIT = {
+  halfwayQuip: 'Warm berth glow spreading down the sleeper car—mind zero partitions.',
+  glareWarnQuip: 'Two berth lamps shine straight at each other—dim one.',
+  pillarWarnQuip: 'Check the compartment number—one partition is overlit.',
+  winQuip: 'Eleven brass berth lamps lit cleanly—not a dark step in the car!',
+};
+
+function getLanternBoardWit(boardId: string) {
+  return boardId.startsWith('v4-') ? VOL4_BERTH_WIT : LANTERN_GALLERY_WIT;
+}
+
+/** [P1-MAJOR-VOL04-WORLD-COPY-BLEED]: Scrub Cloister/Gallery nouns on bonus boards played inside Vol. 4! */
+function formatLanternTitleForVol(title: string, isVol4: boolean): string {
+  if (!isVol4) return title;
+  return title
+    .replace(/East Cloister Walk|East Cloister/gi, 'Sleeper Corridor')
+    .replace(/\bCloister\b/gi, 'Sleeper Car');
+}
+
+function formatLanternSolvedToast(board: LanternGalleryData, isVol4: boolean): string {
+  if (!isVol4) return board.revealToast ?? LANTERN_GALLERY_WIT.winQuip;
+  if (board.id.startsWith('v4-')) return board.revealToast ?? VOL4_BERTH_WIT.winQuip;
+  const raw = board.revealToast ?? VOL4_BERTH_WIT.winQuip;
+  return raw
+    .replace(/East Cloister Walk|East Cloister/gi, 'Sleeper Corridor')
+    .replace(/\b(Cloister|Gallery|Cathedral|Atrium)\b/gi, 'Sleeper Corridor')
+    .replace(/\bhall\b/gi, 'sleeper car');
+}
+
 export const LanternGalleryView: React.FC<
   PuzzlePageProps<LanternGalleryData, LanternGalleryState>
 > = ({
@@ -40,11 +77,36 @@ export const LanternGalleryView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getLanternGallerySeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getLanternGallerySeedPool(puzzle), [puzzle]);
+  const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedPack11Module()?.getPack11LanternGallery() ?? null,
+    () => loadPack11Module().then((m) => m.getPack11LanternGallery()),
+    `lg-p11:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (pack11Boards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, pack11Boards]);
   const [state, setState] = useState<LanternGalleryState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateLanternState(seedPool[idx] ?? puzzle, savedState, idx);
   });
+  const deepLgHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepLgHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
+      deepLgHydratedRef.current = true;
+      const targetBoard = seedPool[savedIdx] ?? puzzle;
+      const next = hydrateLanternState(targetBoard, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+      solvedFiredRef.current = evaluateLanternGallery(next, targetBoard).isSolved;
+    }
+  }, [baseSeedPool.length, lazyLoading, puzzle, savedState, seedPool]);
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
@@ -69,10 +131,11 @@ export const LanternGalleryView: React.FC<
     externalSolved,
     isSolvedNow: evaluation.isSolved,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeLanternProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(evaluation.isSolved);
@@ -137,7 +200,7 @@ export const LanternGalleryView: React.FC<
 
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateLanternState(targetBoard, savedState, idx);
     setState(next);
@@ -159,6 +222,7 @@ export const LanternGalleryView: React.FC<
     const puz = activePuzzleRef.current;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      stateRef.current.cells.some((row) => row.some((c) => c !== 'empty')) ||
       evaluateLanternGallery(stateRef.current, puz).lanternCount > 0 ||
       stateRef.current.replayIndex > 0 ||
       solvedFiredRef.current;
@@ -198,9 +262,13 @@ export const LanternGalleryView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeLanternProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeLanternProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateLanternGallery(next, targetBoard);
+      const targetWit = getLanternBoardWit(targetBoard.id);
       if (ev.isSolved) {
         setNoticeText('');
         if (!solvedFiredRef.current) {
@@ -210,22 +278,22 @@ export const LanternGalleryView: React.FC<
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: targetBoard.revealToast ?? LANTERN_GALLERY_WIT.winQuip,
+            summaryLine: formatLanternSolvedToast(targetBoard, puzzle.id.startsWith('v4-') || targetBoard.id.startsWith('v4-')),
           });
         }
       } else {
         solvedFiredRef.current = false;
         if (ev.glarePairs.length > 0) {
-          showNotice(LANTERN_GALLERY_WIT.glareWarnQuip, 2400);
+          showNotice(targetWit.glareWarnQuip, 2400);
         } else if (ev.overlitPillars.length > 0) {
-          showNotice(LANTERN_GALLERY_WIT.pillarWarnQuip, 2400);
+          showNotice(targetWit.pillarWarnQuip, 2400);
         } else if (
           !halfwayFiredRef.current &&
           ev.litOpenCells >= Math.ceil(ev.totalOpenCells * 0.55) &&
           ev.darkLeftCount > 0
         ) {
           halfwayFiredRef.current = true;
-          showNotice(LANTERN_GALLERY_WIT.halfwayQuip, 2200);
+          showNotice(targetWit.halfwayQuip, 2200);
         }
       }
     },
@@ -242,39 +310,50 @@ export const LanternGalleryView: React.FC<
     });
   }, [evaluation.isSolved, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
+  const isVol4Berths = puzzle.id.startsWith('v4-') || activePuzzle.id.startsWith('v4-');
+  const activeWit = getLanternBoardWit(isVol4Berths ? 'v4-berths' : activePuzzle.id);
+
   useEffect(() => {
     const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
     if (evaluation.isSolved) {
+      // [P0-VETO4-VOL04-P10-SOLVED-CLIP]: Keep top strip text concise (<= 42c) so Landscape 844x390 right rail
+      // never wraps 3-4 lines or clips Next Page ->; full revealToast renders cleanly in the stage notice bar!
       onContextStripChange({
-        label: `LANTERN GALLERY${boardTag}`,
-        text: activePuzzle.revealToast ?? LANTERN_GALLERY_WIT.winQuip,
+        label: isVol4Berths ? `BERTH LANTERNS${boardTag}` : `LANTERN GALLERY${boardTag}`,
+        text: isVol4Berths
+          ? 'All berth lamps lit — zero glare!'
+          : 'Every corridor bathed in amber — zero glare!',
         counter: '0 DARK',
       });
     } else if (evaluation.glarePairs.length > 0) {
       onContextStripChange({
         label: `LAMP GLARE${boardTag}`,
-        text: LANTERN_GALLERY_WIT.glareWarnQuip,
+        text: activeWit.glareWarnQuip,
         counter: `${evaluation.darkLeftCount} DARK`,
       });
     } else if (evaluation.overlitPillars.length > 0) {
       onContextStripChange({
-        label: `PILLAR COUNT${boardTag}`,
-        text: LANTERN_GALLERY_WIT.pillarWarnQuip,
+        label: isVol4Berths ? `BERTH COUNT${boardTag}` : `PILLAR COUNT${boardTag}`,
+        text: activeWit.pillarWarnQuip,
         counter: `${evaluation.darkLeftCount} DARK`,
       });
     } else {
       onContextStripChange({
-        label: `GALLERY${boardTag}`,
-        text: 'Tap open tiles to light every hall without lamp glare.',
+        label: isVol4Berths ? `BERTH LANTERNS${boardTag}` : `GALLERY${boardTag}`,
+        text: isVol4Berths
+          ? 'Tap sleeper berths to light every compartment without glare.'
+          : 'Tap open tiles to light every hall without lamp glare.',
         counter: `${evaluation.darkLeftCount} DARK`,
       });
     }
   }, [
-    activePuzzle.revealToast,
+    activeWit.glareWarnQuip,
+    activeWit.pillarWarnQuip,
     evaluation.darkLeftCount,
     evaluation.glarePairs.length,
     evaluation.isSolved,
     evaluation.overlitPillars.length,
+    isVol4Berths,
     onContextStripChange,
     replayIndex,
     seedPool.length,
@@ -366,21 +445,35 @@ export const LanternGalleryView: React.FC<
 
   const landscapeRailW = 176;
   const isWidePortraitGrid = !isDesktop && !isLandscape && activePuzzle.cols >= 8;
+  const isSolvedWithNext = evaluation.isSolved && seedPool.length > 1;
   const bezelPadPx = isTight || isLandscape || isWidePortraitGrid ? 3 : 6;
   const bezelChromePx = bezelPadPx * 2 + 6;
   const sidePadPx = isWidePortraitGrid ? 2 : 6;
   const availW = isLandscape
     ? stageBox.width - landscapeRailW - 22 - bezelChromePx
     : stageBox.width - sidePadPx * 2 - bezelChromePx;
+  // [P0-VETO4-VOL04-P10-SOLVED-CLIP] & [PASS41B-360-NEXTPAGE-4PX]: Reserve full solved footer height
+  // (notice + 44px Next Board + >=10px margin) so Next Board & Next Page sit cleanly <= 650px at 360x660!
+  const portraitReservePx = isSolvedWithNext
+    ? isTight
+      ? 124
+      : 126
+    : isTight
+      ? 90
+      : 104;
   const availH = isLandscape
-    ? stageBox.height - 12 - bezelChromePx
-    : stageBox.height - (isTight ? 90 : 104) - bezelChromePx;
+    ? stageBox.height - (isSolvedWithNext ? 14 : 12) - bezelChromePx
+    : stageBox.height - portraitReservePx - bezelChromePx;
 
   const computedCell = Math.floor(
     Math.min(availW / Math.max(1, activePuzzle.cols), availH / Math.max(1, activePuzzle.rows)),
   );
-  const fallbackCell = isDesktop ? 50 : isLandscape ? 38 : isTight ? 41 : 46;
-  const cellPx = Math.max(34, Math.min(isDesktop ? 54 : 50, computedCell > 24 ? computedCell : fallbackCell));
+  const minCellPx = isTight && isSolvedWithNext ? 25 : isTight || isLandscape ? 28 : 34;
+  const fallbackCell = isDesktop ? 50 : isLandscape ? 34 : isTight ? (isSolvedWithNext ? 29 : 39) : 46;
+  const cellPx = Math.max(
+    minCellPx,
+    Math.min(isDesktop ? 54 : 50, computedCell > 22 ? computedCell : fallbackCell),
+  );
   const boardW = cellPx * activePuzzle.cols;
   const boardH = cellPx * activePuzzle.rows;
 
@@ -392,16 +485,16 @@ export const LanternGalleryView: React.FC<
         flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: isLandscape ? 'center' : 'flex-start',
-        gap: isLandscape ? '14px' : isTight ? '5px' : '8px',
+        gap: isLandscape ? '10px' : isTight ? (isSolvedWithNext ? '2px' : '5px') : '7px',
         width: '100%',
         height: '100%',
-        paddingTop: isTight ? '2px' : '4px',
-        paddingBottom: isTight ? '4px' : '6px',
+        paddingTop: isTight ? '1px' : '4px',
+        paddingBottom: isTight ? '1px' : '6px',
         paddingLeft: `${sidePadPx}px`,
         paddingRight: `${sidePadPx}px`,
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -456,7 +549,11 @@ export const LanternGalleryView: React.FC<
 
         <div
           role="grid"
-          aria-label={`${activePuzzle.title} lantern gallery grid`}
+          aria-label={
+            isVol4Berths
+              ? `${formatLanternTitleForVol(activePuzzle.title, true)} sleeper-car berth grid`
+              : `${activePuzzle.title} lantern gallery grid`
+          }
           style={{
             position: 'relative',
             display: 'grid',
@@ -494,8 +591,12 @@ export const LanternGalleryView: React.FC<
                     data-pillar-status={pEval?.status ?? 'blind'}
                     aria-label={
                       target !== null
-                        ? `Pillar requiring ${target} lanterns, currently ${pEval?.adjacentLanterns ?? 0}`
-                        : 'Stone gallery pillar'
+                        ? isVol4Berths
+                          ? `Partition requiring ${target} berth lamps, currently ${pEval?.adjacentLanterns ?? 0}`
+                          : `Pillar requiring ${target} lanterns, currently ${pEval?.adjacentLanterns ?? 0}`
+                        : isVol4Berths
+                          ? 'Sleeper-car mahogany partition'
+                          : 'Stone gallery pillar'
                     }
                     style={{
                       width: `${cellPx}px`,
@@ -595,13 +696,21 @@ export const LanternGalleryView: React.FC<
                   aria-label={`Row ${r + 1} Col ${c + 1}, ${
                     mark === 'lantern'
                       ? isGlaring
-                        ? 'lantern with glare conflict'
-                        : 'Tiffany lantern'
+                        ? isVol4Berths
+                          ? 'berth lamp with glare conflict'
+                          : 'lantern with glare conflict'
+                        : isVol4Berths
+                          ? 'brass berth lamp'
+                          : 'Tiffany lantern'
                       : mark === 'mark-dark'
                         ? 'marked dark'
                         : isLit
-                          ? 'illuminated floor'
-                          : 'dark floor'
+                          ? isVol4Berths
+                            ? 'lit sleeper berth'
+                            : 'illuminated floor'
+                          : isVol4Berths
+                            ? 'dark sleeper berth'
+                            : 'dark floor'
                   }`}
                   onPointerDown={() => {
                     longPressRef.current.triggered = false;
@@ -775,11 +884,13 @@ export const LanternGalleryView: React.FC<
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '6px',
+          gap: isTight && isSolvedWithNext ? '3px' : '6px',
           flexShrink: 0,
         }}
       >
-        {/* Row 1: Monochrome-Safe DARK LEFT Tally + Single Pill-Free Lamp | Dark × Toggle */}
+        {/* Row 1: Monochrome-Safe DARK LEFT Tally + Single Pill-Free Lamp | Dark × Toggle
+            ([P0-VETO4-VOL04-P10-SOLVED-CLIP]: Hide redundant 0 DARK LEFT row on tight/landscape solved view so Next Board fits with >=8px margin!) */}
+        {!(evaluation.isSolved && (isTight || isLandscape)) && (
         <div
           style={{
             width: '100%',
@@ -862,8 +973,8 @@ export const LanternGalleryView: React.FC<
                       borderLeftColor: active ? '#C9A045' : '#C9BEA7',
                       borderRightColor: active ? '#C9A045' : '#C9BEA7',
                       borderBottomColor: active ? '#735318' : '#C9BEA7',
-                      backgroundColor: active ? '#EFE4CE' : PRINT_PALETTE.paper,
-                      color: active ? '#5A3E10' : PRINT_PALETTE.graphite,
+                      backgroundColor: active ? '#EFE4CE' : PUZZLE_CSS_TOKENS.paper,
+                      color: active ? '#5A3E10' : PUZZLE_CSS_TOKENS.graphite,
                       fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                       fontSize: '12.5px',
                       fontWeight: 800,
@@ -879,18 +990,19 @@ export const LanternGalleryView: React.FC<
             </div>
           )}
         </div>
+        )}
 
         {/* Curator Editorial Quip / Glare Alert */}
         <div
           aria-live="polite"
           data-lantern-notice="true"
           style={{
-            minHeight: '20px',
+            minHeight: isTight && isSolvedWithNext ? '16px' : '20px',
             width: '100%',
             textAlign: 'center',
             fontSize: '12px',
             fontWeight: 700,
-            lineHeight: 1.25,
+            lineHeight: 1.2,
             color:
               evaluation.glarePairs.length > 0 || evaluation.overlitPillars.length > 0
                 ? PRINT_PALETTE.vermilion
@@ -899,8 +1011,10 @@ export const LanternGalleryView: React.FC<
         >
           {noticeText ||
             (evaluation.isSolved
-              ? activePuzzle.revealToast ?? LANTERN_GALLERY_WIT.winQuip
-              : `${evaluation.lanternCount} lanterns lit · long-press for ×`)}
+              ? formatLanternSolvedToast(activePuzzle, isVol4Berths)
+              : isVol4Berths
+                ? `${evaluation.lanternCount} berth lamps lit · long-press for ×`
+                : `${evaluation.lanternCount} lanterns lit · long-press for ×`)}
         </div>
 
         {/* Post-Solve Next Hall Switcher (steps across all 4 solver-proven boards!) */}
@@ -922,7 +1036,7 @@ export const LanternGalleryView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

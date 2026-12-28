@@ -574,6 +574,29 @@ describe('Multi-Volume Save Isolation & Library Catalog Parsing', () => {
     expect(published.map((v) => v.volumeId)).toEqual(['vol1', 'vol2']);
     expect(parseLibraryManifest(null)).toBeNull();
     expect(parseLibraryManifest({ volumes: [] })).toBeNull();
+
+    // Sprint 5.1 [P2-POLISH-6TAB-ORDER]: Numbered Issues (vol1..vol4) ALWAYS sort strictly before Bonus Arcades
+    // even when arcade carries issueNumber: 3 < vol4's issueNumber: 4!
+    const sixVolParsed = parseLibraryManifest({
+      schemaVersion: 1,
+      defaultVolumeId: 'vol1',
+      volumes: [
+        { volumeId: 'vol1', issueNumber: 1, title: 'GM', subtitle: 'Watch', editionLabel: 'Vol. 1', manifestUrl: './v1.json', published: true },
+        { volumeId: 'vol2', issueNumber: 2, title: 'GM', subtitle: 'Archipelago', editionLabel: 'Vol. 2', manifestUrl: './v2.json', published: true },
+        { volumeId: 'vol3', issueNumber: 3, title: 'GM', subtitle: 'Conservatory', editionLabel: 'Vol. 3', manifestUrl: './v3.json', published: true },
+        { volumeId: 'arcade', issueNumber: 3, title: 'GM', subtitle: 'Arcade', editionLabel: 'Bonus Arcade • 5 Classics', manifestUrl: './a1.json', published: true },
+        { volumeId: 'vol4', issueNumber: 4, title: 'GM', subtitle: 'Midnight Express', editionLabel: 'Vol. 4', manifestUrl: './v4.json', published: true },
+        { volumeId: 'arcade2', issueNumber: 12, title: 'GM', subtitle: 'Arcade II', editionLabel: 'ARCADE II · 268 BOARDS', manifestUrl: './a2.json', published: true },
+      ],
+    });
+    expect(getPublishedVolumes(sixVolParsed).map((v) => v.volumeId)).toEqual([
+      'vol1',
+      'vol2',
+      'vol3',
+      'vol4',
+      'arcade',
+      'arcade2',
+    ]);
   });
 });
 

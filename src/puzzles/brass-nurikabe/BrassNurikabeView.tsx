@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
-  PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
 } from '../../contracts';
@@ -104,10 +105,7 @@ export const BrassNurikabeView: React.FC<
 }) => {
   const seedPool = useMemo(() => getBrassNurikabeSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<BrassNurikabeState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateNurikabeState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -140,7 +138,7 @@ export const BrassNurikabeView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeNurikabeProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
@@ -202,10 +200,7 @@ export const BrassNurikabeView: React.FC<
   // Rehydrate when primary puzzle ID changes
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateNurikabeState(targetBoard, savedState, idx);
     setState(next);
@@ -271,7 +266,10 @@ export const BrassNurikabeView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeNurikabeProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeNurikabeProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateBrassNurikabe(next, targetBoard);
       if (ev.isSolved) {
@@ -811,7 +809,7 @@ export const BrassNurikabeView: React.FC<
 
               let bg = 'linear-gradient(160deg, #F5EFE0 0%, #EAE0CA 100%)';
               let borderColor = '#C4B392';
-              let textColor: string = PRINT_PALETTE.ink;
+              let textColor: string = PUZZLE_CSS_TOKENS.ink;
 
               if (isWater) {
                 if (isWaterErr) {
@@ -982,7 +980,7 @@ export const BrassNurikabeView: React.FC<
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: isTight ? '15px' : '16px',
               fontWeight: 800,
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               letterSpacing: '0.01em',
             }}
           >
@@ -1071,7 +1069,7 @@ export const BrassNurikabeView: React.FC<
                         ? '#17464B'
                         : '#3A2513'
                       : '#F7F1E2',
-                    color: active ? '#FBF6E8' : PRINT_PALETTE.ink,
+                    color: active ? '#FBF6E8' : PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                     fontSize: '13px',
                     fontWeight: 700,

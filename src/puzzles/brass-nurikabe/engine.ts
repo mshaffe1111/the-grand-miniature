@@ -34,6 +34,7 @@ export interface BrassNurikabeState {
   tool: NurikabeTool;
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
   undoStack: NurikabeCellMark[][][];
   redoStack: NurikabeCellMark[][][];
 }
@@ -141,8 +142,13 @@ export function hydrateNurikabeState(
   saved: BrassNurikabeState | null | undefined,
   replayIndex = 0,
 ): BrassNurikabeState {
-  const base = createInitialNurikabeState(board, replayIndex);
-  if (!saved || !Array.isArray(saved.marks) || saved.marks.length !== board.size) {
+  const base: BrassNurikabeState = { ...createInitialNurikabeState(board, replayIndex), boardId: board.id };
+  if (
+    !saved ||
+    (saved.boardId && saved.boardId !== board.id) ||
+    !Array.isArray(saved.marks) ||
+    saved.marks.length !== board.size
+  ) {
     return base;
   }
   const clueMap = buildClueMap(board);

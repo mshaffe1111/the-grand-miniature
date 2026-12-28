@@ -82,6 +82,8 @@ export interface AdultColoringCanvasProps {
   inkImg: HTMLImageElement | null;
   assetsReady: boolean;
   assetsError: boolean;
+  /** Optional shared live surface owned by ColoringView so Free <-> By # toggles stay 100% lossless & synchronous */
+  sharedSurfaceRef?: React.MutableRefObject<BrushStudioSurface | null>;
   /** Saved transparent hand-paint layer restored on reload */
   initialPaintDataUrl?: string | null;
   /** Canonical plate geometry signature paired with Studio Keepsake localStorage entries */
@@ -317,6 +319,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       inkImg,
       assetsReady,
       assetsError,
+      sharedSurfaceRef,
       initialPaintDataUrl,
       plateSignature,
       isFramed,
@@ -518,17 +521,38 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       let cancelled = false;
       const w = Math.max(1, mapDims.w);
       const h = Math.max(1, mapDims.h);
-      const existing = surfaceRef.current;
+      const shared = sharedSurfaceRef?.current ?? null;
+      const existing =
+        surfaceRef.current && surfaceRef.current.width === w && surfaceRef.current.height === h
+          ? surfaceRef.current
+          : shared && shared.width === w && shared.height === h
+            ? shared
+            : null;
 
-      if (!existing || existing.width !== w || existing.height !== h) {
+      if (!existing) {
         const nextSurface = new BrushStudioSurface(w, h, regionIdBuf, inkComponentMap ?? null);
         surfaceRef.current = nextSurface;
+        if (sharedSurfaceRef) {
+          sharedSurfaceRef.current = nextSurface;
+        }
         imageDataRef.current = null;
         restoredUrlRef.current = null;
         hasHydratedRef.current = false;
       } else {
+        surfaceRef.current = existing;
+        if (sharedSurfaceRef && sharedSurfaceRef.current !== existing) {
+          sharedSurfaceRef.current = existing;
+        }
         existing.setRegionIdBuffer(regionIdBuf);
         existing.setInkComponentMap(inkComponentMap ?? null);
+        // [P1-MAJOR-VOL04-P03-COLOR-WIPE]: Reusing a live full-res surface across Free <-> By # toggles
+        // preserves every stroke & Undo step synchronously without async re-decode loss!
+        if (existing.hasPaintedPixels() || existing.canUndo || existing.canRedo) {
+          hasHydratedRef.current = true;
+          if (initialPaintDataUrl) {
+            restoredUrlRef.current = initialPaintDataUrl;
+          }
+        }
       }
 
       const activeSurface = surfaceRef.current;
@@ -556,24 +580,28 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         };
       }
 
+      const surfaceAlreadyPainted = Boolean(activeSurface?.hasPaintedPixels());
       const shouldHydrateFromSaved =
         Boolean(initialPaintDataUrl) &&
+        !surfaceAlreadyPainted &&
         !hasHydratedRef.current &&
         restoredUrlRef.current !== initialPaintDataUrl &&
         Boolean(activeSurface && !activeSurface.canUndo && !activeSurface.canRedo);
 
       if (shouldHydrateFromSaved && initialPaintDataUrl) {
-        restoredUrlRef.current = initialPaintDataUrl;
-        hasHydratedRef.current = true;
+        // [P1-MAJOR-VOL04-P03-COLOR-WIPE]: NEVER mark hasHydratedRef / restoredUrlRef true before
+        // async img.onload completes! Otherwise StrictMode cleanup or mid-load prop updates abort
+        // img.onload and strand the canvas at 0% blank white permanently.
+        const targetUrl = initialPaintDataUrl;
         const img = new Image();
         img.onload = () => {
           const surface = surfaceRef.current;
           if (
             cancelled ||
             !surface ||
-            restoredUrlRef.current !== initialPaintDataUrl ||
             surface.canUndo ||
-            surface.canRedo
+            surface.canRedo ||
+            surface.hasPaintedPixels()
           ) {
             return;
           }
@@ -585,11 +613,13 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
           octx.drawImage(img, 0, 0, surface.width, surface.height);
           const restored = octx.getImageData(0, 0, surface.width, surface.height).data;
           surface.loadPixels(restored);
+          restoredUrlRef.current = targetUrl;
+          hasHydratedRef.current = true;
           flushSurfaceToCanvas(null);
           updateCoverage(surface.computeCoverage(puzzle.regions));
           syncUndoRedoFlags(surface.canUndo, surface.canRedo);
         };
-        img.src = initialPaintDataUrl;
+        img.src = targetUrl;
       } else {
         flushSurfaceToCanvas(null);
         if (activeSurface) {
@@ -609,6 +639,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       mapDims.w,
       puzzle.regions,
       regionIdBuf,
+      sharedSurfaceRef,
       syncUndoRedoFlags,
       updateCoverage,
     ]);
@@ -657,6 +688,9 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         clearPaint() {
           const s = surfaceRef.current;
           if (s) s.clear();
+          if (sharedSurfaceRef?.current && sharedSurfaceRef.current !== s) {
+            sharedSurfaceRef.current.clear();
+          }
           restoredUrlRef.current = null;
           prevInitialPaintUrlRef.current = null;
           hasHydratedRef.current = false;
@@ -691,6 +725,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         puzzle.regions.length,
         runRedo,
         runUndo,
+        sharedSurfaceRef,
         syncUndoRedoFlags,
         updateCoverage,
       ],
@@ -1441,8 +1476,8 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
           width: '100%',
           paddingTop: '3px',
           paddingBottom: '3px',
-          paddingLeft: isNarrowPhone ? '0px' : '4px',
-          paddingRight: isNarrowPhone ? '0px' : '4px',
+          paddingLeft: !isCompactLandscapeDock && containerSize.w < 420 ? '0px' : '4px',
+          paddingRight: !isCompactLandscapeDock && containerSize.w < 420 ? '0px' : '4px',
           boxSizing: 'border-box',
           backgroundColor: '#EDE4D3',
           borderTopWidth: '0px',
@@ -1483,7 +1518,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
           </span>
         </div>
 
-        {/* GT-09-D & [P0-VETO4-P12-02]: 2x8 Antique-Brass Enamel Watercolor Tin — 100% width, zero right-edge clip at 360px! */}
+        {/* GT-09-D, [P0-VETO4-P12-02] & [P2-POLISH-VOL04-P03-SWATCH-WIDTH]: 2x8 Antique-Brass Enamel Tin — >=44x44px at 390px, zero right-edge clip at 360px! */}
         <div
           role="radiogroup"
           aria-label="16-Color Studio Artist Palette"
@@ -1494,9 +1529,10 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
               : 'repeat(8, minmax(0, 1fr))',
             width: '100%',
             boxSizing: 'border-box',
-            gap: isNarrowPhone ? '3px' : '2px',
-            paddingLeft: isNarrowPhone ? '3px' : '0px',
-            paddingRight: isNarrowPhone ? '3px' : '0px',
+            rowGap: '2px',
+            columnGap: isCompactLandscapeDock ? '2px' : '1px',
+            paddingLeft: '0px',
+            paddingRight: '0px',
             overflowX: 'hidden',
           }}
         >
@@ -1874,12 +1910,13 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       </div>
     );
 
-    // Keep visible canvas buffer freshly painted whenever layout orientation flips (Portrait <-> Split Studio)
+    // Keep visible canvas buffer freshly painted whenever layout orientation or viewport dimensions change
+    // ([P1-MAJOR-VOL04-P03-COLOR-WIPE]: 390x844 -> 360x660 -> 844x390 never blanks painted bitmap!)
     useEffect(() => {
       if (assetsReady) {
         flushSurfaceToCanvas(null);
       }
-    }, [assetsReady, flushSurfaceToCanvas, isHorizontalSplitStudio]);
+    }, [assetsReady, containerSize.h, containerSize.w, flushSurfaceToCanvas, isHorizontalSplitStudio, viewportMode]);
 
     const canvasStage = (
       <div

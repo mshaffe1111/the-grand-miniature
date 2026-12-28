@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -9,6 +10,12 @@ import {
 } from '../../contracts';
 import { getRebusWrongNudge } from '../shared/livingWorldWit';
 import { getRebusReplayPool } from '../shared/vol1ReplayBank';
+import {
+  getCachedWave5cModule,
+  isCampaignPuzzleId,
+  loadWave5cModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   appendRebusChar,
   applyRebusHint,
@@ -47,9 +54,9 @@ const EngravedBrassShearsSvg: React.FC<{
     <line x1="23.5" y1="17.5" x2="36" y2="24" stroke="#9B7426" strokeWidth="3.2" strokeLinecap="round" />
     <line x1="23.5" y1="30.5" x2="36" y2="24" stroke="#9B7426" strokeWidth="3.2" strokeLinecap="round" />
     {/* Tapered press-charcoal steel blades with warm metallic bevel */}
-    <line x1="35" y1="24" x2="58" y2="30.5" stroke={PRINT_PALETTE.ink} strokeWidth="3.2" strokeLinecap="round" />
+    <line x1="35" y1="24" x2="58" y2="30.5" stroke={PUZZLE_CSS_TOKENS.ink} strokeWidth="3.2" strokeLinecap="round" />
     <line x1="37" y1="23.4" x2="56.5" y2="29.2" stroke="#6E6A60" strokeWidth="1" strokeLinecap="round" />
-    <line x1="35" y1="24" x2="58" y2="17.5" stroke={PRINT_PALETTE.ink} strokeWidth="3.2" strokeLinecap="round" />
+    <line x1="35" y1="24" x2="58" y2="17.5" stroke={PUZZLE_CSS_TOKENS.ink} strokeWidth="3.2" strokeLinecap="round" />
     <line x1="37" y1="24.6" x2="56.5" y2="18.8" stroke="#6E6A60" strokeWidth="1" strokeLinecap="round" />
     {/* Engraved antique-brass pivot screw */}
     <circle cx="36" cy="24" r="3.1" fill="#C9A045" stroke="#5A3E10" strokeWidth="1.2" />
@@ -116,7 +123,7 @@ const RebusTypographicPlate: React.FC<{
             style={{
               width: '120px',
               height: '3px',
-              backgroundColor: PRINT_PALETTE.ink,
+              backgroundColor: PUZZLE_CSS_TOKENS.ink,
               borderRadius: '2px',
             }}
           />
@@ -126,7 +133,7 @@ const RebusTypographicPlate: React.FC<{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: bigFont,
                 fontWeight: 800,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.05,
                 letterSpacing: '0.04em',
               }}
@@ -164,7 +171,7 @@ const RebusTypographicPlate: React.FC<{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: compact ? '23px' : '30px',
                 fontWeight: 800,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 letterSpacing: '0.04em',
                 textAlign: 'center',
               }}
@@ -204,7 +211,7 @@ const RebusTypographicPlate: React.FC<{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: bigFont,
                 fontWeight: 800,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 letterSpacing: '0.03em',
                 transform: 'translateY(-5px) rotate(-10deg)',
                 transformOrigin: 'right bottom',
@@ -260,7 +267,7 @@ const RebusTypographicPlate: React.FC<{
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: bigFont,
               fontWeight: 800,
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               letterSpacing: '0.04em',
               transform: 'rotate(-2.5deg)',
             }}
@@ -293,7 +300,7 @@ const RebusTypographicPlate: React.FC<{
             <path
               d="M 9 17 L 3 22 M 20 27 L 26 24 M 8 42 L 2 45"
               fill="none"
-              stroke={PRINT_PALETTE.ink}
+              stroke={PUZZLE_CSS_TOKENS.ink}
               strokeWidth="1.6"
               strokeLinecap="round"
             />
@@ -303,7 +310,7 @@ const RebusTypographicPlate: React.FC<{
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: bigFont,
               fontWeight: 800,
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               letterSpacing: '0.04em',
               transform: 'rotate(2.5deg)',
             }}
@@ -340,7 +347,7 @@ const RebusTypographicPlate: React.FC<{
                 fontSize: compact ? '38px' : '48px',
                 fontWeight: 900,
                 lineHeight: 1,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
               }}
             >
               {outerLeft}
@@ -373,7 +380,7 @@ const RebusTypographicPlate: React.FC<{
                 fontSize: compact ? '38px' : '48px',
                 fontWeight: 900,
                 lineHeight: 1,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
               }}
             >
               {outerRight}
@@ -389,9 +396,9 @@ const RebusTypographicPlate: React.FC<{
             padding: compact ? '14px 26px' : '18px 36px',
             borderWidth: '2.5px',
             borderStyle: 'solid',
-            borderColor: PRINT_PALETTE.ink,
+            borderColor: PUZZLE_CSS_TOKENS.ink,
             boxShadow: 'inset 0 0 0 3px #F7F3E9, inset 0 0 0 4.5px #9B7426',
-            backgroundColor: PRINT_PALETTE.paper,
+            backgroundColor: PUZZLE_CSS_TOKENS.paper,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -442,7 +449,7 @@ const RebusTypographicPlate: React.FC<{
               left: '50%',
               transform: 'translateX(-50%)',
               padding: '0 8px',
-              backgroundColor: PRINT_PALETTE.paperWarm,
+              backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '14px',
               fontWeight: 800,
@@ -489,7 +496,7 @@ const RebusTypographicPlate: React.FC<{
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: compact ? '23px' : '30px',
               fontWeight: 800,
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               letterSpacing: '0.04em',
               textAlign: 'center',
             }}
@@ -626,12 +633,210 @@ const RebusTypographicPlate: React.FC<{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: compact ? '18px' : '22px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 letterSpacing: '0.06em',
               }}
             >
               {item.secondaryText}
             </span>
+          )}
+        </div>
+      );
+    }
+
+    case 'upside-down': {
+      // Sprint 5 Native Renderer (Wave 5 Pack #9: BOTTOMS UP, FLIP SIDE, TURN THE TABLES)
+      // Bold letterpress word inverted 180deg with engraved brass rotation arrows (zero OS emoji!)
+      const word = item.primaryText || 'SIDE';
+      return (
+        <div
+          data-rebus-upside-down="true"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: compact ? '6px' : '8px',
+          }}
+        >
+          <svg
+            width={compact ? '124' : '156'}
+            height={compact ? '18' : '22'}
+            viewBox="0 0 156 22"
+            aria-hidden="true"
+          >
+            <path
+              d="M 24 17 Q 78 2 132 17"
+              fill="none"
+              stroke="#9B7426"
+              strokeWidth="2"
+              strokeDasharray="4 3"
+              strokeLinecap="round"
+            />
+            <polygon points="136,18 126,11 129,20" fill="#9B7426" />
+          </svg>
+          <span
+            style={{
+              display: 'inline-block',
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: compact ? '28px' : '36px',
+              fontWeight: 900,
+              lineHeight: 1.05,
+              letterSpacing: '0.07em',
+              color: accent,
+              transform: 'rotate(180deg)',
+              padding: compact ? '4px 12px' : '6px 16px',
+              borderTop: '1.5px solid rgba(155, 116, 38, 0.55)',
+              borderBottom: '1.5px solid rgba(155, 116, 38, 0.55)',
+            }}
+          >
+            {word}
+          </span>
+          <svg
+            width={compact ? '124' : '156'}
+            height={compact ? '18' : '22'}
+            viewBox="0 0 156 22"
+            aria-hidden="true"
+          >
+            <path
+              d="M 132 5 Q 78 20 24 5"
+              fill="none"
+              stroke="#9B7426"
+              strokeWidth="2"
+              strokeDasharray="4 3"
+              strokeLinecap="round"
+            />
+            <polygon points="20,4 30,11 27,2" fill="#9B7426" />
+          </svg>
+        </div>
+      );
+    }
+
+    case 'circular-ring': {
+      // Sprint 5 Native Renderer (Vol. 4 v4-rb05: ROUND OF APPLAUSE — word printed curved in a 360deg brass medallion!)
+      const ringWord = (item.primaryText || 'APPLAUSE').trim().toUpperCase();
+      const ringText = `${ringWord}  •  ${ringWord}  •`;
+      const pathId = `rebus-ring-${item.id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+      const sizePx = compact ? 132 : 164;
+      return (
+        <div
+          data-rebus-circular-ring="true"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <svg
+            width={sizePx}
+            height={sizePx}
+            viewBox="0 0 180 180"
+            role="img"
+            aria-label={`${ringWord} arranged in a circular ring`}
+          >
+            <defs>
+              <path
+                id={pathId}
+                d="M 90,90 m -62,0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0"
+              />
+            </defs>
+            <circle
+              cx="90"
+              cy="90"
+              r="82"
+              fill="none"
+              stroke="#C9A045"
+              strokeWidth="1.5"
+              strokeDasharray="4 3"
+            />
+            <circle
+              cx="90"
+              cy="90"
+              r="42"
+              fill="#FAF5E8"
+              stroke="#9B7426"
+              strokeWidth="1.5"
+            />
+            <circle cx="90" cy="90" r="4" fill={accent} />
+            <text
+              fill={accent}
+              fontFamily={PRINT_TYPOGRAPHY.displayFamily}
+              fontSize="16"
+              fontWeight="800"
+              letterSpacing="3.2"
+            >
+              <textPath href={`#${pathId}`} startOffset="2%">
+                {ringText}
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case 'intersected-cross': {
+      // Sprint 5 Native Renderer (Vol. 4 v4-rb03: CROSSROADS — true perpendicular letterpress cross sharing pivot char!)
+      const horiz = (item.primaryText || 'ROADS').trim().toUpperCase();
+      const vert = (item.secondaryText || horiz).trim().toUpperCase();
+      let crossH = Math.floor(horiz.length / 2);
+      let crossV = Math.floor(vert.length / 2);
+      outerCross: for (let hi = 0; hi < horiz.length; hi++) {
+        for (let vi = 0; vi < vert.length; vi++) {
+          if (horiz[hi] === vert[vi]) {
+            crossH = hi;
+            crossV = vi;
+            if (hi === Math.floor(horiz.length / 2)) break outerCross;
+          }
+        }
+      }
+      const cols = horiz.length;
+      const rows = vert.length;
+      const cellPx = compact ? 22 : 27;
+      return (
+        <div
+          data-rebus-intersected-cross="true"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${cols}, ${cellPx}px)`,
+            gridTemplateRows: `repeat(${rows}, ${cellPx}px)`,
+            gap: '1px',
+            alignItems: 'center',
+            justifyItems: 'center',
+          }}
+        >
+          {Array.from({ length: rows }, (_, r) =>
+            Array.from({ length: cols }, (_, c) => {
+              const isHoriz = r === crossV;
+              const isVert = c === crossH;
+              if (!isHoriz && !isVert) {
+                return <span key={`${r}-${c}`} aria-hidden="true" />;
+              }
+              const ch = isHoriz ? horiz[c] : vert[r];
+              const isPivot = isHoriz && isVert;
+              return (
+                <span
+                  key={`${r}-${c}`}
+                  style={{
+                    width: `${cellPx}px`,
+                    height: `${cellPx}px`,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                    fontSize: compact ? '17px' : '21px',
+                    fontWeight: 900,
+                    lineHeight: 1,
+                    color: isPivot ? PRINT_PALETTE.inkOnAccent : accent,
+                    backgroundColor: isPivot ? accent : '#FAF5E8',
+                    border: `1.5px solid ${isPivot ? accent : 'rgba(155, 116, 38, 0.55)'}`,
+                    borderRadius: '2px',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  {ch}
+                </span>
+              );
+            }),
           )}
         </div>
       );
@@ -767,7 +972,7 @@ const RebusTypographicPlate: React.FC<{
                   fontSize: compact ? '26px' : '34px',
                   fontWeight: 900,
                   lineHeight: 1,
-                  color: idx % 2 === 0 ? accent : PRINT_PALETTE.ink,
+                  color: idx % 2 === 0 ? accent : PUZZLE_CSS_TOKENS.ink,
                 }}
               >
                 {item.primaryText}
@@ -818,7 +1023,7 @@ const RebusTypographicPlate: React.FC<{
                 fontSize: compact ? '28px' : '36px',
                 fontWeight: 800,
                 letterSpacing: '0.04em',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
               }}
             >
               {item.primaryText}
@@ -868,7 +1073,7 @@ const RebusTypographicPlate: React.FC<{
                 width: compact ? '78px' : '104px',
                 height: '3px',
                 marginBottom: '4px',
-                backgroundColor: PRINT_PALETTE.ink,
+                backgroundColor: PUZZLE_CSS_TOKENS.ink,
               }}
             />
           </div>
@@ -893,9 +1098,9 @@ const RebusTypographicPlate: React.FC<{
                 height: compact ? '48px' : '58px',
                 borderWidth: '2.5px',
                 borderStyle: 'solid',
-                borderColor: PRINT_PALETTE.ink,
+                borderColor: PUZZLE_CSS_TOKENS.ink,
                 boxShadow: 'inset 0 0 0 2.5px #F7F3E9, inset 0 0 0 4px #9B7426',
-                backgroundColor: PRINT_PALETTE.paperWarm,
+                backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
               }}
             />
             <span
@@ -965,7 +1170,7 @@ const RebusTypographicPlate: React.FC<{
                     fontSize: compact ? '17px' : '21px',
                     fontWeight: 900,
                     lineHeight: 1.02,
-                    color: idx === 0 ? accent : PRINT_PALETTE.ink,
+                    color: idx === 0 ? accent : PUZZLE_CSS_TOKENS.ink,
                   }}
                 >
                   {ch}
@@ -994,7 +1199,7 @@ const RebusTypographicPlate: React.FC<{
                 fontSize: compact ? '32px' : '42px',
                 fontWeight: 800,
                 letterSpacing: '0.06em',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.05,
               }}
             >
@@ -1022,13 +1227,20 @@ const RebusTypographicPlate: React.FC<{
       const labels = item.secondaryText && Number.isNaN(Number(item.secondaryText))
         ? [item.primaryText, item.secondaryText]
         : Array.from({ length: count }, () => item.primaryText);
+      const maxChars = Math.max(...labels.map((s) => s.length));
+      // [P1-MAJOR-VOL04-P14-CARD5-WRAP-AND-COPY]: Keep long repeated lines (e.g. "GIVE GIVE GIVE GIVE")
+      // cleanly centered on ONE single horizontal line with responsive clamp() sizing!
+      const isWideRepeatLine = maxChars >= 14;
       return (
         <div
+          data-rebus-mode={isWideRepeatLine ? 'repeat-nowrap' : 'repeat-stack'}
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '2px',
+            justifyContent: 'center',
+            width: '100%',
+            gap: isWideRepeatLine ? '4px' : '2px',
           }}
         >
           {labels.map((txt, idx) => (
@@ -1036,12 +1248,22 @@ const RebusTypographicPlate: React.FC<{
               key={idx}
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                fontSize: compact ? '22px' : '27px',
+                fontSize: isWideRepeatLine
+                  ? compact
+                    ? 'clamp(14px, 4.2vw, 18px)'
+                    : 'clamp(16px, 4.6vw, 22px)'
+                  : compact
+                    ? '22px'
+                    : '27px',
                 fontWeight: 800,
-                lineHeight: 1.05,
-                color: idx % 2 === 0 ? PRINT_PALETTE.ink : accent,
-                letterSpacing: '0.05em',
-                transform: `translateX(${(idx - (labels.length - 1) / 2) * 8}px)`,
+                lineHeight: 1.08,
+                color: idx % 2 === 0 ? PUZZLE_CSS_TOKENS.ink : accent,
+                letterSpacing: isWideRepeatLine ? '0.03em' : '0.05em',
+                whiteSpace: isWideRepeatLine ? 'nowrap' : undefined,
+                textAlign: 'center',
+                transform: isWideRepeatLine
+                  ? 'none'
+                  : `translateX(${(idx - (labels.length - 1) / 2) * 8}px)`,
               }}
             >
               {txt}
@@ -1067,13 +1289,91 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getRebusReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getRebusReplayPool(puzzle), [puzzle]);
+  const { extras: wave5RebusGalleries, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5cModule()?.getWave5RebusGalleries() ?? null,
+    () => loadWave5cModule().then((m) => m.getWave5RebusGalleries()),
+    `rebus-w5c:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5RebusGalleries.length === 0) return baseReplayPool;
+    const normAns = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const seenGalleryIds = new Set(baseReplayPool.map((g) => g.id));
+    const seenItemIds = new Set<string>();
+    const seenAnswers = new Set<string>();
+    for (const g of baseReplayPool) {
+      for (const item of g.items) {
+        seenItemIds.add(item.id);
+        for (const ans of item.acceptedAnswers) {
+          const k = normAns(ans);
+          if (k) seenAnswers.add(k);
+        }
+      }
+    }
+    const freshWave5Items: RebusItem[] = [];
+    for (const g of wave5RebusGalleries) {
+      if (seenGalleryIds.has(g.id)) continue;
+      for (const item of g.items) {
+        if (seenItemIds.has(item.id)) continue;
+        const keys = item.acceptedAnswers.map(normAns).filter(Boolean);
+        if (keys.some((k) => seenAnswers.has(k))) continue;
+        seenItemIds.add(item.id);
+        for (const k of keys) seenAnswers.add(k);
+        freshWave5Items.push(item);
+      }
+    }
+    if (freshWave5Items.length === 0) return baseReplayPool;
+
+    // Backfill Vol. 4 Bonus Encore gallery to 5 unique cards after deduping overlapping primary idioms
+    const nextBase = baseReplayPool.map((g) => {
+      if (g.id === 'v4-rebus-midnight-express-encore' && g.items.length < 5) {
+        const needed = 5 - g.items.length;
+        const backfill = freshWave5Items.splice(0, needed);
+        if (backfill.length > 0) {
+          return { ...g, items: [...g.items, ...backfill] };
+        }
+      }
+      return g;
+    });
+
+    const extraGalleries: RebusData[] = [];
+    for (let i = 0; i < freshWave5Items.length; i += 5) {
+      const slice = freshWave5Items.slice(i, i + 5);
+      if (slice.length === 0) continue;
+      const num = extraGalleries.length + 1;
+      extraGalleries.push({
+        id: `rebus-wave5-gallery-${num}`,
+        kind: 'rebus',
+        title: `Collector's Sight-Puns Gallery ${num}`,
+        subtitle: 'Five crisp typographic visual idioms from the Wave 5 archive.',
+        items: slice,
+      });
+    }
+    return [...nextBase, ...extraGalleries];
+  }, [baseReplayPool, wave5RebusGalleries]);
+
   const [state, setState] = useState<RebusState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateRebusState(replayPool[idx] ?? puzzle, savedState);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  // Re-hydrate deep saved Wave 5 gallery once lazy chunk finishes loading
+  const deepRebusHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepRebusHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepRebusHydratedRef.current = true;
+      const target = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateRebusState(target, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = target;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [shaking, setShaking] = useState(false);
   const [toastText, setToastText] = useState('');
@@ -1111,6 +1411,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
     getEnvelope: () => ({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeRebusProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
   const isHintShown = activeItem ? state.hintShownIds.includes(activeItem.id) : false;
 
@@ -1346,8 +1647,8 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
         height: '100%',
         padding: compact ? '4px 8px' : '8px 12px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -1412,8 +1713,8 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                   ? PRINT_PALETTE.pressGreen
                   : active
                     ? '#EFE4CE'
-                    : PRINT_PALETTE.paper,
-                color: solved ? PRINT_PALETTE.inkOnAccent : PRINT_PALETTE.ink,
+                    : PUZZLE_CSS_TOKENS.paper,
+                color: solved ? PRINT_PALETTE.inkOnAccent : PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '14px',
                 fontWeight: 800,
@@ -1571,14 +1872,16 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                     borderLeftColor: 'transparent',
                     borderRightColor: 'transparent',
                     backgroundColor: '#EFE4CE',
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: '13px',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
-                  {replayIndex === 0 ? 'Play 2 Bonus Cards →' : 'Back to Main Gallery →'}
+                  {replayIndex === 0
+                    ? `Play ${replayPool[1]?.items.length ?? 2} Bonus Cards →`
+                    : 'Back to Main Gallery →'}
                 </button>
               )}
             </div>
@@ -1595,7 +1898,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
           >
             {activeItem.acceptedAnswers[0]}
           </div>
-          <div style={{ fontSize: '12.5px', color: PRINT_PALETTE.ink, marginTop: '2px', lineHeight: 1.3 }}>
+          <div style={{ fontSize: '12.5px', color: PUZZLE_CSS_TOKENS.ink, marginTop: '2px', lineHeight: 1.3 }}>
             {activeItem.revealNote}
           </div>
         </div>
@@ -1666,7 +1969,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                               : isCaretSlot
                                 ? PRINT_PALETTE.cobalt
                                 : ch
-                                  ? PRINT_PALETTE.ink
+                                  ? PUZZLE_CSS_TOKENS.ink
                                   : '#9B7426',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -1675,7 +1978,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                             fontSize: `${totalCanonicalSlots >= 14 ? 16 : 18}px`,
                             fontWeight: 800,
                             lineHeight: 1,
-                            color: shaking ? PRINT_PALETTE.vermilion : PRINT_PALETTE.ink,
+                            color: shaking ? PRINT_PALETTE.vermilion : PUZZLE_CSS_TOKENS.ink,
                           }}
                         >
                           {ch || (
@@ -1748,7 +2051,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
               minHeight: '20px',
               fontSize: '12px',
               fontWeight: 600,
-              color: toastText ? PRINT_PALETTE.vermilion : PRINT_PALETTE.graphite,
+              color: toastText ? PRINT_PALETTE.vermilion : PUZZLE_CSS_TOKENS.graphite,
               textAlign: 'center',
             }}
           >

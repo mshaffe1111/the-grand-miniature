@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -6,8 +7,19 @@ import {
   type MurdleData,
   type PuzzlePageProps,
 } from '../../contracts';
-import { getMurdleSuspectVoice, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import {
+  getMurdleCaseClosedVerdict,
+  getMurdleSuspectVoice,
+  getMurdleWrongAccusationWit,
+} from '../shared/livingWorldWit';
 import { getMurdleReplayPool } from '../shared/vol1ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5cModule,
+  isCampaignPuzzleId,
+  loadWave5cModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyMurdleDragMarkToBlocks,
   applyMurdleHint,
@@ -44,13 +56,38 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getMurdleReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getMurdleReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Murdles, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5cModule()?.getWave5Murdles() ?? null,
+    () => loadWave5cModule().then((m) => m.getWave5Murdles()),
+    `murdle-w5c:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Murdles.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((c) => c.id));
+    return [...baseReplayPool, ...wave5Murdles.filter((c) => !seen.has(c.id))];
+  }, [baseReplayPool, wave5Murdles]);
   const [state, setState] = useState<MurdleState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateMurdleState(replayPool[idx] ?? puzzle, savedState);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const deepMurdleHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepMurdleHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepMurdleHydratedRef.current = true;
+      const targetCase = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateMurdleState(targetCase, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetCase;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [liveBlocks, setLiveBlocks] = useState<MurdleBlocks | null>(null);
   const [activeTab, setActiveTab] = useState<'clues' | 'accuse'>('clues');
@@ -125,9 +162,10 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeMurdleProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
   const displayBlocks = liveBlocks ?? state.blocks;
 
@@ -137,7 +175,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
       stateRef.current = next;
       activePuzzleRef.current = targetCase;
       setState(next);
-      onStateChange(next, computeMurdleProgressPercent(next, targetCase));
+      onStateChange(stripTransientUndoForSave(next), computeMurdleProgressPercent(next, targetCase));
     },
     [onStateChange],
   );
@@ -406,20 +444,23 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
       if (!solvedFiredRef.current) {
         solvedFiredRef.current = true;
         const culprit = currentCase.suspects.find((s) => s.id === currentCase.culpritSuspectId);
+        const verdictWit = replayIndex === 0 ? getMurdleCaseClosedVerdict(puzzle.id) : null;
         onSolved({
           puzzleId: puzzle.id,
           elapsedMs: Date.now() - startedAtRef.current,
           hintsUsed: next.hintsUsed,
           summaryLine:
-            replayIndex === 0 && puzzle.id.startsWith('p10-murdle')
-              ? VOL1_LIVING_WORLD_WIT.murdleSuspectVoices.caseClosedVerdict
-              : `${formattedCaseLabel} solved — ${culprit?.name ?? 'Culprit'} caught!`,
+            verdictWit ??
+            `${formattedCaseLabel} solved — ${culprit?.name ?? 'Culprit'} caught!`,
         });
       }
     } else {
       onPlayFoley('error_thud');
+      const wrongWit = replayIndex === 0 ? getMurdleWrongAccusationWit(puzzle.id) : null;
       setFeedbackBanner(
-        `That accusation doesn't hold up (${result.matchedFields}/3 match) — keep deducing or Try Again!`,
+        wrongWit
+          ? `${wrongWit} (${result.matchedFields}/3 match)`
+          : `That accusation doesn't hold up (${result.matchedFields}/3 match) — keep deducing or Try Again!`,
       );
     }
   };
@@ -452,9 +493,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
         gridTemplateRows: `repeat(${rowsCount}, ${cellPx}px)`,
         borderWidth: '1.5px',
         borderStyle: 'solid',
-        borderColor: PRINT_PALETTE.ink,
+        borderColor: PUZZLE_CSS_TOKENS.ink,
         boxShadow: '0 0 0 1px #9B7426',
-        backgroundColor: PRINT_PALETTE.paperRule,
+        backgroundColor: PUZZLE_CSS_TOKENS.paperRule,
         gap: '1px',
       }}
     >
@@ -467,7 +508,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
               ? '#DCEEE3' // Cheerful Press Green confirmed tint
               : isCrosshair
                 ? '#F8DF9C'
-                : PRINT_PALETTE.paper;
+                : PUZZLE_CSS_TOKENS.paper;
 
           return (
             <button
@@ -524,8 +565,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
         height: '100%',
         padding: isTight ? '2px 5px' : isLandscape ? '4px 8px' : '4px 8px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -576,9 +617,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
               padding: '2px 4px',
               borderWidth: '1.5px',
               borderStyle: 'solid',
-              borderColor: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PRINT_PALETTE.paperRule,
-              backgroundColor: state.autoCrossEnabled ? '#DCE9F7' : PRINT_PALETTE.paperWarm,
-              color: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PRINT_PALETTE.graphite,
+              borderColor: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.paperRule,
+              backgroundColor: state.autoCrossEnabled ? '#DCE9F7' : PUZZLE_CSS_TOKENS.paperWarm,
+              color: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '12px',
               fontWeight: 700,
@@ -688,7 +729,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   justifyContent: 'flex-end',
                   fontSize: '12px',
                   fontWeight: 700,
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   textAlign: 'right',
                   lineHeight: 1.1,
                 }}
@@ -742,7 +783,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
               padding: '6px',
               fontSize: '12px',
               fontWeight: 600,
-              color: PRINT_PALETTE.graphite,
+              color: PUZZLE_CSS_TOKENS.graphite,
               textAlign: 'center',
             }}
           >
@@ -768,8 +809,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
           maxWidth: isLandscape ? 'none' : '460px',
           borderWidth: '1.5px',
           borderStyle: 'solid',
-          borderColor: PRINT_PALETTE.paperRule,
-          backgroundColor: PRINT_PALETTE.paperWarm,
+          borderColor: PUZZLE_CSS_TOKENS.paperRule,
+          backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
           overflow: 'hidden',
         }}
       >
@@ -824,7 +865,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     borderLeftColor: 'transparent',
                     borderRightColor: 'transparent',
                     backgroundColor: '#EFE4CE',
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: '13px',
                     fontWeight: 700,
@@ -835,7 +876,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                 </button>
               )}
             </div>
-            <div style={{ fontSize: '13px', lineHeight: 1.38, color: PRINT_PALETTE.ink }}>
+            <div style={{ fontSize: '13px', lineHeight: 1.38, color: PUZZLE_CSS_TOKENS.ink }}>
               {activePuzzle.epilogue}
             </div>
           </div>
@@ -849,7 +890,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                 gridTemplateColumns: '1fr 1fr',
                 borderBottomWidth: '1.5px',
                 borderBottomStyle: 'solid',
-                borderBottomColor: PRINT_PALETTE.paperRule,
+                borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
               }}
             >
               <button
@@ -872,8 +913,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   borderRightColor: 'transparent',
                   borderBottomColor: PRINT_PALETTE.cobalt,
                   backgroundColor:
-                    activeTab === 'clues' ? PRINT_PALETTE.paper : PRINT_PALETTE.paperWarm,
-                  color: activeTab === 'clues' ? PRINT_PALETTE.cobalt : PRINT_PALETTE.graphite,
+                    activeTab === 'clues' ? PUZZLE_CSS_TOKENS.paper : PUZZLE_CSS_TOKENS.paperWarm,
+                  color: activeTab === 'clues' ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.graphite,
                   fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                   fontSize: '13px',
                   fontWeight: 700,
@@ -902,8 +943,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   borderRightColor: 'transparent',
                   borderBottomColor: PRINT_PALETTE.vermilion,
                   backgroundColor:
-                    activeTab === 'accuse' ? PRINT_PALETTE.paper : PRINT_PALETTE.paperWarm,
-                  color: activeTab === 'accuse' ? PRINT_PALETTE.vermilion : PRINT_PALETTE.graphite,
+                    activeTab === 'accuse' ? PUZZLE_CSS_TOKENS.paper : PUZZLE_CSS_TOKENS.paperWarm,
+                  color: activeTab === 'accuse' ? PRINT_PALETTE.vermilion : PUZZLE_CSS_TOKENS.graphite,
                   fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                   fontSize: '13px',
                   fontWeight: 700,
@@ -934,7 +975,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     height: 'auto',
                     fontSize: '12px',
                     fontStyle: 'italic',
-                    color: PRINT_PALETTE.graphite,
+                    color: PUZZLE_CSS_TOKENS.graphite,
                     lineHeight: 1.24,
                     padding: '1px 2px 3px',
                   }}
@@ -966,9 +1007,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                         borderTopColor: 'transparent',
                         borderLeftColor: 'transparent',
                         borderRightColor: 'transparent',
-                        borderBottomColor: PRINT_PALETTE.paperRule,
+                        borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
                         backgroundColor: 'transparent',
-                        color: crossed ? PRINT_PALETTE.graphite : PRINT_PALETTE.ink,
+                        color: crossed ? PUZZLE_CSS_TOKENS.graphite : PUZZLE_CSS_TOKENS.ink,
                         textDecoration: crossed ? 'line-through' : 'none',
                         opacity: crossed ? 0.58 : 1,
                         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
@@ -984,7 +1025,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                         style={{
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                           fontWeight: 800,
-                          color: crossed ? PRINT_PALETTE.graphite : PRINT_PALETTE.cobalt,
+                          color: crossed ? PUZZLE_CSS_TOKENS.graphite : PRINT_PALETTE.cobalt,
                           flexShrink: 0,
                         }}
                       >
@@ -1054,7 +1095,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                             fontSize: '12px',
                             fontWeight: 800,
                             letterSpacing: '0.06em',
-                            color: PRINT_PALETTE.graphite,
+                            color: PUZZLE_CSS_TOKENS.graphite,
                             flexShrink: 0,
                           }}
                         >
@@ -1102,9 +1143,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                                 padding: '3px 5px',
                                 borderWidth: active ? '2px' : '1px',
                                 borderStyle: 'solid',
-                                borderColor: active ? PRINT_PALETTE.cobalt : PRINT_PALETTE.paperRule,
-                                backgroundColor: active ? PRINT_PALETTE.cobalt : PRINT_PALETTE.paper,
-                                color: active ? PRINT_PALETTE.inkOnAccent : PRINT_PALETTE.ink,
+                                borderColor: active ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.paperRule,
+                                backgroundColor: active ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.paper,
+                                color: active ? PRINT_PALETTE.inkOnAccent : PUZZLE_CSS_TOKENS.ink,
                                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                                 fontSize: '12px',
                                 fontWeight: 700,

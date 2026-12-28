@@ -30,6 +30,7 @@ import {
   KEEPSAKE_AWARDS_CATALOG,
   evaluateExpandedCollectorAwards,
   evaluateKeepsakeAwards,
+  getLegibleParchmentInk,
   type EvaluatedKeepsakeAward,
 } from './keepsakeAwards';
 import type { LibraryVolumeRef } from './libraryCatalog';
@@ -74,6 +75,8 @@ export interface KeepsakeDrawerProps {
   onSelectVolume?: (volumeId: string) => void;
   /** Optional handler fired when tapping a volume row in the Almanac Progress Ledger (opens that volume's Gallery) */
   onOpenAlmanacVolume?: (volumeId: string) => void;
+  /** Optional handler fired from Custom Folio Press CTA (jumps straight to Gallery with Pick ▾ drawer open!) */
+  onOpenCustomFolio?: () => void;
   /** Whether the Watchmaker's Back-Cover Meta-Vault riddle has already been cracked */
   vaultCracked?: boolean;
   /** True when the player has blended art with Paper Smudger or Colorless Blender Marker */
@@ -174,28 +177,29 @@ const GoldenEscapementStamp: React.FC<{
                     : issueNumber === 10
                       ? 'NO. 10'
                       : '12:15';
+  // Sprint 5 SVG chord clearance lock: keep inner medallion header <= 11 chars (or step fontSize to 5.8) so 0 glyphs touch the r=28 ring!
   const shortHeader =
-    label.length > 13
-      ? issueNumber === 2
-        ? 'ASTROLABE'
-        : issueNumber === 3
-          ? 'GOLDEN NEEDLE'
-          : issueNumber === 4
-            ? 'GOLDEN TICKET'
-            : issueNumber === 5
-              ? 'MOON-ORCHID'
-              : issueNumber === 6
-                ? 'FRESNEL'
-                : issueNumber === 7
-                  ? 'GOLDEN BATON'
-                  : issueNumber === 8
-                    ? 'CROISSANT'
-                    : issueNumber === 9
-                      ? 'SNOWGLOBE'
-                      : issueNumber === 10
-                        ? 'CAROUSEL'
-                        : 'ESCAPEMENT'
-      : label;
+    issueNumber === 2
+      ? 'ASTROLABE'
+      : issueNumber === 3
+        ? 'NEEDLE'
+        : issueNumber === 4
+          ? 'TICKET'
+          : issueNumber === 5
+            ? 'MOON-ORCHID'
+            : issueNumber === 6
+              ? 'FRESNEL'
+              : issueNumber === 7
+                ? 'BATON'
+                : issueNumber === 8
+                  ? 'CROISSANT'
+                  : issueNumber === 9
+                    ? 'SNOWGLOBE'
+                    : issueNumber === 10
+                      ? 'CAROUSEL'
+                      : label.length > 11
+                        ? 'ESCAPEMENT'
+                        : label;
   return (
     <svg
       className="fb-escapement-stamp-svg"
@@ -230,9 +234,9 @@ const GoldenEscapementStamp: React.FC<{
         textAnchor="middle"
         fill="#735318"
         fontFamily="'IBM Plex Sans', sans-serif"
-        fontSize="6.6"
+        fontSize={shortHeader.length > 10 ? '5.8' : '6.6'}
         fontWeight="700"
-        letterSpacing="0.5"
+        letterSpacing="0.45"
       >
         {shortHeader}
       </text>
@@ -581,6 +585,48 @@ const CollectorStampMedallion: React.FC<{
             <circle cx="28" cy="27.5" r="2" fill={motifStroke} stroke="none" />
           </g>
         );
+      case 'award-33-express-conductor':
+        // Wing-crested brass conductor's cap & twin-tone whistle
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 26 L20 18 H36 L40 26 Z" />
+            <path d="M15 26 Q28 31 41 26" strokeWidth="1.8" />
+            <circle cx="28" cy="22" r="1.8" fill={motifStroke} stroke="none" />
+            <rect x="22" y="33" width="12" height="4.5" rx="1.5" />
+            <line x1="28" y1="33" x2="28" y2="37.5" />
+          </g>
+        );
+      case 'award-34-dining-car-vault':
+        // Perforated Art-Deco golden express ticket with side punch notches
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 20 H40 V25 A3 3 0 0 0 40 31 V36 H16 V31 A3 3 0 0 0 16 25 Z" />
+            <line x1="22" y1="20" x2="22" y2="36" strokeDasharray="2 2" />
+            <polygon points="31,24.5 32.3,27.3 35.3,27.6 33,29.5 33.7,32.5 31,31 28.3,32.5 29,29.5 26.7,27.6 29.7,27.3" />
+          </g>
+        );
+      case 'award-35-art-deco-plate-artist':
+        // Symmetrical Art-Deco sunburst arch framed in stained-glass ribs
+        return (
+          <g stroke={motifStroke} strokeWidth="1.45" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 37 V27 A11 11 0 0 1 39 27 V37 Z" />
+            <path d="M21 37 V28 A7 7 0 0 1 35 28 V37" />
+            <line x1="28" y1="16" x2="28" y2="37" />
+            <line x1="18.5" y1="22" x2="28" y2="28" />
+            <line x1="37.5" y1="22" x2="28" y2="28" />
+          </g>
+        );
+      case 'award-36-express-hawkeye':
+        // Domed silver dining cloche inspected through a watchmaker loupe
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 31 A11 11 0 0 1 39 31 Z" />
+            <line x1="15" y1="34" x2="41" y2="34" strokeWidth="1.8" />
+            <circle cx="28" cy="18.5" r="2" />
+            <circle cx="34.5" cy="25.5" r="4.2" />
+            <line x1="37.6" y1="28.6" x2="40.5" y2="32" strokeWidth="1.7" />
+          </g>
+        );
       case 'award-12-connections-master':
       default:
         // Four interlocked jewel letterpress blocks in symmetrical diamond
@@ -860,6 +906,169 @@ export function buildPrintDownloadFilename(shortTitle: string, dataUrl: string):
   return `the-grand-miniature-${slug}.${ext}`;
 }
 
+export interface ArchivalPrintMeta {
+  title: string;
+  volumeBadge: string;
+  pageNumber: number;
+  accentHex?: string;
+}
+
+export const ARCHIVAL_PRINT_WIDTH = 1200;
+export const ARCHIVAL_PRINT_HEIGHT = 1560;
+
+/**
+ * Pure canvas renderer for the Archival Exhibition Framed Print:
+ *  - #F7F3E9 cotton-rag mat sheet with subtle linen deckle margin
+ *  - Engraved charcoal (#1C1B19) + antique-brass (#9A7228) double bevel frame
+ *  - Centered aspect-preserving hand-colored plate
+ *  - Fraunces serif titleplate + THE GRAND MINIATURE · VOL. XX · P. XX · ROYAL POCKET PRESS colophon
+ */
+export function renderArchivalPrintToContext(
+  ctx: CanvasRenderingContext2D,
+  artworkImg: CanvasImageSource & { naturalWidth?: number; naturalHeight?: number; width?: number; height?: number },
+  width: number,
+  height: number,
+  meta: ArchivalPrintMeta,
+): void {
+  const padX = Math.round(width * 0.085);
+  const padTop = Math.round(height * 0.068);
+  const frameW = width - padX * 2;
+  const frameH = Math.round(height * 0.72);
+  const innerInset = 14;
+  const accent = getLegibleParchmentInk(meta.accentHex ?? '#9A7228');
+
+  // 1. Warm cotton-rag archival paper sheet
+  ctx.fillStyle = '#F7F3E9';
+  ctx.fillRect(0, 0, width, height);
+
+  // Subtle archival outer deckle hairline
+  ctx.strokeStyle = 'rgba(154, 114, 40, 0.36)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 28, width - 56, height - 56);
+
+  // 2. Crisp ivory mat interior & double-bevel charcoal + antique-brass frame
+  ctx.fillStyle = '#FFFDF8';
+  ctx.fillRect(padX, padTop, frameW, frameH);
+
+  ctx.strokeStyle = '#1C1B19';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(padX, padTop, frameW, frameH);
+
+  ctx.strokeStyle = '#9A7228';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(padX + innerInset, padTop + innerInset, frameW - innerInset * 2, frameH - innerInset * 2);
+
+  // 3. Draw artwork centered inside the inner mat opening with aspect preservation
+  const artPad = innerInset + 18;
+  const boxX = padX + artPad;
+  const boxY = padTop + artPad;
+  const boxW = frameW - artPad * 2;
+  const boxH = frameH - artPad * 2;
+  const srcW = Number(artworkImg.naturalWidth || artworkImg.width || boxW);
+  const srcH = Number(artworkImg.naturalHeight || artworkImg.height || boxH);
+  const scale = srcW > 0 && srcH > 0 ? Math.min(boxW / srcW, boxH / srcH) : 1;
+  const drawW = Math.round(srcW * scale);
+  const drawH = Math.round(srcH * scale);
+  const drawX = boxX + Math.round((boxW - drawW) / 2);
+  const drawY = boxY + Math.round((boxH - drawH) / 2);
+  ctx.drawImage(artworkImg, drawX, drawY, drawW, drawH);
+
+  // 4. Engraved Fraunces titleplate & Royal Pocket Press colophon below the frame
+  const captionTop = padTop + frameH + 54;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+
+  // Decorative brass diamond rule
+  ctx.strokeStyle = '#9A7228';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(width / 2 - 170, captionTop - 22);
+  ctx.lineTo(width / 2 + 170, captionTop - 22);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1C1B19';
+  ctx.font = '700 40px "Fraunces Variable", "Fraunces", Georgia, serif';
+  ctx.fillText(meta.title.trim() || 'Hand-Colored Keepsake Plate', width / 2, captionTop + 26, frameW);
+
+  const volTag = meta.volumeBadge.trim().toUpperCase();
+  const pageTag = `P. ${String(meta.pageNumber).padStart(2, '0')}`;
+  ctx.fillStyle = accent;
+  ctx.font = '700 20px "IBM Plex Sans", system-ui, sans-serif';
+  ctx.fillText(
+    `THE GRAND MINIATURE  ·  ${volTag}  ·  ${pageTag}  ·  ROYAL POCKET PRESS`,
+    width / 2,
+    captionTop + 72,
+    frameW,
+  );
+}
+
+/**
+ * Client-side archival framed PNG composer (zero network calls!).
+ * Composites a hand-colored data URL onto a 1200×1560 #F7F3E9 cotton-rag exhibition sheet
+ * with engraved Fraunces titleplate and Royal Pocket Press colophon; gracefully returns the
+ * raw artworkDataUrl immediately if canvas/Image decoding is unavailable (e.g. jsdom/offline).
+ */
+export async function composeArchivalPrintPng(
+  params: ArchivalPrintMeta & { artworkDataUrl: string },
+): Promise<string> {
+  const { artworkDataUrl, title, volumeBadge, pageNumber, accentHex } = params;
+  const isJsdom = typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
+  if (
+    isJsdom ||
+    typeof document === 'undefined' ||
+    typeof Image === 'undefined' ||
+    !artworkDataUrl.startsWith('data:image/')
+  ) {
+    return artworkDataUrl;
+  }
+
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = ARCHIVAL_PRINT_WIDTH;
+    canvas.height = ARCHIVAL_PRINT_HEIGHT;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return artworkDataUrl;
+
+    const loadedImg = await new Promise<HTMLImageElement | null>((resolve) => {
+      const img = new Image();
+      let settled = false;
+      const timer = window.setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          resolve(null);
+        }
+      }, 2000);
+      img.onload = () => {
+        if (!settled) {
+          settled = true;
+          window.clearTimeout(timer);
+          resolve(img);
+        }
+      };
+      img.onerror = () => {
+        if (!settled) {
+          settled = true;
+          window.clearTimeout(timer);
+          resolve(null);
+        }
+      };
+      img.src = artworkDataUrl;
+    });
+
+    if (!loadedImg) return artworkDataUrl;
+    renderArchivalPrintToContext(ctx, loadedImg, canvas.width, canvas.height, {
+      title,
+      volumeBadge,
+      pageNumber,
+      accentHex,
+    });
+    const pngUrl = canvas.toDataURL('image/png');
+    return pngUrl.startsWith('data:image/png') ? pngUrl : artworkDataUrl;
+  } catch {
+    return artworkDataUrl;
+  }
+}
+
 /** Trigger an instant local browser download directly from an artworkDataUrl (zero network call!) */
 export function triggerLocalPrintDownload(dataUrl: string, filename: string): boolean {
   if (typeof document === 'undefined' || !dataUrl.startsWith('data:image/')) {
@@ -915,6 +1124,13 @@ export function formatAlmanacShortSubtitle(
   if (/pocket watch/i.test(raw)) return 'Pocket Watch';
   if (/archipelago/i.test(raw)) return 'Archipelago';
   if (/conservatory|gramophone/i.test(raw)) return 'Conservatory';
+  if (/dining car|midnight express/i.test(raw)) return 'Dining Car';
+  if (/botanical|observatory/i.test(raw)) return 'Botanical Dome';
+  if (/sunken|library/i.test(raw)) return 'Sunken Library';
+  if (/cloud|ballroom/i.test(raw)) return 'Cloud Ballroom';
+  if (/boulangerie|bakery/i.test(raw)) return 'Boulangerie';
+  if (/pagoda|cedar/i.test(raw)) return 'Cedar Pagoda';
+  if (/carnival|carousel/i.test(raw)) return 'Grand Carnival';
   return raw.replace(/^(Inside the|The)\s+/i, '').trim() || raw;
 }
 
@@ -1117,7 +1333,7 @@ function inspectStudioProgress(
 const ARCADE2_KEEPSAKE_META = {
   editionStamp: 'ARCADE EDITION · VOL. II',
   title: 'THE BRASS ARCADE II',
-  tagline: 'Nine classic logic & word presses—over 115 solver-proven boards.',
+  tagline: 'Nine classic logic & word presses—268 solver-proven boards.',
   teaserNote:
     'Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.',
   grandCompletePostscript:
@@ -1137,6 +1353,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   activeVolumeId,
   onSelectVolume,
   onOpenAlmanacVolume,
+  onOpenCustomFolio,
   vaultCracked = false,
   blenderToolUsed = false,
   sessionSolvedCount = 0,
@@ -1149,6 +1366,8 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   const [thumbFailed, setThumbFailed] = useState(false);
   const [failedShelfSlugs, setFailedShelfSlugs] = useState<Record<string, boolean>>({});
   const [savedPrintId, setSavedPrintId] = useState<string | null>(null);
+  const [printLiveStatus, setPrintLiveStatus] = useState('');
+  const [artworkFilter, setArtworkFilter] = useState<'all' | 'current'>('all');
   const savedPrintTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1159,18 +1378,57 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     };
   }, []);
 
-  const handleSavePrint = (puzzleId: string, shortTitle: string, artworkDataUrl: string) => {
-    const filename = buildPrintDownloadFilename(shortTitle, artworkDataUrl);
-    const ok = triggerLocalPrintDownload(artworkDataUrl, filename);
-    if (!ok) return;
-    onPlayFoley?.('pencil_tap', { pitchRate: 1.08 });
-    setSavedPrintId(puzzleId);
-    if (savedPrintTimerRef.current !== null) {
-      window.clearTimeout(savedPrintTimerRef.current);
+  const handleSavePrint = (
+    puzzleId: string,
+    shortTitle: string,
+    artworkDataUrl: string,
+    volumeBadge: string,
+    pageNumber: number,
+    accentHex?: string,
+  ) => {
+    const finalizeDownload = (exportDataUrl: string) => {
+      const filename = buildPrintDownloadFilename(shortTitle, exportDataUrl);
+      const ok = triggerLocalPrintDownload(exportDataUrl, filename);
+      if (!ok) return;
+      onPlayFoley?.('pencil_tap', { pitchRate: 1.08 });
+      setSavedPrintId(puzzleId);
+      setPrintLiveStatus(`Archival framed print saved for ${shortTitle}.`);
+      if (savedPrintTimerRef.current !== null) {
+        window.clearTimeout(savedPrintTimerRef.current);
+      }
+      savedPrintTimerRef.current = window.setTimeout(() => {
+        setSavedPrintId((prev) => (prev === puzzleId ? null : prev));
+      }, 2800);
+    };
+
+    // Fast synchronous fallback in jsdom/environments without Canvas 2D, and archival 1200x1560 PNG mat in live browsers
+    const isJsdom = typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
+    const canComposeCanvas =
+      !isJsdom &&
+      typeof document !== 'undefined' &&
+      typeof Image !== 'undefined' &&
+      (() => {
+        try {
+          return Boolean(document.createElement('canvas').getContext('2d'));
+        } catch {
+          return false;
+        }
+      })();
+
+    if (!canComposeCanvas) {
+      finalizeDownload(artworkDataUrl);
+      return;
     }
-    savedPrintTimerRef.current = window.setTimeout(() => {
-      setSavedPrintId((prev) => (prev === puzzleId ? null : prev));
-    }, 2800);
+
+    void composeArchivalPrintPng({
+      artworkDataUrl,
+      title: shortTitle,
+      volumeBadge,
+      pageNumber,
+      accentHex,
+    }).then((composedUrl) => {
+      finalizeDownload(composedUrl);
+    });
   };
   const chimeFiredRef = useRef(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -1583,8 +1841,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
         aria-modal="true"
         aria-label="Back-Cover Keepsake and Progress Folio"
         onClick={(e) => e.stopPropagation()}
+        onScroll={(e) => {
+          if (e.currentTarget.scrollTop !== 0) {
+            e.currentTarget.scrollTop = 0;
+          }
+        }}
       >
-        <header className="fb-keepsake-header">
+        <header className="fb-keepsake-header" data-testid="keepsake-header">
           <div>
             <h2 className="fb-keepsake-title">Back-Cover Keepsake</h2>
             <p className="fb-keepsake-sub fb-tabular">
@@ -1602,7 +1865,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           </button>
         </header>
 
-        <div className="fb-keepsake-scroll">
+        <div className="fb-keepsake-scroll" data-testid="keepsake-scroll">
           {/* Grand Master Solver Certificate & Gold-Vermilion Wax Seal (Unlocked at 100%) */}
           {isIssueComplete ? (
             <div
@@ -1757,7 +2020,12 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                     className="fb-btn fb-almanac-row"
                     data-almanac-volume={row.volumeId}
                     data-active={row.isActive ? 'true' : 'false'}
-                    style={{ '--almanac-accent': row.accentHex } as React.CSSProperties}
+                    style={
+                      {
+                        '--almanac-accent': row.accentHex,
+                        '--almanac-ink': getLegibleParchmentInk(row.accentHex),
+                      } as React.CSSProperties
+                    }
                     aria-label={`${row.shortBadge} ${row.shortSubtitle}: ${row.solvedCount} of ${row.totalPages} solved. ${row.isActive ? 'Open Gallery' : 'Switch to volume gallery'}`}
                     onClick={() => handleOpenAlmanacRow(row)}
                   >
@@ -2152,7 +2420,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
 
             <p className="fb-awards-subtitle">
               {awardsTab === 'omnibus'
-                ? 'Twenty brass folio seals across every volume in the anthology—Issue No. 03 Conservatory, Brass Arcade, and all 35 classics. Tap any seal to inspect unlock criteria.'
+                ? 'Twenty-four brass folio seals across 68 pages, 6 volumes, and all 35 puzzle genres—including Conservatory, Midnight Express, and Brass Arcade. Tap any seal to inspect unlock criteria.'
                 : `${activeAwardsCatalog.gallerySubtitle} Tap any seal to inspect unlock criteria.`}
             </p>
 
@@ -2234,12 +2502,21 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           </div>
 
           {/* Cross-Volume Hand-Colored Studio Keepsake Masterpiece Gallery (aggregates gm_artwork_* across ALL published volumes!) */}
-          {customArtworks.length > 0 && (
+          {customArtworks.length > 0 && (() => {
+            const visibleArtworks =
+              artworkFilter === 'current' && customArtworks.length >= 6
+                ? customArtworks.filter((a) => a.volumeId === currentVolId)
+                : customArtworks;
+            const currentIssuePlateCount = customArtworks.filter((a) => a.volumeId === currentVolId).length;
+            return (
             <div
               className="fb-keepsake-section"
               role="region"
               aria-label="Your Hand-Colored Keepsakes"
             >
+              <span className="fb-sr-only" role="status" aria-live="polite" aria-atomic="true">
+                {printLiveStatus}
+              </span>
               <div className="fb-vault-header">
                 <h3
                   className="fb-keepsake-section-heading"
@@ -2255,8 +2532,33 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   {customArtworks.length === 1 ? 'Framed Print' : 'Framed Prints'}
                 </span>
               </div>
-              <div className="fb-studio-masterpiece-gallery">
-                {customArtworks.map((item) => {
+              {customArtworks.length >= 6 && currentIssuePlateCount > 0 && (
+                <div className="fb-art-filter-bar" role="tablist" aria-label="Filter hand-colored prints">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={artworkFilter === 'all'}
+                    className="fb-btn fb-art-filter-tab fb-tabular"
+                    onClick={() => setArtworkFilter('all')}
+                  >
+                    All Prints ({customArtworks.length})
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={artworkFilter === 'current'}
+                    className="fb-btn fb-art-filter-tab fb-tabular"
+                    onClick={() => setArtworkFilter('current')}
+                  >
+                    This Issue ({currentIssuePlateCount})
+                  </button>
+                </div>
+              )}
+              <div
+                className="fb-studio-masterpiece-gallery"
+                data-plate-count={visibleArtworks.length}
+              >
+                {visibleArtworks.map((item) => {
                   const itemKey = `${item.volumeId}::${item.page.puzzleId}`;
                   const isSaved = savedPrintId === itemKey;
                   const pagePadded = String(item.page.pageNumber).padStart(2, '0');
@@ -2287,7 +2589,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                             className="fb-studio-masterpiece-vol fb-tabular"
                             style={
                               item.volumeAccentHex
-                                ? { color: item.volumeAccentHex }
+                                ? { color: getLegibleParchmentInk(item.volumeAccentHex) }
                                 : undefined
                             }
                           >
@@ -2311,6 +2613,9 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                               itemKey,
                               item.page.shortTitle,
                               item.artworkDataUrl,
+                              item.volumeBadge,
+                              item.page.pageNumber,
+                              item.volumeAccentHex,
                             )
                           }
                         >
@@ -2353,7 +2658,8 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 })}
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Studio Keepsake Plate Progress */}
           {studio && (
@@ -2632,7 +2938,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                       )}
                     </div>
                     <div className="fb-vol2-copy">
-                      <p className="fb-vol2-issue-tag fb-tabular" style={{ color: issue.accentHex }}>
+                      <p
+                        className="fb-vol2-issue-tag fb-tabular"
+                        style={{ color: getLegibleParchmentInk(issue.accentHex) }}
+                      >
                         {issue.editionStamp}
                         {pubVol ? ` · ${pubTally}` : ''}
                       </p>
@@ -2717,7 +3026,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                         )}
                       </div>
                       <div className="fb-vol2-copy">
-                        <p className="fb-vol2-issue-tag fb-tabular" style={{ color: accent }}>
+                        <p
+                          className="fb-vol2-issue-tag fb-tabular"
+                          style={{ color: getLegibleParchmentInk(accent) }}
+                        >
                           {(isExtraArcade2
                             ? ARCADE2_KEEPSAKE_META.editionStamp
                             : isExtraArcade
@@ -2779,6 +3091,19 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   {ISSUE_SHELF_COPY.customFolioShelfCard.tagline}{' '}
                   {ISSUE_SHELF_COPY.customFolioShelfCard.teaserNote}
                 </span>
+                {onOpenCustomFolio && (
+                  <button
+                    type="button"
+                    data-testid="keepsake-open-custom-folio-btn"
+                    className="fb-btn fb-shelf-open-vol-btn fb-tabular"
+                    onClick={() => {
+                      onPlayFoley?.('page_flip', { pitchRate: 1.02 });
+                      onOpenCustomFolio();
+                    }}
+                  >
+                    Open Custom Folio Picker →
+                  </button>
+                )}
               </div>
             </div>
           </div>

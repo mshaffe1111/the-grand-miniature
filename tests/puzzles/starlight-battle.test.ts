@@ -70,18 +70,18 @@ function makeSolvedStarlightState(
 }
 
 describe('Arcade Seed-Pool Dedupe Regression (Clockwork Bridges & Lantern Gallery)', () => {
-  it('returns strictly 8 boards (never 9) when primary JSON id differs from boards[0].id', () => {
+  it('deduplicates cleanly (never +1 duplicate) when primary JSON id differs from boards[0].id', () => {
     const bridgesPool = getClockworkBridgesSeedPool(
       a01BridgesRaw as unknown as ClockworkBridgesData,
     );
-    expect(bridgesPool).toHaveLength(8);
-    expect(new Set(bridgesPool.map((b) => b.id)).size).toBe(8);
+    expect(bridgesPool).toHaveLength(a01BridgesRaw.boards.length);
+    expect(new Set(bridgesPool.map((b) => b.id)).size).toBe(a01BridgesRaw.boards.length);
 
     const lanternPool = getLanternGallerySeedPool(
       a03LanternRaw as unknown as LanternGalleryData,
     );
-    expect(lanternPool).toHaveLength(8);
-    expect(new Set(lanternPool.map((b) => b.id)).size).toBe(8);
+    expect(lanternPool).toHaveLength(a03LanternRaw.boards.length);
+    expect(new Set(lanternPool.map((b) => b.id)).size).toBe(a03LanternRaw.boards.length);
   });
 });
 

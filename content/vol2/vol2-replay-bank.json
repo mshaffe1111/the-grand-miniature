@@ -754,10 +754,10 @@
       "id": "cr11-clocktower",
       "order": 11,
       "difficulty": "sharp",
-      "plaintext": "GOOD WATCHMAKERS NEVER RUSH A CHIME; EVERY TINY SPRING EARNS ITS MOMENT ON THE DIAL.",
-      "ciphertext": "CJJP ABQOFEBZNHL GNINH HKLF B OFDEN; NINHW QDGW LSHDGC NBHGL DQL EJENGQ JG QFN PDBY.",
-      "attribution": "Pocket-Watch Horology Guild, Issue No. 2",
-      "hint": "Spot the double-vowel opener and the lone single-letter word."
+      "plaintext": "GOOD NAVIGATORS NEVER RUSH A TIDE; EVERY STEADY COMPASS EARNS ITS TRUST ON THE REEF.",
+      "ciphertext": "VUUY QDXMVDGUFZ QTXTF FSZP D GMYT; TXTFR ZGTDYR OULWDZZ TDFQZ MGZ GFSZG UQ GPT FTTJ.",
+      "attribution": "Ship-in-a-Bottle Archipelago Almanac, Issue No. 2",
+      "hint": "Spot an opening double vowel plus one single-letter word."
     }
   ],
   "wordLadderReplayPuzzles": [
@@ -2495,9 +2495,18 @@
         "T": 9,
         "Y": 14
       },
-      "starterLetters": ["E", "S", "R"],
+      "starterLetters": [
+        "E",
+        "S",
+        "R"
+      ],
       "distinctLetterCount": 17,
-      "marqueeWords": ["SEAPORT", "SEABIRD", "CLOTHES", "FRIGHTS"],
+      "marqueeWords": [
+        "SEAPORT",
+        "SEABIRD",
+        "CLOTHES",
+        "FRIGHTS"
+      ],
       "completionStamp": "DECODED",
       "completionToast": "All seventeen seaport cipher numbers cracked—zero clues needed!",
       "verification": {
@@ -2546,9 +2555,18 @@
         "S": 13,
         "T": 8
       },
-      "starterLetters": ["O", "D", "S"],
+      "starterLetters": [
+        "O",
+        "D",
+        "S"
+      ],
       "distinctLetterCount": 14,
-      "marqueeWords": ["SAILORS", "PILOT", "COCOA", "MOCHA"],
+      "marqueeWords": [
+        "SAILORS",
+        "PILOT",
+        "COCOA",
+        "MOCHA"
+      ],
       "completionStamp": "DECODED",
       "completionToast": "Sailor's Logbook decoded spotless—fourteen letters locked in brass!",
       "verification": {

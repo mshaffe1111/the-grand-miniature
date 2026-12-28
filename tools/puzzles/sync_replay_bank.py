@@ -14,15 +14,19 @@ from pathlib import Path
 def main() -> int:
     bank = json.loads(Path("content/vol1/vol1-replay-bank.json").read_text(encoding="utf-8"))
 
-    # 1. Merge 25 verified replay Wordles into p05-wordle.json -> 30 total targets!
+    # 1. Prune any legacy Back-Cover Vault code words (WALTZ, CRUMB) & merge verified replay Wordles -> 30 clean targets!
+    vault_codes = {"CHIME", "CHART", "TEMPO", "RAILS", "PETAL", "FLARE", "WALTZ", "CRUMB", "CEDAR", "MIRTH"}
     p05_path = Path("public/puzzles/vol1/p05-wordle.json")
     p05 = json.loads(p05_path.read_text(encoding="utf-8"))
-    existing_w = {e["word"] for e in p05["entries"]}
+    pruned = [e for e in p05["entries"] if e["word"].upper() not in vault_codes]
+    removed_n = len(p05["entries"]) - len(pruned)
+    p05["entries"] = pruned
+    existing_w = {e["word"].upper() for e in p05["entries"]}
     allowed = set(p05["allowedGuesses"])
     added_w = 0
     for t in bank["wordleReplayTargets"]:
         w = t["word"].upper()
-        if w in existing_w:
+        if w in existing_w or w in vault_codes:
             continue
         assert w in allowed, f"Replay Wordle {w!r} missing from allowedGuesses!"
         defn = t["revealNote"]
@@ -31,7 +35,7 @@ def main() -> int:
         existing_w.add(w)
         added_w += 1
     p05_path.write_text(json.dumps(p05, indent=2) + "\n", encoding="utf-8")
-    print(f"[PASS] p05-wordle.json synced: +{added_w} -> {len(p05['entries'])} verified targets")
+    print(f"[PASS] p05-wordle.json synced: -{removed_n} vault codes, +{added_w} -> {len(p05['entries'])} verified non-vault targets")
 
     # 2. Merge 8 verified Vaudeville Hangman replay idioms into p07-hangman.json -> 11 total phrases!
     p07_path = Path("public/puzzles/vol1/p07-hangman.json")

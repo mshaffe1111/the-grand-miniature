@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 5,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Cloud-Top Botanical Observatory",
+  "editorialContract": {
+    "voice": "NYT Mon-Wed x Professor Layton x New Yorker — sunlit sky-deck curiosity, brass-optics charm, crisp dry wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "hangmanRigQuips": {
+    "pageId": "v5-p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Six Cleats Fast",
+        "quip": "All six brass cleats snug—the weather-kite rides calm air."
+      },
+      {
+        "wrongCount": 1,
+        "label": "Cleat #1 Slips",
+        "quip": "First cleat popped! Just a brisk cirrus gust—stay sharp."
+      },
+      {
+        "wrongCount": 2,
+        "label": "Two Cleats Loose",
+        "quip": "Two cleats free! Grab the barometer before the deck tilts."
+      },
+      {
+        "wrongCount": 3,
+        "label": "Halfway Adrift",
+        "quip": "Three brass pins gone—drop a crisp vowel before we lift!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Cumulus Tug",
+        "quip": "Four cleats slipped! Silk kite tails snapping in the gale."
+      },
+      {
+        "wrongCount": 5,
+        "label": "Last Brass Cleat!",
+        "quip": "One lone cleat holding fast—weigh that next letter well!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "Up Into the Clouds!",
+        "quip": "WHOOSH! Kite drifted cloudward—reel in fresh and retry!"
+      }
+    ],
+    "win": "All silk lines secured! The observatory kite bows in triumph.",
+    "tumbleNoSpoiler": "That cloud-deck phrase drifted off—reset the rigging and retry!"
+  },
+  "whatsWrongPunchlines": {
+    "pageId": "v5-p02-whats-wrong",
+    "items": [
+      {
+        "id": "v5ww-welder-owl",
+        "shortLabel": "Goggled Night Owl",
+        "punchline": "Night owl donned welding goggles—bright meteor shower ahead!"
+      },
+      {
+        "id": "v5ww-ceiling-sundial",
+        "shortLabel": "Ceiling Sundial",
+        "punchline": "Upside-down ceiling sundial—strictly for southern skies?"
+      },
+      {
+        "id": "v5ww-french-horn",
+        "shortLabel": "French-Horn Optics",
+        "punchline": "Brass French horn on the tripod—playing music of the spheres."
+      },
+      {
+        "id": "v5ww-star-can",
+        "shortLabel": "Starlight Spout",
+        "punchline": "Watering orchids with stardust—rare high-altitude fertilizer."
+      },
+      {
+        "id": "v5ww-pinking-shears",
+        "shortLabel": "Zigzag Fern Trim",
+        "punchline": "Tailor's pinking shears giving every fern a scalloped edge!"
+      },
+      {
+        "id": "v5ww-leashed-cloud",
+        "shortLabel": "Leashed Cumulus",
+        "punchline": "Pet cumulus on a brass lead—walks nicely at six knots."
+      },
+      {
+        "id": "v5ww-baguette-compass",
+        "shortLabel": "Baguette Compass",
+        "punchline": "Drafting constellations with a crusty sourdough baguette!"
+      },
+      {
+        "id": "v5ww-gravy-boat",
+        "shortLabel": "Gravy-Boat Watering",
+        "punchline": "Silver gravy boat misting the begonias—fancy greenhouse!"
+      },
+      {
+        "id": "v5ww-billiard-cactus",
+        "shortLabel": "Billiard Cactus",
+        "punchline": "Potted cactus sprouting cue balls—bank shot off the glass!"
+      },
+      {
+        "id": "v5ww-jetpack-snail",
+        "shortLabel": "Jetpack Snail",
+        "punchline": "Brass-jetpack snail beating every cloud across the sill!"
+      }
+    ],
+    "halfwayToast": "Five glasshouse absurdities logged—five more hide in plain sight.",
+    "completeToast": "All ten observatory gags collared before the dome rotated!"
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v5-p12-spot-diff",
+    "items": [
+      {
+        "id": "v5sd-astrolabe-pointer",
+        "shortLabel": "Rotated Astrolabe",
+        "punchline": "Astrolabe pointer drifted ten degrees—check the meridian!"
+      },
+      {
+        "id": "v5sd-lantern-hook",
+        "shortLabel": "Extended Lantern Chain",
+        "punchline": "Extra brass chain link dropped the bench lamp lower."
+      },
+      {
+        "id": "v5sd-kite-bows",
+        "shortLabel": "Missing Kite Bow",
+        "punchline": "One silk ribbon bow vanished off the weather-kite tail."
+      },
+      {
+        "id": "v5sd-terrarium-bud",
+        "shortLabel": "Third Fiddlehead",
+        "punchline": "Surprise third fiddlehead unfurled inside the glass bell."
+      },
+      {
+        "id": "v5sd-watering-rose",
+        "shortLabel": "Bare Spout",
+        "punchline": "Someone unscrewed the copper rose off the watering spout!"
+      },
+      {
+        "id": "v5sd-shears-open",
+        "shortLabel": "Open Brass Shears",
+        "punchline": "Pruning shears sprung wide open between exposures."
+      },
+      {
+        "id": "v5sd-pot-bands",
+        "shortLabel": "Single Pot Rim",
+        "punchline": "Terracotta pot lost its second decorative brass band."
+      },
+      {
+        "id": "v5sd-moth-perch",
+        "shortLabel": "Hopped Moon-Moth",
+        "punchline": "Pale moon-moth hopped straight across the potting tray!"
+      }
+    ],
+    "halfwayToast": "Four cloud-deck bench shifts caught—halfway to clear skies.",
+    "completeToast": "All eight botanist bench changes spotted with telescope eyes!"
+  },
+  "connectionsWit": {
+    "pageId": "v5-p08-connections",
+    "oneAway": "Three stars aligned—just one sneaky tile orbits another set.",
+    "alreadyGuessed": "Already charted that quartet—plot a fresh four-tile angle.",
+    "lossNoSpoiler": "Lens fogged over! Reset the observatory tiles and try fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-v5-iris-optics",
+        "triggerTiles": ["IRIS", "HOUR", "LOOKING", "SPY"],
+        "taunt": "IRIS sounds optical, yet blooms strictly with Garden Flowers!"
+      },
+      {
+        "id": "rh-v5-myth-decoy",
+        "triggerTiles": ["JUPITER", "MARS", "VENUS", "IRIS"],
+        "taunt": "Clever myth trap! Swap IRIS for ringed SATURN up in orbit."
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Garden Flowers",
+        "line": "Fresh greenhouse bouquet—four classic blooms neatly pressed!"
+      },
+      {
+        "tier": 2,
+        "category": "Planets in Our Solar System",
+        "line": "Orbit locked clean—all four solar neighbors logged in brass!"
+      },
+      {
+        "tier": 3,
+        "category": "Types of Cloud",
+        "line": "Forecast spotless—every high and low cloud bank classified!"
+      },
+      {
+        "tier": 4,
+        "category": "___ GLASS",
+        "line": "Crystal-clear finish—you nailed all four ___ GLASS compounds!"
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v5-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Zenith Bullseye",
+        "line": "First-row sighting! Every brass lens in the dome applauds."
+      },
+      "2": {
+        "rankTitle": "Star-Chart Ace",
+        "line": "Two crisp lines—sharper focus than a polished refractor!"
+      },
+      "3": {
+        "rankTitle": "Clear Horizon",
+        "line": "Three clean rows—smooth sailing above the sunlit cloud bank."
+      },
+      "4": {
+        "rankTitle": "Steady Optics",
+        "line": "Four neat stamps—calibrated right to the arc-second!"
+      },
+      "5": {
+        "rankTitle": "Twilight Save",
+        "line": "Locked onto the answer on Row Five right before dusk."
+      },
+      "6": {
+        "rankTitle": "Final Starlight",
+        "line": "Caught it on the sixth row—just before the shutter closed!"
+      }
+    },
+    "loss": "That five-letter star slipped behind clouds—reset and retry!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v5-p10-murdle",
+    "caseTitle": "Case #09: The Missing Moon-Orchid Bulb",
+    "suspects": [
+      {
+        "id": "linnea",
+        "name": "Linnea Fern",
+        "alibiQuip": "My boots are spotless—glasshouse stairs ruin silk hems!",
+        "accusedWrong": "Pointing at the head botanist? Check your grid notes again!",
+        "accusedRight": "Impossible—I never laid a finger on that Moon-Orchid bulb!"
+      },
+      {
+        "id": "galileo",
+        "name": "Galileo Brass",
+        "alibiQuip": "Just grinding optics until sunrise—hardly a gardener!",
+        "accusedWrong": "Hold on—recheck your observatory log before pointing here!",
+        "accusedRight": "Fine! I borrowed the Moon-Orchid to test moonlight refraction!"
+      },
+      {
+        "id": "iris",
+        "name": "Iris Cloud",
+        "alibiQuip": "Measuring high gusts with silk kites—zero interest in soil!",
+        "accusedWrong": "Wrong suspect! Check every deduction line and retry fresh.",
+        "accusedRight": "No chance—my notebooks prove I stayed far from that bulb!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That alibi checks out—re-read the clues and accuse again!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v5-p04-nonogram",
+    "25": "Brass tripod legs anchored—keep stamping those crisp runs!",
+    "50": "Halfway inked! The long refractor tube is coming into focus.",
+    "75": "Three-quarters clear—just the objective lens hood left!",
+    "100": "Lens uncapped! Your Brass Refractor Telescope sweeps the sky!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v5-p09-rebus",
+    "byFrameId": {
+      "v5-rb01-walk-in-the-park": "Read the small action word nested right inside the green one!",
+      "v5-rb02-three-blind-mice": "Count the rodents—and spot which vital letter is missing!",
+      "v5-rb03-misunderstanding": "Notice the title word sitting directly beneath the prefix!",
+      "v5-rb04-forecast": "Count how many copies of that theater word appear in a row!",
+      "v5-rb05-big-fish-small-pond": "Compare the bold scale of the swimmer to its tiny container!"
+    },
+    "universalFallbackNudge": "Say the scale, missing letters, stacking, or count out loud!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Cloud-Deck 5×5 stamped—the dome shutter glides open cleanly!",
+    "classicComplete": "Starlit Bloom 7×7 inked cold—every crossing crystal clear.",
+    "wordSearchHalfway": "Four observatory tools logged—four more await on the bench.",
+    "wordSearchComplete": "All eight observatory finds cleared—ready for stargazing!",
+    "pivotHint": "Flipped Across and Down—let crisp crossings guide the lens."
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "CLEAR SKIES",
+    "headline": "OBSERVATORY LOGBOOK CLOSING ENTRY",
+    "epilogue": "As moon-orchids open beneath the spinning brass dome and every weather-kite floats calm above the clouds, your fifth folio earns its gilded sky-deck seal. Tuck Issue Five beside the clock, harbor, horn, and rails—your miniature world now reaches the stars!"
+  }
+}

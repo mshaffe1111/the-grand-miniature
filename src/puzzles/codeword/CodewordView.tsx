@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
@@ -9,6 +10,13 @@ import {
 } from '../../contracts';
 import { getCodewordWitLine } from '../shared/livingWorldWit';
 import { getVol2CodewordReplayPool } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyCodewordHint,
   assignCodewordLetter,
@@ -42,7 +50,18 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getVol2CodewordReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getVol2CodewordReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Codewords, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5bModule()?.getWave5Codewords(puzzle.subtitle) ?? null,
+    () => loadWave5bModule().then((m) => m.getWave5Codewords(puzzle.subtitle)),
+    `codeword-w5b:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Codewords.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Codewords.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Codewords]);
   const [replayIndex, setReplayIndex] = useState<number>(() => {
     const savedIdx = (savedState as (CodewordState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
     return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
@@ -52,6 +71,22 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   const [state, setState] = useState<CodewordState>(() =>
     hydrateCodewordState(activePuzzle, savedState),
   );
+  const deepCodewordHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCodewordHydratedRef.current) return;
+    const savedIdx = (savedState as (CodewordState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepCodewordHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      setReplayIndex(savedIdx);
+      replayIndexRef.current = savedIdx;
+      activePuzzleRef.current = targetBoard;
+      const next = hydrateCodewordState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isCodewordSolved(next, targetBoard);
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
   const [witToast, setWitToast] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
 
@@ -92,6 +127,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
     const puz = activePuzzleRef.current;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      computeCodewordProgressPercent(stateRef.current, puz) > 0 ||
       isCodewordSolved(stateRef.current, puz) ||
       solvedFiredRef.current ||
       replayIndexRef.current > 0;
@@ -123,9 +159,13 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeCodewordProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused:
+      lazyLoading &&
+      ((savedState as (CodewordState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
+        baseReplayPool.length,
   });
 
   const persistState = useCallback(
@@ -135,7 +175,10 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
       const envelope = { ...next, replayIndex: targetIdx } as CodewordState;
       stateRef.current = next;
       setState(next);
-      onStateChange(envelope, computeCodewordProgressPercent(next, targetBoard));
+      onStateChange(
+        stripTransientUndoForSave(envelope),
+        computeCodewordProgressPercent(next, targetBoard),
+      );
 
       if (isCodewordSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -419,8 +462,8 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
         height: '100%',
         padding: isLandscape ? '4px 4px' : isTight ? '2px 6px' : '8px 10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -449,8 +492,8 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
           width: 'fit-content',
           borderWidth: '2px',
           borderStyle: 'solid',
-          borderColor: PRINT_PALETTE.ink,
-          backgroundColor: PRINT_PALETTE.ink,
+          borderColor: PUZZLE_CSS_TOKENS.ink,
+          backgroundColor: PUZZLE_CSS_TOKENS.ink,
           gap: '1px',
           overflow: 'hidden',
         }}
@@ -492,7 +535,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                     ? '#DCE9F7'
                     : isLocked
                       ? '#EDF2F7'
-                      : PRINT_PALETTE.paper;
+                      : PUZZLE_CSS_TOKENS.paper;
 
             return (
               <button
@@ -536,7 +579,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                     lineHeight: isTight ? 0.92 : 1,
                     fontWeight: 700,
                     fontVariantNumeric: 'tabular-nums',
-                    color: isSiblingCode ? PRINT_PALETTE.cobalt : PRINT_PALETTE.graphite,
+                    color: isSiblingCode ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.graphite,
                     pointerEvents: 'none',
                   }}
                 >
@@ -554,7 +597,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                       ? PRINT_PALETTE.vermilion
                       : isLocked
                         ? PRINT_PALETTE.cobalt
-                        : PRINT_PALETTE.ink,
+                        : PUZZLE_CSS_TOKENS.ink,
                     pointerEvents: 'none',
                   }}
                 >
@@ -579,7 +622,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 paddingLeft: '6px',
                 borderLeftWidth: '2px',
                 borderLeftStyle: 'double',
-                borderLeftColor: PRINT_PALETTE.ink,
+                borderLeftColor: PUZZLE_CSS_TOKENS.ink,
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                 gap: '3px',
@@ -592,7 +635,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 paddingTop: isTight ? '3px' : '4px',
                 borderTopWidth: '2px',
                 borderTopStyle: 'double',
-                borderTopColor: PRINT_PALETTE.ink,
+                borderTopColor: PUZZLE_CSS_TOKENS.ink,
                 display: 'grid',
                 gridTemplateColumns: `repeat(${Math.min(9, Math.max(6, Math.ceil(presentCodes.length / 2)))}, minmax(0, 1fr))`,
                 gap: isTight ? '3px' : '4px',
@@ -630,7 +673,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                     ? PRINT_PALETTE.vermilion
                     : isSelected
                       ? PRINT_PALETTE.cobalt
-                      : PRINT_PALETTE.paperRule,
+                      : PUZZLE_CSS_TOKENS.paperRule,
                   backgroundColor: isSelected
                     ? '#DCE9F7'
                     : isConflict
@@ -649,7 +692,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                     fontSize: '12px',
                     fontWeight: 700,
                     fontVariantNumeric: 'tabular-nums',
-                    color: PRINT_PALETTE.graphite,
+                    color: PUZZLE_CSS_TOKENS.graphite,
                   }}
                 >
                   {code}
@@ -663,8 +706,8 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                       : isLocked
                         ? PRINT_PALETTE.cobalt
                         : letter
-                          ? PRINT_PALETTE.ink
-                          : PRINT_PALETTE.paperRule,
+                          ? PUZZLE_CSS_TOKENS.ink
+                          : PUZZLE_CSS_TOKENS.paperRule,
                   }}
                 >
                   {letter || '·'}
@@ -712,7 +755,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

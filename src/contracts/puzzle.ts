@@ -327,6 +327,8 @@ export interface WordleData {
 
 export interface WordSearchWord {
   word: string;
+  /** Optional inline handcrafted adult clue (used in Adult Clues mode on Vol. 4–10 & bonus boards) */
+  clue?: string;
   startRow: number;
   startCol: number;
   endRow: number;
@@ -394,7 +396,16 @@ export interface ConnectionsData {
 export interface RebusItem {
   id: string;
   /** Structured layout cue rendered typographically on print paper (zero AI text raster) */
-  layoutType: 'stack' | 'split' | 'inside' | 'crossed' | 'color-word' | 'repeat';
+  layoutType:
+    | 'stack'
+    | 'split'
+    | 'inside'
+    | 'crossed'
+    | 'color-word'
+    | 'repeat'
+    | 'upside-down'
+    | 'circular-ring'
+    | 'intersected-cross';
   primaryText: string;
   secondaryText?: string;
   accentHex?: string;

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -8,6 +9,13 @@ import {
 } from '../../contracts';
 import { getWordLadderSolvedLine, getWordLadderWitLine } from '../shared/livingWorldWit';
 import { getVol2WordLadderReplayPool } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   appendWordLadderChar,
   applyWordLadderHint,
@@ -40,7 +48,24 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getVol2WordLadderReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getVol2WordLadderReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Ladders, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () =>
+      getCachedWave5bModule()?.getWave5WordLadders(
+        baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords,
+      ) ?? null,
+    () =>
+      loadWave5bModule().then((m) =>
+        m.getWave5WordLadders(baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords),
+      ),
+    `ladder-w5b:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Ladders.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Ladders.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Ladders]);
   const [replayIndex, setReplayIndex] = useState<number>(() => {
     const savedIdx = (savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
     return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
@@ -50,6 +75,22 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   const [state, setState] = useState<WordLadderState>(() =>
     hydrateWordLadderState(activePuzzle, savedState),
   );
+  const deepLadderHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepLadderHydratedRef.current) return;
+    const savedIdx = (savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepLadderHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      setReplayIndex(savedIdx);
+      replayIndexRef.current = savedIdx;
+      activePuzzleRef.current = targetBoard;
+      const next = hydrateWordLadderState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isWordLadderSolved(next, targetBoard);
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
   const [shaking, setShaking] = useState(false);
   const [toastText, setToastText] = useState('');
 
@@ -115,10 +156,14 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () =>
       computeWordLadderProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused:
+      lazyLoading &&
+      ((savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
+        baseReplayPool.length,
   });
   const activeRung = !isSolvedNow ? editableRungs[activeIdx] ?? null : null;
 
@@ -129,7 +174,10 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
       const envelope = { ...next, replayIndex: targetIdx } as WordLadderState;
       stateRef.current = next;
       setState(next);
-      onStateChange(envelope, computeWordLadderProgressPercent(next, targetBoard));
+      onStateChange(
+        stripTransientUndoForSave(envelope),
+        computeWordLadderProgressPercent(next, targetBoard),
+      );
 
       if (isWordLadderSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -383,8 +431,8 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
         height: '100%',
         padding: isTight ? '4px 8px' : '8px 12px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -523,8 +571,8 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
                       : isLiveMutation
                         ? '#DCE9F7'
                         : isCurrent
-                          ? PRINT_PALETTE.paper
-                          : PRINT_PALETTE.paperWarm;
+                          ? PUZZLE_CSS_TOKENS.paper
+                          : PUZZLE_CSS_TOKENS.paperWarm;
 
                 return (
                   <div
@@ -545,13 +593,13 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
                             ? PRINT_PALETTE.cobalt
                             : isSolvedRung
                               ? PRINT_PALETTE.pressGreen
-                              : PRINT_PALETTE.paperRule,
+                              : PUZZLE_CSS_TOKENS.paperRule,
                       backgroundColor: bg,
                       color: isChangedTile || isGhostHint || isLiveMutation
                         ? PRINT_PALETTE.cobalt
                         : isSolvedRung
                           ? PRINT_PALETTE.pressGreen
-                          : PRINT_PALETTE.ink,
+                          : PUZZLE_CSS_TOKENS.ink,
                       opacity: isGhostHint ? 0.72 : 1,
                       display: 'flex',
                       alignItems: 'center',
@@ -621,7 +669,7 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
             borderLeftColor: 'transparent',
             borderRightColor: 'transparent',
             backgroundColor: '#EFE4CE',
-            color: PRINT_PALETTE.ink,
+            color: PUZZLE_CSS_TOKENS.ink,
             fontFamily: PRINT_TYPOGRAPHY.displayFamily,
             fontSize: '13px',
             fontWeight: 700,

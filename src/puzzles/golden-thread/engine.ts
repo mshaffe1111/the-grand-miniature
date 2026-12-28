@@ -69,6 +69,7 @@ export interface GoldenThreadState {
   redoStack: GoldenThreadSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface LockedTileInfo {
@@ -305,7 +306,9 @@ export function hydrateGoldenThreadState(
   saved: GoldenThreadState | null | undefined,
   replayIndex = 0,
 ): GoldenThreadState {
-  if (!saved) return createInitialGoldenThreadState(replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialGoldenThreadState(replayIndex), boardId: board.id };
+  }
   const validThemeSet = new Set(board.themeWords.map((w) => w.word.toUpperCase()));
   const spangramWord = board.spangram.word.toUpperCase();
 

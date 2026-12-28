@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -8,11 +9,17 @@ import {
   type PuzzlePageProps,
 } from '../../contracts';
 import {
+  getConnectionsBannerWit,
   getConnectionsTierCelebration,
   matchConnectionsRedHerringTaunt,
-  VOL1_LIVING_WORLD_WIT,
 } from '../shared/livingWorldWit';
 import { getConnectionsReplayPool } from '../shared/vol1ReplayBank';
+import {
+  getCachedWave5cModule,
+  isCampaignPuzzleId,
+  loadWave5cModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyConnectionsHint,
   computeConnectionsProgressPercent,
@@ -45,13 +52,39 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getConnectionsReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getConnectionsReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Connections, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5cModule()?.getWave5Connections() ?? null,
+    () => loadWave5cModule().then((m) => m.getWave5Connections()),
+    `conn-w5c:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Connections.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Connections.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Connections]);
+
   const [state, setState] = useState<ConnectionsState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateConnectionsState(replayPool[idx] ?? puzzle, savedState);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const deepConnHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepConnHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepConnHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateConnectionsState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [submitting, setSubmitting] = useState(false);
   const [shakingSelection, setShakingSelection] = useState(false);
@@ -127,6 +160,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
     getProgressPercent: () =>
       computeConnectionsProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
 
   const handlePlayNextBoard = useCallback(() => {
@@ -261,9 +295,8 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
       if (outcome.kind === 'duplicate') {
         onPlayFoley('ui_click');
         showToast(
-          puzzle.id.startsWith('p08-connections')
-            ? VOL1_LIVING_WORLD_WIT.connectionsWit.alreadyGuessed
-            : 'Already guessed! (No mistake counted)',
+          (replayIndex === 0 ? getConnectionsBannerWit(puzzle.id, 'alreadyGuessed') : null) ??
+            'Already guessed! (No mistake counted)',
           1800,
         );
         return;
@@ -315,9 +348,8 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
           showToast(redHerringTaunt, 2600);
         } else if (outcome.oneAway && !outcome.isNowLost) {
           showToast(
-            puzzle.id.startsWith('p08-connections')
-              ? VOL1_LIVING_WORLD_WIT.connectionsWit.oneAway
-              : 'One away…',
+            (replayIndex === 0 ? getConnectionsBannerWit(puzzle.id, 'oneAway') : null) ??
+              'One away…',
             2200,
           );
         } else if (outcome.isNowLost) {
@@ -368,8 +400,8 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
         height: '100%',
         padding: isTight ? '2px 6px' : '6px 10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -422,7 +454,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                 padding: '2px 12px',
                 borderRadius: '2px',
                 backgroundColor: '#F5EFE2',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 borderTopWidth: '1px',
                 borderLeftWidth: '1px',
                 borderRightWidth: '1px',
@@ -638,8 +670,8 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                           ? PRINT_PALETTE.cobalt
                           : isPinned
                             ? '#FBF4E2'
-                            : PRINT_PALETTE.paper,
-                    color: isSelected ? PRINT_PALETTE.inkOnAccent : PRINT_PALETTE.ink,
+                            : PUZZLE_CSS_TOKENS.paper,
+                    color: isSelected ? PRINT_PALETTE.inkOnAccent : PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                     fontSize: `${getTileFontPx(word)}px`,
                     fontWeight: 700,
@@ -725,7 +757,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
               gap: '8px',
               fontSize: '12.5px',
               fontWeight: 600,
-              color: PRINT_PALETTE.graphite,
+              color: PUZZLE_CSS_TOKENS.graphite,
             }}
           >
             <span>Mistakes left:</span>
@@ -786,10 +818,10 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                 padding: isTight ? '0 6px' : '0 10px',
                 borderWidth: '1.5px',
                 borderStyle: 'solid',
-                borderColor: PRINT_PALETTE.ink,
+                borderColor: PUZZLE_CSS_TOKENS.ink,
                 borderRadius: '4px',
-                backgroundColor: PRINT_PALETTE.paperWarm,
-                color: PRINT_PALETTE.ink,
+                backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: isTight ? '12.5px' : '13px',
                 fontWeight: 700,
@@ -866,12 +898,12 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                 borderWidth: '1.5px',
                 borderStyle: 'solid',
                 borderColor:
-                  state.selectedWords.length === 0 ? '#9E9382' : PRINT_PALETTE.ink,
+                  state.selectedWords.length === 0 ? '#9E9382' : PUZZLE_CSS_TOKENS.ink,
                 borderRadius: '4px',
                 backgroundColor:
-                  state.selectedWords.length === 0 ? '#F2ECE0' : PRINT_PALETTE.paper,
+                  state.selectedWords.length === 0 ? '#F2ECE0' : PUZZLE_CSS_TOKENS.paper,
                 color:
-                  state.selectedWords.length === 0 ? '#5B554A' : PRINT_PALETTE.ink,
+                  state.selectedWords.length === 0 ? '#5B554A' : PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: isTight ? '12.5px' : '13px',
                 fontWeight: 700,
@@ -996,7 +1028,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                   borderLeftColor: 'transparent',
                   borderRightColor: 'transparent',
                   backgroundColor: '#EFE4CE',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                   fontSize: '13px',
                   fontWeight: 700,

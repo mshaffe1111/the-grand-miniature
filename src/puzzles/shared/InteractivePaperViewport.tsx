@@ -373,6 +373,7 @@ export const InteractivePaperViewport = forwardRef<
     const onTransitionEnd = () => update();
     document.addEventListener('transitionend', onTransitionEnd);
     document.addEventListener('animationend', onTransitionEnd);
+    window.addEventListener('resize', update);
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver((entries) => {
@@ -390,10 +391,10 @@ export const InteractivePaperViewport = forwardRef<
         window.clearTimeout(settleTimer);
         document.removeEventListener('transitionend', onTransitionEnd);
         document.removeEventListener('animationend', onTransitionEnd);
+        window.removeEventListener('resize', update);
         ro.disconnect();
       };
     }
-    window.addEventListener('resize', update);
     return () => {
       window.clearTimeout(settleTimer);
       document.removeEventListener('transitionend', onTransitionEnd);
@@ -435,6 +436,10 @@ export const InteractivePaperViewport = forwardRef<
     (next: CameraState): CameraState => {
       const b = boxRef.current;
       const scale = clamp(next.scale, minZoom, maxZoom);
+      // [P0-VETO4-VOL04-P16-360-PLATE-OFFSET]: Hard-snap pan to (0, 0) whenever at/below base 1.0x!
+      if (scale <= minZoom + 0.001) {
+        return { scale: minZoom, tx: 0, ty: 0 };
+      }
       const scaledW = b.fitWidth * scale;
       const scaledH = b.fitHeight * scale;
 
@@ -484,11 +489,6 @@ export const InteractivePaperViewport = forwardRef<
     [clampCamera, maxZoom, minZoom],
   );
 
-  // Re-clamp camera on container resize (e.g. Portrait <-> Landscape rotation)
-  useEffect(() => {
-    commitCamera(cameraRef.current);
-  }, [box.width, box.height, fitWidth, fitHeight, commitCamera]);
-
   const stopAnim = useCallback(() => {
     if (animFrameRef.current !== null) {
       cancelAnimationFrame(animFrameRef.current);
@@ -496,6 +496,12 @@ export const InteractivePaperViewport = forwardRef<
     }
     animTargetScaleRef.current = null;
   }, []);
+
+  // Re-clamp camera on container resize (e.g. Portrait <-> Tight <-> Landscape rotation)
+  useEffect(() => {
+    stopAnim();
+    commitCamera(cameraRef.current);
+  }, [box.width, box.height, fitWidth, fitHeight, commitCamera, stopAnim]);
 
   const animateCameraTo = useCallback(
     (target: CameraState, durationMs = 240) => {

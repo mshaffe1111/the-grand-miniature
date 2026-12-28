@@ -47,6 +47,7 @@ export interface BrassFiligreeState {
   redoStack: FiligreeSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface FiligreeLoopComponent {
@@ -224,7 +225,9 @@ export function hydrateFiligreeState(
   saved: BrassFiligreeState | null | undefined,
   replayIndex = 0,
 ): BrassFiligreeState {
-  if (!saved) return createInitialFiligreeState(puzzle, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== puzzle.id)) {
+    return { ...createInitialFiligreeState(puzzle, replayIndex), boardId: puzzle.id };
+  }
   const edgesH = sanitizeEdgeGrid(saved.edgesH, puzzle.rows + 1, puzzle.cols);
   const edgesV = sanitizeEdgeGrid(saved.edgesV, puzzle.rows, puzzle.cols + 1);
   const tool: FiligreeTool = saved.tool === 'cross' ? 'cross' : 'line';

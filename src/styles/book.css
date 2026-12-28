@@ -200,6 +200,9 @@
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='desktop']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-art-frame,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='desktop']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-art-frame {
   padding-top: 138px;
   padding-bottom: 122px;
@@ -245,39 +248,57 @@
   }
 }
 
-/* Portrait-tight (360x660) with 5-volume 2-row 44px shelf: crisp daylight between masthead subtitle & cover art */
+/* Portrait-tight (360x660) with 5- or 6-volume 2-row 44px shelf: crisp daylight between masthead subtitle & cover art */
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-meta-row,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-meta-row {
   padding: calc(6px + var(--safe-top)) calc(14px + var(--safe-right)) 4px 14px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-masthead-wrap,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-masthead-wrap {
   padding: 3px calc(14px + var(--safe-right)) 6px 14px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-masthead,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-masthead {
   font-size: clamp(1.68rem, 7.1vw, 2.35rem);
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-masthead-wrap::before,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-masthead-wrap::before {
   margin: 0 auto 3px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-masthead-wrap::after,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-masthead-wrap::after {
   margin: 4px auto 0;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-art-frame,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-art-frame {
   align-items: flex-start;
   padding-top: 136px;
@@ -286,6 +307,9 @@
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
   .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
+  .fb-cover-art-img,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
   .fb-cover-art-img {
   width: auto;
   height: 100%;
@@ -584,14 +608,15 @@
   --card-border-width: 1.5px;
 }
 
+/* Sprint 5 Stage 5B: Fixed all 5 live High Contrast selectors (zero dead legacy names!) + WCAG-AAA --vol-ink override */
 .fb-root[data-high-contrast='true'] .fb-key-cap,
 .fb-root[data-high-contrast='true'] .fb-digit-key,
 .fb-root[data-high-contrast='true'] .fb-segmented-btn,
 .fb-root[data-high-contrast='true'] .fb-stamp-tool-btn,
-.fb-root[data-high-contrast='true'] .fb-action-btn,
-.fb-root[data-high-contrast='true'] .fb-folio-btn,
-.fb-root[data-high-contrast='true'] .fb-rail-btn,
-.fb-root[data-high-contrast='true'] .fb-prefs-seg-btn,
+.fb-root[data-high-contrast='true'] .fb-folio-action-btn,
+.fb-root[data-high-contrast='true'] .fb-desk-ribbon-btn,
+.fb-root[data-high-contrast='true'] .fb-mood-tab,
+.fb-root[data-high-contrast='true'] .fb-custom-preset-btn,
 .fb-root[data-high-contrast='true'] .fb-hub-card,
 .fb-root[data-high-contrast='true'] .fb-shelf-nudge,
 .fb-root[data-high-contrast='true'] .fb-award-plaque,
@@ -599,8 +624,22 @@
   border-color: var(--ink);
 }
 
+.fb-root[data-high-contrast='true'] .fb-hub-card,
+.fb-root[data-high-contrast='true'] .fb-award-plaque,
+.fb-root[data-high-contrast='true'] .fb-vault-slot {
+  border-width: var(--card-border-width, 1.5px);
+}
+
 .fb-root[data-high-contrast='true'] .fb-vault-slot {
   color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tab[data-active='true'] {
+  color: var(--ink);
+  font-weight: 800;
+  background: var(--paper-warm);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--ink);
 }
 
 .fb-root[data-high-contrast='true'] .fb-almanac-row-badge {
@@ -612,10 +651,10 @@
   background: linear-gradient(to right, rgba(255, 253, 248, 0) 0%, var(--paper) 88%);
 }
 
-.fb-root[data-high-contrast='true'] .fb-prefs-seg-btn[aria-pressed='true'],
 .fb-root[data-high-contrast='true'] .fb-segmented-btn[aria-pressed='true'],
 .fb-root[data-high-contrast='true'] .fb-stamp-tool-btn[aria-pressed='true'],
-.fb-root[data-high-contrast='true'] .fb-hub-tab[aria-selected='true'] {
+.fb-root[data-high-contrast='true'] .fb-mood-tab[aria-selected='true'],
+.fb-root[data-high-contrast='true'] .fb-custom-preset-btn[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -1276,12 +1315,18 @@ body,
   gap: 3px 5px;
 }
 
-/* [P0][S4-GOLD-44PX-VOL-TABS]: Strict >=44px tap targets on ALL 5 volume switcher tabs across 360x660, 390x844 & Desktop Cover! */
+/* [P0][S4-GOLD-44PX-VOL-TABS] + Sprint 5 Stage 5A 6-Volume Symmetrical 3x2 Bookshelf Grid:
+   Strict >=44px tap targets on ALL 5- or 6-volume switcher tabs across 360x660, 390x844 & Desktop Cover! */
 .fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab {
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab {
   min-width: 0;
   min-height: 44px;
   padding: 2px 5px;
@@ -1294,22 +1339,29 @@ body,
 }
 
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab {
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab {
   min-height: 44px;
   padding: 2px 4px;
   gap: 4px;
 }
 
-/* Row 1: Vol. 01 | Vol. 02 | Vol. 03 (3 equal columns) */
+/* 5-vol Row 1 (3 equal cols) + 6-vol ALL 6 tabs (exact symmetrical 3x2 grid: Vol 01-03 / Vol 04-Arcade-Arcade II!) */
 .fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3),
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3),
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3),
 .fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3),
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) {
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3),
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab {
   flex: 1 1 calc(33.333% - 6px);
 }
 
-/* Row 2: Arcade | Arcade II (2 equal columns) */
+/* 5-vol Row 2: Arcade | Arcade II (2 equal columns) */
 .fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(n+4),
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(n+4),
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(n+4),
@@ -1322,7 +1374,12 @@ body,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
 .fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'] {
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'] {
   background: #FFFDF8;
   border-color: var(--vol-accent, var(--vermilion));
   border-bottom-width: 2.5px;
@@ -1331,16 +1388,24 @@ body,
 .fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb {
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb {
   width: 17px;
   height: 22px;
 }
 
-/* Stack Vol. 01..03 badge + tally vertically on 360px/390px Row 1 so 13/13 NEVER clips horizontally! */
+/* Stack badge + tally vertically on 3-col Portrait tabs (Row 1 of 5-vol; ALL 6 tabs of 6-vol) so ZERO glyphs clip at 360px! */
 .fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) .fb-volume-tab-copy,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) .fb-volume-tab-copy,
 .fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) .fb-volume-tab-copy,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) .fb-volume-tab-copy {
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab:nth-child(-n+3) .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab .fb-volume-tab-copy {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
@@ -1351,9 +1416,33 @@ body,
 .fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
 .fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
 .fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab {
+.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+/* Landscape (844x390) 6-volume single-row fit: crisp 44px height with zero horizontal overflow */
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-vol-count='6'],
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-vol-count='6'] {
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab {
+  padding: 2px 6px 2px 3px;
+  gap: 5px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb {
+  width: 17px;
+  height: 22px;
 }
 
 .fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher {
@@ -1398,7 +1487,7 @@ body,
 }
 
 .fb-volume-tab[data-active='true'] {
-  color: var(--vol-accent, var(--vermilion));
+  color: var(--vol-ink, var(--vol-accent, var(--vermilion)));
   border-bottom-color: var(--vol-accent, var(--vermilion));
 }
 
@@ -3304,6 +3393,73 @@ body,
   white-space: nowrap;
 }
 
+/* Pass 32 P2: Inline 1-tap Prev/Next Folio Arrows beside "Folio 1/4 ▾" on Mobile (strict >= 44x44px!) */
+.fb-folio-step-nav {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.fb-folio-center--compact {
+  flex: 0 1 auto;
+  padding: 0 4px;
+  gap: 3px;
+}
+
+.fb-folio-step-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+}
+
+.fb-folio-step-btn:hover:not(:disabled) {
+  color: var(--vermilion);
+}
+
+.fb-folio-step-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fb-landscape-folio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--paper-rule);
+  background: var(--paper-warm);
+}
+
+.fb-landscape-folio-pill {
+  min-height: 44px;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fb-landscape-folio-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .fb-folio-page-tag {
   color: var(--genre-primary);
   font-weight: 700;
@@ -4333,16 +4489,16 @@ body,
   color: var(--vermilion);
 }
 
-/* Non-Intrusive Compact Single-Row Admire Action Bar (<=46px on 390px/360px Portrait, ZERO artwork shrink!) */
+/* Non-Intrusive Compact Single-Row Admire Action Bar (<=54px on 390px/360px Portrait, >=6px bottom breathing room!) */
 .fb-admire-bar {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 2px 4px;
-  min-height: 44px;
-  max-height: 48px;
-  padding: 0 6px var(--safe-bottom);
+  min-height: 50px;
+  max-height: 56px;
+  padding: 0 6px max(6px, var(--safe-bottom));
   flex-shrink: 0;
   border-top: 1.5px solid var(--brass-hairline);
   background: rgba(247, 243, 233, 0.96);
@@ -5468,6 +5624,8 @@ body,
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
   min-width: 0;
   min-height: 0;
 }
@@ -5551,11 +5709,16 @@ body,
 
 .fb-keepsake-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px 10px;
+  min-height: 60px;
   border-bottom: 2px solid var(--ink);
+  background-color: var(--paper);
+  position: relative;
+  z-index: 8;
+  flex: 0 0 auto;
   flex-shrink: 0;
 }
 
@@ -5587,6 +5750,8 @@ body,
   text-decoration: underline;
   text-decoration-color: var(--paper-rule);
   text-underline-offset: 4px;
+  align-self: center;
+  flex: 0 0 auto;
   flex-shrink: 0;
 }
 
@@ -5596,11 +5761,14 @@ body,
 }
 
 .fb-keepsake-scroll {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
+  position: relative;
+  z-index: 1;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   padding: 12px 14px 48px;
   display: flex;
@@ -5746,10 +5914,67 @@ body,
 }
 
 /* Framed Hand-Colored Keepsake Masterpiece Gallery (Antique-brass double hairline, ZERO boxy clutter!) */
+.fb-art-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  border-bottom: 1px dotted var(--paper-rule);
+}
+
+.fb-art-filter-tab {
+  min-height: 44px;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--graphite);
+}
+
+.fb-art-filter-tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--brass-ink);
+}
+
 .fb-studio-masterpiece-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 12px;
+}
+
+/* Portrait 2-column matted salon grid when 2+ plates exist (cleanly frames 4-6+ Vols 1-4 plates!) */
+.fb-root[data-viewport-mode='portrait'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']),
+.fb-root[data-viewport-mode='portrait-tight'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) .fb-studio-masterpiece-frame,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) .fb-studio-masterpiece-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) .fb-studio-masterpiece-actions,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) .fb-studio-masterpiece-actions {
+  gap: 2px 6px;
+}
+
+/* Landscape (844x390): Horizontal snap-scroll salon rail for 2+ framed plates */
+.fb-root[data-viewport-mode='landscape'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-studio-masterpiece-gallery:not([data-plate-count='1']) .fb-studio-masterpiece-card {
+  flex: 0 0 228px;
+  scroll-snap-align: start;
 }
 
 .fb-studio-masterpiece-card {
@@ -6031,7 +6256,7 @@ body,
 .fb-almanac-row-badge {
   font-family: var(--font-display);
   font-weight: 800;
-  color: var(--almanac-accent, var(--ink));
+  color: var(--almanac-ink, var(--almanac-accent, var(--ink)));
   white-space: nowrap;
 }
 
@@ -6368,6 +6593,41 @@ body,
   font-size: var(--text-sm);
   line-height: 1.35;
   color: var(--graphite);
+}
+
+/* Stage 5C: Frameless Desktop-only <kbd> Shortcut Colophon inside HowToPlaySheet */
+.fb-howto-kbd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 16px 12px;
+  border-top: 1px dotted var(--paper-rule);
+  background: rgba(247, 243, 233, 0.72);
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+.fb-howto-kbd-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.fb-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--paper-rule);
+  border-bottom-width: 2px;
+  background: var(--paper-keycap);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 3px;
+  line-height: 1.2;
 }
 
 .fb-prefs-row {

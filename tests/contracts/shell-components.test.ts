@@ -2,6 +2,10 @@
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import vol3MurdleJson from '../../public/puzzles/vol3/v3-p07-murdle.json';
+import vol4ManifestJson from '../../public/puzzles/vol4/manifest.json';
+import vol4CrosswordJson from '../../public/puzzles/vol4/v4-p11-classic-crossword.json';
+import { FoleyEngine } from '../../src/audio/foleyEngine';
 import { MarginNote } from '../../src/components/MarginNote';
 import { PaperKeyboard } from '../../src/components/PaperKeyboard';
 import { PaperLogicPad } from '../../src/components/PaperLogicPad';
@@ -28,13 +32,16 @@ import {
   HOW_TO_PLAY_GUIDES,
   findMenuSubtitle,
   getHowToPlayGuide,
+  getVolumeFieldNotesCopy,
 } from '../../src/shell/howToPlayGuides';
 import { HowToPlaySheet } from '../../src/shell/HowToPlaySheet';
 import {
   KeepsakeDrawer,
   buildAlmanacProgressLedger,
   buildPrintDownloadFilename,
+  composeArchivalPrintPng,
   inspectCrossVolumeStudioArtworks,
+  renderArchivalPrintToContext,
 } from '../../src/shell/KeepsakeDrawer';
 import {
   ISSUE_SHELF_COPY,
@@ -46,9 +53,11 @@ import {
   ALL_COLLECTOR_STAMPS,
   EXPANDED_COLLECTOR_AWARDS_CATALOG,
   KEEPSAKE_AWARDS_CATALOG,
+  SPRINT5_COLLECTOR_STAMPS,
   evaluateAllCollectorAwards,
   evaluateExpandedCollectorAwards,
   evaluateKeepsakeAwards,
+  getLegibleParchmentInk,
 } from '../../src/shell/keepsakeAwards';
 import type { LibraryManifest } from '../../src/shell/libraryCatalog';
 import { PreferencesSheet } from '../../src/shell/PreferencesSheet';
@@ -66,6 +75,7 @@ import { resetUpdateCheckStateForTest } from '../../src/shell/updateCheck';
 import {
   ARCADE_LIVING_WIT,
   VOL1_MARGINALIA_AND_VAULT,
+  VOL2_MARGINALIA_AND_VAULT,
   VOL3_MARGINALIA_AND_VAULT,
   VOL4_MARGINALIA_AND_VAULT,
   VOL5_MARGINALIA_AND_VAULT,
@@ -87,6 +97,8 @@ import {
   getSprint4PrestageGuide,
   isSprint4PrestageKind,
 } from '../../src/shell/sprint4GuidesPrestage';
+import { getMurdleReplayPool } from '../../src/puzzles/shared/vol1ReplayBank';
+import type { MurdleData } from '../../src/contracts/puzzle';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -1698,19 +1710,22 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(lockedSlip?.textContent).toContain('6 / 12');
     expect(lockedSlip?.querySelector('.fb-award-detail-quip')).toBeNull();
 
-    // Collector's Shelf from issue-shelf-copy.json (Issues 02 & 03 + Custom Folio Press) mounts with zero dead buttons!
+    // Collector's Shelf from issue-shelf-copy.json (Issues 02, 03 & 04 + Custom Folio Press) mounts with zero dead buttons!
     const issue2 = getIssueShelfEntry(2)!;
     const issue3 = getIssueShelfEntry(3)!;
+    const issue4 = getIssueShelfEntry(4)!;
     const shelfTeasers = container.querySelectorAll('.fb-vol2-teaser');
-    expect(shelfTeasers.length).toBe(2);
+    expect(shelfTeasers.length).toBe(3);
     expect(container.textContent).toContain(ISSUE_SHELF_COPY.shelfTitle);
     expect(container.textContent).toContain(issue2.title);
     expect(container.textContent).toContain(issue3.title);
+    expect(container.textContent).toContain(issue4.title);
     expect(container.textContent).toContain(ISSUE_SHELF_COPY.customFolioShelfCard.title);
     expect(shelfTeasers[0]?.querySelectorAll('button').length).toBe(0);
     expect(shelfTeasers[0]?.querySelector('img')?.getAttribute('src')).toContain('vol2-cover.webp');
-    // Issue 03 now has its verified bundled Ultra-HD Gramophone Conservatory cover plate!
+    // Issue 03 & Issue 04 now have their verified bundled Ultra-HD cover plates!
     expect(shelfTeasers[1]?.querySelector('img')?.getAttribute('src')).toContain('vol3-cover.webp');
+    expect(shelfTeasers[2]?.querySelector('img')?.getAttribute('src')).toContain('vol4-cover.webp');
 
     // Full 12/12 Issue Complete renders Issue 01 grandCompletePostscript inside Master Solver Certificate!
     const allTwelveSolved: Record<string, SavedPuzzleEnvelope<unknown>> = {};
@@ -5713,15 +5728,15 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       })),
     });
 
-    // 1. Canonical 32-stamp catalog integrity (order 1..32, zero duplicate IDs)
+    // 1. Canonical 36-stamp catalog integrity (order 1..36, zero duplicate IDs)
     clearBookSave('arcade2');
     expect(KEEPSAKE_AWARDS_CATALOG.stamps.length).toBe(12);
-    expect(EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps.length).toBe(20);
-    expect(ALL_COLLECTOR_STAMPS.length).toBe(32);
+    expect(EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps.length).toBe(24);
+    expect(ALL_COLLECTOR_STAMPS.length).toBe(36);
     expect(ALL_COLLECTOR_STAMPS.map((s) => s.order)).toEqual(
-      Array.from({ length: 32 }, (_, idx) => idx + 1),
+      Array.from({ length: 36 }, (_, idx) => idx + 1),
     );
-    expect(new Set(ALL_COLLECTOR_STAMPS.map((s) => s.id)).size).toBe(32);
+    expect(new Set(ALL_COLLECTOR_STAMPS.map((s) => s.id)).size).toBe(36);
 
     // 2. Empty saves start 0/20 unlocked; guarded rules reject hinted Calcudoku & over-par Cross-Wordle!
     const vol1Man = mkVolManifest('vol1', 1, 'Inside the Brass Pocket Watch', [
@@ -5743,10 +5758,12 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     ]);
     const vol4Man = mkVolManifest('vol4', 4, 'The Midnight Express Dining Car', [
       { pageNumber: 1, puzzleId: 'v4-p01-mini-crossword', kind: 'mini-crossword', title: 'Departure' },
-      { pageNumber: 3, puzzleId: 'v4-p03-clockwork-bridges', kind: 'clockwork-bridges', title: 'Viaduct' },
-      { pageNumber: 4, puzzleId: 'v4-p04-nonogram', kind: 'nonogram', title: 'Locomotive' },
-      { pageNumber: 5, puzzleId: 'v4-p05-wordle', kind: 'wordle', title: 'Ticket' },
-      { pageNumber: 6, puzzleId: 'v4-p06-connections', kind: 'connections', title: 'Salon' },
+      { pageNumber: 3, puzzleId: 'v4-p03-dot-to-dot-locomotive', kind: 'dot-to-dot', title: 'Locomotive Studio' },
+      { pageNumber: 4, puzzleId: 'v4-p03-clockwork-bridges', kind: 'clockwork-bridges', title: 'Viaduct' },
+      { pageNumber: 5, puzzleId: 'v4-p04-nonogram', kind: 'nonogram', title: 'Locomotive' },
+      { pageNumber: 6, puzzleId: 'v4-p05-wordle', kind: 'wordle', title: 'Ticket' },
+      { pageNumber: 7, puzzleId: 'v4-p06-connections', kind: 'connections', title: 'Salon' },
+      { pageNumber: 16, puzzleId: 'v4-p15-spot-diff', kind: 'spot-the-difference', title: 'Dining Car Mirrors' },
     ]);
     const vol5Man = mkVolManifest('vol5', 5, 'The Cloud-Top Botanical Observatory', [
       { pageNumber: 1, puzzleId: 'v5-p01-mini-crossword', kind: 'mini-crossword', title: 'Starlight' },
@@ -5779,7 +5796,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       activePuzzles: {},
       loadedVolumeManifests,
     });
-    expect(baseline.length).toBe(20);
+    expect(baseline.length).toBe(24);
     expect(baseline.every((a) => !a.unlocked)).toBe(true);
 
     // Seed hinted Calcudoku (hintsUsed: 1), over-par Cross-Wordle (swapsUsed: 18, parSwaps: 15, swapsRemaining: 0), and 2/3 Jumble puns -> all 3 MUST stay locked!
@@ -5841,7 +5858,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     );
     savePuzzleEnvelope(mkEnvelope('a09-lantern-tents', 'lantern-tents' as PuzzleKind), 'arcade2');
     savePuzzleEnvelope(mkEnvelope('a10-skyscrapers', 'clockwork-skyscrapers' as PuzzleKind), 'arcade2');
-    for (const vid of ['vol1', 'vol2', 'vol3']) {
+    for (const vid of ['vol1', 'vol2', 'vol3', 'vol4']) {
       const s = loadBookSave(vid);
       s.vaultCracked = true;
       saveBookSave(s, vid);
@@ -5853,7 +5870,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       ...arcadeMan.pages.map((page) => ({ volumeId: 'arcade', volumeBadge: 'Arcade', page })),
     ];
 
-    const all32 = evaluateAllCollectorAwards(
+    const all36 = evaluateAllCollectorAwards(
       { pages: vol1Man.pages, puzzles: loadBookSave('vol1').puzzles, vaultCracked: true },
       {
         activeVolumeId: 'vol1',
@@ -5864,10 +5881,10 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         allVolumeEntries,
       },
     );
-    expect(all32.length).toBe(32);
-    const expanded20 = all32.slice(12);
-    expect(expanded20.every((a) => a.unlocked)).toBe(true);
-    expect(expanded20.every((a) => a.progressLabel === 'Earned')).toBe(true);
+    expect(all36.length).toBe(36);
+    const expanded24 = all36.slice(12);
+    expect(expanded24.every((a) => a.unlocked)).toBe(true);
+    expect(expanded24.every((a) => a.progressLabel === 'Earned')).toBe(true);
 
     // 3. KeepsakeDrawer 2-Tab Collector's Stamp Folio (Issue No. 01 default on vol1; Almanac & Arcade default on arcade)
     renderInto(
@@ -5889,17 +5906,17 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     const tabOmnibus = container.querySelector<HTMLButtonElement>('[data-testid="awards-tab-omnibus"]')!;
     expect(tabIssue1.getAttribute('aria-selected')).toBe('true');
     expect(tabOmnibus.getAttribute('aria-selected')).toBe('false');
-    expect(tabOmnibus.textContent).toContain('Almanac & Arcade (20/20)');
+    expect(tabOmnibus.textContent).toContain('Almanac & Arcade (24/24)');
     expect(container.querySelectorAll('.fb-award-plaque').length).toBe(12);
 
-    // Click Almanac & Arcade tab -> switches cleanly to award-13..32 (20 plaques!) & detail slip renders ribbonQuip
+    // Click Almanac & Arcade tab -> switches cleanly to award-13..36 (24 plaques!) & detail slip renders ribbonQuip
     act(() => {
       tabOmnibus.click();
     });
     expect(tabOmnibus.getAttribute('aria-selected')).toBe('true');
     expect(container.textContent).toContain('Grand Omnibus Collector Stamps');
-    expect(container.querySelector('[data-testid="awards-earned-count"]')?.textContent).toContain('20 / 20 Earned');
-    expect(container.querySelectorAll('.fb-award-plaque').length).toBe(20);
+    expect(container.querySelector('[data-testid="awards-earned-count"]')?.textContent).toContain('24 / 24 Earned');
+    expect(container.querySelectorAll('.fb-award-plaque').length).toBe(24);
     const grandOmnibusPlaque = container.querySelector<HTMLButtonElement>(
       '[data-award-id="award-24-grand-omnibus"]',
     )!;
@@ -6146,7 +6163,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
 
     // Round 13B [P1-MAJOR-VAULT-COPY]: Accurate anthology copy under Grand Omnibus Collector Stamps
     expect(container.querySelector('.fb-awards-subtitle')?.textContent).toContain(
-      'every volume in the anthology',
+      '68 pages, 6 volumes, and all 35 puzzle genres',
     );
     expect(container.querySelector('.fb-awards-subtitle')?.textContent).not.toContain(
       'all five issues',
@@ -7402,7 +7419,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       const arc2Spot = container.querySelector('.fb-hub-card[data-spotlight="true"]')!;
       expect(arc2Spot).not.toBeNull();
       expect(arc2Spot.querySelector('.fb-hub-card-arcade-callout')?.textContent?.trim()).toBe(
-        '✦ 116 Solver-Proven Boards · 9 Classics',
+        '✦ 268 Solver-Proven Boards · 9 Classics',
       );
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
@@ -7585,7 +7602,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       // 5. [P1-MAJOR-SPRINT4-VICTORY-COPY-AND-KEEPSAKE]: Arcade II bespoke 9-classic copy, 35 presses, all 5 volumes!
       expect(container.textContent).toContain('ARCADE EDITION · VOL. II');
       expect(container.textContent).toContain('Filigree, Golden Thread, Kakuro');
-      expect(container.textContent).toContain('thirty-five puzzle presses');
+      expect(container.textContent).toContain('68 pages across 6 volumes and all 35 classic puzzle genres');
       expect(
         ALL_COLLECTOR_STAMPS.find((s) => s.id === 'award-24-grand-omnibus')?.criteria,
       ).toBe('Complete all five Grand Miniature volumes');
@@ -8011,10 +8028,719 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         el.querySelector('[data-open-volume="arcade2"]'),
       );
       expect(arcade2ShelfCard?.textContent).toContain('ARCADE EDITION · VOL. II');
-      expect(arcade2ShelfCard?.textContent).toContain('Nine classic logic & word presses—over 115 solver-proven boards');
+      expect(arcade2ShelfCard?.textContent).toContain('Nine classic logic & word presses—268 solver-proven boards');
       expect(arcade2ShelfCard?.textContent).not.toContain('bridges, cages, lamps');
     } finally {
       consoleErrSpy.mockRestore();
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 5 Stage 5A/5B: Pass 34 Desktop Murdle Dossier sync, Pass 32 Custom Folio CTA, 6-vol shelf, Vol. 4 16p hookup, 36 ST-12 stamps, vault_unlock & WCAG ink split', () => {
+    window.localStorage.clear();
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      isMuted: () => false,
+      setMuted: vi.fn(),
+      getVolume: () => 0.85,
+      setVolume: vi.fn(),
+    };
+
+    try {
+      // 1. Pass 34 [P1-MAJOR-V3P07-DESKTOP-CASE02-SYNC]: Desktop 1280x800 Murdle syncs title, subtitle & Case Dossier on replayIndex change!
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+
+      const vol3MurdleRaw = vol3MurdleJson as unknown as MurdleData;
+      const murdlePool = getMurdleReplayPool(vol3MurdleRaw);
+      expect(murdlePool.length).toBeGreaterThanOrEqual(2);
+      const case0 = murdlePool[0]!;
+      const case1 = murdlePool[1]!;
+      expect(case1.title).not.toBe(case0.title);
+
+      const vol3MurdleMan: VolumeManifest = {
+        ...SAMPLE_MANIFEST,
+        volumeId: 'vol3',
+        issueNumber: 3,
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'The Brass Gramophone Conservatory',
+        pages: [
+          {
+            pageNumber: 7,
+            puzzleId: 'v3-p07-murdle',
+            kind: 'murdle',
+            title: case0.title,
+            shortTitle: 'Mini Murdle',
+            subtitle: case0.intro,
+            estimatedMinutes: 5,
+            difficulty: 'medium',
+            dataUrl: './v3-p07-murdle.json',
+          },
+        ],
+      };
+
+      const StubMurdleCaseSwitcher: React.FC<{
+        onStateChange: (data: unknown, progressPercent: number) => void;
+      }> = ({ onStateChange }) =>
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            'data-testid': 'stub-next-murdle-case',
+            onClick: () => onStateChange({ replayIndex: 1, status: 'playing' }, 0),
+          },
+          'Next Case',
+        );
+
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5-pass34-murdle-desktop',
+          manifest: vol3MurdleMan,
+          initialVolumeId: 'vol3',
+          preloadedPuzzles: { 'v3-p07-murdle': vol3MurdleRaw },
+          registry: { murdle: StubMurdleCaseSwitcher as never },
+          audioEngine: mockAudio,
+          initialView: 7,
+        }),
+      );
+
+      expect(container.querySelector('.fb-desktop-page-title')?.textContent).toBe(case0.title);
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toBe(case0.intro);
+      const dossierBefore = container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '';
+      expect(dossierBefore).toContain(case0.clues[0]!);
+
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="stub-next-murdle-case"]')!.click();
+      });
+
+      expect(container.querySelector('.fb-desktop-page-title')?.textContent).toBe(case1.title);
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toBe(case1.intro);
+      const dossierAfter = container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '';
+      expect(dossierAfter).toContain(case1.clues[0]!);
+      if (case1.caseNumber) {
+        expect(dossierAfter).toContain(case1.caseNumber);
+      }
+
+      // 2. Pass 32 P2 Keepsake Polish: Open Custom Folio Picker -> closes Keepsake & opens TocSheet with Pick drawer expanded!
+      const vol4ManifestOnDisk = vol4ManifestJson as unknown as VolumeManifest;
+      expect(vol4ManifestOnDisk.pages.length).toBe(16);
+
+      const vol1Short: VolumeManifest = {
+        ...SAMPLE_MANIFEST,
+        volumeId: 'vol1',
+        issueNumber: 1,
+        subtitle: 'Inside the Brass Pocket Watch',
+        pages: [
+          {
+            pageNumber: 1,
+            puzzleId: 'p01-mini-crossword',
+            kind: 'mini-crossword',
+            title: 'Tick-Tock Mini',
+            shortTitle: 'Mini',
+            subtitle: '5x5',
+            estimatedMinutes: 3,
+            difficulty: 'easy',
+            dataUrl: './p01-mini-crossword.json',
+          },
+        ],
+      };
+
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5-pass32-custom-folio-cta',
+          manifest: vol1Short,
+          initialVolumeId: 'vol1',
+          registry: {},
+          audioEngine: mockAudio,
+          initialView: 'cover',
+        }),
+      );
+      const keepsakeCoverBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Keepsake'),
+      )!;
+      act(() => {
+        keepsakeCoverBtn.click();
+      });
+      const openCustomFolioBtn = container.querySelector<HTMLButtonElement>(
+        '[data-testid="keepsake-open-custom-folio-btn"]',
+      );
+      expect(openCustomFolioBtn).not.toBeNull();
+      expect(openCustomFolioBtn?.textContent).toContain('Open Custom Folio Picker');
+      act(() => {
+        openCustomFolioBtn!.click();
+      });
+      // Keepsake closes and TocSheet opens with Custom Folio Pick drawer active immediately!
+      expect(container.querySelector('[data-testid="keepsake-open-custom-folio-btn"]')).toBeNull();
+      expect(container.querySelector('.fb-toc')?.getAttribute('data-custom-open')).toBe('true');
+
+      // 3. Stage 5A Vol. 4 16-page Shell Integration + Vol. 2 13-page Marginalia Sync + GoldenEscapementStamp chord safety
+      expect(getVerifiedShelfCoverUrl('vol4-cover-express')).toBe('./assets/art/vol4-cover.webp');
+      expect(getVerifiedShelfCoverUrl('vol4-cover-midnight-express')).toBe('./assets/art/vol4-cover.webp');
+      const issue4Shelf = getIssueShelfEntry(4);
+      expect(issue4Shelf?.pageCount).toBe(16);
+      expect(issue4Shelf?.accentHex).toBe('#1D4E89');
+      expect(issue4Shelf?.availability).toBe('sprint5-live');
+      expect(ISSUE_SHELF_COPY.customFolioShelfCard.tagline).toBe(
+        'Mix and match 68 pages across 6 volumes and all 35 classic puzzle genres.',
+      );
+
+      // Every single live page in public/puzzles/vol4/manifest.json resolves a bespoke marginalia entry!
+      for (const page of vol4ManifestOnDisk.pages) {
+        const marg = findPageMarginalia(page.puzzleId, page.pageNumber, page.kind, 'vol4');
+        expect(marg).not.toBeNull();
+        expect(marg!.reaction.length).toBeGreaterThan(8);
+      }
+      const v4WhatsWrongMarg = findPageMarginalia('v4-p02-whats-wrong', 2, 'whats-wrong', 'vol4');
+      expect(v4WhatsWrongMarg?.stampLabel).toBe('7/7 CAUGHT');
+      expect(VOL4_MARGINALIA_AND_VAULT.backCoverMetaVault.collectorEpilogue.fullIssueHonors.requiredPages).toBe(16);
+      expect(VOL2_MARGINALIA_AND_VAULT.pageMarginalia.length).toBe(13);
+      expect(VOL2_MARGINALIA_AND_VAULT.backCoverMetaVault.collectorEpilogue.fullIssueHonors.requiredPages).toBe(13);
+
+      // GoldenEscapementStamp renders chord-safe short headers (TICKET on Vol. 4, NEEDLE on Vol. 3)
+      renderInto(
+        React.createElement(KeepsakeDrawer, {
+          manifest: vol4ManifestOnDisk,
+          puzzles: {},
+          bookmarks: {},
+          activeVolumeId: 'vol4',
+          vaultCracked: true,
+          onSelectPage: vi.fn(),
+          onClose: vi.fn(),
+        }),
+      );
+      const stampSvgVol4 = container.querySelector('.fb-escapement-stamp-svg');
+      expect(stampSvgVol4?.textContent).toContain('TICKET');
+      expect(stampSvgVol4?.textContent).not.toContain('EXPRESS TICKET');
+
+      // 4. 36 Collector Stamps (award-33..36) + ST-12 Zero-Spoiler Guard across ALL 36 stamps!
+      expect(SPRINT5_COLLECTOR_STAMPS.length).toBe(4);
+      expect(ALL_COLLECTOR_STAMPS.length).toBe(36);
+      const FORBIDDEN_VAULT_CODES = [
+        'CHIME',
+        'CHART',
+        'TEMPO',
+        'RAILS',
+        'PETAL',
+        'FLARE',
+        'WALTZ',
+        'CRUMB',
+        'CEDAR',
+        'MIRTH',
+      ];
+      for (const stamp of ALL_COLLECTOR_STAMPS) {
+        const combined = `${stamp.title} ${stamp.criteria} ${stamp.ribbonQuip}`.toUpperCase();
+        for (const secret of FORBIDDEN_VAULT_CODES) {
+          expect(new RegExp(`\\b${secret}\\b`).test(combined)).toBe(false);
+        }
+      }
+
+      // 5. Stage 5B Hygiene: vault_unlock hero cue + WCAG parchment ink split + 6-volume symmetrical 3x2 bookshelf
+      const onPlayFoley = vi.fn();
+      const vol4Seals = VOL4_MARGINALIA_AND_VAULT.backCoverMetaVault.brassSeals;
+      clearBookSave('vol4');
+      for (const seal of vol4Seals) {
+        const page = vol4ManifestOnDisk.pages.find((p) => p.puzzleId === seal.sourcePageId);
+        savePuzzleEnvelope(
+          {
+            stateVersion: 1,
+            puzzleId: seal.sourcePageId,
+            kind: page?.kind ?? 'mini-crossword',
+            solved: true,
+            solvedAtIso: '2026-12-28T06:00:00Z',
+            bookmarked: false,
+            progressPercent: 100,
+            elapsedMs: 10000,
+            hintsUsed: 0,
+            data: {},
+          },
+          'vol4',
+        );
+      }
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5-vault-unlock-foley',
+          manifest: vol4ManifestOnDisk,
+          initialVolumeId: 'vol4',
+          registry: {},
+          audioEngine: { ...mockAudio, play: onPlayFoley },
+          initialView: 'cover',
+        }),
+      );
+      act(() => {
+        Array.from(container.querySelectorAll('button'))
+          .find((b) => b.textContent?.includes('Keepsake'))!
+          .click();
+      });
+      // Tap R -> A -> I -> L -> S on Vol. 4's Back-Cover Meta-Vault! (stamp_slam at 0ms, vault_unlock at +180ms!)
+      vi.useFakeTimers();
+      try {
+        for (const letter of ['R', 'A', 'I', 'L', 'S']) {
+          const btn = container.querySelector<HTMLButtonElement>(`[data-seal-letter="${letter}"]`);
+          expect(btn).toBeTruthy();
+          act(() => {
+            btn!.click();
+          });
+        }
+        expect(onPlayFoley).toHaveBeenCalledWith('stamp_slam', undefined);
+        act(() => {
+          vi.advanceTimersByTime(220);
+        });
+        expect(onPlayFoley).toHaveBeenCalledWith('vault_unlock', expect.objectContaining({ volume: 0.95 }));
+      } finally {
+        vi.useRealTimers();
+      }
+
+      // FoleyEngine degrades gracefully when vault_unlock is absent from manifest (zero errors!)
+      const engine = new FoleyEngine();
+      expect(() => engine.play('vault_unlock', { volume: 0.95 })).not.toThrow();
+
+      // WCAG-AA Parchment Ink Split (Arcade #B87A1F -> #735318, Vol. 10 #B85A1A -> #9C4510)
+      expect(getLegibleParchmentInk('#B87A1F')).toBe('#735318');
+      expect(getLegibleParchmentInk('#B85A1A')).toBe('#9C4510');
+      expect(getLegibleParchmentInk('#1D4E89')).toBe('#1D4E89');
+
+      // 6-Volume Symmetrical 3x2 Bookshelf Switcher (Vol. 01..04 + Arcade + Arcade II)
+      const sixVolumes: LibraryManifest['volumes'] = [
+        { volumeId: 'vol1', issueNumber: 1, shortBadge: 'Vol. 01', title: 'Pocket Watch', subtitle: 'Pocket Watch', editionLabel: 'Vol. 1', manifestUrl: './puzzles/vol1/manifest.json', coverArtUrl: './assets/art/vol1-cover.webp', accentHex: '#2F5E4E', pageCount: 13, published: true },
+        { volumeId: 'vol2', issueNumber: 2, shortBadge: 'Vol. 02', title: 'Archipelago', subtitle: 'Archipelago', editionLabel: 'Vol. 2', manifestUrl: './puzzles/vol2/manifest.json', coverArtUrl: './assets/art/vol2-cover.webp', accentHex: '#1F5673', pageCount: 13, published: true },
+        { volumeId: 'vol3', issueNumber: 3, shortBadge: 'Vol. 03', title: 'Conservatory', subtitle: 'Conservatory', editionLabel: 'Vol. 3', manifestUrl: './puzzles/vol3/manifest.json', coverArtUrl: './assets/art/vol3-cover.webp', accentHex: '#653C78', pageCount: 12, published: true },
+        { volumeId: 'vol4', issueNumber: 4, shortBadge: 'Vol. 04', title: 'Midnight Express', subtitle: 'Midnight Express', editionLabel: 'Vol. 4', manifestUrl: './puzzles/vol4/manifest.json', coverArtUrl: './assets/art/vol4-cover.webp', accentHex: '#1D4E89', pageCount: 16, published: true },
+        { volumeId: 'arcade', issueNumber: 99, shortBadge: 'Arcade', title: 'Brass Arcade', subtitle: 'Brass Arcade', editionLabel: 'Bonus Volume', manifestUrl: './puzzles/arcade/manifest.json', coverArtUrl: './assets/art/vol1-cover.webp', accentHex: '#B87A1F', pageCount: 5, published: true },
+        { volumeId: 'arcade2', issueNumber: 100, shortBadge: 'Arcade II', title: 'Brass Arcade II', subtitle: 'Brass Arcade II', editionLabel: 'Bonus Volume II', manifestUrl: './puzzles/arcade2/manifest.json', coverArtUrl: './assets/art/vol1-cover.webp', accentHex: '#8E4A24', pageCount: 9, published: true },
+      ];
+      renderInto(
+        React.createElement(CoverView, {
+          manifest: vol4ManifestOnDisk,
+          solvedCount: 0,
+          resumePage: null,
+          publishedVolumes: sixVolumes,
+          loadedVolumeManifests: { vol4: vol4ManifestOnDisk },
+          activeVolumeId: 'vol4',
+          onSelectVolume: vi.fn(),
+          onOpenPrimary: vi.fn(),
+          onOpenToc: vi.fn(),
+          onOpenKeepsake: vi.fn(),
+          onOpenPreferences: vi.fn(),
+          muted: false,
+          onToggleMute: vi.fn(),
+        }),
+      );
+      const volNav = container.querySelector('.fb-cover-volume-switcher');
+      expect(volNav?.getAttribute('data-vol-count')).toBe('6');
+      expect(container.querySelectorAll('.fb-volume-tab').length).toBe(6);
+      const arcadeTab = container.querySelector<HTMLButtonElement>('[data-volume-id="arcade"]')!;
+      expect(arcadeTab.style.getPropertyValue('--vol-ink')).toBe('#735318');
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 5 Stage 5C: Mobile inline Mini-Book Prev/Next arrows, Archival Framed PNG print composer, Desktop shortcuts + kbd colophon + Escape focus restore, and 9-classic Showcase copy', async () => {
+    window.localStorage.clear();
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      isMuted: () => false,
+      setMuted: vi.fn(),
+      getVolume: () => 0.85,
+      setVolume: vi.fn(),
+    };
+
+    try {
+      // 1. "The New Presses Showcase" playlist celebrates ALL 9 Brass Arcade Vol. 2 classics!
+      const showcase = CURATED_PLAYLISTS.find((p) => p.id === 'playlist-new-presses-showcase');
+      expect(showcase).toBeDefined();
+      expect(showcase!.pageCount).toBe(9);
+      expect(showcase!.puzzleKinds.length).toBe(9);
+      expect(showcase!.tagline.toLowerCase()).not.toContain('four');
+      expect(showcase!.tagline).toContain('nine');
+
+      // 2. Archival Framed PNG composer (renderArchivalPrintToContext draws #F7F3E9 mat, double bevel, titleplate & colophon; composeArchivalPrintPng degrades gracefully in jsdom)
+      const drawnFills: string[] = [];
+      const drawnStrokes: string[] = [];
+      const drawnTexts: string[] = [];
+      const drawImageSpy = vi.fn();
+      const fakeCtx = {
+        set fillStyle(v: string) {
+          drawnFills.push(v);
+        },
+        set strokeStyle(v: string) {
+          drawnStrokes.push(v);
+        },
+        lineWidth: 1,
+        font: '',
+        textAlign: 'left',
+        textBaseline: 'alphabetic',
+        fillRect: vi.fn(),
+        strokeRect: vi.fn(),
+        beginPath: vi.fn(),
+        moveTo: vi.fn(),
+        lineTo: vi.fn(),
+        stroke: vi.fn(),
+        drawImage: drawImageSpy,
+        fillText: (text: string) => {
+          drawnTexts.push(text);
+        },
+      } as unknown as CanvasRenderingContext2D;
+
+      renderArchivalPrintToContext(
+        fakeCtx,
+        { naturalWidth: 1200, naturalHeight: 1600 } as unknown as HTMLImageElement,
+        1200,
+        1560,
+        {
+          title: 'The Art Deco Express Crest',
+          volumeBadge: 'Vol. 04',
+          pageNumber: 3,
+          accentHex: '#1D4E89',
+        },
+      );
+      expect(drawnFills).toContain('#F7F3E9');
+      expect(drawnStrokes).toContain('#1C1B19');
+      expect(drawnStrokes).toContain('#9A7228');
+      expect(drawImageSpy).toHaveBeenCalledTimes(1);
+      expect(drawnTexts.some((t) => t.includes('The Art Deco Express Crest'))).toBe(true);
+      expect(drawnTexts.some((t) => t.includes('THE GRAND MINIATURE') && t.includes('VOL. 04') && t.includes('P. 03') && t.includes('ROYAL POCKET PRESS'))).toBe(true);
+
+      const samplePng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+      const fallbackUrl = await composeArchivalPrintPng({
+        artworkDataUrl: samplePng,
+        title: 'Express Crest',
+        volumeBadge: 'Vol. 04',
+        pageNumber: 3,
+      });
+      expect(fallbackUrl.startsWith('data:image/png')).toBe(true);
+
+      // 3. Mobile Portrait (390x844) & Landscape (844x390) Inline Mini-Book Prev/Next arrows (1-tap flip without opening dropdown!)
+      const sixPageMan: VolumeManifest = {
+        ...SAMPLE_MANIFEST,
+        volumeId: 'vol1',
+        issueNumber: 1,
+        pages: [
+          { pageNumber: 1, puzzleId: 'p01-mini-crossword', kind: 'mini-crossword', title: 'Tick-Tock Mini', shortTitle: 'Tick-Tock Mini', subtitle: '5x5', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './p01-mini-crossword.json' },
+          { pageNumber: 2, puzzleId: 'p02-whats-wrong', kind: 'whats-wrong', title: 'Clockwork Study', shortTitle: 'Study', subtitle: 'Art', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './p02.json' },
+          { pageNumber: 3, puzzleId: 'p03-dot-to-dot', kind: 'dot-to-dot', title: 'Pocket Cat', shortTitle: 'Studio', subtitle: 'Art', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './p03.json' },
+          { pageNumber: 4, puzzleId: 'p04-nonogram', kind: 'nonogram', title: 'Gear Nonogram', shortTitle: 'Nonogram', subtitle: 'Logic', estimatedMinutes: 4, difficulty: 'medium', dataUrl: './p04.json' },
+          { pageNumber: 5, puzzleId: 'p05-wordle', kind: 'wordle', title: 'Watchmaker Wordle', shortTitle: 'Wordle Press', subtitle: '5-letter', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './p05-wordle.json' },
+          { pageNumber: 6, puzzleId: 'p06-word-search', kind: 'word-search', title: 'Gear Search', shortTitle: 'Word Search', subtitle: 'Search', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './p06.json' },
+        ],
+      };
+
+      const hintSpy = vi.fn();
+      const StubPage: React.FC<{
+        puzzle: { id: string };
+        onKeyboardSpecChange: (spec: { kind: 'qwerty' | 'none' }) => void;
+        onCapabilitiesChange: (caps: { canUndo: boolean; canRedo: boolean; canHint: boolean; canReset: boolean; isZoomed: boolean }) => void;
+        registerHandle: (h: { requestHint(): void; undo(): void; redo(): void; reset(): void; zoomReset(): void } | null) => void;
+      }> = ({ puzzle, onKeyboardSpecChange, onCapabilitiesChange, registerHandle }) => {
+        React.useEffect(() => {
+          onKeyboardSpecChange({ kind: 'qwerty' });
+          onCapabilitiesChange({ canUndo: false, canRedo: false, canHint: true, canReset: true, isZoomed: false });
+          registerHandle({ requestHint: hintSpy, undo: vi.fn(), redo: vi.fn(), reset: vi.fn(), zoomReset: vi.fn() });
+          return () => registerHandle(null);
+        }, [puzzle.id]);
+        return React.createElement('div', { 'data-testid': `stub-page-${puzzle.id}` }, puzzle.id);
+      };
+
+      // Seed active Ink & Wit Mood folio on vol1 so isInsideActiveFolio is true!
+      const baseSave = loadBookSave('vol1');
+      saveBookSave(
+        {
+          ...baseSave,
+          folioFilter: {
+            mode: 'ink-and-wit',
+            customTypes: [],
+            activePresetId: null,
+            scope: 'current-volume',
+          },
+        },
+        'vol1',
+      );
+
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 844 });
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5c-mobile-folio-arrows',
+          manifest: sixPageMan,
+          initialVolumeId: 'vol1',
+          preloadedPuzzles: { 'p01-mini-crossword': { id: 'p01-mini-crossword' }, 'p05-wordle': { id: 'p05-wordle' }, 'p06-word-search': { id: 'p06-word-search' } },
+          registry: { 'mini-crossword': StubPage as never, wordle: StubPage as never, 'word-search': StubPage as never },
+          audioEngine: mockAudio,
+          initialView: 1,
+        }),
+      );
+      const inlinePrev = container.querySelector<HTMLButtonElement>('[data-testid="folio-inline-prev-btn"]')!;
+      const inlineNext = container.querySelector<HTMLButtonElement>('[data-testid="folio-inline-next-btn"]')!;
+      expect(inlinePrev).not.toBeNull();
+      expect(inlineNext).not.toBeNull();
+      expect(inlinePrev.disabled).toBe(true);
+      expect(inlineNext.disabled).toBe(false);
+      act(() => {
+        inlineNext.click();
+      });
+      expect(container.querySelector('[data-testid="stub-page-p05-wordle"]')).not.toBeNull();
+      expect(container.querySelector<HTMLButtonElement>('[data-testid="folio-inline-prev-btn"]')!.disabled).toBe(false);
+
+      // Landscape 844x390 renders crisp 44px inline landscape folio bar!
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 844 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 390 });
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5c-landscape-folio-arrows',
+          manifest: sixPageMan,
+          initialVolumeId: 'vol1',
+          preloadedPuzzles: { 'p01-mini-crossword': { id: 'p01-mini-crossword' }, 'p05-wordle': { id: 'p05-wordle' }, 'p06-word-search': { id: 'p06-word-search' } },
+          registry: { 'mini-crossword': StubPage as never, wordle: StubPage as never, 'word-search': StubPage as never },
+          audioEngine: mockAudio,
+          initialView: 1,
+        }),
+      );
+      expect(container.querySelector('[data-testid="landscape-folio-prev-btn"]')).not.toBeNull();
+      const landNext = container.querySelector<HTMLButtonElement>('[data-testid="landscape-folio-next-btn"]')!;
+      act(() => {
+        landNext.click();
+      });
+      expect(container.querySelector('[data-testid="stub-page-p05-wordle"]')).not.toBeNull();
+
+      // 4. Desktop (1280x800) conflict-free shortcuts (? Guide toggle, Alt+ArrowRight/Left flip, Alt+H Hint, bare H ignored on QWERTY) + kbd colophon + Escape focus restore!
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's5c-desktop-shortcuts-focus',
+          manifest: sixPageMan,
+          initialVolumeId: 'vol1',
+          preloadedPuzzles: { 'p01-mini-crossword': { id: 'p01-mini-crossword' }, 'p05-wordle': { id: 'p05-wordle' }, 'p06-word-search': { id: 'p06-word-search' } },
+          registry: { 'mini-crossword': StubPage as never, wordle: StubPage as never, 'word-search': StubPage as never },
+          audioEngine: mockAudio,
+          initialView: 1,
+        }),
+      );
+
+      // Focus the Desktop `? Guide` button, open via click, check Desktop <kbd> colophon, then hit Escape -> focus MUST restore to `? Guide`!
+      const deskGuideBtn = container.querySelector<HTMLButtonElement>('.fb-desk-chrome button[aria-label="How to Play"]')!;
+      expect(deskGuideBtn).not.toBeNull();
+      act(() => {
+        deskGuideBtn.focus();
+        deskGuideBtn.click();
+      });
+      expect(container.querySelector('[data-testid="howto-desktop-kbd-bar"]')).not.toBeNull();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      });
+      expect(container.querySelector('[data-testid="howto-desktop-kbd-bar"]')).toBeNull();
+      expect(document.activeElement).toBe(deskGuideBtn);
+
+      // `?` key toggles HowToPlaySheet open & closed!
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '?', bubbles: true }));
+      });
+      expect(container.querySelector('[data-testid="howto-desktop-kbd-bar"]')).not.toBeNull();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '?', bubbles: true }));
+      });
+      expect(container.querySelector('[data-testid="howto-desktop-kbd-bar"]')).toBeNull();
+
+      // Bare `h` on QWERTY MUST NOT trigger Hint; `Alt+H` MUST trigger Hint!
+      hintSpy.mockClear();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'h', bubbles: true }));
+      });
+      expect(hintSpy).not.toHaveBeenCalled();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'h', altKey: true, bubbles: true }));
+      });
+      expect(hintSpy).toHaveBeenCalledTimes(1);
+
+      // `Alt+ArrowRight` flips forward to p05-wordle; `Alt+ArrowLeft` flips back to p01-mini-crossword!
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true }));
+      });
+      expect(container.querySelector('[data-testid="stub-page-p05-wordle"]')).not.toBeNull();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', altKey: true, bubbles: true }));
+      });
+      expect(container.querySelector('[data-testid="stub-page-p01-mini-crossword"]')).not.toBeNull();
+
+      // Portrait HowToPlaySheet hides Desktop <kbd> colophon cleanly!
+      renderInto(
+        React.createElement(HowToPlaySheet, {
+          puzzleKind: 'mini-crossword',
+          viewportMode: 'portrait',
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('[data-testid="howto-desktop-kbd-bar"]')).toBeNull();
+
+      // Sprint 5.1 [P2-POLISH-VOL4-FIELD-GUIDE]: Vol. 4 Field Guides display world-contextual titles & Conductor's Tip!
+      renderInto(
+        React.createElement(HowToPlaySheet, {
+          puzzleKind: 'clockwork-bridges',
+          viewportMode: 'portrait',
+          volumeId: 'vol4',
+          issueNumber: 4,
+          pageTitle: 'Viaduct Bridges',
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-keepsake-title')?.textContent).toBe('Viaduct Bridges');
+      expect(container.querySelector('.fb-howto-protip-label')?.textContent).toBe('Conductor\u2019s Tip');
+      expect(container.textContent).toContain('stone railway piers');
+      expect(container.textContent).not.toContain('Clockwork Bridges');
+      expect(container.textContent).not.toContain('Watchmaker\u2019s Tip');
+
+      renderInto(
+        React.createElement(HowToPlaySheet, {
+          puzzleKind: 'lantern-gallery',
+          viewportMode: 'portrait',
+          volumeId: 'vol4',
+          issueNumber: 4,
+          pageTitle: 'Berth Lanterns',
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-keepsake-title')?.textContent).toBe('Berth Lanterns');
+      expect(container.querySelector('.fb-howto-protip-label')?.textContent).toBe('Conductor\u2019s Tip');
+      expect(container.textContent).toContain('berth lamps');
+
+      // Exhaustive 16/16 Vol. 4 Field Guide sweep: EVERY Vol. 4 page shows Conductor's Tip & ZERO watchmaker/pocket-watch/workshop/trapdoor bleed!
+      const vol4ManSweep = vol4ManifestJson as unknown as VolumeManifest;
+      for (const page of vol4ManSweep.pages) {
+        renderInto(
+          React.createElement(HowToPlaySheet, {
+            puzzleKind: page.kind,
+            viewportMode: 'portrait',
+            volumeId: 'vol4',
+            issueNumber: 4,
+            pageTitle: page.shortTitle,
+            onClose: vi.fn(),
+          }),
+        );
+        expect(container.querySelector('.fb-howto-protip-label')?.textContent).toBe('Conductor\u2019s Tip');
+        const txt = (container.textContent ?? '').toLowerCase();
+        expect(txt).not.toContain('watchmaker');
+        expect(txt).not.toContain('pocket watch');
+        expect(txt).not.toContain('trapdoor bolts');
+        expect(txt).not.toContain('workshop punchline');
+      }
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 5.2 QA Round 41C polish: Keepsake non-collapsing flex header, Vol. 04 Conductor Field Notes, Desktop Alpine 7x7 Board 2/5 blurb sync, and 360px bottom breathing room', async () => {
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    try {
+      // 1. [P1-MAJOR-KEEPSAKE-STICKY-HEADER-CLIP] Keepsake non-collapsing flex header above independent scroll body + sheet scrollTop reset guard
+      const vol4Man = vol4ManifestJson as unknown as VolumeManifest;
+      renderInto(
+        React.createElement(KeepsakeDrawer, {
+          manifest: vol4Man,
+          puzzles: {},
+          bookmarks: {},
+          activeVolumeId: 'vol4',
+          onSelectPage: vi.fn(),
+          onClose: vi.fn(),
+        }),
+      );
+      const sheet = container.querySelector<HTMLElement>('.fb-keepsake-sheet')!;
+      const header = container.querySelector('[data-testid="keepsake-header"]')!;
+      const scroll = container.querySelector('[data-testid="keepsake-scroll"]')!;
+      expect(header.parentElement).toBe(sheet);
+      expect(scroll.parentElement).toBe(sheet);
+      expect(header.nextElementSibling).toBe(scroll);
+      expect(header.querySelector('.fb-sheet-close-btn')?.textContent?.trim()).toBe('Close');
+      act(() => {
+        sheet.scrollTop = 42;
+        sheet.dispatchEvent(new Event('scroll'));
+      });
+      expect(sheet.scrollTop).toBe(0);
+
+      // 2. [P1-MAJOR-VOL04-P16-FIELD-NOTES] World-authentic Field Notes across all 10 anthology worlds + live Vol. 04 p.16 Desktop DOM
+      expect(getVolumeFieldNotesCopy('vol1', 1).title).toBe('Watchmaker\u2019s Field Notes');
+      expect(getVolumeFieldNotesCopy('vol2', 2).title).toBe('Navigator\u2019s Field Notes');
+      expect(getVolumeFieldNotesCopy('vol3', 3).title).toBe('Maestro\u2019s Field Notes');
+      expect(getVolumeFieldNotesCopy('vol4', 4).title).toBe('Conductor\u2019s Field Notes');
+      expect(getVolumeFieldNotesCopy('vol4', 4).spotDiffEmpty).toContain('caboose inspection note');
+      expect(getVolumeFieldNotesCopy('vol5', 5).title).toBe('Botanist\u2019s Field Notes');
+
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+      const DummyView: React.FC = () => React.createElement('div', { 'data-testid': 'dummy-view' }, 'ok');
+      const mockAudio = {
+        unlock: vi.fn(),
+        play: vi.fn(),
+        setMuted: vi.fn(),
+        isMuted: () => false,
+        setMasterVolume: vi.fn(),
+        getMasterVolume: () => 0.8,
+        getMuted: () => false,
+        getVolume: () => 0.8,
+        dispose: vi.fn(),
+      } as never;
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's52-vol4-p16-field-notes',
+          manifest: vol4Man,
+          initialVolumeId: 'vol4',
+          preloadedPuzzles: {
+            'v4-p15-spot-diff': {
+              id: 'v4-p15-spot-diff',
+              targets: [{ id: 'd1', label: 'Brass Kettle', caption: 'Steaming away.' }],
+            },
+          },
+          registry: { 'spot-the-difference': DummyView as never },
+          audioEngine: mockAudio,
+          initialView: 16,
+        }),
+      );
+      expect(container.querySelector('.fb-field-ledger-title')?.textContent).toBe('Conductor\u2019s Field Notes');
+      expect(container.querySelector('.fb-field-ledger-empty')?.textContent).toContain('caboose inspection note');
+      expect(container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '').not.toContain('Watchmaker');
+      expect(container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '').not.toContain('horology');
+
+      // 4. [P1-MAJOR-VOL04-P12-BLURB-SYNC] Desktop p.12 Alpine 7x7 Board 1/5 -> Board 2/5 syncs heading & blurb dynamically!
+      let emitBoardState: ((data: unknown, progress: number) => void) | null = null;
+      const BoardSwitchStub: React.FC<{ onStateChange: (data: unknown, progress: number) => void }> = ({
+        onStateChange,
+      }) => {
+        emitBoardState = onStateChange;
+        return React.createElement('div', { 'data-testid': 'cw-board-stub' }, 'cw');
+      };
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's52-vol4-p12-blurb-sync',
+          manifest: vol4Man,
+          initialVolumeId: 'vol4',
+          preloadedPuzzles: {
+            'v4-p11-classic-crossword': vol4CrosswordJson,
+          },
+          registry: { 'classic-crossword': BoardSwitchStub as never },
+          audioEngine: mockAudio,
+          initialView: 12,
+        }),
+      );
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toContain('MARTENS and GRATERS');
+
+      // Advance to Board 2/5 (replayIndex: 1) and flush lazy Wave 5A chunk!
+      await act(async () => {
+        emitBoardState?.({ replayIndex: 1, entries: {} }, 0);
+        await new Promise((r) => setTimeout(r, 40));
+      });
+      const board2Subtitle = container.querySelector('.fb-desktop-subtitle')?.textContent ?? '';
+      expect(board2Subtitle).not.toContain('MARTENS and GRATERS');
+      expect(board2Subtitle.trim().length).toBeGreaterThan(15);
+    } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
     }

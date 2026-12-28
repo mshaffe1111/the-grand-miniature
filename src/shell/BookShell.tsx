@@ -19,16 +19,21 @@ import { PencilTray } from '../components/PencilTray';
 import type { AudioEngine, FoleyCueId, FoleyPlayOptions } from '../contracts/audio';
 import {
   resolveAssetUrl,
+  type ConnectionsData,
+  type MiniCrosswordData,
+  type MurdleData,
   type PuzzleCapabilities,
   type PuzzleEngineHandle,
   type PuzzleKind,
   type PuzzlePageProps,
   type PuzzleSolvedPayload,
+  type RebusData,
   type SavedPuzzleEnvelope,
   type ShellKeyboardSpec,
   type ViewportMode,
   type VolumeManifest,
   type VolumePageRef,
+  type WordSearchData,
 } from '../contracts/puzzle';
 import { CELEBRATION_TIMING } from '../contracts/tokens';
 import { DEFAULT_BOOK_THEME, type BookThemeId } from './bookThemes';
@@ -46,6 +51,7 @@ import {
   type FolioFilterPreference,
 } from './gameModeCatalog';
 import { getGenreTheme } from './genreTheme';
+import { getVolumeFieldNotesCopy } from './howToPlayGuides';
 import { HowToPlaySheet } from './HowToPlaySheet';
 import { KeepsakeDrawer, type MetaVaultSymbol } from './KeepsakeDrawer';
 import { markBlenderToolUsed } from './keepsakeAwards';
@@ -78,6 +84,19 @@ import {
 import { TocSheet } from './TocSheet';
 import { captureInitialBuildId } from './updateCheck';
 import { findPageMarginalia, getVolumeMarginaliaAndVault } from './vaultContent';
+import {
+  getConnectionsReplayPool,
+  getMiniCrosswordReplayPool,
+  getMurdleReplayPool,
+  getRebusReplayPool,
+  getWordSearchReplayPool,
+} from '../puzzles/shared/vol1ReplayBank';
+import {
+  getCachedWave5aModule,
+  isCampaignPuzzleId,
+  loadWave5aModule,
+  useLazyReplayExtras,
+} from '../puzzles/content/lazyReplayLoader';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type PuzzleComponent = React.ComponentType<PuzzlePageProps<any, any>>;
@@ -632,6 +651,7 @@ export const BookShell: React.FC<BookShellProps> = ({
   const sessionSolvedIdsRef = useRef<Set<string>>(new Set());
   const [sessionSolvedCount, setSessionSolvedCount] = useState(0);
   const [keepsakeOpen, setKeepsakeOpen] = useState(false);
+  const [openCustomFolioToken, setOpenCustomFolioToken] = useState(0);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [confirmResetArmed, setConfirmResetArmed] = useState(false);
@@ -679,6 +699,31 @@ export const BookShell: React.FC<BookShellProps> = ({
       null
     );
   }, [manifest, activePageNumber]);
+
+  // Pass 41C [P1-MAJOR-VOL04-P12-BLURB-SYNC]: Share MiniCrosswordView's lazy Wave 5A cache so Desktop right-rail
+  // title & blurb sync immediately on Board 2/5..5/5 of every Classic/Mini Crossword with +0 kB eager bundle cost!
+  const isActiveCampaignCrossword =
+    view === 'page' &&
+    activePage !== null &&
+    (activePage.kind === 'mini-crossword' || activePage.kind === 'classic-crossword') &&
+    isCampaignPuzzleId(activePage.puzzleId);
+  const { extras: activeWave5Crosswords } = useLazyReplayExtras<MiniCrosswordData>(
+    isActiveCampaignCrossword,
+    () => {
+      const m = getCachedWave5aModule();
+      if (!m || !activePage) return null;
+      return activePage.kind === 'classic-crossword'
+        ? m.getWave5ClassicCrosswords()
+        : m.getWave5MiniCrosswords();
+    },
+    () =>
+      loadWave5aModule().then((m) =>
+        activePage?.kind === 'classic-crossword'
+          ? m.getWave5ClassicCrosswords()
+          : m.getWave5MiniCrosswords(),
+      ),
+    `shell-cw-w5a:${activePage?.puzzleId ?? 'none'}:${activePage?.kind ?? 'none'}`,
+  );
 
   // Fetch active page JSON when needed (decoupled from puzzleCache state to avoid redundant effect re-runs)
   useEffect(() => {
@@ -1687,10 +1732,44 @@ export const BookShell: React.FC<BookShellProps> = ({
       ? (navEntries[pageIndex + 1] ?? null)
       : null;
 
-  // Global Escape handler across ALL views (Cover, TOC, Page) for open modal sheets
+  // Modal focus restoration: remember the exact opening trigger before React mounts the dialog,
+  // and restore keyboard focus cleanly when all modals close (via Escape, Close button, or backdrop).
+  const modalReturnFocusRef = useRef<HTMLElement | null>(null);
+  const wasAnyModalOpenRef = useRef(false);
+  const captureModalTriggerFocus = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const active = document.activeElement;
+    if (
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      !active.closest('[role="dialog"]')
+    ) {
+      modalReturnFocusRef.current = active;
+    }
+  }, []);
+
+  const anyModalOpen = howToPlayOpen || keepsakeOpen || prefsOpen || ribbonOpen;
+  useEffect(() => {
+    if (wasAnyModalOpenRef.current && !anyModalOpen) {
+      const target = modalReturnFocusRef.current;
+      modalReturnFocusRef.current = null;
+      if (target && target.isConnected) {
+        target.focus({ preventScroll: true });
+      }
+    }
+    wasAnyModalOpenRef.current = anyModalOpen;
+  }, [anyModalOpen]);
+
+  // Global Escape handler across ALL views (Cover, TOC, Page) for open modal sheets + `?` Guide toggle
   useEffect(() => {
     if (!howToPlayOpen && !keepsakeOpen && !prefsOpen && !ribbonOpen) return;
     const onEscape = (e: KeyboardEvent) => {
+      if (e.key === '?' && howToPlayOpen && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        handlePlayFoley('ui_click');
+        setHowToPlayOpen(false);
+        return;
+      }
       if (e.key !== 'Escape') return;
       e.preventDefault();
       if (howToPlayOpen) {
@@ -1705,9 +1784,9 @@ export const BookShell: React.FC<BookShellProps> = ({
     };
     window.addEventListener('keydown', onEscape);
     return () => window.removeEventListener('keydown', onEscape);
-  }, [howToPlayOpen, keepsakeOpen, prefsOpen, ribbonOpen]);
+  }, [howToPlayOpen, keepsakeOpen, prefsOpen, ribbonOpen, handlePlayFoley]);
 
-  // Global physical PC / hardware keyboard listener feeding KeyboardInputChannel
+  // Global physical PC / hardware keyboard listener feeding KeyboardInputChannel + conflict-free Desktop shortcuts
   useEffect(() => {
     if (view !== 'page') return;
 
@@ -1745,7 +1824,48 @@ export const BookShell: React.FC<BookShellProps> = ({
         return;
       }
 
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Conflict-free Alt+ArrowLeft / Alt+ArrowRight page flips + Alt+H Hint (never collides with typing or grid arrows!)
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (e.key === 'ArrowLeft' && prevEntry) {
+          e.preventDefault();
+          navigateToVolumePage(prevEntry.volumeId, prevEntry.page.pageNumber, 'backward');
+          return;
+        }
+        if (e.key === 'ArrowRight' && nextEntry) {
+          e.preventDefault();
+          navigateToVolumePage(nextEntry.volumeId, nextEntry.page.pageNumber, 'forward');
+          return;
+        }
+        if (lowerKey === 'h' && capabilities.canHint) {
+          e.preventDefault();
+          handleRequestHint();
+          return;
+        }
+        return;
+      }
+
+      if (e.ctrlKey || e.metaKey) return;
+
+      // Conflict-free `?` How-to-Play Field Guide toggle
+      if (e.key === '?') {
+        e.preventDefault();
+        captureModalTriggerFocus();
+        handlePlayFoley('hint_rustle');
+        setHowToPlayOpen(true);
+        return;
+      }
+
+      // Bare `H` Hint shortcut strictly on non-QWERTY pages (never steals typing in Wordle/Crossword/Hangman!)
+      if (
+        lowerKey === 'h' &&
+        !e.shiftKey &&
+        keyboardSpec.kind !== 'qwerty' &&
+        capabilities.canHint
+      ) {
+        e.preventDefault();
+        handleRequestHint();
+        return;
+      }
 
       // Page turn shortcuts
       if (e.key === '[' && prevEntry) {
@@ -1854,8 +1974,11 @@ export const BookShell: React.FC<BookShellProps> = ({
     keyboardChannel,
     capabilities.canUndo,
     capabilities.canRedo,
+    capabilities.canHint,
     handleUndo,
     handleRedo,
+    handleRequestHint,
+    captureModalTriggerFocus,
     handlePlayFoley,
     navigateToVolumePage,
   ]);
@@ -1911,7 +2034,7 @@ export const BookShell: React.FC<BookShellProps> = ({
   const handleVaultCracked = useCallback(() => {
     handlePlayFoley('stamp_slam');
     window.setTimeout(() => {
-      handlePlayFoley('success_chime', { volume: 0.9 });
+      handlePlayFoley('vault_unlock', { volume: 0.95 });
     }, 180);
     const volVault = manifest
       ? getVolumeMarginaliaAndVault(
@@ -1961,6 +2084,11 @@ export const BookShell: React.FC<BookShellProps> = ({
               handleSelectVolume(volId, 'toc');
             }
           }}
+          onOpenCustomFolio={() => {
+            setKeepsakeOpen(false);
+            setOpenCustomFolioToken((n) => n + 1);
+            navigateToToc(1.0);
+          }}
           vaultCracked={saveState.vaultCracked}
           blenderToolUsed={blenderToolUsed}
           sessionSolvedCount={sessionSolvedCount}
@@ -1982,6 +2110,9 @@ export const BookShell: React.FC<BookShellProps> = ({
         <HowToPlaySheet
           puzzleKind={activePage.kind}
           viewportMode={viewportMode}
+          volumeId={activeVolumeId}
+          issueNumber={manifest?.issueNumber}
+          pageTitle={activePage.shortTitle}
           onClose={() => {
             handlePlayFoley('ui_click');
             setHowToPlayOpen(false);
@@ -2054,10 +2185,12 @@ export const BookShell: React.FC<BookShellProps> = ({
           }}
           onOpenToc={() => navigateToToc(1.0)}
           onOpenKeepsake={() => {
+            captureModalTriggerFocus();
             handlePlayFoley('hint_rustle');
             setKeepsakeOpen(true);
           }}
           onOpenPreferences={() => {
+            captureModalTriggerFocus();
             handlePlayFoley('ui_click');
             setPrefsOpen(true);
           }}
@@ -2091,6 +2224,7 @@ export const BookShell: React.FC<BookShellProps> = ({
           activeVolumeId={activeVolumeId}
           onSelectVolume={(volId) => handleSelectVolume(volId, 'toc')}
           folioFilter={saveState.folioFilter}
+          openCustomPickerToken={openCustomFolioToken}
           folioFallbackNotice={folioFallbackNotice}
           onDismissFolioNotice={() => setFolioFallbackNotice(null)}
           onFolioFilterChange={handleFolioFilterChange}
@@ -2102,10 +2236,12 @@ export const BookShell: React.FC<BookShellProps> = ({
           }
           onBackToCover={navigateToCover}
           onOpenKeepsake={() => {
+            captureModalTriggerFocus();
             handlePlayFoley('hint_rustle');
             setKeepsakeOpen(true);
           }}
           onOpenPreferences={() => {
+            captureModalTriggerFocus();
             handlePlayFoley('ui_click');
             setPrefsOpen(true);
           }}
@@ -2153,6 +2289,100 @@ export const BookShell: React.FC<BookShellProps> = ({
     !Array.isArray(savedEnvelope.data)
       ? (savedEnvelope.data as Record<string, unknown>)
       : null;
+  // Pass 34 & 41C [P1-MAJOR-V3P07-DESKTOP-CASE02-SYNC / P1-MAJOR-VOL04-P12-BLURB-SYNC]:
+  // Sync Desktop top heading, intro blurb & right-rail Case Dossier dynamically whenever replayIndex > 0
+  // across Murdle, Classic/Mini Crossword (incl. lazy Wave 5A boards!), Connections, Rebus, and Word Search!
+  const activeReplayIndex =
+    savedDataObj && typeof savedDataObj.replayIndex === 'number' && Number.isFinite(savedDataObj.replayIndex)
+      ? Math.max(0, Math.floor(savedDataObj.replayIndex))
+      : 0;
+  const activeMurdleCase: MurdleData | null = (() => {
+    if (
+      activePage.kind !== 'murdle' ||
+      !puzzleData ||
+      typeof puzzleData !== 'object' ||
+      Array.isArray(puzzleData)
+    ) {
+      return null;
+    }
+    const base = puzzleData as MurdleData;
+    const pool = getMurdleReplayPool(base);
+    const safeIdx = Math.min(activeReplayIndex, Math.max(0, pool.length - 1));
+    return pool[safeIdx] ?? base;
+  })();
+  const activeCrosswordReplayMeta: { title: string; subtitle: string } | null = (() => {
+    if (
+      (activePage.kind !== 'mini-crossword' && activePage.kind !== 'classic-crossword') ||
+      activeReplayIndex <= 0 ||
+      !puzzleData ||
+      typeof puzzleData !== 'object' ||
+      Array.isArray(puzzleData)
+    ) {
+      return null;
+    }
+    const base = puzzleData as MiniCrosswordData;
+    const basePool = getMiniCrosswordReplayPool(base);
+    const seen = new Set(basePool.map((b) => b.id));
+    const pool = [
+      ...basePool,
+      ...activeWave5Crosswords.filter((b) => !seen.has(b.id)),
+    ];
+    const fallbackNote =
+      activePage.kind === 'classic-crossword'
+        ? `Encore 7×7 crossword board #${activeReplayIndex + 1} from the Royal Pocket Press archive.`
+        : `Encore 5×5 mini crossword board #${activeReplayIndex + 1} from the Royal Pocket Press archive.`;
+    const activeBoard = activeReplayIndex < pool.length ? pool[activeReplayIndex] : null;
+    if (!activeBoard) {
+      return {
+        title: `${activePage.title} · Board ${activeReplayIndex + 1}`,
+        subtitle: fallbackNote,
+      };
+    }
+    return {
+      title: activeBoard.title || activePage.title,
+      subtitle: activeBoard.authorNote?.trim() || fallbackNote,
+    };
+  })();
+  const activeSecondaryReplayMeta: { title: string; subtitle: string } | null = (() => {
+    if (
+      activeReplayIndex <= 0 ||
+      !puzzleData ||
+      typeof puzzleData !== 'object' ||
+      Array.isArray(puzzleData)
+    ) {
+      return null;
+    }
+    if (activePage.kind === 'connections') {
+      const pool = getConnectionsReplayPool(puzzleData as ConnectionsData);
+      const board = pool[Math.min(activeReplayIndex, pool.length - 1)];
+      if (board && board !== puzzleData) {
+        return { title: board.title || activePage.title, subtitle: board.subtitle || activePage.subtitle };
+      }
+    } else if (activePage.kind === 'rebus') {
+      const pool = getRebusReplayPool(puzzleData as RebusData);
+      const board = pool[Math.min(activeReplayIndex, pool.length - 1)];
+      if (board && board !== puzzleData) {
+        return { title: board.title || activePage.title, subtitle: board.subtitle || activePage.subtitle };
+      }
+    } else if (activePage.kind === 'word-search') {
+      const pool = getWordSearchReplayPool(puzzleData as WordSearchData);
+      const board = pool[Math.min(activeReplayIndex, pool.length - 1)];
+      if (board && board !== puzzleData) {
+        return { title: board.title || activePage.title, subtitle: board.editorialIntro || activePage.subtitle };
+      }
+    }
+    return null;
+  })();
+  const activeDisplayTitle =
+    activeMurdleCase?.title ||
+    activeCrosswordReplayMeta?.title ||
+    activeSecondaryReplayMeta?.title ||
+    activePage.title;
+  const activeDisplaySubtitle =
+    activeMurdleCase?.intro ||
+    activeCrosswordReplayMeta?.subtitle ||
+    activeSecondaryReplayMeta?.subtitle ||
+    activePage.subtitle;
   const isPlayingBonusRound =
     isSolved &&
     Boolean(
@@ -2215,6 +2445,7 @@ export const BookShell: React.FC<BookShellProps> = ({
             <button
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
+              title="Previous Page ([ or Alt+←)"
               disabled={!prevEntry}
               onClick={() =>
                 prevEntry &&
@@ -2226,6 +2457,7 @@ export const BookShell: React.FC<BookShellProps> = ({
             <button
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
+              title="Next Page (] or Alt+→)"
               disabled={!nextEntry}
               onClick={() =>
                 nextEntry &&
@@ -2241,7 +2473,9 @@ export const BookShell: React.FC<BookShellProps> = ({
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
               aria-label="How to Play"
+              title="How to Play (?)"
               onClick={() => {
+                captureModalTriggerFocus();
                 handlePlayFoley('hint_rustle');
                 setHowToPlayOpen(true);
               }}
@@ -2251,6 +2485,7 @@ export const BookShell: React.FC<BookShellProps> = ({
             <button
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
+              title="Hint (Alt+H)"
               disabled={!capabilities.canHint}
               onClick={handleRequestHint}
             >
@@ -2262,6 +2497,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                   type="button"
                   className="fb-btn fb-desk-ribbon-btn"
                   aria-label="Undo"
+                  title="Undo (Ctrl+Z)"
                   disabled={!capabilities.canUndo}
                   onClick={handleUndo}
                 >
@@ -2271,6 +2507,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                   type="button"
                   className="fb-btn fb-desk-ribbon-btn"
                   aria-label="Redo"
+                  title="Redo (Ctrl+Y)"
                   disabled={!capabilities.canRedo}
                   onClick={handleRedo}
                 >
@@ -2282,6 +2519,7 @@ export const BookShell: React.FC<BookShellProps> = ({
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
               onClick={() => {
+                captureModalTriggerFocus();
                 handlePlayFoley('hint_rustle');
                 setKeepsakeOpen(true);
               }}
@@ -2292,6 +2530,7 @@ export const BookShell: React.FC<BookShellProps> = ({
               type="button"
               className="fb-btn fb-desk-ribbon-btn"
               onClick={() => {
+                captureModalTriggerFocus();
                 handlePlayFoley('ui_click');
                 setPrefsOpen(true);
               }}
@@ -2320,7 +2559,7 @@ export const BookShell: React.FC<BookShellProps> = ({
           }
           data-flip={flipDirection ?? undefined}
           data-thud={pageThud ? 'true' : 'false'}
-          aria-label={`Page ${pageNumPadded}: ${activePage.title}`}
+          aria-label={`Page ${pageNumPadded}: ${activeDisplayTitle}`}
         >
           {flipDirection && <div className="fb-flip-cast-shadow" aria-hidden="true" />}
 
@@ -2342,31 +2581,82 @@ export const BookShell: React.FC<BookShellProps> = ({
               </svg>
             </button>
 
-            <button
-              type="button"
-              className="fb-btn fb-folio-center"
-              aria-expanded={ribbonOpen}
-              aria-label={
-                folioStatusText
-                  ? `${folioStatusText}, Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`
-                  : `Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`
-              }
-              onClick={() => {
-                handlePlayFoley('ui_click');
-                setConfirmResetArmed(false);
-                setRibbonOpen((open) => !open);
-              }}
-            >
-              <span className="fb-folio-page-tag fb-tabular">
-                {isInsideActiveFolio
-                  ? `Folio ${activeFolioIndex + 1}/${filteredFolioEntries.length} ·`
-                  : `p. ${pageNumPadded} ·`}
-              </span>
-              <span className="fb-folio-title">{activePage.shortTitle}</span>
-              <span aria-hidden="true" style={{ fontSize: 13, opacity: 0.72 }}>
-                ▾
-              </span>
-            </button>
+            {isInsideActiveFolio ? (
+              <div className="fb-folio-step-nav" role="group" aria-label="Active Mini-Book Navigation">
+                <button
+                  type="button"
+                  data-testid="folio-inline-prev-btn"
+                  className="fb-btn fb-folio-step-btn"
+                  aria-label={
+                    prevEntry
+                      ? `Previous folio page: ${prevEntry.page.shortTitle}`
+                      : 'First page in folio'
+                  }
+                  disabled={!prevEntry}
+                  onClick={() =>
+                    prevEntry &&
+                    navigateToVolumePage(prevEntry.volumeId, prevEntry.page.pageNumber, 'backward')
+                  }
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <button
+                  type="button"
+                  className="fb-btn fb-folio-center fb-folio-center--compact"
+                  aria-expanded={ribbonOpen}
+                  aria-label={`${folioStatusText}, Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`}
+                  onClick={() => {
+                    captureModalTriggerFocus();
+                    handlePlayFoley('ui_click');
+                    setConfirmResetArmed(false);
+                    setRibbonOpen((open) => !open);
+                  }}
+                >
+                  <span className="fb-folio-page-tag fb-tabular">
+                    Folio {activeFolioIndex + 1}/{filteredFolioEntries.length}
+                  </span>
+                  <span aria-hidden="true" style={{ fontSize: 13, opacity: 0.72 }}>
+                    ▾
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="folio-inline-next-btn"
+                  className="fb-btn fb-folio-step-btn"
+                  aria-label={
+                    nextEntry
+                      ? `Next folio page: ${nextEntry.page.shortTitle}`
+                      : 'Last page in folio'
+                  }
+                  disabled={!nextEntry}
+                  onClick={() =>
+                    nextEntry &&
+                    navigateToVolumePage(nextEntry.volumeId, nextEntry.page.pageNumber, 'forward')
+                  }
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="fb-btn fb-folio-center"
+                aria-expanded={ribbonOpen}
+                aria-label={`Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`}
+                onClick={() => {
+                  captureModalTriggerFocus();
+                  handlePlayFoley('ui_click');
+                  setConfirmResetArmed(false);
+                  setRibbonOpen((open) => !open);
+                }}
+              >
+                <span className="fb-folio-page-tag fb-tabular">p. {pageNumPadded} ·</span>
+                <span className="fb-folio-title">{activePage.shortTitle}</span>
+                <span aria-hidden="true" style={{ fontSize: 13, opacity: 0.72 }}>
+                  ▾
+                </span>
+              </button>
+            )}
 
             <div className="fb-folio-actions">
               <button
@@ -2374,6 +2664,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                 className="fb-btn fb-folio-icon-btn fb-howto-trigger"
                 aria-label="How to Play"
                 onClick={() => {
+                  captureModalTriggerFocus();
                   handlePlayFoley('hint_rustle');
                   setHowToPlayOpen(true);
                 }}
@@ -2461,6 +2752,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                   : `Page ${pageNumPadded}. Open page ribbon`
               }
               onClick={() => {
+                captureModalTriggerFocus();
                 handlePlayFoley('ui_click');
                 setConfirmResetArmed(false);
                 setRibbonOpen((open) => !open);
@@ -2479,6 +2771,7 @@ export const BookShell: React.FC<BookShellProps> = ({
               className="fb-btn fb-folio-icon-btn fb-howto-trigger"
               aria-label="How to Play"
               onClick={() => {
+                captureModalTriggerFocus();
                 handlePlayFoley('hint_rustle');
                 setHowToPlayOpen(true);
               }}
@@ -2565,6 +2858,66 @@ export const BookShell: React.FC<BookShellProps> = ({
           {/* Adaptive Body: Portrait Column (display:contents order 1/2/3) | Landscape Workbench | PC Spread */}
           <div className="fb-landscape-body">
             <section className="fb-stage-shell">
+              {viewportMode === 'landscape' && isInsideActiveFolio && (
+                <div
+                  className="fb-landscape-folio-bar"
+                  role="group"
+                  aria-label="Active Mini-Book Navigation"
+                >
+                  <button
+                    type="button"
+                    data-testid="landscape-folio-prev-btn"
+                    className="fb-btn fb-folio-step-btn"
+                    aria-label={
+                      prevEntry
+                        ? `Previous folio page: ${prevEntry.page.shortTitle}`
+                        : 'First page in folio'
+                    }
+                    disabled={!prevEntry}
+                    onClick={() =>
+                      prevEntry &&
+                      navigateToVolumePage(prevEntry.volumeId, prevEntry.page.pageNumber, 'backward')
+                    }
+                  >
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="fb-btn fb-landscape-folio-pill fb-tabular"
+                    aria-expanded={ribbonOpen}
+                    aria-label={`${folioStatusText}, ${activePage.shortTitle}. Open page ribbon`}
+                    onClick={() => {
+                      captureModalTriggerFocus();
+                      handlePlayFoley('ui_click');
+                      setConfirmResetArmed(false);
+                      setRibbonOpen((open) => !open);
+                    }}
+                  >
+                    <span className="fb-folio-page-tag">
+                      Folio {activeFolioIndex + 1}/{filteredFolioEntries.length}
+                    </span>
+                    <span className="fb-landscape-folio-title">· {activePage.shortTitle}</span>
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="landscape-folio-next-btn"
+                    className="fb-btn fb-folio-step-btn"
+                    aria-label={
+                      nextEntry
+                        ? `Next folio page: ${nextEntry.page.shortTitle}`
+                        : 'Last page in folio'
+                    }
+                    disabled={!nextEntry}
+                    onClick={() =>
+                      nextEntry &&
+                      navigateToVolumePage(nextEntry.volumeId, nextEntry.page.pageNumber, 'forward')
+                    }
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+              )}
               <div className="fb-desktop-page-header">
                 <div className="fb-desktop-title-group">
                   <span
@@ -2574,7 +2927,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                     <span>{activeGenre.badge}</span>
                   </span>
                   <span className="fb-toc-ornament" aria-hidden="true">◆</span>
-                  <h1 className="fb-desktop-page-title">{activePage.title}</h1>
+                  <h1 className="fb-desktop-page-title">{activeDisplayTitle}</h1>
                 </div>
                 <span className="fb-desktop-page-num fb-tabular">
                   {folioStatusText
@@ -2838,7 +3191,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                   </span>
                 </div>
                 <p className="fb-desktop-subtitle">
-                  {activePage.subtitle
+                  {activeDisplaySubtitle
                     .replace(/Pinch to zoom/g, 'Use +, −, or scroll to zoom')
                     .replace(/pinch to zoom/gi, 'use +, −, or scroll to zoom')
                     .replace(/Pinch-zoom/g, 'Use +, −, or scroll to zoom')
@@ -2858,6 +3211,7 @@ export const BookShell: React.FC<BookShellProps> = ({
                     type="button"
                     className="fb-btn fb-ribbon-tool-btn"
                     onClick={() => {
+                      captureModalTriggerFocus();
                       handlePlayFoley('hint_rustle');
                       setHowToPlayOpen(true);
                     }}
@@ -2993,8 +3347,16 @@ export const BookShell: React.FC<BookShellProps> = ({
                   )}
                   <span className="fb-kbd-hint">
                     <span className="fb-kbd-cap">[</span>
-                    <span className="fb-kbd-cap">]</span> Flip Page
+                    <span className="fb-kbd-cap">]</span> / <span className="fb-kbd-cap">Alt+←→</span> Flip Page
                   </span>
+                  <span className="fb-kbd-hint">
+                    <span className="fb-kbd-cap">?</span> Guide
+                  </span>
+                  {capabilities.canHint && (
+                    <span className="fb-kbd-hint">
+                      <span className="fb-kbd-cap">Alt+H</span> Hint
+                    </span>
+                  )}
                   {capabilities.canUndo && (
                     <span className="fb-kbd-hint">
                       <span className="fb-kbd-cap">Ctrl+Z</span> Undo
@@ -3045,13 +3407,17 @@ export const BookShell: React.FC<BookShellProps> = ({
                       .map((id) => foundLookup.get(id))
                       .filter((t): t is { id: string; label: string; caption: string } => Boolean(t));
 
+                    const fieldNotesCopy = getVolumeFieldNotesCopy(
+                      activeVolumeId,
+                      manifest?.issueNumber,
+                    );
                     return (
                       <section
                         className="fb-desktop-field-ledger"
                         aria-label="Discovered Field Notes"
                       >
                         <div className="fb-field-ledger-head">
-                          <span className="fb-field-ledger-title">Watchmaker&rsquo;s Field Notes</span>
+                          <span className="fb-field-ledger-title">{fieldNotesCopy.title}</span>
                           <span className="fb-field-ledger-count fb-tabular">
                             {discovered.length} / {targets.length}
                           </span>
@@ -3059,8 +3425,8 @@ export const BookShell: React.FC<BookShellProps> = ({
                         {discovered.length === 0 ? (
                           <p className="fb-field-ledger-empty">
                             {activePage.kind === 'spot-the-difference'
-                              ? 'Spot a difference between Plate A and Plate B to log the horology note here.'
-                              : 'Spot an absurdity on the plate to ink its punchline note here.'}
+                              ? fieldNotesCopy.spotDiffEmpty
+                              : fieldNotesCopy.whatsWrongEmpty}
                           </p>
                         ) : (
                           <ol className="fb-field-ledger-list">
@@ -3180,9 +3546,10 @@ export const BookShell: React.FC<BookShellProps> = ({
                     );
                   }
 
-                  // Murdle Case Dossier Clue Ledger
-                  const clues = Array.isArray(pObj.clues)
-                    ? (pObj.clues.filter((c): c is string => typeof c === 'string'))
+                  // Murdle Case Dossier Clue Ledger (Pass 34: synced live to activeMurdleCase on Case #02/#03+!)
+                  const murdleSource = (activeMurdleCase ?? pObj) as unknown as Record<string, unknown>;
+                  const clues = Array.isArray(murdleSource.clues)
+                    ? (murdleSource.clues.filter((c): c is string => typeof c === 'string'))
                     : [];
                   if (clues.length === 0) return null;
                   const crossedSet = new Set<number>(
@@ -3191,10 +3558,11 @@ export const BookShell: React.FC<BookShellProps> = ({
                       : [],
                   );
                   const caseNum =
-                    typeof pObj.caseNumber === 'string' && pObj.caseNumber
-                      ? ` · ${pObj.caseNumber}`
+                    typeof murdleSource.caseNumber === 'string' && murdleSource.caseNumber
+                      ? ` · ${murdleSource.caseNumber}`
                       : '';
-                  const epilogue = typeof pObj.epilogue === 'string' ? pObj.epilogue : '';
+                  const epilogue =
+                    typeof murdleSource.epilogue === 'string' ? murdleSource.epilogue : '';
 
                   return (
                     <section

@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 6,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Sunken Lighthouse Library",
+  "editorialContract": {
+    "voice": "NYT Mon-Wed x Jules Verne x New Yorker — salt-mist maritime bookishness, brass-Fresnel poise, dry wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "hangmanRigQuips": {
+    "pageId": "v6-p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Six Bolts Tight",
+        "quip": "All six bronze dive-bolts sealed—first folios bone-dry!"
+      },
+      {
+        "wrongCount": 1,
+        "label": "Bolt #1 Rattles",
+        "quip": "First bolt unlatched! Just a gentle harbor swell so far."
+      },
+      {
+        "wrongCount": 2,
+        "label": "Two Bolts Free",
+        "quip": "Two bronze bolts loose—hold that leather binding high!"
+      },
+      {
+        "wrongCount": 3,
+        "label": "Cable Creaking",
+        "quip": "Half the bolts popped—drop a steady vowel before we dip!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Rising Tide!",
+        "quip": "Four bolts gone! A curious angelfish is reading our margin."
+      },
+      {
+        "wrongCount": 5,
+        "label": "Final Dive-Bolt!",
+        "quip": "One lone bronze bolt left—steady nerves at twenty fathoms!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "Splash Into the Reef!",
+        "quip": "SPLASH! Basket bobbed dryly back up—reset and try fresh!"
+      }
+    ],
+    "win": "Winch locked tight! Every gilded folio rose clean and dry.",
+    "tumbleNoSpoiler": "That sunken phrase slipped the cable—reset the winch and retry!"
+  },
+  "whatsWrongPunchlines": {
+    "pageId": "v6-p02-whats-wrong",
+    "items": [
+      {
+        "id": "v6ww-snorkel-fish",
+        "shortLabel": "Snorkel Angelfish",
+        "punchline": "Angelfish wearing a snorkel—cautious swimmer, clearly!"
+      },
+      {
+        "id": "v6ww-waffle-fresnel",
+        "shortLabel": "Waffle Prism Lamp",
+        "punchline": "Belgian waffle swapped into the Fresnel lens—syrupy beam!"
+      },
+      {
+        "id": "v6ww-umbrella-crab",
+        "shortLabel": "Umbrella Hermit Crab",
+        "punchline": "Hermit crab hoisting a parasol thirty fathoms underwater."
+      },
+      {
+        "id": "v6ww-bookshelf-cheese",
+        "shortLabel": "Shelved Swiss Cheese",
+        "punchline": "Cataloged Swiss wedge right under 'Holes in Maritime Law.'"
+      },
+      {
+        "id": "v6ww-submarine-teapot",
+        "shortLabel": "Periscope Teapot",
+        "punchline": "Brass teapot raising a periscope—Earl Grey at crush depth!"
+      },
+      {
+        "id": "v6ww-octopus-glasses",
+        "shortLabel": "Four-Spectacle Octopus",
+        "punchline": "Scholarly octopus juggling four pairs of reading specs!"
+      },
+      {
+        "id": "v6ww-bowling-buoy",
+        "shortLabel": "Bowling-Ball Anchor",
+        "punchline": "Ten-pin bowling ball anchored to the spiral reading pier."
+      },
+      {
+        "id": "v6ww-seahorse-bookmark",
+        "shortLabel": "Accordion Bookmark",
+        "punchline": "Tiny seahorse squeezing a folded accordion between pages!"
+      },
+      {
+        "id": "v6ww-toaster-diver",
+        "shortLabel": "Scroll-Drying Toaster",
+        "punchline": "Pop-up brass toaster drying damp sea-charts to golden brown."
+      },
+      {
+        "id": "v6ww-bathtub-rowboat",
+        "shortLabel": "Claw-Foot Skiff",
+        "punchline": "Claw-foot porcelain tub rowing calmly past the stacks!"
+      }
+    ],
+    "halfwayToast": "Five abyssal absurdities flagged—five more lurk in the stacks.",
+    "completeToast": "All ten Nautilus Study oddities logged before high tide!"
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v6-p12-spot-diff",
+    "items": [
+      {
+        "id": "v6sd-porthole-bolts",
+        "shortLabel": "Six Porthole Rivets",
+        "punchline": "Extra brass rivet appeared along the heavy porthole ring."
+      },
+      {
+        "id": "v6sd-seahorse-swim",
+        "shortLabel": "Reversed Seahorse",
+        "punchline": "Etched seahorse flipped direction right across the chart!"
+      },
+      {
+        "id": "v6sd-lantern-flame",
+        "shortLabel": "Twin Lamp Flames",
+        "punchline": "Reading lamp split cleanly into a double golden flame."
+      },
+      {
+        "id": "v6sd-hourglass-sand",
+        "shortLabel": "Drained Hourglass",
+        "punchline": "Every last grain slipped down the brass desk hourglass."
+      },
+      {
+        "id": "v6sd-quill-notch",
+        "shortLabel": "Left-Leaning Quill",
+        "punchline": "Feathered ink quill tilted toward the opposite margin."
+      },
+      {
+        "id": "v6sd-folio-ribbon",
+        "shortLabel": "Second Gold Ribbon",
+        "punchline": "Bonus silk bookmark ribbon tucked into the open folio!"
+      },
+      {
+        "id": "v6sd-rope-coils",
+        "shortLabel": "Four Rope Loops",
+        "punchline": "Keeper neatly added a fourth loop to the hemp rope coil."
+      },
+      {
+        "id": "v6sd-shell-clasp",
+        "shortLabel": "Nautilus Drawer Knob",
+        "punchline": "Plain desk knob morphed into a miniature nautilus shell."
+      }
+    ],
+    "halfwayToast": "Four spiral-desk shifts spotted—keep scanning the brass trim.",
+    "completeToast": "All eight Lighthouse Keeper desk tweaks caught clean!"
+  },
+  "connectionsWit": {
+    "pageId": "v6-p08-connections",
+    "oneAway": "Three volumes shelved straight—just one tile drifted off course.",
+    "alreadyGuessed": "Already logged that quartet—chart a fresh four-tile bearing.",
+    "lossNoSpoiler": "Tide rolled in! Reset the archive shelves and sort fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-v6-briny-bait",
+        "triggerTiles": ["CLAM", "OYSTER", "SALT", "DEEP"],
+        "taunt": "Salty sea trap! SALT and DEEP belong strictly with ___ WATER."
+      },
+      {
+        "id": "rh-v6-nautical-decoy",
+        "triggerTiles": ["BOW", "HULL", "MAST", "DEEP"],
+        "taunt": "Keep sailing hardware together—swap DEEP for sturdy KEEL!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Ocean Creatures with Shells",
+        "line": "Tidepool harvest—four classic shelled sea dwellers logged!"
+      },
+      {
+        "tier": 2,
+        "category": "Classic Literary Genres",
+        "line": "Archivist's nod! All four timeless library shelves sorted."
+      },
+      {
+        "tier": 3,
+        "category": "Parts of a Sailing Ship",
+        "line": "Shipshape carpentry—bow to keel locked tight in brass!"
+      },
+      {
+        "tier": 4,
+        "category": "___ WATER",
+        "line": "Smooth currents—you nailed every last ___ WATER compound!"
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v6-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Fresnel Flash",
+        "line": "First-row flash! Brighter than a full-power prism sweep!"
+      },
+      "2": {
+        "rankTitle": "Master Navigator",
+        "line": "Two clean stamps—charted straight into calm harbor waters."
+      },
+      "3": {
+        "rankTitle": "Golden Spiral",
+        "line": "Three crisp rows—balanced as a chambered nautilus shell!"
+      },
+      "4": {
+        "rankTitle": "Steady Sounding",
+        "line": "Four neat lines—clear keel right through the reef pass."
+      },
+      "5": {
+        "rankTitle": "Lantern Save",
+        "line": "Caught the beam on Row Five before fog wrapped the pier!"
+      },
+      "6": {
+        "rankTitle": "Harbor Bell Save",
+        "line": "Docked cleanly on Row Six—every folio dry and stamped!"
+      }
+    },
+    "loss": "That five-letter tide slipped out—reset the press and retry!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v6-p10-murdle",
+    "caseTitle": "Case #13: The Waterlogged First Folio",
+    "suspects": [
+      {
+        "id": "marina",
+        "name": "Marina Shell",
+        "alibiQuip": "My watch stayed dry as parchment—check the catalog ledger!",
+        "accusedWrong": "Blaming the archivist? Check your notebook clues and retry!",
+        "accusedRight": "Impossible—I would never splash a prized First Folio!"
+      },
+      {
+        "id": "captain",
+        "name": "Captain Verne",
+        "alibiQuip": "A tiny bit of sea breeze never hurt a well-bound classic!",
+        "accusedWrong": "Steady there—recheck every lighthouse clue before accusing!",
+        "accusedRight": "Aye, I cracked the porthole for fresh salt air—my apologies!"
+      },
+      {
+        "id": "theo",
+        "name": "Theo Ink",
+        "alibiQuip": "Too many brass stairs for my knees—I stitch spines below!",
+        "accusedWrong": "Wrong berth! Double-check the evidence log and try again.",
+        "accusedRight": "Not me—my bindings never got near that damp folio!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That alibi holds watertight—recheck the clues and retry!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v6-p04-nonogram",
+    "25": "Outer shell rim curving cleanly—keep stamping those runs!",
+    "50": "Halfway inked! Golden spiral chambers stepping into view.",
+    "75": "Three-quarters coiled—just the innermost pearl whorl left!",
+    "100": "Golden ratio complete! Your Chambered Nautilus gleams sharp!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v6-p09-rebus",
+    "byFrameId": {
+      "v6-rb01-water-under-the-bridge": "Read the bottom liquid word relative to the span resting above!",
+      "v6-rb02-up-in-the-air": "Spot the short directional word tucked right inside the sky!",
+      "v6-rb03-once-upon-a-time": "Start with the top fairy-tale word resting atop the clock!",
+      "v6-rb04-split-second": "Look at what literally happened down the middle of that unit!",
+      "v6-rb05-once-in-a-lifetime": "Read the rare little word nested cleanly inside the long span!"
+    },
+    "universalFallbackNudge": "Read the nesting, split, or stacking position straight aloud!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Nautilus Study 5×5 solved—porthole gleaming with calm surf!",
+    "classicComplete": "Tidal Edition 7×7 inked spotless—bell buoy ringing applause!",
+    "wordSearchHalfway": "Four reading-bench relics logged—four more along the shelf.",
+    "wordSearchComplete": "All eight sunken-library finds cleared—lantern burning gold!",
+    "pivotHint": "Switched Across and Down—let crossing letters steer the ship."
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "HIGH TIDE",
+    "headline": "LIGHTHOUSE KEEPER'S CLOSING LOG",
+    "epilogue": "As the cut-glass Fresnel prism sweeps warm amber light across dry mahogany shelves and curling nautilus galleries, Issue Six receives its brass maritime seal. Six miniature worlds solved from watchmaker bench to sunken library—steady onward to the curtain rise!"
+  }
+}

@@ -1,11 +1,14 @@
 /**
- * Living-World Wit & Personality Registry for FOLDED BACK — Vol. 1 ("THE GRAND MINIATURE")
- * & Vol. 2 ("THE SHIP-IN-A-BOTTLE ARCHIPELAGO").
- * Mirrors content/vol1/living-world-wit.json & imports content/vol2/living-world-wit-vol2.json
+ * Living-World Wit & Personality Registry for FOLDED BACK —
+ * Vol. 1 ("THE GRAND MINIATURE"), Vol. 2 ("THE SHIP-IN-A-BOTTLE ARCHIPELAGO"),
+ * Vol. 3 ("THE BRASS GRAMOPHONE CONSERVATORY"), & Vol. 4 ("THE MIDNIGHT EXPRESS DINING CAR").
+ * Mirrors content/vol1/living-world-wit.json & imports vol2/vol3/vol4 living-world-wit JSONs
  * with graceful null/fallback returns for non-matching packs and unit-test fixtures.
  */
 
 import vol2WitRaw from '../../../content/vol2/living-world-wit-vol2.json';
+import vol3WitRaw from '../../../content/vol3/living-world-wit-vol3.json';
+import vol4WitRaw from '../../../content/vol4/living-world-wit-vol4.json';
 
 export interface RingmasterStageQuip {
   wrongCount: number;
@@ -230,39 +233,107 @@ export const VOL1_LIVING_WORLD_WIT = {
   },
 } as const;
 
+const VOL3_TYPEWRITER_BY_ID: Record<string, string> = Object.fromEntries(
+  (vol3WitRaw.typewriterGagPunchlines?.items ?? []).map((item) => [item.id, item.punchline]),
+);
+
+const VOL3_MURDLE_BY_ID: Record<string, string> = Object.fromEntries(
+  (vol3WitRaw.murdleSuspectVoices?.suspects ?? []).map((s) => [s.id.toLowerCase(), s.quote]),
+);
+
+const VOL4_MURDLE_BY_ID: Record<string, string> = Object.fromEntries(
+  (vol4WitRaw.murdleSuspectVoices?.suspects ?? []).map((s) => [s.id.toLowerCase(), s.alibiQuip]),
+);
+
+const VOL3_REBUS_BY_ID: Record<string, string> =
+  (vol3WitRaw.rebusHintNudges?.byFrameId ?? {}) as Record<string, string>;
+
+const VOL4_SPOT_DIFF_BY_ID: Record<string, { shortLabel: string; punchline: string }> =
+  Object.fromEntries(
+    (vol4WitRaw.diningCarSpotDiffPunchlines?.items ?? []).map((item) => [
+      item.id,
+      { shortLabel: item.shortLabel, punchline: item.punchline },
+    ]),
+  );
+
+export const VOL3_LIVING_WORLD_WIT = vol3WitRaw;
+export const VOL4_LIVING_WORLD_WIT = vol4WitRaw;
+
 export function getRingmasterStageQuip(
   puzzleId: string,
   wrongGuesses: number,
 ): RingmasterStageQuip | null {
-  if (!puzzleId.startsWith('p07-hangman')) return null;
-  const clamped = Math.max(
-    0,
-    Math.min(VOL1_LIVING_WORLD_WIT.ringmasterQuips.stages.length - 1, wrongGuesses),
-  );
-  return VOL1_LIVING_WORLD_WIT.ringmasterQuips.stages[clamped] ?? null;
+  if (puzzleId.startsWith('p07-hangman')) {
+    const stages = VOL1_LIVING_WORLD_WIT.ringmasterQuips.stages;
+    const clamped = Math.max(0, Math.min(stages.length - 1, wrongGuesses));
+    return stages[clamped] ?? null;
+  }
+  if (puzzleId.startsWith('v3-p08-hangman')) {
+    const stages = vol3WitRaw.maestraQuips?.stages ?? [];
+    if (stages.length === 0) return null;
+    const clamped = Math.max(0, Math.min(stages.length - 1, wrongGuesses));
+    return stages[clamped] ?? null;
+  }
+  return null;
+}
+
+export function getHangmanOutcomeWit(
+  puzzleId: string,
+  kind: 'win' | 'loss',
+): string | null {
+  if (puzzleId.startsWith('p07-hangman')) {
+    return kind === 'win'
+      ? VOL1_LIVING_WORLD_WIT.ringmasterQuips.win
+      : VOL1_LIVING_WORLD_WIT.ringmasterQuips.splash;
+  }
+  if (puzzleId.startsWith('v3-p08-hangman')) {
+    return kind === 'win'
+      ? vol3WitRaw.maestraQuips?.win ?? null
+      : vol3WitRaw.maestraQuips?.tumble ?? null;
+  }
+  return null;
 }
 
 export function getPianoGagPunchline(targetId: string, fallbackCaption: string): string {
-  return VOL1_LIVING_WORLD_WIT.pianoGagPunchlines.byId[targetId] ?? fallbackCaption;
+  return (
+    VOL1_LIVING_WORLD_WIT.pianoGagPunchlines.byId[targetId] ??
+    VOL3_TYPEWRITER_BY_ID[targetId] ??
+    fallbackCaption
+  );
 }
 
 export function getObservatorySpotDiffPunchline(
   targetId: string,
   fallbackCaption: string,
 ): string {
-  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.punchline ?? fallbackCaption;
+  return (
+    VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.punchline ??
+    VOL4_SPOT_DIFF_BY_ID[targetId]?.punchline ??
+    fallbackCaption
+  );
 }
 
 export function getObservatorySpotDiffLabel(targetId: string, fallbackLabel: string): string {
-  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.shortLabel ?? fallbackLabel;
+  return (
+    VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.shortLabel ??
+    VOL4_SPOT_DIFF_BY_ID[targetId]?.shortLabel ??
+    fallbackLabel
+  );
 }
 
 export function getObservatorySpotDiffLine(
   puzzleId: string,
   kind: 'nearMiss' | 'halfway' | 'allFound',
 ): string | null {
-  if (!puzzleId.startsWith('p13-spot-diff')) return null;
-  return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines[kind];
+  if (puzzleId.startsWith('p13-spot-diff')) {
+    return VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines[kind];
+  }
+  if (puzzleId.startsWith('v4-p02-spot-diff')) {
+    if (kind === 'halfway') return vol4WitRaw.diningCarSpotDiffPunchlines?.halfwayToast ?? null;
+    if (kind === 'allFound') return vol4WitRaw.diningCarSpotDiffPunchlines?.completeToast ?? null;
+    return null;
+  }
+  return null;
 }
 
 /**
@@ -274,9 +345,17 @@ export function matchConnectionsRedHerringTaunt(
   puzzleId: string,
   selectedWords: string[],
 ): string | null {
-  if (!puzzleId.startsWith('p08-connections')) return null;
+  let redHerrings: ReadonlyArray<ConnectionsRedHerring> | null = null;
+  if (puzzleId.startsWith('p08-connections')) {
+    redHerrings = VOL1_LIVING_WORLD_WIT.connectionsWit.redHerrings;
+  } else if (puzzleId.startsWith('v3-p06-connections')) {
+    redHerrings = vol3WitRaw.connectionsWit?.redHerrings ?? null;
+  } else if (puzzleId.startsWith('v4-p06-connections')) {
+    redHerrings = vol4WitRaw.connectionsWit?.redHerrings ?? null;
+  }
+  if (!redHerrings) return null;
   const normalized = selectedWords.map((w) => w.trim().toUpperCase());
-  for (const rh of VOL1_LIVING_WORLD_WIT.connectionsWit.redHerrings) {
+  for (const rh of redHerrings) {
     const triggerSet = new Set(rh.triggerTiles.map((t) => t.toUpperCase()));
     const overlap = normalized.filter((w) => triggerSet.has(w)).length;
     const needed = rh.triggerTiles.length > 4 ? 4 : 3;
@@ -291,28 +370,110 @@ export function getConnectionsTierCelebration(
   puzzleId: string,
   difficultyTier: number,
 ): string | null {
-  if (!puzzleId.startsWith('p08-connections')) return null;
-  return VOL1_LIVING_WORLD_WIT.connectionsWit.tierCelebrations[difficultyTier] ?? null;
+  if (puzzleId.startsWith('p08-connections')) {
+    return VOL1_LIVING_WORLD_WIT.connectionsWit.tierCelebrations[difficultyTier] ?? null;
+  }
+  if (puzzleId.startsWith('v3-p06-connections')) {
+    const hit = (vol3WitRaw.connectionsWit?.tierCelebrations ?? []).find(
+      (c) => c.tier === difficultyTier,
+    );
+    return hit?.line ?? null;
+  }
+  if (puzzleId.startsWith('v4-p06-connections')) {
+    const hit = (vol4WitRaw.connectionsWit?.tierCelebrations ?? []).find(
+      (c) => c.tier === difficultyTier,
+    );
+    return hit?.line ?? null;
+  }
+  return null;
+}
+
+export function getConnectionsBannerWit(
+  puzzleId: string,
+  kind: 'oneAway' | 'alreadyGuessed' | 'loss',
+): string | null {
+  if (puzzleId.startsWith('p08-connections')) {
+    if (kind === 'oneAway') return VOL1_LIVING_WORLD_WIT.connectionsWit.oneAway;
+    if (kind === 'alreadyGuessed') return VOL1_LIVING_WORLD_WIT.connectionsWit.alreadyGuessed;
+    return null;
+  }
+  if (puzzleId.startsWith('v3-p06-connections')) {
+    if (kind === 'oneAway') return vol3WitRaw.connectionsWit?.oneAway ?? null;
+    if (kind === 'alreadyGuessed') return vol3WitRaw.connectionsWit?.alreadyGuessed ?? null;
+    return null;
+  }
+  if (puzzleId.startsWith('v4-p06-connections')) {
+    if (kind === 'oneAway') return vol4WitRaw.connectionsWit?.oneAway ?? null;
+    if (kind === 'alreadyGuessed') return vol4WitRaw.connectionsWit?.alreadyGuessed ?? null;
+    if (kind === 'loss') return vol4WitRaw.connectionsWit?.lossNoSpoiler ?? null;
+  }
+  return null;
 }
 
 export function getWordleRankReaction(
   puzzleId: string,
   guessCount: number,
 ): WordleRankReaction | null {
-  if (!puzzleId.startsWith('p05-wordle')) return null;
   const clamped = Math.max(1, Math.min(6, guessCount));
-  return VOL1_LIVING_WORLD_WIT.wordleReactions.byGuessCount[clamped] ?? null;
+  if (puzzleId.startsWith('p05-wordle')) {
+    return VOL1_LIVING_WORLD_WIT.wordleReactions.byGuessCount[clamped] ?? null;
+  }
+  if (puzzleId.startsWith('v3-p05-wordle')) {
+    const map = vol3WitRaw.wordleReactions?.byGuessCount as
+      | Record<string, WordleRankReaction>
+      | undefined;
+    return map?.[String(clamped)] ?? null;
+  }
+  if (puzzleId.startsWith('v4-p05-wordle')) {
+    const map = vol4WitRaw.wordleReactions?.byGuessCount as
+      | Record<string, WordleRankReaction>
+      | undefined;
+    return map?.[String(clamped)] ?? null;
+  }
+  return null;
+}
+
+export function getWordleLossWit(puzzleId: string): string | null {
+  if (puzzleId.startsWith('p05-wordle')) return VOL1_LIVING_WORLD_WIT.wordleReactions.loss;
+  if (puzzleId.startsWith('v3-p05-wordle')) return vol3WitRaw.wordleReactions?.loss ?? null;
+  if (puzzleId.startsWith('v4-p05-wordle')) return vol4WitRaw.wordleReactions?.loss ?? null;
+  return null;
 }
 
 export function getMurdleSuspectVoice(suspectId: string, suspectName?: string): string | null {
-  const byId = VOL1_LIVING_WORLD_WIT.murdleSuspectVoices.byId;
+  const allMaps: Array<Record<string, string>> = [
+    VOL1_LIVING_WORLD_WIT.murdleSuspectVoices.byId,
+    VOL3_MURDLE_BY_ID,
+    VOL4_MURDLE_BY_ID,
+  ];
   const key = suspectId.trim().toLowerCase();
-  if (byId[key]) return byId[key];
+  for (const byId of allMaps) {
+    if (byId[key]) return byId[key];
+  }
   if (suspectName) {
     const lowerName = suspectName.toLowerCase();
-    for (const [id, quote] of Object.entries(byId)) {
-      if (lowerName.includes(id)) return quote;
+    for (const byId of allMaps) {
+      for (const [id, quote] of Object.entries(byId)) {
+        if (lowerName.includes(id)) return quote;
+      }
     }
+  }
+  return null;
+}
+
+export function getMurdleCaseClosedVerdict(puzzleId: string): string | null {
+  if (puzzleId.startsWith('p10-murdle')) {
+    return VOL1_LIVING_WORLD_WIT.murdleSuspectVoices.caseClosedVerdict;
+  }
+  if (puzzleId.startsWith('v3-p07-murdle')) {
+    return vol3WitRaw.murdleSuspectVoices?.caseClosedVerdict ?? null;
+  }
+  return null;
+}
+
+export function getMurdleWrongAccusationWit(puzzleId: string): string | null {
+  if (puzzleId.startsWith('v4-p07-murdle')) {
+    return vol4WitRaw.murdleSuspectVoices?.wrongAccusationNoSpoiler ?? null;
   }
   return null;
 }
@@ -321,13 +482,75 @@ export function getNonogramMilestoneLine(
   puzzleId: string,
   milestonePct: 25 | 50 | 75 | 100,
 ): string | null {
-  if (!puzzleId.startsWith('p04-nonogram')) return null;
-  return VOL1_LIVING_WORLD_WIT.nonogramMilestones[milestonePct] ?? null;
+  if (puzzleId.startsWith('p04-nonogram')) {
+    return VOL1_LIVING_WORLD_WIT.nonogramMilestones[milestonePct] ?? null;
+  }
+  if (puzzleId.startsWith('v3-p04-nonogram')) {
+    const map = vol3WitRaw.nonogramMilestones as Record<string, string> | undefined;
+    return map?.[String(milestonePct)] ?? null;
+  }
+  if (puzzleId.startsWith('v4-p04-nonogram')) {
+    const m = vol4WitRaw.nonogramMilestones;
+    if (!m) return null;
+    if (milestonePct === 25) return m.quarterDone ?? null;
+    if (milestonePct === 50) return m.halfway ?? null;
+    if (milestonePct === 100) return m.complete ?? null;
+    return null;
+  }
+  return null;
+}
+
+export function getCrosswordSolvedWit(
+  puzzleId: string,
+  kind: 'mini-crossword' | 'classic-crossword',
+): string | null {
+  if (puzzleId.startsWith('p01-mini-crossword') || puzzleId.startsWith('p11-classic-crossword')) {
+    return kind === 'classic-crossword'
+      ? VOL1_LIVING_WORLD_WIT.crosswordToast.classicSolved
+      : VOL1_LIVING_WORLD_WIT.crosswordToast.miniSolved;
+  }
+  if (puzzleId.startsWith('v3-p01-mini-crossword') || puzzleId.startsWith('v3-p10-classic-crossword')) {
+    return kind === 'classic-crossword'
+      ? vol3WitRaw.crosswordToast?.classicSolved ?? null
+      : vol3WitRaw.crosswordToast?.miniSolved ?? null;
+  }
+  if (puzzleId.startsWith('v4-p01-mini-crossword') || puzzleId.startsWith('v4-p11-classic-crossword')) {
+    return kind === 'classic-crossword'
+      ? vol4WitRaw.crosswordAndSearchToasts?.classicComplete ?? null
+      : vol4WitRaw.crosswordAndSearchToasts?.miniComplete ?? null;
+  }
+  return null;
+}
+
+export function getWordSearchWitLine(
+  puzzleId: string,
+  kind: 'wordFound' | 'halfway' | 'allFound',
+): string | null {
+  if (puzzleId.startsWith('p06-word-search')) {
+    return VOL1_LIVING_WORLD_WIT.wordSearchToast[kind];
+  }
+  if (puzzleId.startsWith('v4-p08-word-search')) {
+    if (kind === 'halfway') return vol4WitRaw.crosswordAndSearchToasts?.wordSearchHalfway ?? null;
+    if (kind === 'allFound') return vol4WitRaw.crosswordAndSearchToasts?.wordSearchComplete ?? null;
+    return null;
+  }
+  return null;
+}
+
+export function getDotToDotStudioWit(
+  puzzleId: string,
+  kind: 'dotsConnected' | 'framed',
+): string | null {
+  if (puzzleId.startsWith('v3-p03-dot-to-dot')) {
+    return vol3WitRaw.dragonflyStudioToast?.[kind] ?? null;
+  }
+  return null;
 }
 
 export function getRebusWrongNudge(frameId: string): string {
   return (
     VOL1_LIVING_WORLD_WIT.rebusHintNudges.byFrameId[frameId] ??
+    VOL3_REBUS_BY_ID[frameId] ??
     VOL1_LIVING_WORLD_WIT.rebusHintNudges.universalFallbackNudge
   );
 }

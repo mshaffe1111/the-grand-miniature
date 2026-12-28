@@ -46,6 +46,7 @@ export interface ClockworkBridgesState {
   hintsUsed: number;
   /** Optional replay index when stepping across the 4 seeded Sprint 3 boards */
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface ClockworkEvaluation {
@@ -263,8 +264,13 @@ export function hydrateClockworkState(
   saved: ClockworkBridgesState | null | undefined,
   fallbackReplayIndex = 0,
 ): ClockworkBridgesState {
-  if (!saved || typeof saved !== 'object' || !saved.bridges) {
-    return createInitialClockworkState(fallbackReplayIndex);
+  if (
+    !saved ||
+    typeof saved !== 'object' ||
+    !saved.bridges ||
+    (saved.boardId && saved.boardId !== puzzle.id)
+  ) {
+    return { ...createInitialClockworkState(fallbackReplayIndex), boardId: puzzle.id };
   }
   const graph = buildClockworkGraph(puzzle);
   const cleanBridges: Record<string, 1 | 2> = {};

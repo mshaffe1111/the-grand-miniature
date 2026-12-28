@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 9,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Snowglobe Clocktower Chalet",
+  "editorialContract": {
+    "voice": "NYT Mon-Wed x Swiss Alpine Craft x New Yorker — crisp snowglobe poise, cuckoo-clock charm, dry wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "hangmanRigQuips": {
+    "pageId": "v9-p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Six Brakes Locked",
+        "quip": "All six brass brakes gripped—cog-car climbing steady!"
+      },
+      {
+        "wrongCount": 1,
+        "label": "Brake #1 Clicks",
+        "quip": "First brass brake eased! Crisp alpine air on the cable."
+      },
+      {
+        "wrongCount": 2,
+        "label": "Two Brakes Free",
+        "quip": "Two clamps loose—keep your scarf tucked inside the car!"
+      },
+      {
+        "wrongCount": 3,
+        "label": "Halfway Slope",
+        "quip": "Three brakes unlocked—drop a sharp vowel before we coast!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Snowflakes Swirling!",
+        "quip": "Four brakes off! Pine trees zipping briskly past the window."
+      },
+      {
+        "wrongCount": 5,
+        "label": "Final Cog Brake!",
+        "quip": "One brass brake holding—choose that final letter cleanly!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "Glided Into Powder!",
+        "quip": "WHOOSH! Softest snowbank landing—reset the tram and retry!"
+      }
+    ],
+    "win": "Summit station reached! Brass cuckoo bells ring out sharp!",
+    "tumbleNoSpoiler": "That alpine phrase slipped downslope—reset the cable and retry!"
+  },
+  "whatsWrongPunchlines": {
+    "pageId": "v9-p02-whats-wrong",
+    "items": [
+      {
+        "id": "v9ww-cactus-cuckoo",
+        "shortLabel": "Cactus Cuckoo",
+        "punchline": "Potted saguaro popping out at noon—prickly hourly chime!"
+      },
+      {
+        "id": "v9ww-beach-chair",
+        "shortLabel": "Snowy Beach Chair",
+        "punchline": "Striped deck chair pitched in three feet of Swiss powder!"
+      },
+      {
+        "id": "v9ww-pineapple-weights",
+        "shortLabel": "Pineapple Weights",
+        "punchline": "Twin tropical pineapples dangling as cuckoo clock weights!"
+      },
+      {
+        "id": "v9ww-skis-indoors",
+        "shortLabel": "Indoor Ski Chef",
+        "punchline": "Chalet chef carving crisp turns right across pine planks!"
+      },
+      {
+        "id": "v9ww-accordion-bellows",
+        "shortLabel": "Accordion Bellows",
+        "punchline": "Pumping hearth embers with a polka accordion—musical glow!"
+      },
+      {
+        "id": "v9ww-rubber-duck-fondue",
+        "shortLabel": "Fondue Rubber Duck",
+        "punchline": "Yellow bath duck floating calmly in bubbling Swiss fondue!"
+      },
+      {
+        "id": "v9ww-golf-funicular",
+        "shortLabel": "Funicular Golf Bag",
+        "punchline": "Full leather golf bag riding the snowy mountain funicular."
+      },
+      {
+        "id": "v9ww-polar-bear-carver",
+        "shortLabel": "Polar Bear Joiner",
+        "punchline": "Aproned polar bear woodcarver chiseling delicate pine trim!"
+      },
+      {
+        "id": "v9ww-surfboard-shutter",
+        "shortLabel": "Roof Surfboard",
+        "punchline": "Painted longboard mounted cleanly as a chalet storm shutter!"
+      },
+      {
+        "id": "v9ww-diver-snowman",
+        "shortLabel": "Diver Snowman",
+        "punchline": "Snowman geared up in brass scuba helmet—deep powder ahead!"
+      }
+    ],
+    "halfwayToast": "Five chalet oddities logged—five more hide in the snowdrift.",
+    "completeToast": "All ten snowglobe chalet gags caught before midnight chimes!"
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v9-p12-spot-diff",
+    "items": [
+      {
+        "id": "v9sd-icicle-count",
+        "shortLabel": "Three Eave Icicles",
+        "punchline": "Fourth frost icicle snapped clean off the carved roof eave!"
+      },
+      {
+        "id": "v9sd-cuckoo-wings",
+        "shortLabel": "Spread Cuckoo Wings",
+        "punchline": "Carved wooden cuckoo flared both wings wide for its call!"
+      },
+      {
+        "id": "v9sd-weight-level",
+        "shortLabel": "Raised Brass Weight",
+        "punchline": "Pinecone clock weight crept higher up its brass chain."
+      },
+      {
+        "id": "v9sd-kettle-steam",
+        "shortLabel": "Tilted Kettle Lid",
+        "punchline": "Copper kettle lid nudged slightly ajar by simmering cocoa."
+      },
+      {
+        "id": "v9sd-chisel-handle",
+        "shortLabel": "Flipped Chisel",
+        "punchline": "Boxwood carving chisel turned completely around on the bench."
+      },
+      {
+        "id": "v9sd-gear-spokes",
+        "shortLabel": "Four-Spoke Wheel",
+        "punchline": "Brass escapement gear shed a spoke between exposures!"
+      },
+      {
+        "id": "v9sd-mitten-stripe",
+        "shortLabel": "Single Mitten Band",
+        "punchline": "Knitted alpine mitten dropped its second crimson stripe."
+      },
+      {
+        "id": "v9sd-shaving-curl",
+        "shortLabel": "Twin Brass Screws",
+        "punchline": "Extra tiny brass screw appeared beside the pine curls."
+      }
+    ],
+    "halfwayToast": "Four carving-bench tweaks caught—halfway to Swiss precision.",
+    "completeToast": "All eight clockmaker bench shifts spotted crisp and clean!"
+  },
+  "connectionsWit": {
+    "pageId": "v9-p08-connections",
+    "oneAway": "Three chimes in tune—just one tile belongs in another drift.",
+    "alreadyGuessed": "Already logged that quartet—pick a fresh four-tile angle.",
+    "lossNoSpoiler": "Snowglobe shook up! Reset the chalet tiles and try fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-v9-drift-range-trap",
+        "triggerTiles": ["ALPS", "ANDES", "ROCKIES", "DRIFT"],
+        "taunt": "Wintry decoy! DRIFT pairs with SNOW ___—bring in HIMALAYAS."
+      },
+      {
+        "id": "rh-v9-ball-drink-trap",
+        "triggerTiles": ["CIDER", "COCOA", "TODDY", "BALL"],
+        "taunt": "Leave BALL for SNOW ___—pour warm spiced EGGNOG instead!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Evergreen Trees",
+        "line": "Fresh pine scent—all four timber conifers logged clean!"
+      },
+      {
+        "tier": 2,
+        "category": "Hot Winter Drinks",
+        "line": "Steaming chalet mugs—four classic fireside warmers locked!"
+      },
+      {
+        "tier": 3,
+        "category": "Famous Mountain Ranges",
+        "line": "High-altitude triumph—four legendary peaks mapped sharp!"
+      },
+      {
+        "tier": 4,
+        "category": "SNOW ___",
+        "line": "Shake the glass—you nailed all four SNOW ___ compounds!"
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v9-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Alpine Bullseye",
+        "line": "First-row strike! Every cuckoo bell in the valley chimes!"
+      },
+      "2": {
+        "rankTitle": "Master Carver",
+        "line": "Two crisp rows—sharper than a Swiss boxwood chisel!"
+      },
+      "3": {
+        "rankTitle": "Fresh Powder",
+        "line": "Three clean lines—gliding effortlessly down untouched slopes."
+      },
+      "4": {
+        "rankTitle": "Steady Pendulum",
+        "line": "Four neat stamps—keeping exact Swiss chalet time!"
+      },
+      "5": {
+        "rankTitle": "Fireside Save",
+        "line": "Locked in on Row Five right before the cocoa cooled!"
+      },
+      "6": {
+        "rankTitle": "Midnight Chime",
+        "line": "Beat the twelfth chime on Row Six—brilliant alpine finish!"
+      }
+    },
+    "loss": "That five-letter flurry drifted past—reset and carve fresh!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v9-p10-murdle",
+    "caseTitle": "Case #25: The Silenced Midnight Cuckoo",
+    "suspects": [
+      {
+        "id": "greta",
+        "name": "Greta Pine",
+        "alibiQuip": "Tending crackling cedar logs and warm spiced cider all night!",
+        "accusedWrong": "Blaming the innkeeper? Check your chalet notes and retry!",
+        "accusedRight": "Nonsense—I love hearing midnight chimes across the snow!"
+      },
+      {
+        "id": "lukas",
+        "name": "Lukas Bell",
+        "alibiQuip": "Strictly catching forty winks—zero woodcarving for me!",
+        "accusedWrong": "Wait a tick—recheck your alpine deductions before accusing!",
+        "accusedRight": "Guilty! I only paused that loud bird for one peaceful nap!"
+      },
+      {
+        "id": "heidi",
+        "name": "Heidi Frost",
+        "alibiQuip": "Running crisp mountain schedules right on the exact second!",
+        "accusedWrong": "Wrong passenger! Review every timetable clue and try again.",
+        "accusedRight": "Not me—my schedule relies on that clock chiming on beat!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That suspect's alibi holds icy solid—recheck clues and retry!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v9-p04-nonogram",
+    "25": "Carved chalet gable emerging—keep stamping those crisp runs!",
+    "50": "Halfway inked! Twin hanging pinecone weights swing into view.",
+    "75": "Three-quarters wound—just the tiny cuckoo perch door left!",
+    "100": "Twelve crisp chimes! Your Carved Swiss Cuckoo Clock sings!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v9-p09-rebus",
+    "byFrameId": {
+      "v9-rb01-jack-in-the-box": "Spot the classic toy name tucked neatly inside the container!",
+      "v9-rb02-foot-in-the-door": "Read the small body part wedged right inside the entryway!",
+      "v9-rb03-step-on-it": "Notice the brisk movement verb resting directly atop the word!",
+      "v9-rb04-under-the-weather": "Read the small pronoun sitting straight beneath the forecast!",
+      "v9-rb05-cut-loose": "Spot what literally split right through that unfastened word!"
+    },
+    "universalFallbackNudge": "Say the nesting, split, or stacking position straight aloud!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Alpine Chalet 5×5 stamped—fresh snow swirling in the dome!",
+    "classicComplete": "Emerald Pines 7×7 inked cold—every crossing crystal crisp.",
+    "wordSearchHalfway": "Four chalet bench tools found—four more await in the pine.",
+    "wordSearchComplete": "All eight snowglobe finds cleared—pour a steaming mug!",
+    "pivotHint": "Flipped Across and Down—let crisp crossings carve the grain."
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "SUMMIT SEAL",
+    "headline": "SNOWGLOBE CHALET CLOSING CHRONICLE",
+    "epilogue": "As twin pinecone weights tick steadily beneath frosted eaves and the little wooden cuckoo salutes midnight across the Alps, Issue Nine earns its embossed silver snowflake seal. Nine collector folios mastered—one grand finale midway awaits!"
+  }
+}

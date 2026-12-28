@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -50,10 +52,7 @@ export const BrassFiligreeView: React.FC<
 }) => {
   const seedPool = useMemo(() => getBrassFiligreeSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<BrassFiligreeState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateFiligreeState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -86,7 +85,7 @@ export const BrassFiligreeView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () => computeFiligreeProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
   });
@@ -171,10 +170,7 @@ export const BrassFiligreeView: React.FC<
   // Re-hydrate when puzzle.id changes
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateFiligreeState(targetBoard, savedState, idx);
     setState(next);
@@ -196,6 +192,8 @@ export const BrassFiligreeView: React.FC<
     prevSavedStateRef.current = savedState;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      stateRef.current.edgesH.some((row) => row.some((v) => v !== 0)) ||
+      stateRef.current.edgesV.some((row) => row.some((v) => v !== 0)) ||
       stateRef.current.replayIndex > 0 ||
       stateRef.current.hintsUsed > 0 ||
       solvedFiredRef.current ||
@@ -237,7 +235,10 @@ export const BrassFiligreeView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeFiligreeProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeFiligreeProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateBrassFiligree(next, targetBoard);
       if (ev.isSolved) {
@@ -976,7 +977,7 @@ export const BrassFiligreeView: React.FC<
                     ? PRINT_PALETTE.vermilion
                     : status === 'satisfied'
                       ? PRINT_PALETTE.pressGreen
-                      : PRINT_PALETTE.ink;
+                      : PUZZLE_CSS_TOKENS.ink;
 
                 return (
                   <g
@@ -1097,7 +1098,7 @@ export const BrassFiligreeView: React.FC<
           <div
             style={{
               width: '100%',
-              borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               paddingBottom: '4px',
               textAlign: 'center',
             }}
@@ -1107,7 +1108,7 @@ export const BrassFiligreeView: React.FC<
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '15px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.2,
               }}
             >
@@ -1117,7 +1118,7 @@ export const BrassFiligreeView: React.FC<
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '12px',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 marginTop: '2px',
               }}
             >
@@ -1135,8 +1136,8 @@ export const BrassFiligreeView: React.FC<
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',
-            borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-            borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+            borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
+            borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
           }}
         >
           <button
@@ -1154,7 +1155,7 @@ export const BrassFiligreeView: React.FC<
                   ? '3px solid #9D6E1C'
                   : '3px solid transparent',
               backgroundColor: state.tool === 'line' ? '#EFE4CE' : 'transparent',
-              color: state.tool === 'line' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'line' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'line' ? 700 : 600,
@@ -1168,7 +1169,7 @@ export const BrassFiligreeView: React.FC<
             style={{
               width: '1px',
               height: '24px',
-              backgroundColor: PRINT_PALETTE.paperRule,
+              backgroundColor: PUZZLE_CSS_TOKENS.paperRule,
               flexShrink: 0,
             }}
           />
@@ -1187,7 +1188,7 @@ export const BrassFiligreeView: React.FC<
                   ? `3px solid ${PRINT_PALETTE.vermilion}`
                   : '3px solid transparent',
               backgroundColor: state.tool === 'cross' ? '#F6E6E1' : 'transparent',
-              color: state.tool === 'cross' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'cross' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'cross' ? 700 : 600,
@@ -1239,7 +1240,7 @@ export const BrassFiligreeView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

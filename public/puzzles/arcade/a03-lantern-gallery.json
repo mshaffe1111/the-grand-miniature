@@ -611,6 +611,1366 @@
       ],
       "revealToast": "Every gallery corner bathed in gold\u2014all eight halls glowing!",
       "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-pack-09-parlor-alcove",
+      "order": 9,
+      "difficulty": "breezy",
+      "title": "Parlor Alcove 6\u00d76",
+      "subtitle": "Warm 6\u00d76 lamp hall\u2014light every white tile with zero glare.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "#.....",
+        "...0..",
+        ".....2",
+        "2.1...",
+        ".1....",
+        "..#.2."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Parlor Alcove bathed in brass glow\u2014not one shadow left!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-10-amber-vestibule",
+      "order": 10,
+      "difficulty": "breezy",
+      "title": "Amber Vestibule 6\u00d76",
+      "subtitle": "Crisp 6\u00d76 corridor\u20140-pillars block lamps immediately.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "......",
+        "1....1",
+        "..1.2.",
+        "#.....",
+        "1..00.",
+        "......"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Amber Vestibule bright wall to wall\u2014zero clashing beams!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-21-sconce-parlor",
+      "order": 11,
+      "difficulty": "breezy",
+      "title": "Sconce Parlor 6\u00d76",
+      "subtitle": "Warm 6\u00d76 lamp hall\u2014light every white tile with zero glare.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "#..1..",
+        "..3...",
+        ".3..1.",
+        "#...0.",
+        "......",
+        "1....."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Sconce Parlor bathed in brass glow\u2014not one shadow left!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-22-copper-foyer",
+      "order": 12,
+      "difficulty": "breezy",
+      "title": "Copper Foyer 6\u00d76",
+      "subtitle": "Crisp 6\u00d76 corridor\u2014mark blocked pillars first, then sweep lanes.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        ".....0",
+        "2.#...",
+        ".3....",
+        "..#..1",
+        ".....1",
+        "...2.."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Copper Foyer bright wall to wall\u2014zero clashing beams!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-11-library-wing",
+      "order": 13,
+      "difficulty": "medium",
+      "title": "Library Wing 6\u00d76",
+      "subtitle": "Balanced 6\u00d76 stacks\u2014clear four 0-pillars first, then thread the aisles.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        ".#0..#",
+        "#...1.",
+        "......",
+        ".0...2",
+        "......",
+        ".00..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Library Wing lit warm\u2014every bookshelf gleaming clear!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-12-veranda-hall",
+      "order": 14,
+      "difficulty": "medium",
+      "title": "Veranda Hall 6\u00d76",
+      "subtitle": "Sleek 6\u00d76 gallery\u2014use blind stone walls to shield twin lamps.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        ".2....",
+        "....1.",
+        "..0..2",
+        "#.....",
+        ".#....",
+        "##.3.."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Veranda Hall glowing clean from corner to corner!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-15-cloister-south",
+      "order": 15,
+      "difficulty": "medium",
+      "title": "South Cloister 7\u00d77",
+      "subtitle": "Expansive 7\u00d77 walkway\u2014ring numbered columns cleanly first.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "#.#1..#",
+        ".2.0...",
+        ".......",
+        "01.1...",
+        ".......",
+        ".....1.",
+        ".1....."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "South Cloister glowing gold across forty-nine tiles!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-16-conservatory-aisle",
+      "order": 16,
+      "difficulty": "medium",
+      "title": "Conservatory Aisle 7\u00d77",
+      "subtitle": "Lush 7\u00d77 gallery\u2014chain twin 2-pillars and 1-columns to clear central sightlines.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..1....",
+        "...1..1",
+        "2.....#",
+        ".1...2.",
+        ".1.....",
+        "..#1...",
+        "......1"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Conservatory Aisle bright and warm\u2014zero glare!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-23-reading-nook",
+      "order": 17,
+      "difficulty": "medium",
+      "title": "Reading Gallery 6\u00d76",
+      "subtitle": "Balanced 6\u00d76 stacks\u2014ring numbered pillars and thread narrow aisles.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "..1...",
+        "....0#",
+        ".....0",
+        "01....",
+        "......",
+        "..11#."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Reading Gallery lit warm\u2014every bookshelf gleaming clear!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-24-arcade-loggia",
+      "order": 18,
+      "difficulty": "medium",
+      "title": "Arcade Loggia 6\u00d76",
+      "subtitle": "Sleek 6\u00d76 gallery\u2014use blind stone walls to shield twin lamps.",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "#.....",
+        "..0#.2",
+        "......",
+        "#...0.",
+        ".11...",
+        ".....0"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "revealToast": "Arcade Loggia glowing clean from corner to corner!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-27-north-cloister",
+      "order": 19,
+      "difficulty": "medium",
+      "title": "North Cloister 7\u00d77",
+      "subtitle": "Expansive 7\u00d77 walkway\u2014ring numbered columns cleanly first.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "1.#...0",
+        "..1....",
+        "#....#.",
+        ".#.....",
+        ".2.2.2.",
+        "..2....",
+        "......."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "revealToast": "North Cloister glowing gold across forty-nine tiles!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-28-palm-court",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Palm Court 7\u00d77",
+      "subtitle": "Lush 7\u00d77 gallery\u2014pair numbered stone columns to clear central lanes.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..#....",
+        ".2.....",
+        "..##..1",
+        "12....#",
+        "..1..1.",
+        "......2",
+        "......."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Palm Court bright and warm\u2014zero glare!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-13-belfry-vault",
+      "order": 21,
+      "difficulty": "sharp",
+      "title": "Belfry Vault 6\u00d76",
+      "subtitle": "Sharp 6\u00d76 lighting logic\u2014watch forced single-beam corridors!",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "#.1...",
+        "..1...",
+        ".3...2",
+        "#.....",
+        "1.#...",
+        "......"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "revealToast": "Belfry Vault illuminated spotless\u2014zero wasted lamps!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-17-clockwork-nave",
+      "order": 22,
+      "difficulty": "sharp",
+      "title": "Clockwork Nave 7\u00d77",
+      "subtitle": "Sharp 7\u00d77 nave\u2014use diagonal stone blocks around 1-pillars.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        ".......",
+        ".1.1...",
+        ".2..1.0",
+        "..2....",
+        "#..2...",
+        "#....1.",
+        ".1....."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Clockwork Nave lit dead-even\u2014every tile shining!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-25-lantern-vault",
+      "order": 23,
+      "difficulty": "sharp",
+      "title": "Lantern Vault 6\u00d76",
+      "subtitle": "Sharp 6\u00d76 lighting logic\u2014watch forced single-beam corridors!",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "...#..",
+        "1....#",
+        "......",
+        "..1.1.",
+        "##.0..",
+        "......"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Lantern Vault illuminated spotless\u2014zero wasted lamps!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-29-brass-nave",
+      "order": 24,
+      "difficulty": "sharp",
+      "title": "Brass Nave 7\u00d77",
+      "subtitle": "Sharp 7\u00d77 nave\u2014use diagonal shadows around corner pillars.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        ".00....",
+        "....0..",
+        "....0..",
+        "10..0.#",
+        "......#",
+        "......0",
+        "...1..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Brass Nave lit dead-even\u2014every tile shining!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-14-lantern-sanctum",
+      "order": 25,
+      "difficulty": "spicy",
+      "title": "Lantern Sanctum 6\u00d76",
+      "subtitle": "Lean-clue 6\u00d76 sanctum\u2014blind stones hide one unique glow!",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "......",
+        "..3.2.",
+        "....##",
+        "1..2..",
+        ".2....",
+        ".....#"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Lantern Sanctum radiant\u2014pure Akari deduction!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-18-velvet-foyer",
+      "order": 26,
+      "difficulty": "spicy",
+      "title": "Velvet Foyer 7\u00d77",
+      "subtitle": "Deep 7\u00d77 theater lobby\u2014spot forced dark corners early!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "#.....1",
+        "......0",
+        "...#1..",
+        "1......",
+        ".......",
+        "..1.1.0",
+        "..1...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Velvet Foyer aglow before curtain rise\u2014spotless!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-19-observatory-deck",
+      "order": 27,
+      "difficulty": "spicy",
+      "title": "Observatory Deck 7\u00d77",
+      "subtitle": "Spicy 7\u00d77 sky gallery\u2014blind pillars keep beams strictly unique!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..01..0",
+        "#......",
+        "..11...",
+        "#......",
+        ".......",
+        "...#.0.",
+        "2...#.."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Observatory Deck aglow beneath starlit brass arches!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-26-glass-sanctum",
+      "order": 28,
+      "difficulty": "spicy",
+      "title": "Glass Sanctum 6\u00d76",
+      "subtitle": "Lean-clue 6\u00d76 sanctum\u2014blind stones hide one unique glow!",
+      "rows": 6,
+      "cols": 6,
+      "grid": [
+        "..0...",
+        "....#.",
+        ".....0",
+        "1.1..#",
+        "...0..",
+        ".1...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Glass Sanctum radiant\u2014pure Akari deduction!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-30-opera-corridor",
+      "order": 29,
+      "difficulty": "spicy",
+      "title": "Opera Corridor 7\u00d77",
+      "subtitle": "Deep 7\u00d77 theater lobby\u2014spot forced dark corners early!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "#..0...",
+        "2......",
+        ".......",
+        "......0",
+        "#..2...",
+        "...#.4.",
+        "##....."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Opera Corridor aglow before curtain rise\u2014spotless!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-31-skyline-deck",
+      "order": 30,
+      "difficulty": "spicy",
+      "title": "Skyline Deck 7\u00d77",
+      "subtitle": "Spicy 7\u00d77 sky gallery\u2014blind pillars keep beams strictly unique!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "...2...",
+        "#....10",
+        "#....#.",
+        "..1....",
+        "...1.1.",
+        ".2...1.",
+        "......."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Skyline Deck aglow beneath starlit brass arches!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-20-grand-rotunda",
+      "order": 31,
+      "difficulty": "master",
+      "title": "The Grand Rotunda 7\u00d77",
+      "subtitle": "Our grandest 7\u00d77 Lantern Gallery finale\u2014zero glare, pure light!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "2...#..",
+        "..#...2",
+        "#.1....",
+        ".....0.",
+        ".......",
+        ".....#.",
+        "1.....0"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Twenty Lantern Galleries lit\u2014master lamplighter!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-32-sovereign-dome",
+      "order": 32,
+      "difficulty": "master",
+      "title": "Sovereign Dome 7\u00d77",
+      "subtitle": "Our grandest 7\u00d77 Lantern Gallery finale\u2014thirty-two halls bright!",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        ".1...#.",
+        "..0...2",
+        "..1....",
+        "..#....",
+        "..1....",
+        "...2..0",
+        "..1...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Thirty-two Lantern Galleries lit\u2014master lamplighter!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
     }
   ]
 }

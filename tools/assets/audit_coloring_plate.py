@@ -46,9 +46,12 @@ def audit_plate(json_path: Path, public_dir: Path = Path("public")) -> dict:
 
     multi_raw = 0
     multi_bridged = 0
+    multi_ink_sep = 0
     bad_lbl = 0
     worst_ink = 0.0
     issues = []
+    open_rid = rid.copy()
+    open_rid[ink_a >= 60] = 0
 
     for r in plate["regions"]:
         m = rid == r["id"]
@@ -56,8 +59,17 @@ def audit_plate(json_path: Path, public_dir: Path = Path("public")) -> dict:
         lbl_raw, _ = label(m, connectivity=1, return_num=True)
         big_raw = [p for p in regionprops(lbl_raw) if p.area >= 100]
 
-        # Bridged 8-connected islands after bridging 19px internal ink lines
+        # Ink-separated open-paper 4-connected islands >= 120px (ZERO bleeding across solid black ink walls!)
         ys, xs = np.nonzero(m)
+        if len(ys) > 0:
+            y0_m, y1_m = int(ys.min()), int(ys.max()) + 1
+            x0_m, x1_m = int(xs.min()), int(xs.max()) + 1
+            lbl_open, _ = label(open_rid[y0_m:y1_m, x0_m:x1_m] == r["id"], connectivity=1, return_num=True)
+            big_open = [p for p in regionprops(lbl_open) if p.area >= 120]
+        else:
+            big_open = []
+
+        # Bridged 8-connected islands after bridging 19px internal ink lines
         if len(ys) > 0:
             pad = 22
             y0, y1 = max(0, int(ys.min()) - pad), min(h, int(ys.max()) + pad + 1)
@@ -78,15 +90,17 @@ def audit_plate(json_path: Path, public_dir: Path = Path("public")) -> dict:
             multi_raw += 1
         if len(big_b) > 1:
             multi_bridged += 1
+        if len(big_open) > 1:
+            multi_ink_sep += 1
         if ink_pct >= 5.0:
             bad_lbl += 1
 
-        if len(big_raw) > 1 or ink_pct >= 5.0:
-            boxes = [(int(p.area), (int(p.centroid[1]), int(p.centroid[0]))) for p in sorted(big_raw, key=lambda q: -q.area)[:4]]
+        if len(big_raw) > 1 or len(big_open) > 1 or ink_pct >= 5.0:
+            boxes = [(int(p.area), (int(p.centroid[1]), int(p.centroid[0]))) for p in sorted(big_open, key=lambda q: -q.area)[:4]]
             issues.append(
                 f"  reg={r['id']:2d} sw={r['targetColorIndex']} area={r['areaPx']:6d} "
-                f"rawIslands={len(big_raw)} bridgedIslands={len(big_b)} ink29={ink_pct:5.1f}% "
-                f"lbl=({lx:4d},{ly:4d}) topIslands={boxes}"
+                f"rawIslands={len(big_raw)} openIslands={len(big_open)} bridgedIslands={len(big_b)} ink29={ink_pct:5.1f}% "
+                f"lbl=({lx:4d},{ly:4d}) topOpenIslands={boxes}"
             )
 
     summary = {
@@ -94,6 +108,7 @@ def audit_plate(json_path: Path, public_dir: Path = Path("public")) -> dict:
         "regions": len(plate["regions"]),
         "maxInkSat": max_sat,
         "multiRawIslands": multi_raw,
+        "inkSeparatedMultiRegions": multi_ink_sep,
         "multiBridgedIslands": multi_bridged,
         "inkOverlapLabelsGe5Pct": bad_lbl,
         "worstLabelInkPct29": round(worst_ink, 2),

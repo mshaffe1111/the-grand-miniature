@@ -30,6 +30,7 @@ export interface GildedCalcudokuState {
   redoStack: CalcudokuSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface CageEvaluation {
@@ -194,8 +195,13 @@ export function hydrateCalcudokuState(
   saved: GildedCalcudokuState | null | undefined,
   fallbackReplayIndex = 0,
 ): GildedCalcudokuState {
-  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.values)) {
-    return createInitialCalcudokuState(puzzle, fallbackReplayIndex);
+  if (
+    !saved ||
+    typeof saved !== 'object' ||
+    !Array.isArray(saved.values) ||
+    (saved.boardId && saved.boardId !== puzzle.id)
+  ) {
+    return { ...createInitialCalcudokuState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
   }
   const n = puzzle.size;
   const values = Array.from({ length: n }, (_, r) =>

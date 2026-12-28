@@ -8,12 +8,15 @@
 import React, { useEffect, useRef } from 'react';
 import type { PuzzleKind, ViewportMode } from '../contracts/puzzle';
 import { getGenreTheme } from './genreTheme';
-import { getHowToPlayGuide } from './howToPlayGuides';
+import { getHowToPlayGuide, getVolumeTipHeading } from './howToPlayGuides';
 import { Sprint4HowToPlayDiagram, isSprint4PrestageKind } from './sprint4GuidesPrestage';
 
 export interface HowToPlaySheetProps {
   puzzleKind: PuzzleKind;
   viewportMode: ViewportMode;
+  volumeId?: string;
+  issueNumber?: number;
+  pageTitle?: string;
   onClose: () => void;
 }
 
@@ -987,10 +990,14 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
 export const HowToPlaySheet: React.FC<HowToPlaySheetProps> = ({
   puzzleKind,
   viewportMode,
+  volumeId,
+  issueNumber,
+  pageTitle,
   onClose,
 }) => {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const guide = getHowToPlayGuide(puzzleKind);
+  const guide = getHowToPlayGuide(puzzleKind, { volumeId, issueNumber, pageTitle });
+  const tipHeading = getVolumeTipHeading(volumeId, issueNumber);
   const theme = getGenreTheme(puzzleKind);
 
   useEffect(() => {
@@ -1037,7 +1044,7 @@ export const HowToPlaySheet: React.FC<HowToPlaySheetProps> = ({
             </div>
 
             <div className="fb-howto-protip">
-              <span className="fb-howto-protip-label">Watchmaker&rsquo;s Tip</span>
+              <span className="fb-howto-protip-label">{tipHeading}</span>
               <p className="fb-howto-protip-text">{guide.proTip}</p>
             </div>
           </div>
@@ -1067,6 +1074,31 @@ export const HowToPlaySheet: React.FC<HowToPlaySheetProps> = ({
             </div>
           </div>
         </div>
+
+        {isDesktop && (
+          <footer
+            className="fb-howto-kbd-bar"
+            data-testid="howto-desktop-kbd-bar"
+            aria-label="Desktop Keyboard Shortcuts"
+          >
+            <span className="fb-howto-kbd-item">
+              <kbd className="fb-kbd">?</kbd> Guide
+            </span>
+            <span className="fb-howto-kbd-item">
+              <kbd className="fb-kbd">[</kbd> <kbd className="fb-kbd">]</kbd> /{' '}
+              <kbd className="fb-kbd">Alt+←</kbd> <kbd className="fb-kbd">Alt+→</kbd> Flip Page
+            </span>
+            <span className="fb-howto-kbd-item">
+              <kbd className="fb-kbd">Alt+H</kbd> Hint
+            </span>
+            <span className="fb-howto-kbd-item">
+              <kbd className="fb-kbd">Ctrl+Z</kbd> Undo
+            </span>
+            <span className="fb-howto-kbd-item">
+              <kbd className="fb-kbd">Esc</kbd> Close
+            </span>
+          </footer>
+        )}
       </section>
     </div>
   );

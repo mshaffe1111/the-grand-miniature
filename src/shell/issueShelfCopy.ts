@@ -77,6 +77,8 @@ const VERIFIED_SHELF_COVERS: Record<string, string> = {
   'vol1-cover-pocket-watch': './assets/art/vol1-cover.webp',
   'vol2-cover-ship-bottle': './assets/art/vol2-cover.webp',
   'vol3-cover-gramophone': './assets/art/vol3-cover.webp',
+  'vol4-cover-express': './assets/art/vol4-cover.webp',
+  'vol4-cover-midnight-express': './assets/art/vol4-cover.webp',
   'bonus-cover-brass-arcade': './assets/art/arcade-cover.webp',
   'bonus-cover-brass-arcade2': './assets/art/arcade2-cover.webp',
 };

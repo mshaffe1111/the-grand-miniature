@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -8,6 +9,13 @@ import {
 } from '../../contracts';
 import { getMazeZipSolvedLine, getMazeZipWitLine } from '../shared/livingWorldWit';
 import { getVol2MazeZipReplayPool } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5aModule,
+  isCampaignPuzzleId,
+  loadWave5aModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   advanceMazeZipToCell,
   applyMazeZipHint,
@@ -42,7 +50,18 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getVol2MazeZipReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getVol2MazeZipReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Mazes, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id) && puzzle.mode === 'maze',
+    () => getCachedWave5aModule()?.getWave5Mazes() ?? null,
+    () => loadWave5aModule().then((m) => m.getWave5Mazes()),
+    `maze-w5a:${puzzle.id}:${puzzle.mode}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Mazes.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Mazes.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Mazes]);
   const [replayIndex, setReplayIndex] = useState<number>(() => {
     const savedIdx = (savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
     return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
@@ -52,6 +71,22 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
   const [state, setState] = useState<MazeZipState>(() =>
     hydrateMazeZipState(activePuzzle, savedState),
   );
+  const deepMazeHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepMazeHydratedRef.current) return;
+    const savedIdx = (savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepMazeHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      setReplayIndex(savedIdx);
+      replayIndexRef.current = savedIdx;
+      activePuzzleRef.current = targetBoard;
+      const next = hydrateMazeZipState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isMazeZipSolved(next, targetBoard);
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
   const [livePath, setLivePath] = useState<PathCell[] | null>(null);
   const [celebrating, setCelebrating] = useState(false);
 
@@ -133,9 +168,13 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeMazeZipProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused:
+      lazyLoading &&
+      ((savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
+        baseReplayPool.length,
   });
   const sortedWaypoints = useMemo(() => getSortedWaypoints(activePuzzle), [activePuzzle]);
   const reachedWaypoints = useMemo(
@@ -150,7 +189,10 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
       const envelope = { ...next, replayIndex: targetIdx } as MazeZipState;
       stateRef.current = next;
       setState(next);
-      onStateChange(envelope, computeMazeZipProgressPercent(next, targetBoard));
+      onStateChange(
+        stripTransientUndoForSave(envelope),
+        computeMazeZipProgressPercent(next, targetBoard),
+      );
 
       if (isMazeZipSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -731,8 +773,8 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
         height: '100%',
         padding: isTight ? '3px' : isLandscape ? '4px 7px' : '6px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -774,10 +816,10 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
             gridTemplateRows: `repeat(${activePuzzle.rows}, ${cellPx}px)`,
             borderWidth: '2px',
             borderStyle: 'solid',
-            borderColor: isMazeMode ? '#3B4F54' : PRINT_PALETTE.ink,
+            borderColor: isMazeMode ? '#3B4F54' : PUZZLE_CSS_TOKENS.ink,
             background: isMazeMode
               ? 'radial-gradient(circle at 32% 24%, #EDF6F2 0%, #E2F0EB 55%, #D3E6DF 100%)'
-              : PRINT_PALETTE.paper,
+              : PUZZLE_CSS_TOKENS.paper,
             touchAction: 'none',
             overscrollBehavior: 'contain',
             cursor: isSolvedNow ? 'default' : 'crosshair',
@@ -830,15 +872,15 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                     borderBottomWidth: r === activePuzzle.rows - 1 ? '0px' : wallS ? '2.5px' : '0.5px',
                     borderLeftWidth: c === 0 ? '0px' : wallW ? '2.5px' : '0.5px',
                     borderStyle: 'solid',
-                    borderTopColor: wallN ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
-                    borderRightColor: wallE ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
-                    borderBottomColor: wallS ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
-                    borderLeftColor: wallW ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
+                    borderTopColor: wallN ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
+                    borderRightColor: wallE ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
+                    borderBottomColor: wallS ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
+                    borderLeftColor: wallW ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
                     backgroundColor: celebrating
                       ? '#D6ECDF'
                       : visited
                         ? '#E4EDF5'
-                        : PRINT_PALETTE.paper,
+                        : PUZZLE_CSS_TOKENS.paper,
                     pointerEvents: 'none',
                   }}
                 />
@@ -1263,9 +1305,9 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                     : PRINT_PALETTE.vermilion
                   : isReached
                     ? PRINT_PALETTE.cobalt
-                    : PRINT_PALETTE.paper;
+                    : PUZZLE_CSS_TOKENS.paper;
               const fg =
-                isStart || isEnd || isReached ? PRINT_PALETTE.inkOnAccent : PRINT_PALETTE.ink;
+                isStart || isEnd || isReached ? PRINT_PALETTE.inkOnAccent : PUZZLE_CSS_TOKENS.ink;
 
               return (
                 <g key={wp.number}>
@@ -1274,7 +1316,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                     cy={cy}
                     r={r}
                     fill={fill}
-                    stroke={PRINT_PALETTE.ink}
+                    stroke={PUZZLE_CSS_TOKENS.ink}
                     strokeWidth="1.8"
                   />
                   <text
@@ -1398,7 +1440,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                 style={{
                   fontSize: '12px',
                   fontWeight: 800,
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >
@@ -1483,7 +1525,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                     borderLeftColor: 'transparent',
                     borderRightColor: 'transparent',
                     backgroundColor: '#EFE4CE',
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: isNarrowLandscape ? '12.5px' : '13px',
                     fontWeight: 700,
@@ -1584,7 +1626,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

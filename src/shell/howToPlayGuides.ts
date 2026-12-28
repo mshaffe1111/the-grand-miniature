@@ -318,11 +318,201 @@ export const HOW_TO_PLAY_GUIDES: Record<PuzzleKind, HowToPlayGuide> = ALL_KINDS.
   {} as Record<PuzzleKind, HowToPlayGuide>,
 );
 
-export function getHowToPlayGuide(kind: PuzzleKind | string): HowToPlayGuide {
-  if (kind in HOW_TO_PLAY_GUIDES) {
-    return HOW_TO_PLAY_GUIDES[kind as PuzzleKind];
+export interface HowToPlayVolumeContext {
+  volumeId?: string;
+  issueNumber?: number;
+  pageTitle?: string;
+}
+
+/** World-authentic Field Guide tip attribution across all 10 anthology volumes & Brass Arcades */
+export function getVolumeTipHeading(volumeId?: string, issueNumber?: number): string {
+  const id = (volumeId ?? '').trim().toLowerCase();
+  if (id === 'arcade' || id === 'arcade2') return 'Watchmaker\u2019s Tip';
+  const num =
+    id.startsWith('vol') && /^\d+$/.test(id.slice(3))
+      ? Number(id.slice(3))
+      : typeof issueNumber === 'number'
+        ? issueNumber
+        : 1;
+  switch (num) {
+    case 2:
+      return 'Navigator\u2019s Tip';
+    case 3:
+      return 'Maestro\u2019s Tip';
+    case 4:
+      return 'Conductor\u2019s Tip';
+    case 5:
+      return 'Botanist\u2019s Tip';
+    case 6:
+      return 'Archivist\u2019s Tip';
+    case 7:
+      return 'Director\u2019s Tip';
+    case 8:
+      return 'P\u00e2tissier\u2019s Tip';
+    case 9:
+      return 'Clockkeeper\u2019s Tip';
+    case 10:
+      return 'Ringmaster\u2019s Tip';
+    default:
+      return 'Watchmaker\u2019s Tip';
   }
-  return HOW_TO_PLAY_GUIDES['mini-crossword'];
+}
+
+export interface VolumeFieldNotesCopy {
+  title: string;
+  spotDiffEmpty: string;
+  whatsWrongEmpty: string;
+}
+
+/** World-authentic Desktop right-rail Field Notes heading & empty-state copy across all 10 volumes & Arcades */
+export function getVolumeFieldNotesCopy(
+  volumeId?: string,
+  issueNumber?: number,
+): VolumeFieldNotesCopy {
+  const id = (volumeId ?? '').trim().toLowerCase();
+  if (id === 'arcade' || id === 'arcade2') {
+    return {
+      title: 'Watchmaker\u2019s Field Notes',
+      spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the brasswork note here.',
+      whatsWrongEmpty: 'Spot an absurdity on the plate to ink its punchline note here.',
+    };
+  }
+  const num =
+    id.startsWith('vol') && /^\d+$/.test(id.slice(3))
+      ? Number(id.slice(3))
+      : typeof issueNumber === 'number'
+        ? issueNumber
+        : 1;
+  switch (num) {
+    case 2:
+      return {
+        title: 'Navigator\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the maritime inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its shipboard note here.',
+      };
+    case 3:
+      return {
+        title: 'Maestro\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the conservatory note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its recital note here.',
+      };
+    case 4:
+      return {
+        title: 'Conductor\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the caboose inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its dining-car note here.',
+      };
+    case 5:
+      return {
+        title: 'Botanist\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the glasshouse specimen note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its botanical note here.',
+      };
+    case 6:
+      return {
+        title: 'Archivist\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the archive inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its catalog note here.',
+      };
+    case 7:
+      return {
+        title: 'Director\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the studio cut note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its production note here.',
+      };
+    case 8:
+      return {
+        title: 'P\u00e2tissier\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the patisserie inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its kitchen note here.',
+      };
+    case 9:
+      return {
+        title: 'Clockkeeper\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the lighthouse inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its watchtower note here.',
+      };
+    case 10:
+      return {
+        title: 'Ringmaster\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the pavilion inspection note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its showground note here.',
+      };
+    default:
+      return {
+        title: 'Watchmaker\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the horology note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its punchline note here.',
+      };
+  }
+}
+
+export function getHowToPlayGuide(
+  kind: PuzzleKind | string,
+  ctx?: HowToPlayVolumeContext,
+): HowToPlayGuide {
+  const base =
+    kind in HOW_TO_PLAY_GUIDES
+      ? HOW_TO_PLAY_GUIDES[kind as PuzzleKind]
+      : HOW_TO_PLAY_GUIDES['mini-crossword'];
+
+  const volId = (ctx?.volumeId ?? '').trim().toLowerCase();
+  const isVol4 = volId === 'vol4' || (volId === '' && ctx?.issueNumber === 4);
+
+  if (isVol4 && kind === 'clockwork-bridges') {
+    return {
+      ...base,
+      title: ctx?.pageTitle?.trim() || 'Viaduct Bridges',
+      steps: [
+        'Link numbered stone railway piers straight across or down with one or two brass rails.',
+        'Each pier number shows the exact total of rail spans attached to it.',
+        'Spans never cross, and every railway pier must join into one continuous Alpine viaduct.',
+      ],
+      proTip: 'Corner 4 piers and edge 6 piers lock double brass rails immediately.',
+      touchTip: 'Drag between two stone piers (or tap a rail lane) to cycle 1 → 2 → clear.',
+      desktopTip: 'Click or drag between stone piers; Ctrl+Z/Ctrl+Y undoes or redoes spans.',
+    };
+  }
+
+  if (isVol4 && kind === 'lantern-gallery') {
+    return {
+      ...base,
+      title: ctx?.pageTitle?.trim() || 'Berth Lanterns',
+      steps: [
+        'Place warm brass berth lamps in open sleeper corridors to illuminate every floor tile.',
+        'Lamps shine horizontally and vertically until blocked—never let two glare directly.',
+        'Numbered compartment walls show how many berth lamps must sit orthogonally beside them.',
+      ],
+      proTip: 'Mark × around 0 compartment walls first, then satisfy 4 and corner 2 walls.',
+      touchTip: 'Tap a corridor tile to cycle blank → berth lamp → × mark.',
+      desktopTip: 'Click corridor tiles to place berth lamps or × marks; Ctrl+Z/Ctrl+Y steps history.',
+    };
+  }
+
+  if (isVol4 && kind === 'clockwork-jumble') {
+    return {
+      ...base,
+      title: ctx?.pageTitle?.trim() || 'Express Jumble',
+      steps: [
+        'Unscramble each row of jumbled brass letter tiles into an everyday word.',
+        'Every solved word drops its circled brass-ticket letters into the bonus tray.',
+        'Arrange those bonus letters to crack the illustrated dining-car punchline.',
+      ],
+    };
+  }
+
+  if (isVol4 && kind === 'hangman') {
+    return {
+      ...base,
+      steps: [
+        'Read the dining-car category and clue to size up the hidden railway idiom.',
+        'Tap letters on the A–Z keyboard to fill every matching blank.',
+        'Solve the full phrase before all six stability jewels pop loose.',
+      ],
+    };
+  }
+
+  return base;
 }
 
 /**

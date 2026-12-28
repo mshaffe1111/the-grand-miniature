@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  getCachedPack11Module,
+  isCampaignPuzzleId,
+  loadPack11Module,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -42,11 +50,36 @@ export const GildedCalcudokuView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getGildedCalcudokuSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getGildedCalcudokuSeedPool(puzzle), [puzzle]);
+  const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedPack11Module()?.getPack11GildedCalcudoku() ?? null,
+    () => loadPack11Module().then((m) => m.getPack11GildedCalcudoku()),
+    `gc-p11:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (pack11Boards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, pack11Boards]);
   const [state, setState] = useState<GildedCalcudokuState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateCalcudokuState(seedPool[idx] ?? puzzle, savedState, idx);
   });
+  const deepGcHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepGcHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
+      deepGcHydratedRef.current = true;
+      const targetBoard = seedPool[savedIdx] ?? puzzle;
+      const next = hydrateCalcudokuState(targetBoard, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+      solvedFiredRef.current = evaluateCalcudoku(next, targetBoard).isSolved;
+    }
+  }, [baseSeedPool.length, lazyLoading, puzzle, savedState, seedPool]);
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
@@ -69,10 +102,11 @@ export const GildedCalcudokuView: React.FC<
     externalSolved,
     isSolvedNow: evaluation.isSolved,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeCalcudokuProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(evaluation.isSolved);
@@ -130,7 +164,7 @@ export const GildedCalcudokuView: React.FC<
 
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateCalcudokuState(targetBoard, savedState, idx);
     setState(next);
@@ -185,7 +219,7 @@ export const GildedCalcudokuView: React.FC<
       activePuzzleRef.current = targetBoard;
       setState(next);
       const pct = computeCalcudokuProgressPercent(next, targetBoard);
-      onStateChange(next, pct);
+      onStateChange(withBoardSaveStamp(next, targetBoard.id), pct);
 
       const ev = evaluateCalcudoku(next, targetBoard);
       if (ev.isSolved) {
@@ -451,8 +485,8 @@ export const GildedCalcudokuView: React.FC<
         paddingLeft: '6px',
         paddingRight: '6px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -509,8 +543,8 @@ export const GildedCalcudokuView: React.FC<
             height: `${boardPx}px`,
             borderWidth: '2.5px',
             borderStyle: 'solid',
-            borderColor: PRINT_PALETTE.ink,
-            backgroundColor: PRINT_PALETTE.paper,
+            borderColor: PUZZLE_CSS_TOKENS.ink,
+            backgroundColor: PUZZLE_CSS_TOKENS.paper,
             boxSizing: 'content-box',
           }}
         >
@@ -542,7 +576,7 @@ export const GildedCalcudokuView: React.FC<
                     ? '#F8E3A3'
                     : inSelectedCage
                       ? '#FAF0D4'
-                      : PRINT_PALETTE.paper;
+                      : PUZZLE_CSS_TOKENS.paper;
 
               const labelColor =
                 cageStatus === 'mismatch'
@@ -635,7 +669,7 @@ export const GildedCalcudokuView: React.FC<
                           ? PRINT_PALETTE.vermilion
                           : isHinted
                             ? PRINT_PALETTE.cobalt
-                            : PRINT_PALETTE.ink,
+                            : PUZZLE_CSS_TOKENS.ink,
                         pointerEvents: 'none',
                       }}
                     >
@@ -654,7 +688,7 @@ export const GildedCalcudokuView: React.FC<
                         fontWeight: 700,
                         lineHeight: 1.05,
                         letterSpacing: '0.04em',
-                        color: PRINT_PALETTE.graphite,
+                        color: PUZZLE_CSS_TOKENS.graphite,
                         textAlign: 'center',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -723,7 +757,7 @@ export const GildedCalcudokuView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

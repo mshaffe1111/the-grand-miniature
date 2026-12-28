@@ -21,6 +21,7 @@ export interface LanternGalleryState {
   redoStack: LanternCellMark[][][];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface LanternGlarePair {
@@ -161,8 +162,13 @@ export function hydrateLanternState(
   saved: LanternGalleryState | null | undefined,
   fallbackReplayIndex = 0,
 ): LanternGalleryState {
-  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.cells)) {
-    return createInitialLanternState(puzzle, fallbackReplayIndex);
+  if (
+    !saved ||
+    typeof saved !== 'object' ||
+    !Array.isArray(saved.cells) ||
+    (saved.boardId && saved.boardId !== puzzle.id)
+  ) {
+    return { ...createInitialLanternState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
   }
   const cleanCells = createEmptyLanternCells(puzzle.rows, puzzle.cols);
   for (let r = 0; r < puzzle.rows; r++) {

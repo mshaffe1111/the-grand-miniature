@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 7,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Velvet Theater Music Box",
+  "editorialContract": {
+    "voice": "NYT Mon-Wed x Gilbert & Sullivan x New Yorker — velvet backstage charm, crisp orchestral wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "hangmanRigQuips": {
+    "pageId": "v7-p07-hangman",
+    "stages": [
+      {
+        "wrongCount": 0,
+        "label": "Six Sandbags Set",
+        "quip": "All six brass sandbags balanced—crescent moon rides steady!"
+      },
+      {
+        "wrongCount": 1,
+        "label": "Bag #1 Slips",
+        "quip": "First sandbag slipped—just a slight wobble in Act One!"
+      },
+      {
+        "wrongCount": 2,
+        "label": "Two Bags Down",
+        "quip": "Two weights loose! Keep the gilded moon above the soprano."
+      },
+      {
+        "wrongCount": 3,
+        "label": "Fly-Rope Humming",
+        "quip": "Three bags slipped—drop a crisp vowel before intermission!"
+      },
+      {
+        "wrongCount": 4,
+        "label": "Moon Dipping Low!",
+        "quip": "Four weights gone! Orchestra strings playing double-time!"
+      },
+      {
+        "wrongCount": 5,
+        "label": "One Sandbag Left!",
+        "quip": "Last brass sandbag holding—choose that final letter sharp!"
+      },
+      {
+        "wrongCount": 6,
+        "label": "Curtain Drop!",
+        "quip": "SWOOSH! Velvet curtain hid the wobble—reset and encore!"
+      }
+    ],
+    "win": "Cue nailed right on the downbeat! Standing ovation from Box A!",
+    "tumbleNoSpoiler": "That backstage phrase missed its cue—reset the ropes and retry!"
+  },
+  "whatsWrongPunchlines": {
+    "pageId": "v7-p02-whats-wrong",
+    "items": [
+      {
+        "id": "v7ww-whisk-baton",
+        "shortLabel": "Kitchen-Whisk Baton",
+        "punchline": "Maestro conducting Beethoven with a pastry wire whisk!"
+      },
+      {
+        "id": "v7ww-flamingo-balcony",
+        "shortLabel": "Opera Flamingo",
+        "punchline": "Pink flamingo perched in Box One—strictly on one leg."
+      },
+      {
+        "id": "v7ww-anchor-flyloft",
+        "shortLabel": "Fly-Loft Anchor",
+        "punchline": "Battleship anchor rigged to lower a delicate paper moon!"
+      },
+      {
+        "id": "v7ww-celery-bouquet",
+        "shortLabel": "Celery Bouquet",
+        "punchline": "Crisp stalk of celery tossed to the soprano after Act Two."
+      },
+      {
+        "id": "v7ww-lawnmower-wing",
+        "shortLabel": "Stage Lawnmower",
+        "punchline": "Push mower trimming velvet carpet right in the wings!"
+      },
+      {
+        "id": "v7ww-snorkel-tuba",
+        "shortLabel": "Flippered Tubaist",
+        "punchline": "Tuba player in swim flippers—expecting deep brass notes?"
+      },
+      {
+        "id": "v7ww-cheese-spotlight",
+        "shortLabel": "Swiss-Cheese Gel",
+        "punchline": "Slice of Swiss cheese casting a polka-dot spotlight!"
+      },
+      {
+        "id": "v7ww-toaster-prompter",
+        "shortLabel": "Buttered Cue Toast",
+        "punchline": "Prompter's box popping golden toast instead of stage cues!"
+      },
+      {
+        "id": "v7ww-giraffe-dressing",
+        "shortLabel": "Wigged Giraffe",
+        "punchline": "Powdered Baroque wig perched eight feet up in dressing!"
+      },
+      {
+        "id": "v7ww-vacuum-cylinder",
+        "shortLabel": "Barber-Pole Cylinder",
+        "punchline": "Spinning barber pole playing the music-box brass comb!"
+      }
+    ],
+    "halfwayToast": "Five backstage pranks spotted—five more await before Act Two.",
+    "completeToast": "All ten music-box gags caught before the overture began!"
+  },
+  "spotDiffPunchlines": {
+    "pageId": "v7-p12-spot-diff",
+    "items": [
+      {
+        "id": "v7sd-mirror-bulbs",
+        "shortLabel": "Three Mirror Bulbs",
+        "punchline": "One vanity bulb blinked out right before curtain call!"
+      },
+      {
+        "id": "v7sd-mask-plumes",
+        "shortLabel": "Two Mask Plumes",
+        "punchline": "Venetian masquerade mask shed a dramatic feather plume."
+      },
+      {
+        "id": "v7sd-drape-tassel",
+        "shortLabel": "Twin Gold Tassels",
+        "punchline": "Bonus gold silk tassel appeared on the crimson drapery."
+      },
+      {
+        "id": "v7sd-vase-roses",
+        "shortLabel": "Third Crimson Rose",
+        "punchline": "Secret admirer slipped a third crimson rose into the vase!"
+      },
+      {
+        "id": "v7sd-key-handle",
+        "shortLabel": "Turned Brass Key",
+        "punchline": "Wind-up music-box key rotated a neat quarter-turn!"
+      },
+      {
+        "id": "v7sd-atomizer-tassel",
+        "shortLabel": "Tipped Atomizer",
+        "punchline": "Perfume bulb tassel flipped across the marble vanity."
+      },
+      {
+        "id": "v7sd-opera-glasses",
+        "shortLabel": "Folded Opera Glasses",
+        "punchline": "Mother-of-pearl opera glasses snapped neatly shut."
+      },
+      {
+        "id": "v7sd-glove-buttons",
+        "shortLabel": "Two Pearl Buttons",
+        "punchline": "One tiny pearl button slipped off the evening satin glove."
+      }
+    ],
+    "halfwayToast": "Four dressing-room shifts flagged—four more hide in velvet.",
+    "completeToast": "All eight vanity tweaks caught—take a well-earned bow!"
+  },
+  "connectionsWit": {
+    "pageId": "v7-p08-connections",
+    "oneAway": "Three voices in harmony—just one tile sings a different part.",
+    "alreadyGuessed": "Already rehearsed that quartet—cue up a fresh four-tile mix.",
+    "lossNoSpoiler": "Missed that curtain cue! Reset the velvet board and try fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-v7-music-voice-trap",
+        "triggerTiles": ["ALTO", "BASS", "TENOR", "MUSIC"],
+        "taunt": "Musical decoy! MUSIC belongs strictly with ___ BOX, not vocals."
+      },
+      {
+        "id": "rh-v7-shadow-stage-trap",
+        "triggerTiles": ["AISLE", "BALCONY", "STAGE", "SHADOW"],
+        "taunt": "Leave SHADOW for ___ BOX—bring LOBBY into theater spaces!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Opera Voice Types",
+        "line": "Bravo! Four classic opera ranges hit every note on pitch."
+      },
+      {
+        "tier": 2,
+        "category": "Classic Dessert Pies",
+        "line": "Intermission pastry tray cleared—four warm pie slices locked!"
+      },
+      {
+        "tier": 3,
+        "category": "Parts of a Theater",
+        "line": "Full house! Every gilded hall space sorted from lobby to stage."
+      },
+      {
+        "tier": 4,
+        "category": "___ BOX",
+        "line": "Encore! You cracked MUSIC and nailed all four ___ BOX pairs!"
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v7-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Opening Overture",
+        "line": "One-row standing ovation! Rose petals raining from Box One!"
+      },
+      "2": {
+        "rankTitle": "Prima Donna",
+        "line": "Two crisp rows—pure velvet poise under the brass footlights."
+      },
+      "3": {
+        "rankTitle": "Triple Encore",
+        "line": "Three clean bars—in perfect tempo with the music-box comb!"
+      },
+      "4": {
+        "rankTitle": "Matinee Pro",
+        "line": "Four neat lines—smooth as a gilded Venetian curtain rise."
+      },
+      "5": {
+        "rankTitle": "Fifth-Act Save",
+        "line": "Nailed the dramatic climax right on Row Five!"
+      },
+      "6": {
+        "rankTitle": "Final Curtain Call",
+        "line": "Saved on the sixth measure—thunderous gallery applause!"
+      }
+    },
+    "loss": "That five-letter aria slipped backstage—reset and encore!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v7-p10-murdle",
+    "caseTitle": "Case #17: The Vanished Conductor's Baton",
+    "suspects": [
+      {
+        "id": "bianca",
+        "name": "Bianca Trill",
+        "alibiQuip": "Strict vocal scales only—dusty stage stairs ruin high C!",
+        "accusedWrong": "Accusing the lead soprano? Check your playbill clues again!",
+        "accusedRight": "Nonsense—I never touched the conductor's prized prop!"
+      },
+      {
+        "id": "lorenzo",
+        "name": "Lorenzo Bow",
+        "alibiQuip": "Just checking resonance and rosin before our grand encore!",
+        "accusedWrong": "Not so fast—recheck the rehearsal clues before pointing!",
+        "accusedRight": "Guilty! I only wanted to conduct one tiny solo encore!"
+      },
+      {
+        "id": "margo",
+        "name": "Margo Plush",
+        "alibiQuip": "Every moon cue ran on the second—check my prompt book!",
+        "accusedWrong": "Wrong backstage suspect! Review your grid notes and retry.",
+        "accusedRight": "Not me—I was busy keeping opening night strictly on time!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That performer's alibi holds firm—recheck clues and retry!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v7-p04-nonogram",
+    "25": "Carved spruce scroll appearing—keep stamping those crisp runs!",
+    "50": "Halfway inked! The curved waist and f-holes are taking shape.",
+    "75": "Three-quarters tuned—just the ebony tailpiece left to ink!",
+    "100": "Strings tuned sharp! Your Orchestra Concert Violin sings!"
+  },
+  "rebusHintNudges": {
+    "pageId": "v7-p09-rebus",
+    "byFrameId": {
+      "v7-rb01-undercover-agent": "Spot the sneaky operative tucked directly beneath the bedding!",
+      "v7-rb02-just-in-case": "Read the small fairness word sitting cleanly inside the frame!",
+      "v7-rb03-double-trouble": "Count how many copies of that playful word appear side-by-side!",
+      "v7-rb04-time-on-my-hands": "Notice the clock noun resting directly atop the pair of palms!",
+      "v7-rb05-travel-overseas": "Read the voyage verb hovering cleanly above those repeated C's!"
+    },
+    "universalFallbackNudge": "Say the repetition, nesting, or stacking position out loud!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Overture 5×5 stamped—the brass music-box comb chimes clean!",
+    "classicComplete": "Golden Prelude 7×7 solved cold—bravo from the velvet gallery!",
+    "wordSearchHalfway": "Four backstage props logged—four more wait in the wings.",
+    "wordSearchComplete": "All eight theater props cleared—house lights dimming gently!",
+    "pivotHint": "Switched Across and Down—let crossing letters carry the aria."
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "ENCORE",
+    "headline": "THE STAGE MANAGER'S FINAL PLAYBILL",
+    "epilogue": "As the gilded brass comb chimes its final baroque chord and crimson curtains bow closed over the velvet miniature stage, Issue Seven claims its golden playbill stamp. Seven worlds solved in ink and wit—onward to our next collector's folio!"
+  }
+}

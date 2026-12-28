@@ -57,6 +57,7 @@ export interface BrassKakuroState {
   redoStack: KakuroSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
   /** Sticky flag set permanently once ANY Brass Kakuro board is solved with 0 hints */
   spotlessBoardSolved?: boolean;
 }
@@ -287,7 +288,9 @@ export function hydrateKakuroState(
   saved: BrassKakuroState | null | undefined,
   replayIndex = 0,
 ): BrassKakuroState {
-  if (!saved) return createInitialKakuroState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialKakuroState(board, replayIndex), boardId: board.id };
+  }
   const index = buildKakuroIndex(board);
   const first = index.openCells[0];
   const values = sanitizeValues(saved.values, board);

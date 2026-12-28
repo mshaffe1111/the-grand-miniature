@@ -1,0 +1,4036 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-18",
+  "packTitle": "Sprint 5/6 Mega Puzzle Pack #18 — Newer Games Mega Expansion Wave 5",
+  "packSubtitle": "Sixty-eight mathematically proven boards expanding Codewords (+12 -> 45), Letter Wheels (+12 -> 54), Word Ladders (+12 -> 63), Cryptograms (+12 -> 62), Brass Cross-Wordles (+10 -> 62), and Clockwork Jumbles (+10 -> 61)!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "codewordsAdded": 12,
+    "letterWheelsAdded": 12,
+    "wordLaddersAdded": 12,
+    "cryptogramsAdded": 12,
+    "crossWordlesAdded": 10,
+    "clockworkJumblesAdded": 10,
+    "totalBoardsAdded": 68,
+    "allMathematicallyProven": true
+  },
+  "codewordReplayBoards": [
+    {
+      "id": "code-pack-33-alpine-lodge",
+      "order": 33,
+      "type": "codeword",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Alpine Lodge 7×7",
+      "title": "Alpine Lodge Cipher 7×7",
+      "flavorNote": "Eighteen crisp mountain-lodge digits—zero written clues!",
+      "editorialIntro": "Zero written clues—decode all 18 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped E, N, and R expose doubled E right across the dead-center three-letter word!",
+        "Notice the upper seven-letter spine opens R-E-_-N-_-N-_ with twin N's in plain sight.",
+        "Check the left vertical spine's alternating E and N crossings to sweep the corners."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "HAS#CRY",
+        "EGO#HUE",
+        "REMNANT",
+        "##EEL##",
+        "TROWELS",
+        "WIN#TIE",
+        "ODE#SPA"
+      ],
+      "letterToCode": {
+        "A": 6,
+        "C": 4,
+        "D": 18,
+        "E": 5,
+        "G": 7,
+        "H": 13,
+        "I": 12,
+        "L": 16,
+        "M": 2,
+        "N": 14,
+        "O": 9,
+        "P": 1,
+        "R": 8,
+        "S": 17,
+        "T": 3,
+        "U": 10,
+        "W": 15,
+        "Y": 11
+      },
+      "starterLetters": [
+        "E",
+        "N",
+        "R"
+      ],
+      "distinctLetterCount": 18,
+      "marqueeWords": [
+        "REMNANT",
+        "TROWELS",
+        "SOMEONE",
+        "CHALETS"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 18 Alpine Lodge cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-34-garden-cottage",
+      "order": 34,
+      "type": "codeword",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Cottage 7×7",
+      "title": "Garden Cottage Cipher 7×7",
+      "flavorNote": "Fifteen compact cottage digits across twenty-two crisp words!",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Your starters (A, B, L) spell the bottom-left row-five three-letter word outright!",
+        "Spot the stamped doubled B anchoring the middle of the lower horizontal marquee.",
+        "Let the top-row twin C-openers confirm vowels across both upper corners."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "COT#CAN",
+        "AIR#AGO",
+        "BLENDER",
+        "##MAD##",
+        "RABBITS",
+        "ALL#EEL",
+        "TEE#SAY"
+      ],
+      "letterToCode": {
+        "A": 14,
+        "B": 8,
+        "C": 12,
+        "D": 11,
+        "E": 1,
+        "G": 6,
+        "I": 10,
+        "L": 13,
+        "M": 3,
+        "N": 15,
+        "O": 5,
+        "R": 7,
+        "S": 2,
+        "T": 4,
+        "Y": 9
+      },
+      "starterLetters": [
+        "A",
+        "B",
+        "L"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "BLENDER",
+        "RABBITS",
+        "TREMBLE",
+        "CADDIES"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 15 Cottage cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-35-sleuth-parlor",
+      "order": 35,
+      "type": "codeword",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Sleuth Study 7×7",
+      "title": "Sleuth Parlor Cipher 7×7",
+      "flavorNote": "Sixteen parlor-study cipher numbers packed with crisp hooks!",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped E, O, and R reveal a bottom-left three-letter entry ending in doubled O!",
+        "Look along the right vertical spine for a stamped doubled E right before R.",
+        "Use the center three-letter _ _ R word to confirm the left vertical doubled S."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "HIS#MOP",
+        "ACE#EAR",
+        "MYSTERY",
+        "##SIR##",
+        "THINKER",
+        "WOO#AGO",
+        "OWN#TOW"
+      ],
+      "letterToCode": {
+        "A": 12,
+        "C": 7,
+        "E": 1,
+        "G": 5,
+        "H": 6,
+        "I": 13,
+        "K": 9,
+        "M": 10,
+        "N": 2,
+        "O": 11,
+        "P": 15,
+        "R": 16,
+        "S": 8,
+        "T": 4,
+        "W": 14,
+        "Y": 3
+      },
+      "starterLetters": [
+        "E",
+        "O",
+        "R"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "MYSTERY",
+        "THINKER",
+        "SESSION",
+        "MEERKAT"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 16 Sleuth Study cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-36-vintage-cellar",
+      "order": 36,
+      "type": "codeword",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Cellar Desk 7×7",
+      "title": "Vintage Cellar Cipher 7×7",
+      "flavorNote": "Sixteen wine-vault cipher digits set in clean 180° symmetry.",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "With A, C, and E stamped, both top-row three-letter words open with C-A-_!",
+        "Spot a crisp doubled O nestled right inside the left vertical seven-letter marquee.",
+        "Check the lower horizontal spine's two stamped E's to unlock the remaining consonants."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "CAB#CAT",
+        "OIL#LIE",
+        "BROCADE",
+        "##OAR##",
+        "TEMPEST",
+        "AGE#TAR",
+        "NOD#SPY"
+      ],
+      "letterToCode": {
+        "A": 14,
+        "B": 7,
+        "C": 8,
+        "D": 6,
+        "E": 3,
+        "G": 16,
+        "I": 5,
+        "L": 10,
+        "M": 12,
+        "N": 4,
+        "O": 11,
+        "P": 1,
+        "R": 13,
+        "S": 15,
+        "T": 2,
+        "Y": 9
+      },
+      "starterLetters": [
+        "A",
+        "C",
+        "E"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "BROCADE",
+        "TEMPEST",
+        "BLOOMED",
+        "CLARETS"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 16 Cellar Desk cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-37-harbor-regatta",
+      "order": 37,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Regatta 7×7",
+      "title": "Harbor Regatta Cipher 7×7",
+      "flavorNote": "Sixteen lakeside racing digits—smooth deduction end to end!",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped B, E, and N reveal a bottom-left three-letter word ending in doubled N!",
+        "Notice the right vertical spine carries E, B, E, and N cleanly across its seven cells.",
+        "Use the dead-center three-letter word ending in B to confirm the lower horizontal spine."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "HIP#VET",
+        "ACE#EGO",
+        "SYNERGY",
+        "##DAB##",
+        "BOATERS",
+        "INN#NAP",
+        "BET#ANY"
+      ],
+      "letterToCode": {
+        "A": 14,
+        "B": 1,
+        "C": 5,
+        "D": 12,
+        "E": 6,
+        "G": 3,
+        "H": 2,
+        "I": 13,
+        "N": 7,
+        "O": 11,
+        "P": 15,
+        "R": 9,
+        "S": 16,
+        "T": 10,
+        "V": 8,
+        "Y": 4
+      },
+      "starterLetters": [
+        "B",
+        "E",
+        "N"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "SYNERGY",
+        "BOATERS",
+        "PENDANT",
+        "VERBENA"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 16 Regatta cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-38-orchard-mill",
+      "order": 38,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Orchard Mill 7×7",
+      "title": "Orchard Mill Cipher 7×7",
+      "flavorNote": "Sixteen woodland-mill digits anchored by twin doubled pairs!",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Track the left vertical marquee—it pairs a doubled O right beside stamped doubled L!",
+        "Check the lower-right three-letter entry ending in stamped L right after doubled E.",
+        "Use stamped A, L, and N along the lower horizontal spine to clear the top corners."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "PAW#SEA",
+        "AGO#TAN",
+        "LEOPARD",
+        "##LET##",
+        "WALNUTS",
+        "ICE#EEL",
+        "TEN#SAY"
+      ],
+      "letterToCode": {
+        "A": 2,
+        "C": 5,
+        "D": 13,
+        "E": 15,
+        "G": 10,
+        "I": 7,
+        "L": 3,
+        "N": 14,
+        "O": 11,
+        "P": 8,
+        "R": 12,
+        "S": 6,
+        "T": 4,
+        "U": 1,
+        "W": 9,
+        "Y": 16
+      },
+      "starterLetters": [
+        "A",
+        "L",
+        "N"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "LEOPARD",
+        "WALNUTS",
+        "WOOLLEN",
+        "STATUES"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 16 Orchard Mill cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-39-library-folio",
+      "order": 39,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Folio Desk 7×7",
+      "title": "Library Folio Cipher 7×7",
+      "flavorNote": "Fifteen compact press-room digits with three stamped E hooks!",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped E, L, and N reveal five of seven slots along the lower horizontal marquee!",
+        "Notice the upper horizontal spine begins E-N- and repeats N near its close.",
+        "Let the center _A-N word lock the crossing vertical spines smoothly."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "OIL#PRO",
+        "DOE#LAP",
+        "ENCHANT",
+        "##TAN##",
+        "ELEMENT",
+        "AIR#TAR",
+        "TEN#SPY"
+      ],
+      "letterToCode": {
+        "A": 13,
+        "C": 5,
+        "D": 14,
+        "E": 1,
+        "H": 8,
+        "I": 4,
+        "L": 3,
+        "M": 6,
+        "N": 12,
+        "O": 10,
+        "P": 9,
+        "R": 2,
+        "S": 15,
+        "T": 7,
+        "Y": 11
+      },
+      "starterLetters": [
+        "E",
+        "L",
+        "N"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "ENCHANT",
+        "ELEMENT",
+        "LECTERN",
+        "PLANETS"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 15 Folio Desk cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-40-bakery-window",
+      "order": 40,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Bakery Bench 7×7",
+      "title": "Bakery Window Cipher 7×7",
+      "flavorNote": "Fifteen warm pastry-shop digits packed with crisp doubles!",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Your starters (A, G, R) spot stamped doubled G closing the bottom-right three-letter word!",
+        "Look at the upper horizontal marquee—twin stamped R's frame a sharp doubled consonant.",
+        "Check the dead-center word ending in doubled E to sweep the remaining vowels."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "PEP#RAN",
+        "OAR#EGO",
+        "DRESSER",
+        "##TEE##",
+        "LIZARDS",
+        "ACE#VIA",
+        "GEL#EGG"
+      ],
+      "letterToCode": {
+        "A": 3,
+        "C": 5,
+        "D": 11,
+        "E": 9,
+        "G": 14,
+        "I": 1,
+        "L": 4,
+        "N": 15,
+        "O": 10,
+        "P": 8,
+        "R": 13,
+        "S": 6,
+        "T": 12,
+        "V": 7,
+        "Z": 2
+      },
+      "starterLetters": [
+        "A",
+        "G",
+        "R"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "DRESSER",
+        "LIZARDS",
+        "PRETZEL",
+        "RESERVE"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 15 Bakery Bench cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-41-atelier-loom",
+      "order": 41,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Atelier Loom 7×7",
+      "title": "Atelier Loom Cipher 7×7",
+      "flavorNote": "Seventeen woven studio digits—every single cell checked!",
+      "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped C, D, and E reveal a doubled P right before E-D on the upper horizontal spine!",
+        "Check the right vertical marquee ending with stamped doubled E before its final letter.",
+        "Spot the bottom-right row-five palindrome (_-E-_) to confirm Y cleanly."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "DOC#USE",
+        "EAR#MEN",
+        "WRAPPED",
+        "##NOT##",
+        "SPIDERS",
+        "HEN#EYE",
+        "EGG#NET"
+      ],
+      "letterToCode": {
+        "A": 6,
+        "C": 13,
+        "D": 17,
+        "E": 12,
+        "G": 4,
+        "H": 7,
+        "I": 11,
+        "M": 3,
+        "N": 2,
+        "O": 16,
+        "P": 15,
+        "R": 10,
+        "S": 8,
+        "T": 5,
+        "U": 9,
+        "W": 1,
+        "Y": 14
+      },
+      "starterLetters": [
+        "C",
+        "D",
+        "E"
+      ],
+      "distinctLetterCount": 17,
+      "marqueeWords": [
+        "WRAPPED",
+        "SPIDERS",
+        "CRANING",
+        "UMPTEEN"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 17 Atelier Loom cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-42-paper-folding",
+      "order": 42,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Paper Desk 7×7",
+      "title": "Paper Studio Cipher 7×7",
+      "flavorNote": "Seventeen crisp studio digits balanced in 180° symmetry!",
+      "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "With A, D, and O stamped, both center row and lower-right row-five open D-O-_!",
+        "Check the right vertical marquee—twin stamped A's and O's frame the whole column.",
+        "Spot the bottom-left word ending in doubled G to wrap the final rare consonant."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "LAW#ASH",
+        "AGO#VIA",
+        "PERFORM",
+        "##DOC##",
+        "ORIGAMI",
+        "DIN#DON",
+        "EGG#OWN"
+      ],
+      "letterToCode": {
+        "A": 4,
+        "C": 3,
+        "D": 6,
+        "E": 2,
+        "F": 11,
+        "G": 7,
+        "H": 13,
+        "I": 5,
+        "L": 8,
+        "M": 1,
+        "N": 9,
+        "O": 14,
+        "P": 15,
+        "R": 12,
+        "S": 16,
+        "V": 17,
+        "W": 10
+      },
+      "starterLetters": [
+        "A",
+        "D",
+        "O"
+      ],
+      "distinctLetterCount": 17,
+      "marqueeWords": [
+        "PERFORM",
+        "ORIGAMI",
+        "WORDING",
+        "AVOCADO"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 17 Paper Desk cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-43-herb-patisserie",
+      "order": 43,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Spice Pantry 7×7",
+      "title": "Herb Pantry Cipher 7×7",
+      "flavorNote": "Fifteen culinary cipher digits with twin E palindrome hooks!",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "Stamped A, E, and R expose a crisp bottom-right palindrome (E-_-E) immediately!",
+        "Notice the left vertical spine frames a doubled consonant cleanly between twin E's.",
+        "Use the upper horizontal starter R-E-A pattern to unlock both top corners."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "WAS#PIT",
+        "HIT#ROW",
+        "OREGANO",
+        "##PAL##",
+        "REPLICA",
+        "AGE#NOT",
+        "NOR#EYE"
+      ],
+      "letterToCode": {
+        "A": 6,
+        "C": 4,
+        "E": 5,
+        "G": 12,
+        "H": 8,
+        "I": 1,
+        "L": 9,
+        "N": 2,
+        "O": 3,
+        "P": 7,
+        "R": 11,
+        "S": 14,
+        "T": 13,
+        "W": 10,
+        "Y": 15
+      },
+      "starterLetters": [
+        "A",
+        "E",
+        "R"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "OREGANO",
+        "REPLICA",
+        "STEPPER",
+        "PRALINE"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 15 Spice Pantry cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "code-pack-44-concert-brass",
+      "order": 44,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Brass Loft 7×7",
+      "title": "Concert Brass Cipher 7×7",
+      "flavorNote": "Fifteen orchestral cipher digits—brisk corner-to-center flow!",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
+      "strategyTips": [
+        "With E, O, and R stamped, the upper horizontal spine reads _-O-R-O-_-E-_ on arrival!",
+        "Spot stamped doubled R anchoring the middle of the left vertical seven-letter spine.",
+        "Check the dead-center R-_-D crossing to finish the last four rare consonants."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "SAT#WAG",
+        "EGO#ICE",
+        "CORONET",
+        "##RID##",
+        "PRELUDE",
+        "RAN#PUN",
+        "OPT#SOD"
+      ],
+      "letterToCode": {
+        "A": 15,
+        "C": 9,
+        "D": 10,
+        "E": 6,
+        "G": 8,
+        "I": 11,
+        "L": 13,
+        "N": 4,
+        "O": 14,
+        "P": 3,
+        "R": 5,
+        "S": 12,
+        "T": 1,
+        "U": 7,
+        "W": 2
+      },
+      "starterLetters": [
+        "E",
+        "O",
+        "R"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "CORONET",
+        "PRELUDE",
+        "TORRENT",
+        "WINDUPS"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All 15 Brass Loft cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    }
+  ],
+  "letterWheelReplayBoards": [
+    {
+      "id": "lw-pack-40-artisan-forge",
+      "order": 40,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Artisan Forge",
+      "center": "F",
+      "outer": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "CRAFTED"
+      ],
+      "flavorNote": "F-centered workbench ring spinning forty-four S-free words!",
+      "validWords": [
+        "AFTER",
+        "CAFE",
+        "CARAFE",
+        "CRAFT",
+        "CRAFTED",
+        "CRAFTER",
+        "DAFT",
+        "DEAF",
+        "DEAFER",
+        "DEFEAT",
+        "DEFECT",
+        "DEFER",
+        "DEFT",
+        "DRAFT",
+        "EFFACE",
+        "EFFECT",
+        "EFFETE",
+        "FACE",
+        "FACET",
+        "FACT",
+        "FADE",
+        "FARCE",
+        "FARE",
+        "FATE",
+        "FEAR",
+        "FEAT",
+        "FEED",
+        "FEEDER",
+        "FEET",
+        "FERRET",
+        "FETA",
+        "FETE",
+        "FREE",
+        "FREED",
+        "FREER",
+        "FRET",
+        "RAFT",
+        "RAFTED",
+        "RAFTER",
+        "REEF",
+        "REEFED",
+        "REEFER",
+        "REFER",
+        "TAFFETA"
+      ]
+    },
+    {
+      "id": "lw-pack-41-valiant-crest",
+      "order": 41,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Valiant Crest",
+      "center": "R",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "O",
+        "U"
+      ],
+      "featuredPangrams": [
+        "COURAGE"
+      ],
+      "flavorNote": "R-centered guild wheel hiding a bold seven-letter virtue!",
+      "validWords": [
+        "ACRE",
+        "AGREE",
+        "AREA",
+        "ARGUE",
+        "AUGUR",
+        "AURA",
+        "CARE",
+        "CAREER",
+        "CARGO",
+        "CORE",
+        "CORER",
+        "COUGAR",
+        "COURAGE",
+        "CRAG",
+        "CURE",
+        "EAGER",
+        "ECRU",
+        "ERGO",
+        "ERROR",
+        "EURO",
+        "GARAGE",
+        "GEAR",
+        "GORGE",
+        "GRACE",
+        "GROCER",
+        "GROG",
+        "GURU",
+        "OCCUR",
+        "OGRE",
+        "ORCA",
+        "RACE",
+        "RACER",
+        "RAGE",
+        "RARE",
+        "REAR",
+        "RECUR",
+        "ROAR",
+        "ROARER",
+        "ROCOCO",
+        "ROGER",
+        "ROGUE",
+        "ROUGE",
+        "URGE"
+      ]
+    },
+    {
+      "id": "lw-pack-42-mythic-mosaic",
+      "order": 42,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Mythic Mosaic",
+      "center": "C",
+      "outer": [
+        "A",
+        "E",
+        "H",
+        "I",
+        "M",
+        "R"
+      ],
+      "featuredPangrams": [
+        "CHIMERA"
+      ],
+      "flavorNote": "C-centered fable hive hiding a classic seven-letter beast!",
+      "validWords": [
+        "ACHE",
+        "ACME",
+        "ACRE",
+        "ARCH",
+        "ARCHER",
+        "CACHE",
+        "CAME",
+        "CAMERA",
+        "CARE",
+        "CAREER",
+        "CARRIER",
+        "CERAMIC",
+        "CHAI",
+        "CHAIR",
+        "CHAR",
+        "CHARM",
+        "CHARMER",
+        "CHEER",
+        "CHIC",
+        "CHIME",
+        "CHIMERA",
+        "CIRCA",
+        "CRAM",
+        "CREAM",
+        "CREAMER",
+        "CREME",
+        "CRIER",
+        "CRIME",
+        "EACH",
+        "EMCEE",
+        "MACE",
+        "MACH",
+        "MARACA",
+        "MARCH",
+        "MICA",
+        "MICE",
+        "MIMIC",
+        "RACE",
+        "RACER",
+        "RACIER",
+        "REACH",
+        "RICE",
+        "RICH",
+        "RICHER"
+      ]
+    },
+    {
+      "id": "lw-pack-43-gavel-gallery",
+      "order": 43,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Gavel Gallery",
+      "center": "T",
+      "outer": [
+        "A",
+        "C",
+        "I",
+        "N",
+        "O",
+        "U"
+      ],
+      "featuredPangrams": [
+        "AUCTION",
+        "CAUTION"
+      ],
+      "flavorNote": "T-centered bid wheel hiding twin seven-letter anagrams!",
+      "validWords": [
+        "ACTION",
+        "ANTI",
+        "ANTIC",
+        "ATTAIN",
+        "ATTIC",
+        "AUCTION",
+        "AUNT",
+        "AUTO",
+        "CACTI",
+        "CANNOT",
+        "CANTATA",
+        "CAUTION",
+        "CITATION",
+        "COAT",
+        "COCONUT",
+        "CONCOCT",
+        "CONTACT",
+        "CONTAIN",
+        "COTTON",
+        "COUNT",
+        "CUTOUT",
+        "INTO",
+        "NATION",
+        "NOTATION",
+        "NOTION",
+        "ONTO",
+        "TACO",
+        "TACT",
+        "TAUT",
+        "TINT",
+        "TITAN",
+        "TITANIC",
+        "TOCCATA",
+        "TONIC",
+        "TOON",
+        "TOOT",
+        "TOUT",
+        "TUITION",
+        "TUNA",
+        "TUNIC",
+        "TUTU",
+        "UNCUT",
+        "UNIT",
+        "UNTO"
+      ]
+    },
+    {
+      "id": "lw-pack-44-typeset-desk",
+      "order": 44,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Typeset Desk",
+      "center": "G",
+      "outer": [
+        "A",
+        "D",
+        "E",
+        "O",
+        "R",
+        "W"
+      ],
+      "featuredPangrams": [
+        "WORDAGE"
+      ],
+      "flavorNote": "G-centered press-room hive packed with forty-three brisk words!",
+      "validWords": [
+        "AGED",
+        "AGREE",
+        "DAGGER",
+        "DEGREE",
+        "DODGE",
+        "DODGED",
+        "DODGER",
+        "DOGEAR",
+        "DOGGED",
+        "DREDGE",
+        "EAGER",
+        "EDGE",
+        "ERGO",
+        "GAGE",
+        "GARAGE",
+        "GEAR",
+        "GEARED",
+        "GOAD",
+        "GOADED",
+        "GOOD",
+        "GORGE",
+        "GORGED",
+        "GRAD",
+        "GRADE",
+        "GRADED",
+        "GRADER",
+        "GREED",
+        "GREW",
+        "GROG",
+        "GROW",
+        "GROWER",
+        "OGRE",
+        "RAGE",
+        "RAGGED",
+        "REGARD",
+        "REGREW",
+        "REGROW",
+        "ROGER",
+        "WAGE",
+        "WAGER",
+        "WAGERED",
+        "WEDGE",
+        "WORDAGE"
+      ]
+    },
+    {
+      "id": "lw-pack-45-brass-refit",
+      "order": 45,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Brass Refit",
+      "center": "P",
+      "outer": [
+        "A",
+        "D",
+        "E",
+        "G",
+        "R",
+        "U"
+      ],
+      "featuredPangrams": [
+        "UPGRADE"
+      ],
+      "flavorNote": "P-centered workshop ring hiding a crisp seven-letter boost!",
+      "validWords": [
+        "APPEAR",
+        "DAPPER",
+        "DEEP",
+        "DEEPER",
+        "DRAPE",
+        "DRAPED",
+        "DRAPER",
+        "DUPE",
+        "GAPE",
+        "GRAPE",
+        "PADDED",
+        "PAGE",
+        "PAPA",
+        "PAPER",
+        "PARADE",
+        "PARE",
+        "PARRED",
+        "PAUPER",
+        "PEAR",
+        "PEEP",
+        "PEEPED",
+        "PEER",
+        "PEERED",
+        "PEGGED",
+        "PEPPED",
+        "PEPPER",
+        "PREP",
+        "PUPPED",
+        "PURE",
+        "PUREE",
+        "PUREED",
+        "PURER",
+        "PURGE",
+        "PURGED",
+        "PURGER",
+        "PURR",
+        "PURRED",
+        "RAPPED",
+        "RAPPER",
+        "REAP",
+        "REAPED",
+        "REAPER",
+        "UPGRADE",
+        "UPPER"
+      ]
+    },
+    {
+      "id": "lw-pack-46-heron-marsh",
+      "order": 46,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Heron Marsh",
+      "center": "N",
+      "outer": [
+        "A",
+        "D",
+        "E",
+        "L",
+        "T",
+        "W"
+      ],
+      "featuredPangrams": [
+        "WETLAND"
+      ],
+      "flavorNote": "N-centered nature wheel hiding a scenic seven-letter spot!",
+      "validWords": [
+        "ANEW",
+        "ATTEND",
+        "DANDLE",
+        "DAWN",
+        "DAWNED",
+        "DEADEN",
+        "DEAN",
+        "DENT",
+        "DENTED",
+        "DETENT",
+        "EATEN",
+        "ELAN",
+        "LADEN",
+        "LAND",
+        "LANDED",
+        "LANE",
+        "LATENT",
+        "LAWN",
+        "LEAN",
+        "LEANED",
+        "LEANT",
+        "LEND",
+        "LENT",
+        "NAAN",
+        "NANA",
+        "NEAT",
+        "NEED",
+        "NEEDED",
+        "NEEDLE",
+        "NETTLE",
+        "NEWT",
+        "TEEN",
+        "TENANT",
+        "TEND",
+        "TENET",
+        "TENT",
+        "WAND",
+        "WANE",
+        "WANT",
+        "WEAN",
+        "WEND",
+        "WENT",
+        "WETLAND"
+      ]
+    },
+    {
+      "id": "lw-pack-47-cruet-pantry",
+      "order": 47,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Cruet Pantry",
+      "center": "V",
+      "outer": [
+        "A",
+        "E",
+        "G",
+        "I",
+        "N",
+        "R"
+      ],
+      "featuredPangrams": [
+        "VINEGAR"
+      ],
+      "flavorNote": "V-centered bistro wheel hiding a tangy seven-letter staple!",
+      "validWords": [
+        "ARRIVE",
+        "AVIAN",
+        "EAVE",
+        "ENVIER",
+        "EVEN",
+        "EVENER",
+        "EVENING",
+        "EVER",
+        "EVERGREEN",
+        "GAVE",
+        "GIVE",
+        "GIVEN",
+        "GIVER",
+        "GIVING",
+        "GRAVE",
+        "GRAVEN",
+        "GRIEVE",
+        "NAIVE",
+        "NAVE",
+        "NERVE",
+        "NEVER",
+        "RAVAGE",
+        "RAVE",
+        "RAVEN",
+        "RAVINE",
+        "RAVING",
+        "REVERE",
+        "REVERIE",
+        "REVIVE",
+        "RIVER",
+        "RIVIERA",
+        "VAIN",
+        "VANE",
+        "VANG",
+        "VEER",
+        "VEERING",
+        "VEGAN",
+        "VEIN",
+        "VERGE",
+        "VERVE",
+        "VINE",
+        "VINEGAR",
+        "VIVA",
+        "VIVE"
+      ]
+    },
+    {
+      "id": "lw-pack-48-folio-press",
+      "order": 48,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Folio Press",
+      "center": "T",
+      "outer": [
+        "A",
+        "E",
+        "K",
+        "M",
+        "R",
+        "W"
+      ],
+      "featuredPangrams": [
+        "WATERMARK"
+      ],
+      "flavorNote": "T-centered paper-mill ring hiding a nine-letter print gem!",
+      "validWords": [
+        "EATER",
+        "ERRATA",
+        "KART",
+        "MARKET",
+        "MART",
+        "MATE",
+        "MATT",
+        "MATTER",
+        "MEAT",
+        "MEERKAT",
+        "MEET",
+        "META",
+        "METE",
+        "METER",
+        "RATE",
+        "RATTER",
+        "RETAKE",
+        "RETREAT",
+        "TAKE",
+        "TAKER",
+        "TAME",
+        "TAMER",
+        "TARE",
+        "TART",
+        "TATE",
+        "TEAK",
+        "TEAM",
+        "TEAR",
+        "TEAT",
+        "TEEM",
+        "TERM",
+        "TERRA",
+        "TRAM",
+        "TREAT",
+        "TREK",
+        "TREKKER",
+        "TWEAK",
+        "TWEE",
+        "TWEET",
+        "WART",
+        "WATER",
+        "WATERMARK",
+        "WATT",
+        "WERT"
+      ]
+    },
+    {
+      "id": "lw-pack-49-loom-spool",
+      "order": 49,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Loom Spool",
+      "center": "R",
+      "outer": [
+        "A",
+        "E",
+        "L",
+        "N",
+        "U",
+        "V"
+      ],
+      "featuredPangrams": [
+        "UNRAVEL"
+      ],
+      "flavorNote": "R-centered textile wheel hiding a clever seven-letter verb!",
+      "validWords": [
+        "AREA",
+        "ARENA",
+        "AURA",
+        "EARL",
+        "EARN",
+        "EARNER",
+        "EVENER",
+        "EVER",
+        "LARVA",
+        "LAUREL",
+        "LEANER",
+        "LEARN",
+        "LEER",
+        "LEVER",
+        "LUNAR",
+        "LURE",
+        "NEAR",
+        "NEARER",
+        "NERVE",
+        "NEURAL",
+        "NEVER",
+        "RARE",
+        "RAVE",
+        "RAVEN",
+        "REAL",
+        "REALER",
+        "REAR",
+        "REEL",
+        "REELER",
+        "RERUN",
+        "REVEAL",
+        "REVEL",
+        "REVERE",
+        "REVUE",
+        "RULE",
+        "RULER",
+        "RUNE",
+        "RUNNEL",
+        "RUNNER",
+        "RURAL",
+        "UNLEARN",
+        "UNRAVEL",
+        "VEER",
+        "VERVE"
+      ]
+    },
+    {
+      "id": "lw-pack-50-hedge-garden",
+      "order": 50,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Hedge Garden",
+      "center": "R",
+      "outer": [
+        "A",
+        "I",
+        "O",
+        "P",
+        "T",
+        "Y"
+      ],
+      "featuredPangrams": [
+        "TOPIARY"
+      ],
+      "flavorNote": "R-centered manor hive hiding a sculpted seven-letter art!",
+      "validWords": [
+        "APART",
+        "ARIA",
+        "ARRAY",
+        "ORATOR",
+        "PAIR",
+        "PARITY",
+        "PARROT",
+        "PARRY",
+        "PART",
+        "PARTY",
+        "POOR",
+        "PORT",
+        "PORTRAIT",
+        "PORTRAY",
+        "PRAY",
+        "PRIOR",
+        "PRIORY",
+        "PROP",
+        "RAPPORT",
+        "RAPTOR",
+        "RATIO",
+        "RIOT",
+        "ROAR",
+        "ROOT",
+        "ROPY",
+        "ROTOR",
+        "TAPROOT",
+        "TAROT",
+        "TARP",
+        "TARRY",
+        "TART",
+        "TIARA",
+        "TOPIARY",
+        "TORY",
+        "TRAIT",
+        "TRAP",
+        "TRAY",
+        "TRIO",
+        "TRIP",
+        "TROOP",
+        "TROP",
+        "TROT",
+        "TROY",
+        "TYRO"
+      ]
+    },
+    {
+      "id": "lw-pack-51-crystal-bar",
+      "order": 51,
+      "type": "letter-wheel",
+      "noSpoilerOnLoss": true,
+      "title": "Crystal Bar",
+      "center": "L",
+      "outer": [
+        "B",
+        "E",
+        "M",
+        "R",
+        "T",
+        "U"
+      ],
+      "featuredPangrams": [
+        "TUMBLER"
+      ],
+      "flavorNote": "L-centered glassware wheel hiding a sleek seven-letter cup!",
+      "validWords": [
+        "BEETLE",
+        "BELL",
+        "BELLE",
+        "BELT",
+        "BLUE",
+        "BLUER",
+        "BLUR",
+        "BLURB",
+        "BLURT",
+        "BUBBLE",
+        "BULB",
+        "BULL",
+        "BULLET",
+        "BUMBLE",
+        "BUTLER",
+        "EMBLEM",
+        "LEER",
+        "LEMUR",
+        "LETTER",
+        "LUBBER",
+        "LULL",
+        "LULU",
+        "LUMBER",
+        "LURE",
+        "LUTE",
+        "MELEE",
+        "MELT",
+        "MELTER",
+        "METTLE",
+        "MULE",
+        "MULL",
+        "MULLET",
+        "MUMBLE",
+        "REBEL",
+        "REEL",
+        "REELER",
+        "REMELT",
+        "RETELL",
+        "RUBBLE",
+        "RULE",
+        "RULER",
+        "TELL",
+        "TREMBLE",
+        "TUMBLER"
+      ]
+    }
+  ],
+  "wordLadderReplayBoards": [
+    {
+      "id": "wl-pack-48-gold-mint",
+      "order": 48,
+      "type": "word-ladder",
+      "title": "Coin Foundry",
+      "startWord": "GOLD",
+      "endWord": "MINT",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four gleaming swaps from precious ore straight to the press!",
+      "rungs": [
+        {
+          "word": "GOLD",
+          "clue": "Gleaming twenty-four-karat metal stamped into pocket coins"
+        },
+        {
+          "word": "MOLD",
+          "clue": "Copper jelly tin shaping a gleaming holiday pudding"
+        },
+        {
+          "word": "MILD",
+          "clue": "Gentle springtime breeze—or delicately seasoned cheddar"
+        },
+        {
+          "word": "MIND",
+          "clue": "Sharp puzzle intellect working smoothly behind the eyes"
+        },
+        {
+          "word": "MINT",
+          "clue": "Cool garden leaf—or workshop striking shiny quarters"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—GOLD to MINT spotless!"
+    },
+    {
+      "id": "wl-pack-49-cave-peak",
+      "order": 49,
+      "type": "word-ladder",
+      "title": "Alpine Ascent",
+      "startWord": "CAVE",
+      "endWord": "PEAK",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Five rocky hops climbing out of limestone right to the crest!",
+      "rungs": [
+        {
+          "word": "CAVE",
+          "clue": "Cool limestone cavern echoing with dripping crystal pools"
+        },
+        {
+          "word": "PAVE",
+          "clue": "Lay smooth cobblestones cleanly down a narrow lane"
+        },
+        {
+          "word": "PACE",
+          "clue": "Steady walking rhythm—or brisk tempo of a thriller"
+        },
+        {
+          "word": "PACK",
+          "clue": "Canvas hiker's satchel—or fifty-two crisp bridge cards"
+        },
+        {
+          "word": "PECK",
+          "clue": "Quick cheerful beak tap along a wooden windowsill"
+        },
+        {
+          "word": "PEAK",
+          "clue": "Snow-dusted alpine summit piercing bright morning sky"
+        }
+      ],
+      "revealToast": "Exact 5-step ladder locked—CAVE to PEAK spotless!"
+    },
+    {
+      "id": "wl-pack-50-book-tale",
+      "order": 50,
+      "type": "word-ladder",
+      "title": "Reading Lamp",
+      "startWord": "BOOK",
+      "endWord": "TALE",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Five library rungs opening a leather spine into pure story!",
+      "rungs": [
+        {
+          "word": "BOOK",
+          "clue": "Linen-bound volume waiting beside a brass reading lamp"
+        },
+        {
+          "word": "TOOK",
+          "clue": "Accepted a warm scones plate—or boarded an early tram"
+        },
+        {
+          "word": "TOOL",
+          "clue": "Precision brass caliper resting on a watchmaker's mat"
+        },
+        {
+          "word": "TOLL",
+          "clue": "Resonant bronze bell chime—or bridge crossing fee"
+        },
+        {
+          "word": "TALL",
+          "clue": "Towering high like a grand Venetian campanile"
+        },
+        {
+          "word": "TALE",
+          "clue": "Witty fireside yarn spun cleanly from opening to twist"
+        }
+      ],
+      "revealToast": "Exact 5-step ladder locked—BOOK to TALE spotless!"
+    },
+    {
+      "id": "wl-pack-51-park-lawn",
+      "order": 51,
+      "type": "word-ladder",
+      "title": "Morning Green",
+      "startWord": "PARK",
+      "endWord": "LAWN",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four breezy shifts crossing the square to sunlit croquet turf!",
+      "rungs": [
+        {
+          "word": "PARK",
+          "clue": "Tree-lined city square ringed with iron benches"
+        },
+        {
+          "word": "DARK",
+          "clue": "Deep midnight velvet hue—or rich bittersweet cocoa"
+        },
+        {
+          "word": "DARN",
+          "clue": "Neatly mend a favorite wool sock with matching yarn"
+        },
+        {
+          "word": "DAWN",
+          "clue": "First rosy-gold light cresting the eastern rooftops"
+        },
+        {
+          "word": "LAWN",
+          "clue": "Freshly clipped emerald turf built for weekend croquet"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—PARK to LAWN spotless!"
+    },
+    {
+      "id": "wl-pack-52-ship-crew",
+      "order": 52,
+      "type": "word-ladder",
+      "title": "Schooner Deck",
+      "startWord": "SHIP",
+      "endWord": "CREW",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Five salty hops rallying every hand aboard the tall vessel!",
+      "rungs": [
+        {
+          "word": "SHIP",
+          "clue": "Three-masted tall schooner gliding out of the bay"
+        },
+        {
+          "word": "CHIP",
+          "clue": "Crisp porcelain nick—or round ivory poker counter"
+        },
+        {
+          "word": "CHOP",
+          "clue": "Dice fresh shallots swiftly on a maple cutting board"
+        },
+        {
+          "word": "CROP",
+          "clue": "Autumn orchard harvest—or neatly trim a photograph"
+        },
+        {
+          "word": "CROW",
+          "clue": "Clever glossy-black bird fond of shiny brass trinkets"
+        },
+        {
+          "word": "CREW",
+          "clue": "Coordinated rowing team pulling oars in brisk unison"
+        }
+      ],
+      "revealToast": "Exact 5-step ladder locked—SHIP to CREW spotless!"
+    },
+    {
+      "id": "wl-pack-53-lute-song",
+      "order": 53,
+      "type": "word-ladder",
+      "title": "Parlor Strings",
+      "startWord": "LUTE",
+      "endWord": "SONG",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Five lyrical rungs tuning antique wood straight into melody!",
+      "rungs": [
+        {
+          "word": "LUTE",
+          "clue": "Pear-shaped Renaissance strings strummed in a parlor"
+        },
+        {
+          "word": "LATE",
+          "clue": "Arriving five minutes past the brass departure bell"
+        },
+        {
+          "word": "SATE",
+          "clue": "Completely satisfy a hearty suppertime appetite"
+        },
+        {
+          "word": "SANE",
+          "clue": "Calm, sensible, and level-headed under deadline heat"
+        },
+        {
+          "word": "SANG",
+          "clue": "Belted out an encore aria across the velvet balcony"
+        },
+        {
+          "word": "SONG",
+          "clue": "Catchy melody hummed cheerfully down a sunny boulevard"
+        }
+      ],
+      "revealToast": "Exact 5-step ladder locked—LUTE to SONG spotless!"
+    },
+    {
+      "id": "wl-pack-54-shelf-shine",
+      "order": 54,
+      "type": "word-ladder",
+      "title": "Library Polish",
+      "startWord": "SHELF",
+      "endWord": "SHINE",
+      "stepCount": 6,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Six sunlit five-letter steps from bookcase edge to bright gleam!",
+      "rungs": [
+        {
+          "word": "SHELF",
+          "clue": "Polished oak ledge lined neatly with collector folios"
+        },
+        {
+          "word": "SHELL",
+          "clue": "Spiraled mother-of-pearl treasure gathered at low tide"
+        },
+        {
+          "word": "SHALL",
+          "clue": "Formal polite future verb—as in '___ we dance?'"
+        },
+        {
+          "word": "SHALE",
+          "clue": "Layered slate-gray rock prized for smooth flagstones"
+        },
+        {
+          "word": "SHARE",
+          "clue": "Split a warm almond croissant cleanly down the center"
+        },
+        {
+          "word": "SHIRE",
+          "clue": "Rolling green English countryside dotted with stone lanes"
+        },
+        {
+          "word": "SHINE",
+          "clue": "Buff brass telescope fittings to a bright mirror gleam"
+        }
+      ],
+      "revealToast": "Exact 6-step ladder locked—SHELF to SHINE spotless!"
+    },
+    {
+      "id": "wl-pack-55-chess-clear",
+      "order": 55,
+      "type": "word-ladder",
+      "title": "Endgame Vision",
+      "startWord": "CHESS",
+      "endWord": "CLEAR",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four crisp five-letter hops turning strategy into clarity!",
+      "rungs": [
+        {
+          "word": "CHESS",
+          "clue": "Sixty-four-square royal strategy duel of knights and rooks"
+        },
+        {
+          "word": "CHEST",
+          "clue": "Brass-bound cedar steamer trunk packed for a grand tour"
+        },
+        {
+          "word": "CHEAT",
+          "clue": "Peek slyly at a neighbor's crossword—strictly forbidden!"
+        },
+        {
+          "word": "CLEAT",
+          "clue": "Two-horned dockside iron tie-off anchoring a sailboat rope"
+        },
+        {
+          "word": "CLEAR",
+          "clue": "Cloudless sapphire morning sky—or unmistakable logic"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—CHESS to CLEAR spotless!"
+    },
+    {
+      "id": "wl-pack-56-crest-clash",
+      "order": 56,
+      "type": "word-ladder",
+      "title": "Cymbal Finale",
+      "startWord": "CREST",
+      "endWord": "CLASH",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four bold five-letter shifts building to brass percussion!",
+      "rungs": [
+        {
+          "word": "CREST",
+          "clue": "Embossed gilded family emblem—or foamy top of a wave"
+        },
+        {
+          "word": "CRUST",
+          "clue": "Crackling golden shell around a freshly baked sourdough"
+        },
+        {
+          "word": "CRUSH",
+          "clue": "Press ripe orchard grapes—or secret schoolyard fondness"
+        },
+        {
+          "word": "CRASH",
+          "clue": "Dramatic cymbal flourish closing a grand brass finale"
+        },
+        {
+          "word": "CLASH",
+          "clue": "Lively mismatch of bold plaid beside polka-dot silk"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—CREST to CLASH spotless!"
+    },
+    {
+      "id": "wl-pack-57-score-scout",
+      "order": 57,
+      "type": "word-ladder",
+      "title": "Harbor Signal",
+      "startWord": "SCORE",
+      "endWord": "SCOUT",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four brisk five-letter rungs from music stand to lookout!",
+      "rungs": [
+        {
+          "word": "SCORE",
+          "clue": "Printed orchestral sheet music—or final stadium tally"
+        },
+        {
+          "word": "SHORE",
+          "clue": "Pebbled coastal waterline lapped by gentle harbor swells"
+        },
+        {
+          "word": "SHORT",
+          "clue": "Brief crisp espresso pull—or snappy five-minute sprint"
+        },
+        {
+          "word": "SHOUT",
+          "clue": "Cheer heartily across a sunny village cricket green"
+        },
+        {
+          "word": "SCOUT",
+          "clue": "Sharp-eyed trailblazer mapping alpine paths ahead"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—SCORE to SCOUT spotless!"
+    },
+    {
+      "id": "wl-pack-58-grain-grand",
+      "order": 58,
+      "type": "word-ladder",
+      "title": "Woodshop Waltz",
+      "startWord": "GRAIN",
+      "endWord": "GRAND",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Four polished steps lifting fine walnut to concert prestige!",
+      "rungs": [
+        {
+          "word": "GRAIN",
+          "clue": "Swirling walnut wood pattern—or golden autumn wheat"
+        },
+        {
+          "word": "BRAIN",
+          "clue": "Clever puzzle engine ticking brightly behind a grin"
+        },
+        {
+          "word": "BRAID",
+          "clue": "Three-strand woven silk cord—or plaited bakery challah"
+        },
+        {
+          "word": "BRAND",
+          "clue": "Signature maker's stamp pressed into fine leather goods"
+        },
+        {
+          "word": "GRAND",
+          "clue": "Magnificent concert piano—or title of our miniature folio"
+        }
+      ],
+      "revealToast": "Exact 4-step ladder locked—GRAIN to GRAND spotless!"
+    },
+    {
+      "id": "wl-pack-59-bread-clock",
+      "order": 59,
+      "type": "word-ladder",
+      "title": "Bakery Chime",
+      "startWord": "BREAD",
+      "endWord": "CLOCK",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Five charming hops from warm bakery loaf to mantel gears!",
+      "rungs": [
+        {
+          "word": "BREAD",
+          "clue": "Warm hearth-baked boule sliced thick beside sweet butter"
+        },
+        {
+          "word": "BREAK",
+          "clue": "Afternoon tea intermission—or crisp billiard rack scatter"
+        },
+        {
+          "word": "CREAK",
+          "clue": "Playful wooden floorboard squeak in an old manor attic"
+        },
+        {
+          "word": "CROAK",
+          "clue": "Deep lakeside bullfrog baritone serenading the reeds"
+        },
+        {
+          "word": "CLOAK",
+          "clue": "Dramatic velvet opera cape clasped with silver filigree"
+        },
+        {
+          "word": "CLOCK",
+          "clue": "Ticking brass mantel timepiece chiming the quarter hour"
+        }
+      ],
+      "revealToast": "Exact 5-step ladder locked—BREAD to CLOCK spotless!"
+    }
+  ],
+  "cryptogramReplayBoards": [
+    {
+      "id": "cr-pack-46-watchmaker",
+      "order": 46,
+      "type": "cryptogram",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A PATIENT WATCHMAKER LISTENS TO EVERY TINY BRASS GEAR BEFORE OILING.",
+      "ciphertext": "V AVEBFCE SVERUXVIFG NBJEFCJ EP FZFGO EBCO YGVJJ DFVG YFMPGF PBNBCD.",
+      "attribution": "Geneva Horology Bench",
+      "hint": "Start with the lone single-letter opener, then spot a brisk two-letter link and doubled consonant.",
+      "verification": {
+        "charLength": 68,
+        "distinctLetterCount": 20,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-47-botanist",
+      "order": 47,
+      "type": "cryptogram",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A GREENHOUSE TEACHES EVERY GARDENER THAT SUNLIGHT NEEDS QUIET TIME.",
+      "ciphertext": "K QEGGOMIZTG PGKBMGT GSGEH QKEAGOGE PMKP TZOXVQMP OGGAT UZVGP PVWG.",
+      "attribution": "Glasshouse Botanist's Diary",
+      "hint": "Notice the single-letter opener, then look for two doubled vowels in words two and eight.",
+      "verification": {
+        "charLength": 67,
+        "distinctLetterCount": 18,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-48-twain",
+      "order": 48,
+      "type": "cryptogram",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "GOOD FRIENDS, GOOD BOOKS, AND A SLEEPY CONSCIENCE MAKE AN IDEAL LIFE.",
+      "ciphertext": "KWWP HBOCQPL, KWWP TWWUL, JQP J LFCCSN DWQLDOCQDC RJUC JQ OPCJF FOHC.",
+      "attribution": "Mark Twain (adapted)",
+      "hint": "Spot the same four-letter word echoed twice with a doubled vowel, plus a single-letter token!",
+      "verification": {
+        "charLength": 69,
+        "distinctLetterCount": 17,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-49-cartographer",
+      "order": 49,
+      "type": "cryptogram",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "OLD SEA CHARTS MARK HIDDEN SHOALS SO FUTURE CAPTAINS SAIL WITH GRACE.",
+      "ciphertext": "KQS RIE GWENUR YEND WHSSIC RWKEQR RK AMUMNI GETUEHCR REHQ VHUW JNEGI.",
+      "attribution": "Admiralty Map Room",
+      "hint": "Anchor the lone two-letter conjunction, then test the doubled consonant right inside word five.",
+      "verification": {
+        "charLength": 69,
+        "distinctLetterCount": 19,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-50-tea-merchant",
+      "order": 50,
+      "type": "cryptogram",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "FRESH BERGAMOT LEAVES AND HOT SPRING WATER WAKE UP A FOGGY MORNING.",
+      "ciphertext": "MLGHB OGLZVQDW IGVTGH VJC BDW HKLSJZ UVWGL UVEG PK V MDZZA QDLJSJZ.",
+      "attribution": "Ceylon Tea Ledger",
+      "hint": "Locate the lone single-letter symbol beside a doubled consonant, plus a crisp two-letter link.",
+      "verification": {
+        "charLength": 67,
+        "distinctLetterCount": 21,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-51-architect",
+      "order": 51,
+      "type": "cryptogram",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A SOLID STONE ARCH CARRIES HEAVY WINTER SNOW WITHOUT EVER COMPLAINING.",
+      "ciphertext": "W MACUO MHAVK WTZP ZWTTUKM PKWSG YUVHKT MVAY YUHPAJH KSKT ZAIDCWUVUVF.",
+      "attribution": "Master Mason's Folio",
+      "hint": "Begin with the opening single-letter word, then spot a doubled consonant inside word five.",
+      "verification": {
+        "charLength": 70,
+        "distinctLetterCount": 19,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-52-composer",
+      "order": 52,
+      "type": "cryptogram",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "SHORT RESTS BETWEEN NOTES GIVE A GRAND SYMPHONY ALL ITS REAL DRAMA.",
+      "ciphertext": "JOLNB NCJBJ ICBHCCE ELBCJ MUWC V MNVEG JRAZOLER VTT UBJ NCVT GNVAV.",
+      "attribution": "Conservatory Score Notes",
+      "hint": "Check the lone single-letter token, plus doubled letters in word three and word nine!",
+      "verification": {
+        "charLength": 67,
+        "distinctLetterCount": 18,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-53-baker",
+      "order": 53,
+      "type": "cryptogram",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "CRISP PUFF PASTRY DEMANDS COLD BUTTER, STEADY HANDS, AND A HOT OVEN.",
+      "ciphertext": "EQFPO OBZZ OIPWQD LGSIVLP EKXL TBWWGQ, PWGILD YIVLP, IVL I YKW KMGV.",
+      "attribution": "Parisian Patisserie Rule",
+      "hint": "Spot the single-letter anchor near the end, plus two distinct doubled consonants early on.",
+      "verification": {
+        "charLength": 68,
+        "distinctLetterCount": 19,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-54-alcott",
+      "order": 54,
+      "type": "cryptogram",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "I AM NOT AFRAID OF STORMS, FOR I AM LEARNING HOW TO SAIL MY OWN SHIP.",
+      "ciphertext": "Y JD ZCL JHFJYA CH BLCFDB, HCF Y JD UQJFZYZN TCS LC BJYU DW CSZ BTYV.",
+      "attribution": "Louisa May Alcott (adapted)",
+      "hint": "Track the repeated two-word opening pronoun pair, plus three crisp two-letter connectors!",
+      "verification": {
+        "charLength": 69,
+        "distinctLetterCount": 17,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-55-glassblower",
+      "order": 55,
+      "type": "cryptogram",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "MOLTEN SAND TURNS INTO CRYSTAL ONLY WHEN SHAPED WITH BREATH AND HEAT.",
+      "ciphertext": "GNXALB KEBP AVMBK CBAN SMUKAEX NBXU OILB KIEFLP OCAI JMLEAI EBP ILEA.",
+      "attribution": "Murano Furnace Notebook",
+      "hint": "Look for three crisp four-letter words sharing endings, plus a common three-letter joiner.",
+      "verification": {
+        "charLength": 69,
+        "distinctLetterCount": 18,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-56-librarian",
+      "order": 56,
+      "type": "cryptogram",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A QUIET READING ROOM HOLDS MORE ADVENTURE THAN A FLEET OF CLIPPERS.",
+      "ciphertext": "L AOBMS GMLHBCZ GQQK EQVHT KQGM LHIMCSOGM SELC L UVMMS QU XVBDDMGT.",
+      "attribution": "Rare Folio Archivist",
+      "hint": "Use the repeated single-letter token, plus two doubled vowels and a doubled consonant closing.",
+      "verification": {
+        "charLength": 67,
+        "distinctLetterCount": 19,
+        "zeroFixedPoints": true
+      }
+    },
+    {
+      "id": "cr-pack-57-astronomer",
+      "order": 57,
+      "type": "cryptogram",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "CLEAR AUTUMN NIGHTS REWARD ANYONE WILLING TO AIM A BRASS LENS UPWARD.",
+      "ciphertext": "EWNJA JPKPOL LBDQKT ANRJAV JLCULN RBWWBLD KU JBO J XAJTT WNLT PGRJAV.",
+      "attribution": "Observatory Dome Log",
+      "hint": "Find the lone single-letter token, then test doubled consonants in words six and ten!",
+      "verification": {
+        "charLength": 69,
+        "distinctLetterCount": 19,
+        "zeroFixedPoints": true
+      }
+    }
+  ],
+  "bonusCrossWordleBoards": [
+    {
+      "id": "cw24-51-coastal-jaunt",
+      "order": 51,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Coastal Salon Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "JTNTT",
+        "S#L#E",
+        "TSINA",
+        "Y#A#N",
+        "SPUTE"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#X#X",
+        "YYGYY",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "JAUNT",
+        "E#N#A",
+        "SNIPS",
+        "T#T#T",
+        "STYLE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "JAUNT",
+            "clue": "Breezy unplanned weekend excursion down a coastal road"
+          },
+          {
+            "row": 2,
+            "word": "SNIPS",
+            "clue": "Quick crisp scissor cuts trimming fresh garden rosemary"
+          },
+          {
+            "row": 4,
+            "word": "STYLE",
+            "clue": "Effortless personal flair in tweed, ink, or typography"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "JESTS",
+            "clue": "Playful dry wisecracks tossed across a parlor table"
+          },
+          {
+            "col": 2,
+            "word": "UNITY",
+            "clue": "Harmonious togetherness of an orchestra hitting one chord"
+          },
+          {
+            "col": 4,
+            "word": "TASTE",
+            "clue": "Refined culinary judgment—or quick spoonful of warm broth"
+          }
+        ]
+      },
+      "revealToast": "Coastal Salon locked emerald—every tailored tile gleams!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-52-carpenter-lure",
+      "order": 52,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Tackle Bench Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "LUORL",
+        "K#E#E",
+        "ERCVU",
+        "A#E#O",
+        "SEALS"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "YYGXY",
+        "X#X#X",
+        "GYYYG"
+      ],
+      "solutionGrid": [
+        "LEVEL",
+        "U#O#A",
+        "RECUR",
+        "E#A#K",
+        "SOLES"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LEVEL",
+            "clue": "Spirit-bubble carpenter's gauge—or perfectly flat floor"
+          },
+          {
+            "row": 2,
+            "word": "RECUR",
+            "clue": "Pop right back up again like a beloved seasonal melody"
+          },
+          {
+            "row": 4,
+            "word": "SOLES",
+            "clue": "Sturdy stitched leather bottoms of polished walking oxfords"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LURES",
+            "clue": "Feathered brass fishing spinners tucked in a tackle tin"
+          },
+          {
+            "col": 2,
+            "word": "VOCAL",
+            "clue": "Outspoken at town hall—or sung purely without instruments"
+          },
+          {
+            "col": 4,
+            "word": "LARKS",
+            "clue": "Cheerful dawn songbirds—or lighthearted weekend escapades"
+          }
+        ]
+      },
+      "revealToast": "Tackle Bench aligned spotless—brass gears spinning smooth!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-53-courtyard-bistro",
+      "order": 53,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Courtyard Grill Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "CWLET",
+        "A#O#B",
+        "TPODT",
+        "R#E#P",
+        "SAAEK"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "Y#X#X",
+        "YXGYX",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "CREPT",
+        "O#L#W",
+        "ADOBE",
+        "T#P#A",
+        "STEAK"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CREPT",
+            "clue": "Tiptoed softly across old parquet without a single squeak"
+          },
+          {
+            "row": 2,
+            "word": "ADOBE",
+            "clue": "Sun-baked earthen brick warming Southwestern courtyards"
+          },
+          {
+            "row": 4,
+            "word": "STEAK",
+            "clue": "Sizzling cast-iron bistro cut topped with herb butter"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "COATS",
+            "clue": "Tailored wool overgarments lined up inside a foyer closet"
+          },
+          {
+            "col": 2,
+            "word": "ELOPE",
+            "clue": "Slip away romantically to exchange vows in secret"
+          },
+          {
+            "col": 4,
+            "word": "TWEAK",
+            "clue": "Make one tiny fine-tuning adjustment to a brass escapement"
+          }
+        ]
+      },
+      "revealToast": "Courtyard Grill snapped clean—six savory words locked!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-54-radio-pavilion",
+      "order": 54,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Radio Salon Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "NEURS",
+        "E#E#O",
+        "IRGOG",
+        "T#M#P",
+        "SREOE"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "X#Y#X",
+        "XYGYY",
+        "X#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "NOTES",
+        "O#I#U",
+        "ROGER",
+        "M#E#G",
+        "SPREE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "NOTES",
+            "clue": "Handwritten margin jottings—or crisp piano keys struck clean"
+          },
+          {
+            "row": 2,
+            "word": "ROGER",
+            "clue": "Radio pilot's crisp 'message received and understood!'"
+          },
+          {
+            "row": 4,
+            "word": "SPREE",
+            "clue": "Lively whirlwind outing at a vintage Parisian flea market"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "NORMS",
+            "clue": "Unwritten everyday house rules everyone quietly follows"
+          },
+          {
+            "col": 2,
+            "word": "TIGER",
+            "clue": "Striped jungle monarch painted on lacquered folding screens"
+          },
+          {
+            "col": 4,
+            "word": "SURGE",
+            "clue": "Sudden energetic swell of ocean surf—or applause at curtain"
+          }
+        ]
+      },
+      "revealToast": "Radio Salon solved emerald—loud and clear across the board!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-55-vault-spectrum",
+      "order": 55,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Bullion Glass Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "PAATT",
+        "A#U#R",
+        "OIGNO",
+        "I#S#E",
+        "MSUSS"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "YYGYX",
+        "Y#Y#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "POSIT",
+        "R#A#U",
+        "INGOT",
+        "S#A#U",
+        "MESAS"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "POSIT",
+            "clue": "Put forward a clever hypothesis for salon debate"
+          },
+          {
+            "row": 2,
+            "word": "INGOT",
+            "clue": "Stamped rectangular gold bullion bar resting in a vault"
+          },
+          {
+            "row": 4,
+            "word": "MESAS",
+            "clue": "Flat-topped red sandstone plateaus rising across desert skies"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "PRISM",
+            "clue": "Cut-glass triangle splitting bright sunlight into a rainbow"
+          },
+          {
+            "col": 2,
+            "word": "SAGAS",
+            "clue": "Sweeping multi-volume family chronicles built for rainy weeks"
+          },
+          {
+            "col": 4,
+            "word": "TUTUS",
+            "clue": "Crisp layered tulle ballet skirts twirling across the stage"
+          }
+        ]
+      },
+      "revealToast": "Bullion Glass locked clean—pure rainbow logic end to end!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-56-atelier-harbor",
+      "order": 56,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Studio Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "COOCE",
+        "S#A#H",
+        "AOCWE",
+        "A#K#A",
+        "SORHL"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#Y#X",
+        "YYGXY",
+        "X#X#Y",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "CACHE",
+        "O#O#A",
+        "ORCAS",
+        "K#O#E",
+        "SHAWL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CACHE",
+            "clue": "Hidden wooden collector's box brimming with rare stamps"
+          },
+          {
+            "row": 2,
+            "word": "ORCAS",
+            "clue": "Sleek black-and-white ocean whales gliding in coastal pods"
+          },
+          {
+            "row": 4,
+            "word": "SHAWL",
+            "clue": "Fringed cashmere wrap draped lightly over evening shoulders"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "COOKS",
+            "clue": "Busy white-hatted kitchen pros tending simmering copper pots"
+          },
+          {
+            "col": 2,
+            "word": "COCOA",
+            "clue": "Steaming dark chocolate mug whisked thick after snowshoeing"
+          },
+          {
+            "col": 4,
+            "word": "EASEL",
+            "clue": "Three-legged wooden stand propping up a fresh oil canvas"
+          }
+        ]
+      },
+      "revealToast": "Harbor Studio struck pure emerald across twenty-one tiles!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-57-darkroom-drapery",
+      "order": 57,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Darkroom Silk Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "CMTAS",
+        "C#A#I",
+        "ENOHU",
+        "R#O#L",
+        "KPTAS"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "Y#X#Y",
+        "XXGXY",
+        "X#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "CAPES",
+        "L#H#A",
+        "AMOUR",
+        "C#T#I",
+        "KNOTS"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CAPES",
+            "clue": "Sweeping velvet opera cloaks—or dramatic ocean headlands"
+          },
+          {
+            "row": 2,
+            "word": "AMOUR",
+            "clue": "Classic French word for romance inked on valentines"
+          },
+          {
+            "row": 4,
+            "word": "KNOTS",
+            "clue": "Neat nautical rope hitches—or ship's speed at open sea"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CLACK",
+            "clue": "Crisp wooden snap of mahjong tiles shuffling on baize"
+          },
+          {
+            "col": 2,
+            "word": "PHOTO",
+            "clue": "Sepia darkroom snapshot framed cleanly in brushed silver"
+          },
+          {
+            "col": 4,
+            "word": "SARIS",
+            "clue": "Graceful draped silk garments shimmering with gold borders"
+          }
+        ]
+      },
+      "revealToast": "Darkroom Silk solved spotless—classic parlor precision!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-58-cypress-almanac",
+      "order": 58,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Cypress Almanac Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "BSEEN",
+        "O#D#S",
+        "TRAGR",
+        "E#Y#U",
+        "UALES"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#Y",
+        "XYGXX",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "BEGUN",
+        "A#L#E",
+        "YEARS",
+        "O#D#T",
+        "USERS"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BEGUN",
+            "clue": "Officially kicked off—as in a well-___ puzzle sprint"
+          },
+          {
+            "row": 2,
+            "word": "YEARS",
+            "clue": "Three-hundred-sixty-five-day chapters logged in an almanac"
+          },
+          {
+            "row": 4,
+            "word": "USERS",
+            "clue": "Everyday readers enjoying a thoughtfully designed handbook"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BAYOU",
+            "clue": "Moss-draped Southern creek winding past cypress knees"
+          },
+          {
+            "col": 2,
+            "word": "GLADE",
+            "clue": "Sunlit grassy pocket tucked peacefully inside tall pines"
+          },
+          {
+            "col": 4,
+            "word": "NESTS",
+            "clue": "Woven twig cradles tucked high inside orchard branches"
+          }
+        ]
+      },
+      "revealToast": "Cypress Almanac locked clean—every sunlit crossing exact!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-59-chestnut-diamond",
+      "order": 59,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Chestnut Stage Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BAPRN",
+        "V#R#W",
+        "AEERS",
+        "A#E#T",
+        "SHROE"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#Y#X",
+        "YXGYY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "BROWN",
+        "A#P#E",
+        "SHEAR",
+        "E#R#V",
+        "STARE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BROWN",
+            "clue": "Warm roasted-chestnut shade—or crisp toast around the edge"
+          },
+          {
+            "row": 2,
+            "word": "SHEAR",
+            "clue": "Clip spring wool fleece cleanly with wide steel blades"
+          },
+          {
+            "row": 4,
+            "word": "STARE",
+            "clue": "Gaze intently at a tricky optical illusion until it clicks"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BASES",
+            "clue": "All four diamond corners rounded on a crisp home run"
+          },
+          {
+            "col": 2,
+            "word": "OPERA",
+            "clue": "Grand costumed drama sung soaringly from pit to balcony"
+          },
+          {
+            "col": 4,
+            "word": "NERVE",
+            "clue": "Cool unflappable poise needed for a tight bluff or solo"
+          }
+        ]
+      },
+      "revealToast": "Chestnut Stage aligned emerald—grand slam poise!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-60-brogue-herbarium",
+      "order": 60,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Brogue Folio Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "SENHS",
+        "M#S#T",
+        "LEIED",
+        "T#O#A",
+        "TEKPS"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#Y#X",
+        "YYGYY",
+        "X#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SHOES",
+        "P#M#E",
+        "ELITE",
+        "N#T#D",
+        "TASKS"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SHOES",
+            "clue": "Polished leather brogues lined neatly beside a welcome mat"
+          },
+          {
+            "row": 2,
+            "word": "ELITE",
+            "clue": "Top-tier cream of the crop admitted to the royal guild"
+          },
+          {
+            "row": 4,
+            "word": "TASKS",
+            "clue": "Bite-sized studio errands ticked off one by one cleanly"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SPENT",
+            "clue": "Happily passed an unhurried afternoon—or paid in full"
+          },
+          {
+            "col": 2,
+            "word": "OMITS",
+            "clue": "Deliberately leaves out a clue to keep the riddle spicy"
+          },
+          {
+            "col": 4,
+            "word": "SEEDS",
+            "clue": "Heirloom sunflower kernels stowed in waxed paper envelopes"
+          }
+        ]
+      },
+      "revealToast": "Sixty Cross-Wordles deep—Brogue Folio locked spotless!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 14,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "bonusClockworkJumbleBoards": [
+    {
+      "id": "cj-51-blue-moon",
+      "order": 51,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Rare Observatory Toast",
+      "riddleSetup": "Why did the rooftop astronomers uncap their finest sparkling cider for a second full lunar disc in the very same calendar month?",
+      "punchlinePrompt": "A rare sight like that happens once in a —",
+      "punchlineAnswer": "BLUE MOON",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FINAL",
+          "scrambled": "LAINF",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "MOTTO",
+          "scrambled": "OTOMT",
+          "circledIndices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word": "BEHALF",
+          "scrambled": "ELABFH",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "SUDDEN",
+          "scrambled": "DENSDU",
+          "circledIndices": [
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "NLMOOBEU",
+      "revealToast": "Rare celestial wit—you spotted that BLUE MOON!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-52-home-free",
+      "order": 52,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Final Checkpoint",
+      "riddleSetup": "Why did the cross-country rally driver finally relax her shoulders the moment the checkered village banner came into sight?",
+      "punchlinePrompt": "Past every obstacle, she knew she was —",
+      "punchlineAnswer": "HOME FREE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FLAME",
+          "scrambled": "LAFEM",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "HOIST",
+          "scrambled": "STHIO",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "ACTIVE",
+          "scrambled": "VIEATC",
+          "circledIndices": [
+            5
+          ]
+        },
+        {
+          "word": "APPEAR",
+          "scrambled": "PEARPA",
+          "circledIndices": [
+            3,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "FMEHOEER",
+      "revealToast": "Smooth coast to the finish line—officially HOME FREE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-53-iron-will",
+      "order": 53,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Unflinching Blacksmith",
+      "riddleSetup": "Why did nobody ever manage to talk the steadfast village forgemaster out of completing his ornate bronze clock spire?",
+      "punchlinePrompt": "Everyone admired his unbending —",
+      "punchlineAnswer": "IRON WILL",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "ROOMY",
+          "scrambled": "YMROO",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "QUILL",
+          "scrambled": "LLQUI",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "WINNER",
+          "scrambled": "NNERIW",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "MODULE",
+          "scrambled": "UMLEDO",
+          "circledIndices": [
+            1,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "RILWINOL",
+      "revealToast": "Forged with total grit—that takes an IRON WILL!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-54-kind-word",
+      "order": 54,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gracious Postmaster",
+      "riddleSetup": "Why did every frazzled courier leave the brass sorting window smiling even during the busiest holiday parcel rush?",
+      "punchlinePrompt": "He always greeted every visitor with a —",
+      "punchlineAnswer": "KIND WORD",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CRAWL",
+          "scrambled": "RWLCA",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "TRUCK",
+          "scrambled": "UCRKT",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "MOVING",
+          "scrambled": "OMIGVN",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "HANDED",
+          "scrambled": "DEANDH",
+          "circledIndices": [
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "RWKOINDD",
+      "revealToast": "Best medicine in the parlor—nothing beats a KIND WORD!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-55-late-show",
+      "order": 55,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Midnight Marquee",
+      "riddleSetup": "Why did the velvet cinema usher brew an extra pot of espresso right at eleven o'clock on Friday evening?",
+      "punchlinePrompt": "Night owls were already lining up for the —",
+      "punchlineAnswer": "LATE SHOW",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "DISCO",
+          "scrambled": "IOCSD",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "TODAY",
+          "scrambled": "DAYOT",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "WAFFLE",
+          "scrambled": "EFLAWF",
+          "circledIndices": [
+            0,
+            4,
+            5
+          ]
+        },
+        {
+          "word": "GROWTH",
+          "scrambled": "HTWORG",
+          "circledIndices": [
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "SOAWLETH",
+      "revealToast": "Popcorn fresh at midnight—welcome to the LATE SHOW!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-56-play-fair",
+      "order": 56,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Croquet Umpire",
+      "riddleSetup": "Why did the lawn-club referee inspect every wooden mallet and paint crisp chalk boundaries before the charity finals?",
+      "punchlinePrompt": "She wanted every single competitor to —",
+      "punchlineAnswer": "PLAY FAIR",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "IDEAL",
+          "scrambled": "LEADI",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "TAFFY",
+          "scrambled": "FFYAT",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "DEPUTY",
+          "scrambled": "TPEDYU",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "ENTIRE",
+          "scrambled": "REETIN",
+          "circledIndices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "ALAFYPIR",
+      "revealToast": "Spotless sportsmanship on the green—always PLAY FAIR!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-57-rare-find",
+      "order": 57,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Dusty Bookstall",
+      "riddleSetup": "Why did the antique collector gasp softly after spotting an uncut first-edition pocket atlas tucked behind ordinary paperbacks?",
+      "punchlinePrompt": "Any seasoned archivist would call it a —",
+      "punchlineAnswer": "RARE FIND",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "MOOSE",
+          "scrambled": "SMEOO",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "PRINT",
+          "scrambled": "ITNPR",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "ANYWAY",
+          "scrambled": "YYWANA",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "FORCED",
+          "scrambled": "ORCDFE",
+          "circledIndices": [
+            0,
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "ERIANFRD",
+      "revealToast": "Shelf-browsing magic—an undeniable RARE FIND!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-58-star-turn",
+      "order": 58,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Understudy's Debut",
+      "riddleSetup": "Why did the entire velvet balcony leap to its feet when the young understudy delivered Act Three without a single stumble?",
+      "punchlinePrompt": "Critics hailed her unforgettable —",
+      "punchlineAnswer": "STAR TURN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "PATCH",
+          "scrambled": "CHAPT",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "PRAWN",
+          "scrambled": "NPWAR",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "QUARTZ",
+          "scrambled": "ZTQAUR",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "SAVING",
+          "scrambled": "ANSGIV",
+          "circledIndices": [
+            0,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "TRAURTSN",
+      "revealToast": "Name in bright marquee lights—a dazzling STAR TURN!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-59-time-zone",
+      "order": 59,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Transcontinental Watch",
+      "riddleSetup": "Why did the midnight express conductor adjust his twin-dial pocket chronometer the moment the train crossed the mountain border?",
+      "punchlinePrompt": "The sleeper cars had just entered a brand-new —",
+      "punchlineAnswer": "TIME ZONE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "TOAST",
+          "scrambled": "OSTTA",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "MAIZE",
+          "scrambled": "IEAMZ",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "MUFFIN",
+          "scrambled": "FIMUNF",
+          "circledIndices": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "DINNER",
+          "scrambled": "RNDINE",
+          "circledIndices": [
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "TOIZEMNE",
+      "revealToast": "Right on schedule across borders—synced to the TIME ZONE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-60-free-pass",
+      "order": 60,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Golden Press Badge",
+      "riddleSetup": "Why did the witty theater critic glide straight past the velvet lobby rope without even reaching for his wallet?",
+      "punchlinePrompt": "His embossed guild card granted him a —",
+      "punchlineAnswer": "FREE PASS",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SLEEP",
+          "scrambled": "ESLPE",
+          "circledIndices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "PROBE",
+          "scrambled": "OPERB",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "STOLEN",
+          "scrambled": "ESTNLO",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "FABRIC",
+          "scrambled": "RFIACB",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "SEPRSEFA",
+      "revealToast": "Sixty Clockwork Jumbles cracked—you earned a golden FREE PASS!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ]
+}

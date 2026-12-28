@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -17,11 +18,18 @@ import {
   isLetterWheelPangram,
   LETTER_WHEEL_WIT,
   resolveLetterWheelRanks,
+  sanitizeLetterWheelHive,
   shuffleLetterWheelOuter,
   submitLetterWheelWord,
   type LetterWheelData,
   type LetterWheelState,
 } from './engine';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 
 const HEX_CLIP_PATH = 'polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%)';
 
@@ -41,10 +49,41 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   onSolved,
   registerHandle,
 }) => {
-  const fullData = useMemo(() => getLetterWheelSeedData(puzzle), [puzzle]);
+  const baseData = useMemo(() => getLetterWheelSeedData(puzzle), [puzzle]);
+  const { extras: wave5Hives, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5bModule()?.getWave5LetterWheelHives() ?? null,
+    () => loadWave5bModule().then((m) => m.getWave5LetterWheelHives()),
+    `letter-wheel-w5b:${puzzle.id}`,
+  );
+  const fullData = useMemo(() => {
+    if (wave5Hives.length === 0) return baseData;
+    const seen = new Set(baseData.hives.map((h) => h.id));
+    const extras = wave5Hives
+      .filter((h) => !seen.has(h.id))
+      .map((h) => sanitizeLetterWheelHive(h));
+    if (extras.length === 0) return baseData;
+    return {
+      ...baseData,
+      hives: [...baseData.hives, ...extras],
+    };
+  }, [baseData, wave5Hives]);
   const [state, setState] = useState<LetterWheelState>(() =>
     hydrateLetterWheelState(fullData, savedState, savedState?.hiveIndex ?? 0),
   );
+  const deepHiveHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepHiveHydratedRef.current) return;
+    const savedIdx = savedState?.hiveIndex ?? 0;
+    if (savedIdx >= baseData.hives.length && savedIdx < fullData.hives.length) {
+      deepHiveHydratedRef.current = true;
+      const next = hydrateLetterWheelState(fullData, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      fullDataRef.current = fullData;
+      solvedFiredRef.current = evaluateLetterWheelProgress(next, fullData).isMastered;
+    }
+  }, [baseData.hives.length, fullData, lazyLoading, savedState]);
 
   const activeHive = useMemo(() => getActiveHive(fullData, state.hiveIndex), [fullData, state.hiveIndex]);
   const ranks = useMemo(() => resolveLetterWheelRanks(fullData), [fullData]);
@@ -72,6 +111,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
     getProgressPercent: () =>
       evaluateLetterWheelProgress(stateRef.current, fullDataRef.current).percentToMaster,
     onStateChange,
+    paused: lazyLoading && (savedState?.hiveIndex ?? 0) >= baseData.hives.length,
   });
   const solvedFiredRef = useRef(progress.isMastered);
   const startedAtRef = useRef(Date.now());
@@ -367,8 +407,8 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
         height: '100%',
         padding: isTight ? '3px 6px' : '6px 10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -419,7 +459,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
               <span
                 key={idx}
                 style={{
-                  color: ch === activeHive.center ? '#A66F0A' : PRINT_PALETTE.ink,
+                  color: ch === activeHive.center ? '#A66F0A' : PUZZLE_CSS_TOKENS.ink,
                 }}
               >
                 {ch}
@@ -432,7 +472,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                 fontSize: '12.5px',
                 fontWeight: 600,
                 letterSpacing: '0.02em',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 opacity: 0.78,
               }}
             >
@@ -505,7 +545,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                 border: 'none',
                 padding: 0,
                 background: 'linear-gradient(155deg, #F4C44E 0%, #D4941E 100%)',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: `${isTight || isLandscape ? 21 : 24}px`,
                 fontWeight: 900,
@@ -540,7 +580,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                     border: 'none',
                     padding: 0,
                     background: 'linear-gradient(155deg, #FAF6EC 0%, #E7DCC5 100%)',
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: `${isTight || isLandscape ? 20 : 22}px`,
                     fontWeight: 800,
@@ -582,9 +622,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
               padding: '0 10px',
               borderWidth: '1.5px',
               borderStyle: 'solid',
-              borderColor: state.currentInput.length > 0 ? PRINT_PALETTE.ink : '#9E9382',
-              backgroundColor: state.currentInput.length > 0 ? PRINT_PALETTE.paper : '#F2ECE0',
-              color: state.currentInput.length > 0 ? PRINT_PALETTE.ink : '#5B554A',
+              borderColor: state.currentInput.length > 0 ? PUZZLE_CSS_TOKENS.ink : '#9E9382',
+              backgroundColor: state.currentInput.length > 0 ? PUZZLE_CSS_TOKENS.paper : '#F2ECE0',
+              color: state.currentInput.length > 0 ? PUZZLE_CSS_TOKENS.ink : '#5B554A',
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: 700,
@@ -715,7 +755,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                 style={{
                   fontSize: '12px',
                   fontWeight: 800,
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >
@@ -764,7 +804,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
               style={{
                 fontSize: '12px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
@@ -829,7 +869,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
             style={{
               fontSize: '12px',
               fontWeight: 600,
-              color: PRINT_PALETTE.graphite,
+              color: PUZZLE_CSS_TOKENS.graphite,
               fontVariantNumeric: 'tabular-nums',
             }}
           >
@@ -856,7 +896,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
               style={{
                 fontSize: '12px',
                 fontStyle: 'italic',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
               }}
             >
               {activeHive.flavorNote ?? `Find 4+ letter words using "${activeHive.center}".`}
@@ -873,8 +913,8 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                     borderWidth: isPan ? '1.5px' : '1px',
                     borderStyle: 'solid',
                     borderColor: isPan ? '#C9A045' : '#C9BEA7',
-                    backgroundColor: isPan ? '#FBF0C9' : PRINT_PALETTE.paperWarm,
-                    color: isPan ? '#5A3E10' : PRINT_PALETTE.ink,
+                    backgroundColor: isPan ? '#FBF0C9' : PUZZLE_CSS_TOKENS.paperWarm,
+                    color: isPan ? '#5A3E10' : PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                     fontSize: '12px',
                     fontWeight: isPan ? 800 : 700,
@@ -907,7 +947,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

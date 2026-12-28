@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -132,10 +134,7 @@ export const LanternTentsView: React.FC<
 }) => {
   const seedPool = useMemo(() => getLanternTentsSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<LanternTentsState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateLanternTentsState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -168,7 +167,7 @@ export const LanternTentsView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeLanternTentsProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
@@ -252,10 +251,7 @@ export const LanternTentsView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateLanternTentsState(targetBoard, savedState, idx);
     setState(next);
@@ -277,6 +273,7 @@ export const LanternTentsView: React.FC<
     prevSavedStateRef.current = savedState;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      stateRef.current.marks.some((row) => row.some((c) => c !== 0)) ||
       stateRef.current.replayIndex > 0 ||
       stateRef.current.hintsUsed > 0 ||
       solvedFiredRef.current ||
@@ -318,7 +315,10 @@ export const LanternTentsView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeLanternTentsProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeLanternTentsProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateLanternTents(next, targetBoard);
       if (ev.isSolved) {
@@ -1077,7 +1077,7 @@ export const LanternTentsView: React.FC<
           <div
             style={{
               width: '100%',
-              borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               paddingBottom: '4px',
               textAlign: 'center',
             }}
@@ -1087,7 +1087,7 @@ export const LanternTentsView: React.FC<
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '15px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.2,
               }}
             >
@@ -1097,7 +1097,7 @@ export const LanternTentsView: React.FC<
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '12px',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 marginTop: '2px',
               }}
             >
@@ -1115,8 +1115,8 @@ export const LanternTentsView: React.FC<
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',
-            borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-            borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+            borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
+            borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
           }}
         >
           <button
@@ -1132,7 +1132,7 @@ export const LanternTentsView: React.FC<
               borderBottom:
                 state.tool === 'tent' ? '3px solid #9D6E1C' : '3px solid transparent',
               backgroundColor: state.tool === 'tent' ? '#EFE4CE' : 'transparent',
-              color: state.tool === 'tent' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'tent' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'tent' ? 700 : 600,
@@ -1151,7 +1151,7 @@ export const LanternTentsView: React.FC<
             style={{
               width: '1px',
               height: '24px',
-              backgroundColor: PRINT_PALETTE.paperRule,
+              backgroundColor: PUZZLE_CSS_TOKENS.paperRule,
               flexShrink: 0,
             }}
           />
@@ -1170,7 +1170,7 @@ export const LanternTentsView: React.FC<
                   ? `3px solid ${PRINT_PALETTE.pressGreen}`
                   : '3px solid transparent',
               backgroundColor: state.tool === 'grass' ? '#E4EFE6' : 'transparent',
-              color: state.tool === 'grass' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'grass' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'grass' ? 700 : 600,
@@ -1222,7 +1222,7 @@ export const LanternTentsView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

@@ -31,6 +31,7 @@ import {
   getVol4MiniCrosswordReplayPool,
   getVol4MurdleReplayPool,
   getVol4RebusReplayPool,
+  getVol4WordleData,
 } from './vol4ReplayBank';
 import {
   getVol5ConnectionsReplayPool,
@@ -639,6 +640,7 @@ interface RawPack3WordleTarget {
  */
 export function getWordleReplayData(primary: WordleData): WordleData {
   if (primary.id.startsWith('v3-')) return getVol3WordleData(primary);
+  if (primary.id.startsWith('v4-')) return getVol4WordleData(primary);
   const guardedPrimary = stripAnthologyVaultTargets(primary);
   if (!guardedPrimary.id.startsWith('p05-wordle')) return guardedPrimary;
 

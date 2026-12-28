@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
@@ -9,6 +10,13 @@ import {
 } from '../../contracts';
 import { getSudokuWitLine } from '../shared/livingWorldWit';
 import { getVol2SudokuReplayPool } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedPack11Module,
+  isCampaignPuzzleId,
+  loadPack11Module,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applySudokuHint,
   computeRemainingDigitCounts,
@@ -43,7 +51,18 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getVol2SudokuReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getVol2SudokuReplayPool(puzzle), [puzzle]);
+  const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedPack11Module()?.getPack11SudokuBoards(puzzle.size) ?? null,
+    () => loadPack11Module().then((m) => m.getPack11SudokuBoards(puzzle.size)),
+    `sudoku-p11:${puzzle.id}:${puzzle.size}`,
+  );
+  const replayPool = useMemo(() => {
+    if (pack11Boards.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, pack11Boards]);
   const [replayIndex, setReplayIndex] = useState<number>(() => {
     const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
     return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
@@ -53,6 +72,22 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   const [state, setState] = useState<SudokuState>(() =>
     hydrateSudokuState(activePuzzle, savedState),
   );
+  const deepSudokuHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepSudokuHydratedRef.current) return;
+    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepSudokuHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      setReplayIndex(savedIdx);
+      replayIndexRef.current = savedIdx;
+      activePuzzleRef.current = targetBoard;
+      const next = hydrateSudokuState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isSudokuSolved(next, targetBoard);
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
   const [hintBanner, setHintBanner] = useState<string>('');
   const [witToast, setWitToast] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
@@ -96,6 +131,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     const puz = activePuzzleRef.current;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      computeSudokuProgressPercent(stateRef.current, puz) > 0 ||
       isSudokuSolved(stateRef.current, puz) ||
       solvedFiredRef.current ||
       replayIndexRef.current > 0;
@@ -131,9 +167,13 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeSudokuProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused:
+      lazyLoading &&
+      ((savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
+        baseReplayPool.length,
   });
   const conflicts = useMemo(
     () => findSudokuConflicts(renderState.values, activePuzzle),
@@ -155,7 +195,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       stateRef.current = next;
       setState(next);
       const pct = computeSudokuProgressPercent(next, targetBoard);
-      onStateChange(envelope, pct);
+      onStateChange(stripTransientUndoForSave(envelope), pct);
 
       if (isSudokuSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -465,8 +505,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         height: '100%',
         padding: isLandscape9 ? '0px' : isLandscape ? '2px 6px' : isTight ? '2px' : '6px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -508,18 +548,18 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   padding: '2px 0',
                   borderWidth: pinned ? '2px' : '1px',
                   borderStyle: 'solid',
-                  borderColor: pinned ? PRINT_PALETTE.cobalt : PRINT_PALETTE.paperRule,
+                  borderColor: pinned ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.paperRule,
                   borderRadius: '3px',
                   backgroundColor: pinned
                     ? PRINT_PALETTE.cobalt
                     : left === 0
                       ? '#E5DFD0'
-                      : PRINT_PALETTE.paperWarm,
+                      : PUZZLE_CSS_TOKENS.paperWarm,
                   color: pinned
                     ? PRINT_PALETTE.inkOnAccent
                     : left === 0
-                      ? PRINT_PALETTE.graphite
-                      : PRINT_PALETTE.ink,
+                      ? PUZZLE_CSS_TOKENS.graphite
+                      : PUZZLE_CSS_TOKENS.ink,
                   opacity: left === 0 && !pinned ? 0.52 : 1,
                   display: 'flex',
                   flexDirection: 'column',
@@ -563,8 +603,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
           width: 'fit-content',
           borderWidth: isLandscape9 ? '1px' : '2px',
           borderStyle: 'solid',
-          borderColor: PRINT_PALETTE.ink,
-          backgroundColor: PRINT_PALETTE.paper,
+          borderColor: PUZZLE_CSS_TOKENS.ink,
+          backgroundColor: PUZZLE_CSS_TOKENS.paper,
         }}
       >
         {renderState.values.map((rowArr, r) =>
@@ -597,7 +637,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                       ? '#E8F0F8'
                       : given
                         ? '#F0E9DA'
-                        : PRINT_PALETTE.paper;
+                        : PUZZLE_CSS_TOKENS.paper;
 
             return (
               <button
@@ -625,8 +665,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   borderStyle: 'solid',
                   borderTopColor: 'transparent',
                   borderLeftColor: 'transparent',
-                  borderRightColor: thickRight ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
-                  borderBottomColor: thickBottom ? PRINT_PALETTE.ink : PRINT_PALETTE.paperRule,
+                  borderRightColor: thickRight ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
+                  borderBottomColor: thickBottom ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.paperRule,
                   borderRadius: 0,
                   backgroundColor: bg,
                   boxShadow: isSel ? `inset 0 0 0 2.5px ${PRINT_PALETTE.cobalt}` : 'none',
@@ -648,7 +688,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                       color: hasConflict
                         ? PRINT_PALETTE.vermilion
                         : given
-                          ? PRINT_PALETTE.ink
+                          ? PUZZLE_CSS_TOKENS.ink
                           : PRINT_PALETTE.cobalt,
                       lineHeight: 1,
                     }}
@@ -684,7 +724,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                             color:
                               highlightDigit === d
                                 ? PRINT_PALETTE.cobalt
-                                : PRINT_PALETTE.graphite,
+                                : PUZZLE_CSS_TOKENS.graphite,
                             opacity: present ? 1 : 0,
                           }}
                         >
@@ -739,7 +779,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

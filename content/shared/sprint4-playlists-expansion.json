@@ -98,22 +98,27 @@
       "id": "playlist-new-presses-showcase",
       "order": 9,
       "title": "The New Presses Showcase",
-      "tagline": "All four newest brass-and-silk puzzle machines.",
-      "estimatedMinutes": 20,
+      "tagline": "All nine Brass Arcade Vol. 2 logic & word presses.",
+      "estimatedMinutes": 35,
       "mood": "grand-variety",
-      "moodLabel": "Sprint 4 Premieres",
+      "moodLabel": "Arcade II Showcase",
       "difficultyArc": "Breezy → Medium → Spicy",
       "accentHex": "#C23B2B",
       "textOnAccentHex": "#F7F3E9",
       "emblemSlug": "brass-filigree-seal",
-      "pageCount": 4,
+      "pageCount": 9,
       "puzzleKinds": [
         "brass-filigree",
         "golden-thread",
         "brass-kakuro",
-        "lantern-tents"
+        "lantern-tents",
+        "clockwork-skyscrapers",
+        "starlight-battle",
+        "clockwork-tectonic",
+        "brass-hitori",
+        "brass-nurikabe"
       ],
-      "collectorNote": "Loop filigree wire, weave Spangrams, balance sums, and pitch tents."
+      "collectorNote": "All nine Arcade Vol. 2 classics—from Filigree wire to Nurikabe."
     },
     {
       "id": "playlist-logic-architects-bench",

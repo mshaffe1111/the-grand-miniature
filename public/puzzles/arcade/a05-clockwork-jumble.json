@@ -434,6 +434,2169 @@
       "circledLetterBank": "POOTSN",
       "revealToast": "SPOT ON\u2014all eight Clockwork Jumbles unscrambled clean!",
       "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-09-wind-up",
+      "order": 9,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Pocket-Watch Pitcher",
+      "riddleSetup": "Why did the antique pocket watch win the starting spot in the baseball bullpen?",
+      "punchlinePrompt": "He had a killer \u2014",
+      "punchlineAnswer": "WIND UP",
+      "punchlinePattern": [
+        4,
+        2
+      ],
+      "words": [
+        {
+          "word": "RIPEN",
+          "scrambled": "NEIPR",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "DWARF",
+          "scrambled": "ARFDW",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "PICKLE",
+          "scrambled": "CLIEKP",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "SMUGLY",
+          "scrambled": "MGLYSU",
+          "circledIndices": [
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "PNDWIU",
+      "revealToast": "A killer WIND UP\u2014strike three right across the brass dial!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-13-sweet-spot",
+      "order": 10,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Honey Macaron Target",
+      "riddleSetup": "Why did the Parisian baker hang a gilded tart tray where the afternoon sun hit warmest?",
+      "punchlinePrompt": "He had found the exact \u2014",
+      "punchlineAnswer": "SWEET SPOT",
+      "punchlinePattern": [
+        5,
+        4
+      ],
+      "words": [
+        {
+          "word": "POLAR",
+          "scrambled": "RAPOL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "SHIRT",
+          "scrambled": "TSHIR",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "WRITER",
+          "scrambled": "RWREIT",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "CHOOSE",
+          "scrambled": "OSHEOC",
+          "circledIndices": [
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "POSTWTESE",
+      "revealToast": "Dead center in the sunbeam\u2014a genuine SWEET SPOT!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-17-fair-play",
+      "order": 11,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Honest Ring-Toss Booth",
+      "riddleSetup": "Why did the carnival ringmaster inspect every single brass hoop before twilight opening?",
+      "punchlinePrompt": "He insisted on spotless \u2014",
+      "punchlineAnswer": "FAIR PLAY",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LEAFY",
+          "scrambled": "EFYAL",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "PATIO",
+          "scrambled": "IOAPT",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "COMPLY",
+          "scrambled": "LYOCPM",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "REASON",
+          "scrambled": "ONSEAR",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "LFAIPYRA",
+      "revealToast": "Every midway hoop true and square\u2014pure FAIR PLAY!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-18-show-time",
+      "order": 12,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Punctual Stage Manager",
+      "riddleSetup": "Why did the velvet theater's grand lobby clock chime extra loud at eight o'clock sharp?",
+      "punchlinePrompt": "Because it was officially \u2014",
+      "punchlineAnswer": "SHOW TIME",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "MEDIA",
+          "scrambled": "IDAME",
+          "circledIndices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word": "HILLY",
+          "scrambled": "YLHIL",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "SYMBOL",
+          "scrambled": "BLSOYM",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "THROWN",
+          "scrambled": "ONHWRT",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "MEIHSTOW",
+      "revealToast": "Velvet curtains rising bright\u2014it's officially SHOW TIME!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-25-game-plan",
+      "order": 13,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Parlor Chess Blueprint",
+      "riddleSetup": "Why did the chess club president sketch every rook opening onto crisp archival linen before Friday night?",
+      "punchlinePrompt": "She loved arriving with a spotless \u2014",
+      "punchlineAnswer": "GAME PLAN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CHURN",
+          "scrambled": "UCHNR",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "PUDGY",
+          "scrambled": "DPUYG",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "ANIMAL",
+          "scrambled": "LMAINA",
+          "circledIndices": [
+            0,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "NATIVE",
+          "scrambled": "VIETNA",
+          "circledIndices": [
+            1,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "NPGAMLAE",
+      "revealToast": "Checkmate in three\u2014every rook aligned to the GAME PLAN!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-26-fast-lane",
+      "order": 14,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Express Dining Car",
+      "riddleSetup": "Where did the hurried gourmet insist on sitting aboard the gleaming brass express to Paris?",
+      "punchlinePrompt": "Strictly in the \u2014",
+      "punchlineAnswer": "FAST LANE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SWOON",
+          "scrambled": "WOSNO",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PANSY",
+          "scrambled": "NSPYA",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "FAMILY",
+          "scrambled": "LMIAYF",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "TALENT",
+          "scrambled": "LTANTE",
+          "circledIndices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "SNAFLTAE",
+      "revealToast": "Full steam past every stop\u2014cruising down the FAST LANE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-33-gold-star",
+      "order": 15,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Observatory Gradebook",
+      "riddleSetup": "Why did the head astronomer stick a bright metallic decal beside the apprentice's flawless eclipse chart?",
+      "punchlinePrompt": "That spotless drawing clearly earned a \u2014",
+      "punchlineAnswer": "GOLD STAR",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "BLISS",
+          "scrambled": "SSLBI",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "TOKEN",
+          "scrambled": "KENTO",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "EMERGE",
+          "scrambled": "MEREEG",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "AFFORD",
+          "scrambled": "FARFDO",
+          "circledIndices": [
+            0,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "LSTORGAD",
+      "revealToast": "Top marks under the brass dome\u2014an unmistakable GOLD STAR!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-34-free-hand",
+      "order": 16,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Sketchbook Commission",
+      "riddleSetup": "Why did the museum curator toss away the stencil ruler and let the muralist paint however she pleased?",
+      "punchlinePrompt": "He trusted her completely with a \u2014",
+      "punchlineAnswer": "FREE HAND",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FACET",
+          "scrambled": "AETCF",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "HONOR",
+          "scrambled": "ONHRO",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "ACCORD",
+          "scrambled": "DROCCA",
+          "circledIndices": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "ATTEND",
+          "scrambled": "TNADTE",
+          "circledIndices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "FEHRADEN",
+      "revealToast": "Unbridled studio brilliance\u2014pure FREE HAND artistry!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-35-wild-card",
+      "order": 17,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Parlor Bridge Surprise",
+      "riddleSetup": "Why did every veteran card player raise an eyebrow when the quiet newcomer slapped down an unexpected joker?",
+      "punchlinePrompt": "She had just turned into tonight's \u2014",
+      "punchlineAnswer": "WILD CARD",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CUMIN",
+          "scrambled": "UICNM",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "DRAWL",
+          "scrambled": "WALRD",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "DOMAIN",
+          "scrambled": "ANIDOM",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "COPPER",
+          "scrambled": "RPCEOP",
+          "circledIndices": [
+            0,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "IDWLDACR",
+      "revealToast": "Total parlor plot twist\u2014played like a true WILD CARD!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-41-deep-dive",
+      "order": 18,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Bathysphere Lecture",
+      "riddleSetup": "Why did the marine historian spend three whole hours exploring every single footnote of the sunken clockwork wreck?",
+      "punchlinePrompt": "Everyone in the salon loved her thorough \u2014",
+      "punchlineAnswer": "DEEP DIVE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "WAVER",
+          "scrambled": "EVRAW",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "SUAVE",
+          "scrambled": "ASUEV",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "EXPAND",
+          "scrambled": "ANDPXE",
+          "circledIndices": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "word": "ORCHID",
+          "scrambled": "RODICH",
+          "circledIndices": [
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "VEEEPDID",
+      "revealToast": "Bottom-of-the-ocean scholarship\u2014an unforgettable DEEP DIVE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-42-cool-head",
+      "order": 19,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Calm Sous-Chef",
+      "riddleSetup": "Why did the pastry apprentice stay completely unflustered when three souffl\u00e9 timers chimed at the exact same second?",
+      "punchlinePrompt": "Under kitchen pressure, she always keeps a \u2014",
+      "punchlineAnswer": "COOL HEAD",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "WHILE",
+          "scrambled": "LWEIH",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "BROKE",
+          "scrambled": "REKBO",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "LINKED",
+          "scrambled": "ILDENK",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "FACTOR",
+          "scrambled": "TCAORF",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "HLOEDACO",
+      "revealToast": "Unshakeable parlor poise\u2014nothing beats a COOL HEAD!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-43-firm-grip",
+      "order": 20,
+      "type": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Brass Bell-Ringer",
+      "riddleSetup": "Why did the cathedral tower keeper rosin his palms carefully before pulling the massive braided bronze bell rope?",
+      "punchlinePrompt": "One clean chime demands a steady \u2014",
+      "punchlineAnswer": "FIRM GRIP",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FIFTH",
+          "scrambled": "ITHFF",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "EXERT",
+          "scrambled": "XETER",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "TRYING",
+          "scrambled": "GYINTR",
+          "circledIndices": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "EMPLOY",
+          "scrambled": "YLOPEM",
+          "circledIndices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "FIRRIGMP",
+      "revealToast": "Zero slippage in the belfry\u2014locked with a FIRM GRIP!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-10-all-set",
+      "order": 21,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Midnight Chime Rehearsal",
+      "riddleSetup": "What did the master horologist tell twelve freshly synchronized brass clocks?",
+      "punchlinePrompt": "Looking sharp, everyone\u2014you're \u2014",
+      "punchlineAnswer": "ALL SET",
+      "punchlinePattern": [
+        3,
+        3
+      ],
+      "words": [
+        {
+          "word": "LABEL",
+          "scrambled": "BLLAE",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "SHIFT",
+          "scrambled": "ITHSF",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "QUARRY",
+          "scrambled": "RRQYAU",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "VELVET",
+          "scrambled": "EVTELV",
+          "circledIndices": [
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "LLSTAE",
+      "revealToast": "Synchronized to the chime\u2014ALL SET for midnight!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-11-on-a-roll",
+      "order": 22,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gear Bakery Streak",
+      "riddleSetup": "Why did the Gear Bakery's buttered brass puzzle wheel win five straight ribbons?",
+      "punchlinePrompt": "Because it was truly \u2014",
+      "punchlineAnswer": "ON A ROLL",
+      "punchlinePattern": [
+        2,
+        1,
+        4
+      ],
+      "words": [
+        {
+          "word": "DINER",
+          "scrambled": "IERND",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "CLOCK",
+          "scrambled": "OCLKC",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "WHOLLY",
+          "scrambled": "OLHYWL",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "WALNUT",
+          "scrambled": "UTNWLA",
+          "circledIndices": [
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "NRLOOLA",
+      "revealToast": "Warm from the oven\u2014truly ON A ROLL!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-14-half-baked",
+      "order": 23,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Impatient Apprentice",
+      "riddleSetup": "How did the head chef describe the apprentice's scheme to rush croissants in five minutes?",
+      "punchlinePrompt": "She sighed that the idea was \u2014",
+      "punchlineAnswer": "HALF BAKED",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "ALONG",
+          "scrambled": "GNAOL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "FLUSH",
+          "scrambled": "HULFS",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PACKED",
+          "scrambled": "EPDCAK",
+          "circledIndices": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "BECOME",
+          "scrambled": "EMOCEB",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "ALFHAKDBE",
+      "revealToast": "Back into the copper oven\u2014strictly HALF BAKED!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-15-well-bred",
+      "order": 24,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Aristocratic Sourdough",
+      "riddleSetup": "Why did the Parisian bakery's prize braided brioche earn a seat at the Duchess's table?",
+      "punchlinePrompt": "Because every slice was \u2014",
+      "punchlineAnswer": "WELL BRED",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "HOARD",
+          "scrambled": "ARDHO",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "JEWEL",
+          "scrambled": "LWEJE",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "ALMOST",
+          "scrambled": "SOTALM",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "BEHAVE",
+          "scrambled": "VAEEHB",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "RDEWLLBE",
+      "revealToast": "Impeccable bakery manners\u2014undeniably WELL BRED!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-19-cold-snap",
+      "order": 25,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Frosty Ginger Biscuit",
+      "riddleSetup": "What did the Swiss chalet baker call the brisk wintry morning her crisp ginger cookies cracked in half?",
+      "punchlinePrompt": "A classic alpine \u2014",
+      "punchlineAnswer": "COLD SNAP",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CRAMP",
+          "scrambled": "APRCM",
+          "circledIndices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "SLANT",
+          "scrambled": "ANSTL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "ADVISE",
+          "scrambled": "SAEVDI",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "CANOPY",
+          "scrambled": "PNOAYC",
+          "circledIndices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "CAPSLDNO",
+      "revealToast": "Crisp ginger crunch in snow\u2014a classic COLD SNAP!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-20-full-swing",
+      "order": 26,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Clocktower Pendulum",
+      "riddleSetup": "Once the master horologist oiled both brass weights, how was the midnight carnival running?",
+      "punchlinePrompt": "Right back into \u2014",
+      "punchlineAnswer": "FULL SWING",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "WORLD",
+          "scrambled": "LRDWO",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "BUILT",
+          "scrambled": "TBUIL",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "CHOSEN",
+          "scrambled": "NESOCH",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "FILING",
+          "scrambled": "IGIFLN",
+          "circledIndices": [
+            0,
+            1,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "WLULSNFIG",
+      "revealToast": "Pendulum sweeping wide and steady\u2014back in FULL SWING!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-21-fine-print",
+      "order": 27,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Magnifying Loupe Mystery",
+      "riddleSetup": "Why did the pocket-press editor hand every visiting critic a tiny brass magnifying glass?",
+      "punchlinePrompt": "To admire the crisp \u2014",
+      "punchlineAnswer": "FINE PRINT",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "UNFIT",
+          "scrambled": "TFNUI",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "GLEAM",
+          "scrambled": "MGAEL",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "PICKED",
+          "scrambled": "DKPCIE",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "PRINCE",
+          "scrambled": "CEPINR",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "NFTEPIRIN",
+      "revealToast": "Not a single serif missed\u2014admiring the FINE PRINT!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-22-gold-rush",
+      "order": 28,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gilding Studio Deadline",
+      "riddleSetup": "What broke out in the workshop when ten issue covers all needed foil stamping before dusk?",
+      "punchlinePrompt": "A genuine press-room \u2014",
+      "punchlineAnswer": "GOLD RUSH",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SUSHI",
+          "scrambled": "HIUSS",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "MONTH",
+          "scrambled": "THONM",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "DURING",
+          "scrambled": "URGNDI",
+          "circledIndices": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "word": "VOLUME",
+          "scrambled": "EVOMUL",
+          "circledIndices": [
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "SUOHDRGL",
+      "revealToast": "Foil brushes flying brisk\u2014a genuine studio GOLD RUSH!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-27-wide-open",
+      "order": 29,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Conservatory Skylight",
+      "riddleSetup": "When the greenhouse keeper cranked all twelve brass glass panels back for starry spring air, how did the dome feel?",
+      "punchlinePrompt": "Gloriously \u2014",
+      "punchlineAnswer": "WIDE OPEN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CHIRP",
+          "scrambled": "IPHCR",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "DELAY",
+          "scrambled": "EAYLD",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "PROVEN",
+          "scrambled": "NPEROV",
+          "circledIndices": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "word": "FELLOW",
+          "scrambled": "ELFWLO",
+          "circledIndices": [
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "IPDEOENW",
+      "revealToast": "Starlight pouring straight through\u2014the roof stands WIDE OPEN!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-28-true-blue",
+      "order": 30,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Limoges Cobalt Glaze",
+      "riddleSetup": "How did the porcelain master describe the rare sapphire pigment that never once faded in the kiln?",
+      "punchlinePrompt": "Unmistakably \u2014",
+      "punchlineAnswer": "TRUE BLUE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "DECAL",
+          "scrambled": "EADLC",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "FOYER",
+          "scrambled": "YEORF",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "YOGURT",
+          "scrambled": "RUOGTY",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "NUMBER",
+          "scrambled": "EBRUNM",
+          "circledIndices": [
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "ELERUTUB",
+      "revealToast": "Fired spotless at midnight\u2014pure archival TRUE BLUE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-29-first-rate",
+      "order": 31,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Rare Stamp Auction",
+      "riddleSetup": "What did the philatelist exclaim after spotting a mint 1860 alpine postage engraving under her loupe?",
+      "punchlinePrompt": "That engraving is \u2014",
+      "punchlineAnswer": "FIRST RATE",
+      "punchlinePattern": [
+        5,
+        4
+      ],
+      "words": [
+        {
+          "word": "WHARF",
+          "scrambled": "HFRAW",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "IMPLY",
+          "scrambled": "YPIML",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "PATENT",
+          "scrambled": "ETPNTA",
+          "circledIndices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "SPRING",
+          "scrambled": "RGPNSI",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "ARFITETSR",
+      "revealToast": "Gavel struck sharp\u2014undeniably FIRST RATE craft!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-30-good-form",
+      "order": 32,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Alpine Ski Judges",
+      "riddleSetup": "Why did all five Swiss chalet judges raise brass ten-point paddles after the skier's flawless landing?",
+      "punchlinePrompt": "She displayed impeccable \u2014",
+      "punchlineAnswer": "GOOD FORM",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "POUND",
+          "scrambled": "DNOUP",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "TEMPO",
+          "scrambled": "PMEOT",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "ORANGE",
+          "scrambled": "EOGRNA",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "FORGET",
+          "scrambled": "GTEOFR",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "ODMORGFO",
+      "revealToast": "Crisp powder landing\u2014all five judges applaud GOOD FORM!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-36-full-moon",
+      "order": 33,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Midnight Tide Watch",
+      "riddleSetup": "Why did the harbor lighthouse keeper bring extra binoculars when the glowing silver orb rose round and bright?",
+      "punchlinePrompt": "Every tide chart peaked beneath a \u2014",
+      "punchlineAnswer": "FULL MOON",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "COUNT",
+          "scrambled": "TNCUO",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "PRONG",
+          "scrambled": "OPRGN",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "FORMAL",
+          "scrambled": "RLMFOA",
+          "circledIndices": [
+            0,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "RELIEF",
+          "scrambled": "FIEELR",
+          "circledIndices": [
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "OUONFMLL",
+      "revealToast": "Silver ripples across the entire bay\u2014what a FULL MOON!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-37-fine-tune",
+      "order": 34,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gramophone Calibration",
+      "riddleSetup": "Why did the watchmaker turn the tiny brass pitch screw by just a hair before dropping the sapphire needle?",
+      "punchlinePrompt": "One last gentle twist gave it a \u2014",
+      "punchlineAnswer": "FINE TUNE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "BUDDY",
+          "scrambled": "YDBUD",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "GIVEN",
+          "scrambled": "NGEVI",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "ONLINE",
+          "scrambled": "NLNOEI",
+          "circledIndices": [
+            1,
+            5
+          ]
+        },
+        {
+          "word": "FOUGHT",
+          "scrambled": "OGFTUH",
+          "circledIndices": [
+            0,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "UIENNEFT",
+      "revealToast": "Pitch-perfect conservatory acoustics\u2014spotless FINE TUNE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-38-bold-move",
+      "order": 35,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Grandmasters' Opening",
+      "riddleSetup": "Why did the whole chess parlor gasp when the challenger sacrificed her prized rook on turn seven?",
+      "punchlinePrompt": "Everyone agreed that daring play was a \u2014",
+      "punchlineAnswer": "BOLD MOVE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LAUGH",
+          "scrambled": "GUHAL",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "VOGUE",
+          "scrambled": "EUVGO",
+          "circledIndices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word": "ALMOND",
+          "scrambled": "MDLNOA",
+          "circledIndices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "BISHOP",
+          "scrambled": "SPHBIO",
+          "circledIndices": [
+            0
+          ]
+        }
+      ],
+      "circledLetterBank": "LVOEMODB",
+      "revealToast": "Checkmate applause\u2014nothing beats a fearless BOLD MOVE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-44-safe-port",
+      "order": 36,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Foghorn Lanterns",
+      "riddleSetup": "Why did every miniature schooner cheer when the sheltered harbor lanterns finally blinked through the thick evening mist?",
+      "punchlinePrompt": "At long last, the whole fleet reached a \u2014",
+      "punchlineAnswer": "SAFE PORT",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "ADOPT",
+          "scrambled": "DPATO",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "STEEP",
+          "scrambled": "EEPTS",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "NARROW",
+          "scrambled": "ORWARN",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "FRENCH",
+          "scrambled": "NCRFHE",
+          "circledIndices": [
+            0
+          ]
+        }
+      ],
+      "circledLetterBank": "APTSEROF",
+      "revealToast": "Calm moorings at midnight\u2014welcome home to SAFE PORT!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-45-pure-gold",
+      "order": 37,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Assay Office Smile",
+      "riddleSetup": "Why did the antique jeweler grin ear-to-ear after testing the heirloom pocket watch case on his velvet touchstone?",
+      "punchlinePrompt": "No cheap plating here\u2014that heirloom proved \u2014",
+      "punchlineAnswer": "PURE GOLD",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "TOPAZ",
+          "scrambled": "ZPATO",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "ADULT",
+          "scrambled": "UTDAL",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "ENERGY",
+          "scrambled": "YRGEEN",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "INSIDE",
+          "scrambled": "DENSII",
+          "circledIndices": [
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "OPULRGDE",
+      "revealToast": "Twenty-four-karat brilliance\u2014nothing less than PURE GOLD!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-46-last-call",
+      "order": 38,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Midnight Tearoom",
+      "riddleSetup": "Why did the bow-tied waiter ring his tiny silver table bell at 11:45 PM before locking the pastry cabinet?",
+      "punchlinePrompt": "Anyone hoping for another scone heard \u2014",
+      "punchlineAnswer": "LAST CALL",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "BLESS",
+          "scrambled": "SSLEB",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "GLAZE",
+          "scrambled": "ZAGEL",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "COBALT",
+          "scrambled": "OBCLTA",
+          "circledIndices": [
+            0,
+            4,
+            5
+          ]
+        },
+        {
+          "word": "VARIED",
+          "scrambled": "IRAEDV",
+          "circledIndices": [
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "LSLACLTA",
+      "revealToast": "One final porcelain cup before closing\u2014classic LAST CALL!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-47-best-foot",
+      "order": 39,
+      "type": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Ballroom Audition",
+      "riddleSetup": "Why did the tap dancer buff his patent oxfords twice before stepping onto the grand conservatory parquet floor?",
+      "punchlinePrompt": "He was determined to put his \u2014 forward!",
+      "punchlineAnswer": "BEST FOOT",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "STOCK",
+          "scrambled": "TCKSO",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "FLANK",
+          "scrambled": "LAKFN",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "BOTTLE",
+          "scrambled": "TTOEBL",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "LEAVES",
+          "scrambled": "SVELAE",
+          "circledIndices": [
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "STOFBOTE",
+      "revealToast": "Opening-night perfection\u2014stepped right out with BEST FOOT!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-12-top-notch",
+      "order": 40,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Escapement Inspection",
+      "riddleSetup": "How did the royal inspector grade the watchmaker's crisply filed brass gear teeth?",
+      "punchlinePrompt": "He stamped the ledger \u2014",
+      "punchlineAnswer": "TOP NOTCH",
+      "punchlinePattern": [
+        3,
+        5
+      ],
+      "words": [
+        {
+          "word": "PUNCH",
+          "scrambled": "NPUHC",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "WITCH",
+          "scrambled": "TCHIW",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "TEAPOT",
+          "scrambled": "OPTTEA",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "ORATOR",
+          "scrambled": "AORORT",
+          "circledIndices": [
+            0,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "NHTCTPOO",
+      "revealToast": "Filed to brass perfection\u2014undeniably TOP NOTCH!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-16-high-time",
+      "order": 41,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Clocktower Bell-Ringer",
+      "riddleSetup": "When the watchmaker finally oiled the belfry chimes perched eighty feet above Paris, what did he declare?",
+      "punchlinePrompt": "Up on this roof, it's \u2014",
+      "punchlineAnswer": "HIGH TIME",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "WOVEN",
+          "scrambled": "OWNVE",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "HAUNT",
+          "scrambled": "AUNTH",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "BRIGHT",
+          "scrambled": "IGHTRB",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "MOBILE",
+          "scrambled": "IBELOM",
+          "circledIndices": [
+            0,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "EHTIGHMI",
+      "revealToast": "Board #16 chimed sharp\u2014HIGH TIME for a golden encore!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-23-main-line",
+      "order": 42,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Express Ticket Conductor",
+      "riddleSetup": "When asked which gleaming brass railway track carried the Orient Tea Express straight to Paris, what did the conductor point to?",
+      "punchlinePrompt": "Strictly the \u2014",
+      "punchlineAnswer": "MAIN LINE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FLOCK",
+          "scrambled": "LKCFO",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "MOTIF",
+          "scrambled": "IFMTO",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "EATING",
+          "scrambled": "ITNGEA",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "LENGTH",
+          "scrambled": "ELTHGN",
+          "circledIndices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "LMIAINEN",
+      "revealToast": "All switches aligned smooth\u2014right down the MAIN LINE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-24-last-laugh",
+      "order": 43,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Closing Matinee Encore",
+      "riddleSetup": "Why did the witty comic wait patiently until the final curtain call on Board #24 to tell his best joke?",
+      "punchlinePrompt": "He always loved having the \u2014",
+      "punchlineAnswer": "LAST LAUGH",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "PLUSH",
+          "scrambled": "SUPHL",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "AWARD",
+          "scrambled": "RDWAA",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "LIKELY",
+          "scrambled": "KYILEL",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "WEIGHT",
+          "scrambled": "TWGEIH",
+          "circledIndices": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "LUSAALGHT",
+      "revealToast": "Twenty-four Clockwork Jumbles cracked\u2014you earned the LAST LAUGH!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-31-clean-cut",
+      "order": 44,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Scherenschnitte Master",
+      "riddleSetup": "How did the gallery critic praise the Swiss paper artist's razor-sharp silhouetted ibex broadsheet?",
+      "punchlinePrompt": "Every edge looked remarkably \u2014",
+      "punchlineAnswer": "CLEAN CUT",
+      "punchlinePattern": [
+        5,
+        3
+      ],
+      "words": [
+        {
+          "word": "PIANO",
+          "scrambled": "AONPI",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "AUDIT",
+          "scrambled": "IAUTD",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "OBJECT",
+          "scrambled": "CTEJOB",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "SOCIAL",
+          "scrambled": "CAOSLI",
+          "circledIndices": [
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "ANUTECCL",
+      "revealToast": "Zero stray paper snips\u2014impeccably CLEAN CUT!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-32-grand-slam",
+      "order": 45,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Milestone Bridge Finale",
+      "riddleSetup": "When the Sunday bridge quartet bid all thirteen tricks on Board #32 without dropping one card, what had they won?",
+      "punchlinePrompt": "An unforgettable \u2014",
+      "punchlineAnswer": "GRAND SLAM",
+      "punchlinePattern": [
+        5,
+        4
+      ],
+      "words": [
+        {
+          "word": "MIGHT",
+          "scrambled": "HMTIG",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "WOMAN",
+          "scrambled": "OMWNA",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "VENDOR",
+          "scrambled": "RNDOEV",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "CASUAL",
+          "scrambled": "LSAACU",
+          "circledIndices": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "MGANDRASL",
+      "revealToast": "Thirty-two Clockwork Jumbles cracked\u2014a sweeping GRAND SLAM!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-39-warm-glow",
+      "order": 46,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Winter Chalet Hearth",
+      "riddleSetup": "Why did every alpine traveler sigh happily the moment the brass wall sconces flickered on at dusk?",
+      "punchlinePrompt": "The whole parlor filled right up with a \u2014",
+      "punchlineAnswer": "WARM GLOW",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CLOWN",
+          "scrambled": "OCLNW",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "WAFER",
+          "scrambled": "RWAFE",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "MARKET",
+          "scrambled": "ETMRAK",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "GATHER",
+          "scrambled": "RHEGTA",
+          "circledIndices": [
+            0,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "LOWWMAGR",
+      "revealToast": "Golden lantern comfort across the snow\u2014a radiant WARM GLOW!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-40-open-book",
+      "order": 47,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Transparent Librarian",
+      "riddleSetup": "Why could every mystery reader instantly guess which twist delighted the quiet rare-books clerk most?",
+      "punchlinePrompt": "Her cheerful grin made her an \u2014",
+      "punchlineAnswer": "OPEN BOOK",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "BLOOM",
+          "scrambled": "MOLBO",
+          "circledIndices": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "KNOLL",
+          "scrambled": "LKLON",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "PURSUE",
+          "scrambled": "ERUPSU",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "ACCESS",
+          "scrambled": "CSESCA",
+          "circledIndices": [
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "BOOKNOPE",
+      "revealToast": "Forty Clockwork Jumbles cracked\u2014you read her like an OPEN BOOK!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-48-wise-move",
+      "order": 48,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Parlor Endgame",
+      "riddleSetup": "Why did every seasoned spectator nod approvingly when the quiet challenger tucked her king safely behind three pawns?",
+      "punchlinePrompt": "Every master around the table called it a \u2014",
+      "punchlineAnswer": "WISE MOVE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "KNOWN",
+          "scrambled": "WONNK",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "CLOVE",
+          "scrambled": "LOVEC",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "STRESS",
+          "scrambled": "RSSSTE",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "MEDIUM",
+          "scrambled": "UIEMMD",
+          "circledIndices": [
+            0,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "OWVESEMI",
+      "revealToast": "Quiet checkmate brilliance\u2014an unmistakable WISE MOVE!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-49-good-luck",
+      "order": 49,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Stagehand's Horseshoe",
+      "riddleSetup": "Why did the orchestra conductor keep a tiny polished brass four-leaf clover pinned inside his tailcoat pocket?",
+      "punchlinePrompt": "Before every overture, he liked a pinch of \u2014",
+      "punchlineAnswer": "GOOD LUCK",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "GUILD",
+          "scrambled": "ILDGU",
+          "circledIndices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word": "COAST",
+          "scrambled": "ACSTO",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "HONEST",
+          "scrambled": "NESOTH",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "LOCKET",
+          "scrambled": "ETLCKO",
+          "circledIndices": [
+            0,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "GUDCOOLK",
+      "revealToast": "Curtain up with a smile\u2014wishing you endless GOOD LUCK!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-50-fine-line",
+      "order": 50,
+      "type": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Etcher's Copperplate",
+      "riddleSetup": "Why did the master printmaker squint through a jeweler's loupe while balancing witty satire right beside gentle praise?",
+      "punchlinePrompt": "Every great cartoonist knows how to walk a \u2014",
+      "punchlineAnswer": "FINE LINE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "GUISE",
+          "scrambled": "USGEI",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "YOUNG",
+          "scrambled": "OUYGN",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "ACTION",
+          "scrambled": "CNIOTA",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "FAILED",
+          "scrambled": "ALEDIF",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "IENINFLE",
+      "revealToast": "Fifty Clockwork Jumbles mastered\u2014you walked that FINE LINE spotless!",
+      "kind": "clockwork-jumble"
     }
   ]
 }

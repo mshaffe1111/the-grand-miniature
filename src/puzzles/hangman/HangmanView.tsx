@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -6,9 +7,15 @@ import {
   type HangmanData,
   type PuzzlePageProps,
 } from '../../contracts';
-import { getRingmasterStageQuip, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { getHangmanOutcomeWit, getRingmasterStageQuip, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
 import { getHangmanReplayData } from '../shared/vol1ReplayBank';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import {
+  getCachedWave5cModule,
+  isCampaignPuzzleId,
+  loadWave5cModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   advanceHangmanEntry,
   applyHangmanHint,
@@ -35,8 +42,10 @@ const BrassTrapdoorBoltSvg: React.FC<{
   spent: boolean;
   justPopped: boolean;
   dangerLast: boolean;
-}> = ({ index, spent, justPopped, dangerLast }) => {
-  const gradId = `fb-hm-brass-bolt-${index}`;
+  variant?: 'bolt' | 'jewel';
+}> = ({ index, spent, justPopped, dangerLast, variant = 'bolt' }) => {
+  const gradId = `fb-hm-${variant}-${index}`;
+  const isJewel = variant === 'jewel';
   return (
     <svg
       width="18"
@@ -55,16 +64,26 @@ const BrassTrapdoorBoltSvg: React.FC<{
     >
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EAD07E" />
-          <stop offset="52%" stopColor="#C9A045" />
-          <stop offset="100%" stopColor="#7A5616" />
+          {isJewel ? (
+            <>
+              <stop offset="0%" stopColor="#86E3AD" />
+              <stop offset="48%" stopColor="#26734D" />
+              <stop offset="100%" stopColor="#123F29" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#EAD07E" />
+              <stop offset="52%" stopColor="#C9A045" />
+              <stop offset="100%" stopColor="#7A5616" />
+            </>
+          )}
         </linearGradient>
       </defs>
       {spent ? (
         <>
-          {/* Empty recessed bolt socket after bolt unthreads */}
+          {/* Empty recessed socket after bolt/jewel slips */}
           <polygon
-            points="12,2.4 20.4,7.2 20.4,16.8 12,21.6 3.6,16.8 3.6,7.2"
+            points={isJewel ? '12,2.2 21.4,12 12,21.8 2.6,12' : '12,2.4 20.4,7.2 20.4,16.8 12,21.6 3.6,16.8 3.6,7.2'}
             fill="#EAE2D2"
             stroke="#4A4E54"
             strokeWidth="1.5"
@@ -80,6 +99,33 @@ const BrassTrapdoorBoltSvg: React.FC<{
             stroke="#B8293D"
             strokeWidth="2"
             strokeLinecap="round"
+          />
+        </>
+      ) : isJewel ? (
+        <>
+          {/* Faceted emerald stability jewel for Vol. 4 Midnight Express Dining Car */}
+          <polygon
+            points="12,1.8 21.6,12 12,22.2 2.4,12"
+            fill={`url(#${gradId})`}
+            stroke={dangerLast ? '#B8293D' : '#164A30'}
+            strokeWidth={dangerLast ? '2' : '1.6'}
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="12,5.6 17.6,12 12,18.4 6.4,12"
+            fill="none"
+            stroke="rgba(220, 255, 234, 0.55)"
+            strokeWidth="1.1"
+          />
+          <line
+            x1="9.2"
+            y1="8.8"
+            x2="14.2"
+            y2="8.8"
+            stroke="#E7FFF0"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            opacity="0.78"
           />
         </>
       ) : (
@@ -140,10 +186,42 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
   onSolved,
   registerHandle,
 }) => {
-  const puzzle = useMemo(() => getHangmanReplayData(rawPuzzle), [rawPuzzle]);
+  const basePuzzle = useMemo(() => getHangmanReplayData(rawPuzzle), [rawPuzzle]);
+  const { extras: wave5HangmanEntries, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(rawPuzzle.id),
+    () => getCachedWave5cModule()?.getWave5HangmanEntries() ?? null,
+    () => loadWave5cModule().then((m) => m.getWave5HangmanEntries()),
+    `hangman-w5c:${rawPuzzle.id}`,
+  );
+  const puzzle = useMemo(() => {
+    if (wave5HangmanEntries.length === 0) return basePuzzle;
+    const seen = new Set(basePuzzle.entries.map((e) => e.phrase.trim().toUpperCase()));
+    const extras = wave5HangmanEntries.filter((e) => {
+      const key = e.phrase.trim().toUpperCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    if (extras.length === 0) return basePuzzle;
+    return {
+      ...basePuzzle,
+      entries: [...basePuzzle.entries, ...extras],
+    };
+  }, [basePuzzle, wave5HangmanEntries]);
   const [state, setState] = useState<HangmanState>(() =>
     hydrateHangmanState(puzzle, savedState),
   );
+  const deepHangmanHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepHangmanHydratedRef.current) return;
+    const savedIdx = savedState?.entryIndex ?? 0;
+    if (savedIdx >= basePuzzle.entries.length && savedIdx < puzzle.entries.length) {
+      deepHangmanHydratedRef.current = true;
+      const next = hydrateHangmanState(puzzle, savedState);
+      setState(next);
+      stateRef.current = next;
+    }
+  }, [basePuzzle.entries.length, lazyLoading, puzzle, savedState]);
   const [lastHitLetter, setLastHitLetter] = useState<string | null>(null);
   const [lastPoppedBoltIdx, setLastPoppedBoltIdx] = useState<number | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
@@ -224,6 +302,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
     getEnvelope: () => stateRef.current,
     getProgressPercent: () => computeHangmanProgressPercent(stateRef.current, puzzle),
     onStateChange,
+    paused: lazyLoading && (savedState?.entryIndex ?? 0) >= basePuzzle.entries.length,
   });
   const stageIdx = getHangmanStageImageIndex(state.wrongGuesses, puzzle.stageImageUrls.length);
   const currentStageUrl = puzzle.stageImageUrls[stageIdx]
@@ -274,34 +353,45 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
           ? 'STAGE'
           : rawFirst;
     const isVol3 = puzzle.id.startsWith('v3-');
+    const isVol4 = puzzle.id.startsWith('v4-');
     if (state.status === 'won') {
       onContextStripChange({
         label: catShort,
         text:
           entry.flavorNote.trim().length <= 48
             ? entry.flavorNote.trim()
-            : isVol3
-              ? 'Encore! Read the note below.'
-              : 'Safe! Read the note below.',
+            : isVol4
+              ? 'Steady tray! Read the note below.'
+              : isVol3
+                ? 'Encore! Read the note below.'
+                : 'Safe! Read the note below.',
         counter: `SOLVED · ${phraseNum}`,
       });
     } else if (state.status === 'lost') {
       onContextStripChange({
-        label: isVol3 ? 'NEEDLE SKIPPED' : 'OUT OF BOLTS',
+        label: isVol4 ? 'CLOCHE TUMBLED' : isVol3 ? 'NEEDLE SKIPPED' : 'OUT OF BOLTS',
         text: 'Tap Try Again below.',
-        counter: isVol3 ? `0 PINS · ${phraseNum}` : `0 BOLTS · ${phraseNum}`,
+        counter: isVol4
+          ? `0 JEWELS · ${phraseNum}`
+          : isVol3
+            ? `0 PINS · ${phraseNum}`
+            : `0 BOLTS · ${phraseNum}`,
       });
     } else {
       onContextStripChange({
         label: catShort,
         text: state.hintRevealed
           ? 'Hint revealed below the illustration!'
+          : isVol4
+            ? 'Crack the phrase before the emerald jewels drop!'
+            : isVol3
+              ? 'Crack the phrase before the pins pop!'
+              : 'Crack the phrase before the bolts pop!',
+        counter: isVol4
+          ? `${remaining} ${remaining === 1 ? 'jewel' : 'jewels'}`
           : isVol3
-            ? 'Crack the phrase before the pins pop!'
-            : 'Crack the phrase before the bolts pop!',
-        counter: isVol3
-          ? `${remaining} ${remaining === 1 ? 'pin' : 'pins'}`
-          : `${remaining} ${remaining === 1 ? 'bolt' : 'bolts'}`,
+            ? `${remaining} ${remaining === 1 ? 'pin' : 'pins'}`
+            : `${remaining} ${remaining === 1 ? 'bolt' : 'bolts'}`,
       });
     }
   }, [
@@ -409,7 +499,12 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
     };
     setCallItMode(false);
     setCallItInput('');
-    setCallItNotice(nextStatus === 'lost' ? '' : 'Not quite — one brass bolt snapped!');
+    const missCallNotice = puzzle.id.startsWith('v4-')
+      ? 'Not quite — one emerald jewel slipped!'
+      : puzzle.id.startsWith('v3-')
+        ? 'Not quite — one tonearm pin popped!'
+        : 'Not quite — one brass bolt snapped!';
+    setCallItNotice(nextStatus === 'lost' ? '' : missCallNotice);
     scheduleTimeout(() => setCallItNotice(''), 2200);
     setLastPoppedBoltIdx(poppedIdx);
     scheduleTimeout(() => {
@@ -556,6 +651,11 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
   const ringmasterQuip = getRingmasterStageQuip(puzzle.id, state.wrongGuesses);
   const isVol1Ringmaster = puzzle.id.startsWith('p07-hangman');
   const isVol3Maestra = puzzle.id.startsWith('v3-');
+  const isVol4MaitreD = puzzle.id.startsWith('v4-');
+  const outcomeWitLine =
+    state.status === 'playing'
+      ? null
+      : getHangmanOutcomeWit(puzzle.id, state.status === 'won' ? 'win' : 'loss');
 
   return (
     <div
@@ -573,8 +673,8 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
         paddingLeft: isTight || isLandscape ? '6px' : '10px',
         paddingRight: isTight || isLandscape ? '6px' : '10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -679,12 +779,24 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                 textAlign: 'center',
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '14px',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
               }}
             >
               <div>Hangman · Stage {state.wrongGuesses}/{puzzle.maxWrongGuesses}</div>
               <div style={{ fontSize: '12px', marginTop: '4px' }}>
-                {remainingTries} {remainingTries === 1 ? 'bolt' : 'bolts'} locked
+                {remainingTries}{' '}
+                {isVol4MaitreD
+                  ? remainingTries === 1
+                    ? 'jewel'
+                    : 'jewels'
+                  : isVol3Maestra
+                    ? remainingTries === 1
+                      ? 'pin'
+                      : 'pins'
+                    : remainingTries === 1
+                      ? 'bolt'
+                      : 'bolts'}{' '}
+                locked
               </div>
             </div>
           )}
@@ -717,7 +829,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
             paddingBottom: '4px',
             borderBottomWidth: '1px',
             borderBottomStyle: 'solid',
-            borderBottomColor: PRINT_PALETTE.paperRule,
+            borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
             width: isLandscape ? '100%' : undefined,
           }}
         >
@@ -748,7 +860,13 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
             }}
           >
           <div
-            aria-label={`${remainingTries} of ${puzzle.maxWrongGuesses} brass trapdoor bolts locked`}
+            aria-label={`${remainingTries} of ${puzzle.maxWrongGuesses} ${
+              isVol4MaitreD
+                ? 'emerald stability jewels'
+                : isVol3Maestra
+                  ? 'tonearm pins'
+                  : 'brass trapdoor bolts'
+            } locked`}
             style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
           >
             {Array.from({ length: puzzle.maxWrongGuesses }, (_, i) => {
@@ -760,6 +878,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                   spent={spent}
                   justPopped={lastPoppedBoltIdx === i}
                   dangerLast={dangerLastLife && !spent && i === puzzle.maxWrongGuesses - 1}
+                  variant={isVol4MaitreD ? 'jewel' : 'bolt'}
                 />
               );
             })}
@@ -850,7 +969,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
           >
             <div style={{ minWidth: 0, textAlign: 'left' }}>
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#735318' }}>
-                CALL THE FULL PHRASE (1 bolt on miss):
+                CALL THE FULL PHRASE (1 {isVol4MaitreD ? 'jewel' : isVol3Maestra ? 'pin' : 'bolt'} on miss):
               </div>
               <div
                 style={{
@@ -858,7 +977,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                   fontSize: '15px',
                   fontWeight: 800,
                   letterSpacing: '0.08em',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                 }}
               >
                 {callItInput || 'Type letters below…'}
@@ -882,8 +1001,8 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                   borderWidth: '1.5px',
                   borderStyle: 'solid',
                   borderColor: callItInput.length > 0 ? '#735318' : '#D5CCB8',
-                  backgroundColor: callItInput.length > 0 ? '#EFE4CE' : PRINT_PALETTE.paperWarm,
-                  color: callItInput.length > 0 ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+                  backgroundColor: callItInput.length > 0 ? '#EFE4CE' : PUZZLE_CSS_TOKENS.paperWarm,
+                  color: callItInput.length > 0 ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
                   opacity: callItInput.length > 0 ? 1 : 0.55,
                   fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                   fontSize: '16px',
@@ -1011,7 +1130,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                         fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                         fontSize: `${slotFontPx}px`,
                         fontWeight: 700,
-                        color: PRINT_PALETTE.ink,
+                        color: PUZZLE_CSS_TOKENS.ink,
                         paddingBottom: '2px',
                       }}
                     >
@@ -1036,7 +1155,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                           ? PRINT_PALETTE.pressGreen
                           : state.status === 'lost' && !isGuessed
                             ? PRINT_PALETTE.vermilion
-                            : PRINT_PALETTE.ink
+                            : PUZZLE_CSS_TOKENS.ink
                       }`,
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -1048,7 +1167,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                       color:
                         state.status === 'won'
                           ? PRINT_PALETTE.pressGreen
-                          : PRINT_PALETTE.ink,
+                          : PUZZLE_CSS_TOKENS.ink,
                       animation: isJustPopped ? 'fb-hm-pop 280ms ease-out' : 'none',
                     }}
                   >
@@ -1069,7 +1188,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
               width: '100%',
               boxSizing: 'border-box',
               textAlign: 'center',
-              backgroundColor: PRINT_PALETTE.paperWarm,
+              backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
               borderWidth: '1.5px',
               borderStyle: 'solid',
               borderColor: '#C9A045',
@@ -1122,7 +1241,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                     borderLeftColor: 'transparent',
                     borderRightColor: 'transparent',
                     backgroundColor: '#EFE4CE',
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: '13px',
                     fontWeight: 700,
@@ -1154,30 +1273,35 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                         return `${wordCount} ${remainingTries === 1 ? 'bolt' : 'bolts'} held — take a bow!`;
                       })()
                   : VOL1_LIVING_WORLD_WIT.ringmasterQuips.splash
-                : isVol3Maestra
+                : isVol4MaitreD
                   ? state.status === 'won'
-                    ? 'Encore Solved!'
-                    : 'Needle Skipped!'
-                  : state.status === 'won'
-                    ? 'Crisply Solved!'
-                    : 'Out of Bolts!'}
+                    ? 'Cloche Steady!'
+                    : 'Cloche Tumbled!'
+                  : isVol3Maestra
+                    ? outcomeWitLine ??
+                      (state.status === 'won' ? 'Encore Solved!' : 'Needle Skipped!')
+                    : state.status === 'won'
+                      ? 'Crisply Solved!'
+                      : 'Out of Bolts!'}
             </div>
             <div
               data-hangman-postround-body="true"
               style={{
                 fontSize: '12.5px',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 marginTop: '3px',
                 lineHeight: 1.3,
               }}
             >
               {state.status === 'won'
                 ? entry.flavorNote
-                : isVol3Maestra
-                  ? 'Needle skipped! The brass horn kept the secret — reset the pins and try again!'
-                  : isVol1Ringmaster || puzzle.id.startsWith('v2-')
-                    ? 'Ker-splosh! The octopus kept the secret — dry off and try again!'
-                    : 'Out of bolts! The secret phrase stays locked — reset and try again!'}
+                : isVol4MaitreD
+                  ? 'The silver cloche tumbled into the velvet booth — reset the emerald jewels and try again!'
+                  : isVol3Maestra
+                    ? 'Needle skipped! The brass horn kept the secret — reset the pins and try again!'
+                    : isVol1Ringmaster || puzzle.id.startsWith('v2-')
+                      ? 'Ker-splosh! The octopus kept the secret — dry off and try again!'
+                      : 'Out of bolts! The secret phrase stays locked — reset and try again!'}
             </div>
           </div>
         )}

@@ -53,7 +53,7 @@
       {
         "id": "train-pocket-chain",
         "shortLabel": "Waistcoat Chain",
-        "punchline": "Missing pocket-watch chain—alert the dining-car sleuth!"
+        "punchline": "Missing conductor's chronometer chain—alert the dining-car sleuth!"
       },
       {
         "id": "train-curtain-tie",
@@ -122,7 +122,7 @@
       },
       "3": {
         "rankTitle": "Right on Time",
-        "line": "Three crisp rows—punctual to the second by Swiss pocket watch."
+        "line": "Three crisp rows—punctual to the second by railway chronograph."
       },
       "4": {
         "rankTitle": "Steady Steam",

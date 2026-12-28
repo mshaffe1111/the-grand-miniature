@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -44,11 +52,36 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getCrossWordleSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getCrossWordleSeedPool(puzzle), [puzzle]);
+  const { extras: wave5Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5bModule()?.getWave5CrossWordles() ?? null,
+    () => loadWave5bModule().then((m) => m.getWave5CrossWordles()),
+    `cw-w5b:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (wave5Boards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...wave5Boards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, wave5Boards]);
   const [state, setState] = useState<CrossWordleState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateCrossWordleState(seedPool[idx] ?? puzzle, savedState, idx);
   });
+  const deepCwHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCwHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
+      deepCwHydratedRef.current = true;
+      const targetBoard = seedPool[savedIdx] ?? puzzle;
+      const next = hydrateCrossWordleState(targetBoard, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+      solvedFiredRef.current = evaluateCrossWordle(next, targetBoard).isSolved;
+    }
+  }, [baseSeedPool.length, lazyLoading, puzzle, savedState, seedPool]);
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
@@ -76,10 +109,11 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     externalSolved,
     isSolvedNow: evaluation.isSolved,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeCrossWordleProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(evaluation.isSolved);
@@ -137,7 +171,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
 
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateCrossWordleState(targetBoard, savedState, idx);
     setState(next);
@@ -236,7 +270,10 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeCrossWordleProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeCrossWordleProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateCrossWordle(next, targetBoard);
       if (ev.isSolved) {
@@ -291,8 +328,9 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     if (evaluation.isSolved) {
       onContextStripChange({
         label: `CROSS-WORDLE${boardTag}`,
-        text:
-          state.swapsUsed <= activePuzzle.minSwaps
+        text: activePuzzle.id.startsWith('v4-')
+          ? activePuzzle.revealToast ?? CROSS_WORDLE_WIT.winQuip
+          : state.swapsUsed <= activePuzzle.minSwaps
             ? CROSS_WORDLE_WIT.winPerfectQuip
             : activePuzzle.revealToast ?? CROSS_WORDLE_WIT.winQuip,
         counter: `${state.swapsUsed}/${activePuzzle.parSwaps} SWAPS`,
@@ -311,6 +349,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       });
     }
   }, [
+    activePuzzle.id,
     activePuzzle.minSwaps,
     activePuzzle.parSwaps,
     activePuzzle.revealToast,
@@ -531,8 +570,8 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
         paddingLeft: '6px',
         paddingRight: '6px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -667,7 +706,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                     ? '#E8B038' // Sunburst Gold (right word, wrong spot!)
                     : '#E8E0CF'; // Warm Slate Parchment (belongs elsewhere)
 
-              const tileColor = fb === 'G' ? '#FAF7F0' : PRINT_PALETTE.ink;
+              const tileColor = fb === 'G' ? '#FAF7F0' : PUZZLE_CSS_TOKENS.ink;
               const stampChar = fb === 'G' ? '✓' : fb === 'Y' ? '◆' : '×';
               const stampColor =
                 fb === 'G' ? '#D6F3E0' : fb === 'Y' ? '#5A3E10' : '#736A5C';
@@ -874,7 +913,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                   borderLeftColor: PRINT_PALETTE.cobalt,
                   fontSize: '12px',
                   fontWeight: 600,
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   lineHeight: 1.28,
                 }}
               >
@@ -962,7 +1001,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                   borderLeftColor: 'transparent',
                   borderRightColor: 'transparent',
                   backgroundColor: '#EFE4CE',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                   fontSize: '13px',
                   fontWeight: 700,

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -48,10 +50,7 @@ export const ClockworkSkyscrapersView: React.FC<
 }) => {
   const seedPool = useMemo(() => getClockworkSkyscrapersSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<ClockworkSkyscrapersState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateSkyscrapersState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -82,7 +81,7 @@ export const ClockworkSkyscrapersView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeSkyscrapersProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
@@ -147,10 +146,7 @@ export const ClockworkSkyscrapersView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateSkyscrapersState(targetBoard, savedState, idx);
     setState(next);
@@ -207,7 +203,10 @@ export const ClockworkSkyscrapersView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeSkyscrapersProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeSkyscrapersProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateClockworkSkyscrapers(next, targetBoard);
       if (ev.isSolved) {
@@ -724,7 +723,7 @@ export const ClockworkSkyscrapersView: React.FC<
                               ? PRINT_PALETTE.vermilion
                               : isSolvedNow
                                 ? PRINT_PALETTE.pressGreen
-                                : PRINT_PALETTE.ink,
+                                : PUZZLE_CSS_TOKENS.ink,
                             lineHeight: 1,
                             marginBottom: '3px',
                           }}
@@ -761,7 +760,7 @@ export const ClockworkSkyscrapersView: React.FC<
                           fontVariantNumeric: 'tabular-nums',
                           lineHeight: 1.05,
                           letterSpacing: '0.03em',
-                          color: PRINT_PALETTE.graphite,
+                          color: PUZZLE_CSS_TOKENS.graphite,
                           textAlign: 'center',
                         }}
                       >
@@ -841,7 +840,7 @@ export const ClockworkSkyscrapersView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

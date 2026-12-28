@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -45,10 +47,7 @@ export const BrassKakuroView: React.FC<
 }) => {
   const seedPool = useMemo(() => getBrassKakuroSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<BrassKakuroState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateKakuroState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -82,7 +81,7 @@ export const BrassKakuroView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeKakuroProgressPercent(stateRef.current, activePuzzleRef.current, indexRef.current),
     onStateChange,
@@ -147,10 +146,7 @@ export const BrassKakuroView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateKakuroState(targetBoard, savedState, idx);
     setState(next);
@@ -220,7 +216,10 @@ export const BrassKakuroView: React.FC<
       activePuzzleRef.current = targetBoard;
       indexRef.current = targetIdx;
       setState(stampedNext);
-      onStateChange(stampedNext, computeKakuroProgressPercent(stampedNext, targetBoard, targetIdx));
+      onStateChange(
+        withBoardSaveStamp(stampedNext, targetBoard.id),
+        computeKakuroProgressPercent(stampedNext, targetBoard, targetIdx),
+      );
 
       if (ev.isSolved) {
         setNoticeText('');
@@ -772,7 +771,7 @@ export const BrassKakuroView: React.FC<
                   ? PRINT_PALETTE.vermilion
                   : bothSatisfied
                     ? PRINT_PALETTE.pressGreen
-                    : PRINT_PALETTE.ink;
+                    : PUZZLE_CSS_TOKENS.ink;
 
               return (
                 <button
@@ -847,7 +846,7 @@ export const BrassKakuroView: React.FC<
                         fontVariantNumeric: 'tabular-nums',
                         lineHeight: 1.05,
                         letterSpacing: '0.03em',
-                        color: PRINT_PALETTE.graphite,
+                        color: PUZZLE_CSS_TOKENS.graphite,
                         textAlign: 'center',
                         wordBreak: 'break-word',
                       }}
@@ -912,7 +911,7 @@ export const BrassKakuroView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

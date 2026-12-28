@@ -45,6 +45,7 @@ export interface ClockworkTectonicState {
   redoStack: TectonicSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface ClockworkTectonicEvaluation {
@@ -274,7 +275,9 @@ export function hydrateTectonicState(
   saved: ClockworkTectonicState | null | undefined,
   replayIndex = 0,
 ): ClockworkTectonicState {
-  if (!saved) return createInitialTectonicState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialTectonicState(board, replayIndex), boardId: board.id };
+  }
   const idx = buildTectonicIndex(board);
   const values = sanitizeValues(saved.values, board, idx);
   const notes = sanitizeNotes(saved.notes, board, idx);

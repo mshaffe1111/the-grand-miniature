@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -130,6 +131,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
     updateSlot();
     const t = window.setTimeout(updateSlot, 420);
     document.addEventListener('transitionend', updateSlot);
+    window.addEventListener('resize', updateSlot);
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver((entries) => {
         const entry = entries[0];
@@ -145,14 +147,47 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       return () => {
         window.clearTimeout(t);
         document.removeEventListener('transitionend', updateSlot);
+        window.removeEventListener('resize', updateSlot);
         ro.disconnect();
       };
     }
     return () => {
       window.clearTimeout(t);
       document.removeEventListener('transitionend', updateSlot);
+      window.removeEventListener('resize', updateSlot);
     };
   }, []);
+
+  const vbW = imageWidth || 1024;
+  const vbH = imageHeight || 768;
+  const minDim = Math.min(vbW, vbH);
+  const plateAspect = vbW / Math.max(1, vbH);
+
+  // [P13-LAYOUT-01] & [P0-VETO4-VOL04-P16-360-PLATE-OFFSET]: Fit dark-walnut bezel + 18px brass header
+  // to the exact plate aspect ratio AND clamp plateBox geometry strictly within fittedBox's inner image box
+  // so viewport shrinks (390x844 -> 360x660) can NEVER leave a stale positive baseLeft dark-brown margin!
+  const HEADER_H = 18;
+  const BEZEL_CHROME = 9; // 2px walnut pad*2 + 1.5px brass border*2 + 1px inner plate border*2
+  const fittedBox = useMemo(() => {
+    if (slotBox.width < 40 || slotBox.height < 40) return null;
+    const maxImgW = Math.max(32, slotBox.width - BEZEL_CHROME);
+    const maxImgH = Math.max(32, slotBox.height - HEADER_H - BEZEL_CHROME);
+    let imgW: number;
+    let imgH: number;
+    if (maxImgW / maxImgH > plateAspect) {
+      imgH = Math.floor(maxImgH);
+      imgW = Math.floor(imgH * plateAspect);
+    } else {
+      imgW = Math.floor(maxImgW);
+      imgH = Math.floor(imgW / plateAspect);
+    }
+    return {
+      width: imgW + BEZEL_CHROME,
+      height: imgH + BEZEL_CHROME + HEADER_H,
+      innerWidth: imgW,
+      innerHeight: imgH,
+    };
+  }, [plateAspect, slotBox.height, slotBox.width]);
 
   // Measure untransformed plate dimensions via clientWidth/clientHeight (immune to RT-102 3D page flip!)
   useEffect(() => {
@@ -168,6 +203,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
     update();
     const t = window.setTimeout(update, 420);
     document.addEventListener('transitionend', update);
+    window.addEventListener('resize', update);
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver((entries) => {
         const entry = entries[0];
@@ -183,25 +219,30 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       return () => {
         window.clearTimeout(t);
         document.removeEventListener('transitionend', update);
+        window.removeEventListener('resize', update);
         ro.disconnect();
       };
     }
     return () => {
       window.clearTimeout(t);
       document.removeEventListener('transitionend', update);
+      window.removeEventListener('resize', update);
     };
-  }, []);
+  }, [fittedBox?.width, fittedBox?.height]);
+
+  const effectivePlateW = fittedBox ? Math.min(plateBox.width, fittedBox.innerWidth) : plateBox.width;
+  const effectivePlateH = fittedBox ? Math.min(plateBox.height, fittedBox.innerHeight) : plateBox.height;
 
   const geom = useMemo(
     () =>
       computeTwinPlateGeometry(
-        plateBox.width,
-        plateBox.height,
+        effectivePlateW,
+        effectivePlateH,
         imageWidth,
         imageHeight,
         camera,
       ),
-    [camera, imageHeight, imageWidth, plateBox.height, plateBox.width],
+    [camera, effectivePlateH, effectivePlateW, imageHeight, imageWidth],
   );
   const geomRef = useRef(geom);
   geomRef.current = geom;
@@ -391,34 +432,6 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       onHoverReticleChange(null);
     }
   };
-
-  const vbW = imageWidth || 1024;
-  const vbH = imageHeight || 768;
-  const minDim = Math.min(vbW, vbH);
-  const plateAspect = vbW / Math.max(1, vbH);
-
-  // [P13-LAYOUT-01]: Fit dark-walnut bezel + 18px brass header to the exact plate aspect ratio (e.g. 16:10)
-  // so zero inner #F7F3E9 letterbox stripes appear inside the twin frames on any viewport.
-  const HEADER_H = 18;
-  const BEZEL_CHROME = 9; // 2px walnut pad*2 + 1.5px brass border*2 + 1px inner plate border*2
-  const fittedBox = useMemo(() => {
-    if (slotBox.width < 40 || slotBox.height < 40) return null;
-    const maxImgW = Math.max(32, slotBox.width - BEZEL_CHROME);
-    const maxImgH = Math.max(32, slotBox.height - HEADER_H - BEZEL_CHROME);
-    let imgW: number;
-    let imgH: number;
-    if (maxImgW / maxImgH > plateAspect) {
-      imgH = Math.floor(maxImgH);
-      imgW = Math.floor(imgH * plateAspect);
-    } else {
-      imgW = Math.floor(maxImgW);
-      imgH = Math.floor(imgW / plateAspect);
-    }
-    return {
-      width: imgW + BEZEL_CHROME,
-      height: imgH + BEZEL_CHROME + HEADER_H,
-    };
-  }, [plateAspect, slotBox.height, slotBox.width]);
 
   return (
     <div
@@ -693,7 +706,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
                   fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                   fontSize: '18px',
                   fontWeight: 700,
-                  color: PRINT_PALETTE.graphite,
+                  color: PUZZLE_CSS_TOKENS.graphite,
                   pointerEvents: 'none',
                   animation: 'fb-sd-puff 440ms ease-out forwards',
                 }}
@@ -912,6 +925,11 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
     updateCamera(INITIAL_TWIN_CAMERA, true);
   }, [updateCamera]);
 
+  // [P0-VETO4-VOL04-P16-360-PLATE-OFFSET]: Re-clamp twin camera cleanly on viewportMode changes!
+  useEffect(() => {
+    updateCamera(clampTwinCamera(cameraRef.current), false);
+  }, [updateCamera, viewportMode]);
+
   const handleResetGame = useCallback(() => {
     solvedFiredRef.current = false;
     updateCamera(INITIAL_TWIN_CAMERA, true);
@@ -1092,7 +1110,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
         flexDirection: 'column',
         width: '100%',
         height: '100%',
-        backgroundColor: PRINT_PALETTE.paper,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
         overflow: 'hidden',
       }}
     >
@@ -1174,7 +1192,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
                     ? idx % 2 === 0
                       ? '#1E7A4C'
                       : '#C9A045'
-                    : PRINT_PALETTE.paperRule,
+                    : PUZZLE_CSS_TOKENS.paperRule,
                   transform: isLatest ? 'scale(1.3)' : 'scale(1)',
                   transition: 'transform 220ms ease, color 220ms ease',
                 }}
@@ -1223,21 +1241,21 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
             paddingBottom: '6px',
             paddingLeft: '12px',
             paddingRight: '12px',
-            backgroundColor: PRINT_PALETTE.paperWarm,
+            backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
             borderWidth: '1.5px',
             borderStyle: 'solid',
-            borderColor: PRINT_PALETTE.graphite,
+            borderColor: PUZZLE_CSS_TOKENS.graphite,
             boxShadow: '0 4px 12px rgba(28, 27, 25, 0.16)',
             fontFamily: PRINT_TYPOGRAPHY.uiFamily,
             fontSize: '13px',
             fontWeight: 600,
-            color: PRINT_PALETTE.ink,
+            color: PUZZLE_CSS_TOKENS.ink,
             pointerEvents: 'none',
             zIndex: 25,
           }}
         >
           <svg width="18" height="18" viewBox="0 0 20 20">
-            <circle cx="10" cy="10" r="7.5" fill="none" stroke={PRINT_PALETTE.paperRule} strokeWidth="2.5" />
+            <circle cx="10" cy="10" r="7.5" fill="none" stroke={PUZZLE_CSS_TOKENS.paperRule} strokeWidth="2.5" />
             <circle
               cx="10"
               cy="10"
@@ -1269,7 +1287,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '8px',
-          backgroundColor: PRINT_PALETTE.paperWarm,
+          backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
           borderTopWidth: '1.5px',
           borderBottomWidth: '0px',
           borderLeftWidth: '0px',
@@ -1320,8 +1338,8 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
               borderWidth: '1px',
               borderStyle: 'solid',
               borderColor: canZoomOut ? '#9B7426' : '#D5CCB8',
-              backgroundColor: PRINT_PALETTE.paper,
-              color: canZoomOut ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              backgroundColor: PUZZLE_CSS_TOKENS.paper,
+              color: canZoomOut ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               opacity: canZoomOut ? 1 : 0.48,
               fontSize: '19px',
               fontWeight: 700,
@@ -1350,8 +1368,8 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
               borderWidth: '1px',
               borderStyle: 'solid',
               borderColor: isZoomed ? '#9B7426' : '#D5CCB8',
-              backgroundColor: isZoomed ? '#EFE4CE' : PRINT_PALETTE.paper,
-              color: isZoomed ? '#5A3E10' : PRINT_PALETTE.graphite,
+              backgroundColor: isZoomed ? '#EFE4CE' : PUZZLE_CSS_TOKENS.paper,
+              color: isZoomed ? '#5A3E10' : PUZZLE_CSS_TOKENS.graphite,
               opacity: isZoomed ? 1 : 0.65,
               fontSize: '12px',
               fontWeight: 800,
@@ -1386,8 +1404,8 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
               borderWidth: '1px',
               borderStyle: 'solid',
               borderColor: canZoomIn ? '#9B7426' : '#D5CCB8',
-              backgroundColor: PRINT_PALETTE.paper,
-              color: canZoomIn ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              backgroundColor: PUZZLE_CSS_TOKENS.paper,
+              color: canZoomIn ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               opacity: canZoomIn ? 1 : 0.48,
               fontSize: '19px',
               fontWeight: 700,

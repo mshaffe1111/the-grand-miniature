@@ -125,7 +125,7 @@ export const LETTER_WHEEL_WIT: LetterWheelWitCopy = (() => {
   };
 })();
 
-function sanitizeHive(
+export function sanitizeLetterWheelHive(
   raw: Partial<LetterWheelHive> & { id: string; center: string; outer: string[] },
 ): SanitizedLetterWheelHive {
   const center = raw.center.toUpperCase();
@@ -168,7 +168,7 @@ export function getLetterWheelSeedData(
   );
   const mainHives = Array.isArray(page?.hives)
     ? (page.hives as Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>).map(
-        sanitizeHive,
+        sanitizeLetterWheelHive,
       )
     : [];
   const replayHives = Array.isArray(
@@ -178,7 +178,7 @@ export function getLetterWheelSeedData(
         (vol2ReplayBank as unknown as {
           letterWheelReplayHives: Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>;
         }).letterWheelReplayHives
-      ).map(sanitizeHive)
+      ).map(sanitizeLetterWheelHive)
     : [];
   const expansionHives = Array.isArray(
     (newerGamesExpansion as unknown as { letterWheelReplayHives?: unknown[] }).letterWheelReplayHives,
@@ -187,7 +187,7 @@ export function getLetterWheelSeedData(
         (newerGamesExpansion as unknown as {
           letterWheelReplayHives: Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>;
         }).letterWheelReplayHives
-      ).map(sanitizeHive)
+      ).map(sanitizeLetterWheelHive)
     : [];
   const expansionHives2 = Array.isArray(
     (newerGamesExpansion2 as unknown as { letterWheelReplayHives?: unknown[] }).letterWheelReplayHives,
@@ -196,7 +196,7 @@ export function getLetterWheelSeedData(
         (newerGamesExpansion2 as unknown as {
           letterWheelReplayHives: Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>;
         }).letterWheelReplayHives
-      ).map(sanitizeHive)
+      ).map(sanitizeLetterWheelHive)
     : [];
 
   const combined: SanitizedLetterWheelHive[] = [];
@@ -209,7 +209,7 @@ export function getLetterWheelSeedData(
   };
 
   if (primary) {
-    for (const h of primary.hives) addHive(sanitizeHive(h));
+    for (const h of primary.hives) addHive(sanitizeLetterWheelHive(h));
   }
   for (const h of mainHives) addHive(h);
   for (const h of replayHives) addHive(h);
@@ -253,7 +253,7 @@ export function scoreLetterWheelWord(word: string, hive: LetterWheelHive): numbe
 
 export function getActiveHive(puzzle: LetterWheelData, hiveIndex: number): SanitizedLetterWheelHive {
   const safeIdx = Math.min(Math.max(0, hiveIndex), Math.max(0, puzzle.hives.length - 1));
-  return sanitizeHive(puzzle.hives[safeIdx]);
+  return sanitizeLetterWheelHive(puzzle.hives[safeIdx]);
 }
 
 export function createInitialLetterWheelState(

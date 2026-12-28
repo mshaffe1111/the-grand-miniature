@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -43,10 +45,7 @@ export const BrassHitoriView: React.FC<
 }) => {
   const seedPool = useMemo(() => getBrassHitoriSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<BrassHitoriState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateHitoriState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -78,7 +77,7 @@ export const BrassHitoriView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () => computeHitoriProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
   });
@@ -142,10 +141,7 @@ export const BrassHitoriView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateHitoriState(targetBoard, savedState, idx);
     setState(next);
@@ -167,6 +163,7 @@ export const BrassHitoriView: React.FC<
     prevSavedStateRef.current = savedState;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      stateRef.current.marks.some((row) => row.some((c) => c !== 0)) ||
       stateRef.current.replayIndex > 0 ||
       stateRef.current.hintsUsed > 0 ||
       solvedFiredRef.current ||
@@ -208,7 +205,10 @@ export const BrassHitoriView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeHitoriProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeHitoriProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateBrassHitori(next, targetBoard);
       if (ev.isSolved) {
@@ -569,7 +569,7 @@ export const BrassHitoriView: React.FC<
                       ? PRINT_PALETTE.pressGreen
                       : isDup
                         ? '#8C331A'
-                        : PRINT_PALETTE.ink;
+                        : PUZZLE_CSS_TOKENS.ink;
 
               const stateWord =
                 mark === 1 ? 'shaded walnut stamp' : mark === 2 ? 'circled keep' : 'open';
@@ -690,7 +690,7 @@ export const BrassHitoriView: React.FC<
           <div
             style={{
               width: '100%',
-              borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               paddingBottom: '4px',
               textAlign: 'center',
             }}
@@ -700,7 +700,7 @@ export const BrassHitoriView: React.FC<
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '15px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.2,
               }}
             >
@@ -710,7 +710,7 @@ export const BrassHitoriView: React.FC<
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '12px',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 marginTop: '2px',
               }}
             >
@@ -728,8 +728,8 @@ export const BrassHitoriView: React.FC<
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',
-            borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-            borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+            borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
+            borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
           }}
         >
           <button
@@ -745,7 +745,7 @@ export const BrassHitoriView: React.FC<
               borderBottom:
                 state.tool === 'shade' ? '3px solid #3D2B1C' : '3px solid transparent',
               backgroundColor: state.tool === 'shade' ? '#EFE4CE' : 'transparent',
-              color: state.tool === 'shade' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'shade' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'shade' ? 700 : 600,
@@ -765,13 +765,13 @@ export const BrassHitoriView: React.FC<
               minHeight: '44px',
               padding: '0 8px',
               border: 'none',
-              borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               borderBottom:
                 state.tool === 'keep'
                   ? `3px solid ${PRINT_PALETTE.pressGreen}`
                   : '3px solid transparent',
               backgroundColor: state.tool === 'keep' ? '#E5F2EA' : 'transparent',
-              color: state.tool === 'keep' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'keep' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'keep' ? 700 : 600,
@@ -791,13 +791,13 @@ export const BrassHitoriView: React.FC<
               minHeight: '44px',
               padding: '0 8px',
               border: 'none',
-              borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               borderBottom:
                 state.tool === 'clear'
                   ? `3px solid ${PRINT_PALETTE.vermilion}`
                   : '3px solid transparent',
               backgroundColor: state.tool === 'clear' ? '#F6E6E1' : 'transparent',
-              color: state.tool === 'clear' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'clear' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: state.tool === 'clear' ? 700 : 600,
@@ -849,7 +849,7 @@ export const BrassHitoriView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

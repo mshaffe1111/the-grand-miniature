@@ -38,6 +38,21 @@ const SPRINT4_PUZZLE_SEGMENTS_B = [
   '/src/puzzles/brass-nurikabe/',
 ];
 
+const SHELL_ALMANAC_SEGMENTS = [
+  '/src/shell/KeepsakeDrawer.tsx',
+  '/src/shell/HowToPlaySheet.tsx',
+  '/src/shell/sprint4DiagramsPrestage.tsx',
+  '/src/shell/sprint4GuidesPrestage.ts',
+  '/src/shell/howToPlayGuides.ts',
+  '/src/shell/keepsakeAwards.ts',
+  '/src/shell/vaultContent.ts',
+  '/src/shell/issueShelfCopy.ts',
+  '/src/shell/curatedPlaylists.ts',
+  '/src/shell/genreTheme.ts',
+  '/src/shell/libraryCatalog.ts',
+  '/src/shell/storage.ts',
+];
+
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -53,11 +68,38 @@ export default defineConfig({
           ) {
             return 'vendor-react';
           }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack7.json') ||
+            id.includes('/src/puzzles/content/wave5aLazy.ts')
+          ) {
+            return 'content-mega-wave5a';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack8.json') ||
+            id.includes('/src/puzzles/content/wave5bLazy.ts')
+          ) {
+            return 'content-mega-wave5b';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack9.json') ||
+            id.includes('/src/puzzles/content/wave5cLazy.ts')
+          ) {
+            return 'content-mega-wave5c';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack11.json') ||
+            id.includes('/src/puzzles/content/pack11Lazy.ts')
+          ) {
+            return 'content-mega-pack11';
+          }
           if (id.includes('/content/vol')) {
             return 'content-volumes';
           }
           if (id.includes('/content/')) {
             return 'content-arcade';
+          }
+          if (SHELL_ALMANAC_SEGMENTS.some((seg) => id.includes(seg))) {
+            return 'shell-almanac';
           }
           if (id.includes('/src/contracts/') || id.includes('/src/puzzles/shared/')) {
             return 'puzzles-shared';

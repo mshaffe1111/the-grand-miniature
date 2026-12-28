@@ -48,6 +48,7 @@ import {
   getVerifiedShelfCoverUrl,
   isArcadeVolume,
 } from './issueShelfCopy';
+import { getLegibleParchmentInk } from './keepsakeAwards';
 import type { LibraryVolumeRef } from './libraryCatalog';
 import { PuzzleStagePreview } from './puzzleArtwork';
 import {
@@ -75,6 +76,8 @@ export interface TocSheetProps {
   onSelectVolume?: (volumeId: string) => void;
   /** Persisted Mood / Custom Folio filter preference */
   folioFilter?: FolioFilterPreference;
+  /** Incrementing token requesting TocSheet to expand the Pick ▾ Custom Folio drawer immediately */
+  openCustomPickerToken?: number;
   /** Optional subtle notice shown when switching issues auto-reset an incompatible filter back to All */
   folioFallbackNotice?: string | null;
   onDismissFolioNotice?: () => void;
@@ -109,6 +112,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   activeVolumeId,
   onSelectVolume,
   folioFilter,
+  openCustomPickerToken = 0,
   folioFallbackNotice,
   onDismissFolioNotice,
   onFolioFilterChange,
@@ -124,8 +128,13 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     () => folioFilter ?? DEFAULT_FOLIO_FILTER,
   );
   const [customDrawerOpen, setCustomDrawerOpen] = useState(
-    () => (folioFilter?.mode ?? 'all') === 'custom',
+    () => (folioFilter?.mode ?? 'all') === 'custom' || openCustomPickerToken > 0,
   );
+  useEffect(() => {
+    if (openCustomPickerToken > 0) {
+      setCustomDrawerOpen(true);
+    }
+  }, [openCustomPickerToken]);
   const shelfRef = useRef<HTMLOListElement | null>(null);
   const volNavRef = useRef<HTMLElement | null>(null);
   const [vol2ImgFailed, setVol2ImgFailed] = useState(false);
@@ -501,7 +510,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                   ? ` · ${activeMoodMeta.tagline}`
                   : isArcade
                     ? isArcade2
-                      ? ' · Bonus Volume II · Nine Classic Logic & Word Presses · 116 Boards'
+                      ? ' · Bonus Volume II · Nine Classic Logic & Word Presses · 268 Boards'
                       : ` · Bonus Volume · ${manifest.subtitle || (arcadeMeta?.subtitle ?? 'Five Clockwork Classics · Multi-Board Sets')}`
                     : ` · Issue No. ${issuePadded} · ${manifest.subtitle}`}
               </span>
@@ -562,7 +571,10 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                     data-active={isActive ? 'true' : 'false'}
                     style={
                       vol.accentHex
-                        ? ({ '--vol-accent': vol.accentHex } as React.CSSProperties)
+                        ? ({
+                            '--vol-accent': vol.accentHex,
+                            '--vol-ink': getLegibleParchmentInk(vol.accentHex),
+                          } as React.CSSProperties)
                         : undefined
                     }
                     aria-current={isActive ? 'true' : undefined}
@@ -973,7 +985,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                       {isSpotlight && isEntryArcade && (
                         <span className="fb-hub-card-arcade-callout">
                           {isArcade2
-                            ? '✦ 116 Solver-Proven Boards · 9 Classics'
+                            ? '✦ 268 Solver-Proven Boards · 9 Classics'
                             : '✦ 8 Solver-Proven Boards · Breezy → Spicy'}
                         </span>
                       )}
@@ -1029,7 +1041,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                     ? arcadeMeta?.editionStamp ?? pubVol.editionLabel
                     : matchedCopy?.editionStamp ?? pubVol.editionLabel;
                 const shelfDesc = isPubArcade2
-                  ? 'Nine classic logic & word presses—over 115 solver-proven boards across Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.'
+                  ? 'Nine classic logic & word presses—268 solver-proven boards across Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.'
                   : isPubArcade
                     ? arcadeMeta
                       ? `${arcadeMeta.tagline} ${arcadeMeta.teaserNote}`
@@ -1101,7 +1113,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                       <div className="fb-hub-vol2-copy">
                         <span
                           className="fb-vol2-issue-tag fb-tabular"
-                          style={{ color: shelfAccent }}
+                          style={{ color: getLegibleParchmentInk(shelfAccent) }}
                         >
                           {shelfEdition} · {tallyStr}
                         </span>

@@ -20,88 +20,116 @@
       "reaction": "Departure board five-by-five cleared—all passengers on board."
     },
     {
-      "pageId": "v4-p03-clockwork-bridges",
+      "pageId": "v4-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "7/7 CAUGHT",
+      "reaction": "Every dining-car galley gag flagged before the first soup course!"
+    },
+    {
+      "pageId": "v4-p03-dot-to-dot-locomotive",
       "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "GLAZED",
+      "reaction": "Brass Alpine locomotive traced and glazed bright for the parlor!"
+    },
+    {
+      "pageId": "v4-p03-clockwork-bridges",
+      "pageNumber": 4,
       "inkAccentHex": "#1B6B6E",
       "stampLabel": "SPANNED",
       "reaction": "Alpine viaduct struts locked tight—zero crossing cables snagged."
     },
     {
       "pageId": "v4-p04-nonogram",
-      "pageNumber": 4,
+      "pageNumber": 5,
       "inkAccentHex": "#1D4E89",
       "stampLabel": "STEAMED",
       "reaction": "Eight-by-eight brass locomotive inked sharp—whistle sounds clear!"
     },
     {
       "pageId": "v4-p05-wordle",
-      "pageNumber": 5,
+      "pageNumber": 6,
       "inkAccentHex": "#266541",
       "stampLabel": "PUNCHED",
       "reaction": "Five-letter express tickets stamped clean before the tunnel."
     },
     {
       "pageId": "v4-p06-connections",
-      "pageNumber": 6,
+      "pageNumber": 7,
       "inkAccentHex": "#653C78",
       "stampLabel": "SORTED",
       "reaction": "First-class salon sets grouped spotless—zero decoy passes bought."
     },
     {
       "pageId": "v4-p07-murdle",
-      "pageNumber": 7,
+      "pageNumber": 8,
       "inkAccentHex": "#C23B2B",
       "stampLabel": "CLEARED",
       "reaction": "Timetable mystery cracked cold—our conductor tips his cap."
     },
     {
       "pageId": "v4-p08-word-search",
-      "pageNumber": 8,
+      "pageNumber": 9,
       "inkAccentHex": "#1B6B6E",
       "stampLabel": "INSPECTED",
       "reaction": "Every sleeper-car curio circled neat along the velvet corridor."
     },
     {
       "pageId": "v4-p09-lantern-gallery",
-      "pageNumber": 9,
+      "pageNumber": 10,
       "inkAccentHex": "#8F5E1E",
       "stampLabel": "ILLUMINED",
       "reaction": "Every sleeper hallway bathed in warm amber—zero clashing beams."
     },
     {
       "pageId": "v4-p10a-cross-wordle-dining",
-      "pageNumber": 10,
+      "pageNumber": 11,
       "inkAccentHex": "#266541",
       "stampLabel": "PLATED",
       "reaction": "Dining-car menu tray snapped into place with swaps to spare."
     },
     {
       "pageId": "v4-p10b-cross-wordle-sleeper",
-      "pageNumber": 10,
+      "pageNumber": 11,
       "inkAccentHex": "#1D4E89",
       "stampLabel": "CURTAINED",
       "reaction": "Second observation tray squared clean beneath the alpine stars."
     },
     {
       "pageId": "v4-p11-classic-crossword",
-      "pageNumber": 11,
+      "pageNumber": 12,
       "inkAccentHex": "#1D4E89",
       "stampLabel": "ARRIVED",
       "reaction": "Trans-Alpine seven-by-seven finished crisp right at the summit."
     },
     {
       "pageId": "v4-p12-clockwork-jumble",
-      "pageNumber": 12,
+      "pageNumber": 13,
       "inkAccentHex": "#C23B2B",
       "stampLabel": "SERVED",
       "reaction": "Silver dining pun unscrambled sharp—dessert trolley rolls in!"
     },
     {
       "pageId": "v4-p13-rebus",
-      "pageNumber": 13,
+      "pageNumber": 14,
       "inkAccentHex": "#653C78",
       "stampLabel": "DECODED",
-      "reaction": "Five sleeper-car picture puns cracked crisp before the last stop!"
+      "reaction": "Six sleeper-car picture puns cracked crisp before the last stop!"
+    },
+    {
+      "pageId": "v4-p14-hangman",
+      "pageNumber": 15,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SAVED",
+      "reaction": "Tea trolley steadied in time—not a porcelain saucer rattled!"
+    },
+    {
+      "pageId": "v4-p15-spot-diff",
+      "pageNumber": 16,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "SPOTTED",
+      "reaction": "Every dining-car swap caught across both mirrored brass views."
     }
   ],
   "bonusReplayMarginalia": [
@@ -184,8 +212,8 @@
       "headline": "ALL ABOARD FOR THE SUMMIT!",
       "epilogueNote": "The brass brake clasp springs open as the Midnight Express crests the pass—your gold ticket is stamped in the Alpine Dispatch Ledger!",
       "fullIssueHonors": {
-        "requiredPages": 12,
-        "stampLabel": "CHIEF CONDUCTOR 12/12",
+        "requiredPages": 16,
+        "stampLabel": "CHIEF CONDUCTOR 16/16",
         "note": "Every timetable, bridge, lamp, and mystery in Issue No. 4 mastered—ascend next to the Cloud-Top Botanical Observatory!"
       }
     }

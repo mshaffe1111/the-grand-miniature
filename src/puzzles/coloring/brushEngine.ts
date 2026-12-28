@@ -695,6 +695,15 @@ export class BrushStudioSurface {
     }
   }
 
+  /** Fast O(n) early-exit check for whether any visible hand-painted pigment exists on the surface. */
+  hasPaintedPixels(alphaThreshold = 20): boolean {
+    const px = this.pixels;
+    for (let i = 3; i < px.length; i += 4) {
+      if (px[i] >= alphaThreshold) return true;
+    }
+    return false;
+  }
+
   /**
    * Computes honest pixel-area interior coverage:
    *   `percent = round((actual painted interior pixels / total colorable interior pixels) * 100)`

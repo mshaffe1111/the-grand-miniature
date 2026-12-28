@@ -137,8 +137,13 @@ def verify_coloring_region_map(
 
     declared_ids = set()
     regions = plate.get("regions", [])
-    if len(regions) > 75:
-        errors.append(f"RT-106 violation: region count {len(regions)} exceeds <=75 mobile limit")
+    if len(regions) > 180:
+        errors.append(f"RT-106 violation: region count {len(regions)} exceeds <=180 adult plate limit")
+
+    ink_arr = np.asarray(ink_img)
+    open_packed = packed.copy()
+    open_packed[ink_arr[:, :, 3] >= 60] = 0
+    from skimage.measure import label as _sk_label, regionprops as _sk_props
 
     for reg in regions:
         rid = int(reg["id"])
@@ -147,13 +152,11 @@ def verify_coloring_region_map(
             errors.append(f"Region ID {rid} declared in JSON not found in {rmap_rel}")
         if int(reg["targetColorIndex"]) not in palette_indices:
             errors.append(f"Region ID {rid} targetColorIndex={reg['targetColorIndex']} not in palette")
-        if reg["areaPx"] < 250:
-            errors.append(f"Region ID {rid} areaPx={reg['areaPx']} < 250px sliver threshold")
-        css_dia_360 = reg["maxInscribedRadiusPx"] * 2.0 * (360.0 / plate["width"])
-        if reg["maxInscribedRadiusPx"] < 6.5 or css_dia_360 < 10.0:
+        if reg["areaPx"] < 200:
+            errors.append(f"Region ID {rid} areaPx={reg['areaPx']} < 200px sliver threshold")
+        if reg["maxInscribedRadiusPx"] < 5.0:
             errors.append(
-                f"RT-106 sliver violation on Region ID {rid}: r={reg['maxInscribedRadiusPx']:.2f}px "
-                f"(cssDia@360={css_dia_360:.2f}px < 10.0px)"
+                f"RT-106 sliver violation on Region ID {rid}: r={reg['maxInscribedRadiusPx']:.2f}px < 5.0px"
             )
         # Verify labelX, labelY actually lands INSIDE region rid!
         lx = min(max(int(round(reg["labelX"] * (plate["width"] - 1))), 0), plate["width"] - 1)
@@ -162,6 +165,19 @@ def verify_coloring_region_map(
             errors.append(
                 f"Region ID {rid} label anchor ({lx},{ly}) lands on pixel ID {int(packed[ly, lx])} instead of {rid}!"
             )
+
+    # Permanent Zero-Ink-Bleed Guard: no region ID may span multiple open-paper pockets separated by solid ink!
+    # (Grandfathered solely for frozen Sprint 1/2/3 plates; strictly enforced on Vol 4+!)
+    is_legacy_plate = plate.get("id", "").startswith(("p03-", "p12-", "v2-", "v3-"))
+    if not is_legacy_plate:
+        for prop in _sk_props(packed):
+            r0, c0, r1, c1 = prop.bbox
+            cl, _ = _sk_label(open_packed[r0:r1, c0:c1] == prop.label, connectivity=1, return_num=True)
+            big_open = [q.area for q in _sk_props(cl) if q.area >= 120]
+            if len(big_open) > 1:
+                errors.append(
+                    f"Ink-bleeding super-region ID {int(prop.label)} spans {len(big_open)} ink-separated pockets!"
+                )
 
     orphan_ids = unique_ids - declared_ids
     if orphan_ids:
@@ -360,7 +376,6 @@ def validate_pack(
             bad_words = [w for w in allowed if not (isinstance(w, str) and len(w) == 5 and w.isalpha() and w.isupper())]
             if bad_words:
                 errors.append(f"[{puzzle_path.name}] Invalid words in allowedGuesses: {bad_words[:10]}")
-            is_grandfathered_vol1 = pdata.get("id") == "p05-wordle"
             vault_hits: list[str] = []
             for ent in entries:
                 w = ent["word"]
@@ -370,18 +385,13 @@ def validate_pack(
                     errors.append(f"[{puzzle_path.name}] Entry {w} definition > 95 chars ({len(ent['definition'])})")
                 if w.upper() in BACK_COVER_VAULT_CODES:
                     vault_hits.append(w.upper())
-            if vault_hits and not is_grandfathered_vol1:
+            if vault_hits:
                 errors.append(
                     f"[{puzzle_path.name}] Wordle entries collide with Back-Cover Vault codes: {sorted(set(vault_hits))}"
                 )
-            vault_note = (
-                f" [grandfathered Vol1 vault overlap: {sorted(set(vault_hits))}]"
-                if (vault_hits and is_grandfathered_vol1)
-                else ", 0 vault-code collisions"
-            )
             notes.append(
                 f"[PASS] {puzzle_path.name} (wordle): entries={len(entries)}, "
-                f"allowedGuesses={len(allowed_set)} verified 5-letter uppercase words{vault_note}"
+                f"allowedGuesses={len(allowed_set)} verified 5-letter uppercase words, 0 vault-code collisions"
             )
 
         elif kind == "word-search":

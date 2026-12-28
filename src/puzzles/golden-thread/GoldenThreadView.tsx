@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -50,10 +52,7 @@ export const GoldenThreadView: React.FC<
 }) => {
   const seedPool = useMemo(() => getGoldenThreadSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<GoldenThreadState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateGoldenThreadState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -90,7 +89,7 @@ export const GoldenThreadView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeGoldenThreadProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
@@ -173,10 +172,7 @@ export const GoldenThreadView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateGoldenThreadState(targetBoard, savedState, idx);
     setState(next);
@@ -242,7 +238,10 @@ export const GoldenThreadView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeGoldenThreadProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeGoldenThreadProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateGoldenThread(next, targetBoard);
       if (ev.isSolved) {
@@ -880,7 +879,7 @@ export const GoldenThreadView: React.FC<
             fontStyle: 'italic',
             fontSize: isTight ? '14px' : '16px',
             fontWeight: 700,
-            color: PRINT_PALETTE.ink,
+            color: PUZZLE_CSS_TOKENS.ink,
             lineHeight: 1.2,
             marginTop: '1px',
           }}
@@ -964,12 +963,12 @@ export const GoldenThreadView: React.FC<
           borderLeftWidth: '0px',
           borderRightWidth: '0px',
           borderStyle: 'solid',
-          borderTopColor: spoolReady ? '#C89220' : PRINT_PALETTE.paperRule,
+          borderTopColor: spoolReady ? '#C89220' : PUZZLE_CSS_TOKENS.paperRule,
           borderBottomColor: spoolReady ? '#7C540B' : '#B9AD95',
           borderLeftColor: 'transparent',
           borderRightColor: 'transparent',
           backgroundColor: spoolReady ? '#F6E5B7' : '#EFE8D8',
-          color: PRINT_PALETTE.ink,
+          color: PUZZLE_CSS_TOKENS.ink,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -1018,7 +1017,7 @@ export const GoldenThreadView: React.FC<
             borderLeftColor: 'transparent',
             borderRightColor: 'transparent',
             backgroundColor: '#EFE4CE',
-            color: PRINT_PALETTE.ink,
+            color: PUZZLE_CSS_TOKENS.ink,
             fontFamily: PRINT_TYPOGRAPHY.displayFamily,
             fontSize: '13px',
             fontWeight: 700,
@@ -1053,9 +1052,9 @@ export const GoldenThreadView: React.FC<
               minHeight: '44px',
               minWidth: '58px',
               padding: '0 10px',
-              border: `1px solid ${PRINT_PALETTE.paperRule}`,
+              border: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               backgroundColor: 'transparent',
-              color: activePath.length > 0 ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: activePath.length > 0 ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: 600,
@@ -1081,9 +1080,9 @@ export const GoldenThreadView: React.FC<
               borderRightWidth: '0px',
               borderStyle: 'solid',
               borderTopColor:
-                activePath.length >= GOLDEN_THREAD_MIN_WORD_LEN ? '#1E6B6B' : PRINT_PALETTE.paperRule,
+                activePath.length >= GOLDEN_THREAD_MIN_WORD_LEN ? '#1E6B6B' : PUZZLE_CSS_TOKENS.paperRule,
               borderBottomColor:
-                activePath.length >= GOLDEN_THREAD_MIN_WORD_LEN ? '#124646' : PRINT_PALETTE.paperRule,
+                activePath.length >= GOLDEN_THREAD_MIN_WORD_LEN ? '#124646' : PUZZLE_CSS_TOKENS.paperRule,
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor:
@@ -1091,7 +1090,7 @@ export const GoldenThreadView: React.FC<
               color:
                 activePath.length >= GOLDEN_THREAD_MIN_WORD_LEN
                   ? PRINT_PALETTE.inkOnAccent
-                  : PRINT_PALETTE.graphite,
+                  : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '13px',
               fontWeight: 700,
@@ -1320,7 +1319,7 @@ export const GoldenThreadView: React.FC<
                     ? '#0F3838'
                     : isSelected
                       ? PRINT_PALETTE.inkOnAccent
-                      : PRINT_PALETTE.ink;
+                      : PUZZLE_CSS_TOKENS.ink;
 
               return (
                 <button

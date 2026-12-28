@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  getCachedPack11Module,
+  isCampaignPuzzleId,
+  loadPack11Module,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -43,6 +51,34 @@ function buildGearPath(cx: number, cy: number, outerR: number, innerR: number): 
   return pts.join(' ');
 }
 
+const VOL4_VIADUCT_WIT = {
+  startQuip: 'Thirteen alpine viaduct piers wait—brace the railway spans.',
+  halfwayQuip: 'Half the viaduct is braced—mind those crossing tracks.',
+  crossingWarnQuip: 'Viaduct spans cannot cross—reroute around the main track.',
+  islandSplitQuip: 'Every pier count matches, yet two railway spans sit split apart.',
+  winQuip: 'All alpine viaduct piers braced solid—full steam across the gorge!',
+};
+
+function getClockworkBoardWit(boardId: string) {
+  return boardId.startsWith('v4-') ? VOL4_VIADUCT_WIT : CLOCKWORK_BRIDGES_WIT;
+}
+
+/** [P1-MAJOR-VOL04-WORLD-COPY-BLEED]: Scrub Vol. 1 watchmaker/gear terms on bonus boards played inside Vol. 4! */
+function formatBridgesSolvedToast(board: ClockworkBridgesData, isVol4: boolean): string {
+  if (!isVol4) return board.revealToast ?? CLOCKWORK_BRIDGES_WIT.winQuip;
+  if (board.id.startsWith('v4-')) return board.revealToast ?? VOL4_VIADUCT_WIT.winQuip;
+  const raw = board.revealToast ?? VOL4_VIADUCT_WIT.winQuip;
+  if (/pocket[- ]watch|watchmaker|horolog|clockwork/i.test(raw)) {
+    return VOL4_VIADUCT_WIT.winQuip;
+  }
+  return raw
+    .replace(/\bgears\b/gi, 'piers')
+    .replace(/\bgear\b/gi, 'pier')
+    .replace(/\bstruts\b/gi, 'spans')
+    .replace(/\bstrut\b/gi, 'span')
+    .replace(/\bescapement\b/gi, 'viaduct');
+}
+
 export const ClockworkBridgesView: React.FC<
   PuzzlePageProps<ClockworkBridgesData, ClockworkBridgesState>
 > = ({
@@ -58,11 +94,37 @@ export const ClockworkBridgesView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getClockworkBridgesSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getClockworkBridgesSeedPool(puzzle), [puzzle]);
+  const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedPack11Module()?.getPack11ClockworkBridges() ?? null,
+    () => loadPack11Module().then((m) => m.getPack11ClockworkBridges()),
+    `cb-p11:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (pack11Boards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, pack11Boards]);
   const [state, setState] = useState<ClockworkBridgesState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateClockworkState(seedPool[idx] ?? puzzle, savedState, idx);
   });
+  const deepCbHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCbHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
+      deepCbHydratedRef.current = true;
+      const targetBoard = seedPool[savedIdx] ?? puzzle;
+      const next = hydrateClockworkState(targetBoard, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+      graphRef.current = buildClockworkGraph(targetBoard);
+      solvedFiredRef.current = evaluateClockworkBridges(next, targetBoard).isSolved;
+    }
+  }, [baseSeedPool.length, lazyLoading, puzzle, savedState, seedPool]);
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
@@ -98,7 +160,7 @@ export const ClockworkBridgesView: React.FC<
     externalSolved,
     isSolvedNow: evaluation.isSolved,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeClockworkProgressPercent(
         { ...stateRef.current, replayIndex },
@@ -106,6 +168,7 @@ export const ClockworkBridgesView: React.FC<
         graphRef.current,
       ),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   graphRef.current = graph;
   const solvedFiredRef = useRef(evaluation.isSolved);
@@ -180,7 +243,7 @@ export const ClockworkBridgesView: React.FC<
 
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateClockworkState(targetBoard, savedState, idx);
     setState(next);
@@ -252,9 +315,13 @@ export const ClockworkBridgesView: React.FC<
       activePuzzleRef.current = targetBoard;
       graphRef.current = targetGraph;
       setState(envelope);
-      onStateChange(envelope, computeClockworkProgressPercent(envelope, targetBoard, targetGraph));
+      onStateChange(
+        withBoardSaveStamp(envelope, targetBoard.id),
+        computeClockworkProgressPercent(envelope, targetBoard, targetGraph),
+      );
 
       const ev = evaluateClockworkBridges(next, targetBoard, targetGraph);
+      const targetWit = getClockworkBoardWit(targetBoard.id);
       if (ev.isSolved) {
         setSelectedIslandId(null);
         setNoticeText('');
@@ -265,20 +332,20 @@ export const ClockworkBridgesView: React.FC<
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: targetBoard.revealToast ?? CLOCKWORK_BRIDGES_WIT.winQuip,
+            summaryLine: formatBridgesSolvedToast(targetBoard, puzzle.id.startsWith('v4-') || targetBoard.id.startsWith('v4-')),
           });
         }
       } else {
         solvedFiredRef.current = false;
         if (ev.isDisconnectedWarning) {
-          showNotice(CLOCKWORK_BRIDGES_WIT.islandSplitQuip, 2800);
+          showNotice(targetWit.islandSplitQuip, 2800);
         } else if (
           !halfwayFiredRef.current &&
           ev.satisfiedCount >= Math.ceil(ev.totalIslands / 2) &&
           ev.overfilledIds.length === 0
         ) {
           halfwayFiredRef.current = true;
-          showNotice(CLOCKWORK_BRIDGES_WIT.halfwayQuip, 2200);
+          showNotice(targetWit.halfwayQuip, 2200);
         }
       }
     },
@@ -295,41 +362,53 @@ export const ClockworkBridgesView: React.FC<
     });
   }, [evaluation.isSolved, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
+  const isVol4Viaduct = puzzle.id.startsWith('v4-') || activePuzzle.id.startsWith('v4-');
+  const activeWit = getClockworkBoardWit(isVol4Viaduct ? 'v4-viaduct' : activePuzzle.id);
+
   useEffect(() => {
     const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
     if (evaluation.isSolved) {
       onContextStripChange({
-        label: `CLOCKWORK BRIDGES${boardTag}`,
-        text: activePuzzle.revealToast ?? CLOCKWORK_BRIDGES_WIT.winQuip,
+        label: isVol4Viaduct ? `VIADUCT BRIDGES${boardTag}` : `CLOCKWORK BRIDGES${boardTag}`,
+        text: isVol4Viaduct
+          ? 'All alpine viaduct piers braced solid!'
+          : 'One unified brass web — all hubs linked!',
         counter: `${evaluation.satisfiedCount}/${evaluation.totalIslands}`,
       });
     } else if (evaluation.isDisconnectedWarning) {
       onContextStripChange({
-        label: `SPLIT CLUSTERS${boardTag}`,
-        text: CLOCKWORK_BRIDGES_WIT.islandSplitQuip,
+        label: isVol4Viaduct ? `SPLIT SPANS${boardTag}` : `SPLIT CLUSTERS${boardTag}`,
+        text: activeWit.islandSplitQuip,
         counter: `${evaluation.components.length} GROUPS`,
       });
     } else if (evaluation.overfilledIds.length > 0) {
       onContextStripChange({
-        label: `TOO MANY SPOKES${boardTag}`,
-        text: 'One brass gear has extra struts—tap a strut to clear it.',
+        label: isVol4Viaduct ? `OVERLOADED PIER${boardTag}` : `TOO MANY SPOKES${boardTag}`,
+        text: isVol4Viaduct
+          ? 'One viaduct pier has extra spans—tap a span to clear it.'
+          : 'One brass gear has extra struts—tap a strut to clear it.',
         counter: `${evaluation.satisfiedCount}/${evaluation.totalIslands}`,
       });
     } else {
       onContextStripChange({
-        label: `GEARS${boardTag}`,
-        text: 'Drag between brass gears (or tap tracks) to link all hubs.',
+        label: isVol4Viaduct ? `VIADUCT${boardTag}` : `GEARS${boardTag}`,
+        text: isVol4Viaduct
+          ? 'Drag between railway piers (or tap spans) to brace the viaduct.'
+          : 'Drag between brass gears (or tap tracks) to link all hubs.',
         counter: `${evaluation.satisfiedCount}/${evaluation.totalIslands}`,
       });
     }
   }, [
     activePuzzle.revealToast,
+    activeWit.islandSplitQuip,
+    activeWit.winQuip,
     evaluation.components.length,
     evaluation.isDisconnectedWarning,
     evaluation.isSolved,
     evaluation.overfilledIds.length,
     evaluation.satisfiedCount,
     evaluation.totalIslands,
+    isVol4Viaduct,
     onContextStripChange,
     replayIndex,
     seedPool.length,
@@ -360,10 +439,15 @@ export const ClockworkBridgesView: React.FC<
         onPlayFoley('hint_rustle');
         setHintPulseKey(res.corridorKey);
         schedule(() => setHintPulseKey(null), 1100);
+        const isV4 = activePuzzleRef.current.id.startsWith('v4-');
         showNotice(
           res.action === 'fixed-wrong'
-            ? 'Hint: Cleared one misplaced brass strut.'
-            : 'Hint: Locked one forced brass strut.',
+            ? isV4
+              ? 'Hint: Cleared one misplaced viaduct span.'
+              : 'Hint: Cleared one misplaced brass strut.'
+            : isV4
+              ? 'Hint: Locked one forced viaduct span.'
+              : 'Hint: Locked one forced brass strut.',
           1800,
         );
         persistState(res.state);
@@ -404,7 +488,7 @@ export const ClockworkBridgesView: React.FC<
         onPlayFoley('error_thud', { volume: 0.72 });
         setBlockedFlashKeys([res.outcome.corridorKey, ...res.outcome.blockingKeys]);
         schedule(() => setBlockedFlashKeys([]), 680);
-        showNotice(CLOCKWORK_BRIDGES_WIT.crossingWarnQuip, 2300);
+        showNotice(getClockworkBoardWit(activePuzzleRef.current.id).crossingWarnQuip, 2300);
         return;
       }
       if (res.outcome.kind === 'updated') {
@@ -423,14 +507,17 @@ export const ClockworkBridgesView: React.FC<
   const isDesktop = viewportMode === 'desktop';
 
   const landscapeRailW = 172;
+  const isSolvedWithNext = evaluation.isSolved && seedPool.length > 1;
   const bezelPadPx = isTight || isLandscape ? 4 : 6;
   const bezelChromePx = bezelPadPx * 2 + 8;
   const availW = isLandscape ? stageBox.width - landscapeRailW - 22 - bezelChromePx : stageBox.width - 12 - bezelChromePx;
-  const availH = isLandscape ? stageBox.height - 12 - bezelChromePx : stageBox.height - (isTight ? 62 : 76) - bezelChromePx;
+  const portraitReservePx = isSolvedWithNext ? (isTight ? 98 : 116) : (isTight ? 62 : 76);
+  const availH = isLandscape ? stageBox.height - 12 - bezelChromePx : stageBox.height - portraitReservePx - bezelChromePx;
 
   const computedPitch = Math.floor(Math.min(availW / Math.max(1, activePuzzle.cols), availH / Math.max(1, activePuzzle.rows)));
-  const fallbackPitch = isDesktop ? 52 : isLandscape ? 38 : isTight ? 40 : 45;
-  const cellPitch = Math.max(34, Math.min(isDesktop ? 56 : 52, computedPitch > 24 ? computedPitch : fallbackPitch));
+  const minPitch = isTight || isLandscape ? 28 : 34;
+  const fallbackPitch = isDesktop ? 52 : isLandscape ? 34 : isTight ? (isSolvedWithNext ? 34 : 40) : 45;
+  const cellPitch = Math.max(minPitch, Math.min(isDesktop ? 56 : 52, computedPitch > 22 ? computedPitch : fallbackPitch));
 
   const boardW = cellPitch * activePuzzle.cols;
   const boardH = cellPitch * activePuzzle.rows;
@@ -557,8 +644,8 @@ export const ClockworkBridgesView: React.FC<
         paddingLeft: '6px',
         paddingRight: '6px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -622,7 +709,11 @@ export const ClockworkBridgesView: React.FC<
             height={boardH}
             viewBox={`0 0 ${boardW} ${boardH}`}
             role="application"
-            aria-label={`${activePuzzle.title} clockwork bridge grid`}
+            aria-label={
+              isVol4Viaduct
+                ? `${activePuzzle.title.replace(/\b(Escapement|Clockwork|Gear)\b/gi, 'Viaduct')} alpine viaduct bridge grid`
+                : `${activePuzzle.title} clockwork bridge grid`
+            }
             style={{ display: 'block', touchAction: 'none', overflow: 'visible' }}
           >
             {/* Subtle Architectural Drafting Hairline Grid */}
@@ -826,7 +917,7 @@ export const ClockworkBridgesView: React.FC<
                   ? PRINT_PALETTE.vermilion
                   : status === 'satisfied'
                     ? PRINT_PALETTE.pressGreen
-                    : PRINT_PALETTE.ink;
+                    : PUZZLE_CSS_TOKENS.ink;
 
               return (
                 <g
@@ -835,7 +926,11 @@ export const ClockworkBridgesView: React.FC<
                   data-island-status={status}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Gear hub target ${isl.target}, linked ${evaluation.degreeByIsland[isl.id] ?? 0}`}
+                  aria-label={
+                    isVol4Viaduct
+                      ? `Viaduct pier target ${isl.target}, linked ${evaluation.degreeByIsland[isl.id] ?? 0}`
+                      : `Gear hub target ${isl.target}, linked ${evaluation.degreeByIsland[isl.id] ?? 0}`
+                  }
                   style={{ cursor: 'grab', outline: 'none' }}
                   onPointerDown={(e) => handleIslandPointerDown(e, isl.id)}
                   onPointerMove={handleIslandPointerMove}
@@ -937,8 +1032,10 @@ export const ClockworkBridgesView: React.FC<
         >
           {noticeText ||
             (evaluation.isSolved
-              ? CLOCKWORK_BRIDGES_WIT.winQuip
-              : `${evaluation.satisfiedCount}/${evaluation.totalIslands} gears matched · ${activeBridgeTotal} struts`)}
+              ? formatBridgesSolvedToast(activePuzzle, isVol4Viaduct)
+              : isVol4Viaduct
+                ? `${evaluation.satisfiedCount}/${evaluation.totalIslands} piers braced · ${activeBridgeTotal} spans`
+                : `${evaluation.satisfiedCount}/${evaluation.totalIslands} gears matched · ${activeBridgeTotal} struts`)}
         </div>
 
         {/* Post-Solve Next Seed Board Switcher (steps cleanly across all 4 solver-proven boards!) */}
@@ -960,7 +1057,7 @@ export const ClockworkBridgesView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

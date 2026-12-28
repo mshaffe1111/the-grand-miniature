@@ -2158,49 +2158,49 @@
       "revealNote": "SCREEN divided cleanly down the center—SPLIT SCREEN!"
     },
     {
-      "id": "rb-pack-32-sleep-on-it",
+      "id": "rb-pack-32-stop-on-dime",
       "order": 32,
       "type": "rebus",
       "galleryIndex": 2,
       "layout": "stack",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "STACK: Bold 'SLEEP' resting neatly atop a rule with 'IT' directly underneath",
+      "layoutCue": "STACK: Bold 'STOP' resting neatly atop a rule with 'A DIME' directly underneath",
       "displaySpec": {
         "layout": "stack",
-        "top": "SLEEP",
-        "bottom": "IT"
+        "top": "STOP",
+        "bottom": "A DIME"
       },
       "acceptedAnswers": [
-        "SLEEP ON IT"
+        "STOP ON A DIME"
       ],
-      "hint": "Wise three-word advice before making a big decision!",
-      "lateralNudge": "Read the top word resting directly atop the bottom word.",
-      "revealNote": "SLEEP sitting squarely atop IT—SLEEP ON IT!"
+      "hint": "Instant four-word phrase for ultra-crisp braking!",
+      "lateralNudge": "Read the top word resting directly atop the small coin underneath.",
+      "revealNote": "STOP sitting squarely atop A DIME—STOP ON A DIME!"
     },
     {
-      "id": "rb-pack-33-diamond-in-rough",
+      "id": "rb-pack-33-drop-in-bucket",
       "order": 33,
       "type": "rebus",
       "galleryIndex": 2,
       "layout": "inside",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "INSIDE: Bold 'DIAMOND' tucked cleanly inside the split letters 'RO' and 'UGH'",
+      "layoutCue": "INSIDE: Bold 'DROP' tucked cleanly inside the split letters 'BUC' and 'KET'",
       "displaySpec": {
         "layout": "inside",
-        "outer": "ROUGH",
-        "inner": "DIAMOND",
-        "leftOuter": "RO",
-        "rightOuter": "UGH"
+        "outer": "BUCKET",
+        "inner": "DROP",
+        "leftOuter": "BUC",
+        "rightOuter": "KET"
       },
       "acceptedAnswers": [
-        "DIAMOND IN THE ROUGH",
-        "A DIAMOND IN THE ROUGH"
+        "DROP IN THE BUCKET",
+        "A DROP IN THE BUCKET"
       ],
-      "hint": "Unpolished treasure with unmistakable hidden brilliance!",
-      "lateralNudge": "Spot which sparkling word sits inside the letters of ROUGH.",
-      "revealNote": "DIAMOND nestled inside ROUGH—a DIAMOND IN THE ROUGH!"
+      "hint": "Tiny amount compared to what is still needed!",
+      "lateralNudge": "Spot which small word sits right inside the letters of BUCKET.",
+      "revealNote": "DROP nestled inside BUCKET—a DROP IN THE BUCKET!"
     },
     {
       "id": "rb-pack-34-hands-up",

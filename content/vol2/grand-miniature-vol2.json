@@ -379,7 +379,7 @@
           "startWord": "COLD",
           "endWord": "WARM",
           "rungs": [
-            { "word": "COLD", "clue": "Like a trail gone stale, or an unheated dining car" },
+            { "word": "COLD", "clue": "Like a trail gone stale, or a brisk northern squall" },
             { "word": "CORD", "clue": "128 cubic feet of firewood, or a braided parcel tie" },
             { "word": "WORD", "clue": "Solemn pledge of honor—or one entry in the lexicon" },
             { "word": "WORM", "clue": "Teeth-and-spiral gear, or what the early bird claims" },
@@ -413,7 +413,7 @@
             { "word": "BAND", "clue": "Shortwave radio slice, or a pit-orchestra ensemble" },
             { "word": "BOND", "clue": "Municipal debt note, or a license-to-kill tuxedo" },
             { "word": "BOLD", "clue": "Full-bodied Cabernet trait, or heavy lead-type weight" },
-            { "word": "GOLD", "clue": "Element 79, or a pocket-watch case's favorite alloy" }
+            { "word": "GOLD", "clue": "Element 79, or a sunken Spanish doubloon's gleaming alloy" }
           ],
           "revealToast": "Four swaps from hourglass grit to twenty-four-karat ink."
         },

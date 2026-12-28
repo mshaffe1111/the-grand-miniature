@@ -37,6 +37,7 @@ export interface LanternTentsState {
   redoStack: TentsSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export interface BipartiteMatchResult {
@@ -197,7 +198,9 @@ export function hydrateLanternTentsState(
   saved: LanternTentsState | null | undefined,
   replayIndex = 0,
 ): LanternTentsState {
-  if (!saved) return createInitialLanternTentsState(board, replayIndex);
+  if (!saved || (saved.boardId && saved.boardId !== board.id)) {
+    return { ...createInitialLanternTentsState(board, replayIndex), boardId: board.id };
+  }
   const treeSet = buildTreeSet(board);
   const marks = sanitizeMarks(saved.marks, board, treeSet);
   const tool: TentsTool = saved.tool === 'grass' ? 'grass' : 'tent';

@@ -28,6 +28,7 @@ Closed-Loop FFmpeg Mastering Gates (Strictly Verified Post-Decode via `ebur128=p
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import shutil
@@ -588,25 +589,50 @@ def build_sprint5_audio(out_dir: Path, *, write_wavs: bool = True) -> dict[str, 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Master Sprint 5 15-cue / 60-clip acoustic foley pack")
+    parser = argparse.ArgumentParser(description="Master Sprint 5 15-cue / 62-clip acoustic foley pack")
     parser.add_argument("--out-dir", default="assets-raw/audio/sprint5", help="Staging output directory")
     parser.add_argument(
         "--install-live",
         action="store_true",
-        help="Promote mastered .ogg/.mp3/manifest.json into public/assets/audio/ (run ONLY after Sprint 5 opens!)",
+        help="Promote mastered .ogg/.mp3/manifest.json into public/assets/audio/ and SHA-256 lock in PROTECTED_ASSETS.json",
+    )
+    parser.add_argument(
+        "--skip-remaster",
+        action="store_true",
+        help="Skip re-mastering when certified staging files already exist in --out-dir",
     )
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
-    build_sprint5_audio(out_dir, write_wavs=True)
+    if not (args.skip_remaster and (out_dir / "manifest.json").exists() and (out_dir / "MASTERING_REPORT.json").exists()):
+        build_sprint5_audio(out_dir, write_wavs=True)
 
     if args.install_live:
         live_dir = Path("public/assets/audio")
         live_dir.mkdir(parents=True, exist_ok=True)
+        # Clear any stale .ogg/.mp3 files before promoting the clean 62-clip Sprint 5 manifest
+        for old in list(live_dir.glob("*.ogg")) + list(live_dir.glob("*.mp3")):
+            old.unlink()
+        copied: list[Path] = []
         for ext in ("*.ogg", "*.mp3", "manifest.json"):
-            for fp in out_dir.glob(ext):
-                shutil.copy2(fp, live_dir / fp.name)
-        print(f"[PASS] Installed Sprint 5 audio pack into live {live_dir}")
+            for fp in sorted(out_dir.glob(ext)):
+                dst = live_dir / fp.name
+                shutil.copy2(fp, dst)
+                copied.append(dst)
+
+        # SHA-256 lock public/assets/audio/manifest.json and all 62 primary .ogg clips in PROTECTED_ASSETS.json!
+        prot_path = Path("assets-raw/PROTECTED_ASSETS.json")
+        if prot_path.exists():
+            prot = json.loads(prot_path.read_text(encoding="utf-8"))
+            locked_n = 0
+            for fp in sorted(live_dir.glob("*.ogg")) + [live_dir / "manifest.json"]:
+                rel = str(fp).replace("\\", "/")
+                prot["assets"][rel] = hashlib.sha256(fp.read_bytes()).hexdigest()
+                locked_n += 1
+            prot_path.write_text(json.dumps(prot, indent=2) + "\n", encoding="utf-8")
+            print(f"[PASS] Installed Sprint 5 audio pack ({len(copied)} files) into live {live_dir} + SHA-256 locked {locked_n} audio assets!")
+        else:
+            print(f"[PASS] Installed Sprint 5 audio pack ({len(copied)} files) into live {live_dir}")
     return 0
 
 

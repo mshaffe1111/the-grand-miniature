@@ -46,6 +46,7 @@ export interface ClockworkJumbleState {
   redoStack: JumbleSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  boardId?: string;
 }
 
 export type JumbleSubmitOutcome =
@@ -112,8 +113,21 @@ export function getClockworkJumbleSeedPool(primary?: ClockworkJumbleData): Clock
       pushUnique(primary);
     }
   }
-  for (const b of seeded) pushUnique(b);
-  for (const b of extras) pushUnique(b);
+  const isVol4Issue = Boolean(primary?.id.startsWith('v4-'));
+  const VOL1_WATCHMAKER_JUMBLE_IDS = new Set([
+    'cj-01-seconds',
+    'cj-02-unwind',
+    'cj-05-overtime',
+  ]);
+  for (const b of seeded) {
+    // [P1-MAJOR-VOL04-P13-COPY-BLEED]: Never bleed Vol. 1 "pocket-watch baker" / horologist riddles into Vol. 4!
+    if (isVol4Issue && VOL1_WATCHMAKER_JUMBLE_IDS.has(b.id)) continue;
+    pushUnique(b);
+  }
+  for (const b of extras) {
+    if (isVol4Issue && /pocket-watch|watchmaker|horologist/i.test(b.riddleSetup ?? '')) continue;
+    pushUnique(b);
+  }
   return combined;
 }
 
@@ -274,8 +288,13 @@ export function hydrateJumbleState(
   saved: ClockworkJumbleState | null | undefined,
   fallbackReplayIndex = 0,
 ): ClockworkJumbleState {
-  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.wordInputs)) {
-    return createInitialJumbleState(puzzle, fallbackReplayIndex);
+  if (
+    !saved ||
+    typeof saved !== 'object' ||
+    !Array.isArray(saved.wordInputs) ||
+    (saved.boardId && saved.boardId !== puzzle.id)
+  ) {
+    return { ...createInitialJumbleState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
   }
   const totalCircled = puzzle.words.reduce((acc, w) => acc + w.circledIndices.length, 0);
   const wordInputs = puzzle.words.map((w, i) =>

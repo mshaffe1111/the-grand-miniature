@@ -16,6 +16,7 @@ export type FoleyCueId =
   | 'error_thud'
   | 'stamp_slam'
   | 'success_chime'
+  | 'vault_unlock'
   | 'hint_rustle'
   | 'dog_ear_fold'
   | 'ui_click';

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
@@ -9,6 +10,13 @@ import {
 } from '../../contracts';
 import { getNonogramMilestoneLine } from '../shared/livingWorldWit';
 import { getNonogramReplayPool } from '../shared/vol1ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5aModule,
+  isCampaignPuzzleId,
+  loadWave5aModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyNonogramHint,
   beginNonogramStroke,
@@ -42,13 +50,38 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getNonogramReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getNonogramReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Nonograms, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5aModule()?.getWave5Nonograms() ?? null,
+    () => loadWave5aModule().then((m) => m.getWave5Nonograms()),
+    `nono-w5a:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Nonograms.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Nonograms.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Nonograms]);
   const [state, setState] = useState<NonogramState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateNonogramState(replayPool[idx] ?? puzzle, savedState);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const deepNonoHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepNonoHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepNonoHydratedRef.current = true;
+      const target = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateNonogramState(target, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = target;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [liveGrid, setLiveGrid] = useState<NonogramCell[][] | null>(null);
   const [dragHud, setDragHud] = useState<{
@@ -172,9 +205,10 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeNonogramProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
 
   const commitState = useCallback(
@@ -184,7 +218,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
       activePuzzleRef.current = targetPuz;
       setState(next);
       const { percent } = computeNonogramProgress(next, targetPuz);
-      onStateChange(next, percent);
+      onStateChange(stripTransientUndoForSave(next), percent);
 
       const solvedNow = isNonogramSolved(next, targetPuz);
       if (solvedNow) {
@@ -198,7 +232,10 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: `Revealed "${targetPuz.revealTitle}"!`,
+            summaryLine:
+              getNonogramMilestoneLine(targetPuz.id, 100) ??
+              targetPuz.flavorNote ??
+              `Revealed "${targetPuz.revealTitle}"!`,
           });
         }
       } else {
@@ -409,18 +446,30 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   const bezelPadX = isDesktop ? 8 : 1;
   const bezelPadY = isDesktop ? 8 : 3;
   const chromeOverheadX = isDesktop ? 10 : 6;
+  // [P0-VETO4-V3P04-NONO-844-CLIP]: Reserve right caption column width in Landscape solved state
+  // and trim 8x8 Landscape cell ceiling slightly so left "8×8" & right title/button breathe with 10px padding!
+  const landscapeCaptionReserveW = isLandscape && isSolvedNow ? 216 : 0;
+  const stageInlinePadX = isLandscape ? 20 : 0;
   const maxByW = Math.floor(
-    (stageBox.width - rowHeaderW - bezelPadX * 2 - chromeOverheadX) / Math.max(1, activePuzzle.cols),
+    (stageBox.width - stageInlinePadX - landscapeCaptionReserveW - rowHeaderW - bezelPadX * 2 - chromeOverheadX) /
+      Math.max(1, activePuzzle.cols),
   );
   const maxByH = Math.floor(
     (stageBox.height - colHeaderH - reservedCaptionH - bezelPadY * 2 - 9) /
       Math.max(1, activePuzzle.rows),
   );
-  const fallbackSize = isDesktop ? 42 : isLandscape ? 28 : isTight ? 35 : 39;
+  const fallbackSize = isDesktop ? 42 : isLandscape ? (isSolvedNow ? 31 : 34) : isTight ? 35 : 39;
   const computedSize = Math.min(maxByW, maxByH);
+  const maxCellCeiling = isDesktop
+    ? 44
+    : isLandscape && activePuzzle.cols >= 8
+      ? isSolvedNow
+        ? 34
+        : 36
+      : 42;
   const cellSize = Math.max(
     24,
-    Math.min(isDesktop ? 44 : 42, computedSize > 20 ? computedSize : fallbackSize),
+    Math.min(maxCellCeiling, computedSize > 20 ? computedSize : fallbackSize),
   );
   const gridTrackW = cellSize * activePuzzle.cols + 4;
   const gridTrackH = cellSize * activePuzzle.rows + 4;
@@ -526,24 +575,26 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   return (
     <div
       ref={containerRef}
+      data-nonogram-stage="true"
       style={{
         display: 'flex',
         flexDirection: isLandscape && isSolvedNow ? 'row' : 'column',
         alignItems: 'center',
-        justifyContent: 'center',
-        gap: isLandscape && isSolvedNow ? '14px' : '0px',
+        justifyContent: isLandscape && isSolvedNow ? 'flex-start' : 'center',
+        gap: isLandscape && isSolvedNow ? '12px' : '0px',
         width: '100%',
         height: '100%',
         paddingTop: isDesktop ? '4px' : '0px',
         paddingBottom: isDesktop ? '4px' : '0px',
-        paddingLeft: isDesktop ? '4px' : '0px',
-        paddingRight: isDesktop ? '4px' : '0px',
+        paddingLeft: isDesktop ? '4px' : isLandscape ? '10px' : '0px',
+        paddingRight: isDesktop ? '4px' : isLandscape ? '10px' : '0px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         touchAction: 'none',
+        overflow: 'hidden',
       }}
     >
       <style>{`
@@ -561,8 +612,11 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
       `}</style>
       {/* P1-VIBE-GAP: Sculpted Dark Walnut & Burnished Antique-Brass Watchmaker's Case Bezel */}
       <div
+        data-nonogram-bezel="true"
         style={{
           position: 'relative',
+          flexShrink: 0,
+          marginLeft: isLandscape && isSolvedNow ? 'auto' : undefined,
           paddingTop: `${bezelPadY}px`,
           paddingBottom: `${bezelPadY}px`,
           paddingLeft: `${bezelPadX}px`,
@@ -679,7 +733,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                         ? PRINT_PALETTE.pressGreen
                         : ev.matchedClueIndices[idx]
                           ? '#266541'
-                          : PRINT_PALETTE.ink,
+                          : PUZZLE_CSS_TOKENS.ink,
                     }}
                   >
                     {n}
@@ -758,7 +812,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                         ? PRINT_PALETTE.pressGreen
                         : ev.matchedClueIndices[idx]
                           ? '#266541'
-                          : PRINT_PALETTE.ink,
+                          : PUZZLE_CSS_TOKENS.ink,
                     }}
                   >
                     {n}
@@ -787,7 +841,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
             gridTemplateRows: `repeat(${activePuzzle.rows}, ${cellSize}px)`,
             borderWidth: '2px',
             borderStyle: 'solid',
-            borderColor: PRINT_PALETTE.ink,
+            borderColor: PUZZLE_CSS_TOKENS.ink,
             backgroundColor: '#F7F3E9',
             touchAction: 'none',
             cursor: isSolvedNow ? 'default' : 'crosshair',
@@ -815,14 +869,14 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                       : isMidRight
                         ? '1.5px solid #735318'
                         : c < activePuzzle.cols - 1
-                          ? `1px solid ${PRINT_PALETTE.paperRule}`
+                          ? `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`
                           : 'none',
                     borderBottom: isSolvedNow
                       ? 'none'
                       : isMidBottom
                         ? '1.5px solid #735318'
                         : r < activePuzzle.rows - 1
-                          ? `1px solid ${PRINT_PALETTE.paperRule}`
+                          ? `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`
                           : 'none',
                     display: 'flex',
                     alignItems: 'center',
@@ -831,7 +885,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                       ? 'rgba(212, 154, 42, 0.35)'
                       : dragHud && (dragHud.row === r || dragHud.col === c) && cell === 0
                         ? 'rgba(29, 78, 137, 0.08)'
-                        : PRINT_PALETTE.paper,
+                        : PUZZLE_CSS_TOKENS.paper,
                   }}
                 >
                   {cell === 1 && (
@@ -917,7 +971,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                 borderRadius: '2px',
                 borderWidth: '1.5px',
                 borderStyle: 'solid',
-                borderColor: PRINT_PALETTE.ink,
+                borderColor: PUZZLE_CSS_TOKENS.ink,
                 backgroundColor: PRINT_PALETTE.cobalt,
                 color: PRINT_PALETTE.inkOnAccent,
                 fontSize: '12px',
@@ -943,10 +997,12 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
           data-nonogram-solved-col="true"
           style={{
             marginTop: isLandscape ? '0px' : '10px',
-            paddingInline: isLandscape ? '12px' : undefined,
+            marginRight: isLandscape ? 'auto' : undefined,
+            paddingInline: isLandscape ? '10px' : undefined,
             boxSizing: 'border-box',
             textAlign: 'center',
-            maxWidth: isLandscape ? '220px' : '340px',
+            minWidth: 0,
+            maxWidth: isLandscape ? '204px' : '340px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -966,7 +1022,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '18px',
               fontWeight: 700,
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
             }}
           >
             {activePuzzle.revealTitle}
@@ -974,7 +1030,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
           <div
             style={{
               fontSize: '13px',
-              color: PRINT_PALETTE.graphite,
+              color: PUZZLE_CSS_TOKENS.graphite,
               marginTop: '2px',
             }}
           >
@@ -998,7 +1054,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

@@ -25,9 +25,19 @@ const MICRO_VARIANCE_CUES = new Set<FoleyCueId>([
   'ui_click',
 ]);
 
+const HERO_FOLEY_CUES = new Set<FoleyCueId>([
+  'stamp_slam',
+  'success_chime',
+  'vault_unlock',
+]);
+
+const RAPID_DEBOUNCE_CUES = new Set<FoleyCueId>(['pencil_stroke', 'pencil_tap']);
+const RAPID_DEBOUNCE_MS = 40;
+
 interface ActiveVoice {
   source: AudioBufferSourceNode;
   gain: GainNode;
+  priority: 'hero' | 'tactile';
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -105,6 +115,7 @@ export class FoleyEngine implements AudioEngine {
   private readonly decodedPools = new Map<FoleyCueId, AudioBuffer[]>();
   private readonly decodePromises = new Map<FoleyCueId, Promise<void>>();
   private readonly roundRobinIndex = new Map<FoleyCueId, number>();
+  private readonly lastTriggerMs = new Map<FoleyCueId, number>();
   private readonly activeVoices: ActiveVoice[] = [];
 
   constructor(manifestPath = DEFAULT_MANIFEST_PATH, initialMuted = false) {
@@ -146,7 +157,8 @@ export class FoleyEngine implements AudioEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    if (ctx.state === 'suspended') {
+    const stateStr = ctx.state as string;
+    if (stateStr === 'suspended' || stateStr === 'interrupted') {
       void ctx.resume().catch(() => {
         // Ignored until next user gesture
       });
@@ -161,10 +173,18 @@ export class FoleyEngine implements AudioEngine {
   public play(cue: FoleyCueId, options?: FoleyPlayOptions): void {
     if (this.muted) return;
 
+    if (RAPID_DEBOUNCE_CUES.has(cue)) {
+      const nowMs = Date.now();
+      const prevMs = this.lastTriggerMs.get(cue) ?? 0;
+      if (nowMs - prevMs < RAPID_DEBOUNCE_MS) return;
+      this.lastTriggerMs.set(cue, nowMs);
+    }
+
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    if (ctx.state === 'suspended') {
+    const stateStr = ctx.state as string;
+    if (stateStr === 'suspended' || stateStr === 'interrupted') {
       void ctx.resume().catch(() => {
         // Browser still waiting for trusted gesture
       });
@@ -172,25 +192,41 @@ export class FoleyEngine implements AudioEngine {
 
     if (!this.manifestLoaded) {
       void this.ensureManifestLoaded().then(() => {
-        void this.ensureCueDecoded(cue);
+        const resolved = this.resolveAvailableCue(cue);
+        void this.ensureCueDecoded(resolved);
       });
       return;
     }
 
-    const pool = this.decodedPools.get(cue);
+    const effectiveCue = this.resolveAvailableCue(cue);
+    const effectiveOptions =
+      cue === 'vault_unlock' && effectiveCue !== 'vault_unlock'
+        ? { ...options, pitchRate: options?.pitchRate ?? 1.06 }
+        : options;
+
+    const pool = this.decodedPools.get(effectiveCue);
     if (!pool || pool.length === 0) {
-      void this.ensureCueDecoded(cue);
+      void this.ensureCueDecoded(effectiveCue);
       return;
     }
 
-    const nextIdx = (this.roundRobinIndex.get(cue) ?? -1) + 1;
+    const nextIdx = (this.roundRobinIndex.get(effectiveCue) ?? -1) + 1;
     const chosenIdx = nextIdx % pool.length;
-    this.roundRobinIndex.set(cue, chosenIdx);
+    this.roundRobinIndex.set(effectiveCue, chosenIdx);
 
     const buffer = pool[chosenIdx];
     if (!buffer) return;
 
-    this.triggerBuffer(ctx, cue, buffer, options);
+    this.triggerBuffer(ctx, effectiveCue, buffer, effectiveOptions);
+  }
+
+  /** Gracefully map newly added hero cues (e.g. vault_unlock) to success_chime if dedicated stems are not yet in manifest.json */
+  private resolveAvailableCue(cue: FoleyCueId): FoleyCueId {
+    if (this.variantPaths.has(cue)) return cue;
+    if (cue === 'vault_unlock' && this.variantPaths.has('success_chime')) {
+      return 'success_chime';
+    }
+    return cue;
   }
 
   private ensureContext(): AudioContext | null {
@@ -259,6 +295,7 @@ export class FoleyEngine implements AudioEngine {
       'ui_click',
       'stamp_slam',
       'success_chime',
+      'vault_unlock',
     ];
     for (const cue of core) {
       if (this.variantPaths.has(cue)) {
@@ -289,6 +326,9 @@ export class FoleyEngine implements AudioEngine {
 
       if (buffers.length > 0) {
         this.decodedPools.set(cue, buffers);
+      } else {
+        // Clear cached failed promise so transient offline blips recover automatically on next gesture
+        this.decodePromises.delete(cue);
       }
     })();
 
@@ -351,9 +391,11 @@ export class FoleyEngine implements AudioEngine {
   ): void {
     if (!this.limiter) return;
 
-    // Enforce strict polyphony cap (6) by culling oldest active voice
+    // Enforce strict polyphony cap (6) while protecting hero climax voices (stamp_slam, success_chime, vault_unlock)
     while (this.activeVoices.length >= MAX_CONCURRENT_VOICES) {
-      const oldest = this.activeVoices.shift();
+      const tactileIdx = this.activeVoices.findIndex((v) => v.priority === 'tactile');
+      const cullIdx = tactileIdx !== -1 ? tactileIdx : 0;
+      const [oldest] = this.activeVoices.splice(cullIdx, 1);
       if (oldest) {
         try {
           oldest.source.stop();
@@ -387,7 +429,11 @@ export class FoleyEngine implements AudioEngine {
       source.connect(voiceGain);
       voiceGain.connect(this.limiter);
 
-      const voice: ActiveVoice = { source, gain: voiceGain };
+      const voice: ActiveVoice = {
+        source,
+        gain: voiceGain,
+        priority: HERO_FOLEY_CUES.has(cue) ? 'hero' : 'tactile',
+      };
       this.activeVoices.push(voice);
 
       source.onended = () => {

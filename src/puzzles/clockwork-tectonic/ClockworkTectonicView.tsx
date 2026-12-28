@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -98,10 +100,7 @@ export const ClockworkTectonicView: React.FC<
 }) => {
   const seedPool = useMemo(() => getClockworkTectonicSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<ClockworkTectonicState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateTectonicState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -135,7 +134,7 @@ export const ClockworkTectonicView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeTectonicProgressPercent(stateRef.current, activePuzzleRef.current, indexRef.current),
     onStateChange,
@@ -200,10 +199,7 @@ export const ClockworkTectonicView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateTectonicState(targetBoard, savedState, idx);
     setState(next);
@@ -264,7 +260,10 @@ export const ClockworkTectonicView: React.FC<
       activePuzzleRef.current = targetBoard;
       indexRef.current = targetIdx;
       setState(next);
-      onStateChange(next, computeTectonicProgressPercent(next, targetBoard, targetIdx));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeTectonicProgressPercent(next, targetBoard, targetIdx),
+      );
 
       const ev = evaluateClockworkTectonic(next, targetBoard, targetIdx);
       if (ev.isSolved) {
@@ -652,7 +651,7 @@ export const ClockworkTectonicView: React.FC<
               const numColor = isConflict
                 ? PRINT_PALETTE.vermilion
                 : isGiven
-                  ? PRINT_PALETTE.ink
+                  ? PUZZLE_CSS_TOKENS.ink
                   : isSatisfiedChamber
                     ? PRINT_PALETTE.pressGreen
                     : PRINT_PALETTE.cobalt;
@@ -754,7 +753,7 @@ export const ClockworkTectonicView: React.FC<
                         fontVariantNumeric: 'tabular-nums',
                         lineHeight: 1.05,
                         letterSpacing: '0.03em',
-                        color: PRINT_PALETTE.graphite,
+                        color: PUZZLE_CSS_TOKENS.graphite,
                         textAlign: 'center',
                       }}
                     >
@@ -818,7 +817,7 @@ export const ClockworkTectonicView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

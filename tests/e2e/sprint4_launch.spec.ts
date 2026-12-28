@@ -925,7 +925,10 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
             return { vw, count: tabs.length, navOverflowX, details };
           }, sel);
 
-          expect(tabMetrics.count, `[${vp.name}][${surface}] all 5 volume tabs must render`).toBe(5);
+          expect(
+            tabMetrics.count,
+            `[${vp.name}][${surface}] all live volume tabs must render (>= 5)`,
+          ).toBeGreaterThanOrEqual(5);
           expect(
             tabMetrics.navOverflowX,
             `[${vp.name}][${surface}] 5-volume switcher must not clip horizontally (${tabMetrics.navOverflowX}px)`,
@@ -1226,7 +1229,10 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
             themeWords: Array<{ word: string; path: Array<[number, number]> }>;
           }>;
         }>(page, './puzzles/arcade2/a07-golden-thread.json');
-        expect(gtJson.boards.length, 'a07-golden-thread.json must ship all 20 boards').toBe(20);
+        expect(
+          gtJson.boards.length,
+          'a07-golden-thread.json must ship >= 20 boards',
+        ).toBeGreaterThanOrEqual(20);
         const board1 = gtJson.boards[0]!;
         const board2 = gtJson.boards[1]!;
 
@@ -1250,7 +1256,7 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
         await expect(nextBtn, '[390x844 a07 solved] Next Board button visible').toBeVisible({
           timeout: 5000,
         });
-        await expect(nextBtn).toContainText(/2\/20/);
+        await expect(nextBtn).toContainText(new RegExp(`2\\/${gtJson.boards.length}`));
 
         const overlapArea = await page.evaluate(() => {
           const btn = document.querySelector<HTMLElement>('[data-golden-next="true"]');

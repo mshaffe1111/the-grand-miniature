@@ -10,6 +10,8 @@ import {
 import { ColoringView } from '../coloring/ColoringView';
 import { clearKeepsakeArtworkFromLocalStorage } from '../coloring/AdultColoringCanvas';
 import { isColoringSolved, type ColoringState } from '../coloring/engine';
+import { getDotToDotStudioWit } from '../shared/livingWorldWit';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
   InteractivePaperViewport,
   type InteractivePaperViewportHandle,
@@ -194,7 +196,10 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
     (next: DotToDotState) => {
       stateRef.current = next;
       setState(next);
-      onStateChange(next, computeDotToDotProgressPercent(next, puzzle));
+      onStateChange(
+        stripTransientUndoForSave(next),
+        computeDotToDotProgressPercent(next, puzzle),
+      );
     },
     [onStateChange, puzzle],
   );
@@ -294,7 +299,7 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
       };
       stateRef.current = completedBoth;
       setState(completedBoth);
-      onStateChange(completedBoth, 100);
+      onStateChange(stripTransientUndoForSave(completedBoth), 100);
 
       if (!solvedFiredRef.current) {
         solvedFiredRef.current = true;
@@ -302,7 +307,9 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
           puzzleId: puzzle.id,
           elapsedMs: Date.now() - startedAtRef.current,
           hintsUsed: completedBoth.hintsUsed + coloringSolved.hintsUsed,
-          summaryLine: `${puzzle.revealTitle} — drawn & colored!`,
+          summaryLine:
+            getDotToDotStudioWit(puzzle.id, 'framed') ??
+            `${puzzle.revealTitle} — drawn & colored!`,
         });
       }
     },
@@ -345,7 +352,9 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
     if (state.dotsCompleted) {
       onContextStripChange({
         label: 'STAGE 1/2',
-        text: 'Ready to Color — bring it to life!',
+        text:
+          getDotToDotStudioWit(puzzle.id, 'dotsConnected') ??
+          'Ready to Color — bring it to life!',
         counter: '50%',
       });
     } else {

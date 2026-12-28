@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -6,9 +7,16 @@ import {
   type MiniCrosswordData,
   type PuzzlePageProps,
 } from '../../contracts';
-import { VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { getCrosswordSolvedWit } from '../shared/livingWorldWit';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import { getMiniCrosswordReplayPool } from '../shared/vol1ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5aModule,
+  isCampaignPuzzleId,
+  loadWave5aModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyMiniCrosswordHint,
   backspaceMiniCrossword,
@@ -53,13 +61,49 @@ export const MiniCrosswordView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getMiniCrosswordReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getMiniCrosswordReplayPool(puzzle), [puzzle]);
+  const { extras: wave5Crosswords, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => {
+      const m = getCachedWave5aModule();
+      if (!m) return null;
+      return puzzle.kind === 'classic-crossword'
+        ? m.getWave5ClassicCrosswords()
+        : m.getWave5MiniCrosswords();
+    },
+    () =>
+      loadWave5aModule().then((m) =>
+        puzzle.kind === 'classic-crossword'
+          ? m.getWave5ClassicCrosswords()
+          : m.getWave5MiniCrosswords(),
+      ),
+    `cw-w5a:${puzzle.id}:${puzzle.kind}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5Crosswords.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5Crosswords.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5Crosswords]);
   const [state, setState] = useState<MiniCrosswordState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateMiniCrosswordState(replayPool[idx] ?? puzzle, savedState);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const deepCwHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCwHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepCwHydratedRef.current = true;
+      const target = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateMiniCrosswordState(target, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = target;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [celebrating, setCelebrating] = useState(false);
   const [celebratePulse, setCelebratePulse] = useState(false);
@@ -199,10 +243,11 @@ export const MiniCrosswordView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () =>
       computeMiniCrosswordProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
 
   const commitState = useCallback(
@@ -213,7 +258,7 @@ export const MiniCrosswordView: React.FC<
       activePuzzleRef.current = targetPuz;
       setState(next);
       const { percent } = computeMiniCrosswordProgress(next, targetPuz);
-      onStateChange(next, percent);
+      onStateChange(stripTransientUndoForSave(next), percent);
 
       // Detect newly completed Across/Down word for joyful celebratory bounce ripple
       if (!targetPuzzleOverride) {
@@ -242,13 +287,7 @@ export const MiniCrosswordView: React.FC<
           setCelebratePulse(true);
           window.setTimeout(() => setCelebratePulse(false), CELEBRATION_TIMING.rippleMs);
           onPlayFoley('success_chime');
-          const isVol1Crossword =
-            puzzle.id.startsWith('p01-mini-crossword') ||
-            puzzle.id.startsWith('p11-classic-crossword');
-          const witLine =
-            puzzle.kind === 'classic-crossword'
-              ? VOL1_LIVING_WORLD_WIT.crosswordToast.classicSolved
-              : VOL1_LIVING_WORLD_WIT.crosswordToast.miniSolved;
+          const witLine = getCrosswordSolvedWit(puzzle.id, puzzle.kind);
           onSolved({
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
@@ -256,7 +295,7 @@ export const MiniCrosswordView: React.FC<
             summaryLine:
               (next.replayIndex ?? 0) > 0
                 ? `${targetPuz.title} — ${targetPuz.authorNote}`
-                : isVol1Crossword
+                : witLine
                   ? witLine
                   : next.hintsUsed === 0
                     ? `Solved cleanly — ${targetPuz.authorNote}`
@@ -568,8 +607,8 @@ export const MiniCrosswordView: React.FC<
                 ? '8px 14px'
                 : '4px 10px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         touchAction: 'manipulation',
@@ -634,8 +673,8 @@ export const MiniCrosswordView: React.FC<
             width: 'fit-content',
             borderWidth: '2px',
             borderStyle: 'solid',
-            borderColor: PRINT_PALETTE.ink,
-            backgroundColor: PRINT_PALETTE.ink,
+            borderColor: PUZZLE_CSS_TOKENS.ink,
+            backgroundColor: PUZZLE_CSS_TOKENS.ink,
             gap: '0px',
             overflow: 'hidden',
           }}
@@ -667,7 +706,7 @@ export const MiniCrosswordView: React.FC<
                       borderRightWidth: hasRightRule ? '1.5px' : '0px',
                       borderBottomWidth: hasBottomRule ? '1.5px' : '0px',
                       borderStyle: 'solid',
-                      borderColor: PRINT_PALETTE.ink,
+                      borderColor: PUZZLE_CSS_TOKENS.ink,
                       backgroundColor: '#253240', // Deep Archival Navy-Charcoal with subtle corner bevel
                       boxShadow:
                         'inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.12), inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.3)',
@@ -687,7 +726,7 @@ export const MiniCrosswordView: React.FC<
                       ? '#F8DF9C'
                       : inWord
                         ? '#DCE9F7'
-                        : PRINT_PALETTE.paper;
+                        : PUZZLE_CSS_TOKENS.paper;
 
               const rippleDelayMs = celebratePulse ? (r + c) * 40 : isWordBouncing ? (r + c) * 24 : 0;
 
@@ -715,7 +754,7 @@ export const MiniCrosswordView: React.FC<
                     borderRightWidth: hasRightRule ? '1.5px' : '0px',
                     borderBottomWidth: hasBottomRule ? '1.5px' : '0px',
                     borderStyle: 'solid',
-                    borderColor: PRINT_PALETTE.ink,
+                    borderColor: PUZZLE_CSS_TOKENS.ink,
                     borderRadius: 0,
                     backgroundColor: bg,
                     boxShadow: isActive
@@ -758,7 +797,7 @@ export const MiniCrosswordView: React.FC<
                         ? PRINT_PALETTE.vermilion
                         : isHint
                           ? PRINT_PALETTE.cobalt
-                          : PRINT_PALETTE.ink,
+                          : PUZZLE_CSS_TOKENS.ink,
                       transform: celebratePulse || isWordBouncing ? 'scale(1.12)' : 'scale(1)',
                       transition: `transform 180ms ease ${rippleDelayMs}ms`,
                       pointerEvents: 'none',
@@ -831,7 +870,7 @@ export const MiniCrosswordView: React.FC<
               gap: '6px',
               borderBottomWidth: '1px',
               borderBottomStyle: 'solid',
-              borderBottomColor: PRINT_PALETTE.paperRule,
+              borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
             }}
           >
             <button
@@ -846,7 +885,7 @@ export const MiniCrosswordView: React.FC<
                 padding: '0 8px',
                 border: 'none',
                 backgroundColor: 'transparent',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '13px',
                 fontWeight: 700,
@@ -954,7 +993,7 @@ export const MiniCrosswordView: React.FC<
                 padding: '0 8px',
                 border: 'none',
                 backgroundColor: 'transparent',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '13px',
                 fontWeight: 700,
@@ -1017,7 +1056,7 @@ export const MiniCrosswordView: React.FC<
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,
@@ -1087,7 +1126,7 @@ export const MiniCrosswordView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,
@@ -1156,8 +1195,8 @@ export const MiniCrosswordView: React.FC<
               padding: '0 6px',
               borderWidth: '1px',
               borderStyle: 'solid',
-              borderColor: PRINT_PALETTE.paperRule,
-              backgroundColor: PRINT_PALETTE.paperWarm,
+              borderColor: PUZZLE_CSS_TOKENS.paperRule,
+              backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
               color: PRINT_PALETTE.cobalt,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '12px',
@@ -1178,9 +1217,9 @@ export const MiniCrosswordView: React.FC<
               padding: '0 6px',
               borderWidth: '1px',
               borderStyle: 'solid',
-              borderColor: PRINT_PALETTE.paperRule,
-              backgroundColor: PRINT_PALETTE.paper,
-              color: PRINT_PALETTE.ink,
+              borderColor: PUZZLE_CSS_TOKENS.paperRule,
+              backgroundColor: PUZZLE_CSS_TOKENS.paper,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '12.5px',
               fontWeight: 700,
@@ -1202,7 +1241,7 @@ export const MiniCrosswordView: React.FC<
             position: 'absolute',
             inset: 0,
             zIndex: 25,
-            backgroundColor: PRINT_PALETTE.paper,
+            backgroundColor: PUZZLE_CSS_TOKENS.paper,
             display: 'flex',
             flexDirection: 'column',
             padding: '6px 10px',
@@ -1247,7 +1286,7 @@ export const MiniCrosswordView: React.FC<
                 borderStyle: 'solid',
                 borderColor: '#C9A045',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '12.5px',
                 fontWeight: 800,
@@ -1280,8 +1319,8 @@ export const MiniCrosswordView: React.FC<
                     fontSize: '12.5px',
                     fontWeight: 800,
                     letterSpacing: '0.08em',
-                    color: PRINT_PALETTE.graphite,
-                    borderBottom: `1.5px solid ${PRINT_PALETTE.ink}`,
+                    color: PUZZLE_CSS_TOKENS.graphite,
+                    borderBottom: `1.5px solid ${PUZZLE_CSS_TOKENS.ink}`,
                     paddingBottom: '2px',
                     marginBottom: '4px',
                   }}
@@ -1313,10 +1352,10 @@ export const MiniCrosswordView: React.FC<
                           borderTopColor: 'transparent',
                           borderLeftColor: 'transparent',
                           borderRightColor: 'transparent',
-                          borderBottomColor: PRINT_PALETTE.paperRule,
+                          borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
                           padding: '4px 6px',
                           backgroundColor: isCurrent ? 'rgba(212, 154, 42, 0.24)' : 'transparent',
-                          color: done ? PRINT_PALETTE.graphite : PRINT_PALETTE.ink,
+                          color: done ? PUZZLE_CSS_TOKENS.graphite : PUZZLE_CSS_TOKENS.ink,
                           textDecoration: done ? 'line-through' : 'none',
                           fontSize: '12.5px',
                           lineHeight: 1.3,
@@ -1352,7 +1391,7 @@ export const MiniCrosswordView: React.FC<
             scrollbarColor: '#C9A045 transparent',
             padding: '10px 8px 4px',
             boxSizing: 'border-box',
-            borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
+            borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
           }}
         >
           {[
@@ -1366,8 +1405,8 @@ export const MiniCrosswordView: React.FC<
                   fontSize: '13px',
                   fontWeight: 700,
                   letterSpacing: '0.08em',
-                  color: PRINT_PALETTE.graphite,
-                  borderBottom: `1.5px solid ${PRINT_PALETTE.ink}`,
+                  color: PUZZLE_CSS_TOKENS.graphite,
+                  borderBottom: `1.5px solid ${PUZZLE_CSS_TOKENS.ink}`,
                   paddingBottom: '4px',
                   marginBottom: '6px',
                 }}
@@ -1395,7 +1434,7 @@ export const MiniCrosswordView: React.FC<
                         backgroundColor: isCurrent
                           ? 'rgba(212, 154, 42, 0.25)'
                           : 'transparent',
-                        color: done ? PRINT_PALETTE.graphite : PRINT_PALETTE.ink,
+                        color: done ? PUZZLE_CSS_TOKENS.graphite : PUZZLE_CSS_TOKENS.ink,
                         textDecoration: done ? 'line-through' : 'none',
                         fontSize: '13px',
                         lineHeight: 1.35,

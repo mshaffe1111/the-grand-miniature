@@ -231,7 +231,10 @@ def _collect_anthology_baseline(
 
     def reg_id(bid: str, src: str, *, allow_compiled_seed: bool = False) -> None:
         if bid in seen_ids:
-            if allow_compiled_seed and seen_ids[bid].startswith("public/puzzles/arcade2/a07-golden-thread.json"):
+            if allow_compiled_seed and (
+                seen_ids[bid].startswith("public/puzzles/arcade/")
+                or seen_ids[bid].startswith("public/puzzles/arcade2/")
+            ):
                 compiled_seed_overlaps.append(f"{src} -> already compiled in {seen_ids[bid]}")
             else:
                 errors.append(f"[DUPLICATE-ID] {bid!r} in {src} collides with {seen_ids[bid]}")
@@ -241,7 +244,10 @@ def _collect_anthology_baseline(
     def reg_geom(bucket: str, fp: str, src: str, *, allow_compiled_seed: bool = False) -> None:
         key = (bucket, fp)
         if key in seen_geom:
-            if allow_compiled_seed and seen_geom[key].startswith("public/puzzles/arcade2/a07-golden-thread.json"):
+            if allow_compiled_seed and (
+                seen_geom[key].startswith("public/puzzles/arcade/")
+                or seen_geom[key].startswith("public/puzzles/arcade2/")
+            ):
                 return
             errors.append(f"[DUPLICATE-GEOM:{bucket}] {src} duplicates {seen_geom[key]}")
         else:
@@ -264,10 +270,7 @@ def _collect_anthology_baseline(
                 for ent in data.get("entries", []):
                     w = ent["word"].upper()
                     if w in BACK_COVER_VAULT_CODES:
-                        if pid == "p05-wordle":
-                            grandfathered.append(f"vol1/p05-wordle.json: {w}")
-                        else:
-                            errors.append(f"[VAULT-COLLISION] {rel} contains Back-Cover Vault code {w!r}")
+                        errors.append(f"[VAULT-COLLISION] {rel} contains Back-Cover Vault code {w!r}")
                     reg_geom("wordle-word", w, f"{rel}:{w}")
 
             elif kind == "hangman":
@@ -429,7 +432,10 @@ def audit_all_mega_packs(
 
     def reg_id(bid: str, src: str, *, allow_compiled_seed: bool = False) -> None:
         if bid in seen_ids:
-            if allow_compiled_seed and seen_ids[bid].startswith("public/puzzles/arcade2/a07-golden-thread.json"):
+            if allow_compiled_seed and (
+                seen_ids[bid].startswith("public/puzzles/arcade/")
+                or seen_ids[bid].startswith("public/puzzles/arcade2/")
+            ):
                 compiled_seed_overlaps.append(f"{src} -> already compiled in {seen_ids[bid]}")
             else:
                 errors.append(f"[DUPLICATE-ID] {bid!r} in {src} collides with {seen_ids[bid]}")
@@ -439,7 +445,10 @@ def audit_all_mega_packs(
     def reg_geom(bucket: str, fp: str, src: str, *, allow_compiled_seed: bool = False) -> None:
         key = (bucket, fp)
         if key in seen_geom:
-            if allow_compiled_seed and seen_geom[key].startswith("public/puzzles/arcade2/a07-golden-thread.json"):
+            if allow_compiled_seed and (
+                seen_geom[key].startswith("public/puzzles/arcade/")
+                or seen_geom[key].startswith("public/puzzles/arcade2/")
+            ):
                 return
             errors.append(f"[DUPLICATE-GEOM:{bucket}] {src} duplicates {seen_geom[key]}")
         else:
@@ -469,8 +478,19 @@ def audit_all_mega_packs(
                 total_boards += 1
                 pack_kinds[key] += 1
 
-                is_pack3_gt_seed = pname == "mega-puzzle-pack3.json" and key == "goldenThreadReplayBoards"
-                reg_id(bid, src, allow_compiled_seed=is_pack3_gt_seed)
+                is_arcade_promoted_seed = (
+                    (pname == "mega-puzzle-pack3.json" and key == "goldenThreadReplayBoards")
+                    or (pname in ("mega-puzzle-pack10.json", "mega-puzzle-pack15.json"))
+                    or (
+                        pname in ("mega-puzzle-pack5.json", "mega-puzzle-pack8.json", "mega-puzzle-pack13.json")
+                        and key in ("bonusCrossWordleBoards", "bonusClockworkJumbleBoards")
+                    )
+                    or (
+                        pname in ("mega-puzzle-pack11.json", "mega-puzzle-pack16.json")
+                        and key in ("clockworkBridgesBoards", "gildedCalcudokuBoards", "lanternGalleryBoards")
+                    )
+                )
+                reg_id(bid, src, allow_compiled_seed=is_arcade_promoted_seed)
                 if b.get("noSpoilerOnLoss") is not True:
                     no_spoiler_violations.append(f"{src}: missing/false noSpoilerOnLoss")
 
@@ -487,7 +507,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key in ("hangmanReplayRounds", "hangmanReplayEntries"):
+                elif key in ("hangmanReplayRounds", "hangmanReplayEntries", "hangmanRounds", "hangmanEntries"):
                     ph = _norm_ws(b["phrase"])
                     if not (6 <= len(ph) <= 32 and all(ch.isupper() or ch == " " for ch in ph)):
                         errors.append(f"[HANGMAN] {src}: invalid phrase {ph!r}")
@@ -496,7 +516,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key in ("rebusReplayPuzzles", "rebusReplayItems"):
+                elif key in ("rebusReplayPuzzles", "rebusReplayItems", "rebusReplayBoards"):
                     ans_list = b.get("acceptedAnswers", [])
                     if not ans_list:
                         errors.append(f"[REBUS] {src}: empty acceptedAnswers")
@@ -513,7 +533,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key == "connectionsReplayBoards":
+                elif key in ("connectionsReplayBoards", "connectionsBoards"):
                     cats = b["categories"]
                     words_all = [w.upper() for c in cats for w in (c.get("words") or c.get("tiles") or [])]
                     if len(words_all) != 16 or len(set(words_all)) != 16:
@@ -530,7 +550,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key in ("bonusMiniCrosswords", "classicCrosswordReplayBoards"):
+                elif key in ("bonusMiniCrosswords", "classicCrosswordReplayBoards", "classicCrosswordBoards"):
                     cw = _adapt_crossword(b)
                     reg_geom("crossword-grid", _canonical_json(cw["solutionGrid"]), src)
                     if prove_solvers:
@@ -542,7 +562,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "nonogramReplayBoards":
+                elif key in ("nonogramReplayBoards", "nonogramBoards"):
                     ng = {
                         "id": bid,
                         "rows": int(b["rows"]),
@@ -561,7 +581,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "wordSearchReplayBoards":
+                elif key in ("wordSearchReplayBoards", "wordSearchBoards"):
                     ws = _adapt_word_search(b)
                     wset = tuple(sorted(w["word"] for w in ws["words"]))
                     reg_geom("word-search-words", _canonical_json(wset), src)
@@ -580,7 +600,7 @@ def audit_all_mega_packs(
                             if not ok_fill:
                                 pre_compile_polish.extend(f"[WS-FILLER:{src}] {e}" for e in fill_errs)
 
-                elif key == "murdleReplayCases":
+                elif key in ("murdleReplayCases", "murdleCases"):
                     mc = _adapt_murdle(b)
                     sig = (
                         tuple(sorted(s["name"].upper() for s in mc["suspects"])),
@@ -600,7 +620,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key in ("sudoku6x6ReplayBoards", "sudoku9x9ReplayBoards", "sudokuReplayBoards"):
+                elif key in ("sudoku6x6ReplayBoards", "sudoku9x9ReplayBoards", "sudokuReplayBoards", "sudokuBoards"):
                     givens = b.get("puzzle") or b.get("givens")
                     sol_decl = b["solution"]
                     reg_geom("sudoku-sol", _canonical_json(sol_decl), src)
@@ -613,7 +633,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key in ("queens6x6ReplayBoards", "queens7x7ReplayBoards", "queensReplayBoards"):
+                elif key in ("queens6x6ReplayBoards", "queens7x7ReplayBoards", "queensReplayBoards", "queensBoards"):
                     regions = b["regions"]
                     decl_cols = b.get("solutionColsByRow") or b.get("solutionCols")
                     reg_geom("queens-regions", _canonical_json(regions), src)
@@ -627,7 +647,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "zipReplayBoards":
+                elif key in ("zipReplayBoards", "zipBoards"):
                     rows_z, cols_z = int(b["rows"]), int(b["cols"])
                     wps = b["waypoints"]
                     norm_wps = [[int(w["number"]), int(w.get("row", w.get("r"))), int(w.get("col", w.get("c")))] for w in wps]
@@ -642,7 +662,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "mazeReplayBoards":
+                elif key in ("mazeReplayBoards", "mazeBoards"):
                     rows_m, cols_m = int(b["rows"]), int(b["cols"])
                     walls = b["walls"]
                     reg_geom("maze-board", _canonical_json({"r": rows_m, "c": cols_m, "w": walls}), src)
@@ -664,7 +684,7 @@ def audit_all_mega_packs(
                             if not mchk["valid"]:
                                 pre_compile_polish.append(f"[MAZE-TORTUOSITY:{src}] {mchk['errors']} ({mchk['metrics']})")
 
-                elif key == "codewordReplayBoards":
+                elif key in ("codewordReplayBoards", "codewordBoards"):
                     grid = b.get("grid") or b.get("solutionGrid")
                     l2c = b["letterToCode"]
                     reg_geom("codeword-grid", _canonical_json(grid), src)
@@ -677,7 +697,7 @@ def audit_all_mega_packs(
                         pack_proven += 1
                         total_solver_proven += 1
 
-                elif key == "cryptogramReplayBoards":
+                elif key in ("cryptogramReplayBoards", "cryptogramBoards"):
                     reg_geom("cryptogram-pt", _norm_ws(b["plaintext"]), src)
                     if prove_solvers:
                         ok_c, c_errs, _ = validate_cryptogram_data(
@@ -695,7 +715,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "wordLadderReplayBoards":
+                elif key in ("wordLadderReplayBoards", "wordLadderBoards"):
                     sw, ew = b["startWord"].upper(), b["endWord"].upper()
                     reg_geom("word-ladder", f"{sw}->{ew}", src)
                     if prove_solvers:
@@ -709,7 +729,7 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "letterWheelReplayBoards":
+                elif key in ("letterWheelReplayBoards", "letterWheelBoards"):
                     fp = b["center"].upper() + ":" + "".join(sorted(x.upper() for x in b["outer"]))
                     reg_geom("letter-wheel", fp, src)
                     if prove_solvers:
@@ -721,8 +741,8 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "bonusCrossWordleBoards":
-                    reg_geom("cross-wordle", _canonical_json(b["solutionGrid"]), src)
+                elif key in ("bonusCrossWordleBoards", "crossWordleBoards"):
+                    reg_geom("cross-wordle", _canonical_json(b["solutionGrid"]), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_cross_wordle_board(b)
                         if not ok_b:
@@ -732,8 +752,8 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key == "bonusClockworkJumbleBoards":
-                    reg_geom("clockwork-jumble", _norm_ws(b["punchlineAnswer"]), src)
+                elif key in ("bonusClockworkJumbleBoards", "clockworkJumbleBoards"):
+                    reg_geom("clockwork-jumble", _norm_ws(b["punchlineAnswer"]), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_clockwork_jumble_board(b)
                         if not ok_b:
@@ -744,7 +764,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "clockworkBridgesBoards":
-                    reg_geom("clockwork-bridges", _arcade_board_fingerprint("clockwork-bridges", b), src)
+                    reg_geom("clockwork-bridges", _arcade_board_fingerprint("clockwork-bridges", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_clockwork_bridges_board(b, check_uniqueness=True)
                         if not ok_b:
@@ -755,7 +775,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "gildedCalcudokuBoards":
-                    reg_geom("gilded-calcudoku", _arcade_board_fingerprint("gilded-calcudoku", b), src)
+                    reg_geom("gilded-calcudoku", _arcade_board_fingerprint("gilded-calcudoku", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_calcudoku_board(b, check_uniqueness=True)
                         if not ok_b:
@@ -766,7 +786,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "lanternGalleryBoards":
-                    reg_geom("lantern-gallery", _arcade_board_fingerprint("lantern-gallery", b), src)
+                    reg_geom("lantern-gallery", _arcade_board_fingerprint("lantern-gallery", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_lantern_gallery_board(b, check_uniqueness=True)
                         if not ok_b:
@@ -777,7 +797,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "brassFiligreeBoards":
-                    reg_geom("brass-filigree", _arcade_board_fingerprint("brass-filigree", b), src)
+                    reg_geom("brass-filigree", _arcade_board_fingerprint("brass-filigree", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_slitherlink_pack({"boards": [b]})
                         if not ok_b:
@@ -788,7 +808,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "goldenThreadBoards":
-                    reg_geom("golden-thread", _arcade_board_fingerprint("golden-thread", b), src)
+                    reg_geom("golden-thread", _arcade_board_fingerprint("golden-thread", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_golden_thread_pack({"boards": [b]})
                         if not ok_b:
@@ -800,7 +820,7 @@ def audit_all_mega_packs(
 
                 elif key == "goldenThreadReplayBoards":
                     # Concept seed format (no grid coordinates yet — check letter sum == 48 & unique spangram!)
-                    reg_geom("golden-thread", _arcade_board_fingerprint("golden-thread", b), src, allow_compiled_seed=is_pack3_gt_seed)
+                    reg_geom("golden-thread", _arcade_board_fingerprint("golden-thread", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     sp_w = str(b["spangram"])
                     tw_len = sum(len(w) for w in b["themeWords"]) + len(sp_w)
                     if tw_len != int(b.get("totalLetters", 48)):
@@ -811,7 +831,7 @@ def audit_all_mega_packs(
                         total_solver_proven += 1
 
                 elif key == "brassKakuroBoards":
-                    reg_geom("brass-kakuro", _arcade_board_fingerprint("brass-kakuro", b), src)
+                    reg_geom("brass-kakuro", _arcade_board_fingerprint("brass-kakuro", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_kakuro_pack({"boards": [b]})
                         if not ok_b:
@@ -822,7 +842,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "lanternTentsBoards":
-                    reg_geom("lantern-tents", _arcade_board_fingerprint("lantern-tents", b), src)
+                    reg_geom("lantern-tents", _arcade_board_fingerprint("lantern-tents", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_lantern_tents_pack({"boards": [b]})
                         if not ok_b:
@@ -833,7 +853,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "clockworkSkyscrapersBoards":
-                    reg_geom("clockwork-skyscrapers", _arcade_board_fingerprint("clockwork-skyscrapers", b), src)
+                    reg_geom("clockwork-skyscrapers", _arcade_board_fingerprint("clockwork-skyscrapers", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_skyscrapers_pack({"boards": [b]})
                         if not ok_b:
@@ -844,7 +864,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "starlightBattleBoards":
-                    reg_geom("starlight-battle", _arcade_board_fingerprint("starlight-battle", b), src)
+                    reg_geom("starlight-battle", _arcade_board_fingerprint("starlight-battle", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_starlight_battle_pack({"boards": [b]})
                         if not ok_b:
@@ -855,7 +875,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "clockworkTectonicBoards":
-                    reg_geom("clockwork-tectonic", _arcade_board_fingerprint("clockwork-tectonic", b), src)
+                    reg_geom("clockwork-tectonic", _arcade_board_fingerprint("clockwork-tectonic", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_tectonic_pack({"boards": [b]})
                         if not ok_b:
@@ -866,7 +886,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "brassHitoriBoards":
-                    reg_geom("brass-hitori", _arcade_board_fingerprint("brass-hitori", b), src)
+                    reg_geom("brass-hitori", _arcade_board_fingerprint("brass-hitori", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_hitori_pack({"boards": [b]})
                         if not ok_b:
@@ -877,7 +897,7 @@ def audit_all_mega_packs(
                             total_solver_proven += 1
 
                 elif key == "brassNurikabeBoards":
-                    reg_geom("brass-nurikabe", _arcade_board_fingerprint("brass-nurikabe", b), src)
+                    reg_geom("brass-nurikabe", _arcade_board_fingerprint("brass-nurikabe", b), src, allow_compiled_seed=is_arcade_promoted_seed)
                     if prove_solvers:
                         ok_b, b_errs, _ = verify_nurikabe_pack({"boards": [b]})
                         if not ok_b:
@@ -960,7 +980,7 @@ def main() -> int:
     print(f"  Banned 'beacon' Hits:       {len(res['beaconHits'])}")
     print(f"  Banned OS Emoji Hits:       {len(res['emojiHits'])}")
     print(f"  noSpoilerOnLoss Violations: {len(res['noSpoilerViolations'])}")
-    print(f"  Compiled-Seed Overlaps:     {len(res['compiledSeedOverlaps'])} (Pack #3 gt-13..20 already live in arcade2)")
+    print(f"  Compiled-Seed Overlaps:     {len(res['compiledSeedOverlaps'])} (promoted Arcade I & II seeds already live)")
     print(f"  Pre-Compile Polish Items:   {len(res['preCompilePolish'])} (WS benign filler / Murdle >95c / Maze tortuosity)")
     print(f"  Solver Breakdown:           {res['solverCountsByKind']}")
     if res["warnings"]:

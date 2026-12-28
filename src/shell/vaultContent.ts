@@ -192,6 +192,9 @@ const PAGE_ID_ALIASES: Record<string, string> = {
   'v2-p10-maze': 'v2-p10-maze-zip',
   'v2-p10b-zip': 'v2-p10-maze-zip',
   'v2-p10-maze-zip': 'v2-p10-maze',
+  // Vol 4 (16-page live manifest <-> margin/vault JSON)
+  'v4-p10-cross-wordle': 'v4-p10a-cross-wordle-dining',
+  'v4-p15-spot-diff': 'v4-p02-spot-diff',
 };
 
 function findEntryInBundle(

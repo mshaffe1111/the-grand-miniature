@@ -21,6 +21,7 @@ import {
 import {
   buildInkComponentMap,
   buildStudioArtistPalette,
+  type BrushStudioSurface,
   type InkComponentMapResult,
   type PaintedCoverageSummary,
 } from './brushEngine';
@@ -132,6 +133,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   stateRef.current = state;
   const viewportRef = useRef<InteractivePaperViewportHandle | null>(null);
   const studioRef = useRef<AdultColoringCanvasHandle | null>(null);
+  /** [P1-MAJOR-VOL04-P03-COLOR-WIPE]: Retained across Free <-> By # toggles so hand-painted pixels & Undo never wipe! */
+  const freeStudioSurfaceRef = useRef<BrushStudioSurface | null>(null);
   const displayCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const solvedFiredRef = useRef(externalSolved);
   const startedAtRef = useRef(Date.now());
@@ -170,6 +173,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
       clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
     }
     const next = hydrateColoringState(puzzle, savedState);
+    freeStudioSurfaceRef.current = null;
     setState(next);
     stateRef.current = next;
     setLiveFreeCoveragePercent(next.freeCoveragePercent ?? 0);
@@ -214,6 +218,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
       viewportRef.current?.resetZoom();
       studioRef.current?.resetZoom();
       studioRef.current?.clearPaint();
+      freeStudioSurfaceRef.current?.clear();
+      freeStudioSurfaceRef.current = null;
       clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
       const fresh = resetColoring(puzzle, stateRef.current.mode);
       stateRef.current = fresh;
@@ -318,6 +324,11 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   );
 
   const isSolvedNow = externalSolved || isColoringSolved(state, puzzle);
+  // [P1-MAJOR-VOL04-P03-COLOR-WIPE]: Framing Free Color sets externalSolved=true, but By # should ONLY
+  // hide numbered panes or announce "MASTERPIECE · 100%" when ALL By-Number regions are actually filled!
+  const isByNumberComplete =
+    puzzle.regions.length > 0 &&
+    puzzle.regions.every((r) => state.filledRegions[r.id] === r.targetColorIndex);
 
   // Master high-DPI Display Canvas render function
   const renderDisplayCanvas = useCallback(() => {
@@ -342,7 +353,9 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     if (!ctx) return;
 
     const curState = stateRef.current;
-    const solvedNow = externalSolved || isColoringSolved(curState, puzzle);
+    const solvedNow =
+      puzzle.regions.length > 0 &&
+      puzzle.regions.every((r) => curState.filledRegions[r.id] === r.targetColorIndex);
 
     ctx.save();
     ctx.scale(targetW / w, targetH / h);
@@ -515,7 +528,15 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     ctx.restore();
   }, [externalSolved, pulseRegion, puzzle, wrongFlashRegionId]);
 
-  // Load lossless 24-bit RGB regionMapUrl + crisp RGBA inkOverlayUrl
+  const rebuildFillCanvasRef = useRef(rebuildFillCanvas);
+  rebuildFillCanvasRef.current = rebuildFillCanvas;
+  const rebuildHatchCanvasRef = useRef(rebuildHatchCanvas);
+  rebuildHatchCanvasRef.current = rebuildHatchCanvas;
+  const renderDisplayCanvasRef = useRef(renderDisplayCanvas);
+  renderDisplayCanvasRef.current = renderDisplayCanvas;
+
+  // Load lossless 24-bit RGB regionMapUrl + crisp RGBA inkOverlayUrl ONLY when plate asset URLs change
+  // ([P1-MAJOR-VOL04-P03-COLOR-WIPE]: Never tear down assetsReady when Frame Artwork flips externalSolved!)
   useEffect(() => {
     let cancelled = false;
     setAssetsReady(false);
@@ -596,10 +617,10 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         hatchC.height = h;
         hatchCanvasRef.current = hatchC;
 
-        rebuildFillCanvas(stateRef.current.filledRegions);
-        rebuildHatchCanvas(stateRef.current);
+        rebuildFillCanvasRef.current(stateRef.current.filledRegions);
+        rebuildHatchCanvasRef.current(stateRef.current);
         setAssetsReady(true);
-        renderDisplayCanvas();
+        renderDisplayCanvasRef.current();
       })
       .catch(() => {
         if (!cancelled) setAssetsError(true);
@@ -608,7 +629,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [puzzle.height, puzzle.inkOverlayUrl, puzzle.regionMapUrl, puzzle.width, rebuildFillCanvas, rebuildHatchCanvas, renderDisplayCanvas]);
+  }, [puzzle.height, puzzle.inkOverlayUrl, puzzle.regionMapUrl, puzzle.width]);
 
   // Re-composite whenever state or pulse changes
   useEffect(() => {
@@ -675,14 +696,14 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     onCapabilitiesChange({
       canUndo: isFree ? studioUndoRedo.canUndo : state.undoStack.length > 0,
       canRedo: isFree ? studioUndoRedo.canRedo : state.redoStack.length > 0,
-      canHint: !isFree && !isSolvedNow,
+      canHint: !isFree && !isByNumberComplete,
       isZoomed: false,
       hasAlternateMode: Boolean(alternateModeLabel),
       alternateModeLabel,
     });
   }, [
     alternateModeLabel,
-    isSolvedNow,
+    isByNumberComplete,
     onCapabilitiesChange,
     shellSyncTick,
     state.mode,
@@ -703,7 +724,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         text: 'Shade freely — ink stays crisp.',
         counter: `${liveFreeCoveragePercent}%`,
       });
-    } else if (isSolvedNow) {
+    } else if (isByNumberComplete) {
       onContextStripChange({
         label: 'MASTERPIECE',
         text: `${puzzle.title} — finished in color!`,
@@ -716,7 +737,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         counter: `${percent}%`,
       });
     }
-  }, [isSolvedNow, liveFreeCoveragePercent, onContextStripChange, puzzle, shellSyncTick, state]);
+  }, [isByNumberComplete, liveFreeCoveragePercent, onContextStripChange, puzzle, shellSyncTick, state]);
 
   const commitState = useCallback(
     (next: ColoringState) => {
@@ -811,6 +832,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         // P0-PASS4: When embedded inside 2-stage Dot-to-Dot, Clear Page resets BOTH Coloring AND Dots back to Dot 1!
         setResetMenuOpen(false);
         studioRef.current?.clearPaint();
+        freeStudioSurfaceRef.current?.clear();
+        freeStudioSurfaceRef.current = null;
         clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
         if (onFullPageReset) {
           onFullPageReset();
@@ -1051,6 +1074,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     viewportRef.current?.resetZoom();
     studioRef.current?.resetZoom();
     studioRef.current?.clearPaint();
+    freeStudioSurfaceRef.current?.clear();
+    freeStudioSurfaceRef.current = null;
     clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
     const fresh = resetColoring(puzzle, stateRef.current.mode);
     stateRef.current = fresh;
@@ -1142,6 +1167,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         inkImg={inkImgRef.current}
         assetsReady={assetsReady}
         assetsError={assetsError}
+        sharedSurfaceRef={freeStudioSurfaceRef}
         initialPaintDataUrl={state.freePaintDataUrl}
         plateSignature={plateSignature}
         isFramed={Boolean(state.freeFramed)}

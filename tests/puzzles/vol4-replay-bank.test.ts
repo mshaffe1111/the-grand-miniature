@@ -142,7 +142,14 @@ describe('Sprint 4 Vol. 4 Replay Bank Adapter (vol4ReplayBank.ts)', () => {
     };
     const rebusPool = getVol4RebusReplayPool(v4Rebus);
     expect(rebusPool).toHaveLength(2);
-    expect(rebusPool[1].items).toHaveLength(6);
+    // [P1][V4-REBUS-BONUS-3-DUPES]: Deduplicates against primary items (rebuses[0]) and Vol. 3 I UNDERSTAND
+    expect(rebusPool[1].items).toHaveLength(4);
+    expect(rebusPool[1].items.some((item) => item.id === rebuses[0].id)).toBe(false);
+    expect(
+      rebusPool[1].items.some((item) =>
+        item.acceptedAnswers.some((a) => a.toUpperCase().replace(/[^A-Z]/g, '') === 'IUNDERSTAND'),
+      ),
+    ).toBe(false);
 
     const hangmanEntries = getVol4BonusHangmanEntries();
     expect(hangmanEntries).toHaveLength(12);

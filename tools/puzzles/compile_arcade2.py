@@ -193,6 +193,29 @@ MEGA_PACK_KEY_BY_KIND: dict[str, str] = {
     "brass-nurikabe": "brassNurikabeBoards",
 }
 
+LIVE_BASELINE_REV = "1bee2c7"
+
+
+def _assert_prefix_preserved(rel_path: str, boards: list[dict[str, Any]]) -> int:
+    """[P1-MAJOR-SPRINT5-SAVE-REINDEX-BLEED] Hard guard: live Sprint 4 board IDs at indices 0..N-1 MUST NEVER move."""
+    probe = subprocess.run(
+        ["git", "show", f"{LIVE_BASELINE_REV}:{rel_path}"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if probe.returncode != 0:
+        return 0
+    old_boards = json.loads(probe.stdout).get("boards", [])
+    old_ids = [str(b["id"]) for b in old_boards]
+    cur_ids = [str(b["id"]) for b in boards[: len(old_ids)]]
+    assert cur_ids == old_ids, (
+        f"SAVE-REINDEX BLEED in {rel_path}! First {len(old_ids)} board IDs MUST match {LIVE_BASELINE_REV} verbatim!\n"
+        f"  expected: {old_ids}\n"
+        f"  actual:   {cur_ids}"
+    )
+    return len(old_ids)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compile & certify Grand Brass Arcade Vol. 2 (a06..a14)")
@@ -247,6 +270,9 @@ def main() -> int:
             global_ids.add(bid)
             b["kind"] = kind
 
+        fname = f"{pid}.json"
+        locked_prefix = _assert_prefix_preserved(f"public/puzzles/arcade2/{fname}", boards)
+
         # Top-level pack id matches manifest puzzleId 1-to-1; inner boards[i].id stays intact!
         pack = dict(boards[0])
         pack["id"] = pid
@@ -259,12 +285,11 @@ def main() -> int:
         ok, errs, st = verify_fn(pack)
         assert ok, f"Solver verification failed on {pid}: {errs}"
 
-        fname = f"{pid}.json"
         if not args.check:
             (out_dir / fname).write_text(json.dumps(pack, indent=2) + "\n", encoding="utf-8")
         total_boards += len(boards)
         tag = "[DRY-RUN PASS]" if args.check else "[PASS]"
-        print(f"{tag} public/puzzles/arcade2/{fname}: {len(boards)}/{len(boards)} proven boards ({st})")
+        print(f"{tag} public/puzzles/arcade2/{fname}: {len(boards)}/{len(boards)} proven boards (prefixLocked={locked_prefix}, {st})")
 
         manifest_pages.append(
             {

@@ -145,6 +145,49 @@ export const SPRINT4_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
   },
 ];
 
+export const SPRINT5_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
+  {
+    id: 'award-33-express-conductor',
+    order: 33,
+    title: 'Midnight Express Conductor',
+    criteria: 'Solve 6 or more pages in Issue No. 04: The Midnight Express Dining Car.',
+    ribbonQuip: 'Six dining-car stations stamped—full steam through the pass!',
+    motif: 'conductor-cap',
+    accentHex: '#1D4E89',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-34-dining-car-vault',
+    order: 34,
+    title: 'Dining Car Vault Cracker',
+    criteria: "Collect all five express brass seals and unseal Vol. 04's Back-Cover Vault.",
+    ribbonQuip: 'Brass brake clasp sprung—your golden express ticket shines!',
+    motif: 'express-ticket',
+    accentHex: '#8F5E1E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-35-art-deco-plate-artist',
+    order: 35,
+    title: 'Art Deco Plate Artist',
+    criteria: 'Complete or frame the Midnight Express Locomotive Studio plate (Vol. 04 p.03).',
+    ribbonQuip: 'Art-Deco Alpine locomotive plate glazed crisp for the parlor car.',
+    motif: 'art-deco-arch',
+    accentHex: '#1B6B6E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-36-express-hawkeye',
+    order: 36,
+    title: 'Express Hawkeye',
+    criteria: "Spot every dining-car swap on Vol. 04's mirrored brass plates.",
+    ribbonQuip: 'Every silver cloche and goblet swap caught across both views.',
+    motif: 'dining-cloche',
+    accentHex: '#C23B2B',
+    textOnAccentHex: '#F7F3E9',
+  },
+];
+
 const SPRINT4_ARCADE2_KINDS = new Set<string>([
   'brass-filigree',
   'golden-thread',
@@ -165,9 +208,11 @@ export const KEEPSAKE_AWARDS_CATALOG: KeepsakeAwardsCatalog =
 
 export const EXPANDED_COLLECTOR_AWARDS_CATALOG: KeepsakeAwardsCatalog = {
   ...BASE_EXPANDED_CATALOG,
-  stamps: [...BASE_EXPANDED_CATALOG.stamps, ...SPRINT4_COLLECTOR_STAMPS].sort(
-    (a, b) => a.order - b.order,
-  ),
+  stamps: [
+    ...BASE_EXPANDED_CATALOG.stamps,
+    ...SPRINT4_COLLECTOR_STAMPS,
+    ...SPRINT5_COLLECTOR_STAMPS,
+  ].sort((a, b) => a.order - b.order),
 };
 
 export const ALL_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
@@ -285,11 +330,20 @@ function countMaxSolvesInWindow(timestampsMs: number[], windowMs: number): numbe
   return best;
 }
 
-function getLegibleParchmentInk(accentHex: string): string {
-  // Light gold & warm amber accents look luminous on medallions but need dark brass ink on light cotton-rag paper
-  const upper = accentHex.toUpperCase();
-  if (upper === '#F0B841' || upper === '#E8833A' || upper === '#D49A2A') {
+export function getLegibleParchmentInk(accentHex: string): string {
+  // Luminous gold/amber & bright copper accents look rich on medallions & 3px stripes,
+  // but must step to WCAG-AA (>= 4.5:1) ink when rendered as foreground text on cotton-rag paper (#F7F3E9)!
+  const upper = accentHex.trim().toUpperCase();
+  if (
+    upper === '#F0B841' ||
+    upper === '#E8833A' ||
+    upper === '#D49A2A' ||
+    upper === '#B87A1F'
+  ) {
     return '#735318';
+  }
+  if (upper === '#B85A1A') {
+    return '#9C4510';
   }
   return accentHex;
 }
@@ -534,7 +588,7 @@ const DEFAULT_ISSUE_PAGE_COUNTS: Record<string, number> = {
   vol1: 13,
   vol2: 13,
   vol3: 12,
-  vol4: 12,
+  vol4: 16,
   vol5: 12,
   vol6: 12,
   vol7: 12,
@@ -741,6 +795,33 @@ export function evaluateExpandedCollectorAwards(
   const v3JazzMaestraEnv = findVol3Env('v3-p08');
   const v3JazzMaestraCleared = Boolean(v3JazzMaestraEnv && isPageStamped(v3JazzMaestraEnv));
 
+  // Vol. 4 Midnight Express Dining Car milestones (award-33..36)
+  const vol4Puzzles = puzzleMapByVolume.get('vol4') ?? {};
+  const vol4Total = getTotalForVolume('vol4');
+  const vol4Solved = countSolvedPagesForVolume({
+    volumeId: 'vol4',
+    puzzles: vol4Puzzles,
+    manifest: getManifestForVolume('vol4'),
+    fallbackPageCount: vol4Total,
+  });
+  const vol4VaultCracked = Boolean(saveByVolume.get('vol4')?.vaultCracked);
+  const vol4StudioEnv = Object.values(vol4Puzzles).find(
+    (e) =>
+      e.kind === 'dot-to-dot' ||
+      e.kind === 'coloring' ||
+      e.puzzleId.includes('locomotive') ||
+      e.puzzleId.includes('coloring'),
+  );
+  const v4PlatePainted = Boolean(
+    vol4StudioEnv &&
+      (isPageStamped(vol4StudioEnv) ||
+        hasCustomArtworkDataUrl(vol4StudioEnv.puzzleId, vol4StudioEnv.data)),
+  );
+  const vol4SpotDiffEnv = Object.values(vol4Puzzles).find(
+    (e) => e.kind === 'spot-the-difference' || e.puzzleId.includes('spot-diff'),
+  );
+  const v4SpotDiffCleared = Boolean(vol4SpotDiffEnv && isPageStamped(vol4SpotDiffEnv));
+
   // Curated Mini-Book playlist completion (award-22)
   let completedPlaylists = 0;
   const entryPool = allVolumeEntries ?? [];
@@ -889,6 +970,26 @@ export function evaluateExpandedCollectorAwards(
         progressTarget = 15;
         progressCurrent = Math.min(15, distinctSolvedKinds.size);
         unlocked = distinctSolvedKinds.size >= 15;
+        break;
+      case 'award-33-express-conductor':
+        progressTarget = 6;
+        progressCurrent = Math.min(6, vol4Solved);
+        unlocked = vol4Solved >= 6;
+        break;
+      case 'award-34-dining-car-vault':
+        progressTarget = 1;
+        progressCurrent = vol4VaultCracked ? 1 : 0;
+        unlocked = vol4VaultCracked;
+        break;
+      case 'award-35-art-deco-plate-artist':
+        progressTarget = 1;
+        progressCurrent = v4PlatePainted ? 1 : 0;
+        unlocked = v4PlatePainted;
+        break;
+      case 'award-36-express-hawkeye':
+        progressTarget = 1;
+        progressCurrent = v4SpotDiffCleared ? 1 : 0;
+        unlocked = v4SpotDiffCleared;
         break;
       default:
         break;

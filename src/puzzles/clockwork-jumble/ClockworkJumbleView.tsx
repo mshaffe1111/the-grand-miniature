@@ -1,10 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
 } from '../../contracts';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   appendJumbleChar,
   applyJumbleHint,
@@ -43,11 +51,36 @@ export const ClockworkJumbleView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getClockworkJumbleSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getClockworkJumbleSeedPool(puzzle), [puzzle]);
+  const { extras: wave5Jumbles, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5bModule()?.getWave5ClockworkJumbles() ?? null,
+    () => loadWave5bModule().then((m) => m.getWave5ClockworkJumbles()),
+    `cj-w5b:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (wave5Jumbles.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...wave5Jumbles.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, wave5Jumbles]);
   const [state, setState] = useState<ClockworkJumbleState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateJumbleState(seedPool[idx] ?? puzzle, savedState, idx);
   });
+  const deepCjHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCjHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
+      deepCjHydratedRef.current = true;
+      const targetBoard = seedPool[savedIdx] ?? puzzle;
+      const next = hydrateJumbleState(targetBoard, savedState, savedIdx);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = targetBoard;
+      solvedFiredRef.current = next.solved;
+    }
+  }, [baseSeedPool.length, lazyLoading, puzzle, savedState, seedPool]);
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
@@ -59,9 +92,10 @@ export const ClockworkJumbleView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () => computeJumbleProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
 
   const [shakingTarget, setShakingTarget] = useState<'punchline' | number | null>(null);
@@ -95,7 +129,7 @@ export const ClockworkJumbleView: React.FC<
 
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateJumbleState(targetBoard, savedState, idx);
     setState(next);
@@ -156,7 +190,10 @@ export const ClockworkJumbleView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeJumbleProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeJumbleProgressPercent(next, targetBoard),
+      );
 
       if (next.solved) {
         setNoticeText('');
@@ -202,7 +239,12 @@ export const ClockworkJumbleView: React.FC<
       if (outcome.kind === 'word-solved') {
         onPlayFoley('reveal_pop', { pitchRate: 1.04 + nextState.solvedWordIndices.length * 0.06 });
         if (outcome.allWordsSolved) {
-          showNotice(CLOCKWORK_JUMBLE_WIT.halfwayQuip, 2400);
+          showNotice(
+            puzzle.id.startsWith('v4-') || activePuzzleRef.current.id.startsWith('v4-')
+              ? 'Four courses plated—now unscramble the circled letters for the punchline!'
+              : CLOCKWORK_JUMBLE_WIT.halfwayQuip,
+            2400,
+          );
         }
         persistState(nextState);
         return;
@@ -223,7 +265,12 @@ export const ClockworkJumbleView: React.FC<
         onPlayFoley('error_thud');
         setShakingTarget('punchline');
         schedule(() => setShakingTarget(null), 360);
-        showNotice(CLOCKWORK_JUMBLE_WIT.wrongPunchQuip, 2400);
+        showNotice(
+          puzzle.id.startsWith('v4-') || activePuzzleRef.current.id.startsWith('v4-')
+            ? 'Not quite that dining-car pun—shuffle the circled letters and try again.'
+            : CLOCKWORK_JUMBLE_WIT.wrongPunchQuip,
+          2400,
+        );
         persistState(nextState);
         return;
       }
@@ -259,6 +306,7 @@ export const ClockworkJumbleView: React.FC<
 
   useEffect(() => {
     const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const isVol4Jumble = puzzle.id.startsWith('v4-') || activePuzzle.id.startsWith('v4-');
     if (isSolvedNow) {
       onContextStripChange({
         label: `JUMBLE${boardTag}`,
@@ -274,22 +322,28 @@ export const ClockworkJumbleView: React.FC<
     } else if (allWordsSolved) {
       onContextStripChange({
         label: `FINAL PUN${boardTag}`,
-        text: 'Unscramble the circled brass gears for the punchline!',
+        text: isVol4Jumble
+          ? 'Unscramble the circled dining-car letters for the punchline!'
+          : 'Unscramble the circled brass gears for the punchline!',
         counter: '4/4 WORDS',
       });
     } else {
       onContextStripChange({
         label: `JUMBLE${boardTag}`,
-        text: 'Unscramble 4 words to drop circled gears into the pun.',
+        text: isVol4Jumble
+          ? 'Unscramble 4 dining-car words to unlock the punchline.'
+          : 'Unscramble 4 words to drop circled gears into the pun.',
         counter: `${state.solvedWordIndices.length}/4 WORDS`,
       });
     }
   }, [
+    activePuzzle.id,
     activePuzzle.revealToast,
     allWordsSolved,
     isLostNow,
     isSolvedNow,
     onContextStripChange,
+    puzzle.id,
     replayIndex,
     seedPool.length,
     state.solvedWordIndices.length,
@@ -514,8 +568,8 @@ export const ClockworkJumbleView: React.FC<
         paddingLeft: isTight ? '5px' : '8px',
         paddingRight: isTight ? '5px' : '8px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflowY: 'auto',
@@ -662,7 +716,7 @@ export const ClockworkJumbleView: React.FC<
                           borderColor: consumed ? '#D4CBB8' : '#9B7426',
                           borderRadius: '3px',
                           backgroundColor: consumed ? '#EFE9DA' : '#F3E4BE',
-                          color: consumed ? '#9A9182' : PRINT_PALETTE.ink,
+                          color: consumed ? '#9A9182' : PUZZLE_CSS_TOKENS.ink,
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                           fontSize: isTight ? '14px' : '16px',
                           fontWeight: 800,
@@ -723,7 +777,7 @@ export const ClockworkJumbleView: React.FC<
                               ? '#FBF0CC'
                               : isCircled
                                 ? '#FBF4E2'
-                                : PRINT_PALETTE.paper,
+                                : PUZZLE_CSS_TOKENS.paper,
                           boxShadow: isHintLocked ? 'inset 0 0 0 1px #EAD07E' : 'none',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -735,7 +789,7 @@ export const ClockworkJumbleView: React.FC<
                             ? PRINT_PALETTE.pressGreen
                             : isHintLocked
                               ? '#5A3E10'
-                              : PRINT_PALETTE.ink,
+                              : PUZZLE_CSS_TOKENS.ink,
                         }}
                       >
                         {ch}
@@ -758,7 +812,7 @@ export const ClockworkJumbleView: React.FC<
           maxWidth: '420px',
           padding: isTight ? '3px 6px' : isLandscape ? '6px 8px' : '8px 10px',
           boxSizing: 'border-box',
-          backgroundColor: PRINT_PALETTE.paperWarm,
+          backgroundColor: PUZZLE_CSS_TOKENS.paperWarm,
           borderWidth: '1.5px',
           borderStyle: 'solid',
           borderColor: state.focus.kind === 'punchline' && !isSolvedNow ? PRINT_PALETTE.cobalt : '#C9A045',
@@ -776,7 +830,7 @@ export const ClockworkJumbleView: React.FC<
             fontSize: isTight ? '12px' : '13px',
             fontStyle: 'italic',
             fontWeight: 600,
-            color: PRINT_PALETTE.ink,
+            color: PUZZLE_CSS_TOKENS.ink,
             textAlign: 'center',
             lineHeight: isTight ? 1.18 : 1.28,
           }}
@@ -864,7 +918,7 @@ export const ClockworkJumbleView: React.FC<
                             ? PRINT_PALETTE.pressGreen
                             : isHintLocked
                               ? '#5A3E10'
-                              : PRINT_PALETTE.ink,
+                              : PUZZLE_CSS_TOKENS.ink,
                         }}
                       >
                         {ch}
@@ -1013,7 +1067,7 @@ export const ClockworkJumbleView: React.FC<
                   borderLeftColor: 'transparent',
                   borderRightColor: 'transparent',
                   backgroundColor: '#EFE4CE',
-                  color: PRINT_PALETTE.ink,
+                  color: PUZZLE_CSS_TOKENS.ink,
                   fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                   fontSize: '13px',
                   fontWeight: 700,

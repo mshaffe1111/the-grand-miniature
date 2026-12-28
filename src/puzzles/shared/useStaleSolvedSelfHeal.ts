@@ -13,6 +13,8 @@ export interface StaleSolvedSelfHealParams<TState> {
   getProgressPercent: () => number;
   /** BookShell's `onStateChange` callback */
   onStateChange: (nextState: TState, progressPercent: number) => void;
+  /** Pause self-heal while an async lazy replay chunk is hydrating a deep saved replayIndex */
+  paused?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export function useStaleSolvedSelfHeal<TState>(params: StaleSolvedSelfHealParams
   onStateChangeRef.current = params.onStateChange;
 
   useEffect(() => {
+    if (params.paused) return;
     if (!params.externalSolved || params.isSolvedNow) {
       firedKeyRef.current = null;
       return;
@@ -48,5 +51,5 @@ export function useStaleSolvedSelfHeal<TState>(params: StaleSolvedSelfHealParams
     const rawPct = Math.round(getProgressRef.current());
     const safePct = Math.max(0, Math.min(99, Number.isFinite(rawPct) ? rawPct : 0));
     onStateChangeRef.current(getEnvelopeRef.current(), safePct);
-  }, [params.externalSolved, params.healKey, params.isSolvedNow]);
+  }, [params.externalSolved, params.healKey, params.isSolvedNow, params.paused]);
 }

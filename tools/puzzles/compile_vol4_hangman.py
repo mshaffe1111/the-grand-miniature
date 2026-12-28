@@ -82,16 +82,29 @@ def compile_vol4_hangman(
     sheet.save(sheet_path, format="PNG", optimize=True)
 
     replay = json.loads(replay_path.read_text(encoding="utf-8"))
-    entries = [
-        {
-            "id": r["id"],
-            "phrase": r["phrase"],
-            "category": r["category"],
-            "hint": r["hint"],
-            "flavorNote": r["flavorNote"],
-        }
-        for r in replay["hangmanReplayRounds"]
-    ]
+    entries = []
+    for r in replay["hangmanReplayRounds"]:
+        # [P1][V4-BACK-TO-BACK-CUT-CORNERS] Swap duplicate Rebus phrase cleanly to a fresh dining-car pun!
+        if r["phrase"].strip().upper() == "CUT CORNERS":
+            entries.append(
+                {
+                    "id": "v4-hm06-first-class-fare",
+                    "phrase": "FIRST CLASS FARE",
+                    "category": "Dining Car",
+                    "hint": "Top-tier culinary standard—and a deluxe midnight railway ticket.",
+                    "flavorNote": "Both the gourmet menu beneath our silver cloches and a velvet sleeper berth!",
+                }
+            )
+        else:
+            entries.append(
+                {
+                    "id": r["id"],
+                    "phrase": r["phrase"],
+                    "category": r["category"],
+                    "hint": r["hint"],
+                    "flavorNote": r["flavorNote"],
+                }
+            )
     assert len(entries) >= 3, "Expected >= 3 Express Hangman entries"
 
     payload = {

@@ -8,6 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import { resolveAssetUrl } from '../contracts/puzzle';
 import { getIssueRomanNumeral, isArcadeVolume } from './issueShelfCopy';
+import { getLegibleParchmentInk } from './keepsakeAwards';
 import type { LibraryVolumeRef } from './libraryCatalog';
 import { countSolvedPagesForVolume } from './storage';
 import { UpdateCheckControl } from './UpdateCheckControl';
@@ -154,7 +155,10 @@ export const CoverView: React.FC<CoverViewProps> = ({
                     data-active={isActive ? 'true' : 'false'}
                     style={
                       vol.accentHex
-                        ? ({ '--vol-accent': vol.accentHex } as React.CSSProperties)
+                        ? ({
+                            '--vol-accent': vol.accentHex,
+                            '--vol-ink': getLegibleParchmentInk(vol.accentHex),
+                          } as React.CSSProperties)
                         : undefined
                     }
                     aria-current={isActive ? 'true' : undefined}

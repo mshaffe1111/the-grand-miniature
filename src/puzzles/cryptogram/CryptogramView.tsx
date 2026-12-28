@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
@@ -8,6 +9,13 @@ import {
 } from '../../contracts';
 import { getCryptogramSolvedLine, getCryptogramWitLine } from '../shared/livingWorldWit';
 import { getVol2CryptogramData } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedWave5bModule,
+  isCampaignPuzzleId,
+  loadWave5bModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   advanceCryptogramEntry,
   applyCryptogramHint,
@@ -40,10 +48,38 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
   onSolved,
   registerHandle,
 }) => {
-  const puzzle = useMemo(() => getVol2CryptogramData(rawPuzzle), [rawPuzzle]);
+  const basePuzzle = useMemo(() => getVol2CryptogramData(rawPuzzle), [rawPuzzle]);
+  const { extras: wave5CryptoEntries, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(rawPuzzle.id),
+    () => getCachedWave5bModule()?.getWave5CryptogramEntries() ?? null,
+    () => loadWave5bModule().then((m) => m.getWave5CryptogramEntries()),
+    `crypto-w5b:${rawPuzzle.id}`,
+  );
+  const puzzle = useMemo(() => {
+    if (wave5CryptoEntries.length === 0) return basePuzzle;
+    const seen = new Set(basePuzzle.entries.map((e) => e.id));
+    const extras = wave5CryptoEntries.filter((e) => !seen.has(e.id));
+    if (extras.length === 0) return basePuzzle;
+    return {
+      ...basePuzzle,
+      entries: [...basePuzzle.entries, ...extras],
+    };
+  }, [basePuzzle, wave5CryptoEntries]);
   const [state, setState] = useState<CryptogramState>(() =>
     hydrateCryptogramState(puzzle, savedState),
   );
+  const deepCryptoHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepCryptoHydratedRef.current) return;
+    const savedIdx = savedState?.entryIndex ?? 0;
+    if (savedIdx >= basePuzzle.entries.length && savedIdx < puzzle.entries.length) {
+      deepCryptoHydratedRef.current = true;
+      const next = hydrateCryptogramState(puzzle, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isCryptogramEntrySolved(next, puzzle);
+    }
+  }, [basePuzzle.entries.length, lazyLoading, puzzle, savedState]);
   const [witToast, setWitToast] = useState<string>('');
 
   const stateRef = useRef(state);
@@ -76,6 +112,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     prevSavedStateRef.current = savedState;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      computeCryptogramProgressPercent(stateRef.current, puzzle) > 0 ||
       isCryptogramEntrySolved(stateRef.current, puzzle) ||
       solvedFiredRef.current;
     if (prevSaved != null && savedState == null && hasProgress) {
@@ -99,9 +136,10 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     externalSolved,
     isSolvedNow: isEntrySolved,
     healKey: `${puzzle.id}:${state.entryIndex}`,
-    getEnvelope: () => stateRef.current,
+    getEnvelope: () => stripTransientUndoForSave(stateRef.current),
     getProgressPercent: () => computeCryptogramProgressPercent(stateRef.current, puzzle),
     onStateChange,
+    paused: lazyLoading && (savedState?.entryIndex ?? 0) >= basePuzzle.entries.length,
   });
   const dupes = useMemo(() => findDuplicatePlainMappings(state.mappings), [state.mappings]);
   const keyStates = useMemo(() => computeCryptogramKeyboardStates(state), [state]);
@@ -111,7 +149,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
       stateRef.current = next;
       setState(next);
       const pct = computeCryptogramProgressPercent(next, puzzle);
-      onStateChange(next, pct);
+      onStateChange(stripTransientUndoForSave(next), pct);
 
       if (isCryptogramEntrySolved(next, puzzle)) {
         if (!solvedFiredRef.current) {
@@ -352,8 +390,8 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
         paddingLeft: isLandscape || isTight ? '6px' : '8px',
         paddingRight: isLandscape || isTight ? '6px' : '8px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflowY: 'auto',
@@ -427,7 +465,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                       fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                       fontSize: '20px',
                       fontWeight: 700,
-                      color: PRINT_PALETTE.ink,
+                      color: PUZZLE_CSS_TOKENS.ink,
                       paddingBottom: '16px',
                     }}
                   >
@@ -474,7 +512,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                           ? '#F8DF9C'
                           : isLocked
                             ? '#E4EDF5'
-                            : PRINT_PALETTE.paper,
+                            : PUZZLE_CSS_TOKENS.paper,
                     display: 'inline-flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -493,7 +531,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                           ? PRINT_PALETTE.pressGreen
                           : isLocked
                             ? PRINT_PALETTE.cobalt
-                            : PRINT_PALETTE.ink,
+                            : PUZZLE_CSS_TOKENS.ink,
                     }}
                   >
                     {mapped || '\u00A0'}
@@ -502,7 +540,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                     style={{
                       width: '80%',
                       height: '1.5px',
-                      backgroundColor: isActive ? PRINT_PALETTE.cobalt : PRINT_PALETTE.ink,
+                      backgroundColor: isActive ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.ink,
                     }}
                   />
                   <span
@@ -510,7 +548,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                       fontSize: '12px',
                       fontWeight: 700,
                       lineHeight: 1.1,
-                      color: PRINT_PALETTE.graphite,
+                      color: PUZZLE_CSS_TOKENS.graphite,
                     }}
                   >
                     {ch}
@@ -583,7 +621,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
           style={{
             fontSize: '12px',
             fontStyle: 'italic',
-            color: PRINT_PALETTE.graphite,
+            color: PUZZLE_CSS_TOKENS.graphite,
             textAlign: 'center',
             maxWidth: '360px',
           }}

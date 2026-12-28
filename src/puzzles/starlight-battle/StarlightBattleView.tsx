@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -163,10 +165,7 @@ export const StarlightBattleView: React.FC<
 }) => {
   const seedPool = useMemo(() => getStarlightBattleSeedPool(puzzle), [puzzle]);
   const [state, setState] = useState<StarlightBattleState>(() => {
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateStarlightState(seedPool[idx] ?? puzzle, savedState, idx);
   });
 
@@ -199,7 +198,7 @@ export const StarlightBattleView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () =>
       computeStarlightProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
@@ -283,10 +282,7 @@ export const StarlightBattleView: React.FC<
   // Re-hydrate on puzzle.id change
   useEffect(() => {
     clearTimers();
-    const idx = Math.min(
-      Math.max(0, savedState?.replayIndex ?? 0),
-      Math.max(0, seedPool.length - 1),
-    );
+    const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
     const next = hydrateStarlightState(targetBoard, savedState, idx);
     setState(next);
@@ -308,6 +304,7 @@ export const StarlightBattleView: React.FC<
     prevSavedStateRef.current = savedState;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      stateRef.current.marks.some((row) => row.some((c) => c !== 0)) ||
       stateRef.current.replayIndex > 0 ||
       stateRef.current.hintsUsed > 0 ||
       solvedFiredRef.current ||
@@ -349,7 +346,10 @@ export const StarlightBattleView: React.FC<
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeStarlightProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeStarlightProgressPercent(next, targetBoard),
+      );
 
       const ev = evaluateStarlightBattle(next, targetBoard);
       if (ev.isSolved) {
@@ -950,7 +950,7 @@ export const StarlightBattleView: React.FC<
           <div
             style={{
               width: '100%',
-              borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               paddingBottom: '4px',
               textAlign: 'center',
             }}
@@ -960,7 +960,7 @@ export const StarlightBattleView: React.FC<
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '15px',
                 fontWeight: 700,
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 lineHeight: 1.2,
               }}
             >
@@ -970,7 +970,7 @@ export const StarlightBattleView: React.FC<
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '12px',
-                color: PRINT_PALETTE.graphite,
+                color: PUZZLE_CSS_TOKENS.graphite,
                 marginTop: '2px',
               }}
             >
@@ -989,16 +989,16 @@ export const StarlightBattleView: React.FC<
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   width: '100%',
-                  borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-                  borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+                  borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
+                  borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
                 }
               : {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   width: '100%',
-                  borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-                  borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+                  borderTop: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
+                  borderBottom: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
                 }
           }
         >
@@ -1017,10 +1017,10 @@ export const StarlightBattleView: React.FC<
                 state.tool === 'star'
                   ? '3px solid #9D6E1C'
                   : isLandscape
-                    ? `1px solid ${PRINT_PALETTE.paperRule}`
+                    ? `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`
                     : '3px solid transparent',
               backgroundColor: state.tool === 'star' ? '#EFE4CE' : 'transparent',
-              color: state.tool === 'star' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'star' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'star' ? 700 : 600,
@@ -1047,15 +1047,15 @@ export const StarlightBattleView: React.FC<
               minHeight: '44px',
               padding: '0 4px',
               border: 'none',
-              borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               borderBottom:
                 state.tool === 'mark'
                   ? `3px solid ${PRINT_PALETTE.cobalt}`
                   : isLandscape
-                    ? `1px solid ${PRINT_PALETTE.paperRule}`
+                    ? `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`
                     : '3px solid transparent',
               backgroundColor: state.tool === 'mark' ? '#E4ECF6' : 'transparent',
-              color: state.tool === 'mark' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'mark' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'mark' ? 700 : 600,
@@ -1077,11 +1077,11 @@ export const StarlightBattleView: React.FC<
               minHeight: '44px',
               padding: '0 4px',
               border: 'none',
-              borderLeft: isLandscape ? 'none' : `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: isLandscape ? 'none' : `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               borderBottom:
                 state.tool === 'erase' ? `3px solid ${PRINT_PALETTE.vermilion}` : '3px solid transparent',
               backgroundColor: state.tool === 'erase' ? '#F6E6E1' : 'transparent',
-              color: state.tool === 'erase' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+              color: state.tool === 'erase' ? PUZZLE_CSS_TOKENS.ink : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'erase' ? 700 : 600,
@@ -1109,9 +1109,9 @@ export const StarlightBattleView: React.FC<
               minHeight: '44px',
               padding: '0 4px',
               border: 'none',
-              borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: `1px solid ${PUZZLE_CSS_TOKENS.paperRule}`,
               backgroundColor: state.autoCross ? '#E4EFE6' : 'transparent',
-              color: state.autoCross ? PRINT_PALETTE.pressGreen : PRINT_PALETTE.graphite,
+              color: state.autoCross ? PRINT_PALETTE.pressGreen : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '12px',
               fontWeight: 700,
@@ -1163,7 +1163,7 @@ export const StarlightBattleView: React.FC<
               borderLeftColor: 'transparent',
               borderRightColor: 'transparent',
               backgroundColor: '#EFE4CE',
-              color: PRINT_PALETTE.ink,
+              color: PUZZLE_CSS_TOKENS.ink,
               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
               fontSize: '13px',
               fontWeight: 700,

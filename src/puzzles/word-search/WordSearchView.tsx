@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
@@ -10,8 +11,14 @@ import {
 } from '../../contracts';
 import wordSearchAdultCluesJson from '../../../content/vol1/word-search-adult-clues.json';
 import { getMegaPackWordSearchAdultClues } from '../content/megaReplayBank';
-import { VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { getWordSearchWitLine } from '../shared/livingWorldWit';
 import { getWordSearchReplayPool } from '../shared/vol1ReplayBank';
+import {
+  getCachedWave5aModule,
+  isCampaignPuzzleId,
+  loadWave5aModule,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   computeWordSearchProgress,
   createInitialWordSearchState,
@@ -41,7 +48,26 @@ const VINTAGE_PENCIL_PALETTE = [
 
 /** Canonical Adult Clue Mode lookup backed directly by content/vol1/word-search-adult-clues.json */
 const BOARD_CLUES_BY_ID: Record<string, Record<string, string>> = {};
-const FALLBACK_CLUES_BY_WORD: Record<string, string> = {};
+const FALLBACK_CLUES_BY_WORD: Record<string, string> = {
+  // Vol. 3 Brass Gramophone Conservatory & Greenhouse Replay Adult Clues (zero "Starts ..." fallbacks!)
+  TRUMPET: 'Bright three-valve brass fanfare horn',
+  VIOLIN: 'Four-stringed soprano of the string quartet',
+  CYMBAL: 'Clashing spun-brass percussion disc',
+  CELLO: 'Deep bowed bass-tenor string played seated',
+  BATON: 'Slender wooden wand guiding an orchestra',
+  FLUTE: 'Silver woodwind blown across a mouthpiece',
+  CHORD: 'Three or more notes sounding in harmony',
+  OBOE: 'Double-reed woodwind that tunes the ensemble',
+  ORCHID: 'Exotic glasshouse bloom prized by collectors',
+  RECORD: 'Grooved black vinyl disc spinning at 33 RPM',
+  BONSAI: 'Artfully dwarfed tray-grown miniature tree',
+  CACTUS: 'Spiny desert succulent storing rainwater',
+  TULIP: 'Cup-shaped spring bulb famed in Holland',
+  PEONY: 'Lush ruffled garden blossom of late spring',
+  LOTUS: 'Sacred aquatic flower rising above still water',
+  FERN: 'Shade-loving woodland plant with unfurling fronds',
+  MOSS: 'Velvety green carpet clinging to damp stone',
+};
 for (const board of wordSearchAdultCluesJson.boards) {
   const byWord: Record<string, string> = {};
   for (const item of board.clues) {
@@ -52,12 +78,18 @@ for (const board of wordSearchAdultCluesJson.boards) {
   BOARD_CLUES_BY_ID[board.boardId] = byWord;
 }
 
-function getWordSearchClue(boardId: string, word: string): string {
+function getWordSearchClue(boardId: string, word: string, inlineClue?: string): string {
+  const trimmedInline = inlineClue?.trim();
+  if (trimmedInline) {
+    return trimmedInline;
+  }
   const key = word.toUpperCase();
   const megaClues = getMegaPackWordSearchAdultClues(boardId);
+  const wave5Clues = getCachedWave5aModule()?.getWave5WordSearchAdultClues();
   return (
     BOARD_CLUES_BY_ID[boardId]?.[key] ??
     megaClues[key] ??
+    wave5Clues?.[key] ??
     FALLBACK_CLUES_BY_WORD[key] ??
     `Starts "${key[0]}" (${key.length} letters)`
   );
@@ -76,7 +108,18 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getWordSearchReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getWordSearchReplayPool(puzzle), [puzzle]);
+  const { extras: wave5WordSearches, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedWave5aModule()?.getWave5WordSearches() ?? null,
+    () => loadWave5aModule().then((m) => m.getWave5WordSearches()),
+    `ws-w5a:${puzzle.id}`,
+  );
+  const replayPool = useMemo(() => {
+    if (wave5WordSearches.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...wave5WordSearches.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, wave5WordSearches]);
   const [state, setState] = useState<WordSearchState>(() => {
     const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
     return hydrateWordSearchState(replayPool[idx] ?? puzzle, savedState);
@@ -84,12 +127,28 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
+  const deepWsHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepWsHydratedRef.current) return;
+    const savedIdx = savedState?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepWsHydratedRef.current = true;
+      const target = replayPool[savedIdx] ?? puzzle;
+      const next = hydrateWordSearchState(target, savedState);
+      setState(next);
+      stateRef.current = next;
+      activePuzzleRef.current = target;
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
+
   const [dragCells, setDragCells] = useState<GridCoord[]>([]);
   const [dragPointerPos, setDragPointerPos] = useState<{ x: number; y: number } | null>(null);
   const [tapAnchor, setTapAnchor] = useState<GridCoord | null>(null);
   const [flashMessage, setFlashMessage] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
   const [ledgerMode, setLedgerMode] = useState<'words' | 'clues'>('words');
+  const ledgerModeRef = useRef<'words' | 'clues'>(ledgerMode);
+  ledgerModeRef.current = ledgerMode;
   const [stageBox, setStageBox] = useState<{ width: number; height: number }>({
     width: 374,
     height: 580,
@@ -191,6 +250,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     getProgressPercent: () =>
       computeWordSearchProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
   });
   const { found, total } = computeWordSearchProgress(state, activePuzzle);
 
@@ -276,7 +336,12 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         if (word) {
           onPlayFoley('hint_rustle');
           commitState(next, puz);
-          setFlashMessage(`Look for "${word.word}" starting at the glowing letter`);
+          // [P1-HINT-ADULT-CLUES-MASK]: Never spoil the hidden word when Adult Clues mode is active!
+          setFlashMessage(
+            ledgerModeRef.current === 'clues'
+              ? 'Glowing letter marks the start of one hidden clue!'
+              : `Look for "${word.word}" starting at the glowing letter`,
+          );
           window.setTimeout(() => setFlashMessage(''), 2200);
         }
       },
@@ -377,8 +442,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
 
       if (outcome.kind === 'found') {
         commitState(next, puz);
-        const isVol1PrimarySearch =
-          (next.replayIndex ?? 0) === 0 && puz.id.startsWith('p06-word-search');
+        const isPrimarySearch = (next.replayIndex ?? 0) === 0;
         const halfwayCount = Math.ceil(puz.words.length / 2);
 
         if (outcome.isNowSolved) {
@@ -392,18 +456,22 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
               puzzleId: puzzle.id,
               elapsedMs: Date.now() - startedAtRef.current,
               hintsUsed: next.hintsUsed,
-              summaryLine: isVol1PrimarySearch
-                ? VOL1_LIVING_WORLD_WIT.wordSearchToast.allFound
-                : puz.revealToast,
+              summaryLine:
+                (isPrimarySearch ? getWordSearchWitLine(puz.id, 'allFound') : null) ??
+                puz.revealToast,
             });
           }
         } else {
+          const halfWit =
+            isPrimarySearch && next.foundWords.length === halfwayCount
+              ? getWordSearchWitLine(puz.id, 'halfway')
+              : null;
+          const wordFoundWit = isPrimarySearch ? getWordSearchWitLine(puz.id, 'wordFound') : null;
           const foundMsg =
-            isVol1PrimarySearch && next.foundWords.length === halfwayCount
-              ? VOL1_LIVING_WORLD_WIT.wordSearchToast.halfway
-              : isVol1PrimarySearch
-                ? `${outcome.word.word} — ${VOL1_LIVING_WORLD_WIT.wordSearchToast.wordFound}`
-                : `Found ${outcome.word.word}!`;
+            halfWit ??
+            (wordFoundWit
+              ? `${outcome.word.word} — ${wordFoundWit}`
+              : `Found ${outcome.word.word}!`);
           setFlashMessage(foundMsg);
           window.setTimeout(() => {
             setFlashMessage((cur) => (cur === foundMsg ? '' : cur));
@@ -605,8 +673,8 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         paddingLeft: isTight ? '2px' : isLandscape ? '4px' : '3px',
         paddingRight: isTight ? '2px' : isLandscape ? '4px' : '3px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -737,7 +805,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                     fontSize: `${Math.max(15, Math.round(cellSize * 0.56))}px`,
                     fontWeight: 700,
                     lineHeight: 1,
-                    color: PRINT_PALETTE.ink,
+                    color: PUZZLE_CSS_TOKENS.ink,
                     pointerEvents: 'none',
                     transition: `transform ${CELEBRATION_TIMING.rippleMs / 2}ms ease ${delayMs}ms`,
                     transform: celebrating ? 'scale(1.06)' : 'scale(1)',
@@ -890,7 +958,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
               marginBottom: '2px',
               borderBottomWidth: '1px',
               borderBottomStyle: 'solid',
-              borderBottomColor: PRINT_PALETTE.paperRule,
+              borderBottomColor: PUZZLE_CSS_TOKENS.paperRule,
               flexShrink: 0,
             }}
           >
@@ -976,7 +1044,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                     borderRightColor: 'transparent',
                     borderBottomColor: '#735318',
                     backgroundColor: active ? '#EFE4CE' : 'transparent',
-                    color: active ? '#5A3E10' : PRINT_PALETTE.graphite,
+                    color: active ? '#5A3E10' : PUZZLE_CSS_TOKENS.graphite,
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                     fontSize: '12.5px',
                     fontWeight: 800,
@@ -1035,10 +1103,10 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                   fontWeight: isFound ? 600 : 700,
                   letterSpacing: ledgerMode === 'clues' ? '0.01em' : '0.03em',
                   color: isFound
-                    ? PRINT_PALETTE.graphite
+                    ? PUZZLE_CSS_TOKENS.graphite
                     : isHinted
                       ? PRINT_PALETTE.cobalt
-                      : PRINT_PALETTE.ink,
+                      : PUZZLE_CSS_TOKENS.ink,
                   opacity: isFound ? 0.76 : 1,
                   whiteSpace: ledgerMode === 'clues' ? 'normal' : 'nowrap',
                   lineHeight: 1.25,
@@ -1058,7 +1126,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                         : 'transparent',
                     borderWidth: '1.5px',
                     borderStyle: 'solid',
-                    borderColor: isFound ? pillHex : PRINT_PALETTE.paperRule,
+                    borderColor: isFound ? pillHex : PUZZLE_CSS_TOKENS.paperRule,
                   }}
                 />
                 <span
@@ -1071,7 +1139,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                   }}
                 >
                   {ledgerMode === 'clues' && !isFound
-                    ? `${getWordSearchClue(activePuzzle.id, key)} (${key.length})`
+                    ? `${getWordSearchClue(activePuzzle.id, key, w.clue)} (${key.length})`
                     : key}
                 </span>
               </div>
@@ -1104,7 +1172,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,

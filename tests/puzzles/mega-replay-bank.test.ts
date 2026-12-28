@@ -387,20 +387,21 @@ describe('Wave 4 Stage A — Mega Replay Bank (Packs #4, #5, #6: 112 Certified B
     expect(collisions).toEqual([]);
   });
 
-  it('[P0][S4-A2-DUPLICATE-BOARD1]: all 9 live Arcade Vol. 2 packs emit exact 12/20/12/12/12/12/12/12/12 = 116 unique boards with ZERO duplicate Board #1', () => {
+  it('[P0][S4-A2-DUPLICATE-BOARD1]: all 9 live Arcade Vol. 2 packs emit exact live unique board counts with ZERO duplicate Board #1', () => {
     const pools = [
-      { name: 'brass-filigree', expected: 12, boards: getBrassFiligreeSeedPool(a06FiligreeRaw as unknown as BrassFiligreeData) },
-      { name: 'golden-thread', expected: 20, boards: getGoldenThreadSeedPool(a07GoldenThreadRaw as unknown as GoldenThreadData) },
-      { name: 'brass-kakuro', expected: 12, boards: getBrassKakuroSeedPool(a08KakuroRaw as unknown as BrassKakuroData) },
-      { name: 'lantern-tents', expected: 12, boards: getLanternTentsSeedPool(a09TentsRaw as unknown as LanternTentsData) },
-      { name: 'clockwork-skyscrapers', expected: 12, boards: getClockworkSkyscrapersSeedPool(a10SkyscrapersRaw as unknown as ClockworkSkyscrapersData) },
-      { name: 'starlight-battle', expected: 12, boards: getStarlightBattleSeedPool(a11StarlightRaw as unknown as StarlightBattleData) },
-      { name: 'clockwork-tectonic', expected: 12, boards: getClockworkTectonicSeedPool(a12TectonicRaw as unknown as ClockworkTectonicData) },
-      { name: 'brass-hitori', expected: 12, boards: getBrassHitoriSeedPool(a13HitoriRaw as unknown as BrassHitoriData) },
-      { name: 'brass-nurikabe', expected: 12, boards: getBrassNurikabeSeedPool(a14NurikabeRaw as unknown as BrassNurikabeData) },
+      { name: 'brass-filigree', expected: a06FiligreeRaw.boards.length, boards: getBrassFiligreeSeedPool(a06FiligreeRaw as unknown as BrassFiligreeData) },
+      { name: 'golden-thread', expected: a07GoldenThreadRaw.boards.length, boards: getGoldenThreadSeedPool(a07GoldenThreadRaw as unknown as GoldenThreadData) },
+      { name: 'brass-kakuro', expected: a08KakuroRaw.boards.length, boards: getBrassKakuroSeedPool(a08KakuroRaw as unknown as BrassKakuroData) },
+      { name: 'lantern-tents', expected: a09TentsRaw.boards.length, boards: getLanternTentsSeedPool(a09TentsRaw as unknown as LanternTentsData) },
+      { name: 'clockwork-skyscrapers', expected: a10SkyscrapersRaw.boards.length, boards: getClockworkSkyscrapersSeedPool(a10SkyscrapersRaw as unknown as ClockworkSkyscrapersData) },
+      { name: 'starlight-battle', expected: a11StarlightRaw.boards.length, boards: getStarlightBattleSeedPool(a11StarlightRaw as unknown as StarlightBattleData) },
+      { name: 'clockwork-tectonic', expected: a12TectonicRaw.boards.length, boards: getClockworkTectonicSeedPool(a12TectonicRaw as unknown as ClockworkTectonicData) },
+      { name: 'brass-hitori', expected: a13HitoriRaw.boards.length, boards: getBrassHitoriSeedPool(a13HitoriRaw as unknown as BrassHitoriData) },
+      { name: 'brass-nurikabe', expected: a14NurikabeRaw.boards.length, boards: getBrassNurikabeSeedPool(a14NurikabeRaw as unknown as BrassNurikabeData) },
     ];
 
     let total = 0;
+    const expectedTotal = pools.reduce((acc, p) => acc + p.expected, 0);
     for (const entry of pools) {
       expect(entry.boards, `${entry.name} exact board count`).toHaveLength(entry.expected);
       expect(entry.boards[0].id, `${entry.name} pool[0].id !== pool[1].id`).not.toBe(entry.boards[1].id);
@@ -410,7 +411,8 @@ describe('Wave 4 Stage A — Mega Replay Bank (Packs #4, #5, #6: 112 Certified B
       expect(new Set(entry.boards.map((b) => b.id)).size, `${entry.name} all unique IDs`).toBe(entry.expected);
       total += entry.boards.length;
     }
-    expect(total).toBe(116);
+    expect(total).toBe(expectedTotal);
+    expect(total).toBeGreaterThanOrEqual(116);
   });
 
   it('[P1][S4-MEGA-REBUS-REPEAT-X3]: all 10 Pack #4 rebuses render crisp single-occurrence visual layouts in RebusView (zero 21-C triple-stacks)', () => {

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
@@ -9,6 +10,13 @@ import {
 } from '../../contracts';
 import { getQueensWitLine } from '../shared/livingWorldWit';
 import { getVol2QueensReplayPool } from '../shared/vol2ReplayBank';
+import { stripTransientUndoForSave } from '../shared/saveHygiene';
+import {
+  getCachedPack11Module,
+  isCampaignPuzzleId,
+  loadPack11Module,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   applyQueensDragMark,
   applyQueensHint,
@@ -101,7 +109,22 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const replayPool = useMemo(() => getVol2QueensReplayPool(puzzle), [puzzle]);
+  const baseReplayPool = useMemo(() => getVol2QueensReplayPool(puzzle), [puzzle]);
+  const queensSize = puzzle.size === 6 || puzzle.size === 7 ? puzzle.size : null;
+  const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id) && queensSize !== null,
+    () => (queensSize ? getCachedPack11Module()?.getPack11QueensBoards(queensSize) ?? null : []),
+    () =>
+      queensSize
+        ? loadPack11Module().then((m) => m.getPack11QueensBoards(queensSize))
+        : Promise.resolve([]),
+    `queens-p11:${puzzle.id}:${puzzle.size}`,
+  );
+  const replayPool = useMemo(() => {
+    if (pack11Boards.length === 0) return baseReplayPool;
+    const seen = new Set(baseReplayPool.map((b) => b.id));
+    return [...baseReplayPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
+  }, [baseReplayPool, pack11Boards]);
   const [replayIndex, setReplayIndex] = useState<number>(() => {
     const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
     return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
@@ -109,6 +132,22 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
   const [state, setState] = useState<QueensState>(() => hydrateQueensState(activePuzzle, savedState));
+  const deepQueensHydratedRef = useRef(false);
+  useEffect(() => {
+    if (lazyLoading || deepQueensHydratedRef.current) return;
+    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
+      deepQueensHydratedRef.current = true;
+      const targetBoard = replayPool[savedIdx] ?? puzzle;
+      setReplayIndex(savedIdx);
+      replayIndexRef.current = savedIdx;
+      activePuzzleRef.current = targetBoard;
+      const next = hydrateQueensState(targetBoard, savedState);
+      setState(next);
+      stateRef.current = next;
+      solvedFiredRef.current = isQueensSolved(next, targetBoard);
+    }
+  }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
   const [liveGrid, setLiveGrid] = useState<QueensCell[][] | null>(null);
   const [visibleConflicts, setVisibleConflicts] = useState<Set<string>>(() => new Set());
   const [hintPulse, setHintPulse] = useState<{ row: number; col: number } | null>(null);
@@ -167,6 +206,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     const puz = activePuzzleRef.current;
     const hasProgress =
       stateRef.current.undoStack.length > 0 ||
+      computeQueensProgressPercent(stateRef.current, puz) > 0 ||
       isQueensSolved(stateRef.current, puz) ||
       solvedFiredRef.current ||
       replayIndexRef.current > 0;
@@ -221,9 +261,13 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
     getProgressPercent: () => computeQueensProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused:
+      lazyLoading &&
+      ((savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
+        baseReplayPool.length,
   });
 
   const persistState = useCallback(
@@ -233,7 +277,10 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       const envelope = { ...next, replayIndex: targetIdx } as QueensState;
       stateRef.current = next;
       setState(next);
-      onStateChange(envelope, computeQueensProgressPercent(next, targetBoard));
+      onStateChange(
+        stripTransientUndoForSave(envelope),
+        computeQueensProgressPercent(next, targetBoard),
+      );
 
       if (isQueensSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -535,8 +582,8 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
         height: '100%',
         padding: isTight ? '4px' : '8px',
         boxSizing: 'border-box',
-        backgroundColor: PRINT_PALETTE.paper,
-        color: PRINT_PALETTE.ink,
+        backgroundColor: PUZZLE_CSS_TOKENS.paper,
+        color: PUZZLE_CSS_TOKENS.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflow: 'hidden',
@@ -553,7 +600,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             gap: '8px',
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 600, color: PRINT_PALETTE.graphite }}>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: PUZZLE_CSS_TOKENS.graphite }}>
             Tap: × → ♛ · Drag: paint ×
           </span>
           <button
@@ -568,10 +615,10 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
               padding: '0 12px',
               borderWidth: '1.5px',
               borderStyle: 'solid',
-              borderColor: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PRINT_PALETTE.paperRule,
+              borderColor: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.paperRule,
               borderRadius: '4px',
-              backgroundColor: state.autoCrossEnabled ? '#DCE9F7' : PRINT_PALETTE.paperWarm,
-              color: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PRINT_PALETTE.graphite,
+              backgroundColor: state.autoCrossEnabled ? '#DCE9F7' : PUZZLE_CSS_TOKENS.paperWarm,
+              color: state.autoCrossEnabled ? PRINT_PALETTE.cobalt : PUZZLE_CSS_TOKENS.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
               fontSize: '12px',
               fontWeight: 700,
@@ -606,7 +653,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
           width: 'fit-content',
           borderWidth: '2px',
           borderStyle: 'solid',
-          borderColor: PRINT_PALETTE.ink,
+          borderColor: PUZZLE_CSS_TOKENS.ink,
           touchAction: 'none',
         }}
       >
@@ -614,7 +661,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
           rowArr.map((val, c) => {
             const reg = activePuzzle.regions[r][c];
             const distinctSwatch = QUEENS_DISTINCT_PALETTE[reg % QUEENS_DISTINCT_PALETTE.length];
-            const regionBg = distinctSwatch?.bg ?? activePuzzle.regionHexes[reg] ?? PRINT_PALETTE.paperWarm;
+            const regionBg = distinctSwatch?.bg ?? activePuzzle.regionHexes[reg] ?? PUZZLE_CSS_TOKENS.paperWarm;
             const isClash = visibleConflicts.has(`${r},${c}`);
             const isHint = hintPulse?.row === r && hintPulse?.col === c;
             const wallTop = r > 0 && activePuzzle.regions[r - 1][c] !== reg;
@@ -651,10 +698,10 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                   borderRightWidth: c === activePuzzle.size - 1 ? '0px' : wallRight ? '2px' : '0.5px',
                   borderBottomWidth: r === activePuzzle.size - 1 ? '0px' : wallBottom ? '2px' : '0.5px',
                   borderStyle: 'solid',
-                  borderTopColor: wallTop ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
-                  borderLeftColor: wallLeft ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
-                  borderRightColor: wallRight ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
-                  borderBottomColor: wallBottom ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
+                  borderTopColor: wallTop ? PUZZLE_CSS_TOKENS.ink : 'rgba(28, 27, 25, 0.22)',
+                  borderLeftColor: wallLeft ? PUZZLE_CSS_TOKENS.ink : 'rgba(28, 27, 25, 0.22)',
+                  borderRightColor: wallRight ? PUZZLE_CSS_TOKENS.ink : 'rgba(28, 27, 25, 0.22)',
+                  borderBottomColor: wallBottom ? PUZZLE_CSS_TOKENS.ink : 'rgba(28, 27, 25, 0.22)',
                   borderRadius: 0,
                   backgroundColor: isClash ? '#F9C6BE' : regionBg,
                   backgroundImage: isClash ? 'none' : distinctSwatch?.pattern ?? 'none',
@@ -679,7 +726,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                     style={{
                       fontSize: `${Math.round(cellPx * 0.62)}px`,
                       lineHeight: 1,
-                      color: isClash ? PRINT_PALETTE.vermilion : PRINT_PALETTE.ink,
+                      color: isClash ? PRINT_PALETTE.vermilion : PUZZLE_CSS_TOKENS.ink,
                       textShadow: '0 1px 0 rgba(255, 255, 255, 0.45)',
                       pointerEvents: 'none',
                     }}
@@ -749,7 +796,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                 borderLeftColor: 'transparent',
                 borderRightColor: 'transparent',
                 backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
+                color: PUZZLE_CSS_TOKENS.ink,
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                 fontSize: '13px',
                 fontWeight: 700,
