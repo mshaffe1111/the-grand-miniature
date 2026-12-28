@@ -1112,8 +1112,12 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
           boxSizing: 'border-box',
         }}
       >
-      {/* Canonical fb-spot-diff-twin: Top-vs-Bottom in Portrait -> Side-by-Side in Landscape/PC! */}
-      <div className="fb-spot-diff-twin">
+      {/* Canonical fb-spot-diff-twin: Top-vs-Bottom in Portrait -> Side-by-Side in Landscape/PC!
+          [P1-MAJOR-P13-DESKTOP]: Override Desktop 332px cap so Plate A & B scale generously & centered on 1280x800! */}
+      <div
+        className="fb-spot-diff-twin"
+        style={viewportMode === 'desktop' ? { maxHeight: 'none', height: '100%', margin: 0 } : undefined}
+      >
         <SynchronizedDiffPlate
           plateLabel="A"
           sideBySide={sideBySide}
@@ -1281,34 +1285,6 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
           >
             {found} / {total} Spotted · {isZoomed ? `${camera.scale.toFixed(1)}×` : 'Linked Zoom'}
           </span>
-          {isSolvedNow && (
-            <button
-              type="button"
-              onClick={handleResetGame}
-              style={{
-                minHeight: '44px',
-                padding: '0 12px',
-                borderTopWidth: '1.5px',
-                borderBottomWidth: '2px',
-                borderLeftWidth: '0px',
-                borderRightWidth: '0px',
-                borderStyle: 'solid',
-                borderTopColor: '#C9A045',
-                borderBottomColor: '#735318',
-                borderLeftColor: 'transparent',
-                borderRightColor: 'transparent',
-                backgroundColor: '#EFE4CE',
-                color: PRINT_PALETTE.ink,
-                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                fontSize: '12.5px',
-                fontWeight: 700,
-                whiteSpace: 'nowrap',
-                cursor: 'pointer',
-              }}
-            >
-              Play Again
-            </button>
-          )}
         </div>
 
         <div role="group" aria-label="Zoom controls" style={{ display: 'flex', gap: '2px', flexShrink: 0 }}>
@@ -1349,32 +1325,34 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
           </button>
           <button
             type="button"
-            aria-label="Reset zoom to 1x"
+            data-live-zoom={camera.scale.toFixed(1)}
+            aria-label={isZoomed ? `Zoom ${camera.scale.toFixed(1)}x, tap to reset to 1x` : 'Zoom at 1.0x'}
             disabled={!isZoomed}
             onClick={() => {
               onPlayFoley('ui_click');
               resetZoom();
             }}
             style={{
-              width: '44px',
+              minWidth: '46px',
               height: '44px',
               paddingTop: '0px',
               paddingBottom: '0px',
-              paddingLeft: '0px',
-              paddingRight: '0px',
+              paddingLeft: '4px',
+              paddingRight: '4px',
               borderWidth: '1px',
               borderStyle: 'solid',
               borderColor: isZoomed ? '#9B7426' : '#D5CCB8',
               backgroundColor: isZoomed ? '#EFE4CE' : PRINT_PALETTE.paper,
               color: isZoomed ? '#5A3E10' : PRINT_PALETTE.graphite,
-              opacity: isZoomed ? 1 : 0.55,
+              opacity: isZoomed ? 1 : 0.65,
               fontSize: '12px',
               fontWeight: 800,
+              fontVariantNumeric: 'tabular-nums',
               lineHeight: 1,
               cursor: isZoomed ? 'pointer' : 'default',
             }}
           >
-            1×
+            {camera.scale.toFixed(1)}×
           </button>
           <button
             type="button"

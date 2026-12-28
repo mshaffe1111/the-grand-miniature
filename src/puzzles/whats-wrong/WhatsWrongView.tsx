@@ -86,11 +86,19 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  // Guard against external Shell Clear Page deleting savedState directly
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly ([P0-BLOCKER-P02-HINTLOCK])
   useEffect(() => {
     const prevSaved = prevSavedStateRef.current;
     prevSavedStateRef.current = savedState;
-    if (prevSaved != null && savedState == null && !externalSolved && stateRef.current.foundIds.length > 0) {
+    if (!externalSolved && !isWhatsWrongSolved(stateRef.current, puzzle)) {
+      solvedFiredRef.current = false;
+    }
+    if (
+      prevSaved != null &&
+      savedState == null &&
+      !externalSolved &&
+      (stateRef.current.foundIds.length > 0 || solvedFiredRef.current)
+    ) {
       solvedFiredRef.current = false;
       setMissPuffs([]);
       setPulseTargetId(null);
@@ -101,9 +109,15 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
       const fresh = resetWhatsWrong();
       stateRef.current = fresh;
       setState(fresh);
+      onCapabilitiesChange({
+        canUndo: false,
+        canRedo: false,
+        canHint: true,
+        isZoomed: false,
+      });
       setShellSyncTick((t) => t + 1);
     }
-  }, [externalSolved, savedState]);
+  }, [externalSolved, onCapabilitiesChange, puzzle, savedState]);
 
   // Draw illustration onto high-DPI canvas so Finger-Offset Magnifying Loupe samples live pixels
   useEffect(() => {
@@ -247,19 +261,28 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
       reset() {
         solvedFiredRef.current = false;
         setMissPuffs([]);
+        setPulseTargetId(null);
         setCooldownRemainingMs(0);
         setWarningNotice(null);
         startedAtRef.current = Date.now();
         viewportRef.current?.resetZoom();
         onPlayFoley('page_flip');
-        commitState(resetWhatsWrong());
+        const fresh = resetWhatsWrong();
+        commitState(fresh);
+        onCapabilitiesChange({
+          canUndo: false,
+          canRedo: false,
+          canHint: true,
+          isZoomed: false,
+        });
+        setShellSyncTick((t) => t + 1);
       },
       zoomReset() {
         viewportRef.current?.resetZoom();
       },
     });
     return () => registerHandle(null);
-  }, [commitState, onPlayFoley, puzzle, registerHandle, shellSyncTick]);
+  }, [commitState, onCapabilitiesChange, onPlayFoley, puzzle, registerHandle, shellSyncTick]);
 
   const spawnMissPuff = useCallback((nx: number, ny: number) => {
     const id = puffIdRef.current++;
@@ -536,21 +559,35 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
             })}
           </svg>
 
-          {/* Soft graphite '×' miss puffs */}
+          {/* [P1-MAJOR-P02-HINTOFFSET]: Crisp transient crimson × + expanding ripple ring on wrong-spot mis-taps */}
           {missPuffs.map((p) => (
             <div
               key={p.id}
+              data-miss-ripple="true"
               aria-hidden="true"
               style={{
                 position: 'absolute',
                 left: `${p.nx * 100}%`,
                 top: `${p.ny * 100}%`,
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                borderWidth: '2px',
+                borderStyle: 'solid',
+                borderColor: PRINT_PALETTE.vermilion,
+                backgroundColor: 'rgba(250, 246, 236, 0.72)',
+                boxShadow: '0 0 0 2px rgba(194, 59, 43, 0.28)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
                 fontSize: '18px',
-                fontWeight: 700,
-                color: PRINT_PALETTE.graphite,
+                fontWeight: 900,
+                lineHeight: 1,
+                color: PRINT_PALETTE.vermilion,
                 pointerEvents: 'none',
-                animation: 'fb-ww-puff 450ms ease-out forwards',
+                animation: 'fb-ww-puff 520ms ease-out forwards',
+                zIndex: 8,
               }}
             >
               ×

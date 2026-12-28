@@ -1,0 +1,698 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 4,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issue": {
+    "title": "THE GRAND MINIATURE",
+    "issueNumber": 4,
+    "issueLabel": "ISSUE NO. 4",
+    "subtitle": "The Midnight Express Dining Car",
+    "editionLabel": "Pocket Almanac • Vol. 4",
+    "coverTagline": "Alpine sleeper cars, silver dining cloches, and sharp puzzles off the Royal Pocket Press.",
+    "completionStamp": "ALL ABOARD"
+  },
+  "seedPurpose": "Issue No. 4 Starter Seed — 6 Python-proven casual-smart adult boards (5x5 Mini, 7x7 Classic, 4x4 Connections, 3x3 Sleeper-Car Murdle, 5 Train Wordles, 9x9 Word Search w/ Adult Clues), 100% disjoint from Vols 1-3.",
+  "pages": [
+    {
+      "id": "v4-p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Departure Mini",
+      "title": "Departure Board 5×5",
+      "authorNote": "Ten crisp everyday words crossing SATIN and LATER—tuned for a brisk platform sprint.",
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##LAY",
+        "#LAKE",
+        "SATIN",
+        "OVEN#",
+        "BAR##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "LAY",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Set down carefully—or what hens do in a coop"
+          },
+          {
+            "number": 4,
+            "answer": "LAKE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Alpine swimming basin ringed by snowy peaks"
+          },
+          {
+            "number": 5,
+            "answer": "SATIN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Glossy evening fabric smoother than silk twill"
+          },
+          {
+            "number": 6,
+            "answer": "OVEN",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Warm dining-car baker turning out crisp rolls"
+          },
+          {
+            "number": 7,
+            "answer": "BAR",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Observation-car counter pouring sparkling sodas"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "LATER",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Casual goodbye—or behind the posted timetable"
+          },
+          {
+            "number": 2,
+            "answer": "AKIN",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Closely related in spirit or style"
+          },
+          {
+            "number": 3,
+            "answer": "YEN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Japanese coin—or a sudden midnight craving"
+          },
+          {
+            "number": 4,
+            "answer": "LAVA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Glowing molten river flowing from a volcano"
+          },
+          {
+            "number": 5,
+            "answer": "SOB",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Tearful hiccup during a sad cinema finale"
+          }
+        ]
+      },
+      "verification": {
+        "symmetric180": true,
+        "connected": true,
+        "allCellsChecked": true,
+        "wordCount": 10
+      }
+    },
+    {
+      "id": "v4-p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Express Wordle",
+      "title": "Express Five-Letter Press",
+      "subtitle": "Six tries to stamp each railway word—zero spoilers if you miss, reset and try fresh.",
+      "noSpoilerOnLoss": true,
+      "maxGuesses": 6,
+      "wordLength": 5,
+      "targets": [
+        {
+          "id": "v4w01-train",
+          "order": 1,
+          "role": "starter",
+          "word": "TRAIN",
+          "revealNote": "Brass locomotive pulling sleeper cars—or trailing gown hem."
+        },
+        {
+          "id": "v4w02-berth",
+          "order": 2,
+          "role": "replay",
+          "word": "BERTH",
+          "revealNote": "Fold-down sleeping bunk aboard an overnight Alpine express."
+        },
+        {
+          "id": "v4w03-steam",
+          "order": 3,
+          "role": "replay",
+          "word": "STEAM",
+          "revealNote": "Billowing white plume rising cleanly from the brass boiler."
+        },
+        {
+          "id": "v4w04-track",
+          "order": 4,
+          "role": "replay",
+          "word": "TRACK",
+          "revealNote": "Parallel steel rails guiding the dining car through snow."
+        },
+        {
+          "id": "v4w05-diner",
+          "order": 5,
+          "role": "replay",
+          "word": "DINER",
+          "revealNote": "Rolling white-linen restaurant serving midnight soufflés."
+        }
+      ]
+    },
+    {
+      "id": "v4-p06-connections",
+      "pageNumber": 6,
+      "type": "connections",
+      "shortTitle": "First-Class Sort",
+      "title": "First-Class Four-Way Sort",
+      "subtitle": "Sort 16 express tiles into four crisp sets—watch where CABLE and POLES truly ride.",
+      "noSpoilerOnLoss": true,
+      "maxMistakes": 4,
+      "shuffledTiles": [
+        "BRIDGE",
+        "CLOCHE",
+        "CABLE",
+        "SKIS",
+        "SAUCER",
+        "DEPOT",
+        "PARKA",
+        "BUMPER",
+        "SIGNAL",
+        "GOBLET",
+        "CLOWN",
+        "POLES",
+        "TUNNEL",
+        "CARAFE",
+        "GOGGLES",
+        "SIDE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "difficulty": "easy",
+          "colorKey": "yellow",
+          "swatchHex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "title": "Along a Railway Line",
+          "words": [
+            "BRIDGE",
+            "DEPOT",
+            "SIGNAL",
+            "TUNNEL"
+          ],
+          "explanation": "Four classic trackside landmarks passed between every mountain station."
+        },
+        {
+          "tier": 2,
+          "difficulty": "tricky",
+          "colorKey": "green",
+          "swatchHex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Dining-Car Tableware",
+          "words": [
+            "CARAFE",
+            "CLOCHE",
+            "GOBLET",
+            "SAUCER"
+          ],
+          "explanation": "Polished silver and crystal balanced effortlessly around Alpine curves."
+        },
+        {
+          "tier": 3,
+          "difficulty": "clever",
+          "colorKey": "blue",
+          "swatchHex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "title": "Alpine Ski Gear",
+          "words": [
+            "GOGGLES",
+            "PARKA",
+            "POLES",
+            "SKIS"
+          ],
+          "explanation": "Everything stowed in the luggage rack before stepping onto fresh snow."
+        },
+        {
+          "tier": 4,
+          "difficulty": "spicy",
+          "colorKey": "purple",
+          "swatchHex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "title": "___ CAR",
+          "words": [
+            "BUMPER",
+            "CABLE",
+            "CLOWN",
+            "SIDE"
+          ],
+          "explanation": "Bumper car, cable car, clown car, and sidecar—with CABLE tempting rail fans!"
+        }
+      ],
+      "redHerrings": [
+        "CABLE tempts players into Along a Railway Line (overhead line), while belonging strictly to ___ CAR (CABLE CAR).",
+        "POLES tempts players as trackside signal poles, while locking cleanly into Alpine Ski Gear."
+      ]
+    },
+    {
+      "id": "v4-p07-murdle",
+      "pageNumber": 7,
+      "type": "murdle",
+      "shortTitle": "Case #05: Express",
+      "title": "Case #05: The Vanished Express Timetable",
+      "noSpoilerOnLoss": true,
+      "setupBlurb": "Halfway across the Alpine viaduct, the master brass timetable vanished from the cab—leaving a punched ticket confetti dot in the Sleeper Berth.",
+      "suspects": [
+        {
+          "id": "vera",
+          "name": "Countess Vera",
+          "role": "First-Class Passenger",
+          "iconHint": "Opera binoculars"
+        },
+        {
+          "id": "henri",
+          "name": "Chef Henri",
+          "role": "Dining-Car Chef",
+          "iconHint": "Tall pleated toque"
+        },
+        {
+          "id": "miles",
+          "name": "Porter Miles",
+          "role": "Night Attendant",
+          "iconHint": "Brass luggage key"
+        }
+      ],
+      "items": [
+        {
+          "id": "punch",
+          "name": "Brass Punch"
+        },
+        {
+          "id": "cloche",
+          "name": "Silver Cloche"
+        },
+        {
+          "id": "scarf",
+          "name": "Silk Scarf"
+        }
+      ],
+      "locations": [
+        {
+          "id": "dining",
+          "name": "Dining Car"
+        },
+        {
+          "id": "berth",
+          "name": "Sleeper Berth"
+        },
+        {
+          "id": "deck",
+          "name": "Observation Deck"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Whoever stood inside the Dining Car was carrying the Silver Cloche."
+        },
+        {
+          "index": 2,
+          "text": "Countess Vera admired the snowy peaks on the Observation Deck—and never touched the Brass Punch."
+        },
+        {
+          "index": 3,
+          "text": "Chef Henri stayed completely clear of the Sleeper Berth all night."
+        }
+      ],
+      "finalQuestion": "Ticket-punch confetti led straight to the Sleeper Berth. Who hid the timetable, and what tool did they carry?",
+      "solution": {
+        "culprit": "miles",
+        "item": "punch",
+        "location": "berth",
+        "assignments": {
+          "vera": {
+            "item": "scarf",
+            "location": "deck"
+          },
+          "henri": {
+            "item": "cloche",
+            "location": "dining"
+          },
+          "miles": {
+            "item": "punch",
+            "location": "berth"
+          }
+        }
+      },
+      "revealNote": "Caught red-handed! Porter Miles delayed departure by ten minutes so the soufflés wouldn't fall.",
+      "verification": {
+        "solutionCount": 1,
+        "redundantClues": 0
+      }
+    },
+    {
+      "id": "v4-p08-word-search",
+      "pageNumber": 8,
+      "type": "word-search",
+      "shortTitle": "Sleeper Search",
+      "title": "Inside the Sleeper Train",
+      "editorialIntro": "Find eight railway words across all eight directions—toggle Clues for crisp adult mode.",
+      "revealToast": "All eight express cars inspected cleanly—green lantern ahead!",
+      "recommendedGridSize": 9,
+      "words": [
+        "SLEEPER",
+        "VIADUCT",
+        "CABOOSE",
+        "EXPRESS",
+        "RAILWAY",
+        "STATION",
+        "PORTER",
+        "TUNNEL"
+      ],
+      "adultClues": [
+        {
+          "word": "SLEEPER",
+          "clue": "Overnight coach lined with tidy bunks"
+        },
+        {
+          "word": "VIADUCT",
+          "clue": "Tall arched bridge crossing a valley"
+        },
+        {
+          "word": "CABOOSE",
+          "clue": "Red crew car bringing up the rear"
+        },
+        {
+          "word": "EXPRESS",
+          "clue": "Nonstop flyer skipping local towns"
+        },
+        {
+          "word": "RAILWAY",
+          "clue": "Twin steel iron road for locomotives"
+        },
+        {
+          "word": "STATION",
+          "clue": "Roofed boarding hall with clocks"
+        },
+        {
+          "word": "PORTER",
+          "clue": "Uniformed attendant hauling valises"
+        },
+        {
+          "word": "TUNNEL",
+          "clue": "Dark bore carved straight through rock"
+        }
+      ],
+      "grid": [
+        "REPEELSPL",
+        "ASSDUYVNE",
+        "IOSTHIPEN",
+        "LOUEAOBKN",
+        "WBVDRTDBU",
+        "AAUTTPITT",
+        "YCEFMEXOX",
+        "TRZDYNOEN",
+        "WSALSTNYA"
+      ],
+      "placements": [
+        {
+          "word": "SLEEPER",
+          "start": [
+            0,
+            6
+          ],
+          "end": [
+            0,
+            0
+          ],
+          "dir": [
+            0,
+            -1
+          ]
+        },
+        {
+          "word": "VIADUCT",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            7,
+            0
+          ],
+          "dir": [
+            1,
+            -1
+          ]
+        },
+        {
+          "word": "CABOOSE",
+          "start": [
+            6,
+            1
+          ],
+          "end": [
+            0,
+            1
+          ],
+          "dir": [
+            -1,
+            0
+          ]
+        },
+        {
+          "word": "EXPRESS",
+          "start": [
+            7,
+            7
+          ],
+          "end": [
+            1,
+            1
+          ],
+          "dir": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "word": "RAILWAY",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            6,
+            0
+          ],
+          "dir": [
+            1,
+            0
+          ]
+        },
+        {
+          "word": "STATION",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            7,
+            8
+          ],
+          "dir": [
+            1,
+            1
+          ]
+        },
+        {
+          "word": "PORTER",
+          "start": [
+            2,
+            6
+          ],
+          "end": [
+            7,
+            1
+          ],
+          "dir": [
+            1,
+            -1
+          ]
+        },
+        {
+          "word": "TUNNEL",
+          "start": [
+            5,
+            8
+          ],
+          "end": [
+            0,
+            8
+          ],
+          "dir": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "verification": {
+        "exactSingleOccurrence": true,
+        "wordCount": 8
+      }
+    },
+    {
+      "id": "v4-p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Alpine 7×7",
+      "title": "Trans-Alpine Finale 7×7",
+      "authorNote": "Fourteen crisp everyday words crossing MARTENS and GRATERS—zero repeats across Issues 1–4.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "###GREW",
+        "##CRAVE",
+        "#SOARED",
+        "MARTENS",
+        "OLDEST#",
+        "OVERT##",
+        "REDS###"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "GREW",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Shot up taller over the summer break"
+          },
+          {
+            "number": 5,
+            "answer": "CRAVE",
+            "row": 1,
+            "col": 2,
+            "length": 5,
+            "clue": "Strongly hanker for warm sourdough toast"
+          },
+          {
+            "number": 6,
+            "answer": "SOARED",
+            "row": 2,
+            "col": 1,
+            "length": 6,
+            "clue": "Glided high above the rocky mountain ridge"
+          },
+          {
+            "number": 7,
+            "answer": "MARTENS",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Sturdy lace-up boots (Dr. ___) or furry forest weasels"
+          },
+          {
+            "number": 8,
+            "answer": "OLDEST",
+            "row": 4,
+            "col": 0,
+            "length": 6,
+            "clue": "Firstborn sibling in the family photo"
+          },
+          {
+            "number": 9,
+            "answer": "OVERT",
+            "row": 5,
+            "col": 0,
+            "length": 5,
+            "clue": "Plainly visible—not even trying to stay secret"
+          },
+          {
+            "number": 10,
+            "answer": "REDS",
+            "row": 6,
+            "col": 0,
+            "length": 4,
+            "clue": "Bold dining-car wines, or Cincinnati's ballclub"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "GRATERS",
+            "row": 0,
+            "col": 3,
+            "length": 7,
+            "clue": "Kitchen tools shredding cheddar and lemon zest"
+          },
+          {
+            "number": 2,
+            "answer": "RAREST",
+            "row": 0,
+            "col": 4,
+            "length": 6,
+            "clue": "Hardest collector stamp to track down"
+          },
+          {
+            "number": 3,
+            "answer": "EVENT",
+            "row": 0,
+            "col": 5,
+            "length": 5,
+            "clue": "Gala affair circled in red on your calendar"
+          },
+          {
+            "number": 4,
+            "answer": "WEDS",
+            "row": 0,
+            "col": 6,
+            "length": 4,
+            "clue": "Ties the knot in front of friends"
+          },
+          {
+            "number": 5,
+            "answer": "CORDED",
+            "row": 1,
+            "col": 2,
+            "length": 6,
+            "clue": "Ribbed like vintage velvet—or plugged into an outlet"
+          },
+          {
+            "number": 6,
+            "answer": "SALVE",
+            "row": 2,
+            "col": 1,
+            "length": 5,
+            "clue": "Soothing herbal balm for chapped winter knuckles"
+          },
+          {
+            "number": 7,
+            "answer": "MOOR",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Tie a sailboat securely to a harbor dock"
+          }
+        ]
+      },
+      "verification": {
+        "symmetric180": true,
+        "connected": true,
+        "allCellsChecked": true,
+        "wordCount": 14
+      }
+    }
+  ]
+}
