@@ -1,12 +1,18 @@
 {
-  "schemaVersion": "2.1.0",
+  "schemaVersion": "3.0.0",
   "brandIdentity": "THE GRAND MINIATURE",
-  "releasePhase": "sprint7-ux-clarity-36-books",
+  "releasePhase": "sprint7-44-books-flagship",
   "designContract": {
-    "totalBooks": 36,
-    "totalByKindEntries": 37,
-    "legacyCombinedKinds": ["maze-zip"],
-    "categories": ["word", "logic", "visual"],
+    "totalBooks": 44,
+    "totalByKindEntries": 45,
+    "legacyCombinedKinds": [
+      "maze-zip"
+    ],
+    "categories": [
+      "word",
+      "logic",
+      "visual"
+    ],
     "minHookWords": 5,
     "maxHookWords": 8,
     "maxPlainNameChars": 22,
@@ -15,13 +21,31 @@
     "zeroCrypticTitles": true,
     "zeroVaultSubstrings": true,
     "zeroOSEmojis": true,
-    "zeroBannedSlop": true
+    "zeroBannedSlop": true,
+    "totalClassicBooks": 36,
+    "totalOriginalBooks": 8
   },
   "filterBar": [
-    { "id": "all", "label": "All" },
-    { "id": "word", "label": "Word" },
-    { "id": "logic", "label": "Logic" },
-    { "id": "visual", "label": "Visual" }
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "word",
+      "label": "Word"
+    },
+    {
+      "id": "logic",
+      "label": "Logic"
+    },
+    {
+      "id": "visual",
+      "label": "Visual"
+    },
+    {
+      "id": "originals",
+      "label": "Originals"
+    }
   ],
   "aliases": {
     "crossword": "mini-crossword",
@@ -320,6 +344,174 @@
       "bookTitle": "The Maze Book",
       "category": "visual",
       "oneLineHook": "Trace an unbroken path from start to exit."
+    },
+    {
+      "kind": "leap-spell",
+      "plainName": "Leap-Spell",
+      "shortName": "Leap-Spell",
+      "pluralName": "Leap-Spell Boards",
+      "bookTitle": "The Leap-Spell Book",
+      "category": "word",
+      "oneLineHook": "Jump letter pegs to spell one hidden word.",
+      "oneLinePitch": "Jump letter pegs to spell one hidden word.",
+      "coverTagline": "Jump letter pegs to leave one winning word.",
+      "searchKeywords": [
+        "leap-spell",
+        "peg",
+        "solitaire",
+        "word",
+        "letters",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "ortho-twins",
+      "plainName": "Ortho-Twins",
+      "shortName": "Ortho-Twins",
+      "pluralName": "Ortho-Twins Courtyards",
+      "bookTitle": "The Ortho-Twins Book",
+      "category": "logic",
+      "oneLineHook": "Steer two walkers always stepping 90° apart.",
+      "oneLinePitch": "Steer two walkers always stepping 90° apart.",
+      "coverTagline": "Two walkers locked 90° apart. One shared landing.",
+      "searchKeywords": [
+        "ortho-twins",
+        "walkers",
+        "coupled",
+        "courtyard",
+        "maze",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "bit-cascade",
+      "plainName": "Bit-Cascade",
+      "shortName": "Bit-Cascade",
+      "pluralName": "Bit-Cascade Matrices",
+      "bookTitle": "The Bit-Cascade Book",
+      "category": "logic",
+      "oneLineHook": "Plant seed 1s to light every Gold Target.",
+      "oneLinePitch": "Plant seed 1s to light every Gold Target.",
+      "coverTagline": "Drop two seeds. Spark a chain across the matrix.",
+      "searchKeywords": [
+        "bit-cascade",
+        "binary",
+        "chain",
+        "wave",
+        "matrix",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "brass-tension",
+      "plainName": "Brass Tension",
+      "shortName": "Brass Tension",
+      "pluralName": "Brass Tension Boards",
+      "bookTitle": "The Brass Tension Book",
+      "category": "logic",
+      "oneLineHook": "Tap numbered pins in exact gauge order.",
+      "oneLinePitch": "Tap numbered pins in exact gauge order.",
+      "coverTagline": "Read shifting gauges. Press every pin in sequence.",
+      "searchKeywords": [
+        "brass-tension",
+        "pins",
+        "gauges",
+        "sequence",
+        "order",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "stride-sort",
+      "plainName": "Stride-Sort",
+      "shortName": "Stride-Sort",
+      "pluralName": "Stride-Sort Trays",
+      "bookTitle": "The Stride-Sort Book",
+      "category": "logic",
+      "oneLineHook": "Leap any tile exactly its number of spaces.",
+      "oneLinePitch": "Leap any tile exactly its number of spaces.",
+      "coverTagline": "Vault each tile by its exact printed number.",
+      "searchKeywords": [
+        "stride-sort",
+        "swap",
+        "sort",
+        "leap",
+        "numbers",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "self-count",
+      "plainName": "Self-Count",
+      "shortName": "Self-Count",
+      "pluralName": "Self-Count Grids",
+      "bookTitle": "The Self-Count Book",
+      "category": "logic",
+      "oneLineHook": "Fill digits counting themselves in rows and columns.",
+      "oneLinePitch": "Fill digits counting themselves in rows and columns.",
+      "coverTagline": "No walls, no clues—just digits counting themselves.",
+      "searchKeywords": [
+        "self-count",
+        "census",
+        "numbers",
+        "digits",
+        "grid",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "twin-press",
+      "plainName": "Twin-Press",
+      "shortName": "Twin-Press",
+      "pluralName": "Twin-Press Boards",
+      "bookTitle": "The Twin-Press Book",
+      "category": "logic",
+      "oneLineHook": "Carve a stamp that prints twice rotated.",
+      "oneLinePitch": "Carve a stamp that prints twice rotated.",
+      "coverTagline": "One carved block. Two rotated ink impressions.",
+      "searchKeywords": [
+        "twin-press",
+        "stamp",
+        "printmaking",
+        "rotation",
+        "spatial",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    {
+      "kind": "sum-twin",
+      "plainName": "Sum-Twin",
+      "shortName": "Sum-Twin",
+      "pluralName": "Sum-Twin Boards",
+      "bookTitle": "The Sum-Twin Book",
+      "category": "word",
+      "oneLineHook": "Spell two stacked words matching every column sum.",
+      "oneLinePitch": "Spell two stacked words matching every column sum.",
+      "coverTagline": "A=1 to Z=26—balance two real words at once.",
+      "searchKeywords": [
+        "sum-twin",
+        "alphabet",
+        "column sums",
+        "twin words",
+        "word",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
     }
   ],
   "byKind": {
@@ -581,6 +773,184 @@
       "bookTitle": "The Maze & Zip Book",
       "category": "visual",
       "oneLineHook": "Trace paths through mazes and numbered grids."
+    },
+    "leap-spell": {
+      "plainName": "Leap-Spell",
+      "shortName": "Leap-Spell",
+      "pluralName": "Leap-Spell Boards",
+      "bookTitle": "The Leap-Spell Book",
+      "category": "word",
+      "oneLineHook": "Jump letter pegs to spell one hidden word.",
+      "oneLinePitch": "Jump letter pegs to spell one hidden word.",
+      "coverTagline": "Jump letter pegs to leave one winning word.",
+      "searchKeywords": [
+        "leap-spell",
+        "peg",
+        "solitaire",
+        "word",
+        "letters",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "ortho-twins": {
+      "plainName": "Ortho-Twins",
+      "shortName": "Ortho-Twins",
+      "pluralName": "Ortho-Twins Courtyards",
+      "bookTitle": "The Ortho-Twins Book",
+      "category": "logic",
+      "oneLineHook": "Steer two walkers always stepping 90° apart.",
+      "oneLinePitch": "Steer two walkers always stepping 90° apart.",
+      "coverTagline": "Two walkers locked 90° apart. One shared landing.",
+      "searchKeywords": [
+        "ortho-twins",
+        "walkers",
+        "coupled",
+        "courtyard",
+        "maze",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "bit-cascade": {
+      "plainName": "Bit-Cascade",
+      "shortName": "Bit-Cascade",
+      "pluralName": "Bit-Cascade Matrices",
+      "bookTitle": "The Bit-Cascade Book",
+      "category": "logic",
+      "oneLineHook": "Plant seed 1s to light every Gold Target.",
+      "oneLinePitch": "Plant seed 1s to light every Gold Target.",
+      "coverTagline": "Drop two seeds. Spark a chain across the matrix.",
+      "searchKeywords": [
+        "bit-cascade",
+        "binary",
+        "chain",
+        "wave",
+        "matrix",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "brass-tension": {
+      "plainName": "Brass Tension",
+      "shortName": "Brass Tension",
+      "pluralName": "Brass Tension Boards",
+      "bookTitle": "The Brass Tension Book",
+      "category": "logic",
+      "oneLineHook": "Tap numbered pins in exact gauge order.",
+      "oneLinePitch": "Tap numbered pins in exact gauge order.",
+      "coverTagline": "Read shifting gauges. Press every pin in sequence.",
+      "searchKeywords": [
+        "brass-tension",
+        "pins",
+        "gauges",
+        "sequence",
+        "order",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "stride-sort": {
+      "plainName": "Stride-Sort",
+      "shortName": "Stride-Sort",
+      "pluralName": "Stride-Sort Trays",
+      "bookTitle": "The Stride-Sort Book",
+      "category": "logic",
+      "oneLineHook": "Leap any tile exactly its number of spaces.",
+      "oneLinePitch": "Leap any tile exactly its number of spaces.",
+      "coverTagline": "Vault each tile by its exact printed number.",
+      "searchKeywords": [
+        "stride-sort",
+        "swap",
+        "sort",
+        "leap",
+        "numbers",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "self-count": {
+      "plainName": "Self-Count",
+      "shortName": "Self-Count",
+      "pluralName": "Self-Count Grids",
+      "bookTitle": "The Self-Count Book",
+      "category": "logic",
+      "oneLineHook": "Fill digits counting themselves in rows and columns.",
+      "oneLinePitch": "Fill digits counting themselves in rows and columns.",
+      "coverTagline": "No walls, no clues—just digits counting themselves.",
+      "searchKeywords": [
+        "self-count",
+        "census",
+        "numbers",
+        "digits",
+        "grid",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "twin-press": {
+      "plainName": "Twin-Press",
+      "shortName": "Twin-Press",
+      "pluralName": "Twin-Press Boards",
+      "bookTitle": "The Twin-Press Book",
+      "category": "logic",
+      "oneLineHook": "Carve a stamp that prints twice rotated.",
+      "oneLinePitch": "Carve a stamp that prints twice rotated.",
+      "coverTagline": "One carved block. Two rotated ink impressions.",
+      "searchKeywords": [
+        "twin-press",
+        "stamp",
+        "printmaking",
+        "rotation",
+        "spatial",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
+    },
+    "sum-twin": {
+      "plainName": "Sum-Twin",
+      "shortName": "Sum-Twin",
+      "pluralName": "Sum-Twin Boards",
+      "bookTitle": "The Sum-Twin Book",
+      "category": "word",
+      "oneLineHook": "Spell two stacked words matching every column sum.",
+      "oneLinePitch": "Spell two stacked words matching every column sum.",
+      "coverTagline": "A=1 to Z=26—balance two real words at once.",
+      "searchKeywords": [
+        "sum-twin",
+        "alphabet",
+        "column sums",
+        "twin words",
+        "word",
+        "original"
+      ],
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE"
     }
-  }
+  },
+  "spotlightShelf": {
+    "id": "only-here-originals",
+    "shelfTitle": "★ Only Here — Original Puzzles",
+    "shelfTitlePlain": "Only Here — Original Puzzles",
+    "subtitle": "Brand-new tactile puzzles invented exclusively for The Grand Miniature.",
+    "filterPillLabel": "Originals",
+    "badgeLabel": "ONLY HERE"
+  },
+  "originalsChampionshipOrder": [
+    "leap-spell",
+    "ortho-twins",
+    "bit-cascade",
+    "brass-tension",
+    "stride-sort",
+    "self-count",
+    "twin-press",
+    "sum-twin"
+  ]
 }

@@ -102,15 +102,15 @@ const HANGMAN_ISSUE_THEMES: Record<string, HangmanIssueTheme> = {
     variant: 'bolt',
   },
   'v6-': {
-    unitSingular: 'pin',
-    unitPlural: 'pins',
-    unitAriaPlural: 'deck rigging pins',
-    promptLine: 'Crack the phrase before the deck pins snap!',
-    winShort: 'Beacon bright! Read the note below.',
-    lossLabel: 'BEACON DARK',
-    lossHeadline: 'Beacon Dark!',
-    lossBody: 'The lighthouse shutter dropped — reset the deck pins and try again!',
-    missCallNotice: 'Not quite — one deck pin snapped!',
+    unitSingular: 'dive-bolt',
+    unitPlural: 'dive-bolts',
+    unitAriaPlural: 'bronze dive-bolts',
+    promptLine: 'Crack the phrase before the bronze dive-bolts pop!',
+    winShort: 'Winch locked! Read the note below.',
+    lossLabel: 'BASKET SPLASHED',
+    lossHeadline: 'Basket Splashed!',
+    lossBody: 'The sunken phrase slipped the cable — reset the six bronze dive-bolts and try again!',
+    missCallNotice: 'Not quite — one bronze dive-bolt popped!',
     variant: 'bolt',
   },
   'v7-': {
@@ -1462,8 +1462,7 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                     cursor: 'pointer',
                   }}
                 >
-                  Next Phrase (#{((state.entryIndex + 1) % puzzle.entries.length) + 1}/
-                  {puzzle.entries.length}) →
+                  Next Phrase →
                 </button>
               )}
             </div>

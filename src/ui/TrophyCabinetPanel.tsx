@@ -26,6 +26,7 @@ import {
   type HydratedOverallMilestone,
   type HydratedTrophyPlaqueTier,
 } from '../puzzles/shared/trophyCatalogAdapter';
+import { isFeaturedOriginalKind } from '../shell/gameModeCatalog';
 import './trophyCabinet.css';
 
 export type TrophyFilterMode = 'all' | 'gold' | 'silver' | 'bronze' | 'locked';
@@ -533,9 +534,11 @@ export const TrophyCabinetPanel: React.FC<TrophyCabinetPanelProps> = ({
               <span className="tc-detail-slip-kicker">
                 {selectedOverall
                   ? selectedOverall.category
-                  : selectedGenre?.isIllustratedArtGenre
-                    ? 'Illustrated Atelier Discipline'
-                    : 'Anthology Discipline'}
+                  : selectedGenre && isFeaturedOriginalKind(String(selectedGenre.kind))
+                    ? '★ Only Here Original'
+                    : selectedGenre?.isIllustratedArtGenre
+                      ? 'Illustrated Atelier Discipline'
+                      : 'Anthology Discipline'}
               </span>
               <h4 className="tc-detail-slip-title">
                 {selectedOverall ? selectedOverall.displayName : selectedGenre?.displayName}
@@ -665,57 +668,94 @@ export const TrophyCabinetPanel: React.FC<TrophyCabinetPanelProps> = ({
             </div>
           )}
 
-          {/* Section B: Thirty-Five Discipline Plaques (35 Locked Genres x 3 Tiers = 105 Medallions) */}
-          {filteredGenres.length > 0 && (
-            <div className="tc-section">
-              <div className="tc-section-head">
-                <h4 className="tc-section-title">{uiCopy.genreSectionTitle}</h4>
-                <span className="tc-section-meta fb-tabular">
-                  {filteredGenres.length} of {genrePlaques.length} Disciplines
-                </span>
-              </div>
-              <div className="tc-genre-grid" data-testid="trophy-genre-grid">
-                {filteredGenres.map((genre) => {
-                  const nextTier = getNextActiveTier(genre);
-                  const isSelected = selected?.scope === 'genre' && selected.kind === genre.kind;
-                  return (
-                    <button
-                      key={genre.kind}
-                      type="button"
-                      className="tc-genre-card"
-                      data-trophy-kind={genre.kind}
-                      data-highest-tier={genre.highestTier}
-                      data-selected={isSelected ? 'true' : 'false'}
-                      aria-pressed={isSelected}
-                      onClick={() => {
-                        onPlayFoley?.('hint_rustle');
-                        setSelected(isSelected ? null : { scope: 'genre', kind: genre.kind });
-                      }}
-                    >
-                      <span className="tc-genre-top">
-                        <TrophyMedallionSvg tier={genre.highestTier} size={32} decorative />
-                        <TierTrioPips
-                          bronzeUnlocked={genre.bronze.unlocked}
-                          silverUnlocked={genre.silver.unlocked}
-                          goldUnlocked={genre.gold.unlocked}
-                          size={12}
-                        />
+          {/* Section B: Featured Originals (8 Disciplines) + Classic Puzzle Books (36 Disciplines) */}
+          {filteredGenres.length > 0 && (() => {
+            const filteredOriginals = filteredGenres.filter((g) =>
+              isFeaturedOriginalKind(String(g.kind)),
+            );
+            const filteredClassics = filteredGenres.filter(
+              (g) => !isFeaturedOriginalKind(String(g.kind)),
+            );
+            const totalOriginalsCount = genrePlaques.filter((g) =>
+              isFeaturedOriginalKind(String(g.kind)),
+            ).length;
+            const totalClassicsCount = genrePlaques.length - totalOriginalsCount;
+
+            const renderGenreCard = (genre: HydratedGenreTrophy, isOrig: boolean) => {
+              const nextTier = getNextActiveTier(genre);
+              const isSelected = selected?.scope === 'genre' && selected.kind === genre.kind;
+              return (
+                <button
+                  key={genre.kind}
+                  type="button"
+                  className="tc-genre-card"
+                  data-trophy-kind={genre.kind}
+                  data-original={isOrig ? 'true' : 'false'}
+                  data-highest-tier={genre.highestTier}
+                  data-selected={isSelected ? 'true' : 'false'}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    onPlayFoley?.('hint_rustle');
+                    setSelected(isSelected ? null : { scope: 'genre', kind: genre.kind });
+                  }}
+                >
+                  <span className="tc-genre-top">
+                    <TrophyMedallionSvg tier={genre.highestTier} size={32} decorative />
+                    <TierTrioPips
+                      bronzeUnlocked={genre.bronze.unlocked}
+                      silverUnlocked={genre.silver.unlocked}
+                      goldUnlocked={genre.gold.unlocked}
+                      size={12}
+                    />
+                  </span>
+                  {isOrig && <span className="tc-original-kicker">★ ONLY HERE</span>}
+                  <span className="tc-genre-name">{genre.displayName}</span>
+                  <span
+                    className="tc-genre-progress fb-tabular"
+                    data-complete={nextTier === null ? 'true' : 'false'}
+                  >
+                    {nextTier
+                      ? `${nextTier.progressCurrent}/${nextTier.progressTarget} → ${TIER_DISPLAY_LABEL[nextTier.tier]}`
+                      : '✦ Solid Gold'}
+                  </span>
+                </button>
+              );
+            };
+
+            return (
+              <>
+                {filteredOriginals.length > 0 && (
+                  <div className="tc-section tc-section--originals">
+                    <div className="tc-section-head">
+                      <h4 className="tc-section-title">★ Original Puzzles</h4>
+                      <span className="tc-section-meta fb-tabular">
+                        {filteredOriginals.length} of {totalOriginalsCount} Only Here
                       </span>
-                      <span className="tc-genre-name">{genre.displayName}</span>
-                      <span
-                        className="tc-genre-progress fb-tabular"
-                        data-complete={nextTier === null ? 'true' : 'false'}
-                      >
-                        {nextTier
-                          ? `${nextTier.progressCurrent}/${nextTier.progressTarget} → ${TIER_DISPLAY_LABEL[nextTier.tier]}`
-                          : '✦ Solid Gold'}
+                    </div>
+                    <div className="tc-genre-grid" data-testid="trophy-originals-grid">
+                      {filteredOriginals.map((genre) => renderGenreCard(genre, true))}
+                    </div>
+                  </div>
+                )}
+
+                {filteredClassics.length > 0 && (
+                  <div className="tc-section">
+                    <div className="tc-section-head">
+                      <h4 className="tc-section-title">
+                        {totalOriginalsCount > 0 ? 'Classic Puzzle Books' : uiCopy.genreSectionTitle}
+                      </h4>
+                      <span className="tc-section-meta fb-tabular">
+                        {filteredClassics.length} of {totalClassicsCount} Disciplines
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                    </div>
+                    <div className="tc-genre-grid" data-testid="trophy-genre-grid">
+                      {filteredClassics.map((genre) => renderGenreCard(genre, false))}
+                    </div>
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </>
       )}
     </section>

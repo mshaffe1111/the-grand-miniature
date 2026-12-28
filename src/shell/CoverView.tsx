@@ -52,7 +52,7 @@ export const CoverView: React.FC<CoverViewProps> = ({
   anthologyTotalPuzzles,
   anthologySolvedPuzzles,
   trophyEarnedCount,
-  trophyTotalCount = 123,
+  trophyTotalCount = 147,
   continueLabel,
   onContinue,
   onOpenPrimary,
@@ -161,9 +161,11 @@ export const CoverView: React.FC<CoverViewProps> = ({
           <h1 className="fb-cover-masthead">{manifest.title}</h1>
           <p className="fb-cover-subtitle">
             {isUnifiedLibrary
-              ? displayGameCount === 36
-                ? 'Thirty-Six Illustrated Books of Classic Word, Logic & Visual Puzzles'
-                : `${displayGameCount} Illustrated Books of Classic Word, Logic & Visual Puzzles`
+              ? displayGameCount === 44
+                ? 'Forty-Four Illustrated Books of Original & Classic Puzzles'
+                : displayGameCount === 36
+                  ? 'Thirty-Six Illustrated Books of Classic Word, Logic & Visual Puzzles'
+                  : `${displayGameCount} Illustrated Books of Original & Classic Puzzles`
               : manifest.subtitle}
           </p>
         </header>
@@ -181,7 +183,11 @@ export const CoverView: React.FC<CoverViewProps> = ({
                 src={coverSrc}
                 width={1536}
                 height={2048}
-                alt={`${manifest.title} — ${manifest.subtitle} cover illustration`}
+                alt={
+                  isUnifiedLibrary
+                    ? `${manifest.title} — Inside the Brass Pocket Watch cover illustration`
+                    : `${manifest.title} — ${manifest.subtitle} cover illustration`
+                }
                 fetchPriority="high"
                 loading="eager"
                 decoding="sync"

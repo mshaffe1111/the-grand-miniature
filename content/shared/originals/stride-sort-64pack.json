@@ -1,0 +1,4068 @@
+{
+  "schemaVersion": 1,
+  "gameId": "strideSort",
+  "slug": "stride-sort",
+  "title": "Stride-Sort — Sixty-Four Acrobatic Trays",
+  "subtitle": "Leap-swap numbered brass slugs by their exact printed stride distance to sort the tray on par.",
+  "fieldGuide": {
+    "title": "Stride-Sort",
+    "goal": "Leap-swap numbered tiles by their exact printed distance to sort the tray from 1 upward.",
+    "steps": [
+      "Tap any numbered tile K to light up landing spots sitting exactly K spaces away.",
+      "Tap a glowing spot (or let a single target auto-leap) to swap both tiles cleanly.",
+      "Sort every tile from 1 upward in ascending order—match Par to claim a Gold Seal!"
+    ],
+    "controlsHint": "Tap any numbered tile to leap-swap; tap Undo anytime to test new lines.",
+    "masterTip": "Large numbers can only leap from the tray's outer ends—seat your biggest tiles early!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "ss-01-first-vault",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "First Brass Vault",
+      "subtitle": "Tap any numbered tile to leap-swap exactly its own value left or right—sort 1 through 5 in par moves!",
+      "size": 5,
+      "start": [
+        5,
+        1,
+        3,
+        2,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 3,
+      "optimalMoves": [
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Smooth landings! All five brass tiles clicked into order.",
+      "proof": {
+        "exactShortestPar": 3,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 3,
+        "bigJumpsCount": 1
+      }
+    },
+    {
+      "id": "ss-02-spring-deck",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Four-Leap Spring Deck",
+      "subtitle": "Tiles 3 and 4 make sweeping jumps across the 5-slot tray—use them as bridges to park the smaller numbers.",
+      "size": 5,
+      "start": [
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 4,
+      "optimalMoves": [
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Four acrobatic swaps and not a single wasted hop!",
+      "proof": {
+        "exactShortestPar": 4,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 2
+      }
+    },
+    {
+      "id": "ss-03-six-tray-flip",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Six-Slot Tumbler",
+      "subtitle": "Six numbered brass slugs—remember a tile can only reach a slot at its exact stride distance!",
+      "size": 6,
+      "start": [
+        6,
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Tumbler aligned 1 through 6 right on par!",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-04-atelier-leap",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Atelier Stride Chain",
+      "subtitle": "Seven precise swaps on a 6-tile tray—sometimes you must bounce a parked tile aside for a turn to unlock the ends.",
+      "size": 6,
+      "start": [
+        3,
+        1,
+        2,
+        4,
+        6,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Masterful stride chain! Every slug vaulted cleanly home.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-05-grand-seven",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Grand Seven Acrobatics",
+      "subtitle": "Spicy 7-tile press tray—plan a deep sequence of exact-distance leaps to untangle 1 through 7 in par!",
+      "size": 7,
+      "start": [
+        3,
+        1,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Grand Seven sorted right on par! Pure acrobatic elegance.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Cabinet Deck I-06",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        5,
+        1,
+        4,
+        3,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 2
+      }
+    },
+    {
+      "id": "ss-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Marble Slide I-07",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        2,
+        3,
+        4,
+        1,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 3,
+      "optimalMoves": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 3,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 1,
+        "bigJumpsCount": 0
+      }
+    },
+    {
+      "id": "ss-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Copper Ladder I-08",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        3,
+        1,
+        4,
+        5,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Ivory Bench I-09",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        4,
+        1,
+        5,
+        3,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 4,
+      "optimalMoves": [
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 4,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 3,
+        "bigJumpsCount": 1
+      }
+    },
+    {
+      "id": "ss-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Milled Tumbler I-10",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        2,
+        1,
+        5,
+        3,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 2
+      }
+    },
+    {
+      "id": "ss-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Chiseled Vault I-11",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        3,
+        1,
+        5,
+        4,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 3,
+      "optimalMoves": [
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 3,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 2,
+        "bigJumpsCount": 0
+      }
+    },
+    {
+      "id": "ss-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Bindery Springboard I-12",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        2,
+        1,
+        3,
+        5,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Octavo Tray I-13",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 4,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 4,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 3,
+        "bigJumpsCount": 1
+      }
+    },
+    {
+      "id": "ss-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Onyx Rack I-14",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        5,
+        2,
+        1,
+        3,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 2
+      }
+    },
+    {
+      "id": "ss-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Gilded Carousel I-15",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        4,
+        3,
+        1,
+        2,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 3,
+      "optimalMoves": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 3,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 2,
+        "bigJumpsCount": 0
+      }
+    },
+    {
+      "id": "ss-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Satin Deck I-16",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        4,
+        1,
+        2,
+        5,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Stamped Slide I-17",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 4,
+      "optimalMoves": [
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 4,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 3,
+        "bigJumpsCount": 1
+      }
+    },
+    {
+      "id": "ss-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Northlight Ladder I-18",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        3,
+        1,
+        2,
+        5,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Pocket Bench I-19",
+      "subtitle": "Tap any numbered slug to leap-swap exactly its printed value left or right—sort 1 through 5 on par!",
+      "size": 5,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "par": 3,
+      "optimalMoves": [
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 3,
+        "reachableStatesInGraph": 120,
+        "totalPermutations": 120,
+        "distinctTilesMoved": 3,
+        "bigJumpsCount": 1
+      }
+    },
+    {
+      "id": "ss-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Slate Tumbler II-20",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        2,
+        1,
+        5,
+        3,
+        6,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Pewter Vault II-21",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        1,
+        2,
+        5,
+        4,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Crimson Springboard II-22",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        6,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Beveled Tray II-23",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        4,
+        2,
+        3,
+        6,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Honed Rack II-24",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        5,
+        4,
+        2,
+        6,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Foundry Carousel II-25",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        5,
+        1,
+        6,
+        2,
+        3,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Vellum Deck II-26",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        1,
+        2,
+        6,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Silver Slide II-27",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        4,
+        5,
+        2,
+        6,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Burnished Ladder II-28",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        5,
+        1,
+        2,
+        4,
+        6,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Polished Bench II-29",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        1,
+        6,
+        2,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Woven Tumbler II-30",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        4,
+        1,
+        5,
+        2,
+        6,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Parlor Vault II-31",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        2,
+        1,
+        4,
+        3,
+        6,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Folio Springboard II-32",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        5,
+        2,
+        3,
+        6,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Ochre Tray II-33",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        4,
+        6,
+        2,
+        5,
+        1
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Walnut Rack II-34",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        6,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Cobalt Carousel II-35",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        2,
+        1,
+        6,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 4
+      }
+    },
+    {
+      "id": "ss-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Lacquered Deck II-36",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        1,
+        6,
+        4,
+        2,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Tarnished Slide II-37",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Atelier Ladder II-38",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        3,
+        6,
+        2,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Linen Bench II-39",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        5,
+        1,
+        2,
+        3,
+        6,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Bronze Tumbler II-40",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        3,
+        6,
+        2,
+        5,
+        4,
+        1
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Amber Vault II-41",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        1,
+        5,
+        6,
+        2,
+        4,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 5,
+      "optimalMoves": [
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 5,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 4,
+        "bigJumpsCount": 2
+      }
+    },
+    {
+      "id": "ss-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Etched Springboard II-42",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        2,
+        1,
+        6,
+        3,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 6,
+      "optimalMoves": [
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 6,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 3
+      }
+    },
+    {
+      "id": "ss-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Fluted Tray II-43",
+      "subtitle": "Six numbered brass slugs—use big 4- and 5-space leaps as springboards to sort 1 through 6 on par!",
+      "size": 6,
+      "start": [
+        4,
+        1,
+        2,
+        6,
+        3,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "par": 7,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "reachableStatesInGraph": 720,
+        "totalPermutations": 720,
+        "distinctTilesMoved": 5,
+        "bigJumpsCount": 5
+      }
+    },
+    {
+      "id": "ss-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Gallery Rack III-44",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        3,
+        5,
+        1,
+        6,
+        4,
+        7,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Quarto Carousel III-45",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        5,
+        1,
+        2,
+        3,
+        7,
+        4,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Garnet Deck III-46",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        3,
+        1,
+        2,
+        6,
+        7,
+        5,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Birch Slide III-47",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        1,
+        3,
+        2,
+        5,
+        7,
+        4,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 10,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Velvet Ladder III-48",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        3,
+        1,
+        7,
+        4,
+        6,
+        2,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Engraved Bench III-49",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        7,
+        3,
+        5,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Sunlit Tumbler III-50",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        6,
+        7,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Cabinet Vault III-51",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        1,
+        3,
+        2,
+        6,
+        7,
+        5,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 10,
+      "optimalMoves": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Marble Springboard III-52",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        1,
+        6,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Copper Tray III-53",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        5,
+        1,
+        2,
+        6,
+        4,
+        7,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Ivory Rack III-54",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        5,
+        1,
+        2,
+        6,
+        7,
+        4,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Milled Carousel III-55",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        6,
+        1,
+        2,
+        5,
+        3,
+        7,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 10,
+      "optimalMoves": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Chiseled Deck III-56",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        3,
+        5,
+        2,
+        6,
+        1,
+        7,
+        4
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Bindery Slide III-57",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        5,
+        7,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Octavo Ladder III-58",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        5,
+        3,
+        7,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Onyx Bench III-59",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        7,
+        6,
+        3,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 10,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Gilded Tumbler III-60",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        5,
+        1,
+        3,
+        6,
+        7,
+        2
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    },
+    {
+      "id": "ss-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Satin Vault III-61",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        5,
+        1,
+        2,
+        7,
+        4,
+        3,
+        6
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 8,
+      "optimalMoves": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Exact stride mastery! Sorted right on par without a wasted hop.",
+      "proof": {
+        "exactShortestPar": 8,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 6
+      }
+    },
+    {
+      "id": "ss-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Stamped Springboard III-62",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        1,
+        2,
+        6,
+        5,
+        7,
+        3
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 9,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean acrobatic run! Every tile clicked home into its slot.",
+      "proof": {
+        "exactShortestPar": 9,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Northlight Tray III-63",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        1,
+        6,
+        2,
+        3,
+        7,
+        4,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 10,
+      "optimalMoves": [
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp tray finish! Big leaps and neat landings right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 7
+      }
+    },
+    {
+      "id": "ss-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Pocket Rack III-64",
+      "subtitle": "Spicy 7-slug tray—plan a multi-leap sequence from the outer ends to sort 1 through 7 right on par!",
+      "size": 7,
+      "start": [
+        4,
+        6,
+        2,
+        7,
+        1,
+        3,
+        5
+      ],
+      "goal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "par": 11,
+      "optimalMoves": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Smooth landings! Every brass slug vaulted straight into ascending order.",
+      "proof": {
+        "exactShortestPar": 11,
+        "reachableStatesInGraph": 5040,
+        "totalPermutations": 5040,
+        "distinctTilesMoved": 6,
+        "bigJumpsCount": 8
+      }
+    }
+  ]
+}

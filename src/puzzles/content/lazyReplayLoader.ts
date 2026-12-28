@@ -1,13 +1,14 @@
 /**
- * Sprint 5–6 Zero-Initial-Boot Lazy Replay Loader (`1,871` Unique Live Boards at `+0 kB` to `index`).
+ * Sprint 5–7 Zero-Initial-Boot Lazy Replay Loader (`2,058+` Unique Live Boards at `+0 kB` to `index`).
  *
- * Dynamically imports 18 dedicated `< 95 kB` lazy chunks strictly on demand:
+ * Dynamically imports 21 dedicated `< 95 kB` lazy chunks strictly on demand:
  *  - Wave 5: `wave5a` (pack7), `wave5b` (pack8), `wave5c` (pack9), `pack11`
  *  - Wave 6: `wave6a` (pack12), `wave6b` (pack13), `wave6c` (pack14), `wave6d` (pack16)
  *  - Wave 7: `wave7a` (pack17), `wave7b` (pack18), `wave7c` (pack19)
  *  - Arcade I/II: `arcade1Wave1` (pack21), `arcade2Wave1` (pack20), `arcade2Wave2` (pack24)
  *  - Wave 8: `wave8a` (pack22), `wave8b` (pack23 Logic 44.3 kB), `wave8c` (pack23 Prose 56.4 kB)
  *  - Wave 9: `wave9a` (pack25 Grand Milestone +80 boards)
+ *  - Wave 10: `wave10a` (pack26 +76 Arcade I), `wave10b` (pack27 Logic +40), `wave10c` (pack27 Prose +20)
  *
  * Every per-engine aggregator resolves via deterministic `Promise.all([...])` + ID dedupe
  * so out-of-order network resolution can NEVER shift board indices (Pass 38 save-bleed invariant!).
@@ -64,6 +65,9 @@ type Wave8aMod = typeof import('./wave8aLazy');
 type Wave8bMod = typeof import('./wave8bLazy');
 type Wave8cMod = typeof import('./wave8cLazy');
 type Wave9aMod = typeof import('./wave9aLazy');
+type Wave10aMod = typeof import('./wave10aLazy');
+type Wave10bMod = typeof import('./wave10bLazy');
+type Wave10cMod = typeof import('./wave10cLazy');
 
 type CryptogramEntry = CryptogramData['entries'][number];
 
@@ -103,6 +107,9 @@ const slot8a = makeLazySlot<Wave8aMod>(() => import('./wave8aLazy'));
 const slot8b = makeLazySlot<Wave8bMod>(() => import('./wave8bLazy'));
 const slot8c = makeLazySlot<Wave8cMod>(() => import('./wave8cLazy'));
 const slot9a = makeLazySlot<Wave9aMod>(() => import('./wave9aLazy'));
+const slot10a = makeLazySlot<Wave10aMod>(() => import('./wave10aLazy'));
+const slot10b = makeLazySlot<Wave10bMod>(() => import('./wave10bLazy'));
+const slot10c = makeLazySlot<Wave10cMod>(() => import('./wave10cLazy'));
 
 // Backwards-compatible raw chunk exports
 export const loadWave5aModule = slot5a.load;
@@ -123,6 +130,9 @@ export const loadWave8aModule = slot8a.load;
 export const loadWave8bModule = slot8b.load;
 export const loadWave8cModule = slot8c.load;
 export const loadWave9aModule = slot9a.load;
+export const loadWave10aModule = slot10a.load;
+export const loadWave10bModule = slot10b.load;
+export const loadWave10cModule = slot10c.load;
 
 export const getCachedWave5aModule = slot5a.getCached;
 export const getCachedWave5bModule = slot5b.getCached;
@@ -142,6 +152,9 @@ export const getCachedWave8aModule = slot8a.getCached;
 export const getCachedWave8bModule = slot8b.getCached;
 export const getCachedWave8cModule = slot8c.getCached;
 export const getCachedWave9aModule = slot9a.getCached;
+export const getCachedWave10aModule = slot10a.getCached;
+export const getCachedWave10bModule = slot10b.getCached;
+export const getCachedWave10cModule = slot10c.getCached;
 
 function dedupeById<T extends { id: string }>(lists: readonly (readonly T[])[]): T[] {
   const seen = new Set<string>();
@@ -174,7 +187,7 @@ function dedupeByWord<T extends { word: string }>(lists: readonly (readonly T[])
 // DETERMINISTIC MULTI-WAVE PER-ENGINE AGGREGATORS (Promise.all strict order!)
 // ============================================================================
 
-// 1. Mini & Classic Crosswords: pack7 -> pack12 -> pack17 (+ pack25 for Mini, + pack22 for Classic)
+// 1. Mini & Classic Crosswords: pack7 -> pack12 -> pack17 (+ pack25 & pack27b for Mini, + pack22 for Classic)
 export function getCachedLazyCrosswords(kind: 'mini-crossword' | 'classic-crossword'): MiniCrosswordData[] | null {
   const m5a = slot5a.getCached();
   const m6a = slot6a.getCached();
@@ -191,12 +204,14 @@ export function getCachedLazyCrosswords(kind: 'mini-crossword' | 'classic-crossw
     ]);
   }
   const m9a = slot9a.getCached();
-  if (!m9a) return null;
+  const m10b = slot10b.getCached();
+  if (!m9a || !m10b) return null;
   return dedupeById([
     m5a.getWave5MiniCrosswords(),
     m6a.getWave6aMiniCrosswords(),
     m7a.getWave7aMiniCrosswords(),
     m9a.getWave9aMiniCrosswords(),
+    m10b.getWave10bMiniCrosswords(),
   ]);
 }
 export async function loadLazyCrosswords(kind: 'mini-crossword' | 'classic-crossword'): Promise<MiniCrosswordData[]> {
@@ -209,12 +224,19 @@ export async function loadLazyCrosswords(kind: 'mini-crossword' | 'classic-cross
       m8a.getWave8aClassicCrosswords(),
     ]);
   }
-  const [m5a, m6a, m7a, m9a] = await Promise.all([slot5a.load(), slot6a.load(), slot7a.load(), slot9a.load()]);
+  const [m5a, m6a, m7a, m9a, m10b] = await Promise.all([
+    slot5a.load(),
+    slot6a.load(),
+    slot7a.load(),
+    slot9a.load(),
+    slot10b.load(),
+  ]);
   return dedupeById([
     m5a.getWave5MiniCrosswords(),
     m6a.getWave6aMiniCrosswords(),
     m7a.getWave7aMiniCrosswords(),
     m9a.getWave9aMiniCrosswords(),
+    m10b.getWave10bMiniCrosswords(),
   ]);
 }
 
@@ -250,27 +272,36 @@ export function getCachedLazyWordSearchAdultClues(): Record<string, string> {
   };
 }
 
-// 3. Nonogram: pack7 -> pack12 -> pack17 -> pack23b (wave8b)
+// 3. Nonogram: pack7 -> pack12 -> pack17 -> pack23b (wave8b) -> pack27b (wave10b)
 export function getCachedLazyNonograms(): NonogramData[] | null {
   const m5a = slot5a.getCached();
   const m6a = slot6a.getCached();
   const m7a = slot7a.getCached();
   const m8b = slot8b.getCached();
-  if (!m5a || !m6a || !m7a || !m8b) return null;
+  const m10b = slot10b.getCached();
+  if (!m5a || !m6a || !m7a || !m8b || !m10b) return null;
   return dedupeById([
     m5a.getWave5Nonograms(),
     m6a.getWave6aNonograms(),
     m7a.getWave7aNonograms(),
     m8b.getWave8bNonograms(),
+    m10b.getWave10bNonograms(),
   ]);
 }
 export async function loadLazyNonograms(): Promise<NonogramData[]> {
-  const [m5a, m6a, m7a, m8b] = await Promise.all([slot5a.load(), slot6a.load(), slot7a.load(), slot8b.load()]);
+  const [m5a, m6a, m7a, m8b, m10b] = await Promise.all([
+    slot5a.load(),
+    slot6a.load(),
+    slot7a.load(),
+    slot8b.load(),
+    slot10b.load(),
+  ]);
   return dedupeById([
     m5a.getWave5Nonograms(),
     m6a.getWave6aNonograms(),
     m7a.getWave7aNonograms(),
     m8b.getWave8bNonograms(),
+    m10b.getWave10bNonograms(),
   ]);
 }
 
@@ -392,99 +423,135 @@ export async function loadLazyCryptograms(): Promise<CryptogramEntry[]> {
   ]);
 }
 
-// 9. Cross-Wordle: pack8 -> pack13 -> pack18 -> pack21 (strict deterministic order!)
+// 9. Cross-Wordle: pack8 -> pack13 -> pack18 -> pack21 -> pack26 (wave10a)
 export function getCachedLazyCrossWordles(): CrossWordleData[] | null {
   const m5b = slot5b.getCached();
   const m6b = slot6b.getCached();
   const m7b = slot7b.getCached();
   const mA1 = slotArc1W1.getCached();
-  if (!m5b || !m6b || !m7b || !mA1) return null;
+  const m10a = slot10a.getCached();
+  if (!m5b || !m6b || !m7b || !mA1 || !m10a) return null;
   return dedupeById([
     m5b.getWave5CrossWordles(),
     m6b.getWave6bCrossWordles(),
     m7b.getWave7bCrossWordles(),
     mA1.getArcade1Wave1CrossWordles(),
+    m10a.getWave10aCrossWordles(),
   ]);
 }
 export async function loadLazyCrossWordles(): Promise<CrossWordleData[]> {
-  const [m5b, m6b, m7b, mA1] = await Promise.all([slot5b.load(), slot6b.load(), slot7b.load(), slotArc1W1.load()]);
+  const [m5b, m6b, m7b, mA1, m10a] = await Promise.all([
+    slot5b.load(),
+    slot6b.load(),
+    slot7b.load(),
+    slotArc1W1.load(),
+    slot10a.load(),
+  ]);
   return dedupeById([
     m5b.getWave5CrossWordles(),
     m6b.getWave6bCrossWordles(),
     m7b.getWave7bCrossWordles(),
     mA1.getArcade1Wave1CrossWordles(),
+    m10a.getWave10aCrossWordles(),
   ]);
 }
 
-// 10. Clockwork Jumble: pack8 -> pack13 -> pack18 -> pack21 (strict deterministic order!)
+// 10. Clockwork Jumble: pack8 -> pack13 -> pack18 -> pack21 -> pack26 (wave10a)
 export function getCachedLazyClockworkJumbles(): ClockworkJumbleData[] | null {
   const m5b = slot5b.getCached();
   const m6b = slot6b.getCached();
   const m7b = slot7b.getCached();
   const mA1 = slotArc1W1.getCached();
-  if (!m5b || !m6b || !m7b || !mA1) return null;
+  const m10a = slot10a.getCached();
+  if (!m5b || !m6b || !m7b || !mA1 || !m10a) return null;
   return dedupeById([
     m5b.getWave5ClockworkJumbles(),
     m6b.getWave6bClockworkJumbles(),
     m7b.getWave7bClockworkJumbles(),
     mA1.getArcade1Wave1Jumbles(),
+    m10a.getWave10aClockworkJumbles(),
   ]);
 }
 export async function loadLazyClockworkJumbles(): Promise<ClockworkJumbleData[]> {
-  const [m5b, m6b, m7b, mA1] = await Promise.all([slot5b.load(), slot6b.load(), slot7b.load(), slotArc1W1.load()]);
+  const [m5b, m6b, m7b, mA1, m10a] = await Promise.all([
+    slot5b.load(),
+    slot6b.load(),
+    slot7b.load(),
+    slotArc1W1.load(),
+    slot10a.load(),
+  ]);
   return dedupeById([
     m5b.getWave5ClockworkJumbles(),
     m6b.getWave6bClockworkJumbles(),
     m7b.getWave7bClockworkJumbles(),
     mA1.getArcade1Wave1Jumbles(),
+    m10a.getWave10aClockworkJumbles(),
   ]);
 }
 
-// 11. Connections: pack9 -> pack14 -> pack19 -> pack25
+// 11. Connections: pack9 -> pack14 -> pack19 -> pack25 -> pack27c (wave10c)
 export function getCachedLazyConnections(): ConnectionsData[] | null {
   const m5c = slot5c.getCached();
   const m6c = slot6c.getCached();
   const m7c = slot7c.getCached();
   const m9a = slot9a.getCached();
-  if (!m5c || !m6c || !m7c || !m9a) return null;
+  const m10c = slot10c.getCached();
+  if (!m5c || !m6c || !m7c || !m9a || !m10c) return null;
   return dedupeById([
     m5c.getWave5Connections(),
     m6c.getWave6cConnections(),
     m7c.getWave7cConnections(),
     m9a.getWave9aConnections(),
+    m10c.getWave10cConnections(),
   ]);
 }
 export async function loadLazyConnections(): Promise<ConnectionsData[]> {
-  const [m5c, m6c, m7c, m9a] = await Promise.all([slot5c.load(), slot6c.load(), slot7c.load(), slot9a.load()]);
+  const [m5c, m6c, m7c, m9a, m10c] = await Promise.all([
+    slot5c.load(),
+    slot6c.load(),
+    slot7c.load(),
+    slot9a.load(),
+    slot10c.load(),
+  ]);
   return dedupeById([
     m5c.getWave5Connections(),
     m6c.getWave6cConnections(),
     m7c.getWave7cConnections(),
     m9a.getWave9aConnections(),
+    m10c.getWave10cConnections(),
   ]);
 }
 
-// 12. Murdle: pack9 -> pack14 -> pack19 -> pack23c (wave8c)
+// 12. Murdle: pack9 -> pack14 -> pack19 -> pack23c (wave8c) -> pack27c (wave10c)
 export function getCachedLazyMurdles(): MurdleData[] | null {
   const m5c = slot5c.getCached();
   const m6c = slot6c.getCached();
   const m7c = slot7c.getCached();
   const m8c = slot8c.getCached();
-  if (!m5c || !m6c || !m7c || !m8c) return null;
+  const m10c = slot10c.getCached();
+  if (!m5c || !m6c || !m7c || !m8c || !m10c) return null;
   return dedupeById([
     m5c.getWave5Murdles(),
     m6c.getWave6cMurdles(),
     m7c.getWave7cMurdles(),
     m8c.getWave8cMurdles(),
+    m10c.getWave10cMurdles(),
   ]);
 }
 export async function loadLazyMurdles(): Promise<MurdleData[]> {
-  const [m5c, m6c, m7c, m8c] = await Promise.all([slot5c.load(), slot6c.load(), slot7c.load(), slot8c.load()]);
+  const [m5c, m6c, m7c, m8c, m10c] = await Promise.all([
+    slot5c.load(),
+    slot6c.load(),
+    slot7c.load(),
+    slot8c.load(),
+    slot10c.load(),
+  ]);
   return dedupeById([
     m5c.getWave5Murdles(),
     m6c.getWave6cMurdles(),
     m7c.getWave7cMurdles(),
     m8c.getWave8cMurdles(),
+    m10c.getWave10cMurdles(),
   ]);
 }
 
@@ -560,78 +627,113 @@ export async function loadLazyWordleEntries(): Promise<WordleEntry[]> {
   ]);
 }
 
-// 16. Clockwork Bridges: pack11 -> pack16 -> pack21 -> pack23b (wave8b breezy/easy warm-ups!)
+// 16. Clockwork Bridges: pack11 -> pack16 -> pack21 -> pack23b (wave8b) -> pack26 (wave10a)
 export function getCachedLazyClockworkBridges(): ClockworkBridgesData[] | null {
   const m11 = slot11.getCached();
   const m6d = slot6d.getCached();
   const mA1 = slotArc1W1.getCached();
   const m8b = slot8b.getCached();
-  if (!m11 || !m6d || !mA1 || !m8b) return null;
+  const m10a = slot10a.getCached();
+  if (!m11 || !m6d || !mA1 || !m8b || !m10a) return null;
   return dedupeById([
     m11.getPack11ClockworkBridges(),
     m6d.getWave6dClockworkBridges(),
     mA1.getArcade1Wave1Bridges(),
     m8b.getWave8bClockworkBridges(),
+    m10a.getWave10aClockworkBridges(),
   ]);
 }
 export async function loadLazyClockworkBridges(): Promise<ClockworkBridgesData[]> {
-  const [m11, m6d, mA1, m8b] = await Promise.all([slot11.load(), slot6d.load(), slotArc1W1.load(), slot8b.load()]);
+  const [m11, m6d, mA1, m8b, m10a] = await Promise.all([
+    slot11.load(),
+    slot6d.load(),
+    slotArc1W1.load(),
+    slot8b.load(),
+    slot10a.load(),
+  ]);
   return dedupeById([
     m11.getPack11ClockworkBridges(),
     m6d.getWave6dClockworkBridges(),
     mA1.getArcade1Wave1Bridges(),
     m8b.getWave8bClockworkBridges(),
+    m10a.getWave10aClockworkBridges(),
   ]);
 }
 
-// 17. Gilded Calcudoku: pack11 -> pack16 -> pack21
+// 17. Gilded Calcudoku: pack11 -> pack16 -> pack21 -> pack26 (wave10a)
 export function getCachedLazyGildedCalcudoku(): GildedCalcudokuData[] | null {
   const m11 = slot11.getCached();
   const m6d = slot6d.getCached();
   const mA1 = slotArc1W1.getCached();
-  if (!m11 || !m6d || !mA1) return null;
+  const m10a = slot10a.getCached();
+  if (!m11 || !m6d || !mA1 || !m10a) return null;
   return dedupeById([
     m11.getPack11GildedCalcudoku(),
     m6d.getWave6dGildedCalcudoku(),
     mA1.getArcade1Wave1Calcudoku(),
+    m10a.getWave10aGildedCalcudoku(),
   ]);
 }
 export async function loadLazyGildedCalcudoku(): Promise<GildedCalcudokuData[]> {
-  const [m11, m6d, mA1] = await Promise.all([slot11.load(), slot6d.load(), slotArc1W1.load()]);
+  const [m11, m6d, mA1, m10a] = await Promise.all([
+    slot11.load(),
+    slot6d.load(),
+    slotArc1W1.load(),
+    slot10a.load(),
+  ]);
   return dedupeById([
     m11.getPack11GildedCalcudoku(),
     m6d.getWave6dGildedCalcudoku(),
     mA1.getArcade1Wave1Calcudoku(),
+    m10a.getWave10aGildedCalcudoku(),
   ]);
 }
 
-// 18. Lantern Gallery: pack11 -> pack16 -> pack21
+// 18. Lantern Gallery: pack11 -> pack16 -> pack21 -> pack26 (wave10a)
 export function getCachedLazyLanternGallery(): LanternGalleryData[] | null {
   const m11 = slot11.getCached();
   const m6d = slot6d.getCached();
   const mA1 = slotArc1W1.getCached();
-  if (!m11 || !m6d || !mA1) return null;
+  const m10a = slot10a.getCached();
+  if (!m11 || !m6d || !mA1 || !m10a) return null;
   return dedupeById([
     m11.getPack11LanternGallery(),
     m6d.getWave6dLanternGallery(),
     mA1.getArcade1Wave1Lanterns(),
+    m10a.getWave10aLanternGallery(),
   ]);
 }
 export async function loadLazyLanternGallery(): Promise<LanternGalleryData[]> {
-  const [m11, m6d, mA1] = await Promise.all([slot11.load(), slot6d.load(), slotArc1W1.load()]);
+  const [m11, m6d, mA1, m10a] = await Promise.all([
+    slot11.load(),
+    slot6d.load(),
+    slotArc1W1.load(),
+    slot10a.load(),
+  ]);
   return dedupeById([
     m11.getPack11LanternGallery(),
     m6d.getWave6dLanternGallery(),
     mA1.getArcade1Wave1Lanterns(),
+    m10a.getWave10aLanternGallery(),
   ]);
 }
 
-// 19. Sudoku: pack11 -> pack16 -> pack23b (wave8b)
+// 19. Sudoku: pack11 -> pack16 -> pack23b (wave8b) (+ pack27b wave10b for 9x9!)
 export function getCachedLazySudokuBoards(size: 6 | 9): SudokuData[] | null {
   const m11 = slot11.getCached();
   const m6d = slot6d.getCached();
   const m8b = slot8b.getCached();
   if (!m11 || !m6d || !m8b) return null;
+  if (size === 9) {
+    const m10b = slot10b.getCached();
+    if (!m10b) return null;
+    return dedupeById([
+      m11.getPack11SudokuBoards(size),
+      m6d.getWave6dSudokuBoards(size),
+      m8b.getWave8bSudokuBoards(size),
+      m10b.getWave10bSudoku9(),
+    ]);
+  }
   return dedupeById([
     m11.getPack11SudokuBoards(size),
     m6d.getWave6dSudokuBoards(size),
@@ -639,6 +741,20 @@ export function getCachedLazySudokuBoards(size: 6 | 9): SudokuData[] | null {
   ]);
 }
 export async function loadLazySudokuBoards(size: 6 | 9): Promise<SudokuData[]> {
+  if (size === 9) {
+    const [m11, m6d, m8b, m10b] = await Promise.all([
+      slot11.load(),
+      slot6d.load(),
+      slot8b.load(),
+      slot10b.load(),
+    ]);
+    return dedupeById([
+      m11.getPack11SudokuBoards(size),
+      m6d.getWave6dSudokuBoards(size),
+      m8b.getWave8bSudokuBoards(size),
+      m10b.getWave10bSudoku9(),
+    ]);
+  }
   const [m11, m6d, m8b] = await Promise.all([slot11.load(), slot6d.load(), slot8b.load()]);
   return dedupeById([
     m11.getPack11SudokuBoards(size),
@@ -647,12 +763,22 @@ export async function loadLazySudokuBoards(size: 6 | 9): Promise<SudokuData[]> {
   ]);
 }
 
-// 20. Queens: pack11 -> pack16 -> pack23b (wave8b, incl. 8x8 spicy boards on 7x7+ page!)
+// 20. Queens: pack11 -> pack16 -> pack23b (wave8b) (+ pack27b wave10b for 7x7/8x8!)
 export function getCachedLazyQueensBoards(size: 6 | 7): QueensData[] | null {
   const m11 = slot11.getCached();
   const m6d = slot6d.getCached();
   const m8b = slot8b.getCached();
   if (!m11 || !m6d || !m8b) return null;
+  if (size === 7) {
+    const m10b = slot10b.getCached();
+    if (!m10b) return null;
+    return dedupeById([
+      m11.getPack11QueensBoards(size),
+      m6d.getWave6dQueensBoards(size),
+      m8b.getWave8bQueensBoards(size),
+      m10b.getWave10bQueens7Plus(),
+    ]);
+  }
   return dedupeById([
     m11.getPack11QueensBoards(size),
     m6d.getWave6dQueensBoards(size),
@@ -660,6 +786,20 @@ export function getCachedLazyQueensBoards(size: 6 | 7): QueensData[] | null {
   ]);
 }
 export async function loadLazyQueensBoards(size: 6 | 7): Promise<QueensData[]> {
+  if (size === 7) {
+    const [m11, m6d, m8b, m10b] = await Promise.all([
+      slot11.load(),
+      slot6d.load(),
+      slot8b.load(),
+      slot10b.load(),
+    ]);
+    return dedupeById([
+      m11.getPack11QueensBoards(size),
+      m6d.getWave6dQueensBoards(size),
+      m8b.getWave8bQueensBoards(size),
+      m10b.getWave10bQueens7Plus(),
+    ]);
+  }
   const [m11, m6d, m8b] = await Promise.all([slot11.load(), slot6d.load(), slot8b.load()]);
   return dedupeById([
     m11.getPack11QueensBoards(size),

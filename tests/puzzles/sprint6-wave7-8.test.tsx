@@ -45,6 +45,8 @@ import { ANTHOLOGY_VAULT_CODES, isAnthologyVaultCode, stripAnthologyVaultTargets
 import { getVol5RebusReplayPool } from '../../src/puzzles/shared/vol5ReplayBank';
 import {
   getHangmanOutcomeWit,
+  getHiddenPictureDiscoveryQuip,
+  getHiddenPicturesMilestoneLine,
   getMurdleSuspectVoice,
   getNonogramMilestoneLine,
   getObservatorySpotDiffPunchline,
@@ -363,19 +365,19 @@ describe('Sprint 6 — Stage 6B Lazy Chunks (Packs #12–#24) & 10-Code Vault Gu
       loadLazyMazeZip('zip'),
     ]);
 
-    // 16 Mini Crosswords appended cleanly at the tail
+    // 16 Mini Crosswords appended strictly before Wave 10B Pack #27 (+10) in Pass 38 order
     const p25Mini = miniCw.filter((b) => b.id.startsWith('cw25-'));
     expect(p25Mini).toHaveLength(16);
-    expect(miniCw.slice(-16).map((b) => b.id)).toEqual(p25Mini.map((b) => b.id));
+    expect(miniCw.slice(-26, -10).map((b) => b.id)).toEqual(p25Mini.map((b) => b.id));
     expect(p25Mini[0]?.id).toBe('cw25-01-velvet-lapel');
 
-    // 16 Connections with non-undefined string explanations + 4 groups x 4 tiles
+    // 16 Connections with non-undefined string explanations + 4 groups x 4 tiles (before Wave 10C Pack #27 +10)
     const p25Conns = conns.filter((b) => {
       const m = b.id.match(/^conn-pack-(\d+)-/);
       return m ? Number(m[1]) >= 65 && Number(m[1]) <= 80 : false;
     });
     expect(p25Conns).toHaveLength(16);
-    expect(conns.slice(-16).map((b) => b.id)).toEqual(p25Conns.map((b) => b.id));
+    expect(conns.slice(-26, -10).map((b) => b.id)).toEqual(p25Conns.map((b) => b.id));
     for (const c of p25Conns) {
       expect(c.groups).toHaveLength(4);
       for (const g of c.groups) {
@@ -577,6 +579,57 @@ describe('Sprint 6 — DOM Regressions (Rebus CTA, Vol. 5 Cleats/Wit, Vol. 4 Tit
     expect(getObservatorySpotDiffPunchline('v5sd-astrolabe-pointer', '')).toContain('Astrolabe');
     expect(getMurdleSuspectVoice('linnea')).toContain('glasshouse');
     expect(getNonogramMilestoneLine('v5-p04-nonogram', 100)).toBeTruthy();
+  });
+
+  it('[Sprint 7 Vol. 6] HangmanView renders 6 bronze dive-bolts & BASKET SPLASHED on v6-p07-hangman, and livingWorldWit resolves all Vol. 6 lines incl. v6-p02b-hidden-pictures', () => {
+    const v6Hangman: HangmanData = {
+      id: 'v6-p07-hangman',
+      kind: 'hangman',
+      title: 'Diving-Bell Brass Cable Rescue',
+      subtitle: 'Six bronze dive-bolts seal the diving-bell basket.',
+      stageImageUrls: [],
+      maxWrongGuesses: 6,
+      entries: [
+        {
+          id: 'v6-hm-01',
+          category: 'MARITIME IDIOM',
+          phrase: 'HIGH TIDE',
+          hint: 'Peak ocean swell.',
+          flavorNote: 'Winch locked tight!',
+        },
+      ],
+    };
+    const stripCb = vi.fn();
+    act(() => {
+      root.render(
+        <HangmanView
+          puzzle={v6Hangman}
+          savedState={{ ...createInitialHangmanState(), wrongGuesses: 6, status: 'lost', guessedLetters: ['X', 'Q', 'Z', 'J', 'V', 'K'] }}
+          solved={false}
+          viewportMode="portrait"
+          keyboardChannel={NOOP_CHANNEL}
+          onStateChange={vi.fn()}
+          onKeyboardSpecChange={vi.fn()}
+          onCapabilitiesChange={vi.fn()}
+          onContextStripChange={stripCb}
+          onPlayFoley={vi.fn()}
+          onSolved={vi.fn()}
+          registerHandle={vi.fn()}
+        />,
+      );
+    });
+    const lastStrip = stripCb.mock.calls.at(-1)?.[0];
+    expect(lastStrip?.label).toBe('BASKET SPLASHED');
+    expect(lastStrip?.counter).toContain('0 DIVE-BOLTS');
+    expect(container.textContent).toContain('bronze dive-bolts');
+    expect(getRingmasterStageQuip('v6-p07-hangman', 0)?.label).toBe('Six Bolts Tight');
+    expect(getHangmanOutcomeWit('v6-p07-hangman', 'win')).toContain('Winch locked');
+    expect(getPianoGagPunchline('v6ww-snorkel-fish', '')).toContain('snorkel');
+    expect(getHiddenPictureDiscoveryQuip('v6hp01-plumb-bob', '')).toContain('fathoms');
+    expect(getHiddenPicturesMilestoneLine('v6-p02b-hidden-pictures', 'allFound')).toContain('Fresnel');
+    expect(getObservatorySpotDiffPunchline('v6sd-porthole-bolts', '')).toContain('porthole');
+    expect(getMurdleSuspectVoice('marina')).toContain('parchment');
+    expect(getNonogramMilestoneLine('v6-p04-nonogram', 100)).toContain('Nautilus');
   });
 
   it('[Round 44 P2 + Tier Badges + Foley] scrubs West Wing Walk on Vol. 4 Berth Lanterns, renders >=12px tier badges on Arcade views, and emits Sprint 6 foley cues', () => {

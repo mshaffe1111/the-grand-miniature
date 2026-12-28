@@ -20,6 +20,7 @@ import {
   getBookKeyForPage,
   getPlainEnglishGameMeta,
   getPuzzleKindForBookKey,
+  isFeaturedOriginalKind,
   type BookCatalogKey,
 } from './gameModeCatalog';
 import {
@@ -247,6 +248,18 @@ function normalizePackDifficulty(raw?: string, frac = 0.5): PackDifficultyBucket
   return 'spicy';
 }
 
+/**
+ * DEF-S7-13: Exact canonical 64-board difficulty map for all 8 Featured Originals (`16 Breezy / 26 Standard / 22 Spicy`)
+ * matching `content/shared/originals/*-64pack.json` bit-for-bit BEFORE the puzzle page has mounted:
+ *  - Showcase #1..#5 (`idx 0..4`): [Breezy, Breezy, Standard, Standard, Spicy]
+ *  - Curated Chapters: `#6..#19` Breezy (14 -> 16 total), `#20..#43` Standard (24 -> 26 total), `#44..#64` Spicy (21 -> 22 total)
+ */
+function getCanonicalOriginalDifficulty(localIdx: number): PackDifficultyBucket {
+  if (localIdx === 0 || localIdx === 1 || (localIdx >= 5 && localIdx <= 18)) return 'breezy';
+  if (localIdx === 2 || localIdx === 3 || (localIdx >= 19 && localIdx <= 42)) return 'standard';
+  return 'spicy';
+}
+
 function extractSavedBoardIdSet(
   saved: PageSaveRecord<unknown> | SavedPuzzleEnvelope<unknown> | undefined,
   puzzleId: string,
@@ -426,10 +439,11 @@ export function buildUnifiedGamePackItems(
               : localIdx === 0
                 ? entry.page.shortTitle
                 : `${meta.name} #${globalNumber}`,
-          difficulty: normalizePackDifficulty(
-            liveItem?.difficulty ?? (localIdx === 0 ? entry.page.difficulty : undefined),
-            frac,
-          ),
+          difficulty: liveItem?.difficulty
+            ? normalizePackDifficulty(liveItem.difficulty, frac)
+            : isFeaturedOriginalKind(kind)
+              ? getCanonicalOriginalDifficulty(localIdx)
+              : normalizePackDifficulty(localIdx === 0 ? entry.page.difficulty : undefined, frac),
           solved,
           isActive,
         });
@@ -437,11 +451,11 @@ export function buildUnifiedGamePackItems(
     });
   }
 
-  // Pass 52 [P0-STATE]: Single Source of Truth — Book Done count ALWAYS equals checked tiles (`items.filter(t => t.solved).length`)!
+  // Pass 52 [P0-STATE] & DEF-S7-12B: Single Source of Truth — Book Done count ALWAYS equals checked tiles,
+  // and `nextRecommended` ALWAYS targets the book's FIRST unsolved board (falling back to #1 only when all are solved)!
   const solvedCount = items.filter((it) => it.solved).length;
-  const activeUnsolved = items.find((it) => it.isActive && !it.solved) ?? null;
   const firstUnsolved = items.find((it) => !it.solved) ?? null;
-  const nextRecommended = activeUnsolved ?? firstUnsolved ?? items[0] ?? null;
+  const nextRecommended = firstUnsolved ?? items[0] ?? null;
 
   return {
     bookKey,

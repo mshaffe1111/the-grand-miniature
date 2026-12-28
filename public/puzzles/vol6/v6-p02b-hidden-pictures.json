@@ -1,0 +1,91 @@
+{
+  "id": "v6-p02b-hidden-pictures",
+  "kind": "hidden-pictures",
+  "title": "The Sunken Fresnel Study",
+  "prompt": "Pinch-zoom across the submerged prism dome and spiral library stacks to uncover ten cleverly hidden keeper's curios.",
+  "imageUrl": "./assets/art/vol6-fresnel-hidden-pictures.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "objects": [
+    {
+      "id": "v6hp01-plumb-bob",
+      "name": "Brass Plumb Bob",
+      "x": 0.238,
+      "y": 0.27,
+      "radius": 0.062,
+      "clue": "Tapered brass drop weight dangling flush along the bronze Fresnel frame strut."
+    },
+    {
+      "id": "v6hp02-pearl-cufflink",
+      "name": "Pearl Cufflink",
+      "x": 0.528,
+      "y": 0.402,
+      "radius": 0.055,
+      "clue": "Lustrous mother-of-pearl stud nestled inside a carved scallop cornice molding."
+    },
+    {
+      "id": "v6hp03-mini-astrolabe",
+      "name": "Miniature Astrolabe",
+      "x": 0.708,
+      "y": 0.178,
+      "radius": 0.07,
+      "clue": "Engraved brass star dial aligned with the concentric prism rings overhead."
+    },
+    {
+      "id": "v6hp04-bosun-whistle",
+      "name": "Bosun's Whistle",
+      "x": 0.18,
+      "y": 0.542,
+      "radius": 0.065,
+      "clue": "Tarnished silver pipe curving organically along a mahogany scroll-shelf bracket."
+    },
+    {
+      "id": "v6hp05-ink-stopper",
+      "name": "Glass Ink Stopper",
+      "x": 0.474,
+      "y": 0.692,
+      "radius": 0.058,
+      "clue": "Faceted sea-green crystal plug mimicking an air bubble beside the brass desk lamp."
+    },
+    {
+      "id": "v6hp06-coral-monocle",
+      "name": "Coral-Rim Monocle",
+      "x": 0.87,
+      "y": 0.542,
+      "radius": 0.058,
+      "clue": "Delicate rimmed eyepiece ringed with pink reef polyps on a brass porthole latch."
+    },
+    {
+      "id": "v6hp07-sextant-vernier",
+      "name": "Sextant Vernier",
+      "x": 0.236,
+      "y": 0.836,
+      "radius": 0.08,
+      "clue": "Graduated silver arc tucked smoothly into the curved iron handrail of the spiral stair."
+    },
+    {
+      "id": "v6hp08-scrimshaw-thimble",
+      "name": "Scrimshaw Thimble",
+      "x": 0.656,
+      "y": 0.862,
+      "radius": 0.055,
+      "clue": "Etched bone cap seated like a tiny finial atop a leather spine corner."
+    },
+    {
+      "id": "v6hp09-diving-key",
+      "name": "Copper Diving Key",
+      "x": 0.858,
+      "y": 0.824,
+      "radius": 0.065,
+      "clue": "Notched copper valve key resting horizontally along the flanged helmet collar."
+    },
+    {
+      "id": "v6hp10-nautilus-bookmark",
+      "name": "Nautilus Bookmark",
+      "x": 0.892,
+      "y": 0.962,
+      "radius": 0.058,
+      "clue": "Spiral gilt ribbon clip peeking quietly out of a tilted maritime atlas spine."
+    }
+  ]
+}

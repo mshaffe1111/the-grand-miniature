@@ -1,0 +1,14 @@
+{
+  "id": "o06-self-count",
+  "kind": "self-count",
+  "title": "Self-Count",
+  "subtitle": "Fill every square so each numeral reports its exact count across its row and column.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "self-count",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

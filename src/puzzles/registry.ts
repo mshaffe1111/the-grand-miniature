@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import type { PuzzleKind, PuzzlePageProps } from '../contracts';
 import { BrassFiligreeView } from './brass-filigree/BrassFiligreeView';
 import { BrassHitoriView } from './brass-hitori/BrassHitoriView';
@@ -35,12 +35,22 @@ import { WordLadderView } from './word-ladder/WordLadderView';
 import { WordSearchView } from './word-search/WordSearchView';
 import { WordleView } from './wordle/WordleView';
 
+// Flagship Featured Originals — 100% React.lazy (+0.00 kB cold boot!)
+const LeapSpellBookView = React.lazy(() => import('./originals/leap-spell/LeapSpellBookView'));
+const OrthoTwinsBookView = React.lazy(() => import('./originals/ortho-twins/OrthoTwinsBookView'));
+const BitCascadeBookView = React.lazy(() => import('./originals/bit-cascade/BitCascadeBookView'));
+const BrassTensionBookView = React.lazy(() => import('./originals/brass-tension/BrassTensionBookView'));
+const StrideSortBookView = React.lazy(() => import('./originals/stride-sort/StrideSortBookView'));
+const SelfCountBookView = React.lazy(() => import('./originals/self-count/SelfCountBookView'));
+const TwinPressBookView = React.lazy(() => import('./originals/twin-press/TwinPressBookView'));
+const SumTwinBookView = React.lazy(() => import('./originals/sum-twin/SumTwinBookView'));
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyPuzzlePageComponent = React.ComponentType<PuzzlePageProps<any, any>>;
 
 /**
- * Canonical 35/35 FINAL LOCKED Master Puzzle Registry for FOLDED BACK!
- * Every single PuzzleKind in src/contracts/puzzle.ts (26 Sprint 1–3 + 9 Sprint 4 classics)
+ * Canonical 43/43 FINAL LOCKED Master Puzzle Registry for FOLDED BACK!
+ * Every single PuzzleKind in src/contracts/puzzle.ts (26 Sprint 1–3 + 9 Sprint 4 classics + 8 Flagship Originals)
  * is live, solver-certified, and registered.
  */
 export const PUZZLE_REGISTRY: Record<PuzzleKind, AnyPuzzlePageComponent> = {
@@ -79,6 +89,14 @@ export const PUZZLE_REGISTRY: Record<PuzzleKind, AnyPuzzlePageComponent> = {
   'clockwork-tectonic': ClockworkTectonicView,
   'brass-hitori': BrassHitoriView,
   'brass-nurikabe': BrassNurikabeView,
+  'leap-spell': LeapSpellBookView,
+  'ortho-twins': OrthoTwinsBookView,
+  'bit-cascade': BitCascadeBookView,
+  'brass-tension': BrassTensionBookView,
+  'stride-sort': StrideSortBookView,
+  'self-count': SelfCountBookView,
+  'twin-press': TwinPressBookView,
+  'sum-twin': SumTwinBookView,
 };
 
 export function getPuzzleComponent(kind: PuzzleKind): AnyPuzzlePageComponent | null {

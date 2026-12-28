@@ -1,0 +1,5360 @@
+{
+  "schemaVersion": 1,
+  "gameId": "twinPress",
+  "slug": "twin-press",
+  "title": "Twin-Press — Sixty-Four Brass Proof Plates",
+  "subtitle": "Carve one raised stamp whose upright and rotated impressions match every light and double-struck tile.",
+  "fieldGuide": {
+    "title": "Twin-Press",
+    "goal": "Carve one stamp block whose upright and rotated impressions match the target proof.",
+    "steps": [
+      "Tap squares on the blank stamp block to carve or clear raised brass teeth.",
+      "Your stamp hits twice: upright and turned 90° clockwise (or counter-clockwise on Spicy).",
+      "Match every blank (0), light-ink (1), and dark double-struck (2) square on the target."
+    ],
+    "controlsHint": "Tap block squares to toggle teeth; watch the live proof sheet update.",
+    "masterTip": "Check dark squares and blank pockets first—dark locks both twin teeth, blank clears both!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "tp-01-brass-corner",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "Corner Proof Plate",
+      "subtitle": "Carve one brass block—strike it once, rotate 90° clockwise, and strike again to match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean first pull! Every light and double-struck tile aligned.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-02-lantern-hook",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Lantern Hook Stamp",
+      "subtitle": "Watch for dark double-struck squares—they lock both the original cell and its 90° partner.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Your lantern hook printed true on both passes.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-03-typesetter-arch",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Typesetter's Arch",
+      "subtitle": "Plenty of light single-ink tiles—let each blank zero and dark double-strike cascade around the turn.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Arch locked tight! Every single-pass shadow resolved cleanly.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-04-folio-crest",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Five-by-Five Folio Crest",
+      "subtitle": "A 5×5 brass press block—trace each turning quadrant from corner to center to rebuild the full carving.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Master printmaker! All twenty-five crest squares struck to the millimeter.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-05-reverse-galley",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Reverse-Turn Galley",
+      "subtitle": "Spicy twist: the second strike rotates 90° counter-clockwise! Follow the backward pull carefully.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Counter-clockwise press mastered! Not a single reversed ink smudge.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 8,
+        "inkCounts": {
+          "0": 4,
+          "1": 8,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Bindery Matrix I-06",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Octavo Seal I-07",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Onyx Folio I-08",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Gilded Imprint I-09",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Satin Proof I-10",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Stamped Die I-11",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Northlight Block I-12",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 6,
+          "1": 6,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Pocket Galley I-13",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Slate Press I-14",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 5,
+        "inkCounts": {
+          "0": 8,
+          "1": 6,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Pewter Plate I-15",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Crimson Matrix I-16",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 7,
+          "1": 6,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Beveled Seal I-17",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Honed Folio I-18",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Foundry Imprint I-19",
+      "subtitle": "Carve one 4×4 brass block—upright and 90° clockwise impressions must match every shade.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Vellum Proof II-20",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Silver Die II-21",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 7,
+          "1": 6,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Burnished Block II-22",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Polished Galley II-23",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 9,
+          "1": 10,
+          "2": 6
+        }
+      }
+    },
+    {
+      "id": "tp-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Woven Press II-24",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Parlor Plate II-25",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Folio Matrix II-26",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 11,
+          "1": 10,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Ochre Seal II-27",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Walnut Folio II-28",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 3,
+          "1": 8,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Cobalt Imprint II-29",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 11,
+          "1": 10,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Lacquered Proof II-30",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 6,
+          "1": 6,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Tarnished Die II-31",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Atelier Block II-32",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 8,
+        "inkCounts": {
+          "0": 11,
+          "1": 12,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Linen Galley II-33",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Bronze Press II-34",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Amber Plate II-35",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Etched Matrix II-36",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Fluted Seal II-37",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 7,
+        "inkCounts": {
+          "0": 5,
+          "1": 8,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Gallery Folio II-38",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 11,
+          "1": 10,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Quarto Imprint II-39",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Garnet Proof II-40",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 8,
+        "inkCounts": {
+          "0": 4,
+          "1": 8,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Birch Die II-41",
+      "subtitle": "Trace each turning quadrant on this 5×5 press block to match every single and double strike.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 10,
+          "1": 10,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Velvet Block II-42",
+      "subtitle": "Second strike rotates 90° counter-clockwise—trace each paired corner backward around the turn.",
+      "size": 4,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 6,
+        "inkCounts": {
+          "0": 6,
+          "1": 8,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "tp-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Engraved Galley II-43",
+      "subtitle": "Rich single-ink shadows—use every blank zero and double-struck tile to unlock the block.",
+      "size": 4,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 8,
+        "inkCounts": {
+          "0": 4,
+          "1": 8,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Sunlit Press III-44",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Cabinet Plate III-45",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Marble Matrix III-46",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Copper Seal III-47",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Ivory Folio III-48",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 10,
+          "1": 12,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Milled Imprint III-49",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          2,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Chiseled Proof III-50",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 10,
+          "1": 12,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Bindery Die III-51",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Octavo Block III-52",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Onyx Galley III-53",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Gilded Press III-54",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 10,
+          "1": 12,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Satin Plate III-55",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          2,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Stamped Matrix III-56",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Northlight Seal III-57",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Pocket Folio III-58",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 9,
+        "inkCounts": {
+          "0": 10,
+          "1": 12,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "tp-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Slate Imprint III-59",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Pewter Proof III-60",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          2,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    },
+    {
+      "id": "tp-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Crimson Die III-61",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Crisp impression! Every blank, light, and double-struck square matched.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Beveled Block III-62",
+      "subtitle": "Spicy 5×5 clockwise folio—dense single-ink shadows demand careful chain deduction from the corners.",
+      "size": 5,
+      "transform": "rot90_cw",
+      "transformLabel": "90° Clockwise",
+      "target": [
+        [
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Clean press pull! Your carved brass block printed true.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Honed Galley III-63",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Master registration! Zero smudges across the turned strike.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 11,
+        "inkCounts": {
+          "0": 8,
+          "1": 12,
+          "2": 5
+        }
+      }
+    },
+    {
+      "id": "tp-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Foundry Press III-64",
+      "subtitle": "Spicy 5×5 counter-clockwise strike—few double-struck anchors force sharp multi-quadrant logic!",
+      "size": 5,
+      "transform": "rot90_ccw",
+      "transformLabel": "90° Counter-Clockwise",
+      "target": [
+        [
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Sharp registration! Both ink strikes aligned to the hair.",
+      "verification": {
+        "solutionCount": 1,
+        "ambiguousCycles": 0,
+        "carvedCount": 10,
+        "inkCounts": {
+          "0": 9,
+          "1": 12,
+          "2": 4
+        }
+      }
+    }
+  ]
+}

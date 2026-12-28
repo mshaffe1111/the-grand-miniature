@@ -41,6 +41,11 @@ const VERIFIED_COVER_THUMBS: Record<string, { cover: string; x1: string; x2: str
     x1: './assets/art/thumbs/cover-vol5.webp',
     x2: './assets/art/thumbs/cover-vol5@2x.webp',
   },
+  vol6: {
+    cover: './assets/art/vol6-cover.webp',
+    x1: './assets/art/thumbs/cover-vol6.webp',
+    x2: './assets/art/thumbs/cover-vol6@2x.webp',
+  },
   arcade: {
     cover: './assets/art/arcade-cover.webp',
     x1: './assets/art/thumbs/cover-arcade.webp',
@@ -51,7 +56,18 @@ const VERIFIED_COVER_THUMBS: Record<string, { cover: string; x1: string; x2: str
     x1: './assets/art/thumbs/cover-arcade2.webp',
     x2: './assets/art/thumbs/cover-arcade2@2x.webp',
   },
+  originals: {
+    cover: './assets/art/vol1-cover.webp',
+    x1: './assets/art/thumbs/cover-vol1.webp',
+    x2: './assets/art/thumbs/cover-vol1@2x.webp',
+  },
 };
+
+export function isOriginalsVolume(volumeId?: string | null, editionLabel?: string | null): boolean {
+  if (volumeId && /^originals$/i.test(volumeId.trim())) return true;
+  if (editionLabel && /originals/i.test(editionLabel)) return true;
+  return false;
+}
 
 export interface LibraryVolumeRef {
   volumeId: string;
@@ -147,9 +163,17 @@ export function getPublishedVolumes(library: LibraryManifest | null | undefined)
   return library.volumes
     .filter((v) => v.published)
     .sort((a, b) => {
-      const aArcade = isArcadeVolume(a.volumeId, a.editionLabel) ? 1 : 0;
-      const bArcade = isArcadeVolume(b.volumeId, b.editionLabel) ? 1 : 0;
-      if (aArcade !== bArcade) return aArcade - bArcade;
+      const aRank = isArcadeVolume(a.volumeId, a.editionLabel)
+        ? 2
+        : isOriginalsVolume(a.volumeId, a.editionLabel)
+          ? 1
+          : 0;
+      const bRank = isArcadeVolume(b.volumeId, b.editionLabel)
+        ? 2
+        : isOriginalsVolume(b.volumeId, b.editionLabel)
+          ? 1
+          : 0;
+      if (aRank !== bRank) return aRank - bRank;
       return a.issueNumber - b.issueNumber;
     });
 }

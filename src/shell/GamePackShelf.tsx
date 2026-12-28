@@ -108,7 +108,12 @@ export const GamePackShelf: React.FC<GamePackShelfProps> = ({
     return packModel.items.filter((it) => it.difficulty === filterMode);
   }, [packModel.items, filterMode]);
 
-  const nextRec = packModel.nextRecommended;
+  // DEF-S7-12B: Top "Play Next <Book> (#K)" CTA strictly targets the book's FIRST unsolved board
+  // (never hijacked by an open #32 tile while #3 is unsolved!), falling back to #1 only if all boards are solved.
+  const nextRec = useMemo(
+    () => packModel.items.find((it) => !it.solved) ?? packModel.items[0] ?? null,
+    [packModel.items],
+  );
   const allSolved = packModel.totalCount > 0 && packModel.solvedCount >= packModel.totalCount;
 
   const primaryCtaLabel = nextRec
@@ -167,9 +172,15 @@ export const GamePackShelf: React.FC<GamePackShelfProps> = ({
 
       <div className="fb-pack-hero">
         <div className="fb-pack-hero-copy">
-          <span className="fb-toc-genre-tag" style={{ color: theme.primary }}>
-            {meta.category.toUpperCase()}
-          </span>
+          {meta.isOriginal ? (
+            <span className="fb-original-stamp">
+              ★ ONLY HERE · {meta.category.toUpperCase()}
+            </span>
+          ) : (
+            <span className="fb-toc-genre-tag" style={{ color: theme.primary }}>
+              {meta.category.toUpperCase()}
+            </span>
+          )}
           <h2 className="fb-pack-title" data-testid="pack-book-title">
             {meta.bookTitle}
           </h2>
@@ -215,7 +226,7 @@ export const GamePackShelf: React.FC<GamePackShelfProps> = ({
               }}
             >
               <span>{chip.label}</span>
-              <span className="fb-hub-filter-count">({chip.count})</span>
+              <span className="fb-hub-filter-count fb-pack-filter-count">({chip.count})</span>
             </button>
           );
         })}
@@ -319,6 +330,7 @@ export const GamePackShelf: React.FC<GamePackShelfProps> = ({
                   {item.solved ? (
                     <span className="fb-pack-num-check" aria-hidden="true">
                       ✓
+                      {(item as GamePackItem & { parGold?: boolean }).parGold ? '★' : ''}
                     </span>
                   ) : (
                     <span className="fb-pack-num-diff">{DIFF_LABELS[item.difficulty]}</span>

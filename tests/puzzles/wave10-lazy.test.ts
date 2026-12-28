@@ -63,14 +63,15 @@ import { createInitialMurdleState } from '../../src/puzzles/murdle/engine';
 import { createInitialConnectionsState } from '../../src/puzzles/connections/engine';
 import lazyLoaderSourceRaw from '../../src/puzzles/content/lazyReplayLoader.ts?raw';
 
-describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certified Boards)', () => {
-  it('stays 100% UNIMPORTED by live Sprint 6 lazyReplayLoader.ts (+0.00 kB, zero HMR)', () => {
-    expect(lazyLoaderSourceRaw).not.toContain('wave10aLazy');
-    expect(lazyLoaderSourceRaw).not.toContain('wave10bLazy');
-    expect(lazyLoaderSourceRaw).not.toContain('wave10cLazy');
+describe('Sprint 7 Live Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certified Boards)', () => {
+  it('wires wave10a/b/c strictly via dynamic import() in lazyReplayLoader.ts (+0.00 kB initial boot)', () => {
+    expect(lazyLoaderSourceRaw).toContain("import('./wave10aLazy')");
+    expect(lazyLoaderSourceRaw).toContain("import('./wave10bLazy')");
+    expect(lazyLoaderSourceRaw).toContain("import('./wave10cLazy')");
+    expect(lazyLoaderSourceRaw).not.toMatch(/^\s*import\s+[^t].*wave10[abc]Lazy/m);
   });
 
-  it('maps all +76 Pack #26 Arcade I boards cleanly with zero ID collisions and zero 0-move auto-solves', async () => {
+  it('wires all +76 Pack #26 Arcade I boards cleanly into live loadLazy* pools with zero duplicates and zero 0-move auto-solves', async () => {
     const bridges = getWave10aClockworkBridges();
     const calcs = getWave10aGildedCalcudoku();
     const lanterns = getWave10aLanternGallery();
@@ -83,7 +84,7 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
     expect(xwordles).toHaveLength(14);
     expect(jumbles).toHaveLength(14);
 
-    const [prevCb, prevGc, prevLg, prevXw, prevCj] = await Promise.all([
+    const [liveCb, liveGc, liveLg, liveXw, liveCj] = await Promise.all([
       loadLazyClockworkBridges(),
       loadLazyGildedCalcudoku(),
       loadLazyLanternGallery(),
@@ -91,17 +92,19 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
       loadLazyClockworkJumbles(),
     ]);
 
-    const existingIds = new Set<string>([
+    const seedIds = new Set<string>([
       ...getClockworkBridgesSeedPool().map((b) => b.id),
       ...getGildedCalcudokuSeedPool().map((b) => b.id),
       ...getLanternGallerySeedPool().map((b) => b.id),
       ...getCrossWordleSeedPool().map((b) => b.id),
       ...getClockworkJumbleSeedPool().map((b) => b.id),
-      ...prevCb.map((b) => b.id),
-      ...prevGc.map((b) => b.id),
-      ...prevLg.map((b) => b.id),
-      ...prevXw.map((b) => b.id),
-      ...prevCj.map((b) => b.id),
+    ]);
+    const liveIds = new Set<string>([
+      ...liveCb.map((b) => b.id),
+      ...liveGc.map((b) => b.id),
+      ...liveLg.map((b) => b.id),
+      ...liveXw.map((b) => b.id),
+      ...liveCj.map((b) => b.id),
     ]);
 
     const allP26Ids = [
@@ -113,8 +116,15 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
     ];
     expect(new Set(allP26Ids).size).toBe(76);
     for (const id of allP26Ids) {
-      expect(existingIds.has(id), `Pack #26 ID collision: ${id}`).toBe(false);
+      expect(seedIds.has(id), `Pack #26 seed ID collision: ${id}`).toBe(false);
+      expect(liveIds.has(id), `Pack #26 board wired into live loader: ${id}`).toBe(true);
     }
+    // Live pools strictly unique (no duplicates!)
+    expect(new Set(liveCb.map((b) => b.id)).size).toBe(liveCb.length);
+    expect(new Set(liveGc.map((b) => b.id)).size).toBe(liveGc.length);
+    expect(new Set(liveLg.map((b) => b.id)).size).toBe(liveLg.length);
+    expect(new Set(liveXw.map((b) => b.id)).size).toBe(liveXw.length);
+    expect(new Set(liveCj.map((b) => b.id)).size).toBe(liveCj.length);
 
     // Zero 0-move auto-solves across all 76 Pack #26 boards
     for (const b of bridges) {
@@ -151,7 +161,7 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
     expect(murdles).toHaveLength(10);
     expect(conns).toHaveLength(10);
 
-    const [prevMini, prevSud9, prevQ7, prevNono, prevMurdle, prevConn] = await Promise.all([
+    const [liveMini, liveSud9, liveQ7, liveNono, liveMurdle, liveConn] = await Promise.all([
       loadLazyCrosswords('mini-crossword'),
       loadLazySudokuBoards(9),
       loadLazyQueensBoards(7),
@@ -160,13 +170,13 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
       loadLazyConnections(),
     ]);
 
-    const existingIds = new Set<string>([
-      ...prevMini.map((b) => b.id),
-      ...prevSud9.map((b) => b.id),
-      ...prevQ7.map((b) => b.id),
-      ...prevNono.map((b) => b.id),
-      ...prevMurdle.map((b) => b.id),
-      ...prevConn.map((b) => b.id),
+    const liveIds = new Set<string>([
+      ...liveMini.map((b) => b.id),
+      ...liveSud9.map((b) => b.id),
+      ...liveQ7.map((b) => b.id),
+      ...liveNono.map((b) => b.id),
+      ...liveMurdle.map((b) => b.id),
+      ...liveConn.map((b) => b.id),
     ]);
 
     const allP27Ids = [
@@ -179,8 +189,14 @@ describe('Sprint 7 Pre-Built Wave 10 Lazy Chunks (Packs #26 & #27: +136 Certifie
     ];
     expect(new Set(allP27Ids).size).toBe(60);
     for (const id of allP27Ids) {
-      expect(existingIds.has(id), `Pack #27 ID collision: ${id}`).toBe(false);
+      expect(liveIds.has(id), `Pack #27 board wired into live loader: ${id}`).toBe(true);
     }
+    expect(liveMini).toHaveLength(54);
+    expect(liveSud9).toHaveLength(29);
+    expect(liveQ7).toHaveLength(31);
+    expect(liveNono).toHaveLength(54);
+    expect(liveMurdle).toHaveLength(46);
+    expect(liveConn).toHaveLength(62);
 
     // Zero 0-move auto-solves across all 60 Pack #27 boards
     for (const b of minis) {

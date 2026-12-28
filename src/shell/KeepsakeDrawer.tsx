@@ -38,6 +38,7 @@ import {
   type EvaluatedKeepsakeAward,
 } from './keepsakeAwards';
 import {
+  isOriginalsVolume,
   resolveVolumeThumbSrcSet,
   resolveVolumeThumbUrl,
   type LibraryVolumeRef,
@@ -95,8 +96,8 @@ export interface KeepsakeDrawerProps {
   earnedStampIds?: readonly string[];
   /** Optional celebratory chime callback triggered once when opening an unsealed 5/5 Vault */
   onVaultUnsealedOpen?: () => void;
-  /** Optional callback fired when player taps C -> H -> I -> M -> E to crack the Watchmaker's Riddle */
-  onVaultCracked?: () => void;
+  /** Optional callback fired when player taps the 5-letter riddle to crack a Back-Cover Vault (passes target volumeId) */
+  onVaultCracked?: (targetVolumeId?: string) => void;
   /** Live 120-Medallion Trophy Cabinet snapshot (enables 3-tab drawer with Trophies as Tab 1 default!) */
   trophySnapshot?: TrophyEvaluationSnapshot | null;
   /** Initial active tab inside the 3-tab drawer (defaults to 'trophies' whenever trophySnapshot is provided) */
@@ -694,6 +695,52 @@ const CollectorStampMedallion: React.FC<{
             <circle cx="39.5" cy="18.5" r="1.5" fill={motifStroke} stroke="none" />
           </g>
         );
+      case 'award-41-sunken-archivist':
+        // Engraved brass diving-bell helmet framing a chambered nautilus spiral
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19 34 V26 A9 9 0 0 1 37 26 V34 Z" />
+            <line x1="16" y1="34" x2="40" y2="34" />
+            <circle cx="28" cy="27" r="4.5" />
+            <path d="M28 24.5 A2.5 2.5 0 1 1 25.8 28.2" />
+            <line x1="28" y1="14.5" x2="28" y2="17" />
+          </g>
+        );
+      case 'award-42-fresnel-keeper':
+        // Concentric Fresnel glass lens rings encircling Keeper's bronze key (zero vault words!)
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="28" cy="28" r="11" />
+            <circle cx="28" cy="28" r="7" strokeDasharray="3 2" />
+            <circle cx="25" cy="28" r="2.6" />
+            <line x1="27.6" y1="28" x2="35.5" y2="28" />
+            <line x1="32.5" y1="28" x2="32.5" y2="31.5" />
+            <line x1="35" y1="28" x2="35" y2="30.8" />
+          </g>
+        );
+      case 'award-43-fresnel-study-plate':
+        // Watchmaker's brass loupe highlighting a miniature sextant arc & sea-star
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="26" cy="26" r="8.5" />
+            <line x1="32.2" y1="32.2" x2="39" y2="39" strokeWidth="2.1" />
+            <path d="M21 29 L26 20 L31 29" />
+            <path d="M22.2 27.2 Q26 29.5 29.8 27.2" />
+            <circle cx="26" cy="20" r="1.4" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-44-trophy-pioneer':
+        // Laurel-wreathed walnut cabinet medallion tray with three stepped stars
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19 37 C15 32 15 24 20 19" />
+            <path d="M37 37 C41 32 41 24 36 19" />
+            <polygon points="28,18 29.4,21.2 32.8,21.5 30.2,23.7 31,27 28,25.2 25,27 25.8,23.7 23.2,21.5 26.6,21.2" />
+            <circle cx="22.5" cy="32" r="1.6" fill={motifStroke} stroke="none" />
+            <circle cx="28" cy="30.5" r="1.8" fill={motifStroke} stroke="none" />
+            <circle cx="33.5" cy="32" r="1.6" fill={motifStroke} stroke="none" />
+          </g>
+        );
       case 'award-12-connections-master':
       default:
         // Four interlocked jewel letterpress blocks in symmetrical diamond
@@ -1186,6 +1233,9 @@ export function formatAlmanacShortSubtitle(
   if (isArcadeVolume(vol.volumeId, vol.editionLabel)) {
     return vol.volumeId === 'arcade2' ? 'Brass Arcade II' : 'Brass Arcade';
   }
+  if (isOriginalsVolume(vol.volumeId, vol.editionLabel)) {
+    return 'Only Here Originals';
+  }
   const raw = (vol.subtitle || loadedManifest?.subtitle || vol.title || '').trim();
   if (!raw) return `Issue ${String(vol.issueNumber).padStart(2, '0')}`;
   if (/pocket watch/i.test(raw)) return 'Pocket Watch';
@@ -1193,7 +1243,7 @@ export function formatAlmanacShortSubtitle(
   if (/conservatory|gramophone/i.test(raw)) return 'Conservatory';
   if (/dining car|midnight express/i.test(raw)) return 'Dining Car';
   if (/botanical|observatory/i.test(raw)) return 'Botanical Dome';
-  if (/sunken|library/i.test(raw)) return 'Sunken Library';
+  if (/sunken|lighthouse|library/i.test(raw)) return 'Sunken Library';
   if (/cloud|ballroom/i.test(raw)) return 'Cloud Ballroom';
   if (/boulangerie|bakery/i.test(raw)) return 'Boulangerie';
   if (/pagoda|cedar/i.test(raw)) return 'Cedar Pagoda';
@@ -1532,11 +1582,83 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     paletteHexes: string[] | null;
   } | null>(null);
 
-  // Per-volume interactive Back-Cover Meta-Vault (Vol 1 CHIME / Vol 2 CHART / Vol 3 TEMPO — zero native text fields!)
+  // Per-volume interactive Back-Cover Meta-Vault (Vol 1 CHIME .. Vol 6 FLARE — switches IN-PLACE inside modal!)
   const currentVolId = activeVolumeId ?? manifest.volumeId;
+  const vaultSwitchVolumes = useMemo(
+    () =>
+      (publishedVolumes ?? []).filter(
+        (v) =>
+          !isArcadeVolume(v.volumeId, v.editionLabel) &&
+          !isOriginalsVolume(v.volumeId, v.editionLabel) &&
+          Boolean(getVolumeMarginaliaAndVault(v.issueNumber, v.volumeId, v.editionLabel)),
+      ),
+    [publishedVolumes],
+  );
+  const totalLiveVaultsCount = vaultSwitchVolumes.length > 0 ? vaultSwitchVolumes.length : 5;
+  const [selectedVaultVolId, setSelectedVaultVolId] = useState<string>(() => {
+    if (getVolumeMarginaliaAndVault(manifest.issueNumber, currentVolId, manifest.editionLabel)) {
+      return currentVolId;
+    }
+    if (hasTrophyCabinet && vaultSwitchVolumes.length > 0) {
+      return vaultSwitchVolumes[0]!.volumeId;
+    }
+    return currentVolId;
+  });
+
+  useEffect(() => {
+    if (getVolumeMarginaliaAndVault(manifest.issueNumber, currentVolId, manifest.editionLabel)) {
+      setSelectedVaultVolId(currentVolId);
+    } else if (hasTrophyCabinet && vaultSwitchVolumes.length > 0) {
+      setSelectedVaultVolId((prev) =>
+        vaultSwitchVolumes.some((v) => v.volumeId === prev) ? prev : vaultSwitchVolumes[0]!.volumeId,
+      );
+    } else {
+      setSelectedVaultVolId(currentVolId);
+    }
+  }, [currentVolId, manifest.issueNumber, manifest.editionLabel, hasTrophyCabinet, vaultSwitchVolumes]);
+
+  // In unified Trophy Cabinet mode, allow switching Vaults IN-PLACE; in legacy single-issue mode, bind strictly to active volume
+  const effectiveVaultVolId = hasTrophyCabinet ? selectedVaultVolId : currentVolId;
+  const isViewingActiveVolVault = effectiveVaultVolId === currentVolId;
+  const displayedVaultVolRef = useMemo(
+    () => vaultSwitchVolumes.find((v) => v.volumeId === effectiveVaultVolId) ?? null,
+    [vaultSwitchVolumes, effectiveVaultVolId],
+  );
+  const displayedVaultManifest = useMemo(
+    () =>
+      isViewingActiveVolVault
+        ? manifest
+        : (loadedVolumeManifests?.[effectiveVaultVolId] ?? null),
+    [isViewingActiveVolVault, manifest, loadedVolumeManifests, effectiveVaultVolId],
+  );
+  const displayedVaultIssueNum =
+    displayedVaultManifest?.issueNumber ??
+    displayedVaultVolRef?.issueNumber ??
+    manifest.issueNumber;
+  const displayedVaultEditionLabel =
+    displayedVaultManifest?.editionLabel ??
+    displayedVaultVolRef?.editionLabel ??
+    manifest.editionLabel;
+  const displayedVaultSaved = useMemo(
+    () => (isViewingActiveVolVault ? null : loadBookSave(effectiveVaultVolId)),
+    [isViewingActiveVolVault, effectiveVaultVolId],
+  );
+  const displayedVaultPuzzles = isViewingActiveVolVault
+    ? puzzles
+    : (displayedVaultSaved?.puzzles ?? {});
+  const displayedVaultPages = displayedVaultManifest?.pages ?? (isViewingActiveVolVault ? manifest.pages : []);
+  const displayedVaultCrackedFromStore = isViewingActiveVolVault
+    ? vaultCracked
+    : Boolean(displayedVaultSaved?.vaultCracked);
+
   const volumeVaultBundle = useMemo(
-    () => getVolumeMarginaliaAndVault(manifest.issueNumber, currentVolId, manifest.editionLabel),
-    [manifest.issueNumber, currentVolId, manifest.editionLabel],
+    () =>
+      getVolumeMarginaliaAndVault(
+        displayedVaultIssueNum,
+        effectiveVaultVolId,
+        displayedVaultEditionLabel,
+      ),
+    [displayedVaultIssueNum, effectiveVaultVolId, displayedVaultEditionLabel],
   );
   const vaultConfig = volumeVaultBundle?.backCoverMetaVault ?? null;
   const orderedDialSeals = useMemo(
@@ -1548,10 +1670,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   const [dialWrong, setDialWrong] = useState(false);
   const [showRiddleHint, setShowRiddleHint] = useState(false);
   const [inspectedSealIndex, setInspectedSealIndex] = useState<number | null>(null);
-  const [localVaultCracked, setLocalVaultCracked] = useState(vaultCracked);
+  const [crackedVaultIdsSession, setCrackedVaultIdsSession] = useState<Record<string, boolean>>({});
   const [justCrackedAnim, setJustCrackedAnim] = useState(false);
 
-  // Reset dial & cracked state cleanly whenever switching volumes so Vol 1 CHIME never leaks into Vol 2 CHART!
+  // Reset dial state cleanly whenever switching displayed Vault in-place so Vol 1 CHIME never leaks into Vol 6 FLARE!
   useEffect(() => {
     setDialSequence([]);
     setDialFeedback(null);
@@ -1559,8 +1681,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     setShowRiddleHint(false);
     setInspectedSealIndex(null);
     setJustCrackedAnim(false);
-    setLocalVaultCracked(vaultCracked);
-  }, [vaultConfig?.vaultId, vaultCracked]);
+  }, [vaultConfig?.vaultId, effectiveVaultVolId]);
 
   const pages = manifest.pages;
   const totalPages = pages.length;
@@ -1662,13 +1783,17 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     onClose();
   };
 
-  // Resolve 5 Brass Dial Seals against manifest pages & save state (sticky everSolved keeps seals unlocked across Play Again!)
+  // Resolve 5 Brass Dial Seals against the displayed Vault volume's manifest pages & save state (sticky everSolved!)
   const sealEntries = useMemo(
     () =>
       orderedDialSeals.map((seal) => {
-        const matchedPage = findPageForBrassSeal(seal, pages);
-        const unlocked = Boolean(matchedPage && isPageStamped(puzzles[matchedPage.puzzleId]));
-        const customSym = matchedPage ? metaSymbols?.[matchedPage.puzzleId] : undefined;
+        const matchedPage = findPageForBrassSeal(seal, displayedVaultPages);
+        const unlocked = Boolean(
+          (matchedPage && isPageStamped(displayedVaultPuzzles[matchedPage.puzzleId])) ||
+            isPageStamped(displayedVaultPuzzles[seal.sourcePageId]),
+        );
+        const customSym =
+          isViewingActiveVolVault && matchedPage ? metaSymbols?.[matchedPage.puzzleId] : undefined;
         return {
           seal,
           matchedPage,
@@ -1678,7 +1803,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           customToken: customSym?.codeToken,
         };
       }),
-    [orderedDialSeals, pages, puzzles, metaSymbols],
+    [orderedDialSeals, displayedVaultPages, displayedVaultPuzzles, isViewingActiveVolVault, metaSymbols],
   );
 
   const unlockedSealsCount = sealEntries.filter((e) => e.unlocked).length;
@@ -1686,14 +1811,30 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     Boolean(vaultConfig) &&
     orderedDialSeals.length > 0 &&
     unlockedSealsCount >= (vaultConfig?.requiredSealsCount ?? 5);
-  const isVaultCracked = vaultCracked || localVaultCracked;
+  const isVaultCracked =
+    displayedVaultCrackedFromStore ||
+    Boolean(vaultConfig?.vaultId && crackedVaultIdsSession[vaultConfig.vaultId]);
+  const displayedVaultTotalPages =
+    displayedVaultPages.length > 0
+      ? displayedVaultPages.length
+      : (displayedVaultVolRef?.pageCount ?? totalPages);
+  const displayedVaultSolvedCount = isViewingActiveVolVault
+    ? solvedCount
+    : countSolvedPagesForVolume({
+        volumeId: effectiveVaultVolId,
+        puzzles: displayedVaultPuzzles,
+        manifest: displayedVaultManifest,
+        fallbackPageCount: displayedVaultTotalPages,
+      });
   const dynamicIssueTotal = vaultConfig
-    ? getDynamicIssuePageCount(totalPages, vaultConfig)
-    : totalPages;
+    ? getDynamicIssuePageCount(displayedVaultTotalPages, vaultConfig)
+    : displayedVaultTotalPages;
   const earnedFullHorologist =
-    Boolean(vaultConfig) && totalPages > 0 && solvedCount >= dynamicIssueTotal;
+    Boolean(vaultConfig) &&
+    displayedVaultTotalPages > 0 &&
+    displayedVaultSolvedCount >= dynamicIssueTotal;
   const fullHonorsStampLabel = vaultConfig
-    ? formatFullIssueHonorsLabel(totalPages, vaultConfig)
+    ? formatFullIssueHonorsLabel(displayedVaultTotalPages, vaultConfig)
     : '';
 
   const [awardsTab, setAwardsTab] = useState<'issue1' | 'omnibus'>(() =>
@@ -1785,6 +1926,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
         loadedVolumeManifests,
         allVolumeEntries,
         earnedStampIds: persistedEarnedStampIds,
+        earnedTrophyMedalsCount: trophySnapshot?.counts.earned ?? 0,
       }),
     [
       currentVolId,
@@ -1795,6 +1937,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
       loadedVolumeManifests,
       allVolumeEntries,
       persistedEarnedStampIds,
+      trophySnapshot?.counts.earned,
     ],
   );
 
@@ -1820,10 +1963,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
 
   const handleDialSealTap = (entry: (typeof sealEntries)[number]) => {
     if (!vaultConfig) return;
-    // Locked seal: jump straight to its source page so the player can unlock it
+    // Locked seal: jump straight to its source page in the displayed Vault volume so the player can unlock it
     if (!entry.unlocked) {
       if (entry.matchedPage) {
-        onSelectPage(entry.matchedPage);
+        onSelectPage(entry.matchedPage, effectiveVaultVolId);
       }
       return;
     }
@@ -1873,11 +2016,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
         .toUpperCase();
 
       if (acceptedNormalizedAnswers.has(candidate)) {
-        setLocalVaultCracked(true);
+        if (vaultConfig.vaultId) {
+          setCrackedVaultIdsSession((prev) => ({ ...prev, [vaultConfig.vaultId]: true }));
+        }
         setJustCrackedAnim(true);
         setDialWrong(false);
         setDialFeedback(null);
-        onVaultCracked?.();
+        onVaultCracked?.(effectiveVaultVolId);
       } else {
         setDialWrong(true);
         if (vaultConfig.dialNudges) {
@@ -1981,7 +2126,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
             </h2>
             <p className="fb-keepsake-sub fb-tabular">
               {hasTrophyCabinet && trophySnapshot
-                ? `${trophySnapshot.counts.earned} / ${trophySnapshot.counts.total} Medallions · 40 Stamps · 5 Vaults`
+                ? `${trophySnapshot.counts.earned} / ${trophySnapshot.counts.total} Medallions · ${issue1Awards.length + omnibusAwards.length} Stamps · ${totalLiveVaultsCount} Vaults`
                 : `${isArcade ? 'Arcade Edition' : `Issue No. ${issueNumPadded}`} · ${manifest.editionLabel}`}
             </p>
           </div>
@@ -2043,7 +2188,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 setDrawerTab('vaults');
               }}
             >
-              Vaults (5)
+              Vaults ({totalLiveVaultsCount})
             </button>
           </nav>
         )}
@@ -2345,31 +2490,28 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
 
           {(!hasTrophyCabinet || drawerTab === 'vaults') && (
           <>
-          {/* 5-Volume Vault Switcher inside Vaults tab so players can reach all 5 illustrated Vaults in 1 tap */}
-          {hasTrophyCabinet && onSelectVolume && publishedVolumes && publishedVolumes.length > 1 && (
+          {/* Multi-Volume Vault Switcher inside Vaults tab: switches displayed Vault IN-PLACE without closing modal! */}
+          {hasTrophyCabinet && vaultSwitchVolumes.length > 1 && (
             <div className="fb-vault-vol-switcher" role="group" aria-label="Choose Volume Vault">
-              {publishedVolumes
-                .filter((v) => !isArcadeVolume(v.volumeId, v.editionLabel))
-                .slice(0, 5)
-                .map((v) => {
-                  const active = v.volumeId === currentVolId;
-                  return (
-                    <button
-                      key={v.volumeId}
-                      type="button"
-                      data-testid={`vault-switch-${v.volumeId}`}
-                      data-active={active ? 'true' : 'false'}
-                      aria-pressed={active}
-                      className="fb-btn fb-vault-vol-chip fb-tabular"
-                      onClick={() => {
-                        onPlayFoley?.('ui_click');
-                        onSelectVolume(v.volumeId);
-                      }}
-                    >
-                      {v.shortBadge ?? `Vol. 0${v.issueNumber}`}
-                    </button>
-                  );
-                })}
+              {vaultSwitchVolumes.map((v) => {
+                const active = v.volumeId === effectiveVaultVolId;
+                return (
+                  <button
+                    key={v.volumeId}
+                    type="button"
+                    data-testid={`vault-switch-${v.volumeId}`}
+                    data-active={active ? 'true' : 'false'}
+                    aria-pressed={active}
+                    className="fb-btn fb-vault-vol-chip fb-tabular"
+                    onClick={() => {
+                      onPlayFoley?.('ui_click');
+                      setSelectedVaultVolId(v.volumeId);
+                    }}
+                  >
+                    {v.shortBadge ?? `Vol. ${String(v.issueNumber).padStart(2, '0')}`}
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -2416,6 +2558,14 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                     <h4 className="fb-escapement-headline">
                       {vaultConfig.collectorEpilogue.headline}
                     </h4>
+                    {vaultConfig.collectorEpilogue.keepsakeRewardTitle && (
+                      <p className="fb-escapement-reward" data-testid="vault-keepsake-reward">
+                        <strong>✦ {vaultConfig.collectorEpilogue.keepsakeRewardTitle}</strong>
+                        {vaultConfig.collectorEpilogue.keepsakeRewardSubtitle
+                          ? ` — ${vaultConfig.collectorEpilogue.keepsakeRewardSubtitle}`
+                          : ''}
+                      </p>
+                    )}
                     <p className="fb-escapement-note">
                       {vaultConfig.collectorEpilogue.epilogueNote}
                     </p>
@@ -2457,7 +2607,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                     <GoldenEscapementStamp
                       label={vaultConfig.collectorEpilogue.keepsakeStampLabel}
                       answerWord={vaultConfig.finalRiddle.answer}
-                      issueNumber={manifest.issueNumber}
+                      issueNumber={displayedVaultIssueNum}
                     />
                   </div>
                 </div>
@@ -2751,7 +2901,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                           ? 80
                           : 68;
                     const hasVol5 = publishedVolumes?.some((v) => v.volumeId === 'vol5');
-                    return `${omnibusAwards.length} brass folio seals across ${livePages} pages, ${liveVolCount} volumes, and all 35 puzzle genres—including Conservatory, Midnight Express${hasVol5 ? ', Cloud-Top Observatory' : ''}, and Brass Arcade. Tap any seal to inspect unlock criteria.`;
+                    const hasVol6 = publishedVolumes?.some((v) => v.volumeId === 'vol6');
+                    const hasOriginals = publishedVolumes?.some((v) => isOriginalsVolume(v.volumeId, v.editionLabel));
+                    const totalBooksCount = hasOriginals ? 44 : 36;
+                    return `${omnibusAwards.length} brass folio seals across ${livePages} pages, ${liveVolCount} volumes, and all ${totalBooksCount} puzzle books—including Conservatory, Midnight Express${hasVol5 ? ', Cloud-Top Observatory' : ''}${hasVol6 ? ', Sunken Lighthouse Library' : ''}${hasOriginals ? ', Featured Originals' : ''}, and Brass Arcade. Tap any seal to inspect unlock criteria.`;
                   })()
                 : `${activeAwardsCatalog.gallerySubtitle} Tap any seal to inspect unlock criteria.`}
             </p>
@@ -3489,7 +3642,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   {(publishedVolumes?.length ?? 0) >= 7 &&
                   almanacLedger &&
                   almanacLedger.grandTotal > 68
-                    ? `Mix and match ${almanacLedger.grandTotal} pages across ${publishedVolumes!.length} volumes and all 35 classic puzzle genres.`
+                    ? `Mix and match ${almanacLedger.grandTotal} pages across ${publishedVolumes!.length} volumes and all ${publishedVolumes?.some((v) => isOriginalsVolume(v.volumeId, v.editionLabel)) ? 44 : 36} puzzle books.`
                     : ISSUE_SHELF_COPY.customFolioShelfCard.tagline}{' '}
                   {ISSUE_SHELF_COPY.customFolioShelfCard.teaserNote}
                 </span>

@@ -850,6 +850,127 @@ def validate_pack(
                     f"[PASS] {puzzle_path.name} (brass-nurikabe): {bn_st['boards']}/{bn_st['boards']} Nurikabe boards proven unique (solutionCount=1)"
                 )
 
+        elif kind in (
+            "leap-spell",
+            "ortho-twins",
+            "bit-cascade",
+            "brass-tension",
+            "stride-sort",
+            "self-count",
+            "twin-press",
+            "sum-twin",
+        ):
+            pack_slug = str(pdata.get("packSlug") or kind)
+            expected_total = int(pdata.get("totalBoards", 64))
+            pack_file = repo_root / "content" / "shared" / "originals" / f"{pack_slug}-{expected_total}pack.json"
+            if not pack_file.exists():
+                errors.append(f"[{puzzle_path.name}] Missing originals pack file: {pack_file}")
+            else:
+                pack_raw = pack_file.read_text(encoding="utf-8")
+                pack_doc = json.loads(pack_raw)
+                p_boards = pack_doc.get("boards", [])
+                if len(p_boards) != expected_total:
+                    errors.append(
+                        f"[{puzzle_path.name}] Expected {expected_total} boards in {pack_file.name}, got {len(p_boards)}"
+                    )
+                if len({b.get("id") for b in p_boards}) != len(p_boards):
+                    errors.append(f"[{puzzle_path.name}] Duplicate board IDs in {pack_file.name}")
+                pack_st13 = check_spoiler_and_devspeak(pack_doc, pack_file.name)
+                if pack_st13:
+                    errors.extend(pack_st13)
+                pack_up = pack_raw.upper()
+                for vc in BACK_COVER_VAULT_CODES:
+                    if vc in pack_up:
+                        errors.append(f"[{puzzle_path.name}] Vault code {vc} leaked in {pack_file.name}")
+                # Lightweight deterministic mathematical spot/full check per original kind
+                orig_errs: list[str] = []
+                if kind == "twin-press":
+                    import generate_prototype_lab_boards as _orig_w1
+                    for b in p_boards:
+                        if _orig_w1.tp_compute_target(b["solution"], b["transform"]) != b["target"]:
+                            orig_errs.append(f"{b['id']} target mismatch")
+                        sc, amb = _orig_w1.tp_count_solutions(b["target"], b["transform"])
+                        if sc != 1 or amb != 0:
+                            orig_errs.append(f"{b['id']} non-unique ({sc},{amb})")
+                elif kind == "brass-tension":
+                    for b in p_boards:
+                        pmap = {p["id"]: p for p in b["pins"]}
+                        rg, cg = [0] * b["rows"], [0] * b["cols"]
+                        for pid in b["solutionOrder"]:
+                            p = pmap[pid]
+                            if rg[p["row"]] + cg[p["col"]] != p["target"]:
+                                orig_errs.append(f"{b['id']} invalid order at {pid}")
+                                break
+                            rg[p["row"]] += p["delta"]
+                            cg[p["col"]] += p["delta"]
+                elif kind == "self-count":
+                    import generate_prototype_lab_boards as _orig_w1
+                    for b in p_boards:
+                        if not _orig_w1.sc_verify_grid(b["solution"]):
+                            orig_errs.append(f"{b['id']} invalid self-count grid")
+                elif kind == "leap-spell":
+                    seen_w: set[str] = set()
+                    for b in p_boards:
+                        w = b["targetWord"]
+                        if w in seen_w or b.get("validWordCount") != 1:
+                            orig_errs.append(f"{b['id']} dup/non-unique word {w}")
+                        seen_w.add(w)
+                        bk = {(p["r"], p["c"]): p["letter"] for p in b["pegs"]}
+                        rail = ""
+                        for j in b["solutionJumps"]:
+                            fr, ov, to = tuple(j["from"]), tuple(j["over"]), tuple(j["to"])
+                            if fr not in bk or ov not in bk or to in bk:
+                                orig_errs.append(f"{b['id']} illegal jump")
+                                break
+                            ch = bk.pop(fr)
+                            rail += bk.pop(ov)
+                            bk[to] = ch
+                        if len(bk) != 1 or (rail + next(iter(bk.values()))) != w:
+                            orig_errs.append(f"{b['id']} jump replay != {w}")
+                elif kind == "bit-cascade":
+                    import generate_prototype_lab_wave2 as _orig_w2
+                    for b in p_boards:
+                        wset = {(r, c) for r, c in b["walls"]}
+                        fset = {(r, c) for r, c in b["fixedOnes"]}
+                        tset = {(r, c) for r, c in b["targets"]}
+                        gset = {(r, c) for r, c in b["guards"]}
+                        _, z_w = _orig_w2.bc_simulate(b["rows"], b["cols"], wset, fset, [])
+                        fin, wv = _orig_w2.bc_simulate(b["rows"], b["cols"], wset, fset, [tuple(p) for p in b["solutionSeeds"]])
+                        if z_w != 0 or not tset.issubset(fin) or (gset & fin) or wv != b["expectedWaves"]:
+                            orig_errs.append(f"{b['id']} cascade simulation mismatch")
+                elif kind == "sum-twin":
+                    import generate_prototype_lab_wave2 as _orig_w2
+                    for b in p_boards:
+                        if _orig_w2._word_col_sums(b["topWord"], b["bottomWord"]) != b["columnSums"]:
+                            orig_errs.append(f"{b['id']} columnSums mismatch")
+                elif kind == "stride-sort":
+                    for b in p_boards:
+                        if not (5 <= b["size"] <= 7):
+                            orig_errs.append(f"{b['id']} size {b['size']} out of 5..7 range")
+                        arr = list(b["start"])
+                        for i, j in b["optimalMoves"]:
+                            if abs(j - i) != arr[i]:
+                                orig_errs.append(f"{b['id']} illegal stride move")
+                                break
+                            arr[i], arr[j] = arr[j], arr[i]
+                        if arr != b["goal"] or len(b["optimalMoves"]) != b["par"]:
+                            orig_errs.append(f"{b['id']} stride replay mismatch")
+                elif kind == "ortho-twins":
+                    import generate_prototype_lab_wave2 as _orig_w2
+                    for b in p_boards:
+                        wset = {(r, c) for r, c in b["walls"]}
+                        gp, sp = tuple(b["goldStart"]), tuple(b["silverStart"])
+                        for mv in b["optimalDirections"]:
+                            gp, sp, _ = _orig_w2.ot_step(b["rows"], b["cols"], wset, gp, sp, mv)
+                        if [gp[0], gp[1]] != b["goldGoal"] or [sp[0], sp[1]] != b["silverGoal"]:
+                            orig_errs.append(f"{b['id']} ortho-twins replay mismatch")
+                if orig_errs:
+                    errors.extend(f"[{puzzle_path.name}] {e}" for e in orig_errs)
+                elif not pack_st13:
+                    notes.append(
+                        f"[PASS] {puzzle_path.name} ({kind}): {len(p_boards)}/{expected_total} flagship boards verified in {pack_file.name}"
+                    )
+
     if len(st13_leaks) == 0 and st13_puzzle_leaks == 0:
         notes.append(
             f"[PASS] ST-13 zero-spoiler/dev-speak guardrail: 0 leaks across {manifest_path.name} + {len(puzzle_files_to_check)} puzzle files"

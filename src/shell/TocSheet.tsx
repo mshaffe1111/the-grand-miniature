@@ -15,6 +15,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   resolveAssetUrl,
+  type ViewportMode,
   type VolumeManifest,
   type VolumePageRef,
 } from '../contracts/puzzle';
@@ -37,6 +38,7 @@ import {
 import {
   DEFAULT_FOLIO_FILTER,
   GAME_MODE_CATALOG,
+  ORIGINAL_SPOTLIGHT_COPY,
   canonicalizeCatalogType,
   getAvailableCatalogTypesForPages,
   getBookKeyForPage,
@@ -98,6 +100,8 @@ export interface TocSheetProps {
   /** Optional loaded puzzle payload map used to resolve real page artwork when thumbnails are pending */
   puzzleCache?: Record<string, unknown>;
   muted: boolean;
+  /** Active viewport mode so Landscape pins ★ Only Here inline at the front of the horizontal shelf */
+  viewportMode?: ViewportMode;
   /** Published anthology volumes from library.json (activates shelf switcher buttons only when live!) */
   publishedVolumes?: LibraryVolumeRef[];
   /** Loaded pages across all published volumes powering Cross-Volume Curated Folios & Pick Your Genres */
@@ -148,6 +152,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   bookmarks,
   puzzleCache,
   muted,
+  viewportMode = 'portrait',
   publishedVolumes,
   allVolumeEntries,
   loadedVolumeManifests,
@@ -754,15 +759,17 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   }, [effectiveAllEntries, selectedBookKind]);
 
   const gameCategoryCounts = useMemo(() => {
+    let originals = 0;
     let word = 0;
     let logic = 0;
     let visual = 0;
     for (const g of gameFinderGroups) {
+      if (g.meta.isOriginal) originals += 1;
       if (g.meta.category === 'word') word += 1;
       else if (g.meta.category === 'logic') logic += 1;
       else visual += 1;
     }
-    return { all: gameFinderGroups.length, word, logic, visual };
+    return { all: gameFinderGroups.length, originals, word, logic, visual };
   }, [gameFinderGroups]);
 
   const normalizedSearch = searchQuery.trim().toLowerCase();
@@ -770,10 +777,25 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     const byCat =
       simpleCategory === 'all'
         ? gameFinderGroups
-        : gameFinderGroups.filter((g) => g.meta.category === simpleCategory);
+        : simpleCategory === 'originals'
+          ? gameFinderGroups.filter((g) => Boolean(g.meta.isOriginal))
+          : gameFinderGroups.filter((g) => g.meta.category === simpleCategory);
     if (!normalizedSearch) return byCat;
     return byCat.filter((g) => g.searchText.includes(normalizedSearch));
   }, [gameFinderGroups, simpleCategory, normalizedSearch]);
+
+  const originalSpotlightGroups = useMemo(
+    () => visibleGameGroups.filter((g) => Boolean(g.meta.isOriginal)),
+    [visibleGameGroups],
+  );
+  const classicVisibleGroups = useMemo(
+    () => visibleGameGroups.filter((g) => !g.meta.isOriginal),
+    [visibleGameGroups],
+  );
+  const showOriginalsSpotlight =
+    simpleCategory === 'all' &&
+    normalizedSearch.length === 0 &&
+    originalSpotlightGroups.length > 0;
 
   const byGameNextUnsolved = useMemo(() => {
     if (activeFilter.mode !== 'all') {
@@ -1082,28 +1104,41 @@ export const TocSheet: React.FC<TocSheetProps> = ({
               )}
             </div>
 
-            {/* Calm Single-Row 4-Category Filter Strip (fits cleanly on 1 row even at 360px!) */}
+            {/* Calm Single-Row 5-Category Filter Strip (All · ★ Only Here / Originals · Word · Logic · Visual — fits 1 row even at 360px!) */}
             <div
               className="fb-game-category-bar"
               data-testid="toc-game-category-bar"
+              data-has-originals={gameCategoryCounts.originals > 0 ? 'true' : 'false'}
               role="tablist"
               aria-label="Filter puzzle books by category"
             >
               {(
                 [
-                  { id: 'all', label: 'All', count: gameCategoryCounts.all },
-                  { id: 'word', label: 'Word', count: gameCategoryCounts.word },
-                  { id: 'logic', label: 'Logic', count: gameCategoryCounts.logic },
-                  { id: 'visual', label: 'Visual', count: gameCategoryCounts.visual },
-                ] as const
+                  { id: 'all' as const, label: 'All', tightLabel: 'All', count: gameCategoryCounts.all },
+                  ...(gameCategoryCounts.originals > 0
+                    ? [
+                        {
+                          id: 'originals' as const,
+                          label: '★ Only Here',
+                          tightLabel: ORIGINAL_SPOTLIGHT_COPY.filterPillLabel,
+                          count: gameCategoryCounts.originals,
+                        },
+                      ]
+                    : []),
+                  { id: 'word' as const, label: 'Word', tightLabel: 'Word', count: gameCategoryCounts.word },
+                  { id: 'logic' as const, label: 'Logic', tightLabel: 'Logic', count: gameCategoryCounts.logic },
+                  { id: 'visual' as const, label: 'Visual', tightLabel: 'Visual', count: gameCategoryCounts.visual },
+                ]
               ).map((cat) => {
                 const isSelected = simpleCategory === cat.id;
+                const isOriginalsTab = cat.id === 'originals';
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    aria-label={isOriginalsTab ? `Only Here Originals (${cat.count})` : `${cat.label} (${cat.count})`}
                     data-testid={`toc-cat-${cat.id}`}
                     data-active={isSelected ? 'true' : 'false'}
                     className="fb-btn fb-game-cat-tab fb-tabular"
@@ -1112,14 +1147,23 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                       setSimpleCategory(cat.id);
                     }}
                   >
-                    <span>{cat.label}</span>
+                    {isOriginalsTab ? (
+                      <>
+                        <span className="fb-cat-label-full">{cat.label}</span>
+                        <span className="fb-cat-label-tight" aria-hidden="true">
+                          {cat.tightLabel}
+                        </span>
+                      </>
+                    ) : (
+                      <span>{cat.label}</span>
+                    )}
                     <span className="fb-hub-filter-count">({cat.count})</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* 36 Clean Plain-English Puzzle Books (1 Book per Game -> Tap opens #1..#N Book Pack Shelf!) */}
+            {/* 44 Clean Plain-English Puzzle Books (★ Only Here Featured Originals Spotlight + 36 Classic Books) */}
             <div className="fb-hub-shelf-wrap fb-game-finder-shelf-wrap">
               {visibleGameGroups.length === 0 ? (
                 <div className="fb-pack-empty" data-testid="toc-search-empty">
@@ -1138,21 +1182,15 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                     Show All ({gameFinderGroups.length})
                   </button>
                 </div>
-              ) : (
-              <ol
-                ref={shelfRef}
-                className="fb-toc-list fb-hub-grid fb-game-finder-grid"
-                data-testid="toc-game-finder-grid"
-              >
-                {visibleGameGroups.map((group, idx) => {
+              ) : (() => {
+                const renderBookCard = (group: GameFinderGroup, idx: number) => {
                   const engineKind = getPuzzleKindForBookKey(group.kind);
                   const theme = getGenreTheme(engineKind);
-                  // Pass 52 [P1-TROPHY]: Pass standalone 'maze' vs 'zip' directly to 36-discipline/123-medal engine
-                  // AND never display an earned pip on any untouched 0-solved Book!
                   const highestTrophyTier: TrophyTierOrNone =
                     trophySnapshot && group.totalSolvedBoards > 0
                       ? getHighestTrophyTierForKind(group.kind, trophySnapshot)
                       : 'none';
+                  const isOrig = Boolean(group.meta.isOriginal);
                   return (
                     <li key={group.kind} className="fb-hub-grid-item fb-game-grid-item">
                       <article
@@ -1160,6 +1198,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                         data-testid="toc-game-card"
                         data-puzzle-kind={group.kind}
                         data-category={group.meta.category}
+                        data-original={isOrig ? 'true' : 'false'}
                         data-solved={group.allEditionsSolved ? 'true' : 'false'}
                         style={{ '--genre-primary': theme.primary } as React.CSSProperties}
                       >
@@ -1168,6 +1207,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                           className="fb-btn fb-hub-card fb-game-card-play"
                           data-volume-id={group.primaryEntry.volumeId}
                           data-puzzle-kind={group.kind}
+                          data-original={isOrig ? 'true' : 'false'}
                           data-solved={group.allEditionsSolved ? 'true' : 'false'}
                           onClick={() => {
                             onPlayClick?.();
@@ -1181,7 +1221,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                             <PuzzleStagePreview
                               page={group.primaryEntry.page}
                               accentHex={theme.primary}
-                              eager={idx < 6}
+                              eager={isOrig || idx < 16}
                               cachedPuzzleData={
                                 group.primaryEntry.volumeId === currentVolId
                                   ? puzzleCache?.[group.primaryEntry.page.puzzleId]
@@ -1205,12 +1245,18 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
                           <div className="fb-hub-card-copy fb-game-card-copy">
                             <div className="fb-game-card-kicker-row">
-                              <span
-                                className="fb-toc-genre-tag"
-                                style={{ color: theme.primary }}
-                              >
-                                {group.meta.category.toUpperCase()}
-                              </span>
+                              {isOrig ? (
+                                <span className="fb-original-stamp">
+                                  ★ {ORIGINAL_SPOTLIGHT_COPY.badgeLabel}
+                                </span>
+                              ) : (
+                                <span
+                                  className="fb-toc-genre-tag"
+                                  style={{ color: theme.primary }}
+                                >
+                                  {group.meta.category.toUpperCase()}
+                                </span>
+                              )}
                               {highestTrophyTier !== 'none' && (
                                 <TrophyTierPip
                                   tier={highestTrophyTier}
@@ -1237,14 +1283,100 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                       </article>
                     </li>
                   );
-                })}
-              </ol>
-              )}
+                };
+
+                if (showOriginalsSpotlight && viewportMode === 'landscape') {
+                  return (
+                    <ol
+                      ref={shelfRef}
+                      className="fb-toc-list fb-hub-grid fb-game-finder-grid"
+                      data-testid="toc-game-finder-grid"
+                    >
+                      {originalSpotlightGroups.map((group, idx) => renderBookCard(group, idx))}
+                      <li
+                        key="originals-landscape-divider"
+                        className="fb-originals-landscape-divider"
+                        data-testid="toc-originals-landscape-divider"
+                        aria-hidden="true"
+                      >
+                        ★ ONLY HERE · CLASSICS
+                      </li>
+                      {classicVisibleGroups.map((group, idx) =>
+                        renderBookCard(group, originalSpotlightGroups.length + idx),
+                      )}
+                    </ol>
+                  );
+                }
+
+                if (showOriginalsSpotlight) {
+                  return (
+                    <>
+                      <section
+                        className="fb-originals-spotlight"
+                        data-testid="toc-originals-spotlight"
+                        aria-label={ORIGINAL_SPOTLIGHT_COPY.shelfTitlePlain}
+                      >
+                        <div className="fb-originals-head">
+                          <h3 className="fb-originals-title">
+                            <span className="fb-originals-star" aria-hidden="true">★</span>
+                            {ORIGINAL_SPOTLIGHT_COPY.shelfTitlePlain}
+                          </h3>
+                          <p className="fb-originals-subtitle">
+                            {ORIGINAL_SPOTLIGHT_COPY.subtitle}
+                          </p>
+                        </div>
+                        <ol
+                          className="fb-originals-grid"
+                          data-testid="toc-originals-grid"
+                          data-layout={originalSpotlightGroups.length >= 5 ? 'carousel' : 'grid'}
+                        >
+                          {originalSpotlightGroups.map((group, idx) => renderBookCard(group, idx))}
+                        </ol>
+                      </section>
+
+                      {classicVisibleGroups.length > 0 && (
+                        <>
+                          <div className="fb-classics-divider" data-testid="toc-classics-divider">
+                            <span className="fb-classics-divider-title">Classic Puzzle Books</span>
+                            <span className="fb-classics-divider-count fb-tabular">
+                              {classicVisibleGroups.length} Books
+                            </span>
+                          </div>
+                          <ol
+                            ref={shelfRef}
+                            className="fb-toc-list fb-hub-grid fb-game-finder-grid"
+                            data-testid="toc-game-finder-grid"
+                          >
+                            {classicVisibleGroups.map((group, idx) =>
+                              renderBookCard(group, originalSpotlightGroups.length + idx),
+                            )}
+                          </ol>
+                        </>
+                      )}
+                    </>
+                  );
+                }
+
+                return (
+                  <ol
+                    ref={shelfRef}
+                    className="fb-toc-list fb-hub-grid fb-game-finder-grid"
+                    data-testid="toc-game-finder-grid"
+                  >
+                    {visibleGameGroups.map((group, idx) => renderBookCard(group, idx))}
+                  </ol>
+                );
+              })()}
             </div>
 
-            <footer className="fb-toc-footer">
+            <footer className="fb-toc-footer" data-testid="toc-gallery-footer">
               <span className="fb-toc-edition">
-                THE GRAND MINIATURE · {gameFinderGroups.length} PUZZLE BOOKS
+                <span className="fb-toc-edition-full">
+                  THE GRAND MINIATURE · {gameFinderGroups.length} PUZZLE BOOKS
+                </span>
+                <span className="fb-toc-edition-compact" aria-hidden="true">
+                  THE GRAND MINIATURE · {gameFinderGroups.length} BOOKS
+                </span>
               </span>
               <UpdateCheckControl onPlayClick={onPlayClick} />
             </footer>

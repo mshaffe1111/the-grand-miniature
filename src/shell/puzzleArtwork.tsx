@@ -8,7 +8,8 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { resolveAssetUrl, type PuzzleKind, type VolumePageRef } from '../contracts/puzzle';
+import { resolveAssetUrl, type VolumePageRef } from '../contracts/puzzle';
+import { isFeaturedOriginalKind } from './gameModeCatalog';
 
 const ROMAN_NUMERALS = [
   'I',
@@ -28,7 +29,15 @@ const ROMAN_NUMERALS = [
   'XV',
 ];
 
-const BOOKBINDER_CLOTH_BY_KIND: Record<PuzzleKind, string> = {
+const BOOKBINDER_CLOTH_BY_KIND: Record<string, string> = {
+  'leap-spell': 'linear-gradient(145deg, #163052 0%, #244E82 100%)',
+  'ortho-twins': 'linear-gradient(145deg, #42254F 0%, #653C78 100%)',
+  'bit-cascade': 'linear-gradient(145deg, #123B40 0%, #1B6B6E 100%)',
+  'brass-tension': 'linear-gradient(145deg, #543714 0%, #8F5E1E 100%)',
+  'stride-sort': 'linear-gradient(145deg, #632016 0%, #9A3424 100%)',
+  'self-count': 'linear-gradient(145deg, #1B3B50 0%, #2B5B78 100%)',
+  'twin-press': 'linear-gradient(145deg, #4F181D 0%, #7C242B 100%)',
+  'sum-twin': 'linear-gradient(145deg, #19452C 0%, #266541 100%)',
   'mini-crossword': 'linear-gradient(145deg, #163052 0%, #244E82 100%)',
   'classic-crossword': 'linear-gradient(145deg, #122947 0%, #1F4370 100%)',
   'whats-wrong': 'linear-gradient(145deg, #5A1E1A 0%, #8C2F27 100%)',
@@ -68,8 +77,17 @@ const BOOKBINDER_CLOTH_BY_KIND: Record<PuzzleKind, string> = {
 
 interface ResolvedArtCandidate {
   src: string;
+  srcSet?: string;
   inkOverlay?: string;
   objectPosition?: string;
+}
+
+function buildRetinaThumbSrcSet(rawUrl: string): string | undefined {
+  if (/\/thumbs\/orig-[a-z0-9-]+\.webp$/i.test(rawUrl)) {
+    const x2 = rawUrl.replace(/\.webp$/i, '@2x.webp');
+    return `${resolveAssetUrl(rawUrl)} 1x, ${resolveAssetUrl(x2)} 2x`;
+  }
+  return undefined;
 }
 
 function buildArtCandidates(
@@ -84,10 +102,26 @@ function buildArtCandidates(
 
   // 1. Explicit manifest thumbnailUrl / coverUrl takes highest canonical priority (zero speculative 404 probes!)
   if (typeof extPage.thumbnailUrl === 'string' && extPage.thumbnailUrl.trim().length > 0) {
-    candidates.push({ src: resolveAssetUrl(extPage.thumbnailUrl.trim()) });
+    const rawThumb = extPage.thumbnailUrl.trim();
+    candidates.push({
+      src: resolveAssetUrl(rawThumb),
+      srcSet: buildRetinaThumbSrcSet(rawThumb),
+    });
   }
   if (typeof extPage.coverUrl === 'string' && extPage.coverUrl.trim().length > 0) {
-    candidates.push({ src: resolveAssetUrl(extPage.coverUrl.trim()) });
+    const rawCover = extPage.coverUrl.trim();
+    candidates.push({
+      src: resolveAssetUrl(rawCover),
+      srcSet: buildRetinaThumbSrcSet(rawCover),
+    });
+  }
+  // 1b. Canonical Featured Originals thumbnail fallback (`./assets/art/thumbs/orig-<slug>.webp` + `@2x`)
+  if (candidates.length === 0 && isFeaturedOriginalKind(String(page.kind))) {
+    const origThumb = `./assets/art/thumbs/orig-${String(page.kind)}.webp`;
+    candidates.push({
+      src: resolveAssetUrl(origThumb),
+      srcSet: buildRetinaThumbSrcSet(origThumb),
+    });
   }
 
   // 2. Real raster artwork extracted directly from loaded puzzle JSON cache (guaranteed 100% subject match)
@@ -198,10 +232,11 @@ export const PuzzleStagePreview: React.FC<{
           <img
             key={activeCandidate.src}
             src={activeCandidate.src}
+            srcSet={activeCandidate.srcSet}
             alt=""
             className="fb-hub-card-photo"
             loading={eager ? 'eager' : 'lazy'}
-            decoding="async"
+            decoding={eager ? 'sync' : 'async'}
             style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
             onError={() => setCandidateIdx((i) => i + 1)}
           />
@@ -211,7 +246,7 @@ export const PuzzleStagePreview: React.FC<{
               alt=""
               className="fb-hub-card-photo fb-hub-card-ink"
               loading={eager ? 'eager' : 'lazy'}
-              decoding="async"
+              decoding={eager ? 'sync' : 'async'}
               style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
             />
           )}

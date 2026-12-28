@@ -7,6 +7,8 @@
 
 import React, { useEffect, useRef } from 'react';
 import type { PuzzleKind, ViewportMode } from '../contracts/puzzle';
+import { OriginalRuleDiagram } from '../puzzles/originals/shared/OriginalRuleDiagrams';
+import { isFeaturedOriginalKind } from './gameModeCatalog';
 import { getGenreTheme } from './genreTheme';
 import { getHowToPlayGuide, getVolumeTipHeading } from './howToPlayGuides';
 import { Sprint4HowToPlayDiagram, isSprint4PrestageKind } from './sprint4GuidesPrestage';
@@ -17,6 +19,7 @@ export interface HowToPlaySheetProps {
   volumeId?: string;
   issueNumber?: number;
   pageTitle?: string;
+  pageId?: string;
   onClose: () => void;
 }
 
@@ -24,6 +27,9 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
   kind,
   primaryHex,
 }) => {
+  if (isFeaturedOriginalKind(String(kind))) {
+    return <OriginalRuleDiagram kind={kind} />;
+  }
   if (isSprint4PrestageKind(kind)) {
     return <Sprint4HowToPlayDiagram kind={kind} primaryHex={primaryHex} />;
   }
@@ -993,10 +999,11 @@ export const HowToPlaySheet: React.FC<HowToPlaySheetProps> = ({
   volumeId,
   issueNumber,
   pageTitle,
+  pageId,
   onClose,
 }) => {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const guide = getHowToPlayGuide(puzzleKind, { volumeId, issueNumber, pageTitle });
+  const guide = getHowToPlayGuide(puzzleKind, { volumeId, issueNumber, pageTitle, pageId });
   const tipHeading = getVolumeTipHeading(volumeId, issueNumber);
   const theme = getGenreTheme(puzzleKind);
 

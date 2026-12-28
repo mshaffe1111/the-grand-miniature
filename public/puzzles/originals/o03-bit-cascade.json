@@ -1,0 +1,14 @@
+{
+  "id": "o03-bit-cascade",
+  "kind": "bit-cascade",
+  "title": "Bit-Cascade",
+  "subtitle": "Plant two or three seed relays to spark a chain wave into every Gold target while shielding Red guards.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "bit-cascade",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

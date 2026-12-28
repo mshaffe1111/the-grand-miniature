@@ -6,6 +6,7 @@
 
 import rawPlaylists from '../../content/shared/curated-playlists.json';
 import rawSprint4Playlists from '../../content/shared/sprint4-playlists-expansion.json';
+import rawSprint7Playlists from '../../content/shared/sprint7-minibooks.json';
 import type { PuzzleKind, VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import {
   canonicalizeCatalogType,
@@ -33,7 +34,10 @@ export interface CuratedPlaylist {
   requirePreferredVolume?: boolean;
   pageCount: number;
   puzzleKinds: string[];
+  featuredAnchorIds?: string[];
   collectorNote: string;
+  completionStamp?: string;
+  completionToast?: string;
 }
 
 export interface CuratedPlaylistCatalog {
@@ -59,21 +63,31 @@ const FALLBACK_CATALOG: CuratedPlaylistCatalog = {
   playlists: [],
 };
 
-function parseCuratedCatalog(raw: unknown, rawExpansion?: unknown): CuratedPlaylistCatalog {
+function parseCuratedCatalog(raw: unknown, ...expansions: unknown[]): CuratedPlaylistCatalog {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return FALLBACK_CATALOG;
   const obj = raw as Record<string, unknown>;
   const baseList = Array.isArray(obj.playlists) ? (obj.playlists as CuratedPlaylist[]) : [];
-  const expObj =
-    rawExpansion && typeof rawExpansion === 'object' && !Array.isArray(rawExpansion)
-      ? (rawExpansion as Record<string, unknown>)
-      : null;
-  const expansionList =
-    expObj && Array.isArray(expObj.playlists) ? (expObj.playlists as CuratedPlaylist[]) : [];
+  const expansionItems: CuratedPlaylist[] = [];
+  for (const rawExpansion of expansions) {
+    const expObj =
+      rawExpansion && typeof rawExpansion === 'object' && !Array.isArray(rawExpansion)
+        ? (rawExpansion as Record<string, unknown>)
+        : null;
+    if (expObj && Array.isArray(expObj.playlists)) {
+      for (const item of expObj.playlists as CuratedPlaylist[]) {
+        expansionItems.push(item);
+      }
+    }
+  }
 
   const deduped = new Map<string, CuratedPlaylist>();
-  for (const item of [...baseList, ...expansionList]) {
+  for (const item of [...baseList, ...expansionItems]) {
     if (item && typeof item.id === 'string' && !deduped.has(item.id)) {
-      deduped.set(item.id, item);
+      const enriched: CuratedPlaylist =
+        item.id === 'playlist-sunken-keepers-watch' && !item.preferredVolumeId
+          ? { ...item, preferredVolumeId: 'vol6' }
+          : item;
+      deduped.set(enriched.id, enriched);
     }
   }
 
@@ -85,7 +99,7 @@ function parseCuratedCatalog(raw: unknown, rawExpansion?: unknown): CuratedPlayl
       typeof obj.catalogTitle === 'string' ? obj.catalogTitle : FALLBACK_CATALOG.catalogTitle,
     catalogSubtitle:
       merged.length > baseList.length
-        ? `${merged.length} hand-picked pocket anthologies spanning every press in the house—from five-minute sprints to all 35 classic genres.`
+        ? `${merged.length} hand-picked pocket anthologies spanning every press in the house—from five-minute sprints to all 36 puzzle books.`
         : typeof obj.catalogSubtitle === 'string'
           ? obj.catalogSubtitle
           : FALLBACK_CATALOG.catalogSubtitle,
@@ -96,6 +110,7 @@ function parseCuratedCatalog(raw: unknown, rawExpansion?: unknown): CuratedPlayl
 export const CURATED_PLAYLIST_CATALOG: CuratedPlaylistCatalog = parseCuratedCatalog(
   rawPlaylists,
   rawSprint4Playlists,
+  rawSprint7Playlists,
 );
 export const CURATED_PLAYLISTS: CuratedPlaylist[] = CURATED_PLAYLIST_CATALOG.playlists;
 
@@ -207,14 +222,25 @@ export function resolveCuratedPlaylistEntries(
   const picked: CrossVolumePageEntry[] = [];
   const usedKeys = new Set<string>();
 
-  for (const rawKind of playlist.puzzleKinds) {
+  for (let idx = 0; idx < playlist.puzzleKinds.length; idx += 1) {
+    const rawKind = playlist.puzzleKinds[idx]!;
+    const anchorId = playlist.featuredAnchorIds?.[idx];
     const normalized = normalizePlaylistKind(rawKind);
     const canonical = canonicalizeCatalogType(normalized);
 
-    let match = searchOrder.find((entry) => {
-      const key = `${entry.volumeId}::${entry.page.puzzleId}`;
-      return !usedKeys.has(key) && entry.page.kind === normalized;
-    });
+    let match = anchorId
+      ? searchOrder.find((entry) => {
+          const key = `${entry.volumeId}::${entry.page.puzzleId}`;
+          return !usedKeys.has(key) && entry.page.puzzleId === anchorId;
+        })
+      : undefined;
+
+    if (!match) {
+      match = searchOrder.find((entry) => {
+        const key = `${entry.volumeId}::${entry.page.puzzleId}`;
+        return !usedKeys.has(key) && entry.page.kind === normalized;
+      });
+    }
 
     if (!match) {
       match = searchOrder.find((entry) => {

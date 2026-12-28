@@ -78,11 +78,26 @@
       "published": true
     },
     {
+      "volumeId": "vol6",
+      "issueNumber": 6,
+      "title": "THE GRAND MINIATURE",
+      "subtitle": "The Sunken Lighthouse Library",
+      "editionLabel": "Pocket Almanac • Vol. 6",
+      "manifestUrl": "./puzzles/vol6/manifest.json",
+      "coverArtUrl": "./assets/art/vol6-cover.webp",
+      "coverThumbUrl": "./assets/art/thumbs/cover-vol6.webp",
+      "coverThumb2xUrl": "./assets/art/thumbs/cover-vol6@2x.webp",
+      "accentHex": "#1B6B6E",
+      "pageCount": 13,
+      "shortBadge": "Vol. 06",
+      "published": true
+    },
+    {
       "volumeId": "arcade",
       "issueNumber": 3,
       "title": "THE GRAND MINIATURE",
       "subtitle": "The Watchmaker's Brass Arcade",
-      "editionLabel": "ARCADE I · 304 BOARDS",
+      "editionLabel": "ARCADE I · 380 BOARDS",
       "manifestUrl": "./puzzles/arcade/manifest.json",
       "coverArtUrl": "./assets/art/arcade-cover.webp",
       "coverThumbUrl": "./assets/art/thumbs/cover-arcade.webp",
@@ -105,6 +120,21 @@
       "accentHex": "#2E6A56",
       "pageCount": 9,
       "shortBadge": "Arcade II",
+      "published": true
+    },
+    {
+      "volumeId": "originals",
+      "issueNumber": 13,
+      "title": "THE GRAND MINIATURE",
+      "subtitle": "Featured Originals — Only Here",
+      "editionLabel": "ORIGINALS · 512 BOARDS",
+      "manifestUrl": "./puzzles/originals/manifest.json",
+      "coverArtUrl": "./assets/art/thumbs/orig-leap-spell@2x.webp",
+      "coverThumbUrl": "./assets/art/thumbs/orig-leap-spell.webp",
+      "coverThumb2xUrl": "./assets/art/thumbs/orig-leap-spell@2x.webp",
+      "accentHex": "#9E6B20",
+      "pageCount": 8,
+      "shortBadge": "Originals",
       "published": true
     }
   ]

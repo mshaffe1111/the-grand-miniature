@@ -6,6 +6,7 @@
 
 import rawCatalog from '../../content/shared/game-mode-catalog.json';
 import rawPlainEnglishLabels from '../../content/shared/plain-english-game-labels.json';
+import rawOriginalsBookCopy from '../../content/shared/originals-book-copy.json';
 import type { PuzzleKind, VolumePageRef } from '../contracts/puzzle';
 
 export type MoodId =
@@ -61,25 +62,65 @@ export interface GameModeCatalog {
 
 export type FolioScope = 'all-volumes' | 'current-volume';
 
-export type SimpleGameCategory = 'all' | 'word' | 'logic' | 'visual';
+export type SimpleGameCategory = 'all' | 'originals' | 'word' | 'logic' | 'visual';
 
 /**
- * Canonical Book Shelf Key (`36` Books of Puzzles): splits `maze-zip` cleanly into
- * `maze` (wall mazes) and `zip` (numbered 1->N Hamiltonian path puzzles) while keeping
- * `PuzzleKind` permanently locked to the 35 canonical puzzle engines.
+ * Championship Order (#1..#8) for the 8 Sprint 7.3 Featured Flagship Original Books
+ * (`64` deterministic boards each, Volume #9 `originals`, `★ Only Here` Spotlight Shelf).
  */
-export type BookCatalogKey = PuzzleKind | 'maze' | 'zip';
+export const FEATURED_ORIGINAL_KINDS = [
+  'leap-spell',
+  'ortho-twins',
+  'bit-cascade',
+  'brass-tension',
+  'stride-sort',
+  'self-count',
+  'twin-press',
+  'sum-twin',
+] as const;
+
+export type FeaturedOriginalKind = (typeof FEATURED_ORIGINAL_KINDS)[number];
+
+export const FEATURED_ORIGINAL_SET: ReadonlySet<string> = new Set(FEATURED_ORIGINAL_KINDS);
+
+export function isFeaturedOriginalKind(kind: string | null | undefined): kind is FeaturedOriginalKind {
+  return typeof kind === 'string' && FEATURED_ORIGINAL_SET.has(kind);
+}
+
+export const ORIGINAL_SPOTLIGHT_COPY = {
+  shelfTitle: rawOriginalsBookCopy.spotlightShelf.shelfTitle,
+  shelfTitlePlain: rawOriginalsBookCopy.spotlightShelf.shelfTitlePlain,
+  subtitle: rawOriginalsBookCopy.spotlightShelf.subtitle,
+  filterPillLabel: rawOriginalsBookCopy.spotlightShelf.filterPillLabel,
+  badgeLabel: rawOriginalsBookCopy.spotlightShelf.badgeLabel,
+} as const;
+
+export const ORIGINAL_VICTORY_FLAIR: Readonly<
+  Record<string, { headline: string; quips: readonly string[] }>
+> = rawOriginalsBookCopy.victoryFlair;
+
+/**
+ * Canonical Book Shelf Key (`44` Books of Puzzles = `8` Featured Originals + `36` Classics):
+ * splits `maze-zip` cleanly into `maze` and `zip` while keeping full compatibility across all engines.
+ */
+export type BookCatalogKey = PuzzleKind | 'maze' | 'zip' | FeaturedOriginalKind;
 
 export interface PlainEnglishGameMeta {
   kind: PuzzleKind;
   bookKey?: BookCatalogKey;
   name: string;
+  /** Crisp zero-ellipsis short title used strictly inside narrow Portrait mobile headers (360-420px) */
+  mobileShortName?: string;
   pluralName: string;
   bookTitle: string;
-  category: Exclude<SimpleGameCategory, 'all'>;
+  category: 'word' | 'logic' | 'visual';
   oneLineHook: string;
   order: number;
   isIllustratedScene?: boolean;
+  /** True for the 8 Grand Miniature Featured Originals showcased in ★ Only Here */
+  isOriginal?: boolean;
+  /** Concise cover/shelf tagline sourced from viral-originals-book-copy-staging.json */
+  coverTagline?: string;
 }
 
 interface RawPlainEnglishGameEntry {
@@ -87,7 +128,7 @@ interface RawPlainEnglishGameEntry {
   plainName: string;
   pluralName?: string;
   bookTitle?: string;
-  category: Exclude<SimpleGameCategory, 'all'>;
+  category: 'word' | 'logic' | 'visual';
   oneLineHook: string;
 }
 
@@ -143,6 +184,26 @@ const PLURAL_GAME_NAMES: Readonly<Record<string, string>> = {
   'clockwork-tectonic': 'Sugurus',
   'brass-hitori': 'Hitoris',
   'brass-nurikabe': 'Nurikabes',
+  'leap-spell': 'Leap-Spell Boards',
+  'ortho-twins': 'Ortho-Twins Courtyards',
+  'bit-cascade': 'Bit-Cascade Matrices',
+  'brass-tension': 'Brass Tension Boards',
+  'stride-sort': 'Stride-Sort Trays',
+  'self-count': 'Self-Count Grids',
+  'twin-press': 'Twin-Press Boards',
+  'sum-twin': 'Sum-Twin Boards',
+};
+
+/** Crisp zero-ellipsis mobile Portrait header labels (keeps full plain-English names everywhere else!) */
+const MOBILE_SHORT_GAME_NAMES: Readonly<Record<string, string>> = {
+  'classic-crossword': 'Crossword 7\u00d77',
+  'mini-crossword': 'Mini Crossword',
+  'spot-the-difference': 'Spot Diff',
+  'whats-wrong': "What's Wrong?",
+  'hidden-pictures': 'Hidden Pics',
+  'clockwork-skyscrapers': 'Skyscrapers',
+  'gilded-calcudoku': 'Calcudoku',
+  'clockwork-bridges': 'Bridges',
 };
 
 /** Extra search aliases so players typing classic genre names (Hashi, Akari, KenKen, Murdle, Strands, etc.) find any book in <1s! */
@@ -166,7 +227,20 @@ const BOOK_SEARCH_ALIASES: Readonly<Record<string, string>> = {
   'cross-wordle': 'cross-wordle waffle swap letters',
   'clockwork-jumble': 'jumble anagram scramble',
   'letter-wheel': 'letter wheel spelling bee pangram',
+  'leap-spell': 'leap-spell peg solitaire word jump original only here',
+  'ortho-twins': 'ortho-twins walkers coupled 90 courtyard maze original only here',
+  'bit-cascade': 'bit-cascade binary chain wave matrix seeds original only here',
+  'brass-tension': 'brass-tension pins gauges chrono sequence order original only here',
+  'stride-sort': 'stride-sort swap sort leap numbers tray original only here',
+  'self-count': 'self-count census digits numbers grid original only here',
+  'twin-press': 'twin-press stamp printmaking rotation spatial original only here',
+  'sum-twin': 'sum-twin alphabet column sums twin words original only here',
 };
+
+/** Championship ranking (#1..#8) for the 8 Featured Originals */
+const ORIGINAL_CHAMPIONSHIP_RANK = new Map<string, number>(
+  FEATURED_ORIGINAL_KINDS.map((k, idx) => [k, idx + 1]),
+);
 
 /** Everyday household classics prioritized above the fold in `Puzzle Books` so players spot favorites in < 2 seconds */
 const GAME_FAMILIARITY_ORDER: readonly BookCatalogKey[] = [
@@ -226,6 +300,7 @@ function buildMetaFromRaw(
     kind: engineKind,
     bookKey: key as BookCatalogKey,
     name: entry.plainName,
+    mobileShortName: MOBILE_SHORT_GAME_NAMES[key],
     pluralName: entry.pluralName ?? PLURAL_GAME_NAMES[key] ?? `${entry.plainName}s`,
     bookTitle: entry.bookTitle ?? `The ${entry.plainName} Book`,
     category: entry.category,
@@ -235,29 +310,53 @@ function buildMetaFromRaw(
   };
 }
 
-/** All 36 Books-of-Puzzles entries (with standalone `maze` & `zip` + `Word Strands`) from `plain-english-game-labels.json`. */
-export const PLAIN_ENGLISH_BOOK_CATALOG: Record<string, PlainEnglishGameMeta> =
-  RAW_PLAIN_ENGLISH_GAMES.reduce(
-    (acc, entry, idx) => {
-      acc[entry.kind] = buildMetaFromRaw(entry.kind, entry, 50 + idx);
-      return acc;
-    },
-    {} as Record<string, PlainEnglishGameMeta>,
-  );
+/** All 44 Books-of-Puzzles entries (8 Featured Originals in Championship Order #1..#8 + 36 Classics). */
+export const PLAIN_ENGLISH_BOOK_CATALOG: Record<string, PlainEnglishGameMeta> = (() => {
+  const map: Record<string, PlainEnglishGameMeta> = {};
+  for (let idx = 0; idx < RAW_PLAIN_ENGLISH_GAMES.length; idx += 1) {
+    const entry = RAW_PLAIN_ENGLISH_GAMES[idx]!;
+    map[entry.kind] = buildMetaFromRaw(entry.kind, entry, 100 + idx);
+  }
+  for (const orig of rawOriginalsBookCopy.originals) {
+    const champRank = ORIGINAL_CHAMPIONSHIP_RANK.get(orig.id) ?? orig.championshipRank ?? 9;
+    map[orig.id] = {
+      kind: orig.id as PuzzleKind,
+      bookKey: orig.id as BookCatalogKey,
+      name: orig.title,
+      mobileShortName: orig.shortName,
+      pluralName: orig.pluralName,
+      bookTitle: orig.bookTitle,
+      category: orig.category === 'word' ? 'word' : 'logic',
+      oneLineHook: orig.oneLinePitch,
+      order: champRank - 20, // Sorts #1..#8 ahead of classics (order 1..36) while preserving Championship Order
+      isIllustratedScene: false,
+      isOriginal: true,
+      coverTagline: orig.coverTagline,
+    };
+  }
+  return map;
+})();
 
 /**
  * Canonical Plain-English 2-Second Game Finder catalog covering all 35 locked PuzzleKinds,
  * consuming `content/shared/plain-english-game-labels.json` as single source of truth.
  */
-export const PLAIN_ENGLISH_GAME_CATALOG: Record<PuzzleKind, PlainEnglishGameMeta> =
-  Object.entries(RAW_PLAIN_ENGLISH_BY_KIND).reduce(
-    (acc, [key, entry], idx) => {
-      if (key === 'maze' || key === 'zip') return acc;
-      acc[key as PuzzleKind] = buildMetaFromRaw(key, entry, 50 + idx);
-      return acc;
-    },
-    {} as Record<PuzzleKind, PlainEnglishGameMeta>,
-  );
+export const PLAIN_ENGLISH_GAME_CATALOG: Record<PuzzleKind, PlainEnglishGameMeta> = (() => {
+  const map: Record<string, PlainEnglishGameMeta> = {};
+  let idx = 0;
+  for (const [key, entry] of Object.entries(RAW_PLAIN_ENGLISH_BY_KIND)) {
+    if (key === 'maze' || key === 'zip') continue;
+    map[key] = buildMetaFromRaw(key, entry, 100 + idx);
+    idx += 1;
+  }
+  for (const origKind of FEATURED_ORIGINAL_KINDS) {
+    const origMeta = PLAIN_ENGLISH_BOOK_CATALOG[origKind];
+    if (origMeta) {
+      map[origKind] = origMeta;
+    }
+  }
+  return map as Record<PuzzleKind, PlainEnglishGameMeta>;
+})();
 
 /** Map any manifest page onto its canonical 36-book key (`maze` vs `zip` cleanly split from `maze-zip`!). */
 export function getBookKeyForPage(page: Pick<VolumePageRef, 'kind' | 'puzzleId' | 'shortTitle'>): BookCatalogKey {
@@ -291,6 +390,7 @@ export function getPlainEnglishGameMeta(kind: BookCatalogKey | PuzzleKind | stri
     kind: getPuzzleKindForBookKey(kind),
     bookKey: kind as BookCatalogKey,
     name: fallbackName,
+    mobileShortName: MOBILE_SHORT_GAME_NAMES[String(kind)],
     pluralName: PLURAL_GAME_NAMES[String(kind)] ?? `${fallbackName}s`,
     bookTitle: `The ${fallbackName} Book`,
     category: 'logic',
@@ -500,12 +600,30 @@ export const SPRINT4_CATALOG_TYPES: CatalogPuzzleType[] = [
   },
 ];
 
+const SPRINT7_ORIGINAL_CATALOG_TYPES: CatalogPuzzleType[] = rawOriginalsBookCopy.originals.map(
+  (orig) => ({
+    type: orig.id,
+    aliases: [...orig.searchKeywords],
+    displayName: orig.title,
+    moodId: orig.category === 'word' ? 'ink-and-wit' : 'clockwork-logic',
+    availability: 'sprint7-originals',
+    hook: orig.oneLinePitch,
+    durationTag: '3–5 min',
+    difficultyRange: 'Breezy–Spicy',
+    tactileVerb: 'Original',
+    replayReady: true,
+  }),
+);
+
 const ALL_CATALOG_TYPES: CatalogPuzzleType[] = [
   ...GAME_MODE_CATALOG.puzzleTypes,
   ...SPRINT3_CATALOG_TYPES.filter(
     (extra) => !GAME_MODE_CATALOG.puzzleTypes.some((e) => e.type === extra.type),
   ),
   ...SPRINT4_CATALOG_TYPES.filter(
+    (extra) => !GAME_MODE_CATALOG.puzzleTypes.some((e) => e.type === extra.type),
+  ),
+  ...SPRINT7_ORIGINAL_CATALOG_TYPES.filter(
     (extra) => !GAME_MODE_CATALOG.puzzleTypes.some((e) => e.type === extra.type),
   ),
 ];

@@ -1,0 +1,5812 @@
+{
+  "schemaVersion": 1,
+  "gameId": "brassTension",
+  "slug": "brass-tension",
+  "title": "Brass Tension — Sixty-Four Chronometer Plates",
+  "subtitle": "Fire every Gold +1 and Copper -1 pin in exact causal sequence using live row and column gauges.",
+  "fieldGuide": {
+    "title": "Brass Tension",
+    "goal": "Press every Gold +1 and Copper -1 pin in order using live row and column gauges.",
+    "steps": [
+      "All row and column gauges start at 0; a pin unlocks when Row + Column equals its number.",
+      "Tap Gold +1 circles to raise both gauges by 1, or Copper -1 octagons to lower both by 1.",
+      "Clear every pin on the plate in sequence without stranding any pin out of reach."
+    ],
+    "controlsHint": "Tap any glowing unlocked pin; tap Undo anytime to step back one press.",
+    "masterTip": "Look one tap ahead—each pin changes gauges along its entire row and column at once!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "bt-01-first-escapement",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "First Escapement",
+      "subtitle": "Tap any pin whose target equals its row + column gauge. Gold adds +1 to both beams; Copper pulls -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p4",
+        "p3",
+        "p6",
+        "p5"
+      ],
+      "revealToast": "Clean timing! Every brass escapement pin fired in sequence.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 22,
+        "naiveDeadlockRatePct": 30.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-02-counterweight-rail",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Counterweight Beam",
+      "subtitle": "Seven signed pins across a 4×4 watchplate—raise positive pressure first, then vent with Copper pins.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p6",
+        "p4",
+        "p3",
+        "p7",
+        "p5"
+      ],
+      "revealToast": "Beams balanced! Both Gold boosts and Copper vents clicked right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 4,
+        "copperCount": 3,
+        "initialPressableCount": 2,
+        "validOrderCount": 54,
+        "naiveDeadlockRatePct": 41.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-03-pendulum-lock",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Pendulum Interlock",
+      "subtitle": "Eight pins with a real timing trap—press one Copper pin too early and the upper beam freezes shut!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 3
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p7",
+        "p6",
+        "p4",
+        "p1",
+        "p2",
+        "p3",
+        "p5",
+        "p8"
+      ],
+      "revealToast": "Interlock cleared! You steered past every early deadlock.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 66.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-04-spring-barrel",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Twin-Spring Barrel",
+      "subtitle": "Nine signed pins where gauges swing both above and below zero—plan two moves ahead before pressing.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -3
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p7",
+        "p9",
+        "p3",
+        "p2",
+        "p4",
+        "p6",
+        "p5",
+        "p8"
+      ],
+      "revealToast": "Spring barrel wound tight! Flawless causal deduction.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 5,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 15,
+        "naiveDeadlockRatePct": 82.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-05-grand-regulator",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Grand 5×5 Regulator",
+      "subtitle": "Ten precision pins on a 5×5 chronometer plate—almost every careless firing order deadlocks!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p10",
+        "p9",
+        "p4",
+        "p3",
+        "p7",
+        "p5",
+        "p1",
+        "p2",
+        "p6",
+        "p8"
+      ],
+      "revealToast": "Grand Regulator mastered! Pure horological foresight.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 8,
+        "naiveDeadlockRatePct": 96.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Linen Gearbox I-06",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p3",
+        "p5",
+        "p1",
+        "p6",
+        "p4"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 2,
+        "validOrderCount": 12,
+        "naiveDeadlockRatePct": 27.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Bronze Balance I-07",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p3",
+        "p7",
+        "p5",
+        "p1",
+        "p4",
+        "p6"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 4,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 57,
+        "naiveDeadlockRatePct": 24.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Amber Lever I-08",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p5",
+        "p6",
+        "p4",
+        "p2",
+        "p3"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 6,
+        "naiveDeadlockRatePct": 48.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Etched Watchplate I-09",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p2",
+        "p1",
+        "p3",
+        "p7",
+        "p6",
+        "p5"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 4,
+        "copperCount": 3,
+        "initialPressableCount": 2,
+        "validOrderCount": 87,
+        "naiveDeadlockRatePct": 31.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Fluted Escapement I-10",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p5",
+        "p4",
+        "p1",
+        "p6",
+        "p3"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 14,
+        "naiveDeadlockRatePct": 49.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Gallery Regulator I-11",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p5",
+        "p6",
+        "p7",
+        "p3",
+        "p4"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 4,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 45,
+        "naiveDeadlockRatePct": 50.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Quarto Caliber I-12",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p3",
+        "p6",
+        "p1",
+        "p4",
+        "p5"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 30,
+        "naiveDeadlockRatePct": 31.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Garnet Pendulum I-13",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": -2
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p5",
+        "p3",
+        "p4",
+        "p1",
+        "p6",
+        "p7"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 4,
+        "copperCount": 3,
+        "initialPressableCount": 2,
+        "validOrderCount": 22,
+        "naiveDeadlockRatePct": 26.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Birch Barrel I-14",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 66,
+        "naiveDeadlockRatePct": 23.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Velvet Arbor I-15",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p1",
+        "p7",
+        "p3",
+        "p2",
+        "p4",
+        "p6"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 3,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 50,
+        "naiveDeadlockRatePct": 39.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Engraved Gearbox I-16",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 19,
+        "naiveDeadlockRatePct": 50.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Sunlit Balance I-17",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 3
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p7",
+        "p5",
+        "p4",
+        "p6"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 3,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 12,
+        "naiveDeadlockRatePct": 24.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Cabinet Lever I-18",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p5",
+        "p3",
+        "p4",
+        "p6"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 6,
+        "goldCount": 3,
+        "copperCount": 3,
+        "initialPressableCount": 3,
+        "validOrderCount": 35,
+        "naiveDeadlockRatePct": 32.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Marble Watchplate I-19",
+      "subtitle": "Tap any unlocked pin whose number matches Row + Column gauge. Gold adds +1; Copper vents -1.",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p5",
+        "p1",
+        "p3",
+        "p7",
+        "p2",
+        "p6"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 7,
+        "goldCount": 3,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 88,
+        "naiveDeadlockRatePct": 44.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Copper Escapement II-20",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": 2
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p4",
+        "p3",
+        "p2",
+        "p7",
+        "p5",
+        "p8",
+        "p6"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 40,
+        "naiveDeadlockRatePct": 79.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Ivory Regulator II-21",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 3
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -3
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 3
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p3",
+        "p8",
+        "p5",
+        "p4",
+        "p6",
+        "p9",
+        "p2",
+        "p7"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 3,
+        "naiveDeadlockRatePct": 76.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Milled Caliber II-22",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p8",
+        "p5",
+        "p3",
+        "p6",
+        "p4",
+        "p7",
+        "p2",
+        "p1"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 83.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Chiseled Pendulum II-23",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -3
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 3,
+          "col": 4,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 4,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 3,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p3",
+        "p6",
+        "p5",
+        "p2",
+        "p7",
+        "p8",
+        "p4"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 12,
+        "naiveDeadlockRatePct": 56.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Bindery Barrel II-24",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p6",
+        "p2",
+        "p1",
+        "p3",
+        "p5",
+        "p8",
+        "p7"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 4,
+        "validOrderCount": 16,
+        "naiveDeadlockRatePct": 83.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Octavo Arbor II-25",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p9",
+        "p8",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 43,
+        "naiveDeadlockRatePct": 70.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Onyx Gearbox II-26",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p7",
+        "p8",
+        "p2",
+        "p1",
+        "p3",
+        "p6",
+        "p4"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 30,
+        "naiveDeadlockRatePct": 67.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Gilded Balance II-27",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 3
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p2",
+        "p3",
+        "p4",
+        "p1",
+        "p8",
+        "p7",
+        "p9",
+        "p6"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 15,
+        "naiveDeadlockRatePct": 60.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Satin Lever II-28",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p5",
+        "p6",
+        "p3",
+        "p4",
+        "p7",
+        "p8"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 42,
+        "naiveDeadlockRatePct": 67.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Stamped Watchplate II-29",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p4",
+        "p3",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 13,
+        "naiveDeadlockRatePct": 82.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Northlight Escapement II-30",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p4",
+        "p3",
+        "p8",
+        "p7",
+        "p6",
+        "p5"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 4,
+        "validOrderCount": 39,
+        "naiveDeadlockRatePct": 71.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Pocket Regulator II-31",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p3",
+        "p1",
+        "p2",
+        "p4",
+        "p7",
+        "p6",
+        "p5",
+        "p9",
+        "p8"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 22,
+        "naiveDeadlockRatePct": 75.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Slate Caliber II-32",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p3",
+        "p4",
+        "p8",
+        "p6",
+        "p5",
+        "p7",
+        "p1"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 6,
+        "naiveDeadlockRatePct": 73.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Pewter Pendulum II-33",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p7",
+        "p8",
+        "p2",
+        "p3",
+        "p6",
+        "p5",
+        "p1",
+        "p9"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 4,
+        "validOrderCount": 45,
+        "naiveDeadlockRatePct": 74.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Crimson Barrel II-34",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 2
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p3",
+        "p5",
+        "p4",
+        "p6",
+        "p8",
+        "p7"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 23,
+        "naiveDeadlockRatePct": 74.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Beveled Arbor II-35",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p5",
+        "p7",
+        "p6",
+        "p4",
+        "p3",
+        "p8"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 16,
+        "naiveDeadlockRatePct": 74.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Honed Gearbox II-36",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": -3
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p2",
+        "p1",
+        "p5",
+        "p7",
+        "p3",
+        "p8",
+        "p6"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 20,
+        "naiveDeadlockRatePct": 73.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Foundry Balance II-37",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p5",
+        "p4",
+        "p7",
+        "p9",
+        "p6",
+        "p3",
+        "p1",
+        "p8"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 40,
+        "naiveDeadlockRatePct": 63.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Vellum Lever II-38",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p5",
+        "p8",
+        "p6",
+        "p4",
+        "p7"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 10,
+        "naiveDeadlockRatePct": 84.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Silver Watchplate II-39",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": -3
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p6",
+        "p9",
+        "p8",
+        "p4",
+        "p3",
+        "p5",
+        "p7"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 14,
+        "naiveDeadlockRatePct": 75.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Burnished Escapement II-40",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": -3
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p6",
+        "p4",
+        "p8",
+        "p5",
+        "p3",
+        "p7"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 4,
+        "validOrderCount": 45,
+        "naiveDeadlockRatePct": 59.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Polished Regulator II-41",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p6",
+        "p8",
+        "p3",
+        "p1",
+        "p2",
+        "p4",
+        "p7"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 22,
+        "naiveDeadlockRatePct": 65.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Woven Caliber II-42",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -2
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p6",
+        "p5",
+        "p4",
+        "p7",
+        "p3",
+        "p1",
+        "p8"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 8,
+        "goldCount": 4,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 19,
+        "naiveDeadlockRatePct": 68.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Parlor Pendulum II-43",
+      "subtitle": "Watch both positive and negative beam pressure—firing one pin too early locks out the rest!",
+      "rows": 4,
+      "cols": 4,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p3",
+        "p7",
+        "p4",
+        "p5",
+        "p6",
+        "p2",
+        "p8",
+        "p9"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 39,
+        "naiveDeadlockRatePct": 76.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Folio Barrel III-44",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": 4
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 4,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p7",
+        "p5",
+        "p6",
+        "p2",
+        "p3",
+        "p1",
+        "p4",
+        "p9",
+        "p10",
+        "p8"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 4,
+        "validOrderCount": 10,
+        "naiveDeadlockRatePct": 85.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Ochre Arbor III-45",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p3",
+        "p1",
+        "p7",
+        "p2",
+        "p9",
+        "p6",
+        "p5",
+        "p8"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 19,
+        "naiveDeadlockRatePct": 86.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Walnut Gearbox III-46",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 4,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p3",
+        "p6",
+        "p7",
+        "p9",
+        "p10",
+        "p5",
+        "p2",
+        "p4",
+        "p8"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 10,
+        "naiveDeadlockRatePct": 88.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Cobalt Balance III-47",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p7",
+        "p8",
+        "p9",
+        "p5",
+        "p6",
+        "p2",
+        "p3",
+        "p1",
+        "p4"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 13,
+        "naiveDeadlockRatePct": 88.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Lacquered Lever III-48",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 3,
+          "delta": 1,
+          "target": -3
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": -3
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": -2
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p8",
+        "p4",
+        "p3",
+        "p6",
+        "p5",
+        "p10",
+        "p9",
+        "p7",
+        "p1"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 20,
+        "naiveDeadlockRatePct": 92.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Tarnished Watchplate III-49",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": -4
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p3",
+        "p4",
+        "p2",
+        "p6",
+        "p5",
+        "p1",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 5,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 94.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Atelier Escapement III-50",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p10",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p5",
+        "p3",
+        "p9",
+        "p6",
+        "p7",
+        "p1",
+        "p4",
+        "p10",
+        "p8"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 12,
+        "naiveDeadlockRatePct": 95.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Linen Regulator III-51",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 3
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 4,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p7",
+        "p4",
+        "p9",
+        "p2",
+        "p3",
+        "p1",
+        "p5",
+        "p8",
+        "p6"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 5,
+        "copperCount": 4,
+        "initialPressableCount": 4,
+        "validOrderCount": 18,
+        "naiveDeadlockRatePct": 88.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Bronze Caliber III-52",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 3,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p7",
+        "p9",
+        "p3",
+        "p4",
+        "p2",
+        "p1",
+        "p5",
+        "p8",
+        "p6",
+        "p10"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 2,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 96.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Amber Pendulum III-53",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p3",
+        "p4",
+        "p8",
+        "p9",
+        "p1",
+        "p2",
+        "p7",
+        "p5",
+        "p6"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 14,
+        "naiveDeadlockRatePct": 96.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Etched Barrel III-54",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 4,
+          "delta": 1,
+          "target": 4
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 2,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 4,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p4",
+        "p6",
+        "p7",
+        "p8",
+        "p10",
+        "p3",
+        "p9",
+        "p5"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 22,
+        "naiveDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Fluted Arbor III-55",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p6",
+        "p9",
+        "p7",
+        "p8",
+        "p3",
+        "p2",
+        "p1",
+        "p4"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 9,
+        "naiveDeadlockRatePct": 92.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Gallery Gearbox III-56",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 4,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 4,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p1",
+        "p3",
+        "p9",
+        "p5",
+        "p4",
+        "p7",
+        "p8",
+        "p6",
+        "p10"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 5,
+        "validOrderCount": 16,
+        "naiveDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Quarto Balance III-57",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 4,
+          "delta": 1,
+          "target": -2
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p3",
+        "p7",
+        "p2",
+        "p6",
+        "p4",
+        "p5",
+        "p8",
+        "p9"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 4,
+        "validOrderCount": 15,
+        "naiveDeadlockRatePct": 93.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Garnet Lever III-58",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 3
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p6",
+        "p7",
+        "p4",
+        "p8",
+        "p1",
+        "p2",
+        "p9",
+        "p10",
+        "p3"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 4,
+        "validOrderCount": 20,
+        "naiveDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Birch Watchplate III-59",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": -2
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 4,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p3",
+        "p5",
+        "p6",
+        "p4",
+        "p8",
+        "p9",
+        "p7"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 5,
+        "copperCount": 4,
+        "initialPressableCount": 3,
+        "validOrderCount": 17,
+        "naiveDeadlockRatePct": 95.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Velvet Escapement III-60",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 1,
+          "col": 2,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 3,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 0,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": 3
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 2,
+          "delta": 1,
+          "target": -1
+        }
+      ],
+      "solutionOrder": [
+        "p1",
+        "p2",
+        "p10",
+        "p8",
+        "p9",
+        "p5",
+        "p3",
+        "p4",
+        "p7",
+        "p6"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 4,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 96.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Engraved Regulator III-61",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 4,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 1,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 1,
+          "col": 1,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 3,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": -2
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p8",
+        "p7",
+        "p9",
+        "p3",
+        "p1",
+        "p2",
+        "p5",
+        "p6"
+      ],
+      "revealToast": "Clean escapement! Both beams held true from first tap to last.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 4,
+        "copperCount": 5,
+        "initialPressableCount": 3,
+        "validOrderCount": 15,
+        "naiveDeadlockRatePct": 94.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Sunlit Caliber III-62",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p3",
+          "row": 1,
+          "col": 1,
+          "delta": -1,
+          "target": -2
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 0,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 2,
+          "col": 2,
+          "delta": 1,
+          "target": 2
+        },
+        {
+          "id": "p7",
+          "row": 2,
+          "col": 3,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 0,
+          "delta": -1,
+          "target": 2
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p10",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p4",
+        "p10",
+        "p8",
+        "p9",
+        "p5",
+        "p3",
+        "p7",
+        "p6",
+        "p2",
+        "p1"
+      ],
+      "revealToast": "Steady timing! Not a single pin stranded out of reach.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 5,
+        "validOrderCount": 10,
+        "naiveDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Cabinet Pendulum III-63",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p3",
+          "row": 0,
+          "col": 3,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p4",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p5",
+          "row": 3,
+          "col": 1,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 4,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 4,
+          "col": 0,
+          "delta": -1,
+          "target": -1
+        },
+        {
+          "id": "p9",
+          "row": 4,
+          "col": 1,
+          "delta": -1,
+          "target": 1
+        }
+      ],
+      "solutionOrder": [
+        "p5",
+        "p7",
+        "p9",
+        "p8",
+        "p4",
+        "p6",
+        "p2",
+        "p3",
+        "p1"
+      ],
+      "revealToast": "Precision sequence! Every Gold boost and Copper vent clicked home.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 9,
+        "goldCount": 5,
+        "copperCount": 4,
+        "initialPressableCount": 2,
+        "validOrderCount": 3,
+        "naiveDeadlockRatePct": 98.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "bt-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Marble Barrel III-64",
+      "subtitle": "Spicy chronometer plate—almost every careless firing sequence deadlocks on the final pins!",
+      "rows": 5,
+      "cols": 5,
+      "pins": [
+        {
+          "id": "p1",
+          "row": 0,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p2",
+          "row": 0,
+          "col": 1,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p3",
+          "row": 2,
+          "col": 0,
+          "delta": -1,
+          "target": 0
+        },
+        {
+          "id": "p4",
+          "row": 2,
+          "col": 2,
+          "delta": -1,
+          "target": 1
+        },
+        {
+          "id": "p5",
+          "row": 2,
+          "col": 4,
+          "delta": 1,
+          "target": -1
+        },
+        {
+          "id": "p6",
+          "row": 3,
+          "col": 0,
+          "delta": 1,
+          "target": 3
+        },
+        {
+          "id": "p7",
+          "row": 3,
+          "col": 2,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p8",
+          "row": 3,
+          "col": 3,
+          "delta": 1,
+          "target": 1
+        },
+        {
+          "id": "p9",
+          "row": 3,
+          "col": 4,
+          "delta": 1,
+          "target": 0
+        },
+        {
+          "id": "p10",
+          "row": 4,
+          "col": 4,
+          "delta": -1,
+          "target": 0
+        }
+      ],
+      "solutionOrder": [
+        "p2",
+        "p10",
+        "p5",
+        "p4",
+        "p9",
+        "p8",
+        "p7",
+        "p6",
+        "p1",
+        "p3"
+      ],
+      "revealToast": "Flawless horology! Every brass pin released right on cue.",
+      "verification": {
+        "solvable": true,
+        "pinCount": 10,
+        "goldCount": 5,
+        "copperCount": 5,
+        "initialPressableCount": 5,
+        "validOrderCount": 24,
+        "naiveDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    }
+  ]
+}

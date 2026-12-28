@@ -191,6 +191,12 @@ describe("Hangman Engine (Don't Drop the Ringmaster)", () => {
       }
     }
 
+    // Loss panel secondary CTA reads clean "Next Phrase →" (zero conflicting local denominator!)
+    const nextPhraseBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => b.textContent?.includes('Next Phrase'),
+    );
+    expect(nextPhraseBtn?.textContent?.trim()).toBe('Next Phrase →');
+
     // Try Again resets the exact same phrase cleanly without spoiling it
     const retryBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
       b.textContent?.includes('Try Again'),

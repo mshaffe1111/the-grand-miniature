@@ -48,7 +48,30 @@ export type GenreDifficultyRequirement =
   | 'multi-volume'
   | 'pristine-or-all';
 
-/** All 35 permanently locked PuzzleKind disciplines in canonical catalog order. */
+/** All 8 flagship Grand Miniature Original PuzzleKinds promoted in Sprint 7.3. */
+export const ORIGINAL_8_PUZZLE_KINDS: readonly PuzzleKind[] = [
+  'leap-spell',
+  'ortho-twins',
+  'bit-cascade',
+  'brass-tension',
+  'stride-sort',
+  'self-count',
+  'twin-press',
+  'sum-twin',
+] as const;
+
+export const ORIGINAL_8_TROPHY_DISCIPLINES: readonly TrophyDisciplineKey[] = [
+  'leap-spell',
+  'ortho-twins',
+  'bit-cascade',
+  'brass-tension',
+  'stride-sort',
+  'self-count',
+  'twin-press',
+  'sum-twin',
+] as const;
+
+/** All 35 classic PuzzleKind disciplines in canonical catalog order. */
 export const ALL_35_PUZZLE_KINDS: readonly PuzzleKind[] = [
   'mini-crossword',
   'classic-crossword',
@@ -87,7 +110,13 @@ export const ALL_35_PUZZLE_KINDS: readonly PuzzleKind[] = [
   'brass-nurikabe',
 ] as const;
 
-/** All 36 Trophy Cabinet disciplines in canonical catalog order (`maze` and `zip` cleanly split). */
+/** All 43 canonical PuzzleKinds (35 Classics + 8 Flagship Originals). */
+export const ALL_43_PUZZLE_KINDS: readonly PuzzleKind[] = [
+  ...ALL_35_PUZZLE_KINDS,
+  ...ORIGINAL_8_PUZZLE_KINDS,
+] as const;
+
+/** All 36 classic Trophy Cabinet disciplines (`maze` and `zip` cleanly split). */
 export const ALL_36_TROPHY_DISCIPLINES: readonly TrophyDisciplineKey[] = [
   'mini-crossword',
   'classic-crossword',
@@ -126,6 +155,14 @@ export const ALL_36_TROPHY_DISCIPLINES: readonly TrophyDisciplineKey[] = [
   'brass-hitori',
   'brass-nurikabe',
 ] as const;
+
+/** All 44 canonical Trophy Cabinet disciplines (36 Classics + 8 Flagship Originals -> 147 Medallions). */
+export const ALL_44_TROPHY_DISCIPLINES: readonly TrophyDisciplineKey[] = [
+  ...ALL_36_TROPHY_DISCIPLINES,
+  ...ORIGINAL_8_TROPHY_DISCIPLINES,
+] as const;
+
+export const ALL_TROPHY_DISCIPLINES: readonly TrophyDisciplineKey[] = ALL_44_TROPHY_DISCIPLINES;
 
 export const ILLUSTRATED_ART_KINDS: ReadonlySet<TrophyGenreLookupKey> = new Set<TrophyGenreLookupKey>([
   'whats-wrong',
@@ -276,7 +313,7 @@ export interface TrophyEvaluationSnapshot {
   unlockedIds: ReadonlySet<string>;
   counts: {
     earned: number;
-    total: 123;
+    total: 147;
     bronzeEarned: number;
     silverEarned: number;
     goldEarned: number;
@@ -336,7 +373,7 @@ const OVERALL_MILESTONE_THRESHOLDS: ReadonlyArray<{
     metric: 'distinctGenresSolved',
     bronze: { id: 'ms-variety-bronze', threshold: 6 },
     silver: { id: 'ms-variety-silver', threshold: 18 },
-    gold: { id: 'ms-variety-gold', threshold: 36 },
+    gold: { id: 'ms-variety-gold', threshold: 44 },
   },
   {
     id: 'difficulty-conqueror',
@@ -446,7 +483,7 @@ function extractSavedBoardIds(
 
 function createEmptyByKindStats(): Record<TrophyDisciplineKey, GenreProgressStats> {
   const map = {} as Record<TrophyDisciplineKey, GenreProgressStats>;
-  for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+  for (const kind of ALL_44_TROPHY_DISCIPLINES) {
     map[kind] = {
       totalSolved: 0,
       easySolved: 0,
@@ -581,7 +618,7 @@ export function collectTrophyProgressStats(
   }
 
   let distinctGenresSolved = 0;
-  for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+  for (const kind of ALL_44_TROPHY_DISCIPLINES) {
     if (byKind[kind].totalSolved >= 1) distinctGenresSolved += 1;
   }
 
@@ -758,7 +795,7 @@ export function evaluateTrophyCabinet(
   }
 
   const genres = {} as Record<TrophyDisciplineKey, EvaluatedGenreTrophy>;
-  for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+  for (const kind of ALL_44_TROPHY_DISCIPLINES) {
     const evalGenre = evaluateSingleGenre(kind, stats.byKind[kind]);
     track(evalGenre.bronze);
     track(evalGenre.silver);
@@ -774,7 +811,7 @@ export function evaluateTrophyCabinet(
     unlockedIds,
     counts: {
       earned: unlockedIds.size,
-      total: 123,
+      total: 147,
       bronzeEarned,
       silverEarned,
       goldEarned,
@@ -853,7 +890,7 @@ export function diffUnlockedTrophies(
     }
   }
 
-  for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+  for (const kind of ALL_44_TROPHY_DISCIPLINES) {
     const evalG = next.genres[kind];
     for (const tier of ['gold', 'silver', 'bronze'] as const) {
       const state = evalG[tier];

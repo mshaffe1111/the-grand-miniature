@@ -46,6 +46,7 @@ const SHELL_GALLERY_SEGMENTS = [
   '/src/shell/galleryBoardCounts.ts',
   '/src/puzzles/content/boardCountCatalog.ts',
   '/content/shared/plain-english-game-labels.json',
+  '/content/shared/originals-book-copy.json',
 ];
 
 const SHELL_ALMANAC_SEGMENTS = [
@@ -65,8 +66,20 @@ const SHELL_ALMANAC_SEGMENTS = [
   '/src/ui/TrophyUnlockToast.tsx',
   '/src/ui/trophyCabinet.css',
   '/src/puzzles/shared/trophyCatalogAdapter.ts',
+  '/src/puzzles/originals/shared/OriginalRuleDiagrams.tsx',
   '/content/shared/trophy-cabinet-catalog.json',
 ];
+
+const ORIGINAL_BOOK_SLUGS = [
+  'leap-spell',
+  'ortho-twins',
+  'bit-cascade',
+  'brass-tension',
+  'stride-sort',
+  'self-count',
+  'twin-press',
+  'sum-twin',
+] as const;
 
 export default defineConfig({
   base: './',
@@ -192,9 +205,39 @@ export default defineConfig({
             return 'content-mega-wave9a';
           }
           if (
+            id.includes('/content/arcade/mega-puzzle-pack26.json') ||
+            id.includes('/src/puzzles/content/wave10aLazy.ts')
+          ) {
+            return 'content-mega-wave10a';
+          }
+          if (
+            id.includes('/src/puzzles/content/pack27LogicData.json') ||
+            id.includes('/src/puzzles/content/wave10bLazy.ts')
+          ) {
+            return 'content-mega-wave10b';
+          }
+          if (
+            id.includes('/src/puzzles/content/pack27ProseData.json') ||
+            id.includes('/src/puzzles/content/wave10cLazy.ts')
+          ) {
+            return 'content-mega-wave10c';
+          }
+          for (const slug of ORIGINAL_BOOK_SLUGS) {
+            if (
+              id.includes(`/src/puzzles/originals/${slug}/`) ||
+              id.includes(`/content/shared/originals/${slug}-64pack.json`)
+            ) {
+              return `puzzles-orig-${slug}`;
+            }
+          }
+          if (id.includes('/src/puzzles/originals/shared/OriginalRuleDiagrams.tsx')) {
+            return 'shell-almanac';
+          }
+          if (
             id.includes('/src/puzzles/content/packMappers.ts') ||
             id.includes('/src/puzzles/content/lazyReplayLoader.ts') ||
-            id.includes('/src/puzzles/content/boardCountCatalog.ts')
+            id.includes('/src/puzzles/content/boardCountCatalog.ts') ||
+            id.includes('/src/puzzles/originals/shared/')
           ) {
             return 'puzzles-shared';
           }

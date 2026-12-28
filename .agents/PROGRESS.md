@@ -1,11 +1,18 @@
 # CLASSIC PUZZLES — PROGRESS & HANDOFF LOG
 
 ## Current Status
-- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — **Sprint 6 Gold Master (`sprint-6-0.6.4` — 36 BOOKS OF PUZZLES, `1,909` UNIQUE PLAYABLE PUZZLES, 7 LIVE VOLUMES / 80 PAGES INCL. ISSUE NO. 05 *THE CLOUD-TOP BOTANICAL OBSERVATORY*, 123 ENGRAVED BRONZE/SILVER/GOLD TROPHIES, 40 STAMPS, 18-CUE / 74-CLIP FOLEY, `-6.34 MB` 4G OPTIMIZATION)** **CERTIFIED `UNCONDITIONAL GO` (`414/414` VITEST, `12/12` LIVE PLAYWRIGHT E2E, `0` STATIC FINDINGS `ST-01..ST-13`, `index = 343.44 kB`, `7/7` LIVE MANIFESTS PASS) + EXTERNAL INDEPENDENT QA PASS 54 SIGNED OFF AT `9.2 / 10` (`0` CONSOLE ERRORS, `0` HTTP >= 400) — PUBLISHING LIVE TO GITHUB PAGES!**
-- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (`sprint-6-0.6.4`).
-- **Real-Time Test Machine URL:** `http://127.0.0.1:4173` (Vite dev live server running via `task-221`).
-- **Next Active Sprint (FINAL SPRINT BEFORE CLEAN PAUSE + PROTOTYPE PHASE!):** **Sprint 7 (`sprint-7-0.7.0`) — PROMOTE ISSUE NO. 06 (*THE SUNKEN LIGHTHOUSE LIBRARY*, 13p — `22/22` SOLO PLATES ALREADY 10/10 PAINTED & STAGED!) + WIRE MEGA PACKS `#26` (`+76` ARCADE I) & `#27` (`+60` GOLD-MEDALLION ENCORE -> `2,055+` UNIQUE PLAYABLE PUZZLES!) + `44` STAMPS (`award-41..44`) + `6` COLLECTOR VAULTS (`FLARE`) + PASS 54 TINY P2 MOBILE SHORT HEADER LABELS (`Crossword 7×7` / `Spot Diff`)!**
-  - Hard Production Law locked with User: **Roster permanently locked at 35 puzzle engines** — 100% focus on rock-solid stability, External QA `>= 9.4/10` craft, fresh Collectible Issues (`Vol. 05`–`Vol. 10`), and deep non-repetitive puzzle volume across both classic and newer games!
+- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — **SPRINT 7 FINAL GOLD MASTER (`sprint-7-0.7.5` — 44 PUZZLE BOOKS, `2,596` UNIQUE MATH-VERIFIED PUZZLES, 9 LIVE VOLUMES / 101 PAGES INCL. ISSUE NO. 06 *THE SUNKEN LIGHTHOUSE LIBRARY* + ALL 8 SIGNATURE `64`-BOARD `"★ ONLY HERE"` FEATURED ORIGINAL BOOKS, 49 TROPHY PLAQUES / 147 ENGRAVED MEDALLIONS, 44 STAMPS, 6 COLLECTOR VAULTS, 18-CUE / 74-CLIP FOLEY, `363/363` SHA-256 LOCKS, `0` PROTOTYPE LAB GHOSTS)** **CERTIFIED `UNCONDITIONAL GO` BY RED-TEAM (`reports/SPRINT7_RED_TEAM_CERTIFICATION.md`) + EXTERNAL INDEPENDENT QA AUDIT 61 HOLD LIFTED (`0` CONSOLE ERRORS, `0` HTTP `>= 400` ACROSS ALL 4 VIEWPORTS) — PUBLISHING LIVE TO GITHUB PAGES!**
+- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (`sprint-7-0.7.5`).
+- **8 Signature `"★ Only Here"` 64-Board Featured Original Books (Promoted After 8/8 Keep Tournament Verdict + Prototype Lab Cleanly Retired):**
+  1. **Leap-Spell** (`64` ENABLE1-proven peg-solitaire × Wordle boards)
+  2. **Ortho-Twins** (`64` exact joint-BFS `90° CW` coupled brass automata boards)
+  3. **Bit-Cascade** (`64` exact unique multi-wave binary `0`/`1` relay matrix boards)
+  4. **Brass Tension** (`64` signed Gold/Copper horologist escapement boards)
+  5. **Stride-Sort** (`64` exact full-`N!` BFS `K`-step acrobatic swapping boards)
+  6. **Self-Count** (`64` exact unique 2D wall-free census boards)
+  7. **Twin-Press** (`64` exact unique `0° + 90°` double-strike printmaking boards)
+  8. **Sum-Twin** (`64` live-dictionary verified `A=1..Z=26` coupled twin-word boards)
+- **Clean Stop Scheduled After Live Production Verification (Audit 62):** Per User's explicit stop-at-Sprint-7 directive, wrapping cleanly after live GitHub Pages production smoke!
 
 ## Completed & Certified
 - **Sprint 5 Gold Master (`sprint-5-0.5.2` — `reports/SPRINT5_RED_TEAM_CERTIFICATION.md` `UNCONDITIONAL GO`):**

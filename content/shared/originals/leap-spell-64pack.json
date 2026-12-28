@@ -1,0 +1,8504 @@
+{
+  "schemaVersion": 1,
+  "gameId": "leapSpell",
+  "slug": "leap-spell",
+  "title": "Leap-Spell — Sixty-Four Peg-Solitaire Words",
+  "subtitle": "Jump brass letter pegs until one survivor stands, stamping an exact everyday English word on the rail.",
+  "fieldGuide": {
+    "title": "Leap-Spell",
+    "goal": "Jump letter pegs over neighbors until one peg remains, spelling a real English word.",
+    "steps": [
+      "Tap a letter peg to highlight open landing holes two squares straight away.",
+      "Tap a lit hole to leap over the middle peg—its letter stamps into the Brass Word Rail.",
+      "Clear down to one standing peg; it snaps in last to complete an everyday English word."
+    ],
+    "controlsHint": "Tap a peg, then tap a glowing landing hole; use Undo to unwind any jump.",
+    "masterTip": "Work backward from which corner peg can finish last—it always fills the final word slot!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "ls-01-pocket-bench",
+      "order": 1,
+      "title": "Pocket-Press Pegboard",
+      "subtitle": "Jump one brass letter peg over a neighbor into an open hole—each jumped peg stamps the Word Rail, and the last peg finishes the word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "WATCH",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "C"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 2,
+          "letter": "W"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 47.0,
+      "revealToast": "Clean leap! Every brass peg popped straight into place.",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "WATCH"
+        ],
+        "geoDeadlockRatePct": 47.0,
+        "wordDeadlockRatePct": 64.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-02-foundry-board",
+      "order": 2,
+      "title": "Brass Foundry Board",
+      "subtitle": "Five letter pegs on a 4×4 pegboard—clear down to one final survivor so the Word Rail spells a real word.",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "SPARK",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "K"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "P"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 52.5,
+      "revealToast": "Crisp strike! All five pegs snapped cleanly onto the rail.",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "SPARK"
+        ],
+        "geoDeadlockRatePct": 52.5,
+        "wordDeadlockRatePct": 93.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-03-conservatory-tray",
+      "order": 3,
+      "title": "Conservatory Tray",
+      "subtitle": "Plan your first hop carefully—several tempting jumps strand a lone peg two moves later!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "EARTH",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "H"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "R"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 62.5,
+      "revealToast": "Grounded finish! Not a single stranded peg left behind.",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "EARTH"
+        ],
+        "geoDeadlockRatePct": 62.5,
+        "wordDeadlockRatePct": 85.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-04-archway-pegs",
+      "order": 4,
+      "title": "Six-Peg Archway",
+      "subtitle": "Six snug brass pegs on a compact 4×4 frame—spot the exact opening jump that links all six letters.",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "BRIDGE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "B"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "G"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "D"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 97.5,
+      "revealToast": "Archway cleared! Every last peg vaulted right on cue.",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "BRIDGE"
+        ],
+        "geoDeadlockRatePct": 97.5,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-05-grand-pegboard",
+      "order": 5,
+      "title": "Grand 5×5 Pegboard",
+      "subtitle": "Seven brass letter pegs on a 5×5 gallery board—almost every hasty jump sequence strands a peg!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "LANTERN",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "N"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "N"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 1,
+          "letter": "T"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 2,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            4
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 98.0,
+      "revealToast": "Grand 5×5 Pegboard conquered! One glowing seven-letter solve.",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "LANTERN"
+        ],
+        "geoDeadlockRatePct": 98.0,
+        "wordDeadlockRatePct": 99.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-06-easy",
+      "order": 6,
+      "title": "Tallow Hearth",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "FLAME",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "F"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 56.5,
+      "revealToast": "Warm hearth light stamped cleanly in four crisp leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "FLAME"
+        ],
+        "geoDeadlockRatePct": 56.5,
+        "wordDeadlockRatePct": 80.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-07-easy",
+      "order": 7,
+      "title": "Miller's Scoop",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "GRAIN",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "G"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "N"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 73.5,
+      "revealToast": "Every golden kernel vaulted straight into the Word Rail!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 4,
+        "distinctClearStrings": 4,
+        "validWordCount": 1,
+        "validWords": [
+          "GRAIN"
+        ],
+        "geoDeadlockRatePct": 73.5,
+        "wordDeadlockRatePct": 95.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-08-easy",
+      "order": 8,
+      "title": "Checkered Board",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "CHESS",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "H"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 47.0,
+      "revealToast": "Grandmaster peg sequence—not a single letter stranded!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 7,
+        "distinctClearStrings": 7,
+        "validWordCount": 1,
+        "validWords": [
+          "CHESS"
+        ],
+        "geoDeadlockRatePct": 47.0,
+        "wordDeadlockRatePct": 98.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-09-easy",
+      "order": 9,
+      "title": "Dutch Bulb Bed",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "TULIP",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 0,
+          "letter": "P"
+        },
+        {
+          "id": "p2",
+          "r": 2,
+          "c": 1,
+          "letter": "U"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 2,
+          "letter": "T"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "L"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 76.5,
+      "revealToast": "Springtime favorite spelled spotless from start to finish!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "TULIP"
+        ],
+        "geoDeadlockRatePct": 76.5,
+        "wordDeadlockRatePct": 98.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-10-easy",
+      "order": 10,
+      "title": "Velvet Curtain",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "BLUSH",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 1,
+          "letter": "H"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "B"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 3,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "U"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 75.0,
+      "revealToast": "Rosy parlor word landed right on the final standing peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "BLUSH"
+        ],
+        "geoDeadlockRatePct": 75.0,
+        "wordDeadlockRatePct": 86.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-11-easy",
+      "order": 11,
+      "title": "Optical Window",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "PRISM",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "M"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "I"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 74.0,
+      "revealToast": "Clean beam of leaps—every letter refracted into place!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "PRISM"
+        ],
+        "geoDeadlockRatePct": 74.0,
+        "wordDeadlockRatePct": 94.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-12-easy",
+      "order": 12,
+      "title": "Origami Desk",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "CRANE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "N"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "C"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 1,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 81.5,
+      "revealToast": "Graceful paper-fold rhythm across four crisp peg jumps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "CRANE"
+        ],
+        "geoDeadlockRatePct": 81.5,
+        "wordDeadlockRatePct": 93.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-13-easy",
+      "order": 13,
+      "title": "Schoolhouse Chalk",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "SLATE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "T"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "E"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 73.5,
+      "revealToast": "Clean board cleared down to one sharp standing peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "SLATE"
+        ],
+        "geoDeadlockRatePct": 73.5,
+        "wordDeadlockRatePct": 92.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-14-easy",
+      "order": 14,
+      "title": "Carved Domino",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "IVORY",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "Y"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "I"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "V"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 51.0,
+      "revealToast": "Polished tiles vaulted smoothly into one classic word!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 4,
+        "distinctClearStrings": 4,
+        "validWordCount": 1,
+        "validWords": [
+          "IVORY"
+        ],
+        "geoDeadlockRatePct": 51.0,
+        "wordDeadlockRatePct": 88.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-15-easy",
+      "order": 15,
+      "title": "Harbor Current",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "DRIFT",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "I"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "D"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "F"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 77.5,
+      "revealToast": "Easy coastal glide straight into the final letter slot!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "DRIFT"
+        ],
+        "geoDeadlockRatePct": 77.5,
+        "wordDeadlockRatePct": 87.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-16-easy",
+      "order": 16,
+      "title": "Tasting Cruet",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "OLIVE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "V"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "I"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 48.5,
+      "revealToast": "Crisp Mediterranean favorite vaulted straight into place!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 12,
+        "distinctClearStrings": 12,
+        "validWordCount": 1,
+        "validWords": [
+          "OLIVE"
+        ],
+        "geoDeadlockRatePct": 48.5,
+        "wordDeadlockRatePct": 84.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-17-easy",
+      "order": 17,
+      "title": "Springtime Sprig",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "LILAC",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 80.5,
+      "revealToast": "Fragrant garden classic spelled clean in four swift leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "LILAC"
+        ],
+        "geoDeadlockRatePct": 80.5,
+        "wordDeadlockRatePct": 86.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-18-easy",
+      "order": 18,
+      "title": "Highland Loom",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "PLAID",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 0,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "D"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 0,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 77.0,
+      "revealToast": "Crisp woven pattern vaulted cleanly peg by peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "PLAID"
+        ],
+        "geoDeadlockRatePct": 77.0,
+        "wordDeadlockRatePct": 97.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-19-easy",
+      "order": 19,
+      "title": "Tea-Room Platter",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "easy",
+      "size": 4,
+      "targetWord": "SCONE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 0,
+          "letter": "C"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "N"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            3,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 71.5,
+      "revealToast": "Warm bakery classic stamped fresh off the brass rack!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "SCONE"
+        ],
+        "geoDeadlockRatePct": 71.5,
+        "wordDeadlockRatePct": 86.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-20-medium",
+      "order": 20,
+      "title": "Fossil Cabinet",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "AMBER",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "E"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "B"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "M"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 78.5,
+      "revealToast": "Golden resin treasure locked cleanly on the last leap!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "AMBER"
+        ],
+        "geoDeadlockRatePct": 78.5,
+        "wordDeadlockRatePct": 95.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-21-medium",
+      "order": 21,
+      "title": "Garden Branch",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "ROBIN",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "B"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "I"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 71.5,
+      "revealToast": "Early songbird perched neatly in the final slot!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 3,
+        "distinctClearStrings": 3,
+        "validWordCount": 1,
+        "validWords": [
+          "ROBIN"
+        ],
+        "geoDeadlockRatePct": 71.5,
+        "wordDeadlockRatePct": 87.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-22-medium",
+      "order": 22,
+      "title": "Patchwork Frame",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "QUILT",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 0,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "U"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "Q"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 55.0,
+      "revealToast": "Every stitched square linked in four smooth leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 12,
+        "distinctClearStrings": 12,
+        "validWordCount": 1,
+        "validWords": [
+          "QUILT"
+        ],
+        "geoDeadlockRatePct": 55.0,
+        "wordDeadlockRatePct": 89.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-23-medium",
+      "order": 23,
+      "title": "Sugarbush Sap",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "MAPLE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "E"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 1,
+          "letter": "P"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "L"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 94.5,
+      "revealToast": "Crisp woodland harvest spelled cleanly from first jump!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "MAPLE"
+        ],
+        "geoDeadlockRatePct": 94.5,
+        "wordDeadlockRatePct": 95.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-24-medium",
+      "order": 24,
+      "title": "Recital Stand",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "VIOLA",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 2,
+          "c": 1,
+          "letter": "V"
+        },
+        {
+          "id": "p2",
+          "r": 2,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 3,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 74.0,
+      "revealToast": "Rich chamber note struck cleanly on the final peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 8,
+        "distinctClearStrings": 8,
+        "validWordCount": 1,
+        "validWords": [
+          "VIOLA"
+        ],
+        "geoDeadlockRatePct": 74.0,
+        "wordDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-25-medium",
+      "order": 25,
+      "title": "Tidepool Reef",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "CORAL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "C"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 77.5,
+      "revealToast": "Bright sea treasure vaulted home without a single slip!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 8,
+        "distinctClearStrings": 8,
+        "validWordCount": 1,
+        "validWords": [
+          "CORAL"
+        ],
+        "geoDeadlockRatePct": 77.5,
+        "wordDeadlockRatePct": 95.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-26-medium",
+      "order": 26,
+      "title": "Oyster Locket",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "PEARL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "P"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 86.5,
+      "revealToast": "Lustrous heirloom word snapped right into the last slot!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "PEARL"
+        ],
+        "geoDeadlockRatePct": 86.5,
+        "wordDeadlockRatePct": 99.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-27-medium",
+      "order": 27,
+      "title": "Painter's Jar",
+      "subtitle": "5 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 5-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "BRUSH",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "H"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "U"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "B"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 54.5,
+      "revealToast": "Fine studio stroke—every letter stamped crisp and clean!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 12,
+        "distinctClearStrings": 12,
+        "validWordCount": 1,
+        "validWords": [
+          "BRUSH"
+        ],
+        "geoDeadlockRatePct": 54.5,
+        "wordDeadlockRatePct": 98.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-28-medium",
+      "order": 28,
+      "title": "Opera Box Trim",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "VELVET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "L"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "V"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "V"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 0,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 98.5,
+      "revealToast": "Plush theater finish across five smooth letter leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 4,
+        "distinctClearStrings": 4,
+        "validWordCount": 1,
+        "validWords": [
+          "VELVET"
+        ],
+        "geoDeadlockRatePct": 98.5,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-29-medium",
+      "order": 29,
+      "title": "Mineral Drawer",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "QUARTZ",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "Z"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "U"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "Q"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 2,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 61.5,
+      "revealToast": "Sharp crystalline precision—even Q and Z landed clean!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 16,
+        "distinctClearStrings": 16,
+        "validWordCount": 1,
+        "validWords": [
+          "QUARTZ"
+        ],
+        "geoDeadlockRatePct": 61.5,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-30-medium",
+      "order": 30,
+      "title": "Harbor Mooring",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "ANCHOR",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 1,
+          "letter": "R"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 59.0,
+      "revealToast": "Heavy iron poise—every peg dropped right on target!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 16,
+        "distinctClearStrings": 16,
+        "validWordCount": 1,
+        "validWords": [
+          "ANCHOR"
+        ],
+        "geoDeadlockRatePct": 59.0,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-31-medium",
+      "order": 31,
+      "title": "Glasshouse Shelf",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "ORCHID",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "D"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 2,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 89.5,
+      "revealToast": "Rare conservatory find spelled cleanly in five leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "ORCHID"
+        ],
+        "geoDeadlockRatePct": 89.5,
+        "wordDeadlockRatePct": 96.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-32-medium",
+      "order": 32,
+      "title": "Brass Sconce",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "CANDLE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "E"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 2,
+          "letter": "N"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "D"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 87.0,
+      "revealToast": "Steady parlor glow lit straight through the final peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 4,
+        "distinctClearStrings": 4,
+        "validWordCount": 1,
+        "validWords": [
+          "CANDLE"
+        ],
+        "geoDeadlockRatePct": 87.0,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-33-medium",
+      "order": 33,
+      "title": "Clover Hillside",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "MEADOW",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "W"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "E"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "D"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 67.0,
+      "revealToast": "Sunlit open field cleared down to one final letter!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 18,
+        "distinctClearStrings": 18,
+        "validWordCount": 1,
+        "validWords": [
+          "MEADOW"
+        ],
+        "geoDeadlockRatePct": 67.0,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-34-medium",
+      "order": 34,
+      "title": "Sculptor's Block",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "MARBLE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "M"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "B"
+        },
+        {
+          "id": "p5",
+          "r": 1,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 3,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            3,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 72.5,
+      "revealToast": "Chiseled stone poise across every last peg vault!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 6,
+        "distinctClearStrings": 6,
+        "validWordCount": 1,
+        "validWords": [
+          "MARBLE"
+        ],
+        "geoDeadlockRatePct": 72.5,
+        "wordDeadlockRatePct": 93.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-35-medium",
+      "order": 35,
+      "title": "Northlight Easel",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "PASTEL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "T"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "S"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 3,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 78.0,
+      "revealToast": "Soft chalk pigment framed cleanly in five swift jumps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 18,
+        "distinctClearStrings": 18,
+        "validWordCount": 1,
+        "validWords": [
+          "PASTEL"
+        ],
+        "geoDeadlockRatePct": 78.0,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-36-medium",
+      "order": 36,
+      "title": "Foundry Kettle",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "COPPER",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "E"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 1,
+          "letter": "P"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "P"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 69.5,
+      "revealToast": "Burnished metal finish stamped bright into the rail!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 44,
+        "distinctClearStrings": 40,
+        "validWordCount": 1,
+        "validWords": [
+          "COPPER"
+        ],
+        "geoDeadlockRatePct": 69.5,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-37-medium",
+      "order": 37,
+      "title": "Heirloom Chain",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "LOCKET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "C"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 1,
+          "c": 3,
+          "letter": "K"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 1,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 80.5,
+      "revealToast": "Tiny silver clasp clicked shut on the final standing peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 12,
+        "distinctClearStrings": 12,
+        "validWordCount": 1,
+        "validWords": [
+          "LOCKET"
+        ],
+        "geoDeadlockRatePct": 80.5,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-38-medium",
+      "order": 38,
+      "title": "Crimson Setting",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "GARNET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "T"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "N"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "G"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 72.5,
+      "revealToast": "Deep ruby-red jewel vaulted straight into its bezel!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 18,
+        "distinctClearStrings": 18,
+        "validWordCount": 1,
+        "validWords": [
+          "GARNET"
+        ],
+        "geoDeadlockRatePct": 72.5,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-39-medium",
+      "order": 39,
+      "title": "Sterling Tray",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "SILVER",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 1,
+          "letter": "V"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 0,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "I"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 3,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 88.0,
+      "revealToast": "Mirror-bright polish from opening jump to final slot!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 12,
+        "distinctClearStrings": 12,
+        "validWordCount": 1,
+        "validWords": [
+          "SILVER"
+        ],
+        "geoDeadlockRatePct": 88.0,
+        "wordDeadlockRatePct": 97.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-40-medium",
+      "order": 40,
+      "title": "Tailor's Coat",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "POCKET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "K"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 1,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 68.0,
+      "revealToast": "Neat haberdasher's stitch—five leaps, zero loose pegs!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 44,
+        "distinctClearStrings": 44,
+        "validWordCount": 1,
+        "validWords": [
+          "POCKET"
+        ],
+        "geoDeadlockRatePct": 68.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-41-medium",
+      "order": 41,
+      "title": "Parlor Settee",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "PILLOW",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "O"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "W"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "P"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 0,
+          "letter": "I"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 68.0,
+      "revealToast": "Soft landing on the final peg—clean five-leap solve!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 8,
+        "distinctClearStrings": 8,
+        "validWordCount": 1,
+        "validWords": [
+          "PILLOW"
+        ],
+        "geoDeadlockRatePct": 68.0,
+        "wordDeadlockRatePct": 98.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-42-medium",
+      "order": 42,
+      "title": "Pressed Herbarium",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "VIOLET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "T"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "L"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "I"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "V"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 3,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 95.5,
+      "revealToast": "Delicate spring specimen mounted clean in the folio!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 4,
+        "distinctClearStrings": 4,
+        "validWordCount": 1,
+        "validWords": [
+          "VIOLET"
+        ],
+        "geoDeadlockRatePct": 95.5,
+        "wordDeadlockRatePct": 99.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-43-medium",
+      "order": 43,
+      "title": "Glazed Vase",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "medium",
+      "size": 4,
+      "targetWord": "COBALT",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "B"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "L"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 3,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            3,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 80.5,
+      "revealToast": "Rich kiln-fired blue stamped vivid into the Word Rail!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 6,
+        "distinctClearStrings": 6,
+        "validWordCount": 1,
+        "validWords": [
+          "COBALT"
+        ],
+        "geoDeadlockRatePct": 80.5,
+        "wordDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-44-spicy",
+      "order": 44,
+      "title": "Navigator's Dial",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "COMPASS",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p6",
+          "r": 4,
+          "c": 0,
+          "letter": "A"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 1,
+          "letter": "C"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            4,
+            0
+          ],
+          "over": [
+            4,
+            1
+          ],
+          "to": [
+            4,
+            2
+          ]
+        },
+        {
+          "from": [
+            4,
+            2
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 76.0,
+      "revealToast": "True north locked across six daring peg-solitaire leaps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 65,
+        "distinctClearStrings": 65,
+        "validWordCount": 1,
+        "validWords": [
+          "COMPASS"
+        ],
+        "geoDeadlockRatePct": 76.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-45-spicy",
+      "order": 45,
+      "title": "Leather Ledger",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "JOURNAL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 2,
+          "letter": "J"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "U"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 4,
+          "letter": "L"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 2,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            4
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 91.5,
+      "revealToast": "Seven crisp letters bound smoothly into the collector's log!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 52,
+        "distinctClearStrings": 52,
+        "validWordCount": 1,
+        "validWords": [
+          "JOURNAL"
+        ],
+        "geoDeadlockRatePct": 91.5,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-46-spicy",
+      "order": 46,
+      "title": "Sunlit Salon",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "GALLERY",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 4,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 4,
+          "letter": "G"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 1,
+          "letter": "Y"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "E"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 4,
+          "letter": "A"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "L"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            2,
+            4
+          ],
+          "over": [
+            3,
+            4
+          ],
+          "to": [
+            4,
+            4
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            4,
+            4
+          ],
+          "over": [
+            4,
+            3
+          ],
+          "to": [
+            4,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            4,
+            1
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 85.0,
+      "revealToast": "Curator-grade exhibition vaulted clean across a 5×5 board!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 22,
+        "distinctClearStrings": 20,
+        "validWordCount": 1,
+        "validWords": [
+          "GALLERY"
+        ],
+        "geoDeadlockRatePct": 85.0,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-47-spicy",
+      "order": 47,
+      "title": "Jeweler's Case",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "PENDANT",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "P"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 4,
+          "letter": "N"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "D"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 2,
+          "letter": "N"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            4,
+            1
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 96.0,
+      "revealToast": "Delicate centerpiece set cleanly on the seventh peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "PENDANT"
+        ],
+        "geoDeadlockRatePct": 96.0,
+        "wordDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-48-spicy",
+      "order": 48,
+      "title": "Autumn Harvest",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "ORCHARD",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "D"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 4,
+          "letter": "C"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 4,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            4
+          ],
+          "over": [
+            2,
+            4
+          ],
+          "to": [
+            1,
+            4
+          ]
+        },
+        {
+          "from": [
+            1,
+            4
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 96.0,
+      "revealToast": "Bountiful harvest word gathered without stranding a peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 9,
+        "distinctClearStrings": 9,
+        "validWordCount": 1,
+        "validWords": [
+          "ORCHARD"
+        ],
+        "geoDeadlockRatePct": 96.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-49-spicy",
+      "order": 49,
+      "title": "Chamber Quartet",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "HARMONY",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "Y"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p5",
+          "r": 1,
+          "c": 3,
+          "letter": "N"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            4,
+            3
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            4,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 96.0,
+      "revealToast": "Seven notes resolved together in spotless concert order!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 32,
+        "distinctClearStrings": 32,
+        "validWordCount": 1,
+        "validWords": [
+          "HARMONY"
+        ],
+        "geoDeadlockRatePct": 96.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-50-spicy",
+      "order": 50,
+      "title": "Faceted Brooch",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "EMERALD",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "D"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 4,
+          "letter": "M"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 4,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 3,
+          "letter": "E"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 4,
+          "letter": "R"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            3,
+            4
+          ],
+          "over": [
+            2,
+            4
+          ],
+          "to": [
+            1,
+            4
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            2,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            0,
+            4
+          ]
+        },
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 96.0,
+      "revealToast": "Radiant green gem cut cleanly across six sharp vaults!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "EMERALD"
+        ],
+        "geoDeadlockRatePct": 96.0,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-51-spicy",
+      "order": 51,
+      "title": "Observatory Dome",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "ECLIPSE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "P"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 1,
+          "letter": "E"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "C"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 1,
+          "letter": "L"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 96.5,
+      "revealToast": "Rare celestial alignment sealed on the very last leap!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 5,
+        "distinctClearStrings": 5,
+        "validWordCount": 1,
+        "validWords": [
+          "ECLIPSE"
+        ],
+        "geoDeadlockRatePct": 96.5,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-52-spicy",
+      "order": 52,
+      "title": "Velvet Balcony",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "THEATER",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "E"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 1,
+          "letter": "E"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "H"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 2,
+          "letter": "T"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 94.5,
+      "revealToast": "Standing ovation—six bold leaps straight to curtain call!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 50,
+        "distinctClearStrings": 50,
+        "validWordCount": 1,
+        "validWords": [
+          "THEATER"
+        ],
+        "geoDeadlockRatePct": 94.5,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-53-spicy",
+      "order": 53,
+      "title": "Curio Display",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "CABINET",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 3,
+          "letter": "C"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 4,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "I"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "B"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 4,
+          "letter": "T"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 0,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            0,
+            4
+          ]
+        },
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            0,
+            1
+          ],
+          "to": [
+            0,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 93.0,
+      "revealToast": "Every specimen drawer snapped shut in flawless order!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 20,
+        "distinctClearStrings": 20,
+        "validWordCount": 1,
+        "validWords": [
+          "CABINET"
+        ],
+        "geoDeadlockRatePct": 93.0,
+        "wordDeadlockRatePct": 99.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-54-spicy",
+      "order": 54,
+      "title": "Chandelier Drop",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "CRYSTAL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 2,
+          "letter": "S"
+        },
+        {
+          "id": "p2",
+          "r": 2,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 4,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "Y"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        },
+        {
+          "from": [
+            4,
+            2
+          ],
+          "over": [
+            4,
+            3
+          ],
+          "to": [
+            4,
+            4
+          ]
+        },
+        {
+          "from": [
+            3,
+            1
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            4,
+            3
+          ]
+        },
+        {
+          "from": [
+            4,
+            4
+          ],
+          "over": [
+            4,
+            3
+          ],
+          "to": [
+            4,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 95.5,
+      "revealToast": "Sparkling cut-glass clarity across all seven letter pegs!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 22,
+        "distinctClearStrings": 22,
+        "validWordCount": 1,
+        "validWords": [
+          "CRYSTAL"
+        ],
+        "geoDeadlockRatePct": 95.5,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-55-spicy",
+      "order": 55,
+      "title": "Stone Balustrade",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "TERRACE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 1,
+          "c": 1,
+          "letter": "C"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "T"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 0,
+          "letter": "R"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 2,
+          "letter": "R"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 1,
+          "letter": "E"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            1
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            4,
+            2
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            3
+          ]
+        },
+        {
+          "from": [
+            1,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ]
+        },
+        {
+          "from": [
+            4,
+            3
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 95.0,
+      "revealToast": "Sweeping courtyard view conquered down to the final peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 18,
+        "distinctClearStrings": 18,
+        "validWordCount": 1,
+        "validWords": [
+          "TERRACE"
+        ],
+        "geoDeadlockRatePct": 95.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-56-spicy",
+      "order": 56,
+      "title": "Seasonal Folio",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "ALMANAC",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 0,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 2,
+          "letter": "L"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 2,
+          "letter": "N"
+        },
+        {
+          "id": "p6",
+          "r": 4,
+          "c": 2,
+          "letter": "M"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "C"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            4,
+            3
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            4,
+            2
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 98.0,
+      "revealToast": "Crisp printmaker's classic stamped across six sharp jumps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 8,
+        "distinctClearStrings": 8,
+        "validWordCount": 1,
+        "validWords": [
+          "ALMANAC"
+        ],
+        "geoDeadlockRatePct": 98.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-57-spicy",
+      "order": 57,
+      "title": "Station Platform",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "WHISTLE",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 4,
+          "letter": "I"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 4,
+          "letter": "W"
+        },
+        {
+          "id": "p3",
+          "r": 2,
+          "c": 2,
+          "letter": "T"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 4,
+          "letter": "L"
+        },
+        {
+          "id": "p6",
+          "r": 4,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "H"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            4,
+            2
+          ],
+          "over": [
+            4,
+            3
+          ],
+          "to": [
+            4,
+            4
+          ]
+        },
+        {
+          "from": [
+            3,
+            4
+          ],
+          "over": [
+            2,
+            4
+          ],
+          "to": [
+            1,
+            4
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            1,
+            4
+          ],
+          "over": [
+            2,
+            4
+          ],
+          "to": [
+            3,
+            4
+          ]
+        },
+        {
+          "from": [
+            4,
+            4
+          ],
+          "over": [
+            3,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 99.0,
+      "revealToast": "All aboard—clean seven-letter departure right on schedule!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 6,
+        "distinctClearStrings": 6,
+        "validWordCount": 1,
+        "validWords": [
+          "WHISTLE"
+        ],
+        "geoDeadlockRatePct": 99.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-58-spicy",
+      "order": 58,
+      "title": "Garden Pedestal",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "SUNDIAL",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 4,
+          "letter": "L"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 0,
+          "letter": "I"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "S"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "U"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 0,
+          "letter": "A"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 3,
+          "letter": "D"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            1,
+            4
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            3,
+            2
+          ]
+        },
+        {
+          "from": [
+            3,
+            2
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            3,
+            4
+          ]
+        },
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            1,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "from": [
+            2,
+            4
+          ],
+          "over": [
+            3,
+            4
+          ],
+          "to": [
+            4,
+            4
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 77.0,
+      "revealToast": "Shadow fell right on the hour—spotless 5×5 mastery!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 20,
+        "distinctClearStrings": 20,
+        "validWordCount": 1,
+        "validWords": [
+          "SUNDIAL"
+        ],
+        "geoDeadlockRatePct": 77.0,
+        "wordDeadlockRatePct": 99.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-59-spicy",
+      "order": 59,
+      "title": "Silk-Road Map",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "CARAVAN",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 2,
+          "letter": "V"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 3,
+          "c": 2,
+          "letter": "A"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "R"
+        },
+        {
+          "id": "p6",
+          "r": 4,
+          "c": 2,
+          "letter": "C"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 3,
+          "letter": "N"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            4,
+            3
+          ],
+          "over": [
+            4,
+            2
+          ],
+          "to": [
+            4,
+            1
+          ]
+        },
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            1
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 93.5,
+      "revealToast": "Seven lively letters carried safely across the 5×5 board!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 68,
+        "distinctClearStrings": 48,
+        "validWordCount": 1,
+        "validWords": [
+          "CARAVAN"
+        ],
+        "geoDeadlockRatePct": 93.5,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-60-spicy",
+      "order": 60,
+      "title": "Shady Veranda",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "HAMMOCK",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 4,
+          "letter": "K"
+        },
+        {
+          "id": "p2",
+          "r": 1,
+          "c": 1,
+          "letter": "A"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 4,
+          "letter": "M"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 1,
+          "letter": "C"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 2,
+          "letter": "O"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 3,
+          "letter": "H"
+        },
+        {
+          "id": "p7",
+          "r": 3,
+          "c": 3,
+          "letter": "M"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            3
+          ],
+          "over": [
+            2,
+            3
+          ],
+          "to": [
+            1,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        },
+        {
+          "from": [
+            1,
+            4
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            1,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 100.0,
+      "revealToast": "Relaxed afternoon swing—six smooth leaps to the last peg!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 7,
+        "distinctClearStrings": 7,
+        "validWordCount": 1,
+        "validWords": [
+          "HAMMOCK"
+        ],
+        "geoDeadlockRatePct": 100.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-61-spicy",
+      "order": 61,
+      "title": "Spice Apothecary",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "SAFFRON",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "N"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "S"
+        },
+        {
+          "id": "p3",
+          "r": 0,
+          "c": 4,
+          "letter": "A"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "F"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 3,
+          "letter": "F"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 4,
+          "letter": "R"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 2,
+          "letter": "O"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            4
+          ],
+          "over": [
+            0,
+            3
+          ],
+          "to": [
+            0,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            3,
+            4
+          ],
+          "over": [
+            3,
+            3
+          ],
+          "to": [
+            3,
+            2
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            4,
+            2
+          ],
+          "over": [
+            3,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 78.0,
+      "revealToast": "Precious golden threads vaulted clean into the final slot!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 21,
+        "distinctClearStrings": 19,
+        "validWordCount": 1,
+        "validWords": [
+          "SAFFRON"
+        ],
+        "geoDeadlockRatePct": 78.0,
+        "wordDeadlockRatePct": 97.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-62-spicy",
+      "order": 62,
+      "title": "Molten Forge",
+      "subtitle": "7 brass letter pegs on a 5×5 board—leap neighbors into open holes so the Word Rail spells an exact 7-letter word!",
+      "difficulty": "spicy",
+      "size": 5,
+      "targetWord": "FOUNDRY",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "R"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 3,
+          "letter": "Y"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 3,
+          "letter": "N"
+        },
+        {
+          "id": "p4",
+          "r": 2,
+          "c": 0,
+          "letter": "F"
+        },
+        {
+          "id": "p5",
+          "r": 3,
+          "c": 0,
+          "letter": "U"
+        },
+        {
+          "id": "p6",
+          "r": 3,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p7",
+          "r": 4,
+          "c": 1,
+          "letter": "D"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            4,
+            1
+          ],
+          "over": [
+            3,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 69.0,
+      "revealToast": "Seven heavy brass letters cast spotless in six bold jumps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 30,
+        "distinctClearStrings": 30,
+        "validWordCount": 1,
+        "validWords": [
+          "FOUNDRY"
+        ],
+        "geoDeadlockRatePct": 69.0,
+        "wordDeadlockRatePct": 100.0,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-63-spicy",
+      "order": 63,
+      "title": "Porcelain Spout",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "spicy",
+      "size": 4,
+      "targetWord": "TEAPOT",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "P"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 0,
+          "letter": "O"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 2,
+          "letter": "E"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 1,
+          "letter": "A"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            1,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            2
+          ],
+          "over": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            2
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "over": [
+            2,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ]
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "over": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 73.5,
+      "revealToast": "Afternoon service poured spotless in five sharp jumps!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 2,
+        "distinctClearStrings": 2,
+        "validWordCount": 1,
+        "validWords": [
+          "TEAPOT"
+        ],
+        "geoDeadlockRatePct": 73.5,
+        "wordDeadlockRatePct": 81.5,
+        "rollouts": 200
+      }
+    },
+    {
+      "id": "ls-64-spicy",
+      "order": 64,
+      "title": "Corner Cafe",
+      "subtitle": "6 brass letter pegs on a 4×4 board—leap neighbors into open holes so the Word Rail spells an exact 6-letter word!",
+      "difficulty": "spicy",
+      "size": 4,
+      "targetWord": "BISTRO",
+      "pegs": [
+        {
+          "id": "p1",
+          "r": 0,
+          "c": 1,
+          "letter": "O"
+        },
+        {
+          "id": "p2",
+          "r": 0,
+          "c": 2,
+          "letter": "B"
+        },
+        {
+          "id": "p3",
+          "r": 1,
+          "c": 1,
+          "letter": "R"
+        },
+        {
+          "id": "p4",
+          "r": 1,
+          "c": 3,
+          "letter": "I"
+        },
+        {
+          "id": "p5",
+          "r": 2,
+          "c": 0,
+          "letter": "T"
+        },
+        {
+          "id": "p6",
+          "r": 2,
+          "c": 1,
+          "letter": "S"
+        }
+      ],
+      "solutionJumps": [
+        {
+          "from": [
+            0,
+            1
+          ],
+          "over": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            3
+          ]
+        },
+        {
+          "from": [
+            0,
+            3
+          ],
+          "over": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            3
+          ]
+        },
+        {
+          "from": [
+            2,
+            0
+          ],
+          "over": [
+            2,
+            1
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "from": [
+            2,
+            3
+          ],
+          "over": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            1
+          ]
+        },
+        {
+          "from": [
+            2,
+            1
+          ],
+          "over": [
+            1,
+            1
+          ],
+          "to": [
+            0,
+            1
+          ]
+        }
+      ],
+      "validWordCount": 1,
+      "deadlockRatePct": 80.5,
+      "revealToast": "Parisian side-street classic spelled crisp and lively!",
+      "verification": {
+        "dictionarySize": 172823,
+        "totalClearSeqs": 7,
+        "distinctClearStrings": 7,
+        "validWordCount": 1,
+        "validWords": [
+          "BISTRO"
+        ],
+        "geoDeadlockRatePct": 80.5,
+        "wordDeadlockRatePct": 98.5,
+        "rollouts": 200
+      }
+    }
+  ]
+}

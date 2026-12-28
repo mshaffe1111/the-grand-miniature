@@ -11,13 +11,18 @@ import rawVol2Content from '../../content/vol2/margin-reactions-and-vault.json';
 import rawVol3Content from '../../content/vol3/margin-reactions-and-vault.json';
 import rawVol4Content from '../../content/vol4/margin-reactions-and-vault.json';
 import rawVol5Content from '../../content/vol5/margin-reactions-and-vault.json';
+import rawVol6LivingWit from '../../content/vol6/living-world-wit-vol6.json';
 import rawVol6Content from '../../content/vol6/margin-reactions-and-vault.json';
+import rawVol6VaultAndStamps from '../../content/vol6/vault-and-stamps-vol6.json';
 import rawVol7Content from '../../content/vol7/margin-reactions-and-vault.json';
 import rawVol8Content from '../../content/vol8/margin-reactions-and-vault.json';
 import rawVol9Content from '../../content/vol9/margin-reactions-and-vault.json';
 import rawVol10Content from '../../content/vol10/margin-reactions-and-vault.json';
 import type { PuzzleKind, VolumePageRef } from '../contracts/puzzle';
+import { ORIGINAL_VICTORY_FLAIR, isFeaturedOriginalKind } from './gameModeCatalog';
+import { getGenreTheme } from './genreTheme';
 import { getArcadeMarginReaction, isArcadeVolume } from './issueShelfCopy';
+import { isOriginalsVolume } from './libraryCatalog';
 import { getSprint4LivingWit, isSprint4PrestageKind } from './sprint4GuidesPrestage';
 
 export interface PageMarginaliaEntry {
@@ -76,6 +81,8 @@ export interface VaultCollectorEpilogue {
   keepsakeStampLabel: string;
   headline: string;
   epilogueNote: string;
+  keepsakeRewardTitle?: string;
+  keepsakeRewardSubtitle?: string;
   fullIssueHonors: {
     requiredPages: number;
     stampLabel: string;
@@ -118,8 +125,103 @@ export const VOL4_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
   rawVol4Content as VolumeMarginaliaAndVault;
 export const VOL5_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
   rawVol5Content as VolumeMarginaliaAndVault;
+function buildVol6MarginaliaAndVault(): VolumeMarginaliaAndVault {
+  const base = rawVol6Content as VolumeMarginaliaAndVault;
+  const rawV6Vault = (
+    rawVol6VaultAndStamps as {
+      backCoverVault?: {
+        vaultId?: string;
+        lockTitle?: string;
+        vaultSubtitle?: string;
+        requiredSealsCount?: number;
+        scrambledDialOrder?: string[];
+        brassSeals?: BrassSealEntry[];
+        dialNudges?: VaultDialNudges;
+        finalRiddle?: VaultFinalRiddle;
+        unlockVictoryCeremony?: {
+          keepsakeStampLabel?: string;
+          headline?: string;
+          keepsakeRewardTitle?: string;
+          keepsakeRewardSubtitle?: string;
+          ceremonyCopy?: string;
+          fullIssueHonors?: {
+            requiredPages: number;
+            stampLabel: string;
+            note: string;
+          };
+        };
+      };
+    }
+  ).backCoverVault;
+  const flavorList = Array.isArray(
+    (rawVol6LivingWit as { pageFlavorWit?: unknown }).pageFlavorWit,
+  )
+    ? (
+        rawVol6LivingWit as {
+          pageFlavorWit: Array<{
+            pageNumber?: number;
+            pageId?: string;
+            solveCelebration?: string;
+          }>;
+        }
+      ).pageFlavorWit
+    : [];
+
+  const mergedMarginalia: PageMarginaliaEntry[] = [...base.pageMarginalia];
+  const seenIds = new Set(mergedMarginalia.map((m) => m.pageId));
+  for (const item of flavorList) {
+    if (!item?.pageId || seenIds.has(item.pageId)) continue;
+    seenIds.add(item.pageId);
+    mergedMarginalia.push({
+      pageId: item.pageId,
+      pageNumber: item.pageNumber,
+      inkAccentHex: '#1B6B6E',
+      stampLabel: item.pageId.includes('hidden-pictures') ? 'DISCOVERED' : 'LOGGED',
+      reaction:
+        item.solveCelebration ??
+        'Sunken library folio stamped dry beneath the Fresnel cupola.',
+    });
+  }
+
+  const ceremony = rawV6Vault?.unlockVictoryCeremony;
+  const upgradedVault: BackCoverMetaVaultConfig = rawV6Vault
+    ? {
+        vaultId: rawV6Vault.vaultId ?? base.backCoverMetaVault.vaultId,
+        vaultTitle: rawV6Vault.lockTitle ?? base.backCoverMetaVault.vaultTitle,
+        vaultSubtitle: rawV6Vault.vaultSubtitle ?? base.backCoverMetaVault.vaultSubtitle,
+        requiredSealsCount:
+          rawV6Vault.requiredSealsCount ?? base.backCoverMetaVault.requiredSealsCount,
+        scrambledDialOrder:
+          rawV6Vault.scrambledDialOrder ?? base.backCoverMetaVault.scrambledDialOrder,
+        brassSeals: rawV6Vault.brassSeals ?? base.backCoverMetaVault.brassSeals,
+        dialNudges: rawV6Vault.dialNudges ?? base.backCoverMetaVault.dialNudges,
+        finalRiddle: rawV6Vault.finalRiddle ?? base.backCoverMetaVault.finalRiddle,
+        collectorEpilogue: {
+          keepsakeStampLabel:
+            ceremony?.keepsakeStampLabel ??
+            base.backCoverMetaVault.collectorEpilogue.keepsakeStampLabel,
+          headline:
+            ceremony?.headline ?? base.backCoverMetaVault.collectorEpilogue.headline,
+          epilogueNote:
+            ceremony?.ceremonyCopy ?? base.backCoverMetaVault.collectorEpilogue.epilogueNote,
+          keepsakeRewardTitle: ceremony?.keepsakeRewardTitle,
+          keepsakeRewardSubtitle: ceremony?.keepsakeRewardSubtitle,
+          fullIssueHonors:
+            ceremony?.fullIssueHonors ??
+            base.backCoverMetaVault.collectorEpilogue.fullIssueHonors,
+        },
+      }
+    : base.backCoverMetaVault;
+
+  return {
+    ...base,
+    pageMarginalia: mergedMarginalia,
+    backCoverMetaVault: upgradedVault,
+  };
+}
+
 export const VOL6_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
-  rawVol6Content as VolumeMarginaliaAndVault;
+  buildVol6MarginaliaAndVault();
 export const VOL7_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
   rawVol7Content as VolumeMarginaliaAndVault;
 export const VOL8_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
@@ -162,7 +264,7 @@ export function getVolumeMarginaliaAndVault(
   volumeId?: string | null,
   editionLabel?: string | null,
 ): VolumeMarginaliaAndVault | null {
-  if (isArcadeVolume(volumeId, editionLabel)) return null;
+  if (isArcadeVolume(volumeId, editionLabel) || isOriginalsVolume(volumeId, editionLabel)) return null;
   if (volumeId === 'vol1') return VOL1_MARGINALIA_AND_VAULT;
   if (volumeId === 'vol2') return VOL2_MARGINALIA_AND_VAULT;
   if (volumeId === 'vol3') return VOL3_MARGINALIA_AND_VAULT;
@@ -259,6 +361,20 @@ export function findPageMarginalia(
   kind?: PuzzleKind,
   volumeId?: string,
 ): PageMarginaliaEntry | null {
+  if (kind && isFeaturedOriginalKind(String(kind))) {
+    const flair = ORIGINAL_VICTORY_FLAIR[String(kind)];
+    const theme = getGenreTheme(kind);
+    return {
+      pageId,
+      pageNumber,
+      inkAccentHex: theme.primary,
+      stampLabel: theme.sealMotto,
+      reaction: flair?.quips?.[0] ?? 'Original presswork completed cleanly!',
+    };
+  }
+  if (isOriginalsVolume(volumeId)) {
+    return null;
+  }
   if (kind) {
     const livingWit = getArcadeLivingWit(kind);
     if (livingWit && (isArcadeVolume(volumeId) || /^a\d+-|^arc-/i.test(pageId) || !volumeId)) {

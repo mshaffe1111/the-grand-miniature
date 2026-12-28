@@ -37,7 +37,8 @@
     { "$ref": "#/$defs/StarlightBattleData" },
     { "$ref": "#/$defs/ClockworkTectonicData" },
     { "$ref": "#/$defs/BrassHitoriData" },
-    { "$ref": "#/$defs/BrassNurikabeData" }
+    { "$ref": "#/$defs/BrassNurikabeData" },
+    { "$ref": "#/$defs/OriginalBookData" }
   ],
   "$defs": {
     "VolumeManifest": {
@@ -1101,6 +1102,38 @@
         "solution": { "type": "array" },
         "revealToast": { "type": "string" },
         "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "OriginalBookData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "totalBoards", "boardPool", "packSlug"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "kind": {
+          "enum": [
+            "leap-spell",
+            "ortho-twins",
+            "bit-cascade",
+            "brass-tension",
+            "stride-sort",
+            "self-count",
+            "twin-press",
+            "sum-twin"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string", "minLength": 1 },
+        "totalBoards": { "type": "integer", "minimum": 5 },
+        "boardPool": { "const": "originals" },
+        "packSlug": { "type": "string", "minLength": 2 },
+        "difficultyBreakdown": {
+          "type": "object",
+          "properties": {
+            "easy": { "type": "integer", "minimum": 0 },
+            "medium": { "type": "integer", "minimum": 0 },
+            "spicy": { "type": "integer", "minimum": 0 }
+          }
+        }
       }
     }
   }

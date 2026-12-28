@@ -1,0 +1,5432 @@
+{
+  "schemaVersion": 1,
+  "gameId": "bitCascade",
+  "slug": "bit-cascade",
+  "title": "Bit-Cascade — Sixty-Four Relay Matrices",
+  "subtitle": "Plant your seed 1s to ignite multi-wave chains into every Gold target while shielding every Red guard.",
+  "fieldGuide": {
+    "title": "Bit-Cascade",
+    "goal": "Plant 2 or 3 seed 1s to spark a chain wave lighting every Gold Target, not Red Guards.",
+    "steps": [
+      "Tap open 0 relays to plant your allotted 2 or 3 seed 1s on the matrix.",
+      "Any 0 touching two or more neighbor 1s (up, down, left, right) flips to 1 in a wave.",
+      "Light every Gold Target (◎) while keeping every Red Guard (×) safely untouched at 0."
+    ],
+    "controlsHint": "Tap open 0 relays to drop or lift seeds; watch the live wave ripple out.",
+    "masterTip": "Shield every Red Guard (×) by keeping at most one of its four neighbors lit at 1!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "bc-01-first-relay",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "First Brass Relay",
+      "subtitle": "Plant two live seeds on open squares. Any open cell touching two lit neighbors flips live—light every Gold target without tripping a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Relay snapped live! Three clean waves right into the Gold terminals.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-02-split-bus",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Split Bus Cascade",
+      "subtitle": "Two seeds on a 4×4 relay board—steer the chain reaction around two ceramic walls and away from both Red guards.",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold beacon lit with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-03-double-fuse",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Double-Fuse Matrix",
+      "subtitle": "Three seeds, two Red guards, and a narrow central bridge—one misplaced seed shorts straight into the guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Precision cascade! All three targets fired without waking a single guard.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-04-atelier-grid",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Atelier Relay Grid",
+      "subtitle": "Step up to 5×5 with three brass seeds—spark a sweeping five-wave chain across the board while shielding every Red guard.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Five-wave domino! Your 5×5 relay circuit fired cleanly to the last corner.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 22,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-05-grand-conduit",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Grand 5×5 Conduit",
+      "subtitle": "Spicy five-wave cascade on a tight 5×5 bus—almost every tempting shortcut trips one of three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Grand Conduit mastered! Pure multi-wave logic from first seed to final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Cabinet Terminal I-06",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Marble Grid I-07",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Copper Channel I-08",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Ivory Array I-09",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Milled Relay I-10",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Chiseled Conduit I-11",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Bindery Circuit I-12",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Octavo Busbar I-13",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Onyx Switchboard I-14",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Gilded Coil I-15",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Satin Terminal I-16",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Stamped Grid I-17",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Northlight Channel I-18",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 28
+      }
+    },
+    {
+      "id": "bc-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Pocket Array I-19",
+      "subtitle": "Plant two brass seeds on open squares—light every Gold target without waking a Red guard!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 2,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 1,
+        "totalCombosChecked": 21
+      }
+    },
+    {
+      "id": "bc-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Slate Relay II-20",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Pewter Conduit II-21",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 15,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Crimson Circuit II-22",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 4,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Beveled Busbar II-23",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 22,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Honed Switchboard II-24",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Foundry Coil II-25",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 7,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Vellum Terminal II-26",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Silver Grid II-27",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 5,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Burnished Channel II-28",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Polished Array II-29",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Woven Relay II-30",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Parlor Conduit II-31",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 13,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Folio Circuit II-32",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Ochre Busbar II-33",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 25,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Walnut Switchboard II-34",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Cobalt Coil II-35",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Lacquered Terminal II-36",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Tarnished Grid II-37",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 7,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Atelier Channel II-38",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Linen Array II-39",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 5,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Bronze Relay II-40",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 5,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Amber Conduit II-41",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 17,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Etched Circuit II-42",
+      "subtitle": "Three seeds on a compact 4×4 matrix—watch out for shorts into both Red guards!",
+      "rows": 4,
+      "cols": 4,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expectedWaves": 3,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 3,
+        "nearMissGuardTrips": 4,
+        "totalCombosChecked": 35
+      }
+    },
+    {
+      "id": "bc-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Fluted Busbar II-43",
+      "subtitle": "Three seeds across a 5×5 bus—ignite a sweeping chain reaction while shielding both Red guards.",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 4,
+        "totalCombosChecked": 286
+      }
+    },
+    {
+      "id": "bc-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Gallery Switchboard III-44",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Quarto Coil III-45",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 23,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Garnet Terminal III-46",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 4,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Birch Grid III-47",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Velvet Channel III-48",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "expectedWaves": 6,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 6,
+        "nearMissGuardTrips": 8,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Engraved Array III-49",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 3,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Sunlit Relay III-50",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 46,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Cabinet Conduit III-51",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 12,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Marble Circuit III-52",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expectedWaves": 6,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 6,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Copper Busbar III-53",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Ivory Switchboard III-54",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 20,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Milled Coil III-55",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 9,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Chiseled Terminal III-56",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 29,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Bindery Grid III-57",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Octavo Channel III-58",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "guards": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 6,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 6,
+        "nearMissGuardTrips": 24,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Onyx Array III-59",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "expectedWaves": 4,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 4,
+        "nearMissGuardTrips": 20,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Gilded Relay III-60",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expectedWaves": 6,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 6,
+        "nearMissGuardTrips": 12,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Satin Conduit III-61",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Precision cascade! Your relay wave stopped right before the Red guards.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 12,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Stamped Circuit III-62",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Circuit live! Multi-wave logic carried straight to the final beacon.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 5,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Northlight Busbar III-63",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Spotless routing! Every Gold beacon lit and every guard stayed quiet.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 2,
+        "totalCombosChecked": 220
+      }
+    },
+    {
+      "id": "bc-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Pocket Switchboard III-64",
+      "subtitle": "Spicy 5×5 relay conduit—only one exact three-seed placement fires a deep chain without tripping three Red guards!",
+      "rows": 5,
+      "cols": 5,
+      "seedBudget": 3,
+      "fixedOnes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "solutionSeeds": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "expectedWaves": 5,
+      "revealToast": "Clean ignition! Every Gold terminal fired with zero guard trips.",
+      "proof": {
+        "uniqueSolution": true,
+        "solutionCount": 1,
+        "smallerBudgetSolutions": 0,
+        "cascadeWaves": 5,
+        "nearMissGuardTrips": 24,
+        "totalCombosChecked": 220
+      }
+    }
+  ]
+}

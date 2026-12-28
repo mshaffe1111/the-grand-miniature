@@ -6,8 +6,9 @@ import {
   resetBoardSessionBridgeForTests,
 } from '../../src/puzzles/shared/boardSessionBridge';
 import {
-  ALL_36_TROPHY_DISCIPLINES,
+  ALL_44_TROPHY_DISCIPLINES,
   ILLUSTRATED_ART_KINDS,
+  ORIGINAL_8_TROPHY_DISCIPLINES,
   buildInitialRetroactiveMeta,
   diffUnlockedTrophies,
   evaluateTrophyCabinet,
@@ -68,9 +69,9 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
     expect(codeOnly).not.toMatch(/from\s+['"]\.\.\/\.\.\/shell/);
   });
 
-  it('2. proves 100% 1-to-1 catalog bijection (5 overall + 36 disciplines incl. split maze/zip = 123 unique tier IDs), zero Vault words, zero OS emojis', () => {
+  it('2. proves 100% 1-to-1 catalog bijection (5 overall + 44 disciplines incl. split maze/zip & 8 Flagship Originals = 147 unique tier IDs), zero Vault words, zero OS emojis', () => {
     const emptySnap = evaluateTrophyCabinet({ volumes: [] });
-    expect(emptySnap.counts.total).toBe(123);
+    expect(emptySnap.counts.total).toBe(147);
     expect(emptySnap.counts.earned).toBe(0);
 
     // 5 overall milestones match 1-to-1
@@ -90,13 +91,14 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
       }
     }
 
-    // All 36 Trophy disciplines (34 genres + standalone `maze` & `zip`) match 1-to-1!
+    // All 44 Trophy disciplines (34 classics + standalone `maze` & `zip` + 8 Flagship Originals) match 1-to-1!
     const genrePlaques = hydrateGenreTrophyPlaques(emptySnap);
-    expect(genrePlaques).toHaveLength(36);
+    expect(genrePlaques).toHaveLength(44);
+    expect(ORIGINAL_8_TROPHY_DISCIPLINES).toHaveLength(8);
     expect(Object.keys(TROPHY_CABINET_CATALOG.genreTrophies).sort()).toEqual(
-      [...ALL_36_TROPHY_DISCIPLINES].sort(),
+      [...ALL_44_TROPHY_DISCIPLINES].sort(),
     );
-    for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+    for (const kind of ALL_44_TROPHY_DISCIPLINES) {
       const cat = TROPHY_CABINET_CATALOG.genreTrophies[kind];
       const ev = emptySnap.genres[kind];
       expect(ev.isIllustratedArtGenre).toBe(cat.isIllustratedArtGenre);
@@ -108,7 +110,7 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
       }
     }
 
-    expect(catalogIds.size).toBe(123);
+    expect(catalogIds.size).toBe(147);
     expect(engineIds).toEqual(catalogIds);
 
     // Zero Anthology Vault code leaks & zero OS emojis across all catalog copy
@@ -122,10 +124,11 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
     }
   });
 
-  it('3. delivers 100% retroactive Bronze/Silver/Gold credit for a returning 80/80 player with ZERO boot toast spam', () => {
+  it('3. delivers 100% retroactive Bronze/Silver/Gold credit for a returning 101/101 (9 live volumes incl. Originals) player with ZERO boot toast spam', () => {
     const publishedVols = loadPublishedManifestVolumes();
+    expect(publishedVols).toHaveLength(9);
     const totalPages = publishedVols.reduce((acc, v) => acc + v.pages.length, 0);
-    expect(totalPages).toBe(80); // Vol 1 (13) + Vol 2 (13) + Vol 3 (12) + Vol 4 (16) + Vol 5 (12) + Arcade I (5) + Arcade II (9)
+    expect(totalPages).toBe(101); // Vol 1 (13) + Vol 2 (13) + Vol 3 (12) + Vol 4 (16) + Vol 5 (12) + Vol 6 (13) + Arcade I (5) + Arcade II (9) + Originals (8)
 
     // Build realistic pre-Sprint-7 BookSaveState (ZERO solvedDifficultyTally fields!)
     const volumes: TrophyVolumeProgressInput[] = publishedVols.map((v) => {
@@ -154,14 +157,14 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
     });
 
     const snap = evaluateTrophyCabinet({ volumes });
-    expect(snap.stats.totalSolvedPuzzles).toBe(82); // 80 pages + 2 extra Arcade I boards
-    expect(snap.stats.distinctGenresSolved).toBe(36);
+    expect(snap.stats.totalSolvedPuzzles).toBe(103); // 101 pages + 2 extra Arcade I boards
+    expect(snap.stats.distinctGenresSolved).toBe(44);
     expect(snap.stats.backCoverVaultsUnsealed).toBe(4);
-    expect(snap.stats.illustratedArtPlatesCompleted).toBe(16);
+    expect(snap.stats.illustratedArtPlatesCompleted).toBe(20);
 
     // Overall milestones light up immediately on Day 1!
-    expect(snap.overall['total-puzzles-solved'].highestTier).toBe('silver'); // 82 >= 60
-    expect(snap.overall['genre-variety-explorer'].highestTier).toBe('gold'); // 36/36!
+    expect(snap.overall['total-puzzles-solved'].highestTier).toBe('silver'); // 103 >= 60
+    expect(snap.overall['genre-variety-explorer'].highestTier).toBe('gold'); // 44/44!
     expect(snap.overall['atelier-art-patron'].highestTier).toBe('gold'); // 13 >= 12!
     expect(snap.overall['vault-archivist'].highestTier).toBe('silver'); // 4 >= 3 (5th vault arrives in Vol 5!)
 
@@ -184,9 +187,9 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
     expect(bootToasts).toHaveLength(0);
   });
 
-  it('4. proves ALL 123/123 medallions are legitimately reachable across the 36 disciplines and 5 overall milestones', () => {
+  it('4. proves ALL 147/147 medallions are legitimately reachable across the 44 disciplines and 5 overall milestones', () => {
     const publishedVols = loadPublishedManifestVolumes();
-    // Simulate a grandmaster player who cleared all 5 vaults (incl. Vol 5), 5+ easy, 15+ medium, 15+ hard, 150+ boards, and mastered all 36 disciplines
+    // Simulate a grandmaster player who cleared all 5+ vaults, 5+ easy, 15+ medium, 15+ hard, 150+ boards, and mastered all 44 disciplines
     const volumes: TrophyVolumeProgressInput[] = publishedVols.map((v) => {
       const puzzles: Record<string, TrophyPageSaveLike<unknown>> = {};
       for (const page of v.pages) {
@@ -216,16 +219,16 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
     });
 
     const grandmasterSnap = evaluateTrophyCabinet({ volumes });
-    expect(grandmasterSnap.counts.earned).toBe(123);
-    expect(grandmasterSnap.counts.bronzeEarned).toBe(41);
-    expect(grandmasterSnap.counts.silverEarned).toBe(41);
-    expect(grandmasterSnap.counts.goldEarned).toBe(41);
-    for (const kind of ALL_36_TROPHY_DISCIPLINES) {
+    expect(grandmasterSnap.counts.earned).toBe(147);
+    expect(grandmasterSnap.counts.bronzeEarned).toBe(49);
+    expect(grandmasterSnap.counts.silverEarned).toBe(49);
+    expect(grandmasterSnap.counts.goldEarned).toBe(49);
+    for (const kind of ALL_44_TROPHY_DISCIPLINES) {
       expect(getHighestTrophyTierForKind(kind, grandmasterSnap)).toBe('gold');
     }
   });
 
-  it('5. [Pass 51C P0-LOGIC] strictly enforces count + difficulty thresholds: 1 Easy OR 1 Medium solve awards Bronze ONLY across ALL 35 disciplines (zero premature Silver/Gold!)', () => {
+  it('5. [Pass 51C P0-LOGIC] strictly enforces count + difficulty thresholds: 1 Easy OR 1 Medium solve awards Bronze ONLY across ALL 44 disciplines (zero premature Silver/Gold!)', () => {
     const makeSingleKindInput = (
       kind: PuzzleKind,
       rec: TrophyPageSaveLike<unknown>,
@@ -241,9 +244,9 @@ describe('Sprint 7 Collector Trophy Cabinet Engine (`trophyEngine.ts` + `trophyC
       ],
     });
 
-    // Across ALL 31 non-art trophy disciplines (incl. split maze & zip): solving 1 Easy OR 1 Medium board awards BRONZE ONLY!
+    // Across ALL 39 non-art trophy disciplines (incl. split maze & zip + 8 Flagship Originals): solving 1 Easy OR 1 Medium board awards BRONZE ONLY!
     // And across ALL 5 illustrated art genres: 1 solve when >=2 plates exist awards BRONZE ONLY!
-    for (const discipline of ALL_36_TROPHY_DISCIPLINES) {
+    for (const discipline of ALL_44_TROPHY_DISCIPLINES) {
       const isArt = ILLUSTRATED_ART_KINDS.has(discipline);
       const pageKind: PuzzleKind = discipline === 'maze' || discipline === 'zip' ? 'maze-zip' : discipline;
       const modeOpt: { mode?: 'maze' | 'zip' } =

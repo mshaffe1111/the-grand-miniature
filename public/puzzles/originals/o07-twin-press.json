@@ -1,0 +1,14 @@
+{
+  "id": "o07-twin-press",
+  "kind": "twin-press",
+  "title": "Twin-Press",
+  "subtitle": "Carve one raised stamp whose upright and turned strikes match every light and double-struck tile.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "twin-press",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

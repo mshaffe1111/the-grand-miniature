@@ -10,6 +10,7 @@ import vol2WitRaw from '../../../content/vol2/living-world-wit-vol2.json';
 import vol3WitRaw from '../../../content/vol3/living-world-wit-vol3.json';
 import vol4WitRaw from '../../../content/vol4/living-world-wit-vol4.json';
 import vol5WitRaw from '../../../content/vol5/living-world-wit-vol5.json';
+import vol6WitRaw from '../../../content/vol6/living-world-wit-vol6.json';
 
 export interface RingmasterStageQuip {
   wrongCount: number;
@@ -276,9 +277,37 @@ const VOL5_MURDLE_BY_ID: Record<string, string> = Object.fromEntries(
 const VOL5_REBUS_BY_ID: Record<string, string> =
   (vol5WitRaw.rebusHintNudges?.byFrameId ?? {}) as Record<string, string>;
 
+const VOL6_WW_BY_ID: Record<string, string> = Object.fromEntries(
+  (vol6WitRaw.whatsWrongPunchlines?.items ?? []).map((item) => [item.id, item.punchline]),
+);
+
+const VOL6_HIDDEN_BY_ID: Record<string, { name: string; discoveryQuip: string }> =
+  Object.fromEntries(
+    (vol6WitRaw.hiddenPicturesWit?.items ?? []).map((item) => [
+      item.id,
+      { name: item.shortLabel, discoveryQuip: item.punchline },
+    ]),
+  );
+
+const VOL6_SPOT_DIFF_BY_ID: Record<string, { shortLabel: string; punchline: string }> =
+  Object.fromEntries(
+    (vol6WitRaw.spotDiffPunchlines?.items ?? []).map((item) => [
+      item.id,
+      { shortLabel: item.shortLabel, punchline: item.punchline },
+    ]),
+  );
+
+const VOL6_MURDLE_BY_ID: Record<string, string> = Object.fromEntries(
+  (vol6WitRaw.murdleSuspectVoices?.suspects ?? []).map((s) => [s.id.toLowerCase(), s.alibiQuip]),
+);
+
+const VOL6_REBUS_BY_ID: Record<string, string> =
+  (vol6WitRaw.rebusHintNudges?.byFrameId ?? {}) as Record<string, string>;
+
 export const VOL3_LIVING_WORLD_WIT = vol3WitRaw;
 export const VOL4_LIVING_WORLD_WIT = vol4WitRaw;
 export const VOL5_LIVING_WORLD_WIT = vol5WitRaw;
+export const VOL6_LIVING_WORLD_WIT = vol6WitRaw;
 
 export function getRingmasterStageQuip(
   puzzleId: string,
@@ -297,6 +326,12 @@ export function getRingmasterStageQuip(
   }
   if (puzzleId.startsWith('v5-p07-hangman')) {
     const stages = vol5WitRaw.hangmanRigQuips?.stages ?? [];
+    if (stages.length === 0) return null;
+    const clamped = Math.max(0, Math.min(stages.length - 1, wrongGuesses));
+    return stages[clamped] ?? null;
+  }
+  if (puzzleId.startsWith('v6-p07-hangman')) {
+    const stages = vol6WitRaw.hangmanRigQuips?.stages ?? [];
     if (stages.length === 0) return null;
     const clamped = Math.max(0, Math.min(stages.length - 1, wrongGuesses));
     return stages[clamped] ?? null;
@@ -323,6 +358,11 @@ export function getHangmanOutcomeWit(
       ? vol5WitRaw.hangmanRigQuips?.win ?? null
       : vol5WitRaw.hangmanRigQuips?.tumbleNoSpoiler ?? null;
   }
+  if (puzzleId.startsWith('v6-p07-hangman')) {
+    return kind === 'win'
+      ? vol6WitRaw.hangmanRigQuips?.win ?? null
+      : vol6WitRaw.hangmanRigQuips?.tumbleNoSpoiler ?? null;
+  }
   return null;
 }
 
@@ -331,6 +371,7 @@ export function getPianoGagPunchline(targetId: string, fallbackCaption: string):
     VOL1_LIVING_WORLD_WIT.pianoGagPunchlines.byId[targetId] ??
     VOL3_TYPEWRITER_BY_ID[targetId] ??
     VOL5_WW_BY_ID[targetId] ??
+    VOL6_WW_BY_ID[targetId] ??
     fallbackCaption
   );
 }
@@ -343,6 +384,7 @@ export function getObservatorySpotDiffPunchline(
     VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.punchline ??
     VOL4_SPOT_DIFF_BY_ID[targetId]?.punchline ??
     VOL5_SPOT_DIFF_BY_ID[targetId]?.punchline ??
+    VOL6_SPOT_DIFF_BY_ID[targetId]?.punchline ??
     fallbackCaption
   );
 }
@@ -352,6 +394,7 @@ export function getObservatorySpotDiffLabel(targetId: string, fallbackLabel: str
     VOL1_LIVING_WORLD_WIT.observatorySpotDiffPunchlines.byId[targetId]?.shortLabel ??
     VOL4_SPOT_DIFF_BY_ID[targetId]?.shortLabel ??
     VOL5_SPOT_DIFF_BY_ID[targetId]?.shortLabel ??
+    VOL6_SPOT_DIFF_BY_ID[targetId]?.shortLabel ??
     fallbackLabel
   );
 }
@@ -371,6 +414,11 @@ export function getObservatorySpotDiffLine(
   if (puzzleId.startsWith('v5-') && puzzleId.includes('spot-diff')) {
     if (kind === 'halfway') return vol5WitRaw.spotDiffPunchlines?.halfwayToast ?? null;
     if (kind === 'allFound') return vol5WitRaw.spotDiffPunchlines?.completeToast ?? null;
+    return null;
+  }
+  if (puzzleId.startsWith('v6-') && puzzleId.includes('spot-diff')) {
+    if (kind === 'halfway') return vol6WitRaw.spotDiffPunchlines?.halfwayToast ?? null;
+    if (kind === 'allFound') return vol6WitRaw.spotDiffPunchlines?.completeToast ?? null;
     return null;
   }
   return null;
@@ -394,6 +442,8 @@ export function matchConnectionsRedHerringTaunt(
     redHerrings = vol4WitRaw.connectionsWit?.redHerrings ?? null;
   } else if (puzzleId.startsWith('v5-p08-connections')) {
     redHerrings = vol5WitRaw.connectionsWit?.redHerrings ?? null;
+  } else if (puzzleId.startsWith('v6-p08-connections')) {
+    redHerrings = vol6WitRaw.connectionsWit?.redHerrings ?? null;
   }
   if (!redHerrings) return null;
   const normalized = selectedWords.map((w) => w.trim().toUpperCase());
@@ -433,6 +483,12 @@ export function getConnectionsTierCelebration(
     );
     return hit?.line ?? null;
   }
+  if (puzzleId.startsWith('v6-p08-connections')) {
+    const hit = (vol6WitRaw.connectionsWit?.tierCelebrations ?? []).find(
+      (c) => c.tier === difficultyTier,
+    );
+    return hit?.line ?? null;
+  }
   return null;
 }
 
@@ -459,6 +515,11 @@ export function getConnectionsBannerWit(
     if (kind === 'oneAway') return vol5WitRaw.connectionsWit?.oneAway ?? null;
     if (kind === 'alreadyGuessed') return vol5WitRaw.connectionsWit?.alreadyGuessed ?? null;
     if (kind === 'loss') return vol5WitRaw.connectionsWit?.lossNoSpoiler ?? null;
+  }
+  if (puzzleId.startsWith('v6-p08-connections')) {
+    if (kind === 'oneAway') return vol6WitRaw.connectionsWit?.oneAway ?? null;
+    if (kind === 'alreadyGuessed') return vol6WitRaw.connectionsWit?.alreadyGuessed ?? null;
+    if (kind === 'loss') return vol6WitRaw.connectionsWit?.lossNoSpoiler ?? null;
   }
   return null;
 }
@@ -489,6 +550,12 @@ export function getWordleRankReaction(
       | undefined;
     return map?.[String(clamped)] ?? null;
   }
+  if (puzzleId.startsWith('v6-p05-wordle')) {
+    const map = vol6WitRaw.wordleReactions?.byGuessCount as
+      | Record<string, WordleRankReaction>
+      | undefined;
+    return map?.[String(clamped)] ?? null;
+  }
   return null;
 }
 
@@ -497,6 +564,7 @@ export function getWordleLossWit(puzzleId: string): string | null {
   if (puzzleId.startsWith('v3-p05-wordle')) return vol3WitRaw.wordleReactions?.loss ?? null;
   if (puzzleId.startsWith('v4-p05-wordle')) return vol4WitRaw.wordleReactions?.loss ?? null;
   if (puzzleId.startsWith('v5-p05-wordle')) return vol5WitRaw.wordleReactions?.loss ?? null;
+  if (puzzleId.startsWith('v6-p05-wordle')) return vol6WitRaw.wordleReactions?.loss ?? null;
   return null;
 }
 
@@ -506,6 +574,7 @@ export function getMurdleSuspectVoice(suspectId: string, suspectName?: string): 
     VOL3_MURDLE_BY_ID,
     VOL4_MURDLE_BY_ID,
     VOL5_MURDLE_BY_ID,
+    VOL6_MURDLE_BY_ID,
   ];
   const key = suspectId.trim().toLowerCase();
   for (const byId of allMaps) {
@@ -539,6 +608,9 @@ export function getMurdleWrongAccusationWit(puzzleId: string): string | null {
   if (puzzleId.startsWith('v5-p10-murdle')) {
     return vol5WitRaw.murdleSuspectVoices?.wrongAccusationNoSpoiler ?? null;
   }
+  if (puzzleId.startsWith('v6-p10-murdle')) {
+    return vol6WitRaw.murdleSuspectVoices?.wrongAccusationNoSpoiler ?? null;
+  }
   return null;
 }
 
@@ -563,6 +635,10 @@ export function getNonogramMilestoneLine(
   }
   if (puzzleId.startsWith('v5-p04-nonogram')) {
     const map = vol5WitRaw.nonogramMilestones as Record<string, string> | undefined;
+    return map?.[String(milestonePct)] ?? null;
+  }
+  if (puzzleId.startsWith('v6-p04-nonogram')) {
+    const map = vol6WitRaw.nonogramMilestones as Record<string, string> | undefined;
     return map?.[String(milestonePct)] ?? null;
   }
   return null;
@@ -592,6 +668,11 @@ export function getCrosswordSolvedWit(
       ? vol5WitRaw.crosswordAndSearchToasts?.classicComplete ?? null
       : vol5WitRaw.crosswordAndSearchToasts?.miniComplete ?? null;
   }
+  if (puzzleId.startsWith('v6-p01-mini-crossword') || puzzleId.startsWith('v6-p11-classic-crossword')) {
+    return kind === 'classic-crossword'
+      ? vol6WitRaw.crosswordAndSearchToasts?.classicComplete ?? null
+      : vol6WitRaw.crosswordAndSearchToasts?.miniComplete ?? null;
+  }
   return null;
 }
 
@@ -612,6 +693,11 @@ export function getWordSearchWitLine(
     if (kind === 'allFound') return vol5WitRaw.crosswordAndSearchToasts?.wordSearchComplete ?? null;
     return null;
   }
+  if (puzzleId.startsWith('v6-p06-word-search')) {
+    if (kind === 'halfway') return vol6WitRaw.crosswordAndSearchToasts?.wordSearchHalfway ?? null;
+    if (kind === 'allFound') return vol6WitRaw.crosswordAndSearchToasts?.wordSearchComplete ?? null;
+    return null;
+  }
   return null;
 }
 
@@ -630,6 +716,7 @@ export function getRebusWrongNudge(frameId: string): string {
     VOL1_LIVING_WORLD_WIT.rebusHintNudges.byFrameId[frameId] ??
     VOL3_REBUS_BY_ID[frameId] ??
     VOL5_REBUS_BY_ID[frameId] ??
+    VOL6_REBUS_BY_ID[frameId] ??
     VOL1_LIVING_WORLD_WIT.rebusHintNudges.universalFallbackNudge
   );
 }
@@ -681,15 +768,26 @@ export function getVol2SpotDiffLine(
 }
 
 export function getHiddenPictureDiscoveryQuip(objectId: string, fallbackText: string): string {
-  return VOL2_HIDDEN_BY_ID[objectId]?.discoveryQuip ?? fallbackText;
+  return (
+    VOL2_HIDDEN_BY_ID[objectId]?.discoveryQuip ??
+    VOL6_HIDDEN_BY_ID[objectId]?.discoveryQuip ??
+    fallbackText
+  );
 }
 
 export function getHiddenPicturesMilestoneLine(
   puzzleId: string,
   kind: 'halfway' | 'allFound',
 ): string | null {
-  if (!puzzleId.startsWith('v2-p02-hidden-pictures')) return null;
-  return vol2WitRaw.hiddenPicturesWit[kind];
+  if (puzzleId.startsWith('v2-p02-hidden-pictures')) {
+    return vol2WitRaw.hiddenPicturesWit[kind];
+  }
+  if (puzzleId.startsWith('v6-p02b-hidden-pictures')) {
+    return kind === 'halfway'
+      ? vol6WitRaw.hiddenPicturesWit?.halfwayToast ?? null
+      : vol6WitRaw.hiddenPicturesWit?.completeToast ?? null;
+  }
+  return null;
 }
 
 export function getSudokuWitLine(

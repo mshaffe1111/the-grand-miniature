@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "3.0.0",
   "brandIdentity": "THE GRAND MINIATURE",
-  "releasePhase": "sprint7-trophy-cabinet",
+  "releasePhase": "sprint7-44-books-147-medals",
   "editorialContract": {
-    "totalTrophiesInCabinet": 123,
+    "totalTrophiesInCabinet": 147,
     "collectorRankTierCount": 6,
     "maxToastSubtitleChars": 62,
     "maxRankTitleChars": 24,
@@ -62,7 +62,7 @@
     "firstTrophyEver": {
       "stampHeader": "CABINET OPENED",
       "headline": "Your First Medallion Awaits the Velvet Tray",
-      "subtitle": "Walnut doors unlocked—one hundred twenty-two plaques left."
+      "subtitle": "Walnut doors unlocked—one hundred forty-six plaques left."
     },
     "firstGoldTrophy": {
       "stampHeader": "FIRST SOLID GOLD",
@@ -71,17 +71,17 @@
     },
     "all35GenresBronze": {
       "stampHeader": "FULL HOUSE SAMPLE",
-      "headline": "All Thirty-Six Puzzle Crafts Sampled",
-      "subtitle": "Every press, cipher, grid, and studio plate answered with poise."
+      "headline": "All Forty-Four Puzzle Crafts Sampled",
+      "subtitle": "Every press, cipher, grid, and art plate answered with poise."
     },
     "cabinetHalfway60": {
       "stampHeader": "HALF THE CABINET",
       "headline": "Half the Medallion Cabinet Gleaming",
-      "subtitle": "Half the grand collector's archive struck—onward to solid gold."
+      "subtitle": "Half the collector's archive struck—onward to solid gold."
     },
     "cabinetComplete120": {
       "stampHeader": "CABINET COMPLETE",
-      "headline": "All 123 Grand Miniature Medallions Struck",
+      "headline": "All 147 Grand Miniature Medallions Struck",
       "subtitle": "Every discipline and vault mastered—true Grand Archivist."
     }
   },
@@ -91,7 +91,7 @@
     "rising": "Bronze and sterling silver rows catching warm lamp light cleanly.",
     "seasoned": "Gilded plaques now anchor half the collector's walnut cabinet.",
     "master": "Solid gold gleams down nearly every shelf—summit lies in sight.",
-    "complete": "All one hundred twenty-three medallions struck—a spotless legacy."
+    "complete": "All one hundred forty-seven medallions struck—spotless legacy."
   },
   "collectorRanks": [
     {
@@ -119,7 +119,7 @@
       "id": "rank-03-fellow-of-the-press",
       "title": "Fellow of the Press",
       "minTrophies": 30,
-      "maxTrophies": 54,
+      "maxTrophies": 59,
       "accentHex": "#1D4E89",
       "textOnAccentHex": "#F7F3E9",
       "flourish": "Fluent across crosswords, ciphers, and pure pencil-and-brass logic."
@@ -128,8 +128,8 @@
       "rankNumber": 4,
       "id": "rank-04-curator-of-curios",
       "title": "Curator of Curios",
-      "minTrophies": 55,
-      "maxTrophies": 84,
+      "minTrophies": 60,
+      "maxTrophies": 94,
       "accentHex": "#4A5662",
       "textOnAccentHex": "#F7F3E9",
       "flourish": "Silver and gold medallions glinting proudly down half the cabinet."
@@ -138,8 +138,8 @@
       "rankNumber": 5,
       "id": "rank-05-sovereign-virtuoso",
       "title": "Sovereign Virtuoso",
-      "minTrophies": 85,
-      "maxTrophies": 114,
+      "minTrophies": 95,
+      "maxTrophies": 134,
       "accentHex": "#653C78",
       "textOnAccentHex": "#F7F3E9",
       "flourish": "Few spicy grids or hidden plates in the house can outwit your pen."
@@ -148,8 +148,8 @@
       "rankNumber": 6,
       "id": "rank-06-grand-archivist",
       "title": "Grand Archivist",
-      "minTrophies": 115,
-      "maxTrophies": 123,
+      "minTrophies": 135,
+      "maxTrophies": 147,
       "accentHex": "#75520A",
       "textOnAccentHex": "#F7F3E9",
       "flourish": "Every miniature world mastered—your name gleams at the cabinet's crest."

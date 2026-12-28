@@ -40,7 +40,15 @@ export type PuzzleKind =
   | 'starlight-battle'
   | 'clockwork-tectonic'
   | 'brass-hitori'
-  | 'brass-nurikabe';
+  | 'brass-nurikabe'
+  | 'leap-spell'
+  | 'ortho-twins'
+  | 'bit-cascade'
+  | 'brass-tension'
+  | 'stride-sort'
+  | 'self-count'
+  | 'twin-press'
+  | 'sum-twin';
 
 export type ViewportMode = 'portrait-tight' | 'portrait' | 'landscape' | 'desktop';
 
@@ -102,11 +110,37 @@ export interface PuzzleSolvedPayload {
   elapsedMs: number;
   hintsUsed: number;
   summaryLine: string;
+  /** Optional solved sub-board ID for multi-board books & Trophy Cabinet credit */
+  boardId?: string;
+  /** Optional board difficulty bucket ('easy' | 'medium' | 'spicy') */
+  difficulty?: string;
+  /** Optional Par Gold Seal flag for Par-tracked books (Stride-Sort, Ortho-Twins) */
+  parMet?: boolean;
+  /** Optional spoiler-free share string for 1-tap CompletionRibbon Share Result */
+  shareText?: string;
   /** Optional in-place follow-up (e.g., Dot-to-Dot -> Coloring on same page) */
   followUpAction?: {
     id: 'handoff-coloring';
     label: string;
   };
+}
+
+export type PuzzleCompletionSummary = PuzzleSolvedPayload;
+
+export interface OriginalBookStubData {
+  id: string;
+  kind:
+    | 'leap-spell'
+    | 'ortho-twins'
+    | 'bit-cascade'
+    | 'brass-tension'
+    | 'stride-sort'
+    | 'self-count'
+    | 'twin-press'
+    | 'sum-twin';
+  title: string;
+  subtitle: string;
+  packSize?: number;
 }
 
 export interface SavedPuzzleEnvelope<TState = unknown> {

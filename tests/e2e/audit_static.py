@@ -168,7 +168,7 @@ def check_no_native_inputs(findings: list[Finding]) -> None:
     User & External QA Pass 51 request. Every `<input>`, `<textarea>`, and
     `contentEditable` inside active puzzle play (`src/puzzles/**`) remains strictly banned.
     """
-    targets = [SRC_DIR / "puzzles", SRC_DIR / "shell", SRC_DIR / "components"]
+    targets = [SRC_DIR / "puzzles", SRC_DIR / "prototypes", SRC_DIR / "shell", SRC_DIR / "components"]
     pat_textarea = re.compile(r"<\s*textarea\b", re.IGNORECASE)
     pat_editable = re.compile(r"\bcontentEditable\b", re.IGNORECASE)
     pat_input_open = re.compile(r"<\s*input\b", re.IGNORECASE)
@@ -176,7 +176,7 @@ def check_no_native_inputs(findings: list[Finding]) -> None:
     safe_gallery_search = re.compile(r"""data-gallery-search\s*=\s*['"]true['"]""", re.IGNORECASE)
 
     for folder in targets:
-        in_puzzles = folder.name == "puzzles"
+        in_puzzles = folder.name in {"puzzles", "prototypes"}
         for fpath in iter_files(folder, {".ts", ".tsx", ".jsx"}):
             raw = fpath.read_text(encoding="utf-8", errors="replace")
             code = strip_c_style_comments(raw)

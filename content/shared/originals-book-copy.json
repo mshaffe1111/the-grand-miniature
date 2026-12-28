@@ -1,0 +1,832 @@
+{
+  "schemaVersion": "1.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint7-flagship-originals",
+  "spotlightShelf": {
+    "id": "only-here-originals",
+    "shelfTitle": "★ Only Here — Original Puzzles",
+    "shelfTitlePlain": "Only Here — Original Puzzles",
+    "subtitle": "Brand-new tactile puzzles invented exclusively for The Grand Miniature.",
+    "filterPillLabel": "Originals",
+    "badgeLabel": "ONLY HERE"
+  },
+  "championshipOrder": [
+    "leap-spell",
+    "ortho-twins",
+    "bit-cascade",
+    "brass-tension",
+    "stride-sort",
+    "self-count",
+    "twin-press",
+    "sum-twin"
+  ],
+  "designContract": {
+    "featuredOriginalsCount": 8,
+    "boardsPerFlagshipBook": 64,
+    "zeroPrototypeLabWording": true,
+    "zeroSpoilers": true,
+    "zeroDevSpeak": true,
+    "zeroBonusWord": true,
+    "zeroVaultSubstrings": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "originals": [
+    {
+      "id": "leap-spell",
+      "championshipRank": 1,
+      "title": "Leap-Spell",
+      "shortName": "Leap-Spell",
+      "pluralName": "Leap-Spell Boards",
+      "bookTitle": "The Leap-Spell Book",
+      "category": "word",
+      "disciplineLabel": "Peg-Jump Word Craft",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Jump letter pegs to spell one hidden word.",
+      "oneLinePitch": "Jump letter pegs to spell one hidden word.",
+      "coverTagline": "Jump letter pegs to leave one winning word.",
+      "bookHeaderBlurb": "Leap letter pegs over one another to spell a hidden everyday English word.",
+      "tenSecondRule": "Jump any letter peg straight over a neighboring peg into an empty hole two squares away. Each jumped peg stamps its letter into the Brass Word Rail, and the final standing peg fills the last slot to spell a real English word.",
+      "howToPlaySteps": [
+        "Tap a letter peg to highlight open landing holes two squares straight away.",
+        "Tap a lit hole to leap over the middle peg—its letter stamps into the Brass Word Rail.",
+        "Clear down to one standing peg; it snaps in last to complete an everyday English word."
+      ],
+      "controlsHint": "Tap a peg, then tap a glowing landing hole; use Undo to unwind any jump.",
+      "proTip": "Work backward from the ending letter—the last standing peg fills the final slot!",
+      "masterTip": "Work backward from which corner peg can finish last—it always fills the final word slot!",
+      "mistakeNudge": "Stranded pegs or a scrambled word? Step back a leap and try a different first jump.",
+      "solveQuip": "Clean leaps from first jump to final peg—every letter stamped into a crisp English word!",
+      "searchKeywords": [
+        "leap-spell",
+        "peg",
+        "solitaire",
+        "word",
+        "letters",
+        "original"
+      ]
+    },
+    {
+      "id": "ortho-twins",
+      "championshipRank": 2,
+      "title": "Ortho-Twins",
+      "shortName": "Ortho-Twins",
+      "pluralName": "Ortho-Twins Courtyards",
+      "bookTitle": "The Ortho-Twins Book",
+      "category": "logic",
+      "disciplineLabel": "Coupled Brass Walkers",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Steer two walkers always stepping 90° apart.",
+      "oneLinePitch": "Steer two walkers always stepping 90° apart.",
+      "coverTagline": "Two walkers locked 90° apart. One shared landing.",
+      "bookHeaderBlurb": "Guide two coupled walkers stepping 90° apart onto their matching pedestals at the exact same turn.",
+      "tenSecondRule": "Step Gold in any direction (↑ → ↓ ←) and Silver automatically steps 90° clockwise (→ ↓ ← ↑). Use courtyard walls to hold one walker while the other slips free, landing both on their pedestals at once.",
+      "howToPlaySteps": [
+        "Tap an arrow (or swipe) to step Gold—Silver automatically steps 90° clockwise.",
+        "Use walls to block one walker in place while its twin slips freely across the yard.",
+        "Land Gold and Silver on their matching pedestals together on the very same move!"
+      ],
+      "controlsHint": "Tap the on-screen compass pad or swipe anywhere on the courtyard grid.",
+      "proTip": "Stuck out of sync? Park one walker against a corner wall to realign its twin.",
+      "masterTip": "Pin one walker against a corner wall to shift their relative offset without wasting steps!",
+      "mistakeNudge": "Blocked! Both walkers bumped walls or each other — try another heading.",
+      "solveQuip": "Flawless synchronized arrival—both brass walkers claimed their pedestals on cue!",
+      "searchKeywords": [
+        "ortho-twins",
+        "walkers",
+        "coupled",
+        "courtyard",
+        "maze",
+        "original"
+      ],
+      "rulesDiagramCaption": "Compass lock: whenever Gold steps ↑, Silver always steps → (90° clockwise).",
+      "alerts": {
+        "bothBlocked": "Blocked! Both walkers bumped walls or each other — try another heading."
+      },
+      "parCelebration": {
+        "parHit": "Twin landing in Par! Gold Seal!",
+        "overPar": "Both pedestals claimed! Beat Par on a fresh run?"
+      }
+    },
+    {
+      "id": "bit-cascade",
+      "championshipRank": 3,
+      "title": "Bit-Cascade",
+      "shortName": "Bit-Cascade",
+      "pluralName": "Bit-Cascade Matrices",
+      "bookTitle": "The Bit-Cascade Book",
+      "category": "logic",
+      "disciplineLabel": "Binary Relay Matrix",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Plant seed 1s to light every Gold Target.",
+      "oneLinePitch": "Plant seed 1s to light every Gold Target.",
+      "coverTagline": "Drop two seeds. Spark a chain across the matrix.",
+      "bookHeaderBlurb": "Drop two or three seed 1s onto open relays and trigger a chain wave to light every Gold Target.",
+      "tenSecondRule": "Plant 2 or 3 seed 1s onto open 0 relays. Any 0 touching two or more 1s (up, down, left, or right) automatically flips to 1—light every Gold Target (◎) without flipping any Red Guard (×).",
+      "howToPlaySteps": [
+        "Tap open 0 relays to plant your allotted 2 or 3 seed 1s on the matrix.",
+        "Any 0 touching two or more neighbor 1s (up, down, left, right) flips to 1 in a wave.",
+        "Light every Gold Target (◎) while keeping every Red Guard (×) safely untouched at 0."
+      ],
+      "controlsHint": "Tap open 0 relays to drop or lift seeds; watch the live wave ripple out.",
+      "proTip": "Shield every Red Guard (×) by letting at most one of its four neighbors flip to 1.",
+      "masterTip": "Shield every Red Guard (×) by keeping at most one of its four neighbors lit at 1!",
+      "mistakeNudge": "Overload! A Red 0-Guard flipped to 1 — undo or try another seed.",
+      "solveQuip": "Clean relay cascade—every Gold Target lit and every Red Guard safe!",
+      "searchKeywords": [
+        "bit-cascade",
+        "binary",
+        "chain",
+        "wave",
+        "matrix",
+        "original"
+      ],
+      "rulesDiagramCaption": "Two neighbor 1s flip a middle 0 to 1—lighting Gold (◎) while keeping Red (×) dark.",
+      "alerts": {
+        "guardOverload": "Overload! A Red 0-Guard flipped to 1 — undo or try another seed.",
+        "waveShort": "Wave stopped short — some Gold Targets stayed dark. Try a new seed!"
+      }
+    },
+    {
+      "id": "brass-tension",
+      "championshipRank": 4,
+      "title": "Brass Tension",
+      "shortName": "Brass Tension",
+      "pluralName": "Brass Tension Boards",
+      "bookTitle": "The Brass Tension Book",
+      "category": "logic",
+      "disciplineLabel": "Signed Chrono-Pins",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Tap numbered pins in exact gauge order.",
+      "oneLinePitch": "Tap numbered pins in exact gauge order.",
+      "coverTagline": "Read shifting gauges. Press every pin in sequence.",
+      "bookHeaderBlurb": "Read shifting row and column gauges to press every circular and octagonal pin in sequence.",
+      "tenSecondRule": "Every row and column gauge starts at 0. Tap Gold +1 circles and Copper -1 octagons in exact order—a pin only unlocks when its row gauge plus column gauge equals its printed number.",
+      "howToPlaySteps": [
+        "All row and column gauges start at 0; a pin unlocks when Row + Column equals its number.",
+        "Tap Gold +1 circles to raise both gauges by 1, or Copper -1 octagons to lower both by 1.",
+        "Clear every pin on the plate in sequence without stranding any pin out of reach."
+      ],
+      "controlsHint": "Tap any glowing unlocked pin; tap Undo anytime to step back one press.",
+      "proTip": "Think one tap ahead—pressing a pin changes gauges across its whole row and column.",
+      "masterTip": "Look one tap ahead—each pin changes gauges along its entire row and column at once!",
+      "mistakeNudge": "That sequence leaves a pin stranded—step back and try a different opening tap.",
+      "solveQuip": "Every pin seated in flawless order—not a single gauge left out of balance!",
+      "searchKeywords": [
+        "brass-tension",
+        "pins",
+        "gauges",
+        "sequence",
+        "order",
+        "original"
+      ]
+    },
+    {
+      "id": "stride-sort",
+      "championshipRank": 5,
+      "title": "Stride-Sort",
+      "shortName": "Stride-Sort",
+      "pluralName": "Stride-Sort Trays",
+      "bookTitle": "The Stride-Sort Book",
+      "category": "logic",
+      "disciplineLabel": "Exact-Distance Swapping",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Leap any tile exactly its number of spaces.",
+      "oneLinePitch": "Leap any tile exactly its number of spaces.",
+      "coverTagline": "Vault each tile by its exact printed number.",
+      "bookHeaderBlurb": "Leap numbered tiles by their exact printed distance to sort the brass tray in order.",
+      "tenSecondRule": "Tap any numbered tile K to leap-swap it with the tile sitting exactly K spaces left or right. Sort the entire tray in ascending order from 1 upward—and match Par for a Gold Seal.",
+      "howToPlaySteps": [
+        "Tap any numbered tile K to light up landing spots sitting exactly K spaces away.",
+        "Tap any tile K — if only one partner lies K spaces away, it leaps at once; otherwise tap a glowing gold partner to swap.",
+        "Sort every tile from 1 upward in ascending order—match Par to claim a Gold Seal!"
+      ],
+      "controlsHint": "Tap any numbered tile to leap-swap; tap Undo anytime to test new lines.",
+      "proTip": "Big numbers can only leap from the tray's outer ends—anchor large tiles early!",
+      "masterTip": "Large numbers can only leap from the tray's outer ends—seat your biggest tiles early!",
+      "mistakeNudge": "No tile lies exactly K spaces away — tap a different number to leap!",
+      "solveQuip": "Acrobatic precision—every numbered tile vaulted straight into sorted order!",
+      "searchKeywords": [
+        "stride-sort",
+        "swap",
+        "sort",
+        "leap",
+        "numbers",
+        "original"
+      ],
+      "rulesDiagramCaption": "Tile [3] vaults over two neighbors to swap cleanly with the tile 3 spaces away.",
+      "alerts": {
+        "noValidLeap": "No tile lies exactly K spaces away — tap a different number to leap!"
+      },
+      "parCelebration": {
+        "parHit": "Sorted in Par! Gold Seal!",
+        "overPar": "Sorted! Beat Par on a fresh run?"
+      }
+    },
+    {
+      "id": "self-count",
+      "championshipRank": 6,
+      "title": "Self-Count",
+      "shortName": "Self-Count",
+      "pluralName": "Self-Count Grids",
+      "bookTitle": "The Self-Count Book",
+      "category": "logic",
+      "disciplineLabel": "2D Census Grid",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Fill digits counting themselves in rows and columns.",
+      "oneLinePitch": "Fill digits counting themselves in rows and columns.",
+      "coverTagline": "No walls, no clues—just digits counting themselves.",
+      "bookHeaderBlurb": "Fill a clean wall-free grid where every single digit truthfully counts its own kind.",
+      "tenSecondRule": "Fill every empty square with a digit from 1 to the grid size (1–4 on 4×4, 1–5 on 5×5). Each cell's number must equal the exact total count of that same digit in its row and column combined—counting itself once.",
+      "howToPlaySteps": [
+        "Tap a square and enter 1 to the grid size (1–4 on 4×4, 1–5 on 5×5) via the number pad.",
+        "Count every matching digit in that cell's row and column combined—counting itself once.",
+        "Keep refining until every square in the wall-free grid tells the exact census truth."
+      ],
+      "controlsHint": "Tap any open square, then pick a digit from the bottom thumb number pad.",
+      "proTip": "A 1 must stand completely alone in its row and column—lock 1s first to narrow neighbors.",
+      "masterTip": "A 1 must stand alone in its row and column—lock 1s early to narrow every crossing cell!",
+      "mistakeNudge": "At least one digit disagrees with its row-and-column count—check your largest numbers first.",
+      "solveQuip": "Every square tells the exact census truth—spotless two-dimensional harmony!",
+      "searchKeywords": [
+        "self-count",
+        "census",
+        "numbers",
+        "digits",
+        "grid",
+        "original"
+      ]
+    },
+    {
+      "id": "twin-press",
+      "championshipRank": 7,
+      "title": "Twin-Press",
+      "shortName": "Twin-Press",
+      "pluralName": "Twin-Press Boards",
+      "bookTitle": "The Twin-Press Book",
+      "category": "logic",
+      "disciplineLabel": "Spatial Printmaking Logic",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Carve a stamp that prints twice rotated.",
+      "oneLinePitch": "Carve a stamp that prints twice rotated.",
+      "coverTagline": "One carved block. Two rotated ink impressions.",
+      "bookHeaderBlurb": "Carve one miniature stamp block and watch two rotated impressions build a target proof.",
+      "tenSecondRule": "Tap squares on your blank stamp block to carve raised teeth. Each press strikes the paper twice—once upright and once turned a quarter-turn clockwise (or counter-clockwise on Spicy)—so double hits print dark ink, single hits print light ink, and misses stay blank.",
+      "howToPlaySteps": [
+        "Tap squares on the blank stamp block to carve or clear raised brass teeth.",
+        "Your stamp hits twice: upright and turned 90° clockwise (or counter-clockwise on Spicy).",
+        "Match every blank (0), light-ink (1), and dark double-struck (2) square on the target."
+      ],
+      "controlsHint": "Tap block squares to toggle teeth; watch the live proof sheet update.",
+      "proTip": "Lock dark squares first—both twin spots need teeth—then clear every blank pair.",
+      "masterTip": "Check dark squares and blank pockets first—dark locks both twin teeth, blank clears both!",
+      "mistakeNudge": "A few squares are still too light or too dark—toggle a tooth and watch its twin shift.",
+      "solveQuip": "Crisp double-struck proof—the master printmaker tips his cap to your carving!",
+      "searchKeywords": [
+        "twin-press",
+        "stamp",
+        "printmaking",
+        "rotation",
+        "spatial",
+        "original"
+      ]
+    },
+    {
+      "id": "sum-twin",
+      "championshipRank": 8,
+      "title": "Sum-Twin",
+      "shortName": "Sum-Twin",
+      "pluralName": "Sum-Twin Boards",
+      "bookTitle": "The Sum-Twin Book",
+      "category": "word",
+      "disciplineLabel": "Alphabet-Sum Words",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Spell two stacked words matching every column sum.",
+      "oneLinePitch": "Spell two stacked words matching every column sum.",
+      "coverTagline": "A=1 to Z=26—balance two real words at once.",
+      "bookHeaderBlurb": "Use A=1 through Z=26 column sums to discover two stacked everyday words at the exact same time.",
+      "tenSecondRule": "Each column locks two letters to one brass sum (A=1 through Z=26). Type the top word—each bottom letter calculates itself automatically (Sum − Top), and you win when both rows spell real English words.",
+      "howToPlaySteps": [
+        "Tap a top slot and choose an active letter (impossible keys dim out automatically).",
+        "Each bottom letter computes itself (Sum − Top) so both rows match every column sum.",
+        "Any two distinct real everyday words matching every column sum win—no obscure abbreviations!"
+      ],
+      "controlsHint": "Tap any top tile and type on the custom brass keyboard—no OS popups.",
+      "proTip": "Check extreme sums first—small totals force A–E letters, big totals force late ones.",
+      "masterTip": "Crack extreme sums first—tiny totals force A–E letters while big totals force late ones!",
+      "mistakeNudge": "Both rows must spell real everyday words (and not the same word twice!).",
+      "solveQuip": "Twin words balanced to the exact letter—every brass column adds up clean!",
+      "searchKeywords": [
+        "sum-twin",
+        "alphabet",
+        "column sums",
+        "twin words",
+        "word",
+        "original"
+      ],
+      "rulesDiagramCaption": "Each column locks A=1..Z=26—for example, S(19) + C(3) = 22 automatically.",
+      "alerts": {
+        "invalidOrDuplicate": "Both rows must spell real everyday words (and not the same word twice!)."
+      }
+    }
+  ],
+  "byId": {
+    "leap-spell": {
+      "id": "leap-spell",
+      "championshipRank": 1,
+      "title": "Leap-Spell",
+      "shortName": "Leap-Spell",
+      "pluralName": "Leap-Spell Boards",
+      "bookTitle": "The Leap-Spell Book",
+      "category": "word",
+      "disciplineLabel": "Peg-Jump Word Craft",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Jump letter pegs to spell one hidden word.",
+      "oneLinePitch": "Jump letter pegs to spell one hidden word.",
+      "coverTagline": "Jump letter pegs to leave one winning word.",
+      "bookHeaderBlurb": "Leap letter pegs over one another to spell a hidden everyday English word.",
+      "tenSecondRule": "Jump any letter peg straight over a neighboring peg into an empty hole two squares away. Each jumped peg stamps its letter into the Brass Word Rail, and the final standing peg fills the last slot to spell a real English word.",
+      "howToPlaySteps": [
+        "Tap a letter peg to highlight open landing holes two squares straight away.",
+        "Tap a lit hole to leap over the middle peg—its letter stamps into the Brass Word Rail.",
+        "Clear down to one standing peg; it snaps in last to complete an everyday English word."
+      ],
+      "controlsHint": "Tap a peg, then tap a glowing landing hole; use Undo to unwind any jump.",
+      "proTip": "Work backward from the ending letter—the last standing peg fills the final slot!",
+      "masterTip": "Work backward from which corner peg can finish last—it always fills the final word slot!",
+      "mistakeNudge": "Stranded pegs or a scrambled word? Step back a leap and try a different first jump.",
+      "solveQuip": "Clean leaps from first jump to final peg—every letter stamped into a crisp English word!",
+      "searchKeywords": [
+        "leap-spell",
+        "peg",
+        "solitaire",
+        "word",
+        "letters",
+        "original"
+      ]
+    },
+    "ortho-twins": {
+      "id": "ortho-twins",
+      "championshipRank": 2,
+      "title": "Ortho-Twins",
+      "shortName": "Ortho-Twins",
+      "pluralName": "Ortho-Twins Courtyards",
+      "bookTitle": "The Ortho-Twins Book",
+      "category": "logic",
+      "disciplineLabel": "Coupled Brass Walkers",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Steer two walkers always stepping 90° apart.",
+      "oneLinePitch": "Steer two walkers always stepping 90° apart.",
+      "coverTagline": "Two walkers locked 90° apart. One shared landing.",
+      "bookHeaderBlurb": "Guide two coupled walkers stepping 90° apart onto their matching pedestals at the exact same turn.",
+      "tenSecondRule": "Step Gold in any direction (↑ → ↓ ←) and Silver automatically steps 90° clockwise (→ ↓ ← ↑). Use courtyard walls to hold one walker while the other slips free, landing both on their pedestals at once.",
+      "howToPlaySteps": [
+        "Tap an arrow (or swipe) to step Gold—Silver automatically steps 90° clockwise.",
+        "Use walls to block one walker in place while its twin slips freely across the yard.",
+        "Land Gold and Silver on their matching pedestals together on the very same move!"
+      ],
+      "controlsHint": "Tap the on-screen compass pad or swipe anywhere on the courtyard grid.",
+      "proTip": "Stuck out of sync? Park one walker against a corner wall to realign its twin.",
+      "masterTip": "Pin one walker against a corner wall to shift their relative offset without wasting steps!",
+      "mistakeNudge": "Blocked! Both walkers bumped walls or each other — try another heading.",
+      "solveQuip": "Flawless synchronized arrival—both brass walkers claimed their pedestals on cue!",
+      "searchKeywords": [
+        "ortho-twins",
+        "walkers",
+        "coupled",
+        "courtyard",
+        "maze",
+        "original"
+      ],
+      "rulesDiagramCaption": "Compass lock: whenever Gold steps ↑, Silver always steps → (90° clockwise).",
+      "alerts": {
+        "bothBlocked": "Blocked! Both walkers bumped walls or each other — try another heading."
+      },
+      "parCelebration": {
+        "parHit": "Twin landing in Par! Gold Seal!",
+        "overPar": "Both pedestals claimed! Beat Par on a fresh run?"
+      }
+    },
+    "bit-cascade": {
+      "id": "bit-cascade",
+      "championshipRank": 3,
+      "title": "Bit-Cascade",
+      "shortName": "Bit-Cascade",
+      "pluralName": "Bit-Cascade Matrices",
+      "bookTitle": "The Bit-Cascade Book",
+      "category": "logic",
+      "disciplineLabel": "Binary Relay Matrix",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Plant seed 1s to light every Gold Target.",
+      "oneLinePitch": "Plant seed 1s to light every Gold Target.",
+      "coverTagline": "Drop two seeds. Spark a chain across the matrix.",
+      "bookHeaderBlurb": "Drop two or three seed 1s onto open relays and trigger a chain wave to light every Gold Target.",
+      "tenSecondRule": "Plant 2 or 3 seed 1s onto open 0 relays. Any 0 touching two or more 1s (up, down, left, or right) automatically flips to 1—light every Gold Target (◎) without flipping any Red Guard (×).",
+      "howToPlaySteps": [
+        "Tap open 0 relays to plant your allotted 2 or 3 seed 1s on the matrix.",
+        "Any 0 touching two or more neighbor 1s (up, down, left, right) flips to 1 in a wave.",
+        "Light every Gold Target (◎) while keeping every Red Guard (×) safely untouched at 0."
+      ],
+      "controlsHint": "Tap open 0 relays to drop or lift seeds; watch the live wave ripple out.",
+      "proTip": "Shield every Red Guard (×) by letting at most one of its four neighbors flip to 1.",
+      "masterTip": "Shield every Red Guard (×) by keeping at most one of its four neighbors lit at 1!",
+      "mistakeNudge": "Overload! A Red 0-Guard flipped to 1 — undo or try another seed.",
+      "solveQuip": "Clean relay cascade—every Gold Target lit and every Red Guard safe!",
+      "searchKeywords": [
+        "bit-cascade",
+        "binary",
+        "chain",
+        "wave",
+        "matrix",
+        "original"
+      ],
+      "rulesDiagramCaption": "Two neighbor 1s flip a middle 0 to 1—lighting Gold (◎) while keeping Red (×) dark.",
+      "alerts": {
+        "guardOverload": "Overload! A Red 0-Guard flipped to 1 — undo or try another seed.",
+        "waveShort": "Wave stopped short — some Gold Targets stayed dark. Try a new seed!"
+      }
+    },
+    "brass-tension": {
+      "id": "brass-tension",
+      "championshipRank": 4,
+      "title": "Brass Tension",
+      "shortName": "Brass Tension",
+      "pluralName": "Brass Tension Boards",
+      "bookTitle": "The Brass Tension Book",
+      "category": "logic",
+      "disciplineLabel": "Signed Chrono-Pins",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Tap numbered pins in exact gauge order.",
+      "oneLinePitch": "Tap numbered pins in exact gauge order.",
+      "coverTagline": "Read shifting gauges. Press every pin in sequence.",
+      "bookHeaderBlurb": "Read shifting row and column gauges to press every circular and octagonal pin in sequence.",
+      "tenSecondRule": "Every row and column gauge starts at 0. Tap Gold +1 circles and Copper -1 octagons in exact order—a pin only unlocks when its row gauge plus column gauge equals its printed number.",
+      "howToPlaySteps": [
+        "All row and column gauges start at 0; a pin unlocks when Row + Column equals its number.",
+        "Tap Gold +1 circles to raise both gauges by 1, or Copper -1 octagons to lower both by 1.",
+        "Clear every pin on the plate in sequence without stranding any pin out of reach."
+      ],
+      "controlsHint": "Tap any glowing unlocked pin; tap Undo anytime to step back one press.",
+      "proTip": "Think one tap ahead—pressing a pin changes gauges across its whole row and column.",
+      "masterTip": "Look one tap ahead—each pin changes gauges along its entire row and column at once!",
+      "mistakeNudge": "That sequence leaves a pin stranded—step back and try a different opening tap.",
+      "solveQuip": "Every pin seated in flawless order—not a single gauge left out of balance!",
+      "searchKeywords": [
+        "brass-tension",
+        "pins",
+        "gauges",
+        "sequence",
+        "order",
+        "original"
+      ]
+    },
+    "stride-sort": {
+      "id": "stride-sort",
+      "championshipRank": 5,
+      "title": "Stride-Sort",
+      "shortName": "Stride-Sort",
+      "pluralName": "Stride-Sort Trays",
+      "bookTitle": "The Stride-Sort Book",
+      "category": "logic",
+      "disciplineLabel": "Exact-Distance Swapping",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Leap any tile exactly its number of spaces.",
+      "oneLinePitch": "Leap any tile exactly its number of spaces.",
+      "coverTagline": "Vault each tile by its exact printed number.",
+      "bookHeaderBlurb": "Leap numbered tiles by their exact printed distance to sort the brass tray in order.",
+      "tenSecondRule": "Tap any numbered tile K to leap-swap it with the tile sitting exactly K spaces left or right. Sort the entire tray in ascending order from 1 upward—and match Par for a Gold Seal.",
+      "howToPlaySteps": [
+        "Tap any numbered tile K to light up landing spots sitting exactly K spaces away.",
+        "Tap any tile K — if only one partner lies K spaces away, it leaps at once; otherwise tap a glowing gold partner to swap.",
+        "Sort every tile from 1 upward in ascending order—match Par to claim a Gold Seal!"
+      ],
+      "controlsHint": "Tap any numbered tile to leap-swap; tap Undo anytime to test new lines.",
+      "proTip": "Big numbers can only leap from the tray's outer ends—anchor large tiles early!",
+      "masterTip": "Large numbers can only leap from the tray's outer ends—seat your biggest tiles early!",
+      "mistakeNudge": "No tile lies exactly K spaces away — tap a different number to leap!",
+      "solveQuip": "Acrobatic precision—every numbered tile vaulted straight into sorted order!",
+      "searchKeywords": [
+        "stride-sort",
+        "swap",
+        "sort",
+        "leap",
+        "numbers",
+        "original"
+      ],
+      "rulesDiagramCaption": "Tile [3] vaults over two neighbors to swap cleanly with the tile 3 spaces away.",
+      "alerts": {
+        "noValidLeap": "No tile lies exactly K spaces away — tap a different number to leap!"
+      },
+      "parCelebration": {
+        "parHit": "Sorted in Par! Gold Seal!",
+        "overPar": "Sorted! Beat Par on a fresh run?"
+      }
+    },
+    "self-count": {
+      "id": "self-count",
+      "championshipRank": 6,
+      "title": "Self-Count",
+      "shortName": "Self-Count",
+      "pluralName": "Self-Count Grids",
+      "bookTitle": "The Self-Count Book",
+      "category": "logic",
+      "disciplineLabel": "2D Census Grid",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Fill digits counting themselves in rows and columns.",
+      "oneLinePitch": "Fill digits counting themselves in rows and columns.",
+      "coverTagline": "No walls, no clues—just digits counting themselves.",
+      "bookHeaderBlurb": "Fill a clean wall-free grid where every single digit truthfully counts its own kind.",
+      "tenSecondRule": "Fill every empty square with a digit from 1 to the grid size (1–4 on 4×4, 1–5 on 5×5). Each cell's number must equal the exact total count of that same digit in its row and column combined—counting itself once.",
+      "howToPlaySteps": [
+        "Tap a square and enter 1 to the grid size (1–4 on 4×4, 1–5 on 5×5) via the number pad.",
+        "Count every matching digit in that cell's row and column combined—counting itself once.",
+        "Keep refining until every square in the wall-free grid tells the exact census truth."
+      ],
+      "controlsHint": "Tap any open square, then pick a digit from the bottom thumb number pad.",
+      "proTip": "A 1 must stand completely alone in its row and column—lock 1s first to narrow neighbors.",
+      "masterTip": "A 1 must stand alone in its row and column—lock 1s early to narrow every crossing cell!",
+      "mistakeNudge": "At least one digit disagrees with its row-and-column count—check your largest numbers first.",
+      "solveQuip": "Every square tells the exact census truth—spotless two-dimensional harmony!",
+      "searchKeywords": [
+        "self-count",
+        "census",
+        "numbers",
+        "digits",
+        "grid",
+        "original"
+      ]
+    },
+    "twin-press": {
+      "id": "twin-press",
+      "championshipRank": 7,
+      "title": "Twin-Press",
+      "shortName": "Twin-Press",
+      "pluralName": "Twin-Press Boards",
+      "bookTitle": "The Twin-Press Book",
+      "category": "logic",
+      "disciplineLabel": "Spatial Printmaking Logic",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Carve a stamp that prints twice rotated.",
+      "oneLinePitch": "Carve a stamp that prints twice rotated.",
+      "coverTagline": "One carved block. Two rotated ink impressions.",
+      "bookHeaderBlurb": "Carve one miniature stamp block and watch two rotated impressions build a target proof.",
+      "tenSecondRule": "Tap squares on your blank stamp block to carve raised teeth. Each press strikes the paper twice—once upright and once turned a quarter-turn clockwise (or counter-clockwise on Spicy)—so double hits print dark ink, single hits print light ink, and misses stay blank.",
+      "howToPlaySteps": [
+        "Tap squares on the blank stamp block to carve or clear raised brass teeth.",
+        "Your stamp hits twice: upright and turned 90° clockwise (or counter-clockwise on Spicy).",
+        "Match every blank (0), light-ink (1), and dark double-struck (2) square on the target."
+      ],
+      "controlsHint": "Tap block squares to toggle teeth; watch the live proof sheet update.",
+      "proTip": "Lock dark squares first—both twin spots need teeth—then clear every blank pair.",
+      "masterTip": "Check dark squares and blank pockets first—dark locks both twin teeth, blank clears both!",
+      "mistakeNudge": "A few squares are still too light or too dark—toggle a tooth and watch its twin shift.",
+      "solveQuip": "Crisp double-struck proof—the master printmaker tips his cap to your carving!",
+      "searchKeywords": [
+        "twin-press",
+        "stamp",
+        "printmaking",
+        "rotation",
+        "spatial",
+        "original"
+      ]
+    },
+    "sum-twin": {
+      "id": "sum-twin",
+      "championshipRank": 8,
+      "title": "Sum-Twin",
+      "shortName": "Sum-Twin",
+      "pluralName": "Sum-Twin Boards",
+      "bookTitle": "The Sum-Twin Book",
+      "category": "word",
+      "disciplineLabel": "Alphabet-Sum Words",
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "tagline": "Spell two stacked words matching every column sum.",
+      "oneLinePitch": "Spell two stacked words matching every column sum.",
+      "coverTagline": "A=1 to Z=26—balance two real words at once.",
+      "bookHeaderBlurb": "Use A=1 through Z=26 column sums to discover two stacked everyday words at the exact same time.",
+      "tenSecondRule": "Each column locks two letters to one brass sum (A=1 through Z=26). Type the top word—each bottom letter calculates itself automatically (Sum − Top), and you win when both rows spell real English words.",
+      "howToPlaySteps": [
+        "Tap a top slot and choose an active letter (impossible keys dim out automatically).",
+        "Each bottom letter computes itself (Sum − Top) so both rows match every column sum.",
+        "Any two distinct real everyday words matching every column sum win—no obscure abbreviations!"
+      ],
+      "controlsHint": "Tap any top tile and type on the custom brass keyboard—no OS popups.",
+      "proTip": "Check extreme sums first—small totals force A–E letters, big totals force late ones.",
+      "masterTip": "Crack extreme sums first—tiny totals force A–E letters while big totals force late ones!",
+      "mistakeNudge": "Both rows must spell real everyday words (and not the same word twice!).",
+      "solveQuip": "Twin words balanced to the exact letter—every brass column adds up clean!",
+      "searchKeywords": [
+        "sum-twin",
+        "alphabet",
+        "column sums",
+        "twin words",
+        "word",
+        "original"
+      ],
+      "rulesDiagramCaption": "Each column locks A=1..Z=26—for example, S(19) + C(3) = 22 automatically.",
+      "alerts": {
+        "invalidOrDuplicate": "Both rows must spell real everyday words (and not the same word twice!)."
+      }
+    }
+  },
+  "fieldGuides": {
+    "leap-spell": {
+      "title": "Leap-Spell",
+      "goal": "Jump letter pegs over neighbors until one peg remains, spelling a real English word.",
+      "steps": [
+        "Tap a letter peg to highlight open landing holes two squares straight away.",
+        "Tap a lit hole to leap over the middle peg—its letter stamps into the Brass Word Rail.",
+        "Clear down to one standing peg; it snaps in last to complete an everyday English word."
+      ],
+      "controlsHint": "Tap a peg, then tap a glowing landing hole; use Undo to unwind any jump.",
+      "masterTip": "Work backward from which corner peg can finish last—it always fills the final word slot!"
+    },
+    "ortho-twins": {
+      "title": "Ortho-Twins",
+      "goal": "Steer Gold and its 90° clockwise Silver twin onto matching pedestals on the exact turn.",
+      "steps": [
+        "Tap an arrow (or swipe) to step Gold—Silver automatically steps 90° clockwise.",
+        "Use walls to block one walker in place while its twin slips freely across the yard.",
+        "Land Gold and Silver on their matching pedestals together on the very same move!"
+      ],
+      "controlsHint": "Tap the on-screen compass pad or swipe anywhere on the courtyard grid.",
+      "masterTip": "Pin one walker against a corner wall to shift their relative offset without wasting steps!"
+    },
+    "bit-cascade": {
+      "title": "Bit-Cascade",
+      "goal": "Plant 2 or 3 seed 1s to spark a chain wave lighting every Gold Target, not Red Guards.",
+      "steps": [
+        "Tap open 0 relays to plant your allotted 2 or 3 seed 1s on the matrix.",
+        "Any 0 touching two or more neighbor 1s (up, down, left, right) flips to 1 in a wave.",
+        "Light every Gold Target (◎) while keeping every Red Guard (×) safely untouched at 0."
+      ],
+      "controlsHint": "Tap open 0 relays to drop or lift seeds; watch the live wave ripple out.",
+      "masterTip": "Shield every Red Guard (×) by keeping at most one of its four neighbors lit at 1!"
+    },
+    "brass-tension": {
+      "title": "Brass Tension",
+      "goal": "Press every Gold +1 and Copper -1 pin in order using live row and column gauges.",
+      "steps": [
+        "All row and column gauges start at 0; a pin unlocks when Row + Column equals its number.",
+        "Tap Gold +1 circles to raise both gauges by 1, or Copper -1 octagons to lower both by 1.",
+        "Clear every pin on the plate in sequence without stranding any pin out of reach."
+      ],
+      "controlsHint": "Tap any glowing unlocked pin; tap Undo anytime to step back one press.",
+      "masterTip": "Look one tap ahead—each pin changes gauges along its entire row and column at once!"
+    },
+    "stride-sort": {
+      "title": "Stride-Sort",
+      "goal": "Leap-swap numbered tiles by their exact printed distance to sort the tray from 1 upward.",
+      "steps": [
+        "Tap any numbered tile K to light up landing spots sitting exactly K spaces away.",
+        "Tap any tile K — if only one partner lies K spaces away, it leaps at once; otherwise tap a glowing gold partner to swap.",
+        "Sort every tile from 1 upward in ascending order—match Par to claim a Gold Seal!"
+      ],
+      "controlsHint": "Tap any numbered tile to leap-swap; tap Undo anytime to test new lines.",
+      "masterTip": "Large numbers can only leap from the tray's outer ends—seat your biggest tiles early!"
+    },
+    "self-count": {
+      "title": "Self-Count",
+      "goal": "Fill digits 1 to grid size so every cell counts its own digit across its row and column.",
+      "steps": [
+        "Tap a square and enter 1 to the grid size (1–4 on 4×4, 1–5 on 5×5) via the number pad.",
+        "Count every matching digit in that cell's row and column combined—counting itself once.",
+        "Keep refining until every square in the wall-free grid tells the exact census truth."
+      ],
+      "controlsHint": "Tap any open square, then pick a digit from the bottom thumb number pad.",
+      "masterTip": "A 1 must stand alone in its row and column—lock 1s early to narrow every crossing cell!"
+    },
+    "twin-press": {
+      "title": "Twin-Press",
+      "goal": "Carve one stamp block whose upright and rotated impressions match the target proof.",
+      "steps": [
+        "Tap squares on the blank stamp block to carve or clear raised brass teeth.",
+        "Your stamp hits twice: upright and turned 90° clockwise (or counter-clockwise on Spicy).",
+        "Match every blank (0), light-ink (1), and dark double-struck (2) square on the target."
+      ],
+      "controlsHint": "Tap block squares to toggle teeth; watch the live proof sheet update.",
+      "masterTip": "Check dark squares and blank pockets first—dark locks both twin teeth, blank clears both!"
+    },
+    "sum-twin": {
+      "title": "Sum-Twin",
+      "goal": "Type one top word so A=1..Z=26 column sums auto-spell a second real English word below.",
+      "steps": [
+        "Tap a top slot and choose an active letter (impossible keys dim out automatically).",
+        "Each bottom letter computes itself (Sum − Top) so both rows match every column sum.",
+        "Any two distinct real everyday words matching every column sum win—no obscure abbreviations!"
+      ],
+      "controlsHint": "Tap any top tile and type on the custom brass keyboard—no OS popups.",
+      "masterTip": "Crack extreme sums first—tiny totals force A–E letters while big totals force late ones!"
+    }
+  },
+  "victoryFlair": {
+    "leap-spell": {
+      "headline": "Word Stamped!",
+      "quips": [
+        "Clean leaps straight to the final peg—every letter locked home!",
+        "Not a single peg stranded—smooth vaults from start to finish!"
+      ]
+    },
+    "ortho-twins": {
+      "headline": "Twin Landing!",
+      "quips": [
+        "Gold and Silver touched down on their pedestals on the exact cue!",
+        "Masterful ninety-degree choreography across every courtyard turn!"
+      ]
+    },
+    "bit-cascade": {
+      "headline": "Targets Lit!",
+      "quips": [
+        "Clean relay wave—every Gold Target lit and every Red Guard safe!",
+        "Surgical seed placement—one crisp cascade lit the whole matrix!"
+      ]
+    },
+    "brass-tension": {
+      "headline": "Gauges Balanced!",
+      "quips": [
+        "Every Gold and Copper pin seated in flawless sequence!",
+        "Not one gauge left out of balance—clockwork precision!"
+      ]
+    },
+    "stride-sort": {
+      "headline": "Tray Sorted!",
+      "quips": [
+        "Acrobatic tile leaps—every number vaulted straight into order!",
+        "Crisp exact-distance swaps from one upward—spotless tray!"
+      ]
+    },
+    "self-count": {
+      "headline": "Census Complete!",
+      "quips": [
+        "Every single digit tells the exact row-and-column truth!",
+        "Pure wall-free number harmony reconciled to the last square!"
+      ]
+    },
+    "twin-press": {
+      "headline": "Proof Matched!",
+      "quips": [
+        "Crisp double-struck proof—every dark and light square aligns clean!",
+        "One brass carving, two rotated impressions—master presswork!"
+      ]
+    },
+    "sum-twin": {
+      "headline": "Columns Balanced!",
+      "quips": [
+        "Two real everyday words locked to every brass column sum!",
+        "A=1 through Z=26 reconciled clean—twin wordplay mastery!"
+      ]
+    }
+  },
+  "shareResultFooter": {
+    "leap-spell": {
+      "template": "The Grand Miniature · Leap-Spell #{number} · {leaps}/{total} Leaps",
+      "example": "The Grand Miniature · Leap-Spell #12 · 5/5 Leaps"
+    },
+    "ortho-twins": {
+      "template": "The Grand Miniature · Ortho-Twins #{number} · {steps} Steps (Par {par})",
+      "parGoldTemplate": "The Grand Miniature · Ortho-Twins #{number} · {steps}/{par} Par Gold Seal",
+      "example": "The Grand Miniature · Ortho-Twins #12 · 9/9 Par Gold Seal"
+    },
+    "bit-cascade": {
+      "template": "The Grand Miniature · Bit-Cascade #{number} · {seeds} Seeds · 0 Guards Hit",
+      "example": "The Grand Miniature · Bit-Cascade #12 · 2 Seeds · 0 Guards Hit"
+    },
+    "brass-tension": {
+      "template": "The Grand Miniature · Brass Tension #{number} · {pins}/{pins} Pins in Order",
+      "example": "The Grand Miniature · Brass Tension #12 · 8/8 Pins in Order"
+    },
+    "stride-sort": {
+      "template": "The Grand Miniature · Stride-Sort #{number} · {moves} Leaps (Par {par})",
+      "parGoldTemplate": "The Grand Miniature · Stride-Sort #{number} · {moves}/{par} Par Gold Seal",
+      "example": "The Grand Miniature · Stride-Sort #12 · 5/5 Par Gold Seal"
+    },
+    "self-count": {
+      "template": "The Grand Miniature · Self-Count #{number} · {size}×{size} Census Clean",
+      "example": "The Grand Miniature · Self-Count #12 · 4×4 Census Clean"
+    },
+    "twin-press": {
+      "template": "The Grand Miniature · Twin-Press #{number} · {carves} Teeth Carved",
+      "example": "The Grand Miniature · Twin-Press #12 · 7 Teeth Carved"
+    },
+    "sum-twin": {
+      "template": "The Grand Miniature · Sum-Twin #{number} · Twin Columns Solved",
+      "example": "The Grand Miniature · Sum-Twin #12 · Twin Columns Solved"
+    }
+  }
+}

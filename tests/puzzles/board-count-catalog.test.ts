@@ -80,6 +80,18 @@ const ALL_PUBLIC_PUZZLE_JSONS = import.meta.glob<{ default: unknown }>(
   { eager: true },
 );
 
+const ALL_ORIGINAL_64PACKS = import.meta.glob<{
+  default: { boards: Array<{ id: string }> };
+}>('../../content/shared/originals/*-64pack.json', { eager: true });
+
+function readOriginal64Pack(slug: string): Array<{ id: string }> {
+  const key = `../../content/shared/originals/${slug}-64pack.json`;
+  const mod = ALL_ORIGINAL_64PACKS[key];
+  if (!mod) throw new Error(`Missing Flagship Original 64-board pack: ${key}`);
+  const parsed = (mod.default ?? mod) as { boards: Array<{ id: string }> };
+  return parsed.boards;
+}
+
 function readJson(rel: string): Record<string, unknown> {
   const norm = rel.replace(/\\/g, '/').replace(/^public\//, '');
   const key = `../../public/${norm}`;
@@ -99,7 +111,7 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
     expect(catalogSourceRaw).not.toMatch(/from\s+['"]\.\.\/\.\.\/\.\.\/content/);
   });
 
-  it('matches EVERY SINGLE published + Vol. 5 page runtime pool length with ZERO drift and exact deduped anthology total', async () => {
+  it('matches EVERY SINGLE published + Vol. 5 + Vol. 6 page runtime pool length with ZERO drift and exact deduped anthology total', async () => {
     const [
       lazyMini,
       lazyClassic,
@@ -190,6 +202,13 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
         return { puzzleId: d.id as string, kind: d.kind as PuzzleKind, dataUrl: './puzzles/vol5/' + file };
       });
       vols.push({ id: 'vol5', pages: v5Pages });
+    }
+
+    if (!vols.some((v) => v.id === 'vol6')) {
+      const m6 = readJson('public/puzzles/vol6/manifest.json') as {
+        pages: Array<{ puzzleId: string; kind: PuzzleKind; dataUrl: string }>;
+      };
+      vols.push({ id: 'vol6', pages: m6.pages });
     }
 
     const allPagesForTotal: Array<{ puzzleId: string; kind: PuzzleKind; volumeId: string }> = [];
@@ -430,6 +449,19 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
             ids = all.map((x) => `bn:${x.id}`);
             break;
           }
+          case 'leap-spell':
+          case 'ortho-twins':
+          case 'bit-cascade':
+          case 'brass-tension':
+          case 'stride-sort':
+          case 'self-count':
+          case 'twin-press':
+          case 'sum-twin': {
+            const boards = readOriginal64Pack(p.kind);
+            expectedTotal = boards.length;
+            ids = boards.map((b) => `orig:${p.kind}:${b.id}`);
+            break;
+          }
           default:
             break;
         }
@@ -440,19 +472,25 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
       }
     }
 
-    // Spot-check formatted labels for UI Director
-    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'a04-cross-wordle', kind: 'cross-wordle' }))).toBe('74 puzzles');
+    // Spot-check formatted labels for UI Director (Sprint 7.3 Flagship Originals + Wave 10 + Vol. 06)
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'o01-leap-spell', kind: 'leap-spell' }))).toBe('64 puzzles');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'o02-ortho-twins', kind: 'ortho-twins' }))).toBe('64 puzzles');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'o08-sum-twin', kind: 'sum-twin' }))).toBe('64 puzzles');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'a04-cross-wordle', kind: 'cross-wordle' }))).toBe('88 puzzles');
     expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'a07-golden-thread', kind: 'golden-thread' }))).toBe('68 puzzles');
-    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'a01-clockwork-bridges', kind: 'clockwork-bridges' }))).toBe('60 puzzles');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'a01-clockwork-bridges', kind: 'clockwork-bridges' }))).toBe('76 puzzles');
     expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'p02-whats-wrong', kind: 'whats-wrong' }))).toBe('1 art plate');
-    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'p10-murdle', kind: 'murdle' }))).toBe('46 cases');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'p10-murdle', kind: 'murdle' }))).toBe('56 cases');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'v6-p02b-hidden-pictures', kind: 'hidden-pictures' }))).toBe('1 art plate');
+    expect(formatPlayableBoardCountLabel(getPlayableBoardCountForPage({ puzzleId: 'v6-p03-coloring-nautilus-sextant', kind: 'coloring' }))).toBe('1 art plate');
 
-    // Exact deduped Anthology total (no shared-pool double counting!)
+    // Exact deduped Anthology total (no shared-pool double counting!) — Sprint 7.3 = 2,596 unique puzzles!
     const catalogTotal = getAnthologyTotalPlayableBoards(allPagesForTotal);
     expect(catalogTotal).toBe(globalUniqueIds.size);
+    expect(catalogTotal).toBe(2596);
   });
 
-  it('[Round 46 UX + P2-LOGIC-A1-P05-NEXT-INDEX] pickNextSmoothBoardIndex advances #3/74 -> #4/74 on a05 Jumble and clarifies wrapped warm-up jumps', async () => {
+  it('[Round 46 UX + P2-LOGIC-A1-P05-NEXT-INDEX] pickNextSmoothBoardIndex advances #3/88 -> #4/88 on a05 Jumble and clarifies wrapped warm-up jumps', async () => {
     // 1. Solving #3/5 (easy) when #2 (easy) & #4 (easy) are unsolved advances forward to #4 (index 3), NOT backward to #2!
     const sameTierPool = [
       { id: 'b1', difficulty: 'easy' },
@@ -465,22 +503,22 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
     expect(nextAfter3).toBe(3);
     expect(formatNextSmoothBoardCta(sameTierPool, 2, nextAfter3, 1, false)).toBe('Next Board (4/5) →');
 
-    // 2. [P2-LOGIC-A1-P05-NEXT-INDEX] Exact live a05-clockwork-jumble scenario:
-    // Solving #3/74 (cj-03-take-five, sharp) advances intuitively forward to #4/74 (cj-04-high-note, spicy),
-    // wrapping back to unsolved warm-up #1/74 (Next Breezy (#1/74) →) ONLY when #4 is already solved!
+    // 2. [P2-LOGIC-A1-P05-NEXT-INDEX] Exact live a05-clockwork-jumble scenario (88 boards w/ Wave 10A Pack #26):
+    // Solving #3/88 (cj-03-take-five, sharp) advances intuitively forward to #4/88 (cj-04-high-note, spicy),
+    // wrapping back to unsolved warm-up #1/88 (Next Breezy (#1/88) →) ONLY when #4 is already solved!
     const a05Raw = readJson('public/puzzles/arcade/a05-clockwork-jumble.json') as {
       boards: Array<{ id: string; difficulty?: string }>;
     };
     const lazyJumbles = await loadLazyClockworkJumbles();
     const seenJ = new Set(a05Raw.boards.map((b) => b.id));
     const fullJumblePool = [...a05Raw.boards, ...lazyJumbles.filter((b) => !seenJ.has(b.id))];
-    expect(fullJumblePool).toHaveLength(74);
+    expect(fullJumblePool).toHaveLength(88);
 
     const nextAfter3Jumble = pickNextSmoothBoardIndex(fullJumblePool, 2, [fullJumblePool[2].id]);
     expect(nextAfter3Jumble).toBe(3);
     expect(fullJumblePool[nextAfter3Jumble].id).toBe('cj-04-high-note');
     expect(formatNextSmoothBoardCta(fullJumblePool, 2, nextAfter3Jumble, 1, false)).toBe(
-      'Next Board (4/74) →',
+      'Next Board (4/88) →',
     );
 
     // When #4 is already solved, wraps cleanly to unsolved breezy #1 with explicit tier label!
@@ -490,10 +528,10 @@ describe('Puzzle Gallery Board Count Catalog (Zero-Boot-Bloat Accuracy Guard)', 
     ]);
     expect(wrappedToWarmup).toBe(0);
     expect(formatNextSmoothBoardCta(fullJumblePool, 2, wrappedToWarmup, 2, false)).toBe(
-      'Next Breezy (#1/74) →',
+      'Next Breezy (#1/88) →',
     );
 
     // 3. Board #0 first-solve preserves 'Next Board (2/N) →' for first-time players
-    expect(formatNextSmoothBoardCta(fullJumblePool, 0, 1, 1, false)).toBe('Next Board (2/74) →');
+    expect(formatNextSmoothBoardCta(fullJumblePool, 0, 1, 1, false)).toBe('Next Board (2/88) →');
   });
 });

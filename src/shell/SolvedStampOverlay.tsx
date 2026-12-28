@@ -6,8 +6,9 @@
  *  - 1200ms+: Non-blocking bottom Completion Ribbon with Admire / optional Follow-Up / Next Page
  */
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MarginNote } from '../components/MarginNote';
+import type { FoleyCueId, FoleyPlayOptions } from '../contracts/audio';
 import type { PuzzleKind, PuzzleSolvedPayload } from '../contracts/puzzle';
 import { getGenreTheme } from './genreTheme';
 import type { PageMarginaliaEntry } from './vaultContent';
@@ -186,6 +187,9 @@ export interface CompletionRibbonProps {
   bookProgressLabel?: string | null;
   /** Secondary button opening this game's unified #1..#N Book Pack Shelf (e.g. "All Sudokus") */
   allInBookLabel?: string | null;
+  /** Optional spoiler-free Share Result string (from PuzzleSolvedPayload.shareText) */
+  shareText?: string | null;
+  onPlayFoley?: (cue: FoleyCueId, options?: FoleyPlayOptions) => void;
   onOpenPackPicker?: () => void;
   onAdmire: () => void;
   onNextPuzzle?: () => void;
@@ -267,14 +271,79 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
   bookHeadline,
   bookProgressLabel,
   allInBookLabel,
+  shareText,
+  onPlayFoley,
   onOpenPackPicker,
   onAdmire,
   onNextPuzzle,
   onFollowUp,
   onNextPage,
 }) => {
+  // Always declare hooks above early return (React Rules of Hooks invariant!)
+  const [shareCopied, setShareCopied] = useState(false);
+  const [shareAnnouncement, setShareAnnouncement] = useState('');
+  const shareTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setShareCopied(false);
+    setShareAnnouncement('');
+    if (shareTimerRef.current !== null) {
+      window.clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = null;
+    }
+    return () => {
+      if (shareTimerRef.current !== null) {
+        window.clearTimeout(shareTimerRef.current);
+        shareTimerRef.current = null;
+      }
+    };
+  }, [payload?.puzzleId, phase]);
+
   const showRibbon = phase === 'ribbon' && payload !== null && !ribbonDismissed;
   if (!showRibbon || !payload) return null;
+
+  const effectiveShareText = (
+    shareText ??
+    (payload as PuzzleSolvedPayload & { shareText?: string }).shareText ??
+    ''
+  ).trim();
+
+  const handleShareResult = async () => {
+    if (!effectiveShareText) return;
+    onPlayFoley?.('pencil_tap', { pitchRate: 1.08 });
+    const nav = typeof navigator !== 'undefined' ? navigator : undefined;
+    if (nav && typeof nav.share === 'function') {
+      try {
+        await nav.share({
+          title: 'THE GRAND MINIATURE',
+          text: effectiveShareText,
+        });
+        setShareAnnouncement('Result shared.');
+        return;
+      } catch (err) {
+        // User dismissed OS share sheet — do not fall through to noisy copy error
+        if (err && typeof err === 'object' && (err as { name?: string }).name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    if (nav?.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try {
+        await nav.clipboard.writeText(effectiveShareText);
+      } catch {
+        // Graceful no-op on restricted clipboard permissions
+      }
+    }
+    setShareCopied(true);
+    setShareAnnouncement('Spoiler-free result copied to clipboard.');
+    if (shareTimerRef.current !== null) {
+      window.clearTimeout(shareTimerRef.current);
+    }
+    shareTimerRef.current = window.setTimeout(() => {
+      setShareCopied(false);
+      shareTimerRef.current = null;
+    }, 2400);
+  };
 
   const cleanNextLabel = nextPuzzleLabel ? sanitizeNoBonusLabel(nextPuzzleLabel) : null;
   const hintsLabel =
@@ -338,6 +407,28 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
           </button>
         )}
 
+        {effectiveShareText.length > 0 && (
+          <button
+            type="button"
+            data-testid="ribbon-share-result-btn"
+            data-copied={shareCopied ? 'true' : 'false'}
+            className="fb-btn fb-ribbon-btn-secondary fb-ribbon-btn-share"
+            aria-label={shareCopied ? 'Result copied' : 'Share spoiler-free result'}
+            onClick={() => {
+              void handleShareResult();
+            }}
+          >
+            {shareCopied ? (
+              '✓ Copied'
+            ) : (
+              <>
+                <span className="fb-share-label-full">Share Result</span>
+                <span className="fb-share-label-tight" aria-hidden="true">Share</span>
+              </>
+            )}
+          </button>
+        )}
+
         <button
           type="button"
           className="fb-btn fb-ribbon-btn-secondary"
@@ -372,6 +463,11 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
           </button>
         )}
       </div>
+      {shareAnnouncement && (
+        <span className="fb-sr-only" role="status" aria-live="polite">
+          {shareAnnouncement}
+        </span>
+      )}
     </div>
   );
 };

@@ -907,7 +907,7 @@ test.describe('Sprint 6.2 Consecutive-Play & Books-of-Puzzles Demolition [S6.2-D
               .click();
           }
           if (r === 0) {
-            // Test Admire Page path on #1 in Landscape 844x390 -> Next Page stays <= 386px -> advance via Admire/Stage Next
+            // Test Admire Page path on #1 in Landscape 844x390 -> single Pass 53 primary Next CTA & Play Again stay <= 386px (zero redundant Next Page) -> advance
             const ribbon = page.locator('.fb-completion-ribbon');
             await expect(ribbon).toBeVisible({ timeout: 8000 });
             await expect(page.locator('[data-testid="ribbon-next-puzzle-btn"]')).toBeVisible({
@@ -915,15 +915,26 @@ test.describe('Sprint 6.2 Consecutive-Play & Books-of-Puzzles Demolition [S6.2-D
             });
             await ribbon.locator('button', { hasText: /Admire Page/i }).click();
             await expect(ribbon).toHaveCount(0, { timeout: 5000 });
-            const nextPageBtn = page.locator('button:visible', { hasText: /Next Page/i }).first();
-            const npBox = await nextPageBtn.boundingBox();
-            expect(npBox && npBox.y + npBox.height <= 386, '[844x390] Next Page stays <= 386px').toBe(
-              true,
-            );
             const nextPuzzleBtn = page
               .locator('[data-testid="admire-next-puzzle-btn"]:visible, [data-next-puzzle-btn="true"]:visible, [data-lantern-next="true"]:visible')
               .first();
             await expect(nextPuzzleBtn).toBeVisible({ timeout: 5000 });
+            const npBox = await nextPuzzleBtn.boundingBox();
+            expect(
+              npBox && npBox.y + npBox.height <= 386,
+              `[844x390] Admire Next Light Up CTA stays <= 386px (got ${JSON.stringify(npBox)})`,
+            ).toBe(true);
+            const playAgainBtn = page.locator('.fb-admire-btn--reset:visible').first();
+            const paBox = await playAgainBtn.boundingBox();
+            expect(
+              paBox && paBox.y + paBox.height <= 386,
+              `[844x390] Admire Play Again stays <= 386px (got ${JSON.stringify(paBox)})`,
+            ).toBe(true);
+            // Pass 53 single-Next-CTA law: zero redundant .fb-admire-btn--next ("Next Page ->") while primary Next Puzzle button is shown
+            await expect(
+              page.locator('.fb-admire-btn--next:visible'),
+              '[844x390] Zero redundant secondary Next Page button when admire-next-puzzle-btn is shown',
+            ).toHaveCount(0);
             await nextPuzzleBtn.click();
             await page.waitForTimeout(300);
           } else {

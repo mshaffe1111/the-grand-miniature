@@ -8,6 +8,7 @@
 
 import rawExpandedAwardsJson from '../../content/shared/collector-stamps-expanded.json';
 import rawAwardsJson from '../../content/shared/keepsake-awards.json';
+import rawVol6VaultAndStampsJson from '../../content/vol6/vault-and-stamps-vol6.json';
 import type { VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import {
   CURATED_PLAYLISTS,
@@ -62,6 +63,8 @@ export interface KeepsakeAwardEvalContext {
   sessionSolvedCount?: number;
   /** Permanently latched Collector Stamp IDs persisted inside BookSaveState */
   earnedStampIds?: readonly string[];
+  /** Live total of earned Bronze/Silver/Gold Trophy Cabinet medallions (powers award-44-trophy-pioneer) */
+  earnedTrophyMedalsCount?: number;
 }
 
 export const SPRINT4_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
@@ -233,6 +236,34 @@ export const SPRINT6_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
   },
 ];
 
+export const SPRINT7_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = Array.isArray(
+  (rawVol6VaultAndStampsJson as { collectorStamps?: unknown }).collectorStamps,
+)
+  ? (
+      rawVol6VaultAndStampsJson as {
+        collectorStamps: Array<{
+          id: string;
+          order: number;
+          title: string;
+          criteria: string;
+          ribbonQuip: string;
+          motif: string;
+          accentHex: string;
+          textOnAccentHex: string;
+        }>;
+      }
+    ).collectorStamps.map((s) => ({
+      id: s.id,
+      order: s.order,
+      title: s.title,
+      criteria: s.criteria,
+      ribbonQuip: s.ribbonQuip,
+      motif: s.motif,
+      accentHex: s.accentHex,
+      textOnAccentHex: s.textOnAccentHex,
+    }))
+  : [];
+
 const SPRINT4_ARCADE2_KINDS = new Set<string>([
   'brass-filigree',
   'golden-thread',
@@ -258,6 +289,7 @@ export const EXPANDED_COLLECTOR_AWARDS_CATALOG: KeepsakeAwardsCatalog = {
     ...SPRINT4_COLLECTOR_STAMPS,
     ...SPRINT5_COLLECTOR_STAMPS,
     ...SPRINT6_COLLECTOR_STAMPS,
+    ...SPRINT7_COLLECTOR_STAMPS,
   ].sort((a, b) => a.order - b.order),
 };
 
@@ -276,6 +308,8 @@ export interface ExpandedAwardEvalContext {
   allVolumeEntries?: CrossVolumePageEntry[];
   /** Permanently latched Collector Stamp IDs persisted inside BookSaveState */
   earnedStampIds?: readonly string[];
+  /** Live total of earned Bronze/Silver/Gold Trophy Cabinet medallions (powers award-44-trophy-pioneer) */
+  earnedTrophyMedalsCount?: number;
 }
 
 export const BLENDER_TOOL_STORAGE_KEY = 'gm_used_blender_tool';
@@ -648,7 +682,7 @@ const DEFAULT_ISSUE_PAGE_COUNTS: Record<string, number> = {
   vol3: 12,
   vol4: 16,
   vol5: 12,
-  vol6: 12,
+  vol6: 13,
   vol7: 12,
   vol8: 12,
   vol9: 12,
@@ -673,6 +707,7 @@ export function evaluateExpandedCollectorAwards(
     loadedVolumeManifests,
     allVolumeEntries,
     earnedStampIds,
+    earnedTrophyMedalsCount,
   } = ctx;
   const persistedStampIds = new Set<string>(earnedStampIds ?? []);
 
@@ -915,6 +950,27 @@ export function evaluateExpandedCollectorAwards(
   );
   const v5SpotDiffCleared = Boolean(vol5SpotDiffEnv && isPageStamped(vol5SpotDiffEnv));
 
+  // Vol. 6 Sunken Lighthouse Library & Trophy Cabinet milestones (award-41..44)
+  const vol6Puzzles = puzzleMapByVolume.get('vol6') ?? {};
+  const vol6Total = getTotalForVolume('vol6');
+  const vol6Solved = countSolvedPagesForVolume({
+    volumeId: 'vol6',
+    puzzles: vol6Puzzles,
+    manifest: getManifestForVolume('vol6'),
+    fallbackPageCount: vol6Total,
+  });
+  const vol6VaultCracked = Boolean(saveByVolume.get('vol6')?.vaultCracked);
+  const vol6FresnelStudyEnv = Object.values(vol6Puzzles).find(
+    (e) =>
+      e.puzzleId === 'v6-p02b-hidden-pictures' ||
+      e.kind === 'hidden-pictures' ||
+      e.puzzleId.includes('fresnel'),
+  );
+  const v6FresnelStudyCleared = Boolean(
+    vol6FresnelStudyEnv && isPageStamped(vol6FresnelStudyEnv),
+  );
+  const earnedTrophyMedals = Math.max(0, Math.floor(earnedTrophyMedalsCount ?? 0));
+
   // Curated Mini-Book playlist completion (award-22)
   let completedPlaylists = 0;
   const entryPool = allVolumeEntries ?? [];
@@ -1114,6 +1170,26 @@ export function evaluateExpandedCollectorAwards(
         progressTarget = 1;
         progressCurrent = v5SpotDiffCleared ? 1 : 0;
         unlocked = v5SpotDiffCleared;
+        break;
+      case 'award-41-sunken-archivist':
+        progressTarget = vol6Total > 0 ? vol6Total : 13;
+        progressCurrent = Math.min(progressTarget, vol6Solved);
+        unlocked = vol6Total > 0 ? vol6Solved >= vol6Total : vol6Solved >= 13;
+        break;
+      case 'award-42-fresnel-keeper':
+        progressTarget = 1;
+        progressCurrent = vol6VaultCracked ? 1 : 0;
+        unlocked = vol6VaultCracked;
+        break;
+      case 'award-43-fresnel-study-plate':
+        progressTarget = 1;
+        progressCurrent = v6FresnelStudyCleared ? 1 : 0;
+        unlocked = v6FresnelStudyCleared;
+        break;
+      case 'award-44-trophy-pioneer':
+        progressTarget = 15;
+        progressCurrent = Math.min(15, earnedTrophyMedals);
+        unlocked = earnedTrophyMedals >= 15;
         break;
       default:
         break;

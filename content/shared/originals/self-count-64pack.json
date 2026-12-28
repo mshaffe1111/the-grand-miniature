@@ -1,0 +1,5390 @@
+{
+  "schemaVersion": 1,
+  "gameId": "selfCount",
+  "slug": "self-count",
+  "title": "Self-Count — Sixty-Four Census Ledgers",
+  "subtitle": "Fill every square so each numeral reports its exact count across its row and column.",
+  "fieldGuide": {
+    "title": "Self-Count",
+    "goal": "Fill digits 1 to grid size so every cell counts its own digit across its row and column.",
+    "steps": [
+      "Tap a square and enter 1 to the grid size (1–4 on 4×4, 1–5 on 5×5) via the number pad.",
+      "Count every matching digit in that cell's row and column combined—counting itself once.",
+      "Keep refining until every square in the wall-free grid tells the exact census truth."
+    ],
+    "controlsHint": "Tap any open square, then pick a digit from the bottom thumb number pad.",
+    "masterTip": "A 1 must stand alone in its row and column—lock 1s early to narrow every crossing cell!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "sc-01-first-ledger",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "First Press Census",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus its column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Census balanced! Every row-and-column tally confirms itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-02-guild-tally",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Guild Hall Tally",
+      "subtitle": "Spot the 1s first—a 1 must stand completely alone in both its row and its column!",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Spotless ledger! Every lone 1 and bustling 4 reconciled.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-03-cross-register",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Cross-Register Grid",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—deduce how pairs of 2s and clusters of 3s interlock.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          2,
+          4
+        ]
+      ],
+      "revealToast": "Every cross-count agrees! Not a single numeral out of step.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-04-quarto-audit",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Quarto Folio Audit",
+      "subtitle": "Six sparse clues across four numerals—use shared-row counts to lock the trickiest corners.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          4,
+          4,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Quarto audit certified! Pure self-referential arithmetic.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-05-grand-almanac",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Grand 5×5 Almanac",
+      "subtitle": "All five digits 1 through 5 on a full 5×5 sheet—every entry must match its exact row + column sightline!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          5,
+          5,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5,
+          0,
+          5
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          3,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          3,
+          4,
+          1
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          5
+        ]
+      ],
+      "revealToast": "Grand 5×5 Census complete! Every digit stands accounted for.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Bindery Audit I-06",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Octavo Index I-07",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          3,
+          0,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          1,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Onyx Sheet I-08",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Gilded Dossier I-09",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          4,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Satin Census I-10",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Stamped Ledger I-11",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          2,
+          0,
+          4
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          1,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Northlight Tally I-12",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          2,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Pocket Register I-13",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          3,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Slate Almanac I-14",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          0,
+          3
+        ],
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Pewter Folio I-15",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          4,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          2,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Crimson Audit I-16",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          2
+        ],
+        [
+          4,
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Beveled Index I-17",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          2,
+          0,
+          3
+        ],
+        [
+          4,
+          2,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          1,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Honed Sheet I-18",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          3,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          2,
+          2,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Foundry Dossier I-19",
+      "subtitle": "Every number equals how many copies of itself appear in its row plus column (counting itself once).",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          3,
+          1,
+          3
+        ],
+        [
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          4,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          4,
+          3,
+          2
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 7,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Vellum Census II-20",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          5,
+          5
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          5,
+          5
+        ],
+        [
+          0,
+          2,
+          4,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        [
+          3,
+          2,
+          3,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          1,
+          5,
+          5
+        ],
+        [
+          4,
+          2,
+          4,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Silver Ledger II-21",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          2,
+          2,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Burnished Tally II-22",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          1,
+          3,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          4,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Polished Register II-23",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          1,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          5
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Woven Almanac II-24",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          1,
+          4
+        ],
+        [
+          3,
+          4,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Parlor Folio II-25",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          4,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Folio Audit II-26",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          0,
+          4,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          1,
+          3,
+          3,
+          2
+        ],
+        [
+          5,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          4,
+          4,
+          4,
+          1
+        ],
+        [
+          5,
+          2,
+          3,
+          1,
+          3
+        ],
+        [
+          5,
+          2,
+          1,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Ochre Index II-27",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          3
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Walnut Sheet II-28",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          3
+        ],
+        [
+          2,
+          1,
+          2,
+          3
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Cobalt Dossier II-29",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          5,
+          0,
+          3,
+          0,
+          4
+        ],
+        [
+          0,
+          5,
+          2,
+          5,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          2,
+          3,
+          1,
+          4
+        ],
+        [
+          1,
+          3,
+          2,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          3,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          2,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          3,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Lacquered Census II-30",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          2
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Tarnished Ledger II-31",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Atelier Tally II-32",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          5,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          3
+        ],
+        [
+          5,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          3,
+          1,
+          2
+        ],
+        [
+          5,
+          1,
+          3,
+          2,
+          3
+        ],
+        [
+          5,
+          4,
+          4,
+          4,
+          1
+        ],
+        [
+          5,
+          3,
+          1,
+          2,
+          3
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Linen Register II-33",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          4,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Bronze Almanac II-34",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          1,
+          4,
+          3
+        ],
+        [
+          4,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Amber Folio II-35",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          5,
+          0,
+          4,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          3,
+          3,
+          2
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          5,
+          4,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          5,
+          4,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Etched Audit II-36",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          4,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Fluted Index II-37",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Gallery Sheet II-38",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          5,
+          0,
+          5
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Quarto Dossier II-39",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          4,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          4,
+          4
+        ],
+        [
+          3,
+          2,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Garnet Census II-40",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          3,
+          2
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          4,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Birch Ledger II-41",
+      "subtitle": "Step up to a 5×5 ledger with generous anchor digits—lock lone 1s first to narrow every crossing.",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          3,
+          1,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          4,
+          5
+        ],
+        [
+          4,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          2,
+          3,
+          1,
+          5
+        ],
+        [
+          4,
+          4,
+          1,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          3,
+          5
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 12,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Velvet Tally II-42",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          3,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Engraved Register II-43",
+      "subtitle": "Six crisp anchor digits on a 4×4 sheet—use shared row-and-column tallies to lock every square.",
+      "size": 4,
+      "maxDigit": 4,
+      "givens": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          2,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          1,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 6,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "sc-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Sunlit Almanac III-44",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          5,
+          1,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          2,
+          5,
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Cabinet Folio III-45",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          3,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Marble Audit III-46",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          5,
+          1,
+          5,
+          2
+        ],
+        [
+          1,
+          5,
+          3,
+          5,
+          3
+        ],
+        [
+          3,
+          5,
+          2,
+          5,
+          3
+        ],
+        [
+          3,
+          5,
+          3,
+          5,
+          1
+        ],
+        [
+          4,
+          4,
+          2,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Copper Index III-47",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          2,
+          0,
+          0,
+          5
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          4,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          5,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          5,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          5,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Ivory Sheet III-48",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          5,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          0,
+          4
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          2,
+          3,
+          3
+        ],
+        [
+          4,
+          5,
+          1,
+          4,
+          4
+        ],
+        [
+          4,
+          5,
+          2,
+          4,
+          4
+        ],
+        [
+          2,
+          5,
+          3,
+          3,
+          1
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Milled Dossier III-49",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          4,
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          3,
+          5,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          5,
+          3,
+          2,
+          5
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          2,
+          4
+        ],
+        [
+          1,
+          5,
+          3,
+          3,
+          5
+        ],
+        [
+          3,
+          5,
+          1,
+          3,
+          5
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Chiseled Census III-50",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          2,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          5,
+          1,
+          2
+        ],
+        [
+          5,
+          3,
+          5,
+          3,
+          1
+        ],
+        [
+          5,
+          3,
+          5,
+          2,
+          3
+        ],
+        [
+          5,
+          1,
+          5,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          2,
+          4
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 10,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Bindery Ledger III-51",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          3,
+          5,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          3,
+          5,
+          3
+        ],
+        [
+          3,
+          1,
+          3,
+          5,
+          2
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Octavo Tally III-52",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          1,
+          3,
+          3,
+          5,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          3,
+          5,
+          2
+        ],
+        [
+          2,
+          1,
+          3,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          2
+        ],
+        [
+          2,
+          3,
+          1,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Onyx Register III-53",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          3,
+          5
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          3,
+          1,
+          2,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          2,
+          3,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          2,
+          5
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Gilded Almanac III-54",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          3,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          3,
+          1,
+          5
+        ],
+        [
+          4,
+          1,
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          2,
+          4,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          1,
+          3,
+          5
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Satin Folio III-55",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          4,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Stamped Audit III-56",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          5,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          3,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          5,
+          2,
+          2,
+          1
+        ],
+        [
+          5,
+          5,
+          1,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          3,
+          3,
+          2
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Northlight Index III-57",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          3,
+          3,
+          5,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          2,
+          5,
+          1
+        ],
+        [
+          5,
+          3,
+          1,
+          5,
+          3
+        ],
+        [
+          5,
+          1,
+          3,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          3,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Pocket Sheet III-58",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          5,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          5,
+          5,
+          4
+        ],
+        [
+          3,
+          4,
+          5,
+          5,
+          4
+        ],
+        [
+          3,
+          2,
+          5,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Slate Dossier III-59",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          1,
+          5,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          3,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          5,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          5,
+          5,
+          5,
+          1
+        ],
+        [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        [
+          3,
+          5,
+          5,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Pewter Census III-60",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          5,
+          1,
+          3,
+          3
+        ],
+        [
+          3,
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          5,
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          5,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          5,
+          4,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Crimson Ledger III-61",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          3,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          3,
+          1,
+          5
+        ],
+        [
+          1,
+          3,
+          2,
+          3,
+          5
+        ],
+        [
+          4,
+          4,
+          1,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          2,
+          4,
+          5
+        ]
+      ],
+      "revealToast": "Ledger balanced! All sightlines reconciled without a slip.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Beveled Tally III-62",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          0,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          5,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          3,
+          3,
+          2
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          3
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Exact census! Every numeral stood accounted for across the grid.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Honed Register III-63",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          3,
+          3,
+          1
+        ],
+        [
+          5,
+          4,
+          1,
+          4,
+          4
+        ],
+        [
+          5,
+          4,
+          2,
+          4,
+          4
+        ],
+        [
+          5,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          5,
+          2,
+          3,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Clean audit! Every crossing row and column agreed.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "sc-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Foundry Almanac III-64",
+      "subtitle": "Spicy 5×5 almanac with sparse clues—deduce how all five numerals 1–5 interlock across every line!",
+      "size": 5,
+      "maxDigit": 5,
+      "givens": [
+        [
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          5,
+          0,
+          5
+        ],
+        [
+          3,
+          0,
+          4,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          3,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          2,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          2,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Spotless tally! Every row-and-column count confirmed itself.",
+      "verification": {
+        "solutionCount": 1,
+        "givenCount": 9,
+        "ruleVerified": true,
+        "digitsUsed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

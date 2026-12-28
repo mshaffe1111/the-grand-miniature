@@ -300,8 +300,8 @@ describe('Smart PWA version.json Update Checker & Save-Preserving Cache Flush', 
   });
 });
 
-describe('All 35 PuzzleKind Editorial Genre Theme Coverage', () => {
-  it('provides distinct print badges, seal mottos, and hex colors for every canonical PuzzleKind (35/35)', () => {
+describe('All 43 PuzzleKind Editorial Genre Theme Coverage', () => {
+  it('provides distinct print badges, seal mottos, and hex colors for every canonical PuzzleKind (43/43 = 35 Classics + 8 Featured Originals)', () => {
     const requiredKinds: PuzzleKind[] = [
       'mini-crossword',
       'classic-crossword',
@@ -338,9 +338,17 @@ describe('All 35 PuzzleKind Editorial Genre Theme Coverage', () => {
       'clockwork-tectonic',
       'brass-hitori',
       'brass-nurikabe',
+      'leap-spell',
+      'ortho-twins',
+      'bit-cascade',
+      'brass-tension',
+      'stride-sort',
+      'self-count',
+      'twin-press',
+      'sum-twin',
     ];
 
-    expect(Object.keys(GENRE_THEMES).length).toBe(35);
+    expect(Object.keys(GENRE_THEMES).length).toBe(43);
     for (const kind of requiredKinds) {
       const theme = GENRE_THEMES[kind];
       expect(theme).toBeDefined();

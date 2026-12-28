@@ -1,0 +1,4547 @@
+{
+  "schemaVersion": 1,
+  "gameId": "orthoTwins",
+  "slug": "ortho-twins",
+  "title": "Ortho-Twins — Sixty-Four Coupled Courtyards",
+  "subtitle": "Steer Gold and its 90° clockwise Silver twin onto matching pedestals on the very same move.",
+  "fieldGuide": {
+    "title": "Ortho-Twins",
+    "goal": "Steer Gold and its 90° clockwise Silver twin onto matching pedestals on the exact turn.",
+    "steps": [
+      "Tap an arrow (or swipe) to step Gold—Silver automatically steps 90° clockwise.",
+      "Use walls to block one walker in place while its twin slips freely across the yard.",
+      "Land Gold and Silver on their matching pedestals together on the very same move!"
+    ],
+    "controlsHint": "Tap the on-screen compass pad or swipe anywhere on the courtyard grid.",
+    "masterTip": "Pin one walker against a corner wall to shift their relative offset without wasting steps!"
+  },
+  "totalBoards": 64,
+  "showcaseCount": 5,
+  "expansionCount": 59,
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  },
+  "boards": [
+    {
+      "id": "ot-01-courtyard-couple",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "Courtyard Coupling",
+      "subtitle": "Steer Gold in your chosen direction—Silver always steps 90° clockwise! Use courtyard walls to slip them into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        1,
+        1
+      ],
+      "goldGoal": [
+        2,
+        3
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        4,
+        0
+      ],
+      "par": 5,
+      "optimalDirections": [
+        "R",
+        "U",
+        "R",
+        "D",
+        "D"
+      ],
+      "revealToast": "Synchronized docking! Both brass automata clicked onto their pedestals.",
+      "proof": {
+        "exactShortestPar": 5,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 351
+      }
+    },
+    {
+      "id": "ot-02-pillar-pivot",
+      "order": 2,
+      "difficulty": "easy",
+      "title": "Pillar Pivot",
+      "subtitle": "Pin one automaton gently against a stone pillar so its partner slides free across the 5×5 courtyard.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        0,
+        2
+      ],
+      "goldGoal": [
+        2,
+        3
+      ],
+      "silverStart": [
+        1,
+        1
+      ],
+      "silverGoal": [
+        3,
+        0
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "R",
+        "D",
+        "R",
+        "R",
+        "D",
+        "L"
+      ],
+      "revealToast": "Clean pivot! Gold and Silver arrived together right on par.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 312
+      }
+    },
+    {
+      "id": "ot-03-quadrant-drift",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Quadrant Drift",
+      "subtitle": "Eight moves with two mandatory wall-bumps—watch how Silver's 90° turn reverses your horizontal plan!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "goldStart": [
+        3,
+        4
+      ],
+      "goldGoal": [
+        4,
+        3
+      ],
+      "silverStart": [
+        3,
+        0
+      ],
+      "silverGoal": [
+        4,
+        1
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "D",
+        "U",
+        "U",
+        "L",
+        "U",
+        "D",
+        "D"
+      ],
+      "revealToast": "Flawless coupled navigation! Both automata docked on cue.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 361
+      }
+    },
+    {
+      "id": "ot-04-brass-labyrinth",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Brass Courtyard Lock",
+      "subtitle": "Ten moves through six courtyard walls—use deliberate bumps to line up Gold and Silver for a simultaneous finish.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        1,
+        1
+      ],
+      "goldGoal": [
+        4,
+        0
+      ],
+      "silverStart": [
+        1,
+        4
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "R",
+        "D",
+        "D",
+        "L",
+        "L",
+        "R",
+        "U",
+        "L",
+        "D",
+        "L"
+      ],
+      "revealToast": "Courtyard unlocked! Ten sharp moves, zero wasted drift.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 311
+      }
+    },
+    {
+      "id": "ot-05-grand-chronometer",
+      "order": 5,
+      "difficulty": "spicy",
+      "title": "Grand Coupled Finale",
+      "subtitle": "Spicy thirteen-move choreography—master multiple wall desyncs to park Gold and Silver on their pedestals at once!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        0,
+        4
+      ],
+      "goldGoal": [
+        4,
+        1
+      ],
+      "silverStart": [
+        3,
+        4
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "L",
+        "D",
+        "L",
+        "D",
+        "L",
+        "L",
+        "D",
+        "D",
+        "U",
+        "R",
+        "R",
+        "L",
+        "D"
+      ],
+      "revealToast": "Grand Automata Finale solved! Pure 90°-coupled spatial mastery.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 328
+      }
+    },
+    {
+      "id": "ot-06-easy",
+      "order": 6,
+      "difficulty": "easy",
+      "title": "Cabinet Atrium I-06",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        4,
+        3
+      ],
+      "goldGoal": [
+        3,
+        0
+      ],
+      "silverStart": [
+        2,
+        3
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "U",
+        "L"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 1,
+        "reachableJointStates": 351
+      }
+    },
+    {
+      "id": "ot-07-easy",
+      "order": 7,
+      "difficulty": "easy",
+      "title": "Marble Garden I-07",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        1
+      ],
+      "goldGoal": [
+        1,
+        4
+      ],
+      "silverStart": [
+        1,
+        3
+      ],
+      "silverGoal": [
+        4,
+        3
+      ],
+      "par": 7,
+      "optimalDirections": [
+        "U",
+        "U",
+        "R",
+        "U",
+        "R",
+        "D",
+        "R"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 7,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 286
+      }
+    },
+    {
+      "id": "ot-08-easy",
+      "order": 8,
+      "difficulty": "easy",
+      "title": "Copper Arbor I-08",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "goldStart": [
+        3,
+        4
+      ],
+      "goldGoal": [
+        3,
+        2
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        0,
+        0
+      ],
+      "par": 5,
+      "optimalDirections": [
+        "D",
+        "D",
+        "L",
+        "L",
+        "U"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 5,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 404
+      }
+    },
+    {
+      "id": "ot-09-easy",
+      "order": 9,
+      "difficulty": "easy",
+      "title": "Ivory Plaza I-09",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        2,
+        1
+      ],
+      "goldGoal": [
+        0,
+        3
+      ],
+      "silverStart": [
+        2,
+        3
+      ],
+      "silverGoal": [
+        4,
+        2
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "R",
+        "U",
+        "U",
+        "R",
+        "D",
+        "D"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 352
+      }
+    },
+    {
+      "id": "ot-10-easy",
+      "order": 10,
+      "difficulty": "easy",
+      "title": "Milled Courtyard I-10",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        3,
+        1
+      ],
+      "silverStart": [
+        1,
+        2
+      ],
+      "silverGoal": [
+        4,
+        4
+      ],
+      "par": 7,
+      "optimalDirections": [
+        "U",
+        "R",
+        "R",
+        "U",
+        "L",
+        "L",
+        "R"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 7,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 342
+      }
+    },
+    {
+      "id": "ot-11-easy",
+      "order": 11,
+      "difficulty": "easy",
+      "title": "Chiseled Cloister I-11",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        3,
+        0
+      ],
+      "goldGoal": [
+        1,
+        0
+      ],
+      "silverStart": [
+        1,
+        3
+      ],
+      "silverGoal": [
+        2,
+        4
+      ],
+      "par": 5,
+      "optimalDirections": [
+        "U",
+        "U",
+        "R",
+        "R",
+        "L"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 5,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 373
+      }
+    },
+    {
+      "id": "ot-12-easy",
+      "order": 12,
+      "difficulty": "easy",
+      "title": "Bindery Quadrant I-12",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "goldStart": [
+        1,
+        4
+      ],
+      "goldGoal": [
+        1,
+        2
+      ],
+      "silverStart": [
+        3,
+        0
+      ],
+      "silverGoal": [
+        0,
+        0
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "U",
+        "L",
+        "L",
+        "D",
+        "L",
+        "D"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 351
+      }
+    },
+    {
+      "id": "ot-13-easy",
+      "order": 13,
+      "difficulty": "easy",
+      "title": "Octavo Pavilion I-13",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        0,
+        0
+      ],
+      "silverStart": [
+        3,
+        3
+      ],
+      "silverGoal": [
+        1,
+        4
+      ],
+      "par": 7,
+      "optimalDirections": [
+        "R",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 7,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 329
+      }
+    },
+    {
+      "id": "ot-14-easy",
+      "order": 14,
+      "difficulty": "easy",
+      "title": "Onyx Terrace I-14",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        4,
+        0
+      ],
+      "silverStart": [
+        3,
+        4
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 5,
+      "optimalDirections": [
+        "D",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 5,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 345
+      }
+    },
+    {
+      "id": "ot-15-easy",
+      "order": 15,
+      "difficulty": "easy",
+      "title": "Gilded Gallery I-15",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "goldStart": [
+        2,
+        2
+      ],
+      "goldGoal": [
+        1,
+        4
+      ],
+      "silverStart": [
+        1,
+        1
+      ],
+      "silverGoal": [
+        4,
+        0
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "R",
+        "R",
+        "U",
+        "U",
+        "R",
+        "D"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 341
+      }
+    },
+    {
+      "id": "ot-16-easy",
+      "order": 16,
+      "difficulty": "easy",
+      "title": "Satin Atrium I-16",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        1,
+        3
+      ],
+      "goldGoal": [
+        4,
+        2
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        0,
+        0
+      ],
+      "par": 7,
+      "optimalDirections": [
+        "R",
+        "D",
+        "L",
+        "D",
+        "L",
+        "L",
+        "D"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 7,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 362
+      }
+    },
+    {
+      "id": "ot-17-easy",
+      "order": 17,
+      "difficulty": "easy",
+      "title": "Stamped Garden I-17",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "goldStart": [
+        0,
+        2
+      ],
+      "goldGoal": [
+        2,
+        4
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        4,
+        1
+      ],
+      "par": 5,
+      "optimalDirections": [
+        "U",
+        "R",
+        "R",
+        "D",
+        "D"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 5,
+        "minDesyncsOnAllOptimalPaths": 2,
+        "replayDesyncs": 2,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 412
+      }
+    },
+    {
+      "id": "ot-18-easy",
+      "order": 18,
+      "difficulty": "easy",
+      "title": "Northlight Arbor I-18",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        2,
+        0
+      ],
+      "goldGoal": [
+        3,
+        3
+      ],
+      "silverStart": [
+        0,
+        0
+      ],
+      "silverGoal": [
+        4,
+        1
+      ],
+      "par": 6,
+      "optimalDirections": [
+        "R",
+        "D",
+        "R",
+        "R",
+        "U",
+        "R"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 6,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 3,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 345
+      }
+    },
+    {
+      "id": "ot-19-easy",
+      "order": 19,
+      "difficulty": "easy",
+      "title": "Pocket Plaza I-19",
+      "subtitle": "Steer Gold—Silver always steps 90° clockwise! Use courtyard walls to slip both walkers into sync.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        4,
+        2
+      ],
+      "goldGoal": [
+        3,
+        0
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        1,
+        4
+      ],
+      "par": 7,
+      "optimalDirections": [
+        "L",
+        "U",
+        "L",
+        "L",
+        "D",
+        "R",
+        "U"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 7,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 347
+      }
+    },
+    {
+      "id": "ot-20-medium",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Slate Courtyard II-20",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        1,
+        1
+      ],
+      "goldGoal": [
+        3,
+        3
+      ],
+      "silverStart": [
+        0,
+        0
+      ],
+      "silverGoal": [
+        2,
+        0
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "U",
+        "R",
+        "R",
+        "D",
+        "D",
+        "L",
+        "D"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 362
+      }
+    },
+    {
+      "id": "ot-21-medium",
+      "order": 21,
+      "difficulty": "medium",
+      "title": "Pewter Cloister II-21",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        3,
+        3
+      ],
+      "goldGoal": [
+        3,
+        0
+      ],
+      "silverStart": [
+        4,
+        1
+      ],
+      "silverGoal": [
+        0,
+        4
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "D",
+        "D"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 313
+      }
+    },
+    {
+      "id": "ot-22-medium",
+      "order": 22,
+      "difficulty": "medium",
+      "title": "Crimson Quadrant II-22",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        1,
+        1
+      ],
+      "goldGoal": [
+        4,
+        1
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        1,
+        2
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "R",
+        "R",
+        "U",
+        "U",
+        "D",
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 309
+      }
+    },
+    {
+      "id": "ot-23-medium",
+      "order": 23,
+      "difficulty": "medium",
+      "title": "Beveled Pavilion II-23",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "goldStart": [
+        4,
+        1
+      ],
+      "goldGoal": [
+        3,
+        2
+      ],
+      "silverStart": [
+        0,
+        3
+      ],
+      "silverGoal": [
+        1,
+        0
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "R",
+        "D",
+        "D",
+        "L",
+        "U",
+        "U",
+        "D"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 350
+      }
+    },
+    {
+      "id": "ot-24-medium",
+      "order": 24,
+      "difficulty": "medium",
+      "title": "Honed Terrace II-24",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        2,
+        2
+      ],
+      "goldGoal": [
+        1,
+        0
+      ],
+      "silverStart": [
+        4,
+        0
+      ],
+      "silverGoal": [
+        0,
+        3
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "U",
+        "U",
+        "L",
+        "L",
+        "D",
+        "L",
+        "L",
+        "U",
+        "U"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 316
+      }
+    },
+    {
+      "id": "ot-25-medium",
+      "order": 25,
+      "difficulty": "medium",
+      "title": "Foundry Gallery II-25",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "goldStart": [
+        0,
+        2
+      ],
+      "goldGoal": [
+        4,
+        1
+      ],
+      "silverStart": [
+        3,
+        4
+      ],
+      "silverGoal": [
+        0,
+        3
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "R",
+        "D",
+        "D",
+        "L",
+        "U",
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 286
+      }
+    },
+    {
+      "id": "ot-26-medium",
+      "order": 26,
+      "difficulty": "medium",
+      "title": "Vellum Atrium II-26",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        3,
+        3
+      ],
+      "goldGoal": [
+        4,
+        2
+      ],
+      "silverStart": [
+        0,
+        4
+      ],
+      "silverGoal": [
+        2,
+        2
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "D",
+        "D",
+        "L",
+        "L",
+        "U",
+        "R",
+        "D",
+        "R"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 339
+      }
+    },
+    {
+      "id": "ot-27-medium",
+      "order": 27,
+      "difficulty": "medium",
+      "title": "Silver Garden II-27",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        3,
+        1
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        4,
+        4
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "U",
+        "L",
+        "D",
+        "R",
+        "R",
+        "U",
+        "L",
+        "L",
+        "R"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 235
+      }
+    },
+    {
+      "id": "ot-28-medium",
+      "order": 28,
+      "difficulty": "medium",
+      "title": "Burnished Arbor II-28",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        0,
+        2
+      ],
+      "goldGoal": [
+        3,
+        3
+      ],
+      "silverStart": [
+        0,
+        3
+      ],
+      "silverGoal": [
+        4,
+        0
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "L",
+        "D",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R",
+        "D",
+        "R",
+        "R"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 320
+      }
+    },
+    {
+      "id": "ot-29-medium",
+      "order": 29,
+      "difficulty": "medium",
+      "title": "Polished Plaza II-29",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        4,
+        2
+      ],
+      "goldGoal": [
+        2,
+        0
+      ],
+      "silverStart": [
+        0,
+        0
+      ],
+      "silverGoal": [
+        0,
+        4
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "R",
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "U"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 287
+      }
+    },
+    {
+      "id": "ot-30-medium",
+      "order": 30,
+      "difficulty": "medium",
+      "title": "Woven Courtyard II-30",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "goldStart": [
+        0,
+        3
+      ],
+      "goldGoal": [
+        2,
+        4
+      ],
+      "silverStart": [
+        0,
+        4
+      ],
+      "silverGoal": [
+        3,
+        0
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "R",
+        "D",
+        "D",
+        "R",
+        "U",
+        "U",
+        "D",
+        "R",
+        "D"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 250
+      }
+    },
+    {
+      "id": "ot-31-medium",
+      "order": 31,
+      "difficulty": "medium",
+      "title": "Parlor Cloister II-31",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        3
+      ],
+      "goldGoal": [
+        1,
+        1
+      ],
+      "silverStart": [
+        3,
+        0
+      ],
+      "silverGoal": [
+        0,
+        4
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "U",
+        "R",
+        "U",
+        "U",
+        "L",
+        "D",
+        "L",
+        "U",
+        "L",
+        "L"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 313
+      }
+    },
+    {
+      "id": "ot-32-medium",
+      "order": 32,
+      "difficulty": "medium",
+      "title": "Folio Quadrant II-32",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "goldStart": [
+        2,
+        4
+      ],
+      "goldGoal": [
+        1,
+        3
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        2,
+        0
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "D",
+        "D",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "R"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 320
+      }
+    },
+    {
+      "id": "ot-33-medium",
+      "order": 33,
+      "difficulty": "medium",
+      "title": "Ochre Pavilion II-33",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        2,
+        1
+      ],
+      "goldGoal": [
+        1,
+        3
+      ],
+      "silverStart": [
+        1,
+        4
+      ],
+      "silverGoal": [
+        3,
+        1
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "R",
+        "U",
+        "U",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R",
+        "D"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 296
+      }
+    },
+    {
+      "id": "ot-34-medium",
+      "order": 34,
+      "difficulty": "medium",
+      "title": "Walnut Terrace II-34",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        4,
+        0
+      ],
+      "silverStart": [
+        4,
+        1
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "U",
+        "R",
+        "R",
+        "L",
+        "U",
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 307
+      }
+    },
+    {
+      "id": "ot-35-medium",
+      "order": 35,
+      "difficulty": "medium",
+      "title": "Cobalt Gallery II-35",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        0,
+        3
+      ],
+      "goldGoal": [
+        0,
+        1
+      ],
+      "silverStart": [
+        1,
+        2
+      ],
+      "silverGoal": [
+        3,
+        2
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "R",
+        "L",
+        "D",
+        "R",
+        "R",
+        "L",
+        "U"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 4,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 333
+      }
+    },
+    {
+      "id": "ot-36-medium",
+      "order": 36,
+      "difficulty": "medium",
+      "title": "Lacquered Atrium II-36",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        0,
+        3
+      ],
+      "goldGoal": [
+        1,
+        2
+      ],
+      "silverStart": [
+        3,
+        1
+      ],
+      "silverGoal": [
+        3,
+        3
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "D",
+        "L",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "R",
+        "R"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 293
+      }
+    },
+    {
+      "id": "ot-37-medium",
+      "order": 37,
+      "difficulty": "medium",
+      "title": "Tarnished Garden II-37",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        3,
+        0
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        2,
+        4
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "U",
+        "R",
+        "R",
+        "U",
+        "L",
+        "L",
+        "D",
+        "L",
+        "L",
+        "U"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 282
+      }
+    },
+    {
+      "id": "ot-38-medium",
+      "order": 38,
+      "difficulty": "medium",
+      "title": "Atelier Arbor II-38",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        4
+      ],
+      "goldGoal": [
+        4,
+        3
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        1,
+        1
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "U",
+        "L",
+        "L",
+        "D",
+        "D",
+        "L",
+        "R",
+        "U"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 346
+      }
+    },
+    {
+      "id": "ot-39-medium",
+      "order": 39,
+      "difficulty": "medium",
+      "title": "Linen Plaza II-39",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        2,
+        3
+      ],
+      "goldGoal": [
+        3,
+        1
+      ],
+      "silverStart": [
+        4,
+        4
+      ],
+      "silverGoal": [
+        1,
+        3
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "L",
+        "D",
+        "L",
+        "D",
+        "L",
+        "L",
+        "D",
+        "R",
+        "U"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 306
+      }
+    },
+    {
+      "id": "ot-40-medium",
+      "order": 40,
+      "difficulty": "medium",
+      "title": "Bronze Courtyard II-40",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        0,
+        2
+      ],
+      "goldGoal": [
+        0,
+        0
+      ],
+      "silverStart": [
+        3,
+        3
+      ],
+      "silverGoal": [
+        1,
+        3
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "D",
+        "R",
+        "D",
+        "D",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 272
+      }
+    },
+    {
+      "id": "ot-41-medium",
+      "order": 41,
+      "difficulty": "medium",
+      "title": "Amber Cloister II-41",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        2,
+        3
+      ],
+      "silverStart": [
+        1,
+        3
+      ],
+      "silverGoal": [
+        2,
+        4
+      ],
+      "par": 8,
+      "optimalDirections": [
+        "R",
+        "D",
+        "U",
+        "L",
+        "L",
+        "R",
+        "U",
+        "R"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 8,
+        "minDesyncsOnAllOptimalPaths": 3,
+        "replayDesyncs": 3,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 355
+      }
+    },
+    {
+      "id": "ot-42-medium",
+      "order": 42,
+      "difficulty": "medium",
+      "title": "Etched Quadrant II-42",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        2,
+        0
+      ],
+      "goldGoal": [
+        4,
+        3
+      ],
+      "silverStart": [
+        0,
+        4
+      ],
+      "silverGoal": [
+        1,
+        0
+      ],
+      "par": 9,
+      "optimalDirections": [
+        "R",
+        "D",
+        "R",
+        "R",
+        "D",
+        "R",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 9,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 281
+      }
+    },
+    {
+      "id": "ot-43-medium",
+      "order": 43,
+      "difficulty": "medium",
+      "title": "Fluted Pavilion II-43",
+      "subtitle": "Combine synchronized glides with deliberate wall bumps so Gold and Silver dock on the same turn.",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        1,
+        1
+      ],
+      "silverStart": [
+        2,
+        2
+      ],
+      "silverGoal": [
+        4,
+        2
+      ],
+      "par": 10,
+      "optimalDirections": [
+        "D",
+        "D",
+        "U",
+        "R",
+        "U",
+        "R",
+        "U",
+        "U",
+        "L",
+        "D"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 10,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 5,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 243
+      }
+    },
+    {
+      "id": "ot-44-spicy",
+      "order": 44,
+      "difficulty": "spicy",
+      "title": "Gallery Terrace III-44",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        1
+      ],
+      "goldGoal": [
+        1,
+        0
+      ],
+      "silverStart": [
+        1,
+        1
+      ],
+      "silverGoal": [
+        2,
+        0
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "R",
+        "R",
+        "U",
+        "U",
+        "R",
+        "R",
+        "D",
+        "D",
+        "L",
+        "L",
+        "U",
+        "L",
+        "L",
+        "D"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 7,
+        "replayDesyncs": 7,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 280
+      }
+    },
+    {
+      "id": "ot-45-spicy",
+      "order": 45,
+      "difficulty": "spicy",
+      "title": "Quarto Gallery III-45",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "goldStart": [
+        3,
+        2
+      ],
+      "goldGoal": [
+        4,
+        0
+      ],
+      "silverStart": [
+        1,
+        2
+      ],
+      "silverGoal": [
+        1,
+        4
+      ],
+      "par": 11,
+      "optimalDirections": [
+        "R",
+        "R",
+        "U",
+        "R",
+        "L",
+        "U",
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 11,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 305
+      }
+    },
+    {
+      "id": "ot-46-spicy",
+      "order": 46,
+      "difficulty": "spicy",
+      "title": "Garnet Atrium III-46",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        0,
+        3
+      ],
+      "silverStart": [
+        0,
+        0
+      ],
+      "silverGoal": [
+        2,
+        1
+      ],
+      "par": 12,
+      "optimalDirections": [
+        "U",
+        "U",
+        "R",
+        "U",
+        "U",
+        "L",
+        "D",
+        "R",
+        "R",
+        "D",
+        "R",
+        "U"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 12,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 8,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 313
+      }
+    },
+    {
+      "id": "ot-47-spicy",
+      "order": 47,
+      "difficulty": "spicy",
+      "title": "Birch Garden III-47",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        2,
+        2
+      ],
+      "goldGoal": [
+        1,
+        4
+      ],
+      "silverStart": [
+        2,
+        4
+      ],
+      "silverGoal": [
+        2,
+        1
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "R",
+        "R",
+        "D",
+        "L",
+        "D",
+        "D",
+        "R",
+        "U",
+        "U",
+        "L",
+        "U",
+        "R",
+        "D"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 307
+      }
+    },
+    {
+      "id": "ot-48-spicy",
+      "order": 48,
+      "difficulty": "spicy",
+      "title": "Velvet Arbor III-48",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        3,
+        1
+      ],
+      "goldGoal": [
+        0,
+        3
+      ],
+      "silverStart": [
+        1,
+        3
+      ],
+      "silverGoal": [
+        0,
+        2
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "L",
+        "R",
+        "U",
+        "U",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R",
+        "D",
+        "R",
+        "L",
+        "U",
+        "U"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 7,
+        "replayDesyncs": 7,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 281
+      }
+    },
+    {
+      "id": "ot-49-spicy",
+      "order": 49,
+      "difficulty": "spicy",
+      "title": "Engraved Plaza III-49",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        1
+      ],
+      "goldGoal": [
+        2,
+        0
+      ],
+      "silverStart": [
+        3,
+        0
+      ],
+      "silverGoal": [
+        4,
+        3
+      ],
+      "par": 11,
+      "optimalDirections": [
+        "U",
+        "R",
+        "U",
+        "U",
+        "L",
+        "D",
+        "L",
+        "R",
+        "D",
+        "L",
+        "U"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 11,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 295
+      }
+    },
+    {
+      "id": "ot-50-spicy",
+      "order": 50,
+      "difficulty": "spicy",
+      "title": "Sunlit Courtyard III-50",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        1,
+        1
+      ],
+      "silverStart": [
+        1,
+        2
+      ],
+      "silverGoal": [
+        4,
+        4
+      ],
+      "par": 12,
+      "optimalDirections": [
+        "D",
+        "R",
+        "D",
+        "L",
+        "R",
+        "R",
+        "U",
+        "U",
+        "L",
+        "U",
+        "R",
+        "U"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 12,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 285
+      }
+    },
+    {
+      "id": "ot-51-spicy",
+      "order": 51,
+      "difficulty": "spicy",
+      "title": "Cabinet Cloister III-51",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        2,
+        3
+      ],
+      "goldGoal": [
+        4,
+        0
+      ],
+      "silverStart": [
+        4,
+        3
+      ],
+      "silverGoal": [
+        2,
+        0
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "U",
+        "U",
+        "L",
+        "L",
+        "D",
+        "L",
+        "D",
+        "D",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 307
+      }
+    },
+    {
+      "id": "ot-52-spicy",
+      "order": 52,
+      "difficulty": "spicy",
+      "title": "Marble Quadrant III-52",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        0,
+        1
+      ],
+      "goldGoal": [
+        4,
+        4
+      ],
+      "silverStart": [
+        0,
+        3
+      ],
+      "silverGoal": [
+        2,
+        3
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "U",
+        "D",
+        "L",
+        "U",
+        "D",
+        "D",
+        "R",
+        "U",
+        "R",
+        "U",
+        "R",
+        "D",
+        "R",
+        "D"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 7,
+        "replayDesyncs": 7,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 329
+      }
+    },
+    {
+      "id": "ot-53-spicy",
+      "order": 53,
+      "difficulty": "spicy",
+      "title": "Copper Pavilion III-53",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        0,
+        0
+      ],
+      "goldGoal": [
+        1,
+        1
+      ],
+      "silverStart": [
+        1,
+        4
+      ],
+      "silverGoal": [
+        3,
+        0
+      ],
+      "par": 11,
+      "optimalDirections": [
+        "R",
+        "D",
+        "R",
+        "U",
+        "L",
+        "D",
+        "D",
+        "R",
+        "U",
+        "U",
+        "D"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 11,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 318
+      }
+    },
+    {
+      "id": "ot-54-spicy",
+      "order": 54,
+      "difficulty": "spicy",
+      "title": "Ivory Terrace III-54",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        4,
+        2
+      ],
+      "goldGoal": [
+        1,
+        2
+      ],
+      "silverStart": [
+        1,
+        0
+      ],
+      "silverGoal": [
+        4,
+        4
+      ],
+      "par": 12,
+      "optimalDirections": [
+        "L",
+        "U",
+        "U",
+        "R",
+        "R",
+        "D",
+        "U",
+        "L",
+        "U",
+        "U",
+        "R",
+        "R"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 12,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 304
+      }
+    },
+    {
+      "id": "ot-55-spicy",
+      "order": 55,
+      "difficulty": "spicy",
+      "title": "Milled Gallery III-55",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        0
+      ],
+      "goldGoal": [
+        2,
+        4
+      ],
+      "silverStart": [
+        0,
+        2
+      ],
+      "silverGoal": [
+        4,
+        1
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "U",
+        "U",
+        "R",
+        "R",
+        "D",
+        "D",
+        "R",
+        "D",
+        "R",
+        "D",
+        "R",
+        "R",
+        "U"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 323
+      }
+    },
+    {
+      "id": "ot-56-spicy",
+      "order": 56,
+      "difficulty": "spicy",
+      "title": "Chiseled Atrium III-56",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        3,
+        3
+      ],
+      "goldGoal": [
+        0,
+        4
+      ],
+      "silverStart": [
+        1,
+        2
+      ],
+      "silverGoal": [
+        2,
+        1
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "R",
+        "D",
+        "D",
+        "L",
+        "U",
+        "L",
+        "U",
+        "R",
+        "D",
+        "R",
+        "U",
+        "U",
+        "R",
+        "U"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 8,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 304
+      }
+    },
+    {
+      "id": "ot-57-spicy",
+      "order": 57,
+      "difficulty": "spicy",
+      "title": "Bindery Garden III-57",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        3,
+        1
+      ],
+      "goldGoal": [
+        3,
+        3
+      ],
+      "silverStart": [
+        1,
+        4
+      ],
+      "silverGoal": [
+        3,
+        0
+      ],
+      "par": 11,
+      "optimalDirections": [
+        "R",
+        "R",
+        "D",
+        "D",
+        "L",
+        "U",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 11,
+        "minDesyncsOnAllOptimalPaths": 4,
+        "replayDesyncs": 4,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 304
+      }
+    },
+    {
+      "id": "ot-58-spicy",
+      "order": 58,
+      "difficulty": "spicy",
+      "title": "Octavo Arbor III-58",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        1,
+        0
+      ],
+      "goldGoal": [
+        2,
+        4
+      ],
+      "silverStart": [
+        3,
+        2
+      ],
+      "silverGoal": [
+        2,
+        1
+      ],
+      "par": 12,
+      "optimalDirections": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L",
+        "U",
+        "R",
+        "R",
+        "D",
+        "R",
+        "R",
+        "U"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 12,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 323
+      }
+    },
+    {
+      "id": "ot-59-spicy",
+      "order": 59,
+      "difficulty": "spicy",
+      "title": "Onyx Plaza III-59",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goldStart": [
+        0,
+        3
+      ],
+      "goldGoal": [
+        1,
+        4
+      ],
+      "silverStart": [
+        4,
+        4
+      ],
+      "silverGoal": [
+        2,
+        0
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "R",
+        "D",
+        "D",
+        "L",
+        "D",
+        "D",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "R",
+        "R"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 314
+      }
+    },
+    {
+      "id": "ot-60-spicy",
+      "order": 60,
+      "difficulty": "spicy",
+      "title": "Gilded Courtyard III-60",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "goldStart": [
+        4,
+        0
+      ],
+      "goldGoal": [
+        3,
+        1
+      ],
+      "silverStart": [
+        1,
+        3
+      ],
+      "silverGoal": [
+        2,
+        4
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "D",
+        "R",
+        "R",
+        "D",
+        "L",
+        "U",
+        "R",
+        "U",
+        "U",
+        "R",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 8,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 323
+      }
+    },
+    {
+      "id": "ot-61-spicy",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Satin Cloister III-61",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "goldStart": [
+        1,
+        2
+      ],
+      "goldGoal": [
+        2,
+        1
+      ],
+      "silverStart": [
+        3,
+        4
+      ],
+      "silverGoal": [
+        0,
+        0
+      ],
+      "par": 11,
+      "optimalDirections": [
+        "R",
+        "R",
+        "D",
+        "L",
+        "D",
+        "R",
+        "D",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "revealToast": "Clean coupled routing! Every wall bump paid off right on par.",
+      "proof": {
+        "exactShortestPar": 11,
+        "minDesyncsOnAllOptimalPaths": 5,
+        "replayDesyncs": 5,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 275
+      }
+    },
+    {
+      "id": "ot-62-spicy",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Stamped Quadrant III-62",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "goldStart": [
+        1,
+        2
+      ],
+      "goldGoal": [
+        3,
+        0
+      ],
+      "silverStart": [
+        3,
+        1
+      ],
+      "silverGoal": [
+        3,
+        3
+      ],
+      "par": 12,
+      "optimalDirections": [
+        "U",
+        "U",
+        "D",
+        "L",
+        "U",
+        "L",
+        "D",
+        "D",
+        "R",
+        "D",
+        "L",
+        "U"
+      ],
+      "revealToast": "Flawless courtyard dance! Both brass automata docked in unison.",
+      "proof": {
+        "exactShortestPar": 12,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 6,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 265
+      }
+    },
+    {
+      "id": "ot-63-spicy",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Northlight Pavilion III-63",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goldStart": [
+        4,
+        3
+      ],
+      "goldGoal": [
+        2,
+        4
+      ],
+      "silverStart": [
+        2,
+        0
+      ],
+      "silverGoal": [
+        3,
+        4
+      ],
+      "par": 13,
+      "optimalDirections": [
+        "U",
+        "U",
+        "D",
+        "L",
+        "D",
+        "L",
+        "U",
+        "U",
+        "R",
+        "U",
+        "R",
+        "R",
+        "U"
+      ],
+      "revealToast": "Precision coupling! Gold and its 90° twin arrived on the exact turn.",
+      "proof": {
+        "exactShortestPar": 13,
+        "minDesyncsOnAllOptimalPaths": 6,
+        "replayDesyncs": 6,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 321
+      }
+    },
+    {
+      "id": "ot-64-spicy",
+      "order": 64,
+      "difficulty": "spicy",
+      "title": "Pocket Terrace III-64",
+      "subtitle": "Spicy coupled choreography—thread both brass walkers around six pillars for a simultaneous finish!",
+      "rows": 5,
+      "cols": 5,
+      "walls": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "goldStart": [
+        4,
+        4
+      ],
+      "goldGoal": [
+        4,
+        1
+      ],
+      "silverStart": [
+        0,
+        0
+      ],
+      "silverGoal": [
+        0,
+        4
+      ],
+      "par": 14,
+      "optimalDirections": [
+        "U",
+        "R",
+        "R",
+        "U",
+        "R",
+        "D",
+        "D",
+        "U",
+        "U",
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "revealToast": "Synchronized finish! Gold and Silver clicked onto their pedestals together.",
+      "proof": {
+        "exactShortestPar": 14,
+        "minDesyncsOnAllOptimalPaths": 7,
+        "replayDesyncs": 7,
+        "replayBothMoved": 7,
+        "maxDirectionRun": 2,
+        "reachableJointStates": 269
+      }
+    }
+  ]
+}

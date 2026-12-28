@@ -8,7 +8,7 @@
 
 import rawTrophyCatalogJson from '../../../content/shared/trophy-cabinet-catalog.json';
 import {
-  ALL_36_TROPHY_DISCIPLINES,
+  ALL_44_TROPHY_DISCIPLINES,
   type EvaluatedGenreTrophy,
   type EvaluatedOverallMilestone,
   type EvaluatedTrophyTierState,
@@ -182,7 +182,7 @@ export function hydrateOverallMilestonePlaques(
 export function hydrateGenreTrophyPlaques(
   snapshot: TrophyEvaluationSnapshot,
 ): HydratedGenreTrophy[] {
-  return ALL_36_TROPHY_DISCIPLINES.map((kind) => {
+  return ALL_44_TROPHY_DISCIPLINES.map((kind) => {
     const entry = TROPHY_CABINET_CATALOG.genreTrophies[kind];
     const ev: EvaluatedGenreTrophy = snapshot.genres[kind];
     return {

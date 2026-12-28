@@ -903,3 +903,32 @@
 .fb-root[data-reduced-motion='true'] .tc-toast {
   animation: none;
 }
+
+/* ---------- Sprint 7.3 Featured Originals Top Sub-Group ---------- */
+.tc-section--originals {
+  padding-top: 8px;
+  border-top: 2px solid var(--tc-gold-rim);
+}
+
+.tc-genre-card[data-original='true'] {
+  background: #FFFBF0;
+  border-color: rgba(154, 114, 40, 0.56);
+  border-top: 2.5px solid var(--tc-gold-rim);
+}
+
+.tc-original-kicker {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--tc-gold-ink);
+  line-height: 1.1;
+}
+
+.fb-root[data-high-contrast='true'] .tc-genre-card[data-original='true'] {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .tc-original-kicker {
+  color: var(--ink);
+}

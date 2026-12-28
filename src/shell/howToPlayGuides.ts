@@ -5,6 +5,7 @@
  */
 
 import rawHowToPlay from '../../content/shared/how-to-play-copy.json';
+import rawVol6LivingWit from '../../content/vol6/living-world-wit-vol6.json';
 import type { PuzzleKind } from '../contracts/puzzle';
 import {
   SPRINT4_HOW_TO_PLAY_GUIDES,
@@ -187,6 +188,38 @@ const CONTROLS_BY_KIND: Record<PuzzleKind, { touchTip: string; desktopTip: strin
     touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-nurikabe'].touchTip,
     desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-nurikabe'].desktopTip,
   },
+  'leap-spell': {
+    touchTip: 'Tap any letter peg to light open jump holes two squares away, then tap a glowing socket.',
+    desktopTip: 'Click any peg and click a lit landing hole; use Step Back or Reset anytime.',
+  },
+  'ortho-twins': {
+    touchTip: 'Tap the brass compass D-pad or swipe directly on the courtyard; Silver always turns 90° CW.',
+    desktopTip: 'Press Arrow keys or WASD (or click the D-pad) to steer Gold while Silver steps 90° CW.',
+  },
+  'bit-cascade': {
+    touchTip: 'Tap open 0 relays to plant or lift seed 1s; Gold Targets (◎) and Red Guards (×) never hold seeds.',
+    desktopTip: 'Click open 0 relays to toggle seeds and watch the wave ripple across the matrix.',
+  },
+  'brass-tension': {
+    touchTip: 'Tap any green-glowing pin whose number matches its row gauge plus column gauge.',
+    desktopTip: 'Click armed Gold (+1) circles or Copper (-1) octagons in exact sequence; Step Back unwinds.',
+  },
+  'stride-sort': {
+    touchTip: 'Tap a numbered tile K to auto-leap if only one partner exists, or tap a glowing ±K landing tile.',
+    desktopTip: 'Click any numbered brass tile to swap it exactly K spaces left or right; aim for Par!',
+  },
+  'self-count': {
+    touchTip: 'Tap an open square and pick a digit on the paper number pad below; green ✓ marks exact counts.',
+    desktopTip: 'Click a cell and press 1–5 (or Arrow keys to move, Backspace to clear).',
+  },
+  'twin-press': {
+    touchTip: 'Tap squares on the bottom Brass Stamp Carver to toggle raised teeth and watch the proof update.',
+    desktopTip: 'Hover or click stamp squares to highlight both upright (blue) and rotated (gold) hits.',
+  },
+  'sum-twin': {
+    touchTip: 'Tap a top slot and pick any active key on the paper keyboard; impossible keys dim automatically.',
+    desktopTip: 'Type A–Z directly, Backspace or Undo snaps straight back to the edited column, Arrows move.',
+  },
 };
 
 const FALLBACK_GUIDES: Partial<
@@ -246,6 +279,78 @@ const FALLBACK_GUIDES: Partial<
     ],
     proTip: 'Tap Shuffle on a stubborn word—fresh letter orders make answers pop.',
   },
+  'leap-spell': {
+    displayName: 'Leap-Spell',
+    steps: [
+      'Tap any letter peg to light up open jump holes two squares away.',
+      'Tap a lit hole to leap over the middle peg and stamp its letter into the Word Rail.',
+      'Clear down to one standing peg—it snaps in last to spell a real English word.',
+    ],
+    proTip: 'Work backward from the ending letter—the last standing peg fills the final slot!',
+  },
+  'ortho-twins': {
+    displayName: 'Ortho-Twins',
+    steps: [
+      'Tap a direction arrow (or swipe) to step Gold—Silver always steps 90° clockwise.',
+      'Press one walker against a courtyard wall to hold it steady while its twin moves freely.',
+      'Land Gold and Silver on their matching pedestals on the exact same step!',
+    ],
+    proTip: 'Stuck out of sync? Park one walker against a corner wall to realign its twin.',
+  },
+  'bit-cascade': {
+    displayName: 'Bit-Cascade',
+    steps: [
+      'Tap open 0 relays to plant your allotted 2 or 3 seed 1s.',
+      'Every 0 touching two or more orthogonal neighbor 1s flips to 1 in a chain wave.',
+      'Light every Gold Target (◎) while keeping every Red Guard (×) untouched at 0.',
+    ],
+    proTip: 'Shield every Red Guard (×) by letting at most one of its four neighbors flip to 1.',
+  },
+  'brass-tension': {
+    displayName: 'Brass Tension',
+    steps: [
+      'Find a pin whose printed number equals its current row gauge plus column gauge.',
+      'Tap Gold +1 circles to raise both gauges, or Copper -1 octagons to lower them.',
+      'Press every pin in exact order without stranding any remaining pin out of reach.',
+    ],
+    proTip: 'Think one tap ahead—pressing a pin changes gauges across its whole row and column.',
+  },
+  'stride-sort': {
+    displayName: 'Stride-Sort',
+    steps: [
+      'Tap any numbered tile K to leap-swap it with the tile sitting exactly K spaces away.',
+      'Single-partner tiles auto-leap on one tap; two-way tiles light both landing spots.',
+      'Arrange the entire row from 1 upward—match or beat Par to earn a Gold Seal!',
+    ],
+    proTip: 'Big numbers can only leap from the tray’s outer ends—anchor large tiles early!',
+  },
+  'self-count': {
+    displayName: 'Self-Count',
+    steps: [
+      'Tap a square and enter 1 to the grid size (1–4 on 4×4, 1–5 on 5×5).',
+      'Count every matching digit across that cell’s row and column, including itself once.',
+      'Make every square in the grid tell the exact truth about its own count.',
+    ],
+    proTip: 'A 1 must stand completely alone in its row and column—lock 1s first to narrow neighbors.',
+  },
+  'twin-press': {
+    displayName: 'Twin-Press',
+    steps: [
+      'Tap squares on the blank stamp block to carve or clear raised teeth.',
+      'Watch your live proof stamp twice: once upright and once turned 90°.',
+      'Match every blank, light-ink, and dark double-struck square on the target sheet.',
+    ],
+    proTip: 'Lock dark squares first—both twin spots need teeth—then clear every blank pair.',
+  },
+  'sum-twin': {
+    displayName: 'Sum-Twin',
+    steps: [
+      'Tap a top slot and pick any active letter (impossible keys dim automatically).',
+      'Watch the matching bottom letter auto-calculate so Top + Bottom equals the column sum.',
+      'Win when both rows spell two distinct, everyday English words at the same time.',
+    ],
+    proTip: 'Check extreme sums first—small totals force A–E letters, big totals force late ones.',
+  },
 };
 
 function findRawGuideOrNull(kind: string): RawGuideEntry | null {
@@ -285,6 +390,14 @@ const ALL_KINDS: PuzzleKind[] = [
   'cross-wordle',
   'clockwork-jumble',
   ...SPRINT4_PRESTAGE_KINDS,
+  'leap-spell',
+  'ortho-twins',
+  'bit-cascade',
+  'brass-tension',
+  'stride-sort',
+  'self-count',
+  'twin-press',
+  'sum-twin',
 ];
 
 export const HOW_TO_PLAY_GUIDES: Record<PuzzleKind, HowToPlayGuide> = ALL_KINDS.reduce(
@@ -322,11 +435,53 @@ export interface HowToPlayVolumeContext {
   volumeId?: string;
   issueNumber?: number;
   pageTitle?: string;
+  pageId?: string;
+}
+
+export interface Vol6KeeperTipEntry {
+  pageNumber: number;
+  pageId: string;
+  kind: PuzzleKind | string;
+  tip: string;
+}
+
+/** All 13 Issue No. 06 ("The Sunken Lighthouse Library") world-contextual Keeper's Tips */
+export const VOL6_KEEPERS_TIPS: readonly Vol6KeeperTipEntry[] = Array.isArray(
+  (rawVol6LivingWit as { keepersTips?: { byPage?: unknown } }).keepersTips?.byPage,
+)
+  ? (
+      rawVol6LivingWit as {
+        keepersTips: { byPage: Vol6KeeperTipEntry[] };
+      }
+    ).keepersTips.byPage
+  : [];
+
+export function getVol6KeepersTip(
+  kind: PuzzleKind | string,
+  pageId?: string,
+): string | null {
+  if (pageId) {
+    const exact = VOL6_KEEPERS_TIPS.find((entry) => entry.pageId === pageId);
+    if (exact?.tip) return exact.tip;
+    if (/^v6-p03-(?:dot-to-dot|coloring)-/i.test(pageId)) {
+      const studio = VOL6_KEEPERS_TIPS.find((entry) =>
+        /^v6-p03-(?:dot-to-dot|coloring)-/i.test(entry.pageId),
+      );
+      if (studio?.tip) return studio.tip;
+    }
+  }
+  const byKind = VOL6_KEEPERS_TIPS.find(
+    (entry) =>
+      entry.kind === kind ||
+      (kind === 'dot-to-dot' && entry.kind === 'coloring'),
+  );
+  return byKind?.tip ?? null;
 }
 
 /** World-authentic Field Guide tip attribution across all 10 anthology volumes & Brass Arcades */
 export function getVolumeTipHeading(volumeId?: string, issueNumber?: number): string {
   const id = (volumeId ?? '').trim().toLowerCase();
+  if (id === 'originals') return 'Inventor\u2019s Tip';
   if (id === 'arcade' || id === 'arcade2') return 'Watchmaker\u2019s Tip';
   const num =
     id.startsWith('vol') && /^\d+$/.test(id.slice(3))
@@ -344,7 +499,7 @@ export function getVolumeTipHeading(volumeId?: string, issueNumber?: number): st
     case 5:
       return 'Botanist\u2019s Tip';
     case 6:
-      return 'Archivist\u2019s Tip';
+      return 'Keeper\u2019s Tip';
     case 7:
       return 'Director\u2019s Tip';
     case 8:
@@ -370,6 +525,13 @@ export function getVolumeFieldNotesCopy(
   issueNumber?: number,
 ): VolumeFieldNotesCopy {
   const id = (volumeId ?? '').trim().toLowerCase();
+  if (id === 'originals') {
+    return {
+      title: 'Inventor\u2019s Field Notes',
+      spotDiffEmpty: 'Inspect every original brass workbench plate and log your findings here.',
+      whatsWrongEmpty: 'Inspect every original brass workbench plate and log your findings here.',
+    };
+  }
   if (id === 'arcade' || id === 'arcade2') {
     return {
       title: 'Watchmaker\u2019s Field Notes',
@@ -410,9 +572,9 @@ export function getVolumeFieldNotesCopy(
       };
     case 6:
       return {
-        title: 'Archivist\u2019s Field Notes',
-        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the archive inspection note here.',
-        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its catalog note here.',
+        title: 'Keeper\u2019s Field Notes',
+        spotDiffEmpty: 'Spot a difference between Plate A and Plate B to log the lighthouse keeper note here.',
+        whatsWrongEmpty: 'Spot an absurdity on the plate to ink its sunken-study note here.',
       };
     case 7:
       return {
@@ -530,7 +692,8 @@ export function getHowToPlayGuide(
             'Solve the full phrase before all six brass cleats slip loose on the observatory weather-kite.',
           ],
         };
-      case 6:
+      case 6: {
+        const vol6Tip = getVol6KeepersTip(kind, ctx?.pageId);
         return {
           ...base,
           title: ctx?.pageTitle?.trim() || 'Hold the Dive Bell!',
@@ -539,7 +702,9 @@ export function getHowToPlayGuide(
             'Tap letters on the A–Z keyboard to fill every matching blank.',
             'Solve the full phrase before all six bronze dive-bolts give way on the sunken lighthouse bell.',
           ],
+          ...(vol6Tip ? { proTip: vol6Tip } : {}),
         };
+      }
       case 7:
         return {
           ...base,
@@ -582,6 +747,13 @@ export function getHowToPlayGuide(
         };
       default:
         break;
+    }
+  }
+
+  if (resolvedIssueNum === 6) {
+    const vol6Tip = getVol6KeepersTip(kind, ctx?.pageId);
+    if (vol6Tip) {
+      return { ...base, proTip: vol6Tip };
     }
   }
 

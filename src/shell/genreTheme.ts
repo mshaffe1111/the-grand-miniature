@@ -53,7 +53,7 @@ export interface GenreThemeMeta {
   icon: GenreIconKey;
 }
 
-export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
+const CLASSIC_GENRE_THEMES: Record<string, GenreThemeMeta> = {
   'mini-crossword': {
     badge: 'WORD',
     sealMotto: 'WORD CRAFT',
@@ -301,7 +301,74 @@ export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
   },
 };
 
+const ORIGINAL_GENRE_THEMES: Record<string, GenreThemeMeta> = {
+  'leap-spell': {
+    badge: 'ONLY HERE',
+    sealMotto: 'WORD VAULT',
+    primary: '#1D4E89',
+    secondary: '#D49A2A',
+    icon: 'quill',
+  },
+  'ortho-twins': {
+    badge: 'ONLY HERE',
+    sealMotto: 'IN SYNC',
+    primary: '#653C78',
+    secondary: '#D49A2A',
+    icon: 'compass',
+  },
+  'bit-cascade': {
+    badge: 'ONLY HERE',
+    sealMotto: 'LIT CLEAN',
+    primary: '#1B6B6E',
+    secondary: '#D49A2A',
+    icon: 'lantern',
+  },
+  'brass-tension': {
+    badge: 'ONLY HERE',
+    sealMotto: 'BALANCED',
+    primary: '#8F5E1E',
+    secondary: '#C23B2B',
+    icon: 'numgrid',
+  },
+  'stride-sort': {
+    badge: 'ONLY HERE',
+    sealMotto: 'SORTED',
+    primary: '#9A3424',
+    secondary: '#D49A2A',
+    icon: 'ladder',
+  },
+  'self-count': {
+    badge: 'ONLY HERE',
+    sealMotto: 'EXACT COUNT',
+    primary: '#24536E',
+    secondary: '#D49A2A',
+    icon: 'calcudoku',
+  },
+  'twin-press': {
+    badge: 'ONLY HERE',
+    sealMotto: 'PROOF MATCH',
+    primary: '#7C242B',
+    secondary: '#D49A2A',
+    icon: 'mosaic',
+  },
+  'sum-twin': {
+    badge: 'ONLY HERE',
+    sealMotto: 'SUM BALANCED',
+    primary: '#266541',
+    secondary: '#D49A2A',
+    icon: 'tiles',
+  },
+};
+
+export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
+  ...CLASSIC_GENRE_THEMES,
+  ...ORIGINAL_GENRE_THEMES,
+} as Record<PuzzleKind, GenreThemeMeta>;
+
 export function getGenreTheme(kind: PuzzleKind | string): GenreThemeMeta {
+  if (kind in ORIGINAL_GENRE_THEMES) {
+    return ORIGINAL_GENRE_THEMES[String(kind)]!;
+  }
   if (kind in GENRE_THEMES) {
     return GENRE_THEMES[kind as PuzzleKind];
   }

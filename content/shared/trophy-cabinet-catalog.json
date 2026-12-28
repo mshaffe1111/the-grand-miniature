@@ -1,22 +1,23 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "3.0.0",
   "brandIdentity": "THE GRAND MINIATURE",
-  "releasePhase": "sprint7-trophy-cabinet",
+  "releasePhase": "sprint7-44-books-147-medals",
   "cabinetTitle": "The Collector's Trophy Cabinet",
-  "cabinetSubtitle": "Engraved Bronze, Silver, and Gold medallions struck for puzzle craft across all thirty-six disciplines.",
+  "cabinetSubtitle": "Engraved Bronze, Silver, and Gold medallions struck for puzzle craft across all forty-four disciplines.",
   "designContract": {
     "overallMilestoneFamilies": 5,
     "overallMilestoneTiers": 15,
-    "genreCount": 36,
-    "genreTrophyTiers": 108,
-    "totalTrophyTiers": 123,
+    "genreCount": 44,
+    "genreTrophyTiers": 132,
+    "totalTrophyTiers": 147,
     "maxTitleChars": 32,
     "maxInscriptionChars": 64,
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
     "zeroBannedSlop": true,
     "zeroVaultWords": true,
-    "presentation": "Walnut-and-brass collector medallion trays with engraved plaques—zero loud XP popups or blocky SaaS cards."
+    "presentation": "Walnut-and-brass collector medallion trays with engraved plaques—zero loud XP popups or blocky SaaS cards.",
+    "totalPlaques": 49
   },
   "tierDefinitions": {
     "bronze": {
@@ -47,14 +48,14 @@
   "cabinetUiCopy": {
     "drawerHeading": "Royal Collector's Medallions",
     "overallSectionTitle": "Grand Anthology Milestones",
-    "genreSectionTitle": "Thirty-Six Discipline Plaques",
+    "genreSectionTitle": "Forty-Four Discipline Plaques",
     "emptyCabinetLine": "Solve your first page to strike an opening Bronze medallion.",
     "unlockedBannerLabel": "MEDALLION STRUCK",
     "tierUpToast": "{tier} Medallion struck: {title}!",
     "lockedHintLine": "Engraved bronze, silver, and gold plaques await your ink.",
     "progressSummaryFormat": "{earned} of {total} Medallions Struck",
     "filterLabels": {
-      "all": "All Thirty-Six",
+      "all": "All Forty-Four",
       "earned": "Struck",
       "inProgress": "In Pursuit",
       "goldOnly": "Solid Gold"
@@ -114,9 +115,9 @@
         },
         "gold": {
           "id": "ms-variety-gold",
-          "title": "Master of the Thirty-Six",
-          "threshold": 36,
-          "criteria": "Conquer at least 1 puzzle in all 36 locked puzzle types.",
+          "title": "Master of the Forty-Four",
+          "threshold": 44,
+          "criteria": "Conquer at least 1 puzzle in all 44 locked puzzle types.",
           "inscription": "Every last craft in the house conquered from cover to cover."
         }
       }
@@ -1111,7 +1112,7 @@
         "title": "Grand Pavilion Warden",
         "threshold": 8,
         "criteria": "Solve 8 Lantern Tents boards, including 1 Spicy or Master.",
-        "inscription": "Eight Lantern Tents meadows pitched in spotless symmetry.",
+        "inscription": "Eight Lantern Tents meadows pitched in spotless balance.",
         "difficultyRequirement": "spicy-or-master"
       }
     },
@@ -1257,6 +1258,254 @@
         "threshold": 8,
         "criteria": "Solve 8 Brass Nurikabe boards, including 1 Spicy or Master.",
         "inscription": "Eight Nurikabe waters joined clean around every island.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "leap-spell": {
+      "genreKey": "leap-spell",
+      "displayName": "Leap-Spell",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-leap-spell-bronze",
+        "title": "First Peg Vault",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Leap-Spell board.",
+        "inscription": "Leapt your opening letter pegs into a crisp English word.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-leap-spell-silver",
+        "title": "Peg-Rail Wordsmith",
+        "threshold": 3,
+        "criteria": "Solve 3 Leap-Spell boards, including 1 Medium or Sharp.",
+        "inscription": "Three clean peg-jump chains landing right on the final slot.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-leap-spell-gold",
+        "title": "Grand Leap-Spell Maestro",
+        "threshold": 8,
+        "criteria": "Solve 8 Leap-Spell boards, including 1 Spicy or Master.",
+        "inscription": "Eight agile peg-jump boards vaulted straight to the last word.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "ortho-twins": {
+      "genreKey": "ortho-twins",
+      "displayName": "Ortho-Twins",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-ortho-twins-bronze",
+        "title": "Compass-Step Initiate",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Ortho-Twins board.",
+        "inscription": "Guided both coupled walkers onto their pedestals together.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-ortho-twins-silver",
+        "title": "Twin-Walker Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Ortho-Twins boards, including 1 Medium or Sharp.",
+        "inscription": "Three courtyard labyrinths synchronized ninety degrees apart.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-ortho-twins-gold",
+        "title": "Grand Automaton Marshal",
+        "threshold": 8,
+        "criteria": "Solve 8 Ortho-Twins boards, including 1 Spicy or Master.",
+        "inscription": "Eight coupled-walker courtyards mastered on the exact step.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "bit-cascade": {
+      "genreKey": "bit-cascade",
+      "displayName": "Bit-Cascade",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-bit-cascade-bronze",
+        "title": "Relay Spark Starter",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Bit-Cascade board.",
+        "inscription": "Planted clean seed 1s and lit every Gold Target safely.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-bit-cascade-silver",
+        "title": "Wave-Matrix Strategist",
+        "threshold": 3,
+        "criteria": "Solve 3 Bit-Cascade boards, including 1 Medium or Sharp.",
+        "inscription": "Three chain-reaction boards lit with zero Red Guards tripped.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-bit-cascade-gold",
+        "title": "Grand Cascade Commander",
+        "threshold": 8,
+        "criteria": "Solve 8 Bit-Cascade boards, including 1 Spicy or Master.",
+        "inscription": "Eight binary relay boards triggered with surgical precision.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "brass-tension": {
+      "genreKey": "brass-tension",
+      "displayName": "Brass Tension",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-brass-tension-bronze",
+        "title": "Gauge-Pin Apprentice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Brass Tension board.",
+        "inscription": "Balanced every row and column gauge on your first run.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-brass-tension-silver",
+        "title": "Chrono-Pin Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Brass Tension boards, including 1 Medium or Sharp.",
+        "inscription": "Three pin sequences pressed cleanly without stranding one.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-brass-tension-gold",
+        "title": "Master of Brass Tension",
+        "threshold": 8,
+        "criteria": "Solve 8 Brass Tension boards, including 1 Spicy or Master.",
+        "inscription": "Eight exacting gauge boards resolved in flawless sequence.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "stride-sort": {
+      "genreKey": "stride-sort",
+      "displayName": "Stride-Sort",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-stride-sort-bronze",
+        "title": "Distance-Leap Novice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Stride-Sort board.",
+        "inscription": "Vaulted your first scrambled tray cleanly into rising order.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-stride-sort-silver",
+        "title": "Acrobatic Tray Sorter",
+        "threshold": 3,
+        "criteria": "Solve 3 Stride-Sort boards, including 1 Medium or Sharp.",
+        "inscription": "Three exact-stride boards arranged neatly from one upward.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-stride-sort-gold",
+        "title": "Grand Stride-Sort Ace",
+        "threshold": 8,
+        "criteria": "Solve 8 Stride-Sort boards, including 1 Spicy or Master.",
+        "inscription": "Eight high-count trays sorted cleanly with acrobatic poise.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "self-count": {
+      "genreKey": "self-count",
+      "displayName": "Self-Count",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-self-count-bronze",
+        "title": "Census Grid Initiate",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Self-Count board.",
+        "inscription": "Filled your first grid where every digit told the truth.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-self-count-silver",
+        "title": "Tally-Matrix Savant",
+        "threshold": 3,
+        "criteria": "Solve 3 Self-Count boards, including 1 Medium or Sharp.",
+        "inscription": "Three census grids balanced across every row and column.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-self-count-gold",
+        "title": "Grand Census Sovereign",
+        "threshold": 8,
+        "criteria": "Solve 8 Self-Count boards, including 1 Spicy or Master.",
+        "inscription": "Eight pure-pattern census boards reconciled to the square.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "twin-press": {
+      "genreKey": "twin-press",
+      "displayName": "Twin-Press",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-twin-press-bronze",
+        "title": "Block-Carver Novice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Twin-Press board.",
+        "inscription": "Carved your first clean double-struck stamp proof.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-twin-press-silver",
+        "title": "Twin-Impression Artisan",
+        "threshold": 3,
+        "criteria": "Solve 3 Twin-Press boards, including 1 Medium or Sharp.",
+        "inscription": "Three crisp rotated proofs struck without a smudge.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-twin-press-gold",
+        "title": "Grand Printmaking Laureate",
+        "threshold": 8,
+        "criteria": "Solve 8 Twin-Press boards, including 1 Spicy or Master.",
+        "inscription": "Eight double-struck master blocks carved to perfection.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "sum-twin": {
+      "genreKey": "sum-twin",
+      "displayName": "Sum-Twin",
+      "isIllustratedArtGenre": false,
+      "isOriginal": true,
+      "featuredBadge": "ONLY HERE",
+      "bronze": {
+        "id": "tr-sum-twin-bronze",
+        "title": "Column-Sum Novice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Sum-Twin board.",
+        "inscription": "Balanced two stacked everyday words across every brass sum.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-sum-twin-silver",
+        "title": "Twin-Lexicon Balancer",
+        "threshold": 3,
+        "criteria": "Solve 3 Sum-Twin boards, including 1 Medium or Sharp.",
+        "inscription": "Three alphabet-sum pairs cracked cleanly from A to Z.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-sum-twin-gold",
+        "title": "Grand Sum-Twin Savant",
+        "threshold": 8,
+        "criteria": "Solve 8 Sum-Twin boards, including 1 Spicy or Master.",
+        "inscription": "Eight twin-word sum matrices unlocked without a single slip.",
         "difficultyRequirement": "spicy-or-master"
       }
     }
