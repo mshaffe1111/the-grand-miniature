@@ -27,7 +27,7 @@
       "type": "mini-crossword",
       "shortTitle": "Mini Crossword",
       "title": "Conservatory 5×5 Warm-Up",
-      "authorNote": "Five brisk rows built around a musical center—tune up your thumb pencil.",
+      "authorNote": "Lighthearted five-by-five wordplay with a bright midweek sparkle.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -489,7 +489,7 @@
       "type": "connections",
       "shortTitle": "Connections",
       "title": "Conservatory Four-Way Sort",
-      "subtitle": "Sort 16 letterpress tiles into four hidden sets—watch closely where DASH and DART truly belong.",
+      "subtitle": "Trace four subtle themes across sixteen deceptively familiar words.",
       "maxMistakes": 4,
       "shuffledTiles": [
         "DASH",
@@ -879,7 +879,7 @@
       "type": "classic-crossword",
       "shortTitle": "Classic Crossword",
       "title": "Conservatory 7×7 Finale",
-      "authorNote": "Four crisp seven-letter marquees closing the trilogy—zero Vol 1 or Vol 2 repeats.",
+      "authorNote": "A classic miniature crossword with rich, lively everyday crossings.",
       "rows": 7,
       "cols": 7,
       "grid": [

@@ -288,24 +288,30 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
         await page.reload({ waitUntil: 'networkidle' });
         await waitForCoverReady(page);
 
-        // 1. Verify library.json publishes all 6 live volumes
+        // 1. Verify library.json publishes all Sprint 5 baseline volumes (vol1..vol4, arcade, arcade2) + any newer issues in ascending order
         const library = await fetchJsonStrict<{ volumes: LibraryVolumeEntry[] }>(page, './puzzles/library.json');
         const liveIds = library.volumes.filter((v) => v.published !== false).map((v) => v.volumeId);
-        expect(liveIds, `[${vp.name}] library.json must publish all 6 live volumes`).toEqual([
-          'vol1',
-          'vol2',
-          'vol3',
-          'vol4',
+        for (const reqId of ['vol1', 'vol2', 'vol3', 'vol4', 'arcade', 'arcade2']) {
+          expect(liveIds, `[${vp.name}] library.json must publish ${reqId}`).toContain(reqId);
+        }
+        expect(liveIds.slice(-2), `[${vp.name}] arcade & arcade2 must trail issues`).toEqual([
           'arcade',
           'arcade2',
         ]);
 
-        // Verify paper-grain texture live
-        await assertImageAssetLive(page, './assets/textures/paper-grain.png', 'paper-grain');
+        // Verify live paper-grain texture (supports Sprint 6 WebP upgrade OR PNG fallback)
+        const liveGrainUrl = await page.evaluate(() => {
+          const v = getComputedStyle(document.documentElement).getPropertyValue('--paper-grain-url').trim();
+          const m = v.match(/url\(["']?([^"')]+)["']?\)/);
+          return m ? m[1] : './assets/textures/paper-grain.webp';
+        });
+        await assertImageAssetLive(page, liveGrainUrl, 'paper-grain');
 
-        // 2. Verify symmetrical 3x2 >=44px 6-volume shelf with ZERO horizontal/glyph clipping
+        // 2. Verify >=44px volume shelf with ZERO glyph clipping (3x2 grid for 6 vols; two-tier rail for 7+ vols)
         const shelfMetrics = await page.evaluate(() => {
           const vw = window.innerWidth;
+          const switcher = document.querySelector<HTMLElement>('.fb-cover-volume-switcher');
+          const isTwoTier = switcher?.getAttribute('data-two-row-shelf') === 'true';
           const tabs = Array.from(
             document.querySelectorAll<HTMLButtonElement>('.fb-cover-volume-switcher .fb-volume-tab'),
           );
@@ -319,7 +325,8 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
             if (r.height < 43.5) {
               violations.push(`${vid} height=${r.height.toFixed(1)}px (< 44px)`);
             }
-            if (r.left < -1 || r.right > vw + 1) {
+            const inScrollRail = Boolean(t.closest('.fb-volume-tier-issues'));
+            if (!inScrollRail && (r.left < -1 || r.right > vw + 1)) {
               violations.push(`${vid} clipped horizontally [${r.left.toFixed(1)}..${r.right.toFixed(1)}] vs vw=${vw}`);
             }
             if (t.scrollWidth > t.clientWidth + 2) {
@@ -333,14 +340,16 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
           const rowCounts = Array.from(rows.entries())
             .sort((a, b) => a[0] - b[0])
             .map((e) => e[1]);
-          return { count: tabs.length, rowCounts, violations };
+          return { count: tabs.length, isTwoTier, rowCounts, violations };
         });
 
-        expect(shelfMetrics.count, `[${vp.name}] 6 cover volume tabs rendered`).toBe(6);
-        expect(shelfMetrics.rowCounts, `[${vp.name}] 6-volume shelf must lay out as symmetrical 3x2 grid`).toEqual([
-          3, 3,
-        ]);
-        expect(shelfMetrics.violations, `[${vp.name}] 6-volume shelf >=44px & zero clip`).toEqual([]);
+        expect(shelfMetrics.count, `[${vp.name}] >= 6 cover volume tabs rendered`).toBeGreaterThanOrEqual(6);
+        if (shelfMetrics.count === 6 && !shelfMetrics.isTwoTier) {
+          expect(shelfMetrics.rowCounts, `[${vp.name}] 6-volume shelf must lay out as symmetrical 3x2 grid`).toEqual([
+            3, 3,
+          ]);
+        }
+        expect(shelfMetrics.violations, `[${vp.name}] volume shelf >=44px & zero clip`).toEqual([]);
 
         // 3. Cycle all 6 covers and verify each cover art loads cleanly (naturalWidth >= 1024)
         for (const vid of liveIds) {
@@ -741,7 +750,10 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
 
         await dialog.locator('[data-testid="awards-tab-omnibus"]').click();
         const omnibusCount = await dialog.locator('button.fb-award-plaque').count();
-        expect(omnibusCount, 'Almanac & Arcade collector tab has 24 stamps (36 total)').toBe(24);
+        expect(
+          omnibusCount,
+          'Almanac & Arcade collector tab has >= 24 stamps (36+ total across Sprint 5/6+)',
+        ).toBeGreaterThanOrEqual(24);
 
         for (const id of [
           'award-33-express-conductor',
@@ -1060,7 +1072,15 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
       await page.reload({ waitUntil: 'networkidle' });
       await waitForCoverReady(page);
 
-      // ── 1. [P2-POLISH-6TAB-ORDER]: Exact 6-tab visual order (Row 1: Vol. 01..03, Row 2: Vol. 04 | Arcade | Arcade II) ──
+      // ── 1. [P2-POLISH-6TAB-ORDER]: Exact visual tab order (Issues Vol. 01..04+ ascending, followed by Arcade | Arcade II) ──
+      const a2Manifest = await fetchJsonStrict<VolumeManifestJson>(page, './puzzles/arcade2/manifest.json');
+      let liveArcade2Boards = 0;
+      for (const pg of a2Manifest.pages) {
+        const pack = await fetchJsonStrict<{ boards?: unknown[] }>(page, pg.dataUrl);
+        liveArcade2Boards += Array.isArray(pack.boards) ? pack.boards.length : 0;
+      }
+      expect(liveArcade2Boards, '[PASS41A] Live Arcade II compiled boards >= 268').toBeGreaterThanOrEqual(268);
+
       const coverTabOrder = await page.evaluate(() => {
         const tabs = Array.from(
           document.querySelectorAll<HTMLElement>('.fb-cover-volume-switcher .fb-volume-tab'),
@@ -1078,23 +1098,33 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
         return measured;
       });
       expect(
-        coverTabOrder.map((t) => t.id),
-        '[PASS41A] Cover 6-tab visual order must be vol1, vol2, vol3, vol4, arcade, arcade2',
-      ).toEqual(['vol1', 'vol2', 'vol3', 'vol4', 'arcade', 'arcade2']);
+        coverTabOrder.slice(0, 4).map((t) => t.id),
+        '[PASS41A] Cover first 4 issue tabs must be vol1, vol2, vol3, vol4',
+      ).toEqual(['vol1', 'vol2', 'vol3', 'vol4']);
       expect(
-        coverTabOrder.map((t) => t.label),
-        '[PASS41A] Cover 6-tab visual labels must read Vol. 01..04, Arcade, Arcade II',
-      ).toEqual(['Vol. 01', 'Vol. 02', 'Vol. 03', 'Vol. 04', 'Arcade', 'Arcade II']);
+        coverTabOrder.slice(-2).map((t) => t.id),
+        '[PASS41A] Cover final 2 arcade tabs must be arcade, arcade2',
+      ).toEqual(['arcade', 'arcade2']);
+      expect(
+        coverTabOrder.slice(0, 4).map((t) => t.label),
+        '[PASS41A] Cover first 4 issue labels must read Vol. 01..04',
+      ).toEqual(['Vol. 01', 'Vol. 02', 'Vol. 03', 'Vol. 04']);
+      expect(
+        coverTabOrder.slice(-2).map((t) => t.label),
+        '[PASS41A] Cover final 2 labels must read Arcade, Arcade II',
+      ).toEqual(['Arcade', 'Arcade II']);
 
-      // ── 2. [P2-POLISH-SPRINT5-KEEPSAKE-COPY] + [PASS41C-KEEPSAKE-SCROLL-CLOSE]: Keepsake Drawer 268 boards & Close stays unclipped after scrolling to Conductor's Vault ──
+      // ── 2. [P2-POLISH-SPRINT5-KEEPSAKE-COPY] + [PASS41C-KEEPSAKE-SCROLL-CLOSE]: Keepsake Drawer reflects expanded Arcade II board count (420+ w/ lazy waves) & Close stays unclipped after scrolling to Conductor's Vault ──
       await page.locator('.fb-cover button', { hasText: /Keepsake/i }).first().click();
       const keepsakeDialog = page.getByRole('dialog');
       await expect(keepsakeDialog, '[PASS41A] Keepsake dialog visible').toBeVisible({ timeout: 6000 });
       const keepsakeText = (await keepsakeDialog.innerText()) ?? '';
+      const keepsakeA2Match = keepsakeText.match(/Grand Brass Arcade[\s\S]{0,140}?(\d{3,4})\s+solver-proven\s+boards/i);
+      const keepsakeA2Count = keepsakeA2Match ? Number(keepsakeA2Match[1]) : 0;
       expect(
-        keepsakeText,
-        '[PASS41A] Keepsake shelf must reflect 268 solver-proven Arcade II boards',
-      ).toContain('268');
+        keepsakeA2Count,
+        `[PASS41A] Keepsake Arcade II shelf must reflect >= 420 solver-proven boards (got ${keepsakeA2Count})`,
+      ).toBeGreaterThanOrEqual(420);
       expect(
         keepsakeText,
         '[PASS41A] Keepsake shelf must NEVER show stale 115/116 board counts',
@@ -1150,9 +1180,13 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
         return measured.map((t) => t.id);
       });
       expect(
-        tocTabOrder,
-        '[PASS41A] TOC 6-tab visual order must be vol1, vol2, vol3, vol4, arcade, arcade2',
-      ).toEqual(['vol1', 'vol2', 'vol3', 'vol4', 'arcade', 'arcade2']);
+        tocTabOrder.slice(0, 4),
+        '[PASS41A] TOC first 4 issue tabs must be vol1, vol2, vol3, vol4',
+      ).toEqual(['vol1', 'vol2', 'vol3', 'vol4']);
+      expect(
+        tocTabOrder.slice(-2),
+        '[PASS41A] TOC final 2 arcade tabs must be arcade, arcade2',
+      ).toEqual(['arcade', 'arcade2']);
 
       const arcade2ShelfCard = page
         .locator('li.fb-hub-vol2-item', {
@@ -1163,7 +1197,12 @@ test.describe('Sprint 5 Unmocked 6-Volume Launch Certification [S5-VOL4-6VOL-LIV
         timeout: 6000,
       });
       const shelfText = (await arcade2ShelfCard.innerText()) ?? '';
-      expect(shelfText, '[PASS41A] TOC Arcade II shelf card must show 268 boards').toContain('268');
+      const shelfA2Match = shelfText.match(/(\d{3,4})\s+(?:solver-proven\s+)?boards/i);
+      const shelfA2Count = shelfA2Match ? Number(shelfA2Match[1]) : 0;
+      expect(
+        shelfA2Count,
+        `[PASS41A] TOC Arcade II shelf card must show >= 420 boards (got ${shelfA2Count}, text=${JSON.stringify(shelfText)})`,
+      ).toBeGreaterThanOrEqual(420);
       expect(shelfText, '[PASS41A] TOC Arcade II shelf card must NEVER say 115/116').not.toMatch(
         /\b11[56]\b/,
       );

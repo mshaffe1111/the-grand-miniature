@@ -4,7 +4,7 @@
   "issueNumber": 12,
   "title": "THE GRAND MINIATURE",
   "subtitle": "The Grand Brass Arcade \u2014 Vol. 2",
-  "editionLabel": "ARCADE II \u00b7 268 BOARDS",
+  "editionLabel": "ARCADE II \u00b7 420 BOARDS",
   "coverArtUrl": "./assets/art/arcade2-cover.webp",
   "pages": [
     {
@@ -75,7 +75,7 @@
       "shortTitle": "Starlight Battle",
       "subtitle": "Place exact astrolabe stars in every row, column, and jewel chamber with zero 8-way touching beams.",
       "estimatedMinutes": 7,
-      "difficulty": "spicy",
+      "difficulty": "medium",
       "dataUrl": "./puzzles/arcade2/a11-starlight-battle.json",
       "thumbnailUrl": "./assets/art/thumbs/arcade2-p06.webp"
     },
@@ -111,7 +111,7 @@
       "shortTitle": "Brass Nurikabe",
       "subtitle": "Carve one unbroken sea-glass stream with zero 2\u00d72 pools around every numbered miniature island.",
       "estimatedMinutes": 7,
-      "difficulty": "spicy",
+      "difficulty": "medium",
       "dataUrl": "./puzzles/arcade2/a14-brass-nurikabe.json",
       "thumbnailUrl": "./assets/art/thumbs/arcade2-p09.webp"
     }

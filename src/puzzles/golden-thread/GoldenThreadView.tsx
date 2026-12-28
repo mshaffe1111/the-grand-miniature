@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyGoldenThread,
+  isCampaignPuzzleId,
+  loadLazyGoldenThread,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -50,7 +57,18 @@ export const GoldenThreadView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getGoldenThreadSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getGoldenThreadSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyGoldenThread(),
+    () => loadLazyGoldenThread(),
+    `gt-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<GoldenThreadState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateGoldenThreadState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -93,8 +111,24 @@ export const GoldenThreadView: React.FC<
     getProgressPercent: () =>
       computeGoldenThreadProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const hydrated = hydrateGoldenThreadState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    solvedFiredRef.current = evaluateGoldenThread(hydrated, nextBoard).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const activePathRef = useRef<ThreadCoord[]>(activePath);
   activePathRef.current = activePath;
   const lockedTilesRef = useRef(lockedTiles);
@@ -170,7 +204,10 @@ export const GoldenThreadView: React.FC<
   }, []);
 
   // Re-hydrate on puzzle.id change
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -208,10 +245,11 @@ export const GoldenThreadView: React.FC<
       setFocusedCoord(null);
       setRibbonFlash(null);
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialGoldenThreadState(0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialGoldenThreadState(curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -251,8 +289,10 @@ export const GoldenThreadView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: targetBoard.revealToast ?? GOLDEN_THREAD_WIT.winQuip,
@@ -265,21 +305,21 @@ export const GoldenThreadView: React.FC<
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
-  // Full multi-step Undo/Redo (even post-solve!)
+  // Full multi-step Undo/Redo during active play (disabled once solved!)
   useEffect(() => {
     onCapabilitiesChange({
-      canUndo: state.undoStack.length > 0,
-      canRedo: state.redoStack.length > 0,
+      canUndo: !isSolvedNow && state.undoStack.length > 0,
+      canRedo: !isSolvedNow && state.redoStack.length > 0,
       canHint: !isSolvedNow,
       isZoomed: false,
     });
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
-        label: `GOLDEN THREAD${boardTag}`,
+        label: `WORD STRANDS${boardTag}`,
         text: activePuzzle.revealToast ?? GOLDEN_THREAD_WIT.winQuip,
         counter: `${evaluation.foundTotalCount}/${evaluation.totalWordsCount}`,
       });
@@ -301,20 +341,50 @@ export const GoldenThreadView: React.FC<
     seedPool.length,
   ]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      setActivePath([]);
+      activePathRef.current = [];
+      setFocusedCoord(null);
+      setRibbonFlash(null);
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialGoldenThreadState(clampedIdx), nextBoard);
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    setActivePath([]);
-    activePathRef.current = [];
-    setFocusedCoord(null);
-    setRibbonFlash(null);
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialGoldenThreadState(nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const goldenSummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Word Strands #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: goldenSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   const triggerHint = useCallback(
     (useSpoolCharge: boolean) => {
@@ -354,14 +424,24 @@ export const GoldenThreadView: React.FC<
         triggerHint(false);
       },
       undo() {
-        if (stateRef.current.undoStack.length === 0) return;
+        if (
+          evaluateGoldenThread(stateRef.current, activePuzzleRef.current).isSolved ||
+          stateRef.current.undoStack.length === 0
+        ) {
+          return;
+        }
         onPlayFoley('ui_click');
         setActivePath([]);
         activePathRef.current = [];
         persistState(undoGoldenThread(stateRef.current));
       },
       redo() {
-        if (stateRef.current.redoStack.length === 0) return;
+        if (
+          evaluateGoldenThread(stateRef.current, activePuzzleRef.current).isSolved ||
+          stateRef.current.redoStack.length === 0
+        ) {
+          return;
+        }
         onPlayFoley('ui_click');
         setActivePath([]);
         activePathRef.current = [];
@@ -399,11 +479,11 @@ export const GoldenThreadView: React.FC<
       activePathRef.current = [];
 
       if (res.kind === 'spangram') {
-        onPlayFoley('reveal_pop', { pitchRate: 1.15 });
+        onPlayFoley('glass_lantern_chime', { volume: 0.88, pitchRate: 1.08 });
         triggerFlash('gold', res.message, 2400);
         persistState(res.state);
       } else if (res.kind === 'theme-word') {
-        onPlayFoley('reveal_pop', { pitchRate: 1.04 });
+        onPlayFoley('glass_lantern_chime', { volume: 0.8, pitchRate: 1.02 });
         triggerFlash('teal', res.message, 1900);
         persistState(res.state);
       } else if (res.kind === 'bonus-word') {
@@ -834,7 +914,7 @@ export const GoldenThreadView: React.FC<
               evaluation.spangramFound ? 'Thread found!' : 'Thread hidden'
             }`
           : `${evaluation.foundThemeCount}/${evaluation.totalThemeCount} theme words · ${
-              evaluation.spangramFound ? 'Golden Thread spun' : 'Golden Thread hidden'
+              evaluation.spangramFound ? 'Word Strands spun' : 'Word Strands hidden'
             }`;
 
   const renderThemeHeaderAndRibbon = () => (
@@ -1001,6 +1081,7 @@ export const GoldenThreadView: React.FC<
         <button
           type="button"
           data-golden-next="true"
+          data-next-puzzle-btn="true"
           onClick={handlePlayNextBoard}
           style={{
             flex: isLandscape ? '0 0 auto' : '1 1 0',

@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw
 from jsonschema import Draft202012Validator
@@ -60,11 +61,11 @@ def compile_vol5_hangman(
         stage_urls.append(f"./assets/art/hangman-stargardener-{idx}.webp")
         processed_imgs.append(im)
 
-    # Crisp 640x480 gallery thumbnail (full-bleed Stage 0 Master cleanly centered on Star-Gardener, Kite & 6 cleats!)
+    # Crisp Option-B 512x384 q=82 gallery thumbnail ([GT-08] >= 480px, centered on Star-Gardener, Kite & 6 cleats!)
     s0 = processed_imgs[0]
-    thumb0 = s0.crop((64, 48, 1536, 1152)).resize((640, 480), Image.Resampling.LANCZOS)
+    thumb0 = s0.crop((64, 48, 1536, 1152)).resize((512, 384), Image.Resampling.LANCZOS)
     thumb_path = thumbs_dir / thumb_name
-    thumb0.save(thumb_path, format="WEBP", quality=88, method=6)
+    thumb0.save(thumb_path, format="WEBP", quality=82, method=6)
     locked_rels.append(f"public/assets/art/thumbs/{thumb_name}")
 
     # 7-panel continuity & headroom contact sheet (4x2 grid)
@@ -119,7 +120,9 @@ def compile_vol5_hangman(
     assert not errs, f"Schema error in {out_json}: {[e.message for e in errs[:3]]}"
 
     out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    tmp_json = out_json.with_suffix(".json.tmp")
+    tmp_json.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    os.replace(tmp_json, out_json)
 
     if lock_protected:
         prot_path = Path("assets-raw/PROTECTED_ASSETS.json")
@@ -128,7 +131,9 @@ def compile_vol5_hangman(
             p = Path(rel)
             if p.exists():
                 prot["assets"][rel] = hashlib.sha256(p.read_bytes()).hexdigest()
-        prot_path.write_text(json.dumps(prot, indent=2) + "\n", encoding="utf-8")
+        tmp_prot = prot_path.with_suffix(".json.tmp")
+        tmp_prot.write_bytes((json.dumps(prot, indent=2) + "\n").encode("utf-8"))
+        os.replace(tmp_prot, prot_path)
 
     return {
         "stages": 7,

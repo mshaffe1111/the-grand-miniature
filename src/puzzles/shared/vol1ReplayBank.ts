@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 1 Replay Bank Adapter (`content/vol1/vol1-replay-bank.json`).
  * Powers zero-clutter post-round bonus board switchers across Vol. 1:
@@ -266,8 +267,8 @@ function mapBonusCrossword(
   return {
     id: raw.id,
     kind,
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -298,7 +299,7 @@ function mapBonusConnections(raw: RawConnectionsBoard): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: mappedGroups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -341,7 +342,7 @@ function mapBonusMurdle(raw: RawMurdleCase): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -425,7 +426,7 @@ function mapBonusNonogram(raw: RawNonogramBoard): NonogramData {
   return {
     id: raw.id,
     kind: 'nonogram',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     revealTitle: raw.revealTitle,
     rows: raw.rows,
     cols: raw.cols,
@@ -451,7 +452,7 @@ function mapBonusWordSearch(raw: RawWordSearchBoard): WordSearchData {
   return {
     id: raw.id,
     kind: 'word-search',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     theme: raw.shortTitle,
     editorialIntro: raw.editorialIntro,
     revealToast: raw.revealToast,
@@ -584,7 +585,7 @@ export function getRebusReplayPool(primary: RebusData): RebusData[] {
     pools.push({
       id: 'p09b-rebus-curio-encore',
       kind: 'rebus',
-      title: 'Curio Cabinet Bonus Sight-Puns',
+      title: 'Curio Cabinet Sight-Puns',
       subtitle: 'Two extra brass-framed visual idioms from the Royal Pocket Press.',
       items: rawList.map(mapBonusRebusItem),
     });

@@ -9,11 +9,22 @@ import {
 } from '../../contracts';
 import { getMazeZipSolvedLine, getMazeZipWitLine } from '../shared/livingWorldWit';
 import { getVol2MazeZipReplayPool } from '../shared/vol2ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5aModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyMazeZip,
   isCampaignPuzzleId,
-  loadWave5aModule,
+  loadLazyMazeZip,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -52,36 +63,44 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
 }) => {
   const baseReplayPool = useMemo(() => getVol2MazeZipReplayPool(puzzle), [puzzle]);
   const { extras: wave5Mazes, loading: lazyLoading } = useLazyReplayExtras(
-    isCampaignPuzzleId(puzzle.id) && puzzle.mode === 'maze',
-    () => getCachedWave5aModule()?.getWave5Mazes() ?? null,
-    () => loadWave5aModule().then((m) => m.getWave5Mazes()),
-    `maze-w5a:${puzzle.id}:${puzzle.mode}`,
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyMazeZip(puzzle.mode),
+    () => loadLazyMazeZip(puzzle.mode),
+    `maze-lazy:${puzzle.id}:${puzzle.mode}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Mazes.length === 0) return baseReplayPool;
     const seen = new Set(baseReplayPool.map((b) => b.id));
     return [...baseReplayPool, ...wave5Mazes.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, wave5Mazes]);
-  const [replayIndex, setReplayIndex] = useState<number>(() => {
-    const savedIdx = (savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
-  });
+  const [replayIndex, setReplayIndex] = useState<number>(() =>
+    resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MazeZipState & { replayIndex?: number; boardId?: string }) | null,
+    ),
+  );
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
   const [state, setState] = useState<MazeZipState>(() =>
-    hydrateMazeZipState(activePuzzle, savedState),
+    hydrateMazeZipState(activePuzzle, guardSavedStateForBoard(savedState, activePuzzle.id)),
   );
-  const deepMazeHydratedRef = useRef(false);
+  const deepMazeHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepMazeHydratedRef.current) return;
-    const savedIdx = (savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (lazyLoading || deepMazeHydratedForRef.current === puzzle.id) return;
+    deepMazeHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MazeZipState & { replayIndex?: number; boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepMazeHydratedRef.current = true;
       const targetBoard = replayPool[savedIdx] ?? puzzle;
       setReplayIndex(savedIdx);
       replayIndexRef.current = savedIdx;
       activePuzzleRef.current = targetBoard;
-      const next = hydrateMazeZipState(targetBoard, savedState);
+      const next = hydrateMazeZipState(
+        targetBoard,
+        guardSavedStateForBoard(savedState, targetBoard.id),
+      );
       setState(next);
       stateRef.current = next;
       solvedFiredRef.current = isMazeZipSolved(next, targetBoard);
@@ -116,14 +135,22 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     startSnapshot: [],
   });
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const savedIdx = (savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const clampedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MazeZipState & { replayIndex?: number; boardId?: string }) | null,
+    );
     const targetBoard = replayPool[clampedIdx] ?? puzzle;
     setReplayIndex(clampedIdx);
     replayIndexRef.current = clampedIdx;
     activePuzzleRef.current = targetBoard;
-    const next = hydrateMazeZipState(targetBoard, savedState);
+    const next = hydrateMazeZipState(
+      targetBoard,
+      guardSavedStateForBoard(savedState, targetBoard.id),
+    );
     setState(next);
     stateRef.current = next;
     setLivePath(null);
@@ -152,14 +179,16 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
       setLivePath(null);
       livePathRef.current = null;
       startedAtRef.current = Date.now();
-      setReplayIndex(0);
-      replayIndexRef.current = 0;
-      activePuzzleRef.current = puzzle;
-      const fresh = createInitialMazeZipState(puzzle);
+      const curIdx = Math.min(Math.max(0, replayIndexRef.current), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      setReplayIndex(curIdx);
+      replayIndexRef.current = curIdx;
+      activePuzzleRef.current = curBoard;
+      const fresh = createInitialMazeZipState(curBoard);
       stateRef.current = fresh;
       setState(fresh);
     }
-  }, [puzzle, savedState]);
+  }, [puzzle, replayPool, savedState]);
 
   const activePath = livePath ?? state.path;
   const isSolvedNow = isMazeZipSolved(state, activePuzzle);
@@ -168,13 +197,18 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeMazeZipProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused:
-      lazyLoading &&
-      ((savedState as (MazeZipState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
-        baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (MazeZipState & { replayIndex?: number; boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const sortedWaypoints = useMemo(() => getSortedWaypoints(activePuzzle), [activePuzzle]);
   const reachedWaypoints = useMemo(
@@ -190,7 +224,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
       stateRef.current = next;
       setState(next);
       onStateChange(
-        stripTransientUndoForSave(envelope),
+        withBoardSaveStamp(envelope, targetBoard.id),
         computeMazeZipProgressPercent(next, targetBoard),
       );
 
@@ -199,8 +233,10 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
           solvedFiredRef.current = true;
           setCelebrating(true);
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.rows >= 6 ? 'medium' : 'easy',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: getMazeZipSolvedLine(targetBoard.id) ?? targetBoard.flavorNote,
@@ -214,21 +250,68 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextBoard = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      setCelebrating(false);
+      setLivePath(null);
+      livePathRef.current = null;
+      startedAtRef.current = Date.now();
+      setReplayIndex(clampedIdx);
+      replayIndexRef.current = clampedIdx;
+      activePuzzleRef.current = nextBoard;
+      onPlayFoley('page_flip');
+      persistState(createInitialMazeZipState(nextBoard), nextBoard, clampedIdx);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: replayPool.length,
+        items: replayPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title:
+            sanitizeBoardTitle(b.title) ||
+            `${b.mode === 'zip' ? 'Zip' : 'Maze'} #${idx + 1}`,
+          difficulty: b.rows >= 6 ? 'medium' : 'easy',
+          mode: b.mode,
+          solved: false,
+        })),
+      });
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handlePlayBonusBoard = useCallback(() => {
     if (replayPool.length <= 1) return;
     const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
-    const nextBoard = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setCelebrating(false);
-    setLivePath(null);
-    livePathRef.current = null;
-    startedAtRef.current = Date.now();
-    setReplayIndex(nextIdx);
-    replayIndexRef.current = nextIdx;
-    activePuzzleRef.current = nextBoard;
-    onPlayFoley('page_flip');
-    persistState(createInitialMazeZipState(nextBoard), nextBoard, nextIdx);
-  }, [onPlayFoley, persistState, puzzle, replayPool]);
+    handleJumpToBoard(nextIdx);
+  }, [handleJumpToBoard, replayPool.length]);
+
+  const mazeSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title:
+          sanitizeBoardTitle(b.title) ||
+          `${b.mode === 'zip' ? 'Zip' : 'Maze'} #${idx + 1}`,
+        difficulty: b.rows >= 6 ? 'medium' : 'easy',
+        mode: b.mode,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: mazeSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Direct finger-drag canvas — no Shell keyboard dock needed
   useEffect(() => {
@@ -269,36 +352,37 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
   const isNarrowLandscape = isLandscape && containerSize.width > 0 && containerSize.width < 640;
 
   // Crisp <= 65 char Context Strip (wired with Vol. 2 Bottle-Archipelago wit!)
+  const maxWaypointNumber =
+    sortedWaypoints[sortedWaypoints.length - 1]?.number ?? sortedWaypoints.length;
+  const totalBoardCells = activePuzzle.rows * activePuzzle.cols;
+  const isZipFullNotEnded =
+    activePuzzle.mode === 'zip' && !isSolvedNow && activePath.length >= totalBoardCells;
+
   // In Landscape, the status header is integrated directly into the right-hand cartographer workbench panel
   // so there is zero awkward detached floating column and maximum height for the chart!
   const contextLabel = useMemo(() => {
-    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
     if (isSolvedNow) {
-      return `${activePuzzle.mode === 'zip' ? 'ZIP COMPLETE' : 'MAZE SOLVED'}${boardTag}`;
+      return activePuzzle.mode === 'zip' ? 'ZIP COMPLETE' : 'MAZE SOLVED';
     }
-    const totalCells = activePuzzle.rows * activePuzzle.cols;
     if (
       activePuzzle.mode === 'zip' &&
-      reachedWaypoints === sortedWaypoints.length &&
-      activePath.length < totalCells
+      ((reachedWaypoints === sortedWaypoints.length && activePath.length < totalBoardCells) ||
+        isZipFullNotEnded)
     ) {
       return 'ALMOST!';
     }
-    return `${activePuzzle.mode === 'zip' ? 'ZIP PATH' : 'BOTTLE CHART'}${boardTag}`;
+    return activePuzzle.mode === 'zip' ? 'ZIP PATH' : 'BOTTLE CHART';
   }, [
     activePath.length,
-    activePuzzle.cols,
     activePuzzle.mode,
-    activePuzzle.rows,
     isSolvedNow,
+    isZipFullNotEnded,
     reachedWaypoints,
-    replayIndex,
-    replayPool.length,
     sortedWaypoints.length,
+    totalBoardCells,
   ]);
 
   const contextText = useMemo(() => {
-    const totalCells = activePuzzle.rows * activePuzzle.cols;
     if (isSolvedNow) {
       return (
         getMazeZipSolvedLine(activePuzzle.id) ??
@@ -306,10 +390,13 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
         'Path connected cleanly from start to finish!'
       );
     }
+    if (isZipFullNotEnded) {
+      return `All squares filled — finish your path on ${maxWaypointNumber}!`;
+    }
     if (
       activePuzzle.mode === 'zip' &&
       reachedWaypoints === sortedWaypoints.length &&
-      activePath.length < totalCells
+      activePath.length < totalBoardCells
     ) {
       return (
         getMazeZipWitLine(activePuzzle.id, 'missedCellsZip') ??
@@ -317,18 +404,19 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
       );
     }
     return activePuzzle.mode === 'zip'
-      ? `Connect 1→${sortedWaypoints.length} covering every square.`
+      ? `Start on 1, end on ${maxWaypointNumber}, cover every square.`
       : 'Sail from the Anchor Harbor to the Lighthouse Lantern.';
   }, [
     activePath.length,
-    activePuzzle.cols,
     activePuzzle.flavorNote,
     activePuzzle.id,
     activePuzzle.mode,
-    activePuzzle.rows,
     isSolvedNow,
+    isZipFullNotEnded,
+    maxWaypointNumber,
     reachedWaypoints,
     sortedWaypoints.length,
+    totalBoardCells,
   ]);
 
   const contextCounter = useMemo(() => {
@@ -363,7 +451,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
   // PC Arrow / WASD stepping parity
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (solvedFiredRef.current || dragRef.current.active) return;
+      if (e.defaultPrevented || solvedFiredRef.current || dragRef.current.active) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const head = stateRef.current.path[stateRef.current.path.length - 1];
       if (!head) return;
@@ -386,7 +474,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
       );
       if (res.changed) {
         if (res.waypointReached !== null) {
-          onPlayFoley('dot_snap', { pitchRate: res.pitchRate });
+          onPlayFoley('brass_wire_snap', { volume: 0.78, pitchRate: Math.min(1.28, res.pitchRate) });
         } else {
           onPlayFoley('pencil_stroke', { volume: 0.45 });
         }
@@ -464,7 +552,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
         livePathRef.current = res.state.path;
         setLivePath(res.state.path);
         if (res.waypointReached !== null) {
-          onPlayFoley('dot_snap', { pitchRate: res.pitchRate });
+          onPlayFoley('brass_wire_snap', { volume: 0.78, pitchRate: Math.min(1.28, res.pitchRate) });
         } else if (res.backtracked) {
           onPlayFoley('pencil_tap', { volume: 0.4, pitchRate: 0.88 });
         } else {
@@ -1448,11 +1536,12 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
               </span>
             </div>
             <span
+              data-maze-zip-almost={isZipFullNotEnded ? 'true' : undefined}
               style={{
                 fontSize: '12px',
                 lineHeight: 1.32,
-                color: '#3A3630',
-                fontWeight: 500,
+                color: isZipFullNotEnded ? PRINT_PALETTE.vermilion : '#3A3630',
+                fontWeight: isZipFullNotEnded ? 700 : 500,
               }}
             >
               {contextText}
@@ -1510,6 +1599,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                 <button
                   type="button"
                   data-maze-zip-next="true"
+                  data-next-puzzle-btn="true"
                   onClick={handlePlayBonusBoard}
                   style={{
                     minHeight: '44px',
@@ -1536,8 +1626,8 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                   }}
                 >
                   {replayIndex + 1 < replayPool.length
-                    ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
-                    : `Replay Board (1/${replayPool.length}) →`}
+                    ? `Next ${activePuzzle.mode === 'zip' ? 'Zip' : 'Maze'} (#${replayIndex + 2}/${replayPool.length}) →`
+                    : `Replay #1/${replayPool.length} →`}
                 </button>
               )}
             </div>
@@ -1566,14 +1656,18 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
           </button>
 
           <span
+            data-maze-zip-almost={isZipFullNotEnded ? 'true' : undefined}
             style={{
               fontSize: '12px',
-              fontWeight: 600,
-              color: '#524C43',
+              fontWeight: isZipFullNotEnded ? 700 : 600,
+              color: isZipFullNotEnded ? PRINT_PALETTE.vermilion : '#524C43',
               textAlign: 'center',
+              lineHeight: 1.25,
             }}
           >
-            Drag backward to erase
+            {isZipFullNotEnded
+              ? `All squares filled — finish your path on ${maxWaypointNumber}!`
+              : 'Drag backward to erase'}
           </span>
 
           <button
@@ -1612,6 +1706,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
             <button
               type="button"
               data-maze-zip-next="true"
+              data-next-puzzle-btn="true"
               onClick={handlePlayBonusBoard}
               style={{
                 minHeight: '44px',
@@ -1635,8 +1730,8 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
               }}
             >
               {replayIndex + 1 < replayPool.length
-                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
-                : `Replay Board (1/${replayPool.length}) →`}
+                ? `Next ${activePuzzle.mode === 'zip' ? 'Zip' : 'Maze'} (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`}
             </button>
           )}
         </div>

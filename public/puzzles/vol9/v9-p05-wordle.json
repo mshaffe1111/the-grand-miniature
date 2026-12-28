@@ -2,7 +2,7 @@
   "id": "v9-p05-wordle",
   "kind": "wordle",
   "title": "Alpine Chalet Five-Letter Press",
-  "subtitle": "Five fresh winter-chalet targets\u2014zero overlap with Issues 1 through 8.",
+  "subtitle": "Six tries to stamp five alpine-chalet words on frost-rimmed letterpress tiles.",
   "wordLength": 5,
   "maxGuesses": 6,
   "entries": [

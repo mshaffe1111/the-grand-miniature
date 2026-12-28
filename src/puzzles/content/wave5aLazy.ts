@@ -215,12 +215,11 @@ export function getWave5Mazes(): MazeZipData[] {
     mode: 'maze',
     rows: raw.rows,
     cols: raw.cols,
-    start: { row: raw.start.row, col: raw.start.col },
-    goal: { row: raw.goal.row, col: raw.goal.col },
-    startLabel: raw.startLabel,
-    goalLabel: raw.goalLabel,
     walls: raw.walls.map((r) => [...r]),
-    waypoints: [],
+    waypoints: [
+      { number: 1, row: raw.start.row, col: raw.start.col },
+      { number: 2, row: raw.goal.row, col: raw.goal.col },
+    ],
     solutionPath: raw.solutionPath.map(([r, c]) => [r, c] as [number, number]),
     flavorNote: raw.completionToast ?? raw.flavorNote ?? 'Every winding corridor cleared!',
   }));

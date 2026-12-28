@@ -43,6 +43,18 @@ export type {
   CuratedPlaylist,
   CuratedPlaylistCatalog,
 } from './curatedPlaylists';
+export {
+  extractSolvedBoardCount,
+  formatGalleryCardBoardCount,
+  getDefaultGalleryBoardCount,
+  registerGalleryBoardCountResolver,
+  sumGalleryPlayablePuzzles,
+} from './galleryBoardCounts';
+export type {
+  FormattedGalleryBoardCount,
+  GalleryBoardCountInfo,
+  PlayableBoardCountResolver,
+} from './galleryBoardCounts';
 export { GENRE_THEMES, getGenreTheme } from './genreTheme';
 export type { GenreIconKey, GenreThemeMeta } from './genreTheme';
 export { HOW_TO_PLAY_GUIDES, getHowToPlayGuide } from './howToPlayGuides';
@@ -68,6 +80,7 @@ export type {
 } from './KeepsakeDrawer';
 export {
   ISSUE_SHELF_COPY,
+  getAnthologyUpcomingEditions,
   getArcadeMarginReaction,
   getArcadeVolumeMeta,
   getIssueRomanNumeral,

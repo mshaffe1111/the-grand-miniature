@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "volume": 9,
+  "issueTitle": "The Snowglobe Clocktower Chalet",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroHotAirBalloons": true,
+    "zeroStockSubjects": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "zeroCookieCutterTemplateRecycling": true,
+    "totalQueuedSoloPlates": 21,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)",
+    "spineSpec": "96x128 (<3KB) + 192x256 (@2x)"
+  },
+  "cover": {
+    "output": "public/assets/art/vol9-cover.webp",
+    "aspect": "3:4",
+    "prompt": "Ultra-HD 19th-century Swiss Alpine storybook gouache and crisp ink-and-watercolor miniature diorama cover illustration for Issue 9 (The Snowglobe Clocktower Chalet). Centered on an antique carved pinewood watchmaker's table sits an extraordinary giant blown-glass alpine snowglobe mounted on a turned walnut-and-brass clockwork base: inside the glowing crystal dome stands a bustling multi-story carved Swiss timber cuckoo-clocktower chalet dusted in sparkling snow, with warm amber lantern windows, a tiny scarlet-and-brass cog funicular climbing beside snowy spruce pines, and delicate shimmering snowflakes drifting around miniature woodcarvers while boxwood chisels and brass pinecone weights glint beside the globe. Keep the ENTIRE TOP 28% clean luminous pale cream-ivory winter morning parchment sky with gentle golden alpine sunlight for crisp dark serif masthead contrast (>= 14:1 WCAG). Distinct silhouette from pocket-watch, ship-in-a-bottle, gramophone, train viaduct, cloud-observatory, sunken-lighthouse, music-box theater, and patisserie dome covers. ZERO text, ZERO letters, ZERO numerals, ZERO logos, ZERO coffee mugs, ZERO cats, ZERO speech bubbles, ZERO hot-air balloons."
+  },
+  "whatsWrong": {
+    "puzzleId": "v9-p02-whats-wrong",
+    "aspect": "3:4",
+    "witTargetIds": [
+      "v9ww-cactus-cuckoo",
+      "v9ww-beach-chair",
+      "v9ww-pineapple-weights",
+      "v9ww-skis-indoors",
+      "v9ww-accordion-bellows",
+      "v9ww-rubber-duck-fondue",
+      "v9ww-golf-funicular",
+      "v9ww-polar-bear-carver",
+      "v9ww-surfboard-shutter",
+      "v9ww-diver-snowman"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait architectural cutaway diorama in luminous 19th-century Swiss Alpine storybook gouache and crisp ink of The Snowglobe Clocktower Chalet — carved timber balconies, vaulted cuckoo-clock belfry, cozy stone hearth dining room, woodcarver's loft, snowy mountain funicular track, and frost-dusted spruce slopes. Seamlessly camouflage these EXACT 10 hilarious alpine absurdities strictly across interior zones (x=0.14..0.86, never clipped by frame edges, matching the warm pine/crimson/brass/snow palette so players laugh out loud at 2x pinch-zoom): (1) top cuckoo clock belfry window: potted green desert saguaro cactus popping cheerily out of the little arched cuckoo door instead of a wooden bird; (2) upper-left chalet roof eave: bright painted tropical surfboard hinged neatly sideways as a wooden storm shutter; (3) upper-right snowy balcony: striped canvas beach lounge chair pitched casually in three feet of deep Swiss powder snow; (4) mid-left wall clock alcove: twin spiky golden tropical pineapples dangling by brass chains as cuckoo-clock counterweights; (5) mid-center woodcarver's loft: friendly white polar bear wearing a leather joiner's apron carefully chiseling delicate pine chalet trim; (6) mid-right alpine kitchen floor: rosy-cheeked chalet chef wearing full wooden alpine skis and ski poles carving crisp turns right across the indoor pine floorboards; (7) lower-left stone fireplace hearth: caretaker enthusiastically fanning glowing embers using a colorful pleated polka accordion instead of fireplace bellows; (8) lower-center dining table: cheerful bright yellow rubber bath duck floating serenely inside a bubbling copper Swiss fondue pot; (9) lower-right snowy funicular platform: full vintage leather golf bag packed with gleaming golf clubs riding inside the tiny scarlet alpine cog-car; (10) bottom snowy courtyard: plump classic carrot-nosed snowman bundled in a heavy antique brass deep-sea scuba diving helmet! ZERO text, ZERO numerals, ZERO coffee mugs, ZERO speech bubbles."
+  },
+  "coloringPlate": {
+    "puzzleId": "v9-p03-coloring-alpine-folk",
+    "aspect": "3:4",
+    "prompt": "Museum-grade 19th-century Swiss Scherenschnitte x Bauernmalerei alpine folk-cut broadsheet coloring engraving (NOT an arched stained-glass window, NOT a marine shell, NOT porcelain dishes!). Pure solid crisp uniform charcoal-black ink outlines (#1C1B19, 3px-5px clean watertight strokes) on spotless pure flat warm cream paper (#FAF7F0) with generous clean outer margin. Grand symmetrical alpine folk-art composition: an ornate carved Swiss timber cuckoo clockhouse crowned with a stylized carved wooden cuckoo bird and twin brass pinecone weights, framed gracefully by star-shaped alpine edelweiss blossoms, scalloped evergreen boughs, folk-art mountain peaks, braided Swiss ribbon scrolls, and snow-crystal rosettes. Every single blossom petal, pine bough, timber shingle, ribbon scroll, and pinecone scale MUST be a clean, completely closed, open white compartment (between 65 and 115 medium-to-large paintable pockets) engineered for zero-ink-bleed coloring. ZERO shading, ZERO stippling, ZERO crosshatching, ZERO gray wash, ZERO color fills, ZERO text, ZERO numerals."
+  },
+  "hangmanStages": [
+    {
+      "stage": 0,
+      "outputMaster": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "aspect": "4:3",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache and crisp ink-and-watercolor illustration of The Snowglobe Clocktower Chalet scarlet-and-brass miniature funicular cog-car ascending a steep sunlit snowy ridge toward a cozy carved timber summit clocktower. Wide joyful composition with generous clean pale winter-sky top headroom: anchored cleanly along the sturdy foreground brass-and-oak cog rail stand EXACTLY SIX evenly spaced, clearly distinct gleaming brass clamping rail-brakes (positioned left-to-right #1 through #6, ZERO printed numerals!), ALL SIX FIRMLY CLAMPED TIGHT gripping the brass cable/cog rail. Inside the glowing lantern-lit scarlet funicular car stands a cheerful miniature Swiss Alpine conductor in a woolen cap, crimson vest, and spectacles waving happily from the open brass veranda while a big fluffy sunlit snowbank cushion sits harmlessly at the bottom-left foot of the slope. Full-bleed framing, ZERO text, ZERO numerals, ZERO coffee mugs, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 1,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, scarlet cog-car, sky headroom, and miniature Alpine conductor of the reference image. Change ONLY Stage 1 of 6: the FAR-LEFT brass rail-brake (#1 of 6) on the foreground cog rail has clicked open with a tiny crisp puff of frost crystals while brakes #2 through #6 stay clamped tight; the conductor looks down along the rail with amused surprise clutching his woolen scarf. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 2,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, scarlet cog-car, and Alpine conductor of the reference image. Change ONLY Stage 2 of 6: the TWO LEFTMOST brass rail-brakes (#1 and #2 of 6) are popped open while brakes #3 through #6 stay gripped fast; the scarlet cog-car edges a tiny notch downslope as the conductor braces a gloved hand on the brass brake wheel with plucky comic grit. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 3,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, scarlet cog-car, and Alpine conductor of the reference image. Change ONLY Stage 3 of 6: THREE left brass rail-brakes (#1, #2, #3 of 6) are unclamped with glittering snow flurries while the three right brass brakes (#4, #5, #6) hold tight; a crisp alpine breeze whips the conductor's knitted crimson scarf sideways as he leans enthusiastically against the brass cabin rail. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 4,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, scarlet cog-car, and Alpine conductor of the reference image. Change ONLY Stage 4 of 6: FOUR brass rail-brakes (#1 through #4 of 6) are sprung wide open amid swirling snowflakes while only the two rightmost brakes (#5 and #6) grip the rail; the scarlet funicular car tips into a jaunty coasting angle as the conductor's woolen cap lifts slightly off his head in theatrical vaudeville comedy. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 5,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, scarlet cog-car, and Alpine conductor of the reference image. Change ONLY Stage 5 of 6 (maximum comedic suspense): FIVE brass rail-brakes (#1 through #5) are popped wide open, and ONLY the FINAL 6th brass brake on the far right still grips the cog rail—glowing warm amber-gold with tiny brass sparks! Snowflakes swirl briskly around the tilting cog-car while the conductor clings comically to the veranda pole with wide delighted eyes. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 6,
+      "anchor": "assets-raw/art/vol9-chalet-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache matching the exact fixed camera angle, snowy chalet ridge, pine trees, and fluffy bottom-left snowbank cushion of the reference image. Change ONLY Stage 6 of 6 (harmless joyful alpine slapstick): ALL SIX brass rail-brakes are popped wide open; the tiny scarlet-and-brass funicular car has glided completely harmlessly down into the giant fluffy white sunlit powder snowbank cushion at the bottom-left with playful puffs of glittering snowflakes, while the laughing conductor pops happily out of the open brass cabin roof wearing a fluffy crown of fresh powder snow waving his woolen cap! ZERO injury, ZERO crash damage, ZERO text, ZERO numerals, ZERO speech bubbles."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v9-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v9sd-icicle-count",
+      "v9sd-cuckoo-wings",
+      "v9sd-weight-level",
+      "v9sd-kettle-steam",
+      "v9sd-chisel-handle",
+      "v9sd-gear-spokes",
+      "v9sd-mitten-stripe",
+      "v9sd-shaving-curl"
+    ],
+    "plateAPrompt": "Ultra-HD 19th-century Swiss Alpine storybook gouache and crisp ink-and-watercolor illustration, 3:2 landscape view of a sunlit Snowglobe Clocktower Chalet master woodcarver's pinewood workbench beside a frosted diamond-pane window framing snowy alpine peaks. Cleanly separate EXACTLY 8 distinct well-spaced hero props across the bench and upper window eave with generous visual breathing room around every prop: (1) upper-left window eave: exactly FOUR clear glittering crystal frost icicles hanging cleanly along the carved wooden window lintel; (2) upper-center carved timber cuckoo clock: miniature carved wooden cuckoo bird perched in its arched door with both carved wings FOLDED NEATLY CLOSED against its body; (3) upper-right wall clock chain: antique cast-brass pinecone clock weight hanging noticeably LOW near the bottom end of its vertical brass link chain; (4) mid-left cast-iron stove corner: hammered antique copper chalet kettle resting on a trivet with its copper lid sitting COMPLETELY FLAT AND CLOSED; (5) mid-center pine bench: classic Swiss boxwood-handled woodcarving chisel lying horizontally with its steel blade pointing LEFT and wooden handle pointing RIGHT; (6) mid-right velvet tool pad: gleaming circular brass clockwork escapement gear wheel clearly showing FIVE straight spokes; (7) lower-left bench edge: cozy knitted cream-and-crimson alpine wool mitten featuring exactly TWO horizontal crimson stripes across its cuff; (8) lower-right bench corner: golden spiral pinewood shaving curls resting beside exactly ONE tiny gleaming brass clock screw. Warm cozy sunlit chalet timber glow, razor-sharp detail, ZERO text, ZERO numerals, ZERO plain coffee mugs, ZERO cats, ZERO balloons.",
+    "plateBPrompt": "Edit ONLY the exact 8 well-spaced props from the reference Plate A image while keeping camera angle, lighting, snowy mountains, woodgrain, window panes, and every background pixel 100% locked and identical: (1) upper-left window eave: remove the rightmost icicle cleanly so only THREE crystal frost icicles hang along the lintel instead of four; (2) upper-center carved cuckoo bird: spread BOTH carved wooden cuckoo wings WIDE OPEN upward as if calling the hour; (3) upper-right brass pinecone weight: pull the pinecone weight distinctly HIGHER UP along its vertical brass link chain; (4) mid-left hammered copper kettle: tilt the copper lid noticeably AJAR at an angle with a delicate wisp of cozy cocoa steam curling out; (5) mid-center boxwood carving chisel: flip the chisel 180 degrees horizontally so its steel blade points RIGHT and wooden handle points LEFT; (6) mid-right brass escapement gear: remove one spoke cleanly so the wheel has FOUR symmetrical spokes instead of five; (7) lower-left knitted alpine wool mitten: remove the lower crimson cuff stripe so only ONE single crimson stripe remains on the cuff; (8) lower-right pinewood shavings: add a clear SECOND matching tiny gleaming brass clock screw resting right beside the first brass screw. ZERO other changes, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v9-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead Swiss Alpine storybook gouache tabletop still-life inside the sunlit Snowglobe Clocktower Chalet: blank beveled ivory-and-pinewood mosaic tile squares arranged neatly on a warm cedar workbench beside miniature brass clock gears, fresh evergreen spruce sprigs, and silver dividers. Cozy golden winter sunlight, full-bleed framing, ZERO letters, ZERO numerals, ZERO text, ZERO coffee mugs."
+    },
+    {
+      "thumb": "v9-p03.webp",
+      "anchor": "assets-raw/art/vol9-alpine-clean-colored.png",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache overhead tabletop still-life showing the exact completed jewel-toned Swiss Scherenschnitte folk-cut cuckoo & edelweiss broadsheet print from the reference image resting warmly on a sunlit carved pinewood chalet drafting table, flanked neatly by fine sable brushes, brass scissors, and fresh white alpine edelweiss blossoms. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v9-p04.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the Snowglobe Clocktower Chalet: a gleaming miniature carved-walnut Swiss cuckoo clockhouse with hanging brass pinecone weights resting beside dark walnut and ivory inlaid square mosaic tiles and spiral wood shavings on warm pinewood. Full-bleed framing, ZERO letters, ZERO numerals, ZERO text."
+    },
+    {
+      "thumb": "v9-p05.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the Snowglobe Clocktower Chalet: miniature vintage alpine-emerald, sunburst-gold, and crimson carved woodblock letterpress stamps embossed with tiny snowflake, pinecone, and edelweiss reliefs (NO alphabet letters!) arranged inside a dovetailed walnut tray beside a hammered copper kettle. Full-bleed framing, ZERO letters, ZERO text, ZERO numerals, ZERO coffee mugs."
+    },
+    {
+      "thumb": "v9-p06.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the Snowglobe Clocktower Chalet: a gleaming antique brass magnifying glass resting atop a parchment horological timber blueprint surrounded by miniature brass cuckoo weights, tiny wooden skis, silver snowflakes, and coiled watch springs on a sunlit chalet workbench. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v9-p08.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the Snowglobe Clocktower Chalet: four miniature carved-wood and glazed alpine sorting dishes (sunburst gold, spruce emerald, glacier sapphire, alpine plum) holding tiny pinecones, miniature brass sleigh bells, faceted crystal snowflakes, and gilded cuckoo gears arranged gracefully on warm cedar planks. Full-bleed framing, ZERO text, ZERO numerals, ZERO coffee mugs."
+    },
+    {
+      "thumb": "v9-p09.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the Snowglobe Clocktower Chalet: a playful Swiss brass curiosity tray holding a miniature snowglobe balanced atop interlocking brass pendulum wheels, tiny carved pine bells, and delicate paper-cut snowflake silhouettes glowing in sunlit frosted window light. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v9-p10.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache detective tabletop still-life inside the twilight Snowglobe Clocktower Chalet: an open carved cuckoo clock door with a telltale wine-bottle cork tucked beside an antique brass jeweler's loupe, tiny boxwood chisel, cedar wood curls, and a dropped knitted crimson mitten on dark walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v9-p11.webp",
+      "prompt": "Ultra-HD 4:3 Swiss Alpine storybook gouache tabletop still-life inside the sunlit Snowglobe Clocktower Chalet: a miniature brass alpine compass and carved wooden cuckoo pendulum resting beside an inlaid ebony-and-ivory checkered chalet board, gold nib pen, and frosted emerald spruce boughs overlooking sunlit snowy mountain peaks. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    }
+  ]
+}

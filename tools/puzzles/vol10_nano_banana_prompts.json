@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "volume": 10,
+  "issueTitle": "The Grand Carousel Clockwork Fair",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroHotAirBalloons": true,
+    "zeroStockSubjects": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "zeroCookieCutterTemplateRecycling": true,
+    "totalQueuedSoloPlates": 21,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)",
+    "spineSpec": "96x128 (<3KB) + 192x256 (@2x)"
+  },
+  "cover": {
+    "output": "public/assets/art/vol10-cover.webp",
+    "aspect": "3:4",
+    "prompt": "Ultra-HD 19th-century Victorian storybook gouache and crisp ink-and-watercolor miniature diorama cover illustration for Issue 10 (The Grand Carousel Clockwork Fair — Grand Milestone Finale). Centered on an antique carved walnut collector's pedestal sits an extraordinary ornate miniature Victorian clockwork carousel pavilion with a scalloped crimson-and-ivory gilded canopy, warm amber festoon lights, gleaming brass calliope organ pipes at its crown, and magnificent prancing painted ivory-and-gold carousel steeds gliding along twisted brass poles while miniature fairgoers reach joyfully toward a gleaming golden brass ring beside gilded wind-up keys and ribbons. Keep the ENTIRE TOP 28% clean luminous sunlit pale cream-parchment golden-hour sky with delicate starry sparkles for crisp dark serif masthead contrast (>= 14:1 WCAG). Distinct silhouette from all 9 previous volume covers. ZERO hot-air balloons, ZERO text, ZERO letters, ZERO numerals, ZERO logos, ZERO coffee mugs, ZERO cats, ZERO speech bubbles."
+  },
+  "whatsWrong": {
+    "puzzleId": "v10-p02-whats-wrong",
+    "aspect": "3:4",
+    "witTargetIds": [
+      "v10ww-giraffe-steed",
+      "v10ww-bathtub-chariot",
+      "v10ww-bagpipe-calliope",
+      "v10ww-lobster-ticket",
+      "v10ww-teapot-ferris",
+      "v10ww-octopus-juggler",
+      "v10ww-broccoli-cotton",
+      "v10ww-anchor-pendulum",
+      "v10ww-cactus-ringtoss",
+      "v10ww-penguin-barker"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait cutaway architectural diorama in luminous Victorian storybook gouache and crisp ink of The Grand Carousel Clockwork Fair midway pavilion — scalloped crimson-and-gilt carousel canopy, gleaming brass calliope crown, miniature Victorian Ferris wheel rising behind, striped midway game booths, gilded ticket kiosk, and glowing amber festoon lanterns (ZERO hot-air balloons!). Seamlessly camouflage these EXACT 10 hilarious fairground absurdities strictly across interior zones (x=0.14..0.86, never clipped by edges, matching the warm crimson/gilt/ivory/amber palette so players delight at 2x pinch-zoom): (1) upper-left Ferris wheel rim: giant gleaming silver salon teapot suspended cleanly as one of the swinging Ferris gondola cars; (2) upper-center beneath the gilded carousel canopy: heavy cast-iron ship anchor dangling vertically from brass chains as a giant pendulum weight; (3) upper-right calliope organ platform: plaid Scottish tartan bagpipes wedged right into the brass calliope steam organ playing the midway reel; (4) mid-left carousel ring: tall painted spotted giraffe mounted on a twisted brass carousel pole ducking its long neck neatly under the scalloped canopy festoons; (5) mid-center carousel deck: ornate Victorian porcelain claw-foot bathtub gliding smoothly around the carousel platform as a royal fairground chariot; (6) mid-right ring-toss booth: cheerful crimson eight-armed octopus wearing a striped fair apron tossing glowing wooden rings with all eight tentacles; (7) lower-left gilded ticket booth: dapper red lobster wearing a neat bow tie punching striped fair tickets with both front claws; (8) lower-center confection stand: proud fairgoer happily nibbling a big steamed green stalk of broccoli spun neatly atop a white paper cotton-candy cone; (9) lower-right midway stall: tall prickly green desert saguaro cactus standing proudly behind the counter running the wooden ring-toss game; (10) bottom-center midway entrance: dapper tuxedoed penguin wearing a top hat barking midway tickets enthusiastically through a gleaming brass megaphone horn! ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+  },
+  "coloringPlate": {
+    "puzzleId": "v10-p03-coloring-carousel-steed",
+    "aspect": "3:4",
+    "prompt": "Museum-grade 19th-century Victorian fairground master woodcarver's gilded broadsheet engraving coloring plate (NOT an arched stained-glass window, NOT a marine shell, NOT porcelain dishes!). Pure solid crisp uniform charcoal-black ink outlines (#1C1B19, 3px-5px clean watertight strokes) on spotless pure flat warm cream paper (#FAF7F0) with generous clean outer margin. Grand iconic celebratory composition: a magnificent prancing Victorian carved carousel steed in ornate baroque saddle trappings, braided mane curls, scalloped feathered crest plume, and twisted vertical brass carousel pole, framed symmetrically by scalloped crimson pavilion swag banners, twin brass calliope pipes, sunburst festoon medallions, and ribbons. Every single saddle panel, mane curl, ribbon swag, feather plume, rosette, and banner scallop MUST be a clean, completely closed, open white compartment (between 65 and 115 medium-to-large paintable pockets) engineered for zero-ink-bleed coloring. ZERO shading, ZERO stippling, ZERO crosshatching, ZERO gray wash, ZERO color fills, ZERO text, ZERO numerals."
+  },
+  "hangmanStages": [
+    {
+      "stage": 0,
+      "outputMaster": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "aspect": "4:3",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache and crisp ink-and-watercolor illustration of The Grand Carousel Clockwork Fair gilded carousel platform and gleaming brass calliope steam organ console. Wide festive golden-hour composition with generous clean luminous cream-gold festoon sky headroom: arranged cleanly along the curved foreground crimson-and-brass organ rail stand EXACTLY SIX evenly spaced, clearly distinct vertical brass calliope steam valves topped with brass organ pipes (left-to-right #1 through #6, ZERO printed numerals!), ALL SIX VALVES OPEN WIDE puffing cheerful bright golden musical steam wisps. Behind the console rises a magnificent carved ivory-and-gold prancing carousel steed mounted high on its gleaming twisted brass pole, carrying a delighted miniature fairground rider in a Victorian waistcoat and velvet cap reaching gleefully toward a shiny golden brass ring suspended from a curved brass arm. Full-bleed framing, ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 1,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, gilded steed, brass organ console, and miniature fairground rider of the reference image. Change ONLY Stage 1 of 6: the FAR-LEFT brass calliope valve (#1 of 6) on the foreground rail has clicked cleanly shut with its steam plume hushed while valves #2 through #6 still puff bright golden steam; the prancing steed lowers just slightly on its brass pole as the rider glances sideways at valve #1 with amused curiosity. ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 2,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, gilded steed, and miniature rider of the reference image. Change ONLY Stage 2 of 6: the TWO LEFTMOST brass calliope valves (#1 and #2 of 6) are clicked shut while valves #3 through #6 sing brightly with warm steam; the carousel steed dips gently lower as the rider leans eagerly forward gripping the gilded saddle horn reaching for the golden brass ring. ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 3,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, gilded steed, and miniature rider of the reference image. Change ONLY Stage 3 of 6: THREE left brass calliope valves (#1, #2, #3 of 6) are closed quiet while the three right valves (#4, #5, #6) still puff melodic steam; the carousel steed glides down to halfway height on its pole as the rider rises up on brass stirrups stretching one gloved hand determinedly toward the dangling brass ring. ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 4,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, gilded steed, and miniature rider of the reference image. Change ONLY Stage 4 of 6: FOUR brass calliope valves (#1 through #4 of 6) are closed silent while only the two rightmost valves (#5 and #6) still hum with wispy steam; the painted steed glides low along its twisted pole as the rider's velvet cap tilts playfully sideways stretching at comical full extension toward the sparkling brass ring. ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 5,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, gilded steed, and miniature rider of the reference image. Change ONLY Stage 5 of 6 (maximum playful suspense): FIVE brass calliope valves (#1 through #5) are clicked firmly shut, and ONLY the FINAL 6th brass calliope valve on the far right still sings—glowing warm amber-gold with a bright whistling jet of golden steam! The rider perches heroically on tiptoe in the gilded stirrups inches shy of the brass ring with wide festive vaudeville anticipation. ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 6,
+      "anchor": "assets-raw/art/vol10-carousel-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache matching the exact fixed camera angle, scalloped carousel canopy, brass organ console, and festive festoon lights of the reference image. Change ONLY Stage 6 of 6 (harmless joyful fairground finale): ALL SIX brass calliope valves are closed with a soft rosy puff of gentle steam and fluttering pastel confetti ribbons; the painted ivory-and-gold carousel steed has coasted gracefully down to rest on the polished oak platform, while the beaming rider hops playfully onto the step tipping their velvet cap with a jovial grin ready for a fresh ticket spin! ZERO injury, ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO speech bubbles."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v10-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v10sd-pennant-stripe",
+      "v10sd-pipe-count",
+      "v10sd-lantern-bulb",
+      "v10sd-saddle-tassel",
+      "v10sd-horse-hoof",
+      "v10sd-ticket-roll",
+      "v10sd-paintbrush-angle",
+      "v10sd-gear-tooth"
+    ],
+    "plateAPrompt": "Ultra-HD 19th-century Victorian storybook gouache and crisp ink-and-watercolor illustration, 3:2 landscape view of a sunlit Grand Carousel Clockwork Fair master carver and gilding booth workbench framed by a scalloped crimson pavilion awning overlooking twinkling midway tents (ZERO hot-air balloons!). Cleanly separate EXACTLY 8 distinct well-spaced hero props across the awning and wooden workbench with generous visual breathing room around every prop: (1) upper-left canopy corner: fluttering triangular crimson cloth pennant flag decorated with a bright vertical GOLD STRIPE down its center; (2) upper-center-left brass organ rack: gleaming row of exactly SIX upright graduated brass calliope pipes mounted in a mahogany rack; (3) upper-right awning trim: warm strand of four vintage round glass festoon bulbs ALL FOUR GLOWING BRIGHT WARM AMBER; (4) mid-left carved display stand: miniature painted white-and-crimson wooden carousel horse model standing with its gilded front right hoof RESTING FLAT DOWN on the oak plinth; (5) mid-center saddle rack: ornate crimson velvet miniature carousel saddle adorned with exactly ONE hanging braided gold bullion tassel; (6) mid-right brass ticket dispenser: thick FULL round coiled roll of blank coral-pink striped fairground tickets (NO printed letters or numbers!) mounted on a brass spindle; (7) lower-left paint corner: crystal jar of gilding varnish holding a slender gold-leaf paintbrush leaning distinctly to the LEFT; (8) lower-right bench corner: painted turquoise-and-gold wooden cogwheel resting beside exactly ONE gleaming antique brass wind-up key. Rich golden-hour fairground warmth, razor-sharp detail, ZERO hot-air balloons, ZERO text, ZERO numerals, ZERO coffee mugs, ZERO cats.",
+    "plateBPrompt": "Edit ONLY the exact 8 well-spaced props from the reference Plate A image while keeping camera angle, lighting, awning trim, woodgrain, midway backdrop, and every background pixel 100% locked and identical: (1) upper-left fluttering pennant flag: remove the gold stripe cleanly so the pennant is SOLID CRIMSON RED; (2) upper-center-left brass calliope pipe rack: remove the sixth rightmost brass pipe cleanly so only FIVE graduated brass pipes stand in the rack; (3) upper-right festoon bulb strand: turn the third amber bulb visibly DARK AND UNLIT glass while the other three remain glowing amber; (4) mid-left miniature carousel horse model: lift its gilded front right hoof distinctly RAISED UP HIGH in a lively prance; (5) mid-center crimson velvet saddle: add a matching SECOND braided gold bullion tassel hanging neatly beside the first tassel; (6) mid-right ticket dispenser spindle: shrink the coral-pink ticket roll visibly down to HALF-SIZE (half-used roll exposing much more of the brass spindle hub); (7) lower-left gilding jar paintbrush: pivot the fine gold-leaf paintbrush cleanly so it leans distinctly to the RIGHT instead of left; (8) lower-right painted cogwheel: add a clear SECOND gleaming antique brass wind-up key resting right beside the first wind-up key. ZERO other changes, ZERO hot-air balloons, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v10-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: blank beveled ivory-and-brass mosaic tile squares arranged neatly on a warm oak ticket-booth counter beside blank striped coral fairground stubs, gleaming brass ticket punch pliers, and crimson silk ribbons. Golden midway lantern glow, full-bleed framing, ZERO letters, ZERO numerals, ZERO text, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p03.webp",
+      "anchor": "assets-raw/art/vol10-carousel-clean-colored.png",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache overhead tabletop still-life showing the exact completed jewel-toned Victorian carved carousel steed broadsheet print from the reference image resting warmly on a sunlit carved oak fairground master carver's drafting table, flanked neatly by gold-leaf gilding brushes, tiny glass pigment jars, and golden brass ribbons. Full-bleed framing, ZERO text, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p04.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: a gleaming miniature striped crimson-and-ivory gilded carousel pavilion music-box model resting beside dark walnut and ivory inlaid square mosaic tiles and gleaming brass gears on warm polished oak. Full-bleed framing, ZERO letters, ZERO numerals, ZERO text, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p05.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: miniature vintage emerald-green, sunburst-gold, and crimson brass fairground stamp blocks embossed with tiny carousel horse, brass ring, and star burst reliefs (NO alphabet letters!) arranged inside a gilded mahogany compositor box beside a gleaming golden brass ring. Full-bleed framing, ZERO letters, ZERO text, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p06.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: a gleaming antique brass magnifying glass resting atop a parchment carousel blueprint surrounded by tiny brass calliope bells, miniature painted wooden horses, gold stars, and velvet ribbons under warm amber festoon lantern light. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p08.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: four miniature scalloped carnival-glass sorting bowls (sunburst gold, emerald green, royal sapphire, velvet plum) holding tiny golden brass rings, miniature painted wooden spinning tops, striped enamel beads, and gilded saddle buckles arranged gracefully on warm walnut wood. Full-bleed framing, ZERO text, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p09.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside The Grand Carousel Clockwork Fair: a playful Victorian midway brass curiosity tray holding a gleaming golden brass ring balanced atop a miniature calliope whistle, interlocking carnival cogwheels, and festive scalloped star silhouettes illuminated by warm amber lantern glow. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p10.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache detective tabletop still-life inside the twilight Grand Carousel Clockwork Fair: a brass calliope pipe rack with one noticeable empty socket beside a velvet tuning cloth, antique brass jeweler's loupe, polished brass pitch-pipe, and a fallen crimson velvet ribbon on dark mahogany wood. Full-bleed framing, ZERO text, ZERO numerals, ZERO hot-air balloons."
+    },
+    {
+      "thumb": "v10-p11.webp",
+      "prompt": "Ultra-HD 4:3 Victorian storybook gouache tabletop still-life inside the golden-hour Grand Carousel Clockwork Fair: a miniature gilded brass stirrup and ornate wind-up carousel gear assembly resting beside an inlaid ebony-and-ivory checkered fairground board, gilded dip pen, and sparkling festoon star ribbons with warm twilight midway lights glowing softly beyond. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals, ZERO hot-air balloons."
+    }
+  ]
+}

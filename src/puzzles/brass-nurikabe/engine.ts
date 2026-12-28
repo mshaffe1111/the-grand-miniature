@@ -132,6 +132,7 @@ export function createInitialNurikabeState(
     tool: 'water',
     hintsUsed: 0,
     replayIndex,
+    boardId: board.id,
     undoStack: [],
     redoStack: [],
   };

@@ -11,13 +11,25 @@
       "type": "connections",
       "shortTitle": "Connections",
       "title": "Four-Way Lateral Link",
-      "subtitle": "Sort 16 paper tiles into four hidden groups—watch out for the smartphone decoys.",
+      "subtitle": "Crack four hidden groupings—some words gladly fit more than one lane.",
       "maxMistakes": 4,
       "shuffledTiles": [
-        "CONTACT", "PINCH", "TREE", "TAP",
-        "COOKIE", "TOOTH", "SWIPE", "SCROLL",
-        "CALL", "LIFT", "WATCH", "DRAG",
-        "ZOOM", "HAT", "RAP", "POCKET"
+        "CONTACT",
+        "PINCH",
+        "TREE",
+        "TAP",
+        "COOKIE",
+        "TOOTH",
+        "SWIPE",
+        "SCROLL",
+        "CALL",
+        "LIFT",
+        "WATCH",
+        "DRAG",
+        "ZOOM",
+        "HAT",
+        "RAP",
+        "POCKET"
       ],
       "categories": [
         {
@@ -27,7 +39,12 @@
           "swatchHex": "#D49A2A",
           "textOnSwatch": "#1C1B19",
           "title": "Casual Verbs for Stealing",
-          "words": ["LIFT", "PINCH", "POCKET", "SWIPE"],
+          "words": [
+            "LIFT",
+            "PINCH",
+            "POCKET",
+            "SWIPE"
+          ],
           "explanation": "Sly everyday ways to say you walked off with something—notice SWIPE and PINCH aren't phone moves here."
         },
         {
@@ -37,7 +54,12 @@
           "swatchHex": "#266541",
           "textOnSwatch": "#F7F3E9",
           "title": "Touchscreen Gestures",
-          "words": ["DRAG", "SCROLL", "TAP", "ZOOM"],
+          "words": [
+            "DRAG",
+            "SCROLL",
+            "TAP",
+            "ZOOM"
+          ],
           "explanation": "The four genuine phone-screen motions left standing once SWIPE and PINCH peel off into petty theft."
         },
         {
@@ -47,7 +69,12 @@
           "swatchHex": "#1D4E89",
           "textOnSwatch": "#F7F3E9",
           "title": "Things That Have a \"Crown\"",
-          "words": ["HAT", "TOOTH", "TREE", "WATCH"],
+          "words": [
+            "HAT",
+            "TOOTH",
+            "TREE",
+            "WATCH"
+          ],
           "explanation": "A hat's top dome, a tooth's enamel cap, a tree's leafy canopy, and a watch's side winding knob."
         },
         {
@@ -57,7 +84,12 @@
           "swatchHex": "#5B3A6E",
           "textOnSwatch": "#F7F3E9",
           "title": "___ SHEET",
-          "words": ["CALL", "CONTACT", "COOKIE", "RAP"],
+          "words": [
+            "CALL",
+            "CONTACT",
+            "COOKIE",
+            "RAP"
+          ],
           "explanation": "Film call sheet, photo contact sheet, baking cookie sheet, and police rap sheet."
         }
       ],
@@ -84,7 +116,10 @@
             "right": "WN",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["THE CRACK OF DAWN", "CRACK OF DAWN"],
+          "acceptedAnswers": [
+            "THE CRACK OF DAWN",
+            "CRACK OF DAWN"
+          ],
           "hint": "Early enough to beat the neighborhood rooster.",
           "revealNote": "A literal crack straight down DAWN—hopefully you didn't solve this before breakfast."
         },
@@ -98,7 +133,9 @@
             "text": "TO THE CHASE",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["CUT TO THE CHASE"],
+          "acceptedAnswers": [
+            "CUT TO THE CHASE"
+          ],
           "hint": "Skip the small talk and jump straight to the action.",
           "revealNote": "Coined in the silent-film era when editors trimmed slow scenes straight to the chase."
         },
@@ -113,7 +150,10 @@
             "lowerBranch": "IRS",
             "accentHex": "#1C1B19"
           },
-          "acceptedAnswers": ["SPLITTING HAIRS", "SPLIT HAIRS"],
+          "acceptedAnswers": [
+            "SPLITTING HAIRS",
+            "SPLIT HAIRS"
+          ],
           "hint": "Arguing over a difference way too tiny to matter.",
           "revealNote": "We accept 'split hairs' too—no sense arguing over three extra letters."
         },
@@ -126,7 +166,10 @@
             "text": "THUMB",
             "textHex": "#266541"
           },
-          "acceptedAnswers": ["GREEN THUMB", "A GREEN THUMB"],
+          "acceptedAnswers": [
+            "GREEN THUMB",
+            "A GREEN THUMB"
+          ],
           "hint": "What every thriving windowsill basil plant wishes its owner had.",
           "revealNote": "Pure Press Green ink—zero watering can required."
         },
@@ -142,7 +185,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#1D4E89"
           },
-          "acceptedAnswers": ["IN THE NICK OF TIME", "NICK OF TIME"],
+          "acceptedAnswers": [
+            "IN THE NICK OF TIME",
+            "NICK OF TIME"
+          ],
           "hint": "Barely making the deadline with one second left on the clock.",
           "revealNote": "Originally meant an actual tally-stick notch carved right on the exact mark."
         }
@@ -156,19 +202,52 @@
       "title": "Case #01: The Vanishing Saffron Tart",
       "setupBlurb": "At 3:05 PM, the prize-winning saffron tart vanished from the Maplewood Bake-Off table, leaving a trail of crumbs and three polite suspects.",
       "suspects": [
-        { "id": "bellini", "name": "Signora Bellini", "role": "Opera Coach", "iconHint": "Treble clef brooch" },
-        { "id": "bramwell", "name": "Dr. Bramwell", "role": "Retired Dentist", "iconHint": "Round brass spectacles" },
-        { "id": "pippa", "name": "Pippa Vance", "role": "Local Beekeeper", "iconHint": "Honeycomb lapel pin" }
+        {
+          "id": "bellini",
+          "name": "Signora Bellini",
+          "role": "Opera Coach",
+          "iconHint": "Treble clef brooch"
+        },
+        {
+          "id": "bramwell",
+          "name": "Dr. Bramwell",
+          "role": "Retired Dentist",
+          "iconHint": "Round brass spectacles"
+        },
+        {
+          "id": "pippa",
+          "name": "Pippa Vance",
+          "role": "Local Beekeeper",
+          "iconHint": "Honeycomb lapel pin"
+        }
       ],
       "items": [
-        { "id": "teapot", "name": "Brass Teapot" },
-        { "id": "napkin", "name": "Linen Napkin" },
-        { "id": "trowel", "name": "Garden Trowel" }
+        {
+          "id": "teapot",
+          "name": "Brass Teapot"
+        },
+        {
+          "id": "napkin",
+          "name": "Linen Napkin"
+        },
+        {
+          "id": "trowel",
+          "name": "Garden Trowel"
+        }
       ],
       "locations": [
-        { "id": "sunroom", "name": "Sunroom" },
-        { "id": "pantry", "name": "Pantry" },
-        { "id": "coatroom", "name": "Coatroom" }
+        {
+          "id": "sunroom",
+          "name": "Sunroom"
+        },
+        {
+          "id": "pantry",
+          "name": "Pantry"
+        },
+        {
+          "id": "coatroom",
+          "name": "Coatroom"
+        }
       ],
       "clues": [
         {
@@ -190,9 +269,18 @@
         "item": "trowel",
         "location": "coatroom",
         "assignments": {
-          "bellini": { "item": "teapot", "location": "sunroom" },
-          "bramwell": { "item": "trowel", "location": "coatroom" },
-          "pippa": { "item": "napkin", "location": "pantry" }
+          "bellini": {
+            "item": "teapot",
+            "location": "sunroom"
+          },
+          "bramwell": {
+            "item": "trowel",
+            "location": "coatroom"
+          },
+          "pippa": {
+            "item": "napkin",
+            "location": "pantry"
+          }
         }
       },
       "revealNote": "Caught crumb-handed! Dr. Bramwell used the Garden Trowel as an emergency cake server.",
@@ -207,7 +295,7 @@
       "type": "classic-crossword",
       "shortTitle": "Classic Crossword",
       "title": "Kitchen-Table 7×7 Centerpiece",
-      "authorNote": "Four seven-letter marquee entries crossing a 48px-friendly mobile grid—zero obscure fill.",
+      "authorNote": "Classic crossings balancing breezy anchors with sly wordplay.",
       "rows": 7,
       "cols": 7,
       "grid": [

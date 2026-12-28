@@ -7,10 +7,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import { resolveAssetUrl } from '../contracts/puzzle';
-import { getIssueRomanNumeral, isArcadeVolume } from './issueShelfCopy';
-import { getLegibleParchmentInk } from './keepsakeAwards';
+import { sumGalleryPlayablePuzzles } from './galleryBoardCounts';
+import { isArcadeVolume } from './issueShelfCopy';
 import type { LibraryVolumeRef } from './libraryCatalog';
-import { countSolvedPagesForVolume } from './storage';
 import { UpdateCheckControl } from './UpdateCheckControl';
 
 export interface CoverViewProps {
@@ -18,12 +17,22 @@ export interface CoverViewProps {
   solvedCount: number;
   resumePage: VolumePageRef | null;
   muted: boolean;
-  /** Published anthology volumes from library.json (switcher appears only when >1 volume is published) */
+  /** Published anthology volumes from library.json */
   publishedVolumes?: LibraryVolumeRef[];
-  /** Loaded manifests keyed by volumeId so switcher tallies strictly intersect each volume's real pages */
+  /** Loaded manifests keyed by volumeId */
   loadedVolumeManifests?: Record<string, VolumeManifest>;
   activeVolumeId?: string;
   onSelectVolume?: (volumeId: string) => void;
+  /** Honest unified Books-of-Puzzles library totals (36 Puzzle Books · 1,909 Puzzles) */
+  anthologyGameCount?: number;
+  anthologyTotalPuzzles?: number;
+  anthologySolvedPuzzles?: number;
+  /** Live Bronze/Silver/Gold Trophy Cabinet tallies (X / 120) */
+  trophyEarnedCount?: number;
+  trophyTotalCount?: number;
+  /** Optional 1-line active puzzle resume CTA (e.g. "Continue: Sudoku #3 ▸") */
+  continueLabel?: string | null;
+  onContinue?: () => void;
   onOpenPrimary: () => void;
   onOpenToc: () => void;
   onOpenKeepsake: () => void;
@@ -38,9 +47,14 @@ export const CoverView: React.FC<CoverViewProps> = ({
   resumePage,
   muted,
   publishedVolumes,
-  loadedVolumeManifests,
   activeVolumeId,
-  onSelectVolume,
+  anthologyGameCount,
+  anthologyTotalPuzzles,
+  anthologySolvedPuzzles,
+  trophyEarnedCount,
+  trophyTotalCount = 123,
+  continueLabel,
+  onContinue,
   onOpenPrimary,
   onOpenToc,
   onOpenKeepsake,
@@ -49,46 +63,68 @@ export const CoverView: React.FC<CoverViewProps> = ({
   onPlayClick,
 }) => {
   const [artFailed, setArtFailed] = useState(false);
-  const [failedTabThumbs, setFailedTabThumbs] = useState<Record<string, boolean>>({});
   const swipeStartXRef = useRef<number | null>(null);
-  const volNavRef = useRef<HTMLElement | null>(null);
 
-  const showVolumeSwitcher =
-    Boolean(onSelectVolume) && Boolean(publishedVolumes && publishedVolumes.length > 1);
   const currentVolId = activeVolumeId ?? manifest.volumeId;
-
-  useEffect(() => {
-    const activeBtn = volNavRef.current?.querySelector<HTMLElement>('[data-active="true"]');
-    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-      activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  }, [currentVolId, publishedVolumes?.length]);
+  const isUnifiedLibrary = Boolean(
+    (anthologyGameCount && anthologyGameCount > 0 && anthologyTotalPuzzles && anthologyTotalPuzzles > 0) ||
+      (publishedVolumes && publishedVolumes.length > 1),
+  );
 
   const totalPages = manifest.pages.length;
-  const allSolved = totalPages > 0 && solvedCount >= totalPages;
-  const coverSrc = manifest.coverArtUrl ? resolveAssetUrl(manifest.coverArtUrl) : '';
+  // Pass 51C [P0-VETO-ART]: In unified 36-Book Library mode, ALWAYS anchor to the preloaded
+  // collector's pocket-watch hero plate (./assets/art/vol1-cover.webp) so switching active
+  // volumes never triggers an un-preloaded cold fetch or blank cover frame!
+  const rawCoverArtUrl = isUnifiedLibrary
+    ? './assets/art/vol1-cover.webp'
+    : (manifest.coverArtUrl || './assets/art/vol1-cover.webp');
+  const coverSrc = rawCoverArtUrl ? resolveAssetUrl(rawCoverArtUrl) : '';
+
+  useEffect(() => {
+    setArtFailed(false);
+  }, [coverSrc]);
   const issuePadded = String(manifest.issueNumber).padStart(2, '0');
   const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
   const isArcade2 = currentVolId === 'arcade2';
-  const issueKickerLabel = isArcade
-    ? isArcade2
-      ? 'Bonus Volume II'
-      : 'Bonus Volume'
-    : `Issue No. ${issuePadded}`;
-  const resumeLabel = resumePage
-    ? `RESUME · p. ${String(resumePage.pageNumber).padStart(2, '0')}`
-    : isArcade
-      ? isArcade2
-        ? 'OPEN ARCADE II'
-        : 'OPEN THE ARCADE'
-      : `OPEN ISSUE No. ${issuePadded}`;
+  const liveArcadeBoards = isArcade
+    ? sumGalleryPlayablePuzzles(manifest.pages.map((page) => ({ page, volumeId: currentVolId })))
+    : 0;
+
+  const displayGameCount = anthologyGameCount ?? 36;
+  const displayTotalPuzzles = anthologyTotalPuzzles ?? (liveArcadeBoards || totalPages);
+  const displaySolvedCount =
+    anthologyTotalPuzzles && anthologyTotalPuzzles > 0
+      ? (anthologySolvedPuzzles ?? solvedCount)
+      : solvedCount;
+  const allSolved = displayTotalPuzzles > 0 && displaySolvedCount >= displayTotalPuzzles;
+
+  const displayEditionLabel =
+    isUnifiedLibrary && anthologyTotalPuzzles && anthologyTotalPuzzles > 0
+      ? `${anthologyTotalPuzzles.toLocaleString()} Puzzles`
+      : isArcade && liveArcadeBoards > 0 && manifest.pages.length >= 5
+        ? `${isArcade2 ? 'ARCADE II' : 'ARCADE I'} · ${liveArcadeBoards} BOARDS`
+        : manifest.editionLabel;
+
+  const issueKickerLabel =
+    isUnifiedLibrary && anthologyGameCount && anthologyGameCount > 0
+      ? `${displayGameCount} Puzzle Books`
+      : isArcade
+        ? isArcade2
+          ? 'Arcade Edition II'
+          : 'Arcade Edition'
+        : `Issue No. ${issuePadded}`;
+
+  const heroBladeLabel = isUnifiedLibrary
+    ? 'OPEN PUZZLE BOOKS'
+    : resumePage
+      ? `RESUME · p. ${String(resumePage.pageNumber).padStart(2, '0')}`
+      : isArcade
+        ? isArcade2
+          ? 'OPEN ARCADE II'
+          : 'OPEN THE ARCADE'
+        : `OPEN ISSUE No. ${issuePadded}`;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
-    const target = e.target as HTMLElement | null;
-    if (target?.closest('.fb-volume-switcher-shell, .fb-cover-volume-switcher')) {
-      swipeStartXRef.current = null;
-      return;
-    }
     swipeStartXRef.current = e.clientX;
   };
 
@@ -96,109 +132,40 @@ export const CoverView: React.FC<CoverViewProps> = ({
     if (swipeStartXRef.current === null) return;
     const dx = e.clientX - swipeStartXRef.current;
     swipeStartXRef.current = null;
-    // Leftward page-peel gesture opens the issue naturally
     if (dx < -64) {
-      onOpenPrimary();
+      if (isUnifiedLibrary) onOpenToc();
+      else onOpenPrimary();
     }
   };
 
   return (
     <section
       className="fb-cover fb-paper-surface"
-      data-has-volume-switcher={showVolumeSwitcher ? 'true' : 'false'}
-      aria-label={`${manifest.title} Issue Cover`}
+      data-has-volume-switcher="false"
+      data-library-mode={isUnifiedLibrary ? 'books-of-puzzles' : 'single-issue'}
+      aria-label={`${manifest.title} Library Cover`}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
     >
       <div className="fb-cover-spine" aria-hidden="true" />
 
       <div className="fb-cover-body">
-        <div className="fb-cover-meta-row">
+        <div className="fb-cover-meta-row" data-testid="cover-anthology-scale">
           <span className="fb-cover-issue fb-tabular">{issueKickerLabel}</span>
-          <span>{manifest.editionLabel}</span>
+          <span data-testid="cover-edition-label" className="fb-tabular">
+            {displayEditionLabel}
+          </span>
         </div>
-
-        {showVolumeSwitcher && publishedVolumes && onSelectVolume && (
-          <div
-            className="fb-volume-switcher-shell"
-            data-scrollable={publishedVolumes.length >= 4 ? 'true' : 'false'}
-          >
-            <nav
-              ref={volNavRef}
-              className="fb-cover-volume-switcher"
-              data-vol-count={publishedVolumes.length}
-              data-overflow-shelf={publishedVolumes.length >= 4 ? 'true' : 'false'}
-              aria-label="Published Anthology Volumes"
-            >
-              {publishedVolumes.map((vol) => {
-                const isActive = vol.volumeId === currentVolId;
-                const isVolArcade = isArcadeVolume(vol.volumeId, vol.editionLabel);
-                const numLabel = String(vol.issueNumber).padStart(2, '0');
-                const badgeLabel = vol.shortBadge ?? (isVolArcade ? 'Arcade' : `Vol. ${numLabel}`);
-                const volManifest = isActive ? manifest : loadedVolumeManifests?.[vol.volumeId];
-                const volTotal = isActive ? totalPages : (volManifest?.pages.length ?? vol.pageCount ?? 0);
-                const volSolved = isActive
-                  ? Math.min(volTotal || solvedCount, solvedCount)
-                  : countSolvedPagesForVolume({
-                      volumeId: vol.volumeId,
-                      manifest: volManifest,
-                      fallbackPageCount: volTotal,
-                    });
-                const tallyText = volTotal > 0 ? `${volSolved}/${volTotal}` : `${volSolved}`;
-                const showThumb = Boolean(vol.coverArtUrl && !failedTabThumbs[vol.volumeId]);
-                return (
-                  <button
-                    key={vol.volumeId}
-                    type="button"
-                    className="fb-btn fb-volume-tab fb-tabular"
-                    data-volume-id={vol.volumeId}
-                    data-active={isActive ? 'true' : 'false'}
-                    style={
-                      vol.accentHex
-                        ? ({
-                            '--vol-accent': vol.accentHex,
-                            '--vol-ink': getLegibleParchmentInk(vol.accentHex),
-                          } as React.CSSProperties)
-                        : undefined
-                    }
-                    aria-current={isActive ? 'true' : undefined}
-                    aria-label={`${badgeLabel}: ${vol.subtitle || vol.title} (${tallyText} solved)`}
-                    onClick={() => onSelectVolume(vol.volumeId)}
-                  >
-                    <span
-                      className="fb-volume-tab-thumb"
-                      style={{ backgroundColor: vol.accentHex ?? '#1B6B6E' }}
-                      aria-hidden="true"
-                    >
-                      {showThumb && vol.coverArtUrl ? (
-                        <img
-                          src={resolveAssetUrl(vol.coverArtUrl)}
-                          alt=""
-                          className="fb-volume-tab-thumb-img"
-                          onError={() =>
-                            setFailedTabThumbs((prev) => ({ ...prev, [vol.volumeId]: true }))
-                          }
-                        />
-                      ) : (
-                        <span className="fb-volume-tab-monogram">
-                          {isVolArcade ? '★' : getIssueRomanNumeral(vol.issueNumber)}
-                        </span>
-                      )}
-                    </span>
-                    <span className="fb-volume-tab-copy">
-                      <span className="fb-volume-tab-label">{badgeLabel}</span>
-                      <span className="fb-volume-tab-tally">{tallyText}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-        )}
 
         <header className="fb-cover-masthead-wrap">
           <h1 className="fb-cover-masthead">{manifest.title}</h1>
-          <p className="fb-cover-subtitle">{manifest.subtitle}</p>
+          <p className="fb-cover-subtitle">
+            {isUnifiedLibrary
+              ? displayGameCount === 36
+                ? 'Thirty-Six Illustrated Books of Classic Word, Logic & Visual Puzzles'
+                : `${displayGameCount} Illustrated Books of Classic Word, Logic & Visual Puzzles`
+              : manifest.subtitle}
+          </p>
         </header>
 
         <div className="fb-cover-art-stage">
@@ -210,8 +177,14 @@ export const CoverView: React.FC<CoverViewProps> = ({
               <span className="fb-plate-corner fb-plate-corner--br" aria-hidden="true" />
               <img
                 className="fb-cover-art-img"
+                data-testid="cover-hero-img"
                 src={coverSrc}
+                width={1536}
+                height={2048}
                 alt={`${manifest.title} — ${manifest.subtitle} cover illustration`}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
                 onError={() => setArtFailed(true)}
               />
             </div>
@@ -284,30 +257,55 @@ export const CoverView: React.FC<CoverViewProps> = ({
           )}
 
           <div
-            className="fb-cover-seal"
-            aria-label={`${solvedCount} of ${totalPages} puzzles solved`}
+            className={isUnifiedLibrary ? 'fb-cover-seal fb-cover-seal--cartouche' : 'fb-cover-seal'}
+            data-testid="cover-progress-seal"
+            aria-label={`${displaySolvedCount} of ${displayTotalPuzzles} puzzles done`}
           >
-            <span className="fb-cover-seal-count fb-tabular">
-              {solvedCount}/{totalPages}
-            </span>
-            <span className="fb-cover-seal-label">{allSolved ? 'Done!' : 'Solved'}</span>
+            {isUnifiedLibrary ? (
+              <span className="fb-cover-cartouche-text fb-tabular">
+                <strong>{displaySolvedCount.toLocaleString()}</strong>
+                <span className="fb-cover-cartouche-sep"> / </span>
+                <span>{displayTotalPuzzles.toLocaleString()}</span>
+                <span className="fb-cover-cartouche-done"> {allSolved ? 'Done!' : 'Done'}</span>
+              </span>
+            ) : (
+              <>
+                <span className="fb-cover-seal-count fb-tabular">
+                  {displaySolvedCount}/{displayTotalPuzzles.toLocaleString()}
+                </span>
+                <span className="fb-cover-seal-label">{allSolved ? 'Done!' : 'Done'}</span>
+              </>
+            )}
           </div>
         </div>
 
         <div className="fb-cover-actions">
           <button
             type="button"
+            data-testid="cover-open-books-btn"
             className="fb-btn fb-cover-open-blade"
-            onClick={onOpenPrimary}
+            onClick={isUnifiedLibrary ? onOpenToc : onOpenPrimary}
           >
             <span className="fb-cover-blade-ornament" aria-hidden="true">✦</span>
-            <span className="fb-cover-blade-label">{resumeLabel}</span>
+            <span className="fb-cover-blade-label">{heroBladeLabel}</span>
             <span className="fb-cover-blade-arrow" aria-hidden="true">▸</span>
           </button>
+
+          {isUnifiedLibrary && continueLabel && onContinue && (
+            <button
+              type="button"
+              data-testid="cover-continue-btn"
+              className="fb-btn fb-cover-continue-btn"
+              onClick={onContinue}
+            >
+              {continueLabel}
+            </button>
+          )}
 
           <nav className="fb-cover-colophon" aria-label="Book Utilities">
             <button
               type="button"
+              data-testid="cover-contents-btn"
               className="fb-btn fb-colophon-link fb-cover-util-btn"
               onClick={onOpenToc}
             >
@@ -317,23 +315,42 @@ export const CoverView: React.FC<CoverViewProps> = ({
                 <rect x="2" y="10.5" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>
-              <span>Contents</span>
+              <span>{isUnifiedLibrary ? 'All Books' : 'Contents'}</span>
             </button>
 
             <button
               type="button"
+              data-testid="cover-keepsake-btn"
               className="fb-btn fb-colophon-link fb-cover-util-btn"
+              aria-label={
+                isUnifiedLibrary && typeof trophyEarnedCount === 'number'
+                  ? `Open Trophy Cabinet (${trophyEarnedCount} of ${trophyTotalCount} trophies earned)`
+                  : 'Open Trophies and Vaults'
+              }
               onClick={onOpenKeepsake}
             >
               <svg className="fb-cover-util-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
-                <circle cx="9" cy="8.5" r="5.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M6.8 13.2L5.5 16.5l3.5-1.4 3.5 1.4-1.3-3.3" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
+                <path
+                  d="M5 3h8v4.2a4 4 0 0 1-8 0V3zM5 4.5H2.8a1.8 1.8 0 0 0 1.8 3.2H5M13 4.5h2.2a1.8 1.8 0 0 1-1.8 3.2H13M9 11.2v3.3M6.2 15.5h5.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <span>Keepsake</span>
+              <span className="fb-tabular">
+                {isUnifiedLibrary
+                  ? typeof trophyEarnedCount === 'number'
+                    ? `Trophies ${trophyEarnedCount}/${trophyTotalCount}`
+                    : 'Trophies'
+                  : 'Keepsake'}
+              </span>
             </button>
 
             <button
               type="button"
+              data-testid="cover-comfort-btn"
               className="fb-btn fb-colophon-link fb-cover-util-btn"
               onClick={onOpenPreferences}
             >

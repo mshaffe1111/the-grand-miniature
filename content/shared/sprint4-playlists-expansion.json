@@ -2,10 +2,10 @@
   "schemaVersion": "2.0.0",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "sprint4-expansion",
-  "catalogTitle": "Sprint 4 Curated Mini-Books Expansion",
-  "catalogSubtitle": "Four new collector playlists weaving all nine Arcade Vol. 2 classics across our full 35-game house.",
+  "catalogTitle": "Curated Mini-Books Collection II",
+  "catalogSubtitle": "Four curated pocket books blending timeless logic and word classics across all 35 games.",
   "designContract": {
-    "newPlaylistsCount": 4,
+    "newPlaylistsCount": 6,
     "totalCanonicalPuzzleKinds": 35,
     "sprint4NewKinds": [
       "brass-filigree",
@@ -98,7 +98,7 @@
       "id": "playlist-new-presses-showcase",
       "order": 9,
       "title": "The New Presses Showcase",
-      "tagline": "All nine Brass Arcade Vol. 2 logic & word presses.",
+      "tagline": "Nine beloved grid logic and word-path classics in one pocket book.",
       "estimatedMinutes": 35,
       "mood": "grand-variety",
       "moodLabel": "Arcade II Showcase",
@@ -118,7 +118,7 @@
         "brass-hitori",
         "brass-nurikabe"
       ],
-      "collectorNote": "All nine Arcade Vol. 2 classics—from Filigree wire to Nurikabe."
+      "collectorNote": "Nine timeless paper-and-pencil classics—from Slitherlink to Nurikabe."
     },
     {
       "id": "playlist-logic-architects-bench",
@@ -169,11 +169,11 @@
     {
       "id": "playlist-grand-30-game-omnibus",
       "order": 12,
-      "title": "The Grand 35-Game Omnibus",
-      "tagline": "Every press in the studio—all thirty-five games.",
+      "title": "One of Every Genre · 35p",
+      "tagline": "One hand-picked folio from each of our 35 puzzle genres.",
       "estimatedMinutes": 135,
       "mood": "grand-variety",
-      "moodLabel": "Complete 35-Game Anthology",
+      "moodLabel": "Complete 35-Genre Sampler",
       "difficultyArc": "Breezy → Medium → Spicy",
       "accentHex": "#8F5E1E",
       "textOnAccentHex": "#F7F3E9",
@@ -216,7 +216,55 @@
         "classic-crossword",
         "coloring"
       ],
-      "collectorNote": "The complete Grand Miniature tour—all 35 presses in one anthology."
+      "collectorNote": "One hand-picked folio per genre across all 35 presses in the house."
+    },
+    {
+      "id": "playlist-midnight-express-sleeper",
+      "order": 13,
+      "title": "The Midnight Express Sleeper",
+      "tagline": "Five nocturnal dining-car puzzles across the Alps.",
+      "estimatedMinutes": 22,
+      "mood": "grand-variety",
+      "moodLabel": "Issue No. 04 Tour",
+      "difficultyArc": "Breezy → Medium → Spicy",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9",
+      "emblemSlug": "express-locomotive",
+      "preferredVolumeId": "vol4",
+      "requirePreferredVolume": true,
+      "pageCount": 5,
+      "puzzleKinds": [
+        "mini-crossword",
+        "clockwork-bridges",
+        "lantern-gallery",
+        "murdle",
+        "spot-the-difference"
+      ],
+      "collectorNote": "Cross the Alpine viaduct, light sleeper berths, and solve Case #05."
+    },
+    {
+      "id": "playlist-cloud-top-stargazer",
+      "order": 14,
+      "title": "The Cloud-Top Stargazer",
+      "tagline": "Five luminous glasshouse puzzles above the clouds.",
+      "estimatedMinutes": 22,
+      "mood": "grand-variety",
+      "moodLabel": "Issue No. 05 Tour",
+      "difficultyArc": "Breezy → Medium → Spicy",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9",
+      "emblemSlug": "brass-refractor",
+      "preferredVolumeId": "vol5",
+      "requirePreferredVolume": true,
+      "pageCount": 5,
+      "puzzleKinds": [
+        "mini-crossword",
+        "whats-wrong",
+        "dot-to-dot",
+        "nonogram",
+        "murdle"
+      ],
+      "collectorNote": "Spot ten dome blunders, ink the star map, and trace moon-orchids."
     }
   ]
 }

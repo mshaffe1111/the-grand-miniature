@@ -32,7 +32,7 @@
         "MACHINE",
         "MECHANIC"
       ],
-      "flavorNote": "Two brass-era pangrams built around M—zero S-plurals!",
+      "flavorNote": "Two crisp M-centered pangrams hiding inside a lively seven-letter wheel.",
       "validWords": [
         "ACME",
         "AMEN",
@@ -73,7 +73,7 @@
     {
       "id": "lw07-alpine-enchanter",
       "order": 7,
-      "title": "Alpine Enchanter",
+      "title": "Alpine Spellbinder",
       "center": "H",
       "outer": [
         "A",
@@ -233,7 +233,7 @@
     {
       "id": "lw09-parlor-nectarine",
       "order": 9,
-      "title": "Parlor Nectarine",
+      "title": "Orchard Bowl",
       "center": "C",
       "outer": [
         "A",
@@ -308,7 +308,7 @@
     {
       "id": "lw10-press-dateline",
       "order": 10,
-      "title": "Royal Press Dateline",
+      "title": "Morning Pressroom",
       "center": "D",
       "outer": [
         "A",
@@ -383,7 +383,7 @@
     {
       "id": "lw11-alpine-granite",
       "order": 11,
-      "title": "Summit Granite Ridge",
+      "title": "High Quarry Ridge",
       "center": "G",
       "outer": [
         "A",
@@ -468,7 +468,7 @@
     {
       "id": "wl10-time-bell",
       "order": 10,
-      "title": "Belfry Chime",
+      "title": "Belfry Bell",
       "startWord": "TIME",
       "endWord": "BELL",
       "stepCount": 4,

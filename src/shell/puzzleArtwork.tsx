@@ -149,7 +149,9 @@ export const PuzzleStagePreview: React.FC<{
   page: VolumePageRef;
   accentHex: string;
   cachedPuzzleData?: unknown;
-}> = ({ page, accentHex, cachedPuzzleData }) => {
+  /** Above-the-fold Gallery cards (idx < 4) load eagerly; off-screen cards defer lazily on Mobile 4G */
+  eager?: boolean;
+}> = ({ page, accentHex, cachedPuzzleData, eager = false }) => {
   const [fetchedData, setFetchedData] = useState<unknown>(undefined);
   const resolvedData = cachedPuzzleData ?? fetchedData;
   const candidates = useMemo(
@@ -198,6 +200,8 @@ export const PuzzleStagePreview: React.FC<{
             src={activeCandidate.src}
             alt=""
             className="fb-hub-card-photo"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
             style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
             onError={() => setCandidateIdx((i) => i + 1)}
           />
@@ -206,6 +210,8 @@ export const PuzzleStagePreview: React.FC<{
               src={activeCandidate.inkOverlay}
               alt=""
               className="fb-hub-card-photo fb-hub-card-ink"
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
               style={{ objectPosition: activeCandidate.objectPosition ?? 'center' }}
             />
           )}

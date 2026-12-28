@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 7,
+  "issueId": "issue-07-velvet-theater",
+  "pageId": "v7-p02b-hidden-pictures",
+  "kind": "hidden-pictures",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "aspectRatio": "3:4",
+  "targetResolution": {
+    "width": 1536,
+    "height": 2048
+  },
+  "accentHex": "#C23B2B",
+  "textOnAccentHex": "#F7F3E9",
+  "noSpoilerOnLoss": true,
+  "title": "The Backstage Opera Box",
+  "subtitle": "Ten Belle Epoque theater curios tucked slyly inside the crimson velvet balcony box.",
+  "prompt": "Pinch-zoom across the gilded plaster scrollwork, velvet drapes, and music-box balcony to spot ten hidden opening-night keepsakes.",
+  "plateArtDirectionNote": "Portrait 3:4 museum-grade Belle Epoque gouache and gilt-ink illustration of an ornate crimson velvet opera balcony overlooking warm golden footlights, carved plaster cherub scrollwork, silk curtain tiebacks, mahogany music stands, velvet-tufted chairs, scattered paper programs, and brass chandelier sconces—every curio woven naturally into gilt filigree and velvet folds with zero pasted stickers.",
+  "editorialContract": {
+    "audience": "Casual Smart Adults (NYT Mon-Wed x Gilbert & Sullivan x New Yorker)",
+    "maxDiscoveryPunchlineChars": 65,
+    "objectCount": 10,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroVaultWords": true
+  },
+  "objects": [
+    {
+      "id": "v7hp01-opera-lorgnette",
+      "name": "Opera Lorgnette",
+      "shortLabel": "Lorgnette",
+      "clue": "Mother-of-pearl folding glasses resting diagonally along the gilded balcony rail scroll.",
+      "discoveryPunchline": "Ideal for spotting flat sopranos—and Rival Box C's tiara."
+    },
+    {
+      "id": "v7hp02-tuning-fork",
+      "name": "Stage Tuning Fork",
+      "shortLabel": "Tuning Fork",
+      "clue": "Twin brass prongs rising cleanly beside the vertical candlestick sconce stem.",
+      "discoveryPunchline": "Humming a crisp concert A right behind the velvet swag."
+    },
+    {
+      "id": "v7hp03-playbill-tassel",
+      "name": "Playbill Tassel",
+      "shortLabel": "Silk Tassel",
+      "clue": "Crimson braided cord blending smoothly into the heavy gold-fringed curtain tieback.",
+      "discoveryPunchline": "Lost during Act Two's standing ovation—still immaculate."
+    },
+    {
+      "id": "v7hp04-mask-hairpin",
+      "name": "Gilded Mask Hairpin",
+      "shortLabel": "Mask Hairpin",
+      "clue": "Miniature gold comedy visage tucked within the carved plaster garland molding.",
+      "discoveryPunchline": "Smirked calmly through three encores and two missed cues!"
+    },
+    {
+      "id": "v7hp05-baton-tip",
+      "name": "Miniature Baton Tip",
+      "shortLabel": "Baton Tip",
+      "clue": "Ivory-capped ebony pointer aligned parallel to the mahogany music-stand ledge.",
+      "discoveryPunchline": "Proof the maestro got a bit enthusiastic on the finale."
+    },
+    {
+      "id": "v7hp06-cameo-brooch",
+      "name": "Carved Cameo Brooch",
+      "shortLabel": "Cameo Brooch",
+      "clue": "Oval shell silhouette masquerading as a medallion on the tufted velvet chair crest.",
+      "discoveryPunchline": "Side-profile elegance—clearly a seasoned box subscriber."
+    },
+    {
+      "id": "v7hp07-ticket-punch",
+      "name": "Silver Ticket Punch",
+      "shortLabel": "Ticket Punch",
+      "clue": "Hinged usher's clipper disguised inside the shadow of a brass door-latch plate.",
+      "discoveryPunchline": "Clipped a tidy star into every front-row admission stub!"
+    },
+    {
+      "id": "v7hp08-smelling-salts",
+      "name": "Smelling-Salts Vial",
+      "shortLabel": "Crystal Vial",
+      "clue": "Faceted cut-glass perfume flask glistening among the chandelier prism drops.",
+      "discoveryPunchline": "Essential emergency kit for melodramatic fourth-act plots."
+    },
+    {
+      "id": "v7hp09-box-key",
+      "name": "Velvet-Box Key",
+      "shortLabel": "Box Key",
+      "clue": "Scroll-bowed brass key nested horizontally along the crimson curtain valance trim.",
+      "discoveryPunchline": "Unlocks Private Box A—best acoustic seat in the house."
+    },
+    {
+      "id": "v7hp10-pearl-button",
+      "name": "Pearl Cuff Button",
+      "shortLabel": "Cuff Button",
+      "clue": "Tiny iridescent stud tucked smoothly into a crimson velvet bolster tuft.",
+      "discoveryPunchline": "Popped loose right at the soprano's triumphant high C!"
+    }
+  ],
+  "toasts": {
+    "halfway": "Five opening-night keepsakes recovered—five more wait behind the drapes.",
+    "almostDone": "Nine curios backstage-logged—just one final encore gem remains!",
+    "complete": "Bravo! All ten Opera Box curios recovered before the final curtain!",
+    "missTapNudge": "Only gilt plaster and velvet fold there—pinch-zoom the scrollwork!"
+  }
+}

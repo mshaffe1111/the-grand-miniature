@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-21",
-  "packTitle": "Sprint 6 Mega Puzzle Pack #21 — Arcade Vol. 1 Deep Expansion",
-  "packSubtitle": "Seventy-six solver-proven expansion boards scaling all five Arcade Vol. 1 classics: Clockwork Bridges (+16 -> 48), Gilded Calcudoku (+16 -> 48), Lantern Gallery (+16 -> 48), Brass Cross-Wordle (+14 -> 64 live / 74 incl. Pack 18), and Clockwork Jumble (+14 -> 64 live / 74 incl. Pack 18)!",
+  "packTitle": "Grand Collection Volume XXI",
+  "packSubtitle": "Fresh Bridges, Calcudoku, Light Up, Cross-Wordle, and Jumble boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -7124,7 +7124,7 @@
       "order": 38,
       "difficulty": "medium",
       "title": "Amber Sanctum 7×7",
-      "subtitle": "Lean-clue 7×7 sanctum—blind stones hide one unique glow!",
+      "subtitle": "Lean-clue 7×7 hall—place lanterns carefully to light every last tile!",
       "rows": 7,
       "cols": 7,
       "grid": [

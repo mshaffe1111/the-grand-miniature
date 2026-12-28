@@ -178,9 +178,74 @@ export interface CompletionRibbonProps {
   isFolioEnd?: boolean;
   /** Optional frameless Royal Pocket Press marginalia reaction inked on completion */
   marginalia?: PageMarginaliaEntry | null;
+  /** Optional same-genre next-board CTA detected from the mounted multi-board puzzle stage */
+  nextPuzzleLabel?: string | null;
+  /** Plain-English book headline (e.g. "Sudoku #5 Complete" — zero "Bonus" labels!) */
+  bookHeadline?: string | null;
+  /** Honest merged book progress label (e.g. "5 / 57 Done") */
+  bookProgressLabel?: string | null;
+  /** Secondary button opening this game's unified #1..#N Book Pack Shelf (e.g. "All Sudokus") */
+  allInBookLabel?: string | null;
+  onOpenPackPicker?: () => void;
   onAdmire: () => void;
+  onNextPuzzle?: () => void;
   onFollowUp?: (actionId: string) => void;
   onNextPage: () => void;
+}
+
+/** Strips any legacy "Bonus" phrasing so victory CTAs always read cleanly and plainly. */
+export function sanitizeNoBonusLabel(raw: string): string {
+  return raw
+    .replace(/\bPlay\s+Bonus\s+Board\b/gi, 'Next Puzzle')
+    .replace(/\bPlay\s+Bonus\b/gi, 'Next')
+    .replace(/\bNext\s+Bonus\b/gi, 'Next')
+    .replace(/\bBonus\s+/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+const NEXT_PUZZLE_CTA_RE =
+  /^(?:Next(?:\s*[›→▸]|\s+(?:Board|Breezy|Easy|Medium|Sharp|Spicy|Master|Mini|Phrase|Case|Bonus|Quote|Hive|Cipher|Wheel|Search|Ladder|Maze|Zip|Puzzle|Grid|Word|Set|Round|Card|Trail|Wall|Nonogram|Sudoku|Queens|Chain|Game|Scene|Plate))|Play\s+(?:Another|\d+\s+Bonus|Bonus|Next))/i;
+const NEXT_PUZZLE_EXCLUDE_RE =
+  /\b(?:Replay|Back to|Reset|Clear|Admire|Turn to Page|Next Clue|Next in Folio)\b/i;
+
+/**
+ * Pure helper inspecting a mounted puzzle stage container for the active multi-board
+ * puzzle's own enabled next-board button (excluding Replay/Reset/Admire/Turn to Page).
+ * Priority order:
+ *  1. Canonical `[data-next-puzzle-btn="true"]:not(:disabled)` across all 29 multi-board engines
+ *  2. Legacy explicit `[data-maze-zip-next="true"]` / `[data-rebus-bonus-btn="true"]`
+ *  3. Expanded text regex fallback covering every genre's bonus/next-board label
+ */
+export function findStageNextPuzzleButton(root: ParentNode | null): HTMLButtonElement | null {
+  if (!root) return null;
+  const canonicalNext = root.querySelector<HTMLButtonElement>(
+    '[data-next-puzzle-btn="true"]:not(:disabled)',
+  );
+  if (canonicalNext) {
+    const canonicalLabel = (canonicalNext.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (canonicalLabel && !NEXT_PUZZLE_EXCLUDE_RE.test(canonicalLabel)) {
+      return canonicalNext;
+    }
+  }
+  const explicitNext = root.querySelector<HTMLButtonElement>(
+    '[data-maze-zip-next="true"]:not(:disabled), [data-rebus-bonus-btn="true"]:not(:disabled)',
+  );
+  if (explicitNext) {
+    const explicitLabel = (explicitNext.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (explicitLabel && !NEXT_PUZZLE_EXCLUDE_RE.test(explicitLabel)) {
+      return explicitNext;
+    }
+  }
+  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+  for (const btn of buttons) {
+    const label = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (!label || NEXT_PUZZLE_EXCLUDE_RE.test(label)) continue;
+    if (NEXT_PUZZLE_CTA_RE.test(label)) {
+      return btn;
+    }
+  }
+  return null;
 }
 
 function formatDuration(ms: number): string {
@@ -198,13 +263,20 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
   folioProgressLabel,
   isFolioEnd = false,
   marginalia,
+  nextPuzzleLabel,
+  bookHeadline,
+  bookProgressLabel,
+  allInBookLabel,
+  onOpenPackPicker,
   onAdmire,
+  onNextPuzzle,
   onFollowUp,
   onNextPage,
 }) => {
   const showRibbon = phase === 'ribbon' && payload !== null && !ribbonDismissed;
   if (!showRibbon || !payload) return null;
 
+  const cleanNextLabel = nextPuzzleLabel ? sanitizeNoBonusLabel(nextPuzzleLabel) : null;
   const hintsLabel =
     payload.hintsUsed > 0
       ? `${payload.hintsUsed} ${payload.hintsUsed === 1 ? 'Hint' : 'Hints'}`
@@ -217,9 +289,16 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
       aria-label="Puzzle Completed"
     >
       <div className="fb-completion-header">
-        <p className="fb-completion-summary">{payload.summaryLine}</p>
+        <div className="fb-completion-title-block">
+          {bookHeadline && (
+            <p className="fb-completion-book-headline" data-testid="ribbon-book-headline">
+              {bookHeadline}
+            </p>
+          )}
+          <p className="fb-completion-summary">{payload.summaryLine}</p>
+        </div>
         <span className="fb-completion-stats fb-tabular">
-          {folioProgressLabel ? `${folioProgressLabel} · ` : ''}
+          {bookProgressLabel ? `${bookProgressLabel} · ` : folioProgressLabel ? `${folioProgressLabel} · ` : ''}
           {formatDuration(payload.elapsedMs)} · {hintsLabel}
         </span>
       </div>
@@ -233,7 +312,32 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
         />
       )}
 
-      <div className="fb-completion-actions">
+      <div
+        className="fb-completion-actions"
+        data-has-next-puzzle={cleanNextLabel && onNextPuzzle ? 'true' : 'false'}
+      >
+        {cleanNextLabel && onNextPuzzle && (
+          <button
+            type="button"
+            data-testid="ribbon-next-puzzle-btn"
+            className="fb-btn fb-ribbon-btn-next-puzzle fb-tabular"
+            onClick={onNextPuzzle}
+          >
+            {cleanNextLabel}
+          </button>
+        )}
+
+        {allInBookLabel && onOpenPackPicker && (
+          <button
+            type="button"
+            data-testid="ribbon-all-in-book-btn"
+            className="fb-btn fb-ribbon-btn-secondary"
+            onClick={onOpenPackPicker}
+          >
+            {allInBookLabel}
+          </button>
+        )}
+
         <button
           type="button"
           className="fb-btn fb-ribbon-btn-secondary"
@@ -252,19 +356,21 @@ export const CompletionRibbon: React.FC<CompletionRibbonProps> = ({
           </button>
         )}
 
-        <button
-          type="button"
-          className="fb-btn fb-ribbon-btn-primary"
-          onClick={onNextPage}
-        >
-          {nextPageNumber !== null
-            ? folioProgressLabel
-              ? `Next in Folio (p. ${String(nextPageNumber).padStart(2, '0')}) ▸`
-              : `Turn to Page ${String(nextPageNumber).padStart(2, '0')} ▸`
-            : isFolioEnd
-              ? 'Finish Folio ▸'
-              : 'Back to Contents ▸'}
-        </button>
+        {(!onOpenPackPicker || !cleanNextLabel) && (
+          <button
+            type="button"
+            className="fb-btn fb-ribbon-btn-primary"
+            onClick={onNextPage}
+          >
+            {nextPageNumber !== null
+              ? folioProgressLabel
+                ? `Next in Folio (p. ${String(nextPageNumber).padStart(2, '0')}) ▸`
+                : `Turn to Page ${String(nextPageNumber).padStart(2, '0')} ▸`
+              : isFolioEnd
+                ? 'Finish Folio ▸'
+                : 'All Books ▸'}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -287,7 +393,9 @@ export const SolvedStampOverlay: React.FC<SolvedStampOverlayProps & CompletionRi
       ribbonDismissed={props.ribbonDismissed}
       nextPageNumber={props.nextPageNumber}
       marginalia={props.marginalia}
+      nextPuzzleLabel={props.nextPuzzleLabel}
       onAdmire={props.onAdmire}
+      onNextPuzzle={props.onNextPuzzle}
       onFollowUp={props.onFollowUp}
       onNextPage={props.onNextPage}
     />

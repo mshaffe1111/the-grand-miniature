@@ -450,7 +450,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const lwNext = container.querySelector<HTMLButtonElement>('[data-wheel-next]');
-    expect(lwNext?.textContent).toBe('Next Hive (2/17) →');
+    expect(lwNext?.textContent).toBe('Next Hive (#2/17) →');
     act(() => lwNext!.click());
     expect(lwCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
   });
@@ -545,7 +545,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const sdNext = container.querySelector<HTMLButtonElement>('[data-sudoku-next]');
-    expect(sdNext?.textContent).toBe('Play Bonus Board (2/10) →');
+    expect(sdNext?.textContent).toBe('Next Sudoku (#2/10) →');
     act(() => sdNext!.click());
     expect(sdCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     // Zero clutter during active play on Board 2!
@@ -575,7 +575,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const qNext = container.querySelector<HTMLButtonElement>('[data-queens-next]');
-    expect(qNext?.textContent).toBe('Play Bonus Board (2/10) →');
+    expect(qNext?.textContent).toBe('Next Queens →');
     act(() => qNext!.click());
     expect(qCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-queens-next]')).toBeNull();
@@ -609,7 +609,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
     });
     const expectedCryptoTotal = getVol2CryptogramData(VOL2_CRYPTOGRAM).entries.length;
     const crNext = container.querySelector<HTMLButtonElement>('[data-cryptogram-next]');
-    expect(crNext?.textContent).toContain(`Next Quote (2/${expectedCryptoTotal})`);
+    expect(crNext?.textContent).toContain(`Next Quote (#2/${expectedCryptoTotal})`);
     act(() => crNext!.click());
     expect(crCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
 
@@ -635,7 +635,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const wlNext = container.querySelector<HTMLButtonElement>('[data-word-ladder-next]');
-    expect(wlNext?.textContent).toBe(`Play Bonus Board (2/${expectedLadderTotal}) →`);
+    expect(wlNext?.textContent).toBe(`Next Ladder (#2/${expectedLadderTotal}) →`);
     act(() => wlNext!.click());
     expect(wlCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-word-ladder-next]')).toBeNull();
@@ -664,7 +664,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const mzNext = container.querySelector<HTMLButtonElement>('[data-maze-zip-next]');
-    expect(mzNext?.textContent).toBe('Play Bonus Board (2/11) →');
+    expect(mzNext?.textContent).toBe('Next Zip (#2/11) →');
     act(() => mzNext!.click());
     expect(mzCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-maze-zip-next]')).toBeNull();

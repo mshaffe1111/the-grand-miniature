@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 6,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueId": "issue-06-sunken-lighthouse",
+  "issueTitle": "The Sunken Lighthouse Library",
+  "releasePhase": "sprint7-final",
+  "designContract": {
+    "newStampsCount": 4,
+    "stampOrderRange": [41, 44],
+    "omnibusTotalAfterAddition": 44,
+    "maxStampTitleChars": 30,
+    "maxCriteriaChars": 44,
+    "maxRibbonQuipChars": 60,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "strictTenVaultZeroSpoiler": true
+  },
+  "backCoverVault": {
+    "vaultId": "vol6-sunken-lighthouse-vault",
+    "lockTitle": "The Fresnel Back-Cover Vault",
+    "vaultSubtitle": "Five salt-weathered brass seals unlock the flooded cupola's secret keepsake clasp.",
+    "engravedIntroBlurb": "Beneath concentric rings of cut French prism glass, a bronze back-cover dial guards the keeper's dry archive. Stamp all five marked pages inside Issue No. 6 to gather five engraved letters—then align the prism wheel to spring the clasp.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["A", "R", "E", "F", "L"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v6-p01-mini-crossword",
+        "dialPosition": 4,
+        "engravedLetter": "F",
+        "clueLine": "First letter of the cut-glass Fresnel lens spinning atop the cupola."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v6-p02-whats-wrong",
+        "dialPosition": 5,
+        "engravedLetter": "L",
+        "clueLine": "First letter of the mahogany Library tucked inside the giant shell."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v6-p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the iron Anchor holding fast along the coral shelf."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v6-p05-wordle",
+        "dialPosition": 2,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the twilight Reef glowing beneath calm indigo waves."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v6-p06-word-search",
+        "dialPosition": 3,
+        "engravedLetter": "E",
+        "clueLine": "First letter of the leather Edition bound in brass-cornered oak."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass lenses catch the prism notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass stops clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches glowing warm—only one sly swap remains on the rim!",
+      "wrongWord": "Porthole clasp holds tight—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what bright golden signal light blazes across midnight fog to guide ships safely past rocky reefs?",
+      "answer": "FLARE",
+      "acceptedAnswers": ["FLARE", "SIGNAL FLARE", "THE FLARE"],
+      "hint": "Arrange A, R, E, F, L into a crisp five-letter blazing sea signal."
+    },
+    "unlockVictoryCeremony": {
+      "keepsakeStampLabel": "GOLDEN FRESNEL",
+      "headline": "THE SUNKEN CUPOLA BLAZES!",
+      "keepsakeRewardTitle": "Keeper's Fresnel Key",
+      "keepsakeRewardSubtitle": "Cut-crystal prism bow forged in aged marine bronze.",
+      "ceremonyCopy": "Bronze tumblers click home beneath emerald tidewater as the cut-glass Fresnel rings ignite in warm amber gold. Every leather folio rises bone-dry from the spiral stacks, and the Keeper's Fresnel Key now rests permanently inside your Collector's Archive.",
+      "fullIssueHonors": {
+        "requiredPages": 13,
+        "stampLabel": "ABYSSAL KEEPER 13/13",
+        "note": "All thirteen spiral shelves, prisms, curios, and abyssal mysteries of Issue No. 6 mastered—the Sunken Lighthouse Library shines timeless!"
+      }
+    }
+  },
+  "collectorStamps": [
+    {
+      "id": "award-41-sunken-archivist",
+      "order": 41,
+      "title": "Sunken Lighthouse Archivist",
+      "criteria": "Complete all 13 pages in Issue No. 6",
+      "ribbonQuip": "Every spiral shelf and flooded cipher stamped bone-dry!",
+      "description": "Awarded for completing all thirteen puzzles and studio plates across The Sunken Lighthouse Library.",
+      "motif": "Engraved brass diving-bell seal framing a spiral nautilus bookshelf",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-42-fresnel-keeper",
+      "order": 42,
+      "title": "Fresnel Signal Keeper",
+      "criteria": "Unseal the Issue No. 6 Back-Cover Vault",
+      "ribbonQuip": "Cut-glass prism spinning gold across the midnight reef!",
+      "description": "Awarded for assembling all five Issue No. 6 brass seals and opening the Fresnel Back-Cover Vault.",
+      "motif": "Concentric Fresnel glass lens encircling the Keeper's Fresnel Key",
+      "accentHex": "#75520A",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-43-fresnel-study-plate",
+      "order": 43,
+      "title": "Fresnel Study Curio Scout",
+      "criteria": "Clear The Sunken Fresnel Study plate",
+      "ribbonQuip": "Ten hidden maritime curios recovered beneath emerald glass!",
+      "description": "Awarded for uncovering every camouflaged keeper's curio inside The Sunken Fresnel Study portrait plate.",
+      "motif": "Watchmaker's brass loupe highlighting a miniature sextant and astrolabe",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-44-trophy-pioneer",
+      "order": 44,
+      "title": "Trophy Cabinet Pioneer",
+      "criteria": "Strike 15 Bronze, Silver, or Gold medals",
+      "ribbonQuip": "Walnut cabinet doors swung wide—your gilded archive grows!",
+      "description": "Awarded for earning fifteen tiered medallions across the Grand Miniature Collector's Trophy Cabinet.",
+      "motif": "Laurel-wreathed walnut medallion tray stamped with three stepped stars",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9"
+    }
+  ]
+}

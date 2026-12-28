@@ -10,11 +10,18 @@ import {
 } from '../../contracts';
 import { getNonogramMilestoneLine } from '../shared/livingWorldWit';
 import { getNonogramReplayPool } from '../shared/vol1ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5aModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyNonograms,
   isCampaignPuzzleId,
-  loadWave5aModule,
+  loadLazyNonograms,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -53,9 +60,9 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   const baseReplayPool = useMemo(() => getNonogramReplayPool(puzzle), [puzzle]);
   const { extras: wave5Nonograms, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5aModule()?.getWave5Nonograms() ?? null,
-    () => loadWave5aModule().then((m) => m.getWave5Nonograms()),
-    `nono-w5a:${puzzle.id}`,
+    () => getCachedLazyNonograms(),
+    () => loadLazyNonograms(),
+    `nono-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Nonograms.length === 0) return baseReplayPool;
@@ -63,23 +70,36 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     return [...baseReplayPool, ...wave5Nonograms.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, wave5Nonograms]);
   const [state, setState] = useState<NonogramState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateNonogramState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (NonogramState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateNonogramState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const deepNonoHydratedRef = useRef(false);
+  const deepNonoHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepNonoHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepNonoHydratedForRef.current === puzzle.id) return;
+    deepNonoHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (NonogramState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepNonoHydratedRef.current = true;
       const target = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateNonogramState(target, savedState);
+      const guarded = guardSavedStateForBoard(savedState, target.id);
+      const next = hydrateNonogramState(
+        target,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = target;
+      solvedFiredRef.current = isNonogramSolved(next, target);
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
@@ -91,6 +111,9 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   } | null>(null);
   const [hintPulse, setHintPulse] = useState<{ row: number; col: number } | null>(null);
   const [celebrating, setCelebrating] = useState(false);
+  const [kbCursor, setKbCursor] = useState<{ r: number; c: number } | null>(null);
+  const kbCursorRef = useRef<{ r: number; c: number } | null>(kbCursor);
+  kbCursorRef.current = kbCursor;
   const [milestoneNotice, setMilestoneNotice] = useState<string | null>(null);
   const [shellSyncTick, setShellSyncTick] = useState(0);
   const [stageBox, setStageBox] = useState<{ width: number; height: number }>({
@@ -106,7 +129,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   const strokeRef = useRef<NonogramStrokeContext | null>(null);
   const liveGridRef = useRef<NonogramCell[][] | null>(null);
   const gridElRef = useRef<HTMLDivElement | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isNonogramSolved(state, activePuzzle));
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<NonogramState | null | undefined>(savedState);
   const highestMilestoneRef = useRef<number>(0);
@@ -153,10 +176,20 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     };
   }, []);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (NonogramState & { boardId?: string }) | null,
+    );
     const targetPuzzle = replayPool[idx] ?? puzzle;
-    const next = hydrateNonogramState(targetPuzzle, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetPuzzle.id);
+    const next = hydrateNonogramState(
+      targetPuzzle,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetPuzzle;
@@ -165,8 +198,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     strokeRef.current = null;
     setDragHud(null);
     setHintPulse(null);
-    solvedFiredRef.current =
-      isNonogramSolved(next, targetPuzzle) || (idx === 0 && externalSolved);
+    solvedFiredRef.current = isNonogramSolved(next, targetPuzzle);
     setCelebrating(false);
     setMilestoneNotice(null);
     highestMilestoneRef.current = 0;
@@ -190,13 +222,15 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
       strokeRef.current = null;
       setDragHud(null);
       startedAtRef.current = Date.now();
-      const fresh = resetNonogram(puzzle, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = resetNonogram(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = puzzle;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
       setShellSyncTick((t) => t + 1);
     }
-  }, [externalSolved, puzzle, savedState]);
+  }, [externalSolved, puzzle, replayPool, savedState]);
 
   const activeGrid = liveGrid ?? state.grid;
   const isSolvedNow = isNonogramSolved(state, activePuzzle);
@@ -205,10 +239,18 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeNonogramProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (NonogramState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
 
   const commitState = useCallback(
@@ -218,7 +260,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
       activePuzzleRef.current = targetPuz;
       setState(next);
       const { percent } = computeNonogramProgress(next, targetPuz);
-      onStateChange(stripTransientUndoForSave(next), percent);
+      onStateChange(withBoardSaveStamp(next, targetPuz.id), percent);
 
       const solvedNow = isNonogramSolved(next, targetPuz);
       if (solvedNow) {
@@ -228,8 +270,10 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
           setMilestoneNotice(null);
           setCelebrating(true);
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetPuz.id,
+            difficulty: targetPuz.rows >= 8 ? 'medium' : 'easy',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine:
@@ -260,24 +304,53 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
+  const handleJumpToNonogram = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextPuzzle = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      highestMilestoneRef.current = 0;
+      setCelebrating(false);
+      setMilestoneNotice(null);
+      setLiveGrid(null);
+      liveGridRef.current = null;
+      strokeRef.current = null;
+      setDragHud(null);
+      setHintPulse(null);
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      commitState(createInitialNonogramState(nextPuzzle, clampedIdx), nextPuzzle);
+      setShellSyncTick((t) => t + 1);
+    },
+    [commitState, onPlayFoley, puzzle, replayPool],
+  );
+
   const handlePlayBonusNonogram = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextPuzzle = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    highestMilestoneRef.current = 0;
-    setCelebrating(false);
-    setMilestoneNotice(null);
-    setLiveGrid(null);
-    liveGridRef.current = null;
-    strokeRef.current = null;
-    setDragHud(null);
-    setHintPulse(null);
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    commitState(createInitialNonogramState(nextPuzzle, nextIdx), nextPuzzle);
-    setShellSyncTick((t) => t + 1);
-  }, [commitState, onPlayFoley, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToNonogram((curIdx + 1) % replayPool.length);
+  }, [handleJumpToNonogram, replayPool.length]);
+
+  const nonoPoolSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Nonogram #${idx + 1}`,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: nonoPoolSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToNonogram,
+  });
 
   // Publish Shell logic-pad spec (P0-PASS4: reflects fill | mark | erase cleanly!)
   useEffect(() => {
@@ -375,6 +448,8 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
         }
       },
       reset() {
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curPuz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setCelebrating(false);
         setLiveGrid(null);
@@ -383,7 +458,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
         setDragHud(null);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        commitState(resetNonogram(puzzle, 0), puzzle);
+        commitState(resetNonogram(curPuz, curIdx), curPuz);
       },
       zoomReset() {
         // 8x8 fits natively without zoom
@@ -553,6 +628,63 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     setDragHud(null);
     commitState(committed);
   };
+
+  useEffect(() => {
+    setKbCursor(null);
+  }, [activePuzzle.id]);
+
+  // Desktop keyboard play: Arrow grid cursor + Space/F (fill) + X (mark) + Backspace (erase)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || solvedFiredRef.current) return;
+      const puz = activePuzzleRef.current;
+      if (puz.rows <= 0 || puz.cols <= 0) return;
+
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const base = kbCursorRef.current ?? { r: 0, c: 0 };
+        const dr = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+        const dc = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        setKbCursor({
+          r: Math.max(0, Math.min(puz.rows - 1, base.r + dr)),
+          c: Math.max(0, Math.min(puz.cols - 1, base.c + dc)),
+        });
+        return;
+      }
+
+      const cur = kbCursorRef.current;
+      if (!cur) return;
+      const lower = e.key.toLowerCase();
+      if (e.key === ' ' || lower === 'f') {
+        e.preventDefault();
+        const { stroke, nextGrid, changed } = beginNonogramStroke(stateRef.current, cur.r, cur.c, 'fill');
+        if (changed) {
+          onPlayFoley(stroke.paintValue === 1 ? 'pencil_tap' : 'ui_click');
+          commitState(commitNonogramStroke(stateRef.current, nextGrid, stroke.startSnapshot));
+        }
+      } else if (lower === 'x') {
+        e.preventDefault();
+        const { stroke, nextGrid, changed } = beginNonogramStroke(stateRef.current, cur.r, cur.c, 'mark');
+        if (changed) {
+          onPlayFoley('ui_click');
+          commitState(commitNonogramStroke(stateRef.current, nextGrid, stroke.startSnapshot));
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        const curVal = stateRef.current.grid[cur.r]?.[cur.c] ?? 0;
+        if (curVal !== 0) {
+          const toolForClear = curVal === 1 ? 'fill' : 'mark';
+          const { stroke, nextGrid, changed } = beginNonogramStroke(stateRef.current, cur.r, cur.c, toolForClear);
+          if (changed) {
+            onPlayFoley('ui_click');
+            commitState(commitNonogramStroke(stateRef.current, nextGrid, stroke.startSnapshot));
+          }
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [commitState, onPlayFoley]);
 
   const resolveSolvedCellColor = (r: number, c: number): string => {
     const colorIdx = activePuzzle.revealColorGrid?.[r]?.[c];
@@ -850,6 +982,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
           {activeGrid.map((rowArr, r) =>
             rowArr.map((cell, c) => {
               const isHint = hintPulse?.row === r && hintPulse?.col === c;
+              const isKbFocused = !isSolvedNow && kbCursor?.r === r && kbCursor?.c === c;
               const isMidRight = (c + 1) % 4 === 0 && c !== activePuzzle.cols - 1;
               const isMidBottom = (r + 1) % 4 === 0 && r !== activePuzzle.rows - 1;
               const delayMs = celebrating ? (r + c) * 32 : 0;
@@ -886,6 +1019,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                       : dragHud && (dragHud.row === r || dragHud.col === c) && cell === 0
                         ? 'rgba(29, 78, 137, 0.08)'
                         : PUZZLE_CSS_TOKENS.paper,
+                    boxShadow: isKbFocused ? `inset 0 0 0 2.5px ${PRINT_PALETTE.cobalt}` : 'none',
                   }}
                 >
                   {cell === 1 && (
@@ -1039,6 +1173,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
           {replayPool.length > 1 && (
             <button
               type="button"
+              data-next-puzzle-btn="true"
               onClick={handlePlayBonusNonogram}
               style={{
                 marginTop: '8px',
@@ -1063,12 +1198,8 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
               }}
             >
               {replayIndex + 1 < replayPool.length
-                ? puzzle.id.startsWith('p04-nonogram')
-                  ? 'Play Bonus Watch →'
-                  : 'Play Bonus Picture →'
-                : puzzle.id.startsWith('p04-nonogram')
-                  ? 'Replay Pocket Watch →'
-                  : 'Replay First Picture →'}
+                ? `Next Nonogram (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`}
             </button>
           )}
         </div>

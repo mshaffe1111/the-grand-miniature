@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 5 Replay Bank Adapter (`content/vol5/vol5-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 5 (*The Cloud-Top Botanical Observatory*):
@@ -12,6 +13,7 @@
  */
 
 import vol5ReplayRaw from '../../../content/vol5/vol5-replay-bank.json';
+import { isAnthologyVaultCode } from './vaultWordGuard';
 import type {
   ConnectionsData,
   ConnectionsGroup,
@@ -156,8 +158,8 @@ function mapVol5MiniCrossword(raw: RawVol5Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -194,7 +196,7 @@ function mapVol5Murdle(raw: RawVol5Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -229,7 +231,7 @@ function mapVol5Connections(raw: RawVol5Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -324,7 +326,9 @@ export function getVol5BonusRebusItems(): RebusItem[] {
 
 export function getVol5BonusHangmanEntries(): HangmanEntry[] {
   const rawList = (vol5ReplayRaw.hangmanReplayRounds ?? []) as unknown as RawVol5Hangman[];
-  return rawList.map(mapVol5HangmanEntry);
+  return rawList
+    .filter((raw) => !isAnthologyVaultCode(raw.phrase.trim().toUpperCase()))
+    .map(mapVol5HangmanEntry);
 }
 
 export function getVol5MiniCrosswordReplayPool(primary: MiniCrosswordData): MiniCrosswordData[] {
@@ -360,14 +364,45 @@ export function getVol5ConnectionsReplayPool(primary: ConnectionsData): Connecti
   return [primary, ...extras];
 }
 
+// Cross-volume normalized primary Rebus answers from Vol. 1–4 (prevents duplicate sight-puns across issues!)
+const VOL1_TO_4_PRIMARY_REBUS_ANSWERS = new Set<string>([
+  'CRACKOFDAWN',
+  'THECRACKOFDAWN',
+  'CUTTOTHECHASE',
+  'SPLITTINGHAIRS',
+  'SPLITHAIRS',
+  'GREENTHUMB',
+  'AGREENTHUMB',
+  'INTHENICKOFTIME',
+  'NICKOFTIME',
+  'BROKENRECORD',
+  'ABROKENRECORD',
+  'MINDOVERMATTER',
+  'ASHOTINTHEDARK',
+  'SHOTINTHEDARK',
+  'UNDERSTAND',
+  'IUNDERSTAND',
+  'JUSTINTIME',
+]);
+
+function normalizeRebusAnswerKey(raw: string): string {
+  return raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
 export function getVol5RebusReplayPool(primary: RebusData): RebusData[] {
   if (!isVol5Id(primary.id)) return [primary];
-  const items = getVol5BonusRebusItems();
+  const usedAnswers = new Set<string>(VOL1_TO_4_PRIMARY_REBUS_ANSWERS);
+  const items = getVol5BonusRebusItems().filter((item) => {
+    const keys = item.acceptedAnswers.map(normalizeRebusAnswerKey).filter(Boolean);
+    if (keys.some((k) => usedAnswers.has(k))) return false;
+    keys.forEach((k) => usedAnswers.add(k));
+    return true;
+  });
   if (items.length === 0) return [primary];
   const bonusGallery: RebusData = {
     id: 'v5-rebus-observatory-encore',
     kind: 'rebus',
-    title: 'Observatory Bonus Sight-Puns',
+    title: 'Observatory Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 5.',
     items,
   };

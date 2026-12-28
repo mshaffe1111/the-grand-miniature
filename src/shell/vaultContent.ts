@@ -195,7 +195,21 @@ const PAGE_ID_ALIASES: Record<string, string> = {
   // Vol 4 (16-page live manifest <-> margin/vault JSON)
   'v4-p10-cross-wordle': 'v4-p10a-cross-wordle-dining',
   'v4-p15-spot-diff': 'v4-p02-spot-diff',
+  // Vol 5 (12-page studio page prefix alignment)
+  'v5-p03-dot-to-dot-star-chart': 'v5-p03-coloring-star-chart',
+  'v5-p03-coloring-star-chart': 'v5-p03-dot-to-dot-star-chart',
 };
+
+/** Universal Vol. 5..10 studio prefix normalizer bridging v<N>-p03-dot-to-dot-* <-> v<N>-p03-coloring-* */
+function normalizeStudioPrefixVariant(pageId: string): string | null {
+  if (/^v\d+-p\d+-dot-to-dot-/i.test(pageId)) {
+    return pageId.replace(/^(v\d+-p\d+)-dot-to-dot-/i, '$1-coloring-');
+  }
+  if (/^v\d+-p\d+-coloring-/i.test(pageId)) {
+    return pageId.replace(/^(v\d+-p\d+)-coloring-/i, '$1-dot-to-dot-');
+  }
+  return null;
+}
 
 function findEntryInBundle(
   bundle: VolumeMarginaliaAndVault,
@@ -210,6 +224,23 @@ function findEntryInBundle(
   if (aliasedId) {
     const aliased = combined.find((m) => m.pageId === aliasedId);
     if (aliased) return aliased;
+  }
+  const studioVariant = normalizeStudioPrefixVariant(pageId);
+  if (studioVariant) {
+    const matchedVariant = combined.find((m) => m.pageId === studioVariant);
+    if (matchedVariant) return matchedVariant;
+    const prefixMatch = pageId.match(/^(v\d+-p\d+)-/i);
+    if (prefixMatch) {
+      const slotPrefix = prefixMatch[1]!.toLowerCase();
+      const bySlot = combined.find((m) => {
+        const lower = m.pageId.toLowerCase();
+        return (
+          lower.startsWith(`${slotPrefix}-coloring-`) ||
+          lower.startsWith(`${slotPrefix}-dot-to-dot-`)
+        );
+      });
+      if (bySlot) return bySlot;
+    }
   }
   return null;
 }
@@ -401,9 +432,11 @@ export function findPageForBrassSeal(
   pages: VolumePageRef[],
 ): VolumePageRef | null {
   const aliasId = PAGE_ID_ALIASES[seal.sourcePageId];
+  const studioVariant = normalizeStudioPrefixVariant(seal.sourcePageId);
   return (
     pages.find((p) => p.puzzleId === seal.sourcePageId) ??
     (aliasId ? pages.find((p) => p.puzzleId === aliasId) : undefined) ??
+    (studioVariant ? pages.find((p) => p.puzzleId === studioVariant) : undefined) ??
     pages.find((p) => p.pageNumber === seal.sealIndex) ??
     null
   );

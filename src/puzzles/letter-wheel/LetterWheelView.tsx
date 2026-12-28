@@ -2,6 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
+  guardSavedStateForBoard,
+  resolveSavedEntryIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
@@ -25,9 +32,9 @@ import {
   type LetterWheelState,
 } from './engine';
 import {
-  getCachedWave5bModule,
+  getCachedLazyLetterWheelHives,
   isCampaignPuzzleId,
-  loadWave5bModule,
+  loadLazyLetterWheelHives,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 
@@ -52,9 +59,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const baseData = useMemo(() => getLetterWheelSeedData(puzzle), [puzzle]);
   const { extras: wave5Hives, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5bModule()?.getWave5LetterWheelHives() ?? null,
-    () => loadWave5bModule().then((m) => m.getWave5LetterWheelHives()),
-    `letter-wheel-w5b:${puzzle.id}`,
+    () => getCachedLazyLetterWheelHives(),
+    () => loadLazyLetterWheelHives(),
+    `letter-wheel-lazy:${puzzle.id}`,
   );
   const fullData = useMemo(() => {
     if (wave5Hives.length === 0) return baseData;
@@ -68,22 +75,41 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
       hives: [...baseData.hives, ...extras],
     };
   }, [baseData, wave5Hives]);
-  const [state, setState] = useState<LetterWheelState>(() =>
-    hydrateLetterWheelState(fullData, savedState, savedState?.hiveIndex ?? 0),
+  const hydrateGuardedWheel = useCallback(
+    (saved: LetterWheelState | null | undefined): LetterWheelState => {
+      const typed = saved as (LetterWheelState & { boardId?: string }) | null | undefined;
+      const idx = resolveSavedEntryIndex(
+        fullData.hives,
+        (h) => h.id,
+        typed,
+        typed?.hiveIndex ?? 0,
+      );
+      const targetBoardId = getActiveHive(fullData, idx).id;
+      const guarded = guardSavedStateForBoard(saved, targetBoardId);
+      return hydrateLetterWheelState(fullData, guarded, guarded ? idx : 0);
+    },
+    [fullData],
   );
-  const deepHiveHydratedRef = useRef(false);
+  const [state, setState] = useState<LetterWheelState>(() => hydrateGuardedWheel(savedState));
+  const deepHiveHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepHiveHydratedRef.current) return;
-    const savedIdx = savedState?.hiveIndex ?? 0;
+    if (lazyLoading || deepHiveHydratedForRef.current === puzzle.id) return;
+    deepHiveHydratedForRef.current = puzzle.id;
+    const typed = savedState as (LetterWheelState & { boardId?: string }) | null | undefined;
+    const savedIdx = resolveSavedEntryIndex(
+      fullData.hives,
+      (h) => h.id,
+      typed,
+      typed?.hiveIndex ?? 0,
+    );
     if (savedIdx >= baseData.hives.length && savedIdx < fullData.hives.length) {
-      deepHiveHydratedRef.current = true;
-      const next = hydrateLetterWheelState(fullData, savedState, savedIdx);
+      const next = hydrateGuardedWheel(savedState);
       setState(next);
       stateRef.current = next;
       fullDataRef.current = fullData;
       solvedFiredRef.current = evaluateLetterWheelProgress(next, fullData).isMastered;
     }
-  }, [baseData.hives.length, fullData, lazyLoading, savedState]);
+  }, [baseData.hives.length, fullData, hydrateGuardedWheel, lazyLoading, puzzle.id, savedState]);
 
   const activeHive = useMemo(() => getActiveHive(fullData, state.hiveIndex), [fullData, state.hiveIndex]);
   const ranks = useMemo(() => resolveLetterWheelRanks(fullData), [fullData]);
@@ -103,15 +129,23 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const fullDataRef = useRef(fullData);
   fullDataRef.current = fullData;
 
+  const savedWheelBoardId = (savedState as (LetterWheelState & { boardId?: string }) | null)?.boardId;
   useStaleSolvedSelfHeal({
     externalSolved,
     isSolvedNow: progress.isMastered,
     healKey: `${puzzle.id}:${state.hiveIndex}`,
-    getEnvelope: () => stateRef.current,
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        stateRef.current,
+        getActiveHive(fullDataRef.current, stateRef.current.hiveIndex).id,
+      ),
     getProgressPercent: () =>
       evaluateLetterWheelProgress(stateRef.current, fullDataRef.current).percentToMaster,
     onStateChange,
-    paused: lazyLoading && (savedState?.hiveIndex ?? 0) >= baseData.hives.length,
+    paused:
+      lazyLoading &&
+      ((savedState?.hiveIndex ?? 0) >= baseData.hives.length ||
+        Boolean(savedWheelBoardId && !baseData.hives.some((h) => h.id === savedWheelBoardId))),
   });
   const solvedFiredRef = useRef(progress.isMastered);
   const startedAtRef = useRef(Date.now());
@@ -131,9 +165,12 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
-    const next = hydrateLetterWheelState(fullData, savedState, savedState?.hiveIndex ?? 0);
+    const next = hydrateGuardedWheel(savedState);
     setState(next);
     stateRef.current = next;
     fullDataRef.current = fullData;
@@ -160,7 +197,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
       setToastText('');
       setShaking(false);
       startedAtRef.current = Date.now();
-      const fresh = createInitialLetterWheelState(fullDataRef.current, 0);
+      const fresh = createInitialLetterWheelState(fullDataRef.current, stateRef.current.hiveIndex);
       stateRef.current = fresh;
       setState(fresh);
     }
@@ -188,7 +225,10 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
       stateRef.current = next;
       setState(next);
       const prog = evaluateLetterWheelProgress(next, data);
-      onStateChange(next, prog.percentToMaster);
+      onStateChange(
+        withBoardSaveStamp(next, getActiveHive(data, next.hiveIndex).id),
+        prog.percentToMaster,
+      );
     },
     [onStateChange],
   );
@@ -215,8 +255,10 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
         const hiveWinLine =
           LETTER_WHEEL_WIT.byHiveId[hive.id] ??
           `Reached ${resolveLetterWheelRanks(data)[3]?.label ?? 'Watchmaker'} rank on ${hive.title}!`;
-        onSolved({
+        notifyBoardSolved(onSolved, {
           puzzleId: puzzle.id,
+          boardId: hive.id,
+          difficulty: 'medium',
           elapsedMs: Date.now() - startedAtRef.current,
           hintsUsed: next.hintsUsed,
           summaryLine: hiveWinLine,
@@ -251,7 +293,11 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
         const next = appendLetterWheelChar(stateRef.current, fullDataRef.current, e.key);
         if (next !== stateRef.current) {
           e.preventDefault();
-          onPlayFoley('key_tap');
+          const curHive = fullDataRef.current.hives[stateRef.current.hiveIndex] ?? fullDataRef.current.hives[0];
+          onPlayFoley('ivory_tile_clack', {
+            volume: 0.74,
+            pitchRate: e.key.toUpperCase() === curHive?.center ? 1.08 : 1.0,
+          });
           persistState(next);
         }
       } else if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -306,7 +352,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const isCompactVertical =
     !isLandscape &&
     ((containerHeight > 0 && containerHeight < 465) || (isTight && progress.isMastered));
-  const wheelTag = fullData.hives.length > 1 ? ` · #${state.hiveIndex + 1}/${fullData.hives.length}` : '';
+  const wheelTag = '';
   const rankHeaderLabel = `${progress.rank.label.toUpperCase()}${wheelTag}`;
   const hiveInstructionText = progress.isMastered
     ? progress.prestigeNextRank
@@ -334,17 +380,46 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
     rankHeaderLabel,
   ]);
 
+  const handleJumpToHive = useCallback(
+    (targetIdx: number) => {
+      if (fullData.hives.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), fullData.hives.length - 1);
+      clearTimers();
+      solvedFiredRef.current = false;
+      setToastText('');
+      setShaking(false);
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialLetterWheelState(fullData, clampedIdx));
+    },
+    [clearTimers, fullData, onPlayFoley, persistState],
+  );
+
   const handlePlayNextHive = useCallback(() => {
     if (fullData.hives.length <= 1) return;
     const nextIdx = (stateRef.current.hiveIndex + 1) % fullData.hives.length;
-    clearTimers();
-    solvedFiredRef.current = false;
-    setToastText('');
-    setShaking(false);
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialLetterWheelState(fullData, nextIdx));
-  }, [clearTimers, fullData, onPlayFoley, persistState]);
+    handleJumpToHive(nextIdx);
+  }, [fullData.hives.length, handleJumpToHive]);
+
+  const wheelSummaryItems = useMemo(
+    () =>
+      fullData.hives.map((h, idx) => ({
+        index: idx,
+        id: h.id,
+        title: sanitizeBoardTitle(h.title) || `Hive #${idx + 1}`,
+        solved: idx === state.hiveIndex && progress.isMastered,
+      })),
+    [fullData.hives, progress.isMastered, state.hiveIndex],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: state.hiveIndex,
+    items: wheelSummaryItems,
+    isCurrentSolved: progress.isMastered,
+    lazyLoading,
+    onJumpToBoard: handleJumpToHive,
+  });
 
   useEffect(() => {
     registerHandle({
@@ -389,7 +464,10 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const tapLetter = (letter: string) => {
     const next = appendLetterWheelChar(stateRef.current, fullDataRef.current, letter);
     if (next !== stateRef.current) {
-      onPlayFoley('key_tap', { pitchRate: letter === activeHive.center ? 1.12 : 1.0 });
+      onPlayFoley('ivory_tile_clack', {
+      volume: 0.74,
+      pitchRate: letter === activeHive.center ? 1.08 : 1.0,
+    });
       persistState(next);
     }
   };
@@ -933,6 +1011,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
             <button
               type="button"
               data-wheel-next="true"
+              data-next-puzzle-btn="true"
               onClick={handlePlayNextHive}
               style={{
                 minHeight: '44px',
@@ -955,8 +1034,8 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
               }}
             >
               {state.hiveIndex + 1 < fullData.hives.length
-                ? `Next Hive (${state.hiveIndex + 2}/${fullData.hives.length}) →`
-                : `Replay Hive (1/${fullData.hives.length}) →`}
+                ? `Next Hive (#${state.hiveIndex + 2}/${fullData.hives.length}) →`
+                : `Replay #1/${fullData.hives.length} →`}
             </button>
           </div>
         )}

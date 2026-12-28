@@ -18,6 +18,7 @@ import {
   getVol2SpotDiffPunchline,
 } from '../shared/livingWorldWit';
 import { clampOverlayCircle } from '../whats-wrong/engine';
+import { PaperMagnifyingLoupe } from '../shared/InteractivePaperViewport';
 import {
   buildHandDrawnDiffCirclePath,
   clampTwinCamera,
@@ -51,6 +52,9 @@ interface ActivePointer {
 const TAP_MAX_TRAVEL_PX = 9;
 const TAP_MAX_DURATION_MS = 280;
 const DOUBLE_TAP_WINDOW_MS = 290;
+const DOUBLE_TAP_MAX_DIST_PX = 28;
+const POST_PINCH_TAP_GRACE_MS = 140;
+const LOUPE_HOLD_DELAY_MS = 240;
 
 interface TwinPlateProps {
   plateLabel: 'A' | 'B';
@@ -70,7 +74,7 @@ interface TwinPlateProps {
   onCameraChange: (next: TwinCamera, animate?: boolean) => void;
   onHoverReticleChange: (pt: { nx: number; ny: number } | null) => void;
   onResetZoom: () => void;
-  onTapNormalized: (nx: number, ny: number, contentCssW: number, contentCssH: number) => void;
+  onTapNormalized: (nx: number, ny: number, contentCssW: number, contentCssH: number) => boolean;
 }
 
 const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
@@ -96,13 +100,21 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
   const slotRef = useRef<HTMLDivElement | null>(null);
   const [slotBox, setSlotBox] = useState({ width: 0, height: 0 });
   const plateRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [plateBox, setPlateBox] = useState({ width: 320, height: 220 });
+  const [loupe, setLoupe] = useState<{
+    visible: boolean;
+    sx: number;
+    sy: number;
+    nx: number;
+    ny: number;
+  }>({ visible: false, sx: 0, sy: 0, nx: 0.5, ny: 0.5 });
 
   const camRef = useRef(camera);
   camRef.current = camera;
   const pointersRef = useRef<Map<number, ActivePointer>>(new Map());
   const gestureRef = useRef({
-    mode: 'idle' as 'idle' | 'pending' | 'pan' | 'pinch',
+    mode: 'idle' as 'idle' | 'pending' | 'pan' | 'pinch' | 'loupe-hold',
     startTime: 0,
     startSx: 0,
     startSy: 0,
@@ -110,12 +122,31 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
     lastSy: 0,
     maxTravel: 0,
     maxPointers: 0,
+    isTouch: false,
     pinchStartDist: 1,
     pinchStartScale: 1,
     pinchAnchorNx: 0.5,
     pinchAnchorNy: 0.5,
+    loupeTimer: null as number | null,
     lastTapTime: 0,
+    lastTapSx: 0,
+    lastTapSy: 0,
+    lastPinchEndMs: 0,
   });
+
+  const clearLoupeTimer = useCallback(() => {
+    if (gestureRef.current.loupeTimer !== null) {
+      window.clearTimeout(gestureRef.current.loupeTimer);
+      gestureRef.current.loupeTimer = null;
+    }
+  }, []);
+
+  const hideLoupe = useCallback(() => {
+    clearLoupeTimer();
+    setLoupe((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+  }, [clearLoupeTimer]);
+
+  useEffect(() => () => clearLoupeTimer(), [clearLoupeTimer]);
 
   // Measure outer grid slot so the dark-walnut bezel hugs the exact image aspect ratio (zero inner letterbox stripes!)
   useEffect(() => {
@@ -299,6 +330,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
     gs.maxPointers = Math.max(gs.maxPointers, count);
 
     if (count === 1) {
+      const isTouch = e.pointerType !== 'mouse';
       gs.mode = 'pending';
       gs.startTime = performance.now();
       gs.startSx = sx;
@@ -307,7 +339,26 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       gs.lastSy = sy;
       gs.maxTravel = 0;
       gs.maxPointers = 1;
+      gs.isTouch = isTouch;
+      if (isTouch && imgRef.current) {
+        clearLoupeTimer();
+        gs.loupeTimer = window.setTimeout(() => {
+          if (
+            gestureRef.current.mode === 'pending' &&
+            pointersRef.current.size === 1 &&
+            gestureRef.current.maxTravel < TAP_MAX_TRAVEL_PX
+          ) {
+            gestureRef.current.mode = 'loupe-hold';
+            const cur = Array.from(pointersRef.current.values())[0];
+            if (cur) {
+              const { nx, ny } = screenToNorm(cur.sx, cur.sy);
+              setLoupe({ visible: true, sx: cur.sx, sy: cur.sy, nx, ny });
+            }
+          }
+        }, LOUPE_HOLD_DELAY_MS);
+      }
     } else if (count >= 2) {
+      hideLoupe();
       const pts = Array.from(pointersRef.current.values()).slice(0, 2);
       const midX = (pts[0].sx + pts[1].sx) / 2;
       const midY = (pts[0].sy + pts[1].sy) / 2;
@@ -347,11 +398,22 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       return;
     }
 
+    if (gs.mode === 'loupe-hold') {
+      const { nx, ny } = screenToNorm(sx, sy);
+      setLoupe({ visible: true, sx, sy, nx, ny });
+      gs.lastSx = sx;
+      gs.lastSy = sy;
+      return;
+    }
+
     const travel = Math.hypot(sx - gs.startSx, sy - gs.startSy);
     gs.maxTravel = Math.max(gs.maxTravel, travel);
 
-    if (gs.mode === 'pending' && travel >= TAP_MAX_TRAVEL_PX && camRef.current.scale > 1.02) {
-      gs.mode = 'pan';
+    if (gs.mode === 'pending' && travel >= TAP_MAX_TRAVEL_PX) {
+      clearLoupeTimer();
+      if (camRef.current.scale > 1.02) {
+        gs.mode = 'pan';
+      }
     }
 
     if (gs.mode === 'pan') {
@@ -380,6 +442,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
     const gs = gestureRef.current;
 
     if (gs.mode === 'pinch') {
+      gs.lastPinchEndMs = performance.now();
       if (pointersRef.current.size === 1) {
         const rem = Array.from(pointersRef.current.values())[0];
         gs.mode = 'pan';
@@ -391,17 +454,36 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
       return;
     }
 
+    if (gs.mode === 'loupe-hold') {
+      hideLoupe();
+      if (!cancelled) {
+        const { nx, ny } = screenToNorm(sx, sy);
+        onTapNormalized(nx, ny, geomRef.current.contentCssWidth, geomRef.current.contentCssHeight);
+      }
+      gs.mode = 'idle';
+      return;
+    }
+
+    clearLoupeTimer();
+    const now = performance.now();
+    if (gs.mode === 'pan' && gs.maxPointers >= 2 && pointersRef.current.size === 0) {
+      gs.lastPinchEndMs = now;
+    }
+
     const isCleanTap =
       !cancelled &&
       gs.mode === 'pending' &&
       gs.maxPointers === 1 &&
       gs.maxTravel < TAP_MAX_TRAVEL_PX &&
-      performance.now() - gs.startTime <= TAP_MAX_DURATION_MS;
+      now - gs.startTime <= TAP_MAX_DURATION_MS &&
+      now - gs.lastPinchEndMs >= POST_PINCH_TAP_GRACE_MS;
 
     if (isCleanTap) {
-      const now = performance.now();
       const { nx, ny } = screenToNorm(sx, sy);
-      if (now - gs.lastTapTime <= DOUBLE_TAP_WINDOW_MS) {
+      const isDoubleTap =
+        now - gs.lastTapTime <= DOUBLE_TAP_WINDOW_MS &&
+        Math.hypot(sx - gs.lastTapSx, sy - gs.lastTapSy) <= DOUBLE_TAP_MAX_DIST_PX;
+      if (isDoubleTap) {
         gs.lastTapTime = 0;
         if (camRef.current.scale > 1.05) {
           onResetZoom();
@@ -412,8 +494,19 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
           );
         }
       } else {
-        gs.lastTapTime = now;
-        onTapNormalized(nx, ny, geomRef.current.contentCssWidth, geomRef.current.contentCssHeight);
+        const didHit = onTapNormalized(
+          nx,
+          ny,
+          geomRef.current.contentCssWidth,
+          geomRef.current.contentCssHeight,
+        );
+        if (didHit) {
+          gs.lastTapTime = 0;
+        } else {
+          gs.lastTapTime = now;
+          gs.lastTapSx = sx;
+          gs.lastTapSy = sy;
+        }
       }
     }
 
@@ -545,6 +638,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
             onPointerCancel={(e) => handlePointerUpOrCancel(e, true)}
             aria-label={`Illustration Plate ${plateLabel}`}
             style={{
+              position: 'relative',
               touchAction: 'none',
               userSelect: 'none',
               flex: '1 1 0',
@@ -569,6 +663,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
             }}
           >
             <img
+              ref={imgRef}
               src={resolveAssetUrl(imageUrl)}
               alt={`Spot the difference plate ${plateLabel}`}
               draggable={false}
@@ -715,6 +810,16 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
               </div>
             ))}
           </div>
+          <PaperMagnifyingLoupe
+            visible={loupe.visible}
+            sx={loupe.sx}
+            sy={loupe.sy}
+            nx={loupe.nx}
+            ny={loupe.ny}
+            containerWidth={effectivePlateW}
+            containerHeight={effectivePlateH}
+            sourceCanvas={imgRef.current}
+          />
         </div>
       </div>
       </div>
@@ -952,9 +1057,10 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
         if (target) {
           onPlayFoley('hint_rustle');
           persistState(next);
+          const minHintScale = viewportMode === 'portrait-tight' ? 2.1 : 1.85;
           updateCamera(
             clampTwinCamera({
-              scale: Math.max(cameraRef.current.scale, 1.85),
+              scale: Math.max(cameraRef.current.scale, minHintScale),
               centerNx: target.x,
               centerNy: target.y,
             }),
@@ -996,7 +1102,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
       zoomReset: resetZoom,
     });
     return () => registerHandle(null);
-  }, [handleResetGame, onPlayFoley, onSolved, persistState, puzzle, registerHandle, resetZoom, updateCamera]);
+  }, [handleResetGame, onPlayFoley, onSolved, persistState, puzzle, registerHandle, resetZoom, updateCamera, viewportMode]);
 
   const spawnMissPuff = useCallback((nx: number, ny: number) => {
     const id = puffIdRef.current++;
@@ -1007,8 +1113,8 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
   }, []);
 
   const handleTapNormalized = useCallback(
-    (nx: number, ny: number, contentCssW: number, contentCssH: number) => {
-      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
+    (nx: number, ny: number, contentCssW: number, contentCssH: number): boolean => {
+      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return false;
       const { state: next, outcome } = evaluateSpotDiffTap(
         stateRef.current,
         puzzle,
@@ -1024,12 +1130,12 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
         setPulseTargetId(outcome.target.id);
         window.setTimeout(() => setPulseTargetId(null), 500);
         persistState(next);
-        return;
+        return true;
       }
 
       if (outcome.kind === 'cooldown') {
         setCooldownRemainingMs(outcome.remainingMs);
-        return;
+        return false;
       }
 
       if (outcome.kind === 'found') {
@@ -1067,7 +1173,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
             }, 2200);
           }
         }
-        return;
+        return true;
       }
 
       persistState(next);
@@ -1089,6 +1195,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
         setWarningNotice(null);
         setCooldownRemainingMs(outcome.cooldownMs);
       }
+      return false;
     },
     [onPlayFoley, onSolved, persistState, puzzle, resetZoom, spawnMissPuff],
   );

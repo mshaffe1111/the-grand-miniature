@@ -22,6 +22,7 @@ export interface LanternGalleryState {
   hintsUsed: number;
   replayIndex: number;
   boardId?: string;
+  solvedBoardIds?: string[];
 }
 
 export interface LanternGlarePair {
@@ -162,13 +163,20 @@ export function hydrateLanternState(
   saved: LanternGalleryState | null | undefined,
   fallbackReplayIndex = 0,
 ): LanternGalleryState {
+  const preservedSolvedIds = Array.isArray(saved?.solvedBoardIds)
+    ? saved.solvedBoardIds.filter((id): id is string => typeof id === 'string')
+    : undefined;
   if (
     !saved ||
     typeof saved !== 'object' ||
     !Array.isArray(saved.cells) ||
     (saved.boardId && saved.boardId !== puzzle.id)
   ) {
-    return { ...createInitialLanternState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
+    return {
+      ...createInitialLanternState(puzzle, fallbackReplayIndex),
+      boardId: puzzle.id,
+      ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
+    };
   }
   const cleanCells = createEmptyLanternCells(puzzle.rows, puzzle.cols);
   for (let r = 0; r < puzzle.rows; r++) {
@@ -194,6 +202,8 @@ export function hydrateLanternState(
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
         ? saved.replayIndex
         : fallbackReplayIndex,
+    boardId: puzzle.id,
+    ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
   };
 }
 

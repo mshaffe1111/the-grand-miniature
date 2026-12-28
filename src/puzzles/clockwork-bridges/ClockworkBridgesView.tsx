@@ -1,11 +1,25 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
-  getCachedPack11Module,
+  appendSolvedBoardId,
+  formatNextSequentialBoardCta,
+  getDifficultyBadgeMeta,
+  pickNextSequentialBoardIndex,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  getSolvedBoardIdsForPuzzle,
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyClockworkBridges,
   isCampaignPuzzleId,
-  loadPack11Module,
+  loadLazyClockworkBridges,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -63,7 +77,20 @@ function getClockworkBoardWit(boardId: string) {
   return boardId.startsWith('v4-') ? VOL4_VIADUCT_WIT : CLOCKWORK_BRIDGES_WIT;
 }
 
-/** [P1-MAJOR-VOL04-WORLD-COPY-BLEED]: Scrub Vol. 1 watchmaker/gear terms on bonus boards played inside Vol. 4! */
+/** [P1-MAJOR-VOL04-WORLD-COPY-BLEED] & Round 44 P2: Scrub Vol. 1 watchmaker/gear/arcade titles on bonus boards played inside Vol. 4 or Vol. 5! */
+function formatBridgesTitleForVol(title: string, isVol4: boolean, isVol5 = false): string {
+  if (!isVol4 && !isVol5) return title;
+  if (isVol5) {
+    return title.replace(
+      /\b(Escapement|Clockwork|Horology|Watchmaker|Detent|Sprocket|Gear|Gallery|Vault|Tower|Wing)\b/gi,
+      'Sky-Walk',
+    );
+  }
+  return title
+    .replace(/\b(East Cloister|West Wing|Cloister|Gallery|Rotunda|Tower|Vault|Wing)\b/gi, 'Alpine Viaduct')
+    .replace(/\b(Escapement|Clockwork|Horology|Watchmaker|Detent|Sprocket|Gear)\b/gi, 'Viaduct');
+}
+
 function formatBridgesSolvedToast(board: ClockworkBridgesData, isVol4: boolean): string {
   if (!isVol4) return board.revealToast ?? CLOCKWORK_BRIDGES_WIT.winQuip;
   if (board.id.startsWith('v4-')) return board.revealToast ?? VOL4_VIADUCT_WIT.winQuip;
@@ -97,9 +124,9 @@ export const ClockworkBridgesView: React.FC<
   const baseSeedPool = useMemo(() => getClockworkBridgesSeedPool(puzzle), [puzzle]);
   const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedPack11Module()?.getPack11ClockworkBridges() ?? null,
-    () => loadPack11Module().then((m) => m.getPack11ClockworkBridges()),
-    `cb-p11:${puzzle.id}`,
+    () => getCachedLazyClockworkBridges(),
+    () => loadLazyClockworkBridges(),
+    `cb-lazy:${puzzle.id}`,
   );
   const seedPool = useMemo(() => {
     if (pack11Boards.length === 0) return baseSeedPool;
@@ -110,12 +137,12 @@ export const ClockworkBridgesView: React.FC<
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateClockworkState(seedPool[idx] ?? puzzle, savedState, idx);
   });
-  const deepCbHydratedRef = useRef(false);
+  const deepCbHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepCbHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepCbHydratedForRef.current === puzzle.id) return;
+    deepCbHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
     if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
-      deepCbHydratedRef.current = true;
       const targetBoard = seedPool[savedIdx] ?? puzzle;
       const next = hydrateClockworkState(targetBoard, savedState, savedIdx);
       setState(next);
@@ -135,6 +162,8 @@ export const ClockworkBridgesView: React.FC<
   );
 
   const [selectedIslandId, setSelectedIslandId] = useState<number | null>(null);
+  const selectedIslandIdRef = useRef<number | null>(selectedIslandId);
+  selectedIslandIdRef.current = selectedIslandId;
   const [dragPreview, setDragPreview] = useState<{
     fromId: number;
     direction: CardinalDirection;
@@ -241,7 +270,10 @@ export const ClockworkBridgesView: React.FC<
     return () => window.clearTimeout(t);
   }, []);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -280,10 +312,12 @@ export const ClockworkBridgesView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialClockworkState(0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialClockworkState(curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
+      graphRef.current = buildClockworkGraph(curBoard);
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -307,9 +341,15 @@ export const ClockworkBridgesView: React.FC<
     (next: ClockworkBridgesState, boardOverride?: ClockworkBridgesData) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetGraph = buildClockworkGraph(targetBoard);
+      const ev = evaluateClockworkBridges(next, targetBoard, targetGraph);
       const envelope: ClockworkBridgesState = {
         ...next,
         replayIndex: typeof next.replayIndex === 'number' ? next.replayIndex : (stateRef.current.replayIndex ?? 0),
+        ...(ev.isSolved
+          ? { solvedBoardIds: appendSolvedBoardId(next.solvedBoardIds, targetBoard.id) }
+          : next.solvedBoardIds?.length
+            ? { solvedBoardIds: next.solvedBoardIds }
+            : {}),
       };
       stateRef.current = envelope;
       activePuzzleRef.current = targetBoard;
@@ -320,7 +360,6 @@ export const ClockworkBridgesView: React.FC<
         computeClockworkProgressPercent(envelope, targetBoard, targetGraph),
       );
 
-      const ev = evaluateClockworkBridges(next, targetBoard, targetGraph);
       const targetWit = getClockworkBoardWit(targetBoard.id);
       if (ev.isSolved) {
         setSelectedIslandId(null);
@@ -328,10 +367,12 @@ export const ClockworkBridgesView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
-            hintsUsed: next.hintsUsed,
+            hintsUsed: envelope.hintsUsed,
             summaryLine: formatBridgesSolvedToast(targetBoard, puzzle.id.startsWith('v4-') || targetBoard.id.startsWith('v4-')),
           });
         }
@@ -366,7 +407,7 @@ export const ClockworkBridgesView: React.FC<
   const activeWit = getClockworkBoardWit(isVol4Viaduct ? 'v4-viaduct' : activePuzzle.id);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (evaluation.isSolved) {
       onContextStripChange({
         label: isVol4Viaduct ? `VIADUCT BRIDGES${boardTag}` : `CLOCKWORK BRIDGES${boardTag}`,
@@ -414,22 +455,93 @@ export const ClockworkBridgesView: React.FC<
     seedPool.length,
   ]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const curBoard = activePuzzleRef.current;
+      const curSolved = evaluateClockworkBridges(stateRef.current, curBoard, graphRef.current).isSolved;
+      const solvedIds = curSolved
+        ? appendSolvedBoardId(stateRef.current.solvedBoardIds, curBoard.id)
+        : stateRef.current.solvedBoardIds ?? [];
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setSelectedIslandId(null);
+      setDragPreview(null);
+      setBlockedFlashKeys([]);
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(
+        { ...createInitialClockworkState(clampedIdx), solvedBoardIds: solvedIds },
+        nextBoard,
+      );
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: seedPool.length,
+        items: seedPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Bridges #${idx + 1}`,
+          difficulty: b.difficulty,
+          solved: solvedIds.includes(b.id),
+        })),
+      });
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setSelectedIslandId(null);
-    setDragPreview(null);
-    setBlockedFlashKeys([]);
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialClockworkState(nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    const curBoard = activePuzzleRef.current;
+    const curSolved = evaluateClockworkBridges(stateRef.current, curBoard, graphRef.current).isSolved;
+    const mergedSolved = new Set<string>([
+      ...(stateRef.current.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (curSolved) mergedSolved.add(curBoard.id);
+    const nextIdx = pickNextSequentialBoardIndex(seedPool, curIdx, Array.from(mergedSolved));
+    handleJumpToBoard(nextIdx);
+  }, [handleJumpToBoard, puzzle.id, seedPool]);
+
+  const mergedSolvedIds = useMemo(() => {
+    const solvedSet = new Set<string>([
+      ...(state.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (evaluation.isSolved) solvedSet.add(activePuzzle.id);
+    return Array.from(solvedSet);
+  }, [activePuzzle.id, evaluation.isSolved, puzzle.id, state.solvedBoardIds]);
+
+  const nextSequentialIdx = useMemo(
+    () => pickNextSequentialBoardIndex(seedPool, replayIndex, mergedSolvedIds),
+    [mergedSolvedIds, replayIndex, seedPool],
+  );
+
+  const cbSummaryItems = useMemo(() => {
+    const solvedSet = new Set(mergedSolvedIds);
+    return seedPool.map((b, idx) => ({
+      index: idx,
+      id: b.id,
+      title: sanitizeBoardTitle(b.title) || `Bridges #${idx + 1}`,
+      difficulty: b.difficulty,
+      solved: solvedSet.has(b.id),
+    }));
+  }, [mergedSolvedIds, seedPool]);
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    nextIndex: nextSequentialIdx,
+    items: cbSummaryItems,
+    isCurrentSolved: evaluation.isSolved,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   useEffect(() => {
     registerHandle({
@@ -492,14 +604,119 @@ export const ClockworkBridgesView: React.FC<
         return;
       }
       if (res.outcome.kind === 'updated') {
-        const pitchRate =
-          res.outcome.nextCount === 2 ? 1.18 : res.outcome.nextCount === 1 ? 1.0 : 0.86;
-        onPlayFoley('dot_snap', { pitchRate });
+        if (res.outcome.nextCount > 0) {
+          onPlayFoley('brass_wire_snap', {
+            volume: 0.78,
+            pitchRate: res.outcome.nextCount === 2 ? 1.16 : 1.0,
+          });
+        } else {
+          onPlayFoley('ui_click', { volume: 0.65, pitchRate: 0.88 });
+        }
         persistState(res.state);
       }
     },
     [onPlayFoley, persistState, schedule, showNotice],
   );
+
+  // Desktop keyboard play: Arrow keys hop islands; Shift+Arrow or WASD cycles orthogonal bridge struts
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || solvedFiredRef.current) return;
+      const puz = activePuzzleRef.current;
+      const graph = graphRef.current;
+      if (!puz.islands.length) return;
+
+      if (e.key === 'Escape') {
+        if (selectedIslandIdRef.current !== null) {
+          e.preventDefault();
+          setSelectedIslandId(null);
+        }
+        return;
+      }
+
+      const lower = e.key.toLowerCase();
+      let dr = 0;
+      let dc = 0;
+      let cycleMode = e.shiftKey;
+      if (e.key === 'ArrowUp' || lower === 'w') {
+        dr = -1;
+        if (lower === 'w') cycleMode = true;
+      } else if (e.key === 'ArrowDown' || lower === 's') {
+        dr = 1;
+        if (lower === 's') cycleMode = true;
+      } else if (e.key === 'ArrowLeft' || lower === 'a') {
+        dc = -1;
+        if (lower === 'a') cycleMode = true;
+      } else if (e.key === 'ArrowRight' || lower === 'd') {
+        dc = 1;
+        if (lower === 'd') cycleMode = true;
+      } else {
+        return;
+      }
+
+      e.preventDefault();
+      const curId = selectedIslandIdRef.current;
+      if (curId === null) {
+        onPlayFoley('ui_click');
+        setSelectedIslandId(puz.islands[0].id);
+        return;
+      }
+      const curIsl = puz.islands.find((isl) => isl.id === curId) ?? puz.islands[0];
+      // Find direct orthogonal corridor neighbor in requested direction
+      let orthoNeighborId: number | null = null;
+      let orthoCorridorKey: string | null = null;
+      for (const cor of graph.corridors) {
+        const otherId = cor.from === curIsl.id ? cor.to : cor.to === curIsl.id ? cor.from : -1;
+        if (otherId < 0) continue;
+        const other = puz.islands.find((isl) => isl.id === otherId);
+        if (!other) continue;
+        const sdr = Math.sign(other.r - curIsl.r);
+        const sdc = Math.sign(other.c - curIsl.c);
+        if (sdr === dr && sdc === dc) {
+          orthoNeighborId = other.id;
+          orthoCorridorKey = cor.key;
+          break;
+        }
+      }
+
+      if (cycleMode) {
+        if (orthoCorridorKey !== null) {
+          const res = cycleClockworkBridge(stateRef.current, puz, orthoCorridorKey, graph);
+          handleCycleResult(res);
+        }
+        return;
+      }
+
+      if (orthoNeighborId !== null) {
+        onPlayFoley('ui_click');
+        setSelectedIslandId(orthoNeighborId);
+        return;
+      }
+
+      // Fallback: jump to nearest island in the requested directional half-plane
+      let bestId: number | null = null;
+      let bestScore = Number.POSITIVE_INFINITY;
+      for (const cand of puz.islands) {
+        if (cand.id === curIsl.id) continue;
+        const dRow = cand.r - curIsl.r;
+        const dCol = cand.c - curIsl.c;
+        const primary = dr !== 0 ? dRow * dr : dCol * dc;
+        if (primary <= 0) continue;
+        const cross = dr !== 0 ? Math.abs(dCol) : Math.abs(dRow);
+        const score = primary * 10 + cross * 16;
+        if (score < bestScore) {
+          bestScore = score;
+          bestId = cand.id;
+        }
+      }
+      if (bestId !== null) {
+        onPlayFoley('ui_click');
+        setSelectedIslandId(bestId);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleCycleResult, onPlayFoley]);
 
   // Responsive board sizing (Portrait FIRST -> Landscape -> PC)
   const isTight = viewportMode === 'portrait-tight';
@@ -711,7 +928,7 @@ export const ClockworkBridgesView: React.FC<
             role="application"
             aria-label={
               isVol4Viaduct
-                ? `${activePuzzle.title.replace(/\b(Escapement|Clockwork|Gear)\b/gi, 'Viaduct')} alpine viaduct bridge grid`
+                ? `${formatBridgesTitleForVol(activePuzzle.title, true)} alpine viaduct bridge grid`
                 : `${activePuzzle.title} clockwork bridge grid`
             }
             style={{ display: 'block', touchAction: 'none', overflow: 'visible' }}
@@ -1011,13 +1228,14 @@ export const ClockworkBridgesView: React.FC<
         {/* Reserved Notice / Status Hairline */}
         <div
           aria-live="polite"
-          data-clockwork-notice="true"
           style={{
             minHeight: '24px',
             width: '100%',
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'center',
+            gap: '6px',
             textAlign: 'center',
             fontSize: '12px',
             fontWeight: 700,
@@ -1030,46 +1248,79 @@ export const ClockworkBridgesView: React.FC<
                   : '#5A3E10',
           }}
         >
-          {noticeText ||
-            (evaluation.isSolved
-              ? formatBridgesSolvedToast(activePuzzle, isVol4Viaduct)
-              : isVol4Viaduct
-                ? `${evaluation.satisfiedCount}/${evaluation.totalIslands} piers braced · ${activeBridgeTotal} spans`
-                : `${evaluation.satisfiedCount}/${evaluation.totalIslands} gears matched · ${activeBridgeTotal} struts`)}
+          {(() => {
+            const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
+            return (
+              <span
+                data-difficulty-tier={tierMeta.label.toLowerCase()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '1px 5px',
+                  borderTop: `1px solid ${tierMeta.borderColor}`,
+                  borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+                  backgroundColor: tierMeta.bgColor,
+                  color: tierMeta.inkColor,
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.1,
+                  flexShrink: 0,
+                }}
+              >
+                {tierMeta.label}
+              </span>
+            );
+          })()}
+          <span data-clockwork-notice="true">
+            {noticeText ||
+              (evaluation.isSolved
+                ? formatBridgesSolvedToast(activePuzzle, isVol4Viaduct)
+                : isVol4Viaduct
+                  ? `${evaluation.satisfiedCount}/${evaluation.totalIslands} piers braced · ${activeBridgeTotal} spans`
+                  : `${evaluation.satisfiedCount}/${evaluation.totalIslands} gears matched · ${activeBridgeTotal} struts`)}
+          </span>
         </div>
 
-        {/* Post-Solve Next Seed Board Switcher (steps cleanly across all 4 solver-proven boards!) */}
-        {evaluation.isSolved && seedPool.length > 1 && (
-          <button
-            type="button"
-            data-clockwork-next="true"
-            onClick={handlePlayNextBoard}
-            style={{
-              minHeight: '44px',
-              padding: '0 16px',
-              borderTopWidth: '1.5px',
-              borderBottomWidth: '2.5px',
-              borderLeftWidth: '0px',
-              borderRightWidth: '0px',
-              borderStyle: 'solid',
-              borderTopColor: '#C9A045',
-              borderBottomColor: '#735318',
-              borderLeftColor: 'transparent',
-              borderRightColor: 'transparent',
-              backgroundColor: '#EFE4CE',
-              color: PUZZLE_CSS_TOKENS.ink,
-              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-              fontSize: '13px',
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-              cursor: 'pointer',
-            }}
-          >
-            {replayIndex + 1 < seedPool.length
-              ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
-              : `Replay Board (1/${seedPool.length}) →`}
-          </button>
-        )}
+        {/* Post-Solve Next Seed Board Switcher (steps smoothly across tier-ordered solver-proven boards!) */}
+        {evaluation.isSolved && seedPool.length > 1 && (() => {
+          const nextBoard = seedPool[nextSequentialIdx];
+          const allSolved = seedPool.every((b) => mergedSolvedIds.includes(b.id));
+          return (
+            <button
+              type="button"
+              data-clockwork-next="true"
+              data-next-puzzle-btn="true"
+              data-next-board-id={nextBoard?.id}
+              data-next-board-index={nextSequentialIdx}
+              data-next-difficulty={nextBoard?.difficulty ?? 'medium'}
+              onClick={handlePlayNextBoard}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PUZZLE_CSS_TOKENS.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {formatNextSequentialBoardCta(seedPool.length, nextSequentialIdx, allSolved)}
+            </button>
+          );
+        })()}
       </div>
     </div>
   );

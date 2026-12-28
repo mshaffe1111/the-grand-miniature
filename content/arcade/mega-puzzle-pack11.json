@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-11",
-  "packTitle": "Sprint 5 Mega Puzzle Pack #11 — Arcade Vol. 1 & Classic Logic Expansion",
-  "packSubtitle": "Sixty mathematically proven expansion boards scaling Brass Arcade Vol. 1 & Classic Logic to 20+ boards each: Clockwork Bridges (+12 -> 20), Gilded Calcudoku (+12 -> 20), Lantern Gallery (+12 -> 20), Sudoku (+12 -> 24 replay), and Queens (+12 -> 24 replay) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume XI",
+  "packSubtitle": "Fresh Bridges, Calcudoku, Light Up, Sudoku, and Queens logic boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -660,7 +660,7 @@
       "id": "cb-pack-13-chime-frame",
       "order": 13,
       "difficulty": "sharp",
-      "title": "Bell-Chime Frame 7×7",
+      "title": "Bell-Tower Frame 7×7",
       "subtitle": "Sharp 7×7 network—chain forced double-bridges along the rim.",
       "rows": 7,
       "cols": 7,
@@ -5873,7 +5873,7 @@
       "order": 14,
       "difficulty": "spicy",
       "title": "Lantern Sanctum 6×6",
-      "subtitle": "Lean-clue 6×6 sanctum—blind stones hide one unique glow!",
+      "subtitle": "Lean-clue 6×6 hall—place lanterns carefully to light every last tile!",
       "rows": 6,
       "cols": 6,
       "grid": [
@@ -6669,7 +6669,7 @@
       "boxCols": 3,
       "givensCount": 14,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Sleek 6×6 edition—leaner givens, zero guesswork required.",
+      "flavorNote": "Sleek 6×6 Sudoku—leaner starting numbers for crisp midweek logic.",
       "puzzle": [
         [
           0,
@@ -6913,7 +6913,7 @@
       "boxCols": 3,
       "givensCount": 12,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Our leanest 6×6 Sudoku—pure logic, zero guessing!",
+      "flavorNote": "Our leanest 6×6 Sudoku—sharp, rewarding deduction from start to finish!",
       "puzzle": [
         [
           1,
@@ -9593,7 +9593,7 @@
       "shortTitle": "Trays 7×7",
       "title": "Boulangerie Trays 7×7",
       "subtitle": "Rich 7×7 pastry beds—trim diagonal halos across every tier.",
-      "flavorNote": "Boulangerie Trays topped crisp—zero overlapping crowns!",
+      "flavorNote": "Boulangerie Trays crowned spotless—not a single touching neighbor!",
       "regionPalette": [
         {
           "regionId": 0,
@@ -9744,7 +9744,7 @@
       "shortTitle": "Atrium 7×7",
       "title": "Starlight Atrium 7×7",
       "subtitle": "Deep 7×7 deduction—spot two-row pairs to unlock the skylight!",
-      "flavorNote": "Starlight Atrium crowned spotless—zero guesswork!",
+      "flavorNote": "Starlight Atrium crowned spotless—every color region neatly balanced!",
       "regionPalette": [
         {
           "regionId": 0,

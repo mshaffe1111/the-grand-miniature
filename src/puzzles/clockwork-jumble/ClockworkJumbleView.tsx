@@ -6,11 +6,27 @@ import {
   type PuzzlePageProps,
 } from '../../contracts';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
-  getCachedWave5bModule,
+  appendSolvedBoardId,
+  getDifficultyBadgeMeta,
+  pickNextSequentialBoardIndex,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  clearBoardDraft,
+  getSolvedBoardIdsForPuzzle,
+  loadBoardDraft,
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  saveBoardDraft,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyClockworkJumbles,
   isCampaignPuzzleId,
-  loadWave5bModule,
+  loadLazyClockworkJumbles,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -54,9 +70,9 @@ export const ClockworkJumbleView: React.FC<
   const baseSeedPool = useMemo(() => getClockworkJumbleSeedPool(puzzle), [puzzle]);
   const { extras: wave5Jumbles, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5bModule()?.getWave5ClockworkJumbles() ?? null,
-    () => loadWave5bModule().then((m) => m.getWave5ClockworkJumbles()),
-    `cj-w5b:${puzzle.id}`,
+    () => getCachedLazyClockworkJumbles(),
+    () => loadLazyClockworkJumbles(),
+    `cj-lazy:${puzzle.id}`,
   );
   const seedPool = useMemo(() => {
     if (wave5Jumbles.length === 0) return baseSeedPool;
@@ -67,12 +83,12 @@ export const ClockworkJumbleView: React.FC<
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateJumbleState(seedPool[idx] ?? puzzle, savedState, idx);
   });
-  const deepCjHydratedRef = useRef(false);
+  const deepCjHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepCjHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepCjHydratedForRef.current === puzzle.id) return;
+    deepCjHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
     if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
-      deepCjHydratedRef.current = true;
       const targetBoard = seedPool[savedIdx] ?? puzzle;
       const next = hydrateJumbleState(targetBoard, savedState, savedIdx);
       setState(next);
@@ -127,7 +143,10 @@ export const ClockworkJumbleView: React.FC<
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -165,12 +184,14 @@ export const ClockworkJumbleView: React.FC<
       setShakingTarget(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialJumbleState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      clearBoardDraft(puzzle.id, curBoard.id);
+      const fresh = createInitialJumbleState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
-      onStateChange(fresh, 0);
+      onStateChange(withBoardSaveStamp(fresh, curBoard.id), 0);
     }
   }, [clearTimers, onStateChange, puzzle, savedState, seedPool]);
 
@@ -187,23 +208,32 @@ export const ClockworkJumbleView: React.FC<
   const persistState = useCallback(
     (next: ClockworkJumbleState, boardOverride?: ClockworkJumbleData) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
-      stateRef.current = next;
+      const finalState: ClockworkJumbleState = {
+        ...(next.solved
+          ? { ...next, solvedBoardIds: appendSolvedBoardId(next.solvedBoardIds, targetBoard.id) }
+          : next),
+        boardId: targetBoard.id,
+      };
+      stateRef.current = finalState;
       activePuzzleRef.current = targetBoard;
-      setState(next);
+      setState(finalState);
       onStateChange(
-        withBoardSaveStamp(next, targetBoard.id),
-        computeJumbleProgressPercent(next, targetBoard),
+        withBoardSaveStamp(finalState, targetBoard.id),
+        computeJumbleProgressPercent(finalState, targetBoard),
       );
 
-      if (next.solved) {
+      if (finalState.solved) {
+        clearBoardDraft(puzzle.id, targetBoard.id);
         setNoticeText('');
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
-            hintsUsed: next.hintsUsed,
+            hintsUsed: finalState.hintsUsed,
             summaryLine: targetBoard.revealToast ?? CLOCKWORK_JUMBLE_WIT.winQuip,
           });
         }
@@ -292,7 +322,7 @@ export const ClockworkJumbleView: React.FC<
       primaryActionLabel: 'ENTER',
       primaryActionId: 'ENTER',
     });
-  }, [isLostNow, isSolvedNow, keyStates, onKeyboardSpecChange]);
+  }, [activePuzzle.id, isLostNow, isSolvedNow, keyStates, onKeyboardSpecChange, replayIndex]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -305,7 +335,7 @@ export const ClockworkJumbleView: React.FC<
   }, [isLostNow, isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     const isVol4Jumble = puzzle.id.startsWith('v4-') || activePuzzle.id.startsWith('v4-');
     if (isSolvedNow) {
       onContextStripChange({
@@ -357,7 +387,7 @@ export const ClockworkJumbleView: React.FC<
       if (ev.type === 'char') {
         const { state: next, outcome } = appendJumbleChar(stateRef.current, puz, ev.value);
         if (next !== stateRef.current && outcome?.kind !== 'ignored') {
-          onPlayFoley('key_tap');
+          onPlayFoley('ivory_tile_clack', { volume: 0.74 });
         }
         processOutcome(outcome, next);
       } else if (ev.type === 'backspace') {
@@ -413,7 +443,7 @@ export const ClockworkJumbleView: React.FC<
         e.preventDefault();
         const { state: next, outcome } = appendJumbleChar(stateRef.current, puz, e.key);
         if (next !== stateRef.current && outcome?.kind !== 'ignored') {
-          onPlayFoley('key_tap');
+          onPlayFoley('ivory_tile_clack', { volume: 0.74 });
         }
         processOutcome(outcome, next);
       } else if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -441,25 +471,131 @@ export const ClockworkJumbleView: React.FC<
     startedAtRef.current = Date.now();
     onPlayFoley('page_flip');
     const targetBoard = activePuzzleRef.current;
+    clearBoardDraft(puzzle.id, targetBoard.id);
     const targetIdx = Math.min(
       Math.max(0, stateRef.current.replayIndex ?? 0),
       Math.max(0, seedPool.length - 1),
     );
-    persistState(createInitialJumbleState(targetBoard, targetIdx), targetBoard);
+    persistState(
+      {
+        ...createInitialJumbleState(targetBoard, targetIdx),
+        ...(stateRef.current.solvedBoardIds?.length ? { solvedBoardIds: stateRef.current.solvedBoardIds } : {}),
+      },
+      targetBoard,
+    );
   }, [clearTimers, onPlayFoley, persistState, seedPool.length]);
+
+  const handleJumpToJumble = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const curBoard = activePuzzleRef.current;
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+
+      // Re-entering the exact same in-progress board MUST preserve solved words (never wipe 2/4 -> 0/4!)
+      if (
+        clampedIdx === (stateRef.current.replayIndex ?? 0) &&
+        nextBoard.id === curBoard.id &&
+        stateRef.current.status === 'playing' &&
+        !stateRef.current.solved
+      ) {
+        return;
+      }
+
+      // Preserve in-progress words on the outgoing board so switching #3 -> #1 -> #3 restores progress!
+      const curHasDraftProgress =
+        !stateRef.current.solved &&
+        stateRef.current.status === 'playing' &&
+        (stateRef.current.solvedWordIndices.length > 0 ||
+          stateRef.current.wordInputs.some((w) => w.length > 0) ||
+          stateRef.current.punchlineInput.length > 0);
+      if (curHasDraftProgress && curBoard.id !== nextBoard.id) {
+        saveBoardDraft(puzzle.id, curBoard.id, stateRef.current);
+      }
+
+      const solvedIds = stateRef.current.solved
+        ? appendSolvedBoardId(stateRef.current.solvedBoardIds, curBoard.id)
+        : stateRef.current.solvedBoardIds ?? [];
+      const restoredDraft = loadBoardDraft<ClockworkJumbleState>(puzzle.id, nextBoard.id);
+      const nextState: ClockworkJumbleState = restoredDraft
+        ? {
+            ...hydrateJumbleState(nextBoard, restoredDraft, clampedIdx),
+            replayIndex: clampedIdx,
+            solvedBoardIds: solvedIds,
+          }
+        : { ...createInitialJumbleState(nextBoard, clampedIdx), solvedBoardIds: solvedIds };
+
+      clearTimers();
+      solvedFiredRef.current = nextState.solved;
+      setShakingTarget(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(nextState, nextBoard);
+      const solvedSet = new Set(solvedIds);
+      if (nextState.solved) solvedSet.add(nextBoard.id);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: seedPool.length,
+        items: seedPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Jumble #${idx + 1}`,
+          difficulty: b.difficulty,
+          solved: solvedSet.has(b.id),
+        })),
+      });
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
 
   const handlePlayNextJumble = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    setShakingTarget(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialJumbleState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    const curBoard = activePuzzleRef.current;
+    const mergedSolved = new Set<string>([
+      ...(stateRef.current.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (stateRef.current.solved) mergedSolved.add(curBoard.id);
+    const nextIdx = pickNextSequentialBoardIndex(seedPool, curIdx, Array.from(mergedSolved));
+    handleJumpToJumble(nextIdx);
+  }, [handleJumpToJumble, puzzle.id, seedPool]);
+
+  const mergedSolvedIds = useMemo(() => {
+    const solvedSet = new Set<string>([
+      ...(state.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (isSolvedNow) solvedSet.add(activePuzzle.id);
+    return Array.from(solvedSet);
+  }, [activePuzzle.id, isSolvedNow, puzzle.id, state.solvedBoardIds]);
+
+  const nextSequentialIdx = useMemo(
+    () => pickNextSequentialBoardIndex(seedPool, replayIndex, mergedSolvedIds),
+    [mergedSolvedIds, replayIndex, seedPool],
+  );
+
+  const cjSummaryItems = useMemo(() => {
+    const solvedSet = new Set(mergedSolvedIds);
+    return seedPool.map((b, idx) => ({
+      index: idx,
+      id: b.id,
+      title: sanitizeBoardTitle(b.title) || `Jumble #${idx + 1}`,
+      difficulty: b.difficulty,
+      solved: solvedSet.has(b.id),
+    }));
+  }, [mergedSolvedIds, seedPool]);
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    nextIndex: nextSequentialIdx,
+    items: cjSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToJumble,
+  });
 
   useEffect(() => {
     registerHandle({
@@ -700,7 +836,7 @@ export const ClockworkJumbleView: React.FC<
                           });
                           const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, ch, true);
                           if (next !== focused && outcome?.kind !== 'ignored') {
-                            onPlayFoley('key_tap');
+                            onPlayFoley('ivory_tile_clack', { volume: 0.74 });
                           }
                           processOutcome(outcome, next);
                         }}
@@ -839,6 +975,11 @@ export const ClockworkJumbleView: React.FC<
         </div>
         <div
           style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
             fontSize: '12px',
             fontWeight: 800,
             color: '#5A3E10',
@@ -846,7 +987,32 @@ export const ClockworkJumbleView: React.FC<
             lineHeight: isTight ? 1.15 : 1.25,
           }}
         >
-          {activePuzzle.punchlinePrompt}
+          {(() => {
+            const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
+            return (
+              <span
+                data-difficulty-tier={tierMeta.label.toLowerCase()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '0px 5px',
+                  borderTop: `1px solid ${tierMeta.borderColor}`,
+                  borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+                  backgroundColor: tierMeta.bgColor,
+                  color: tierMeta.inkColor,
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.1,
+                  flexShrink: 0,
+                }}
+              >
+                {tierMeta.label}
+              </span>
+            );
+          })()}
+          <span>{activePuzzle.punchlinePrompt}</span>
         </div>
 
         {/* Multi-Word Pun Answer Slots (strictly hidden on loss — zero spoilers!) */}
@@ -939,7 +1105,7 @@ export const ClockworkJumbleView: React.FC<
               alignItems: 'center',
               justifyContent: 'center',
               flexWrap: 'wrap',
-              gap: '5px',
+              gap: isTight ? '4px' : '5px',
               marginTop: '2px',
             }}
           >
@@ -956,13 +1122,13 @@ export const ClockworkJumbleView: React.FC<
                     const focused = setJumbleFocus(stateRef.current, activePuzzle, { kind: 'punchline' });
                     const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, g.letter, true);
                     if (next !== focused && outcome?.kind !== 'ignored') {
-                      onPlayFoley('key_tap');
+                      onPlayFoley('ivory_tile_clack', { volume: 0.74 });
                     }
                     processOutcome(outcome, next);
                   }}
                   style={{
-                    minWidth: '38px',
-                    minHeight: '40px',
+                    minWidth: '44px',
+                    minHeight: '44px',
                     borderRadius: '50%',
                     borderWidth: '1.5px',
                     borderStyle: 'solid',
@@ -1049,38 +1215,46 @@ export const ClockworkJumbleView: React.FC<
                 Try Again
               </button>
             )}
-            {seedPool.length > 1 && (
-              <button
-                type="button"
-                data-jumble-next="true"
-                onClick={handlePlayNextJumble}
-                style={{
-                  minHeight: '44px',
-                  padding: '0 16px',
-                  borderTopWidth: '1.5px',
-                  borderBottomWidth: '2.5px',
-                  borderLeftWidth: '0px',
-                  borderRightWidth: '0px',
-                  borderStyle: 'solid',
-                  borderTopColor: '#C9A045',
-                  borderBottomColor: '#735318',
-                  borderLeftColor: 'transparent',
-                  borderRightColor: 'transparent',
-                  backgroundColor: '#EFE4CE',
-                  color: PUZZLE_CSS_TOKENS.ink,
-                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                {isLostNow
-                  ? 'Try Another Board →'
-                  : replayIndex + 1 < seedPool.length
-                    ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
-                    : `Replay Board (1/${seedPool.length}) →`}
-              </button>
-            )}
+            {seedPool.length > 1 && (() => {
+              const nextBoard = seedPool[nextSequentialIdx];
+              const allSolved = seedPool.every((b) => mergedSolvedIds.includes(b.id));
+              return (
+                <button
+                  type="button"
+                  data-jumble-next="true"
+                  data-next-puzzle-btn={isSolvedNow ? 'true' : undefined}
+                  data-next-board-id={nextBoard?.id}
+                  data-next-board-index={nextSequentialIdx}
+                  data-next-difficulty={nextBoard?.difficulty ?? 'medium'}
+                  onClick={handlePlayNextJumble}
+                  style={{
+                    minHeight: '44px',
+                    padding: '0 16px',
+                    borderTopWidth: '1.5px',
+                    borderBottomWidth: '2.5px',
+                    borderLeftWidth: '0px',
+                    borderRightWidth: '0px',
+                    borderStyle: 'solid',
+                    borderTopColor: '#C9A045',
+                    borderBottomColor: '#735318',
+                    borderLeftColor: 'transparent',
+                    borderRightColor: 'transparent',
+                    backgroundColor: '#EFE4CE',
+                    color: PUZZLE_CSS_TOKENS.ink,
+                    fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {isLostNow
+                    ? 'Try Another Board →'
+                    : allSolved
+                      ? 'Replay Jumble (#1) →'
+                      : `Next Jumble (#${nextSequentialIdx + 1}) →`}
+                </button>
+              );
+            })()}
           </div>
         )}
       </div>

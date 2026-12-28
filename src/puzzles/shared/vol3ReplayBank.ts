@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 3 Replay Bank Adapter (`content/vol3/vol3-replay-bank.json`).
  * Powers zero-clutter post-round bonus board switchers across Vol. 3 (*Conservatory & Symphony*):
@@ -196,8 +197,8 @@ function mapVol3Crossword(
   return {
     id: raw.id,
     kind,
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -227,7 +228,7 @@ function mapVol3Connections(raw: RawVol3Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -243,7 +244,7 @@ function mapVol3Nonogram(raw: RawVol3Nonogram): NonogramData {
   return {
     id: raw.id,
     kind: 'nonogram',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     revealTitle: raw.revealTitle,
     rows: raw.rows,
     cols: raw.cols,
@@ -268,7 +269,7 @@ function mapVol3WordSearch(raw: RawVol3WordSearch): WordSearchData {
   return {
     id: raw.id,
     kind: 'word-search',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     theme: raw.shortTitle,
     editorialIntro: raw.editorialIntro,
     revealToast: raw.revealToast,
@@ -308,7 +309,7 @@ function mapVol3Murdle(raw: RawVol3Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -432,7 +433,7 @@ export function getVol3RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v3-p09b-rebus-conservatory-encore',
     kind: 'rebus',
-    title: 'Conservatory Bonus Sight-Puns',
+    title: 'Conservatory Sight-Puns',
     subtitle: 'Two extra grayscale-crisp visual idioms from Issue No. 3.',
     items: uniqueBonusItems,
   };

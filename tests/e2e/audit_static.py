@@ -129,25 +129,64 @@ def iter_files(base: Path, exts: set[str]) -> list[Path]:
     return sorted(p for p in base.rglob("*") if p.is_file() and p.suffix.lower() in exts)
 
 
+def _extract_jsx_opening_tag_attrs(code: str, start_idx: int) -> str:
+    """Extract raw attributes from a JSX opening tag `<input ...>` without stopping at `=>` inside `{...}`."""
+    i = start_idx
+    n = len(code)
+    brace_depth = 0
+    in_str: str | None = None
+    while i < n:
+        ch = code[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == in_str:
+                in_str = None
+            i += 1
+            continue
+        if ch in ("'", '"', "`"):
+            in_str = ch
+            i += 1
+            continue
+        if ch == "{":
+            brace_depth += 1
+        elif ch == "}":
+            if brace_depth > 0:
+                brace_depth -= 1
+        elif ch == ">" and brace_depth == 0:
+            return code[start_idx:i]
+        i += 1
+    return code[start_idx:]
+
+
 def check_no_native_inputs(findings: list[Finding]) -> None:
-    """ST-01: Zero <input, <textarea, contentEditable inside gameplay views."""
+    """ST-01: Zero <input, <textarea, contentEditable inside gameplay views.
+
+    Exception: the single explicitly-marked Books of Puzzles gallery search input
+    (`data-gallery-search="true"`) inside `src/shell/TocSheet.tsx` is allowed per
+    User & External QA Pass 51 request. Every `<input>`, `<textarea>`, and
+    `contentEditable` inside active puzzle play (`src/puzzles/**`) remains strictly banned.
+    """
     targets = [SRC_DIR / "puzzles", SRC_DIR / "shell", SRC_DIR / "components"]
     pat_textarea = re.compile(r"<\s*textarea\b", re.IGNORECASE)
     pat_editable = re.compile(r"\bcontentEditable\b", re.IGNORECASE)
-    pat_input = re.compile(r"<\s*input\b([^>]*)/?>", re.IGNORECASE | re.DOTALL)
+    pat_input_open = re.compile(r"<\s*input\b", re.IGNORECASE)
     safe_non_text = re.compile(r"""type\s*=\s*['"](range|checkbox|radio)['"]""", re.IGNORECASE)
+    safe_gallery_search = re.compile(r"""data-gallery-search\s*=\s*['"]true['"]""", re.IGNORECASE)
 
     for folder in targets:
         in_puzzles = folder.name == "puzzles"
         for fpath in iter_files(folder, {".ts", ".tsx", ".jsx"}):
             raw = fpath.read_text(encoding="utf-8", errors="replace")
             code = strip_c_style_comments(raw)
+            rel_path = rel(fpath)
             for m in pat_textarea.finditer(code):
                 findings.append(
                     Finding(
                         "ST-01",
                         "P0",
-                        f"{rel(fpath)}:{line_no_at(code, m.start())}",
+                        f"{rel_path}:{line_no_at(code, m.start())}",
                         "Banned <textarea> inside gameplay/shell UI (triggers native OS keyboard).",
                     )
                 )
@@ -156,19 +195,21 @@ def check_no_native_inputs(findings: list[Finding]) -> None:
                     Finding(
                         "ST-01",
                         "P0",
-                        f"{rel(fpath)}:{line_no_at(code, m.start())}",
+                        f"{rel_path}:{line_no_at(code, m.start())}",
                         "Banned contentEditable inside gameplay/shell UI (triggers native OS keyboard).",
                     )
                 )
-            for m in pat_input.finditer(code):
-                attrs = m.group(1) or ""
+            for m in pat_input_open.finditer(code):
+                attrs = _extract_jsx_opening_tag_attrs(code, m.end())
                 if not in_puzzles and safe_non_text.search(attrs):
+                    continue
+                if rel_path == "src/shell/TocSheet.tsx" and safe_gallery_search.search(attrs):
                     continue
                 findings.append(
                     Finding(
                         "ST-01",
                         "P0",
-                        f"{rel(fpath)}:{line_no_at(code, m.start())}",
+                        f"{rel_path}:{line_no_at(code, m.start())}",
                         "Banned <input> inside gameplay/shell view (native OS keyboard trap).",
                     )
                 )
@@ -1274,9 +1315,10 @@ def check_css_asset_paths(findings: list[Finding]) -> None:
 
 
 def check_vault_password_spoilers(findings: list[Finding]) -> None:
-    """ST-12: Zero Back-Cover Vault secret passwords leaked inside locked Collector Stamp copy."""
+    """ST-12: Zero Back-Cover Vault secret passwords (case-insensitive across all 10 issues) leaked inside Collector Stamp copy."""
     vault_pat = re.compile(
-        r"\b(CHIME|CHART|TEMPO|RAILS|PETAL|FLARE|WALTZ|CRUMB|CEDAR|MIRTH)\b"
+        r"\b(CHIME|CHART|TEMPO|RAILS|PETAL|FLARE|WALTZ|CRUMB|CEDAR|MIRTH)\b",
+        re.IGNORECASE,
     )
     json_catalogs = [
         ROOT / "content" / "shared" / "keepsake-awards.json",

@@ -60,6 +60,8 @@ export interface KeepsakeAwardEvalContext {
   blenderToolUsed?: boolean;
   /** Number of puzzles solved during the current active session */
   sessionSolvedCount?: number;
+  /** Permanently latched Collector Stamp IDs persisted inside BookSaveState */
+  earnedStampIds?: readonly string[];
 }
 
 export const SPRINT4_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
@@ -188,6 +190,49 @@ export const SPRINT5_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
   },
 ];
 
+export const SPRINT6_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
+  {
+    id: 'award-37-cloud-top-botanist',
+    order: 37,
+    title: 'Cloud-Top Botanist',
+    criteria: 'Solve 6 or more pages in Issue No. 05: The Cloud-Top Botanical Observatory.',
+    ribbonQuip: 'Six sky-dome notebooks stamped—moon-orchids thriving in starlight!',
+    motif: 'observatory-dome',
+    accentHex: '#266541',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-38-observatory-vault',
+    order: 38,
+    title: 'Observatory Vault Cracker',
+    criteria: "Collect all five glasshouse brass seals and unseal Vol. 05's Back-Cover Vault.",
+    ribbonQuip: 'Skylight latch sprung—the nocturnal orchid dome opens to the stars!',
+    motif: 'skylight-key',
+    accentHex: '#8F5E1E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-39-celestial-plate-artist',
+    order: 39,
+    title: 'Celestial Plate Artist',
+    criteria: 'Complete or frame the Observatory Star Plate (Vol. 05 p.03).',
+    ribbonQuip: 'Woodblock constellations glazed luminous for the glasshouse gallery.',
+    motif: 'brass-astrolabe',
+    accentHex: '#1B6B6E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-40-skyline-hawkeye',
+    order: 40,
+    title: 'Observatory Hawkeye',
+    criteria: "Spot every glasshouse swap across Vol. 05's mirrored cloud-deck plates.",
+    ribbonQuip: 'Every refractor lens and specimen swap caught cleanly from both angles.',
+    motif: 'brass-refractor',
+    accentHex: '#1D4E89',
+    textOnAccentHex: '#F7F3E9',
+  },
+];
+
 const SPRINT4_ARCADE2_KINDS = new Set<string>([
   'brass-filigree',
   'golden-thread',
@@ -212,6 +257,7 @@ export const EXPANDED_COLLECTOR_AWARDS_CATALOG: KeepsakeAwardsCatalog = {
     ...BASE_EXPANDED_CATALOG.stamps,
     ...SPRINT4_COLLECTOR_STAMPS,
     ...SPRINT5_COLLECTOR_STAMPS,
+    ...SPRINT6_COLLECTOR_STAMPS,
   ].sort((a, b) => a.order - b.order),
 };
 
@@ -228,6 +274,8 @@ export interface ExpandedAwardEvalContext {
   publishedVolumes?: LibraryVolumeRef[];
   loadedVolumeManifests?: Record<string, VolumeManifest>;
   allVolumeEntries?: CrossVolumePageEntry[];
+  /** Permanently latched Collector Stamp IDs persisted inside BookSaveState */
+  earnedStampIds?: readonly string[];
 }
 
 export const BLENDER_TOOL_STORAGE_KEY = 'gm_used_blender_tool';
@@ -345,6 +393,10 @@ export function getLegibleParchmentInk(accentHex: string): string {
   if (upper === '#B85A1A') {
     return '#9C4510';
   }
+  // Warm-tint WCAG-AA polish: #C23B2B sits at 4.35:1 on #EFE8D7 warm parchment; #B03122 hits 5.20:1 on #EFE8D7 & 5.73:1 on #F7F3E9!
+  if (upper === '#C23B2B') {
+    return '#B03122';
+  }
   return accentHex;
 }
 
@@ -354,7 +406,8 @@ export function getLegibleParchmentInk(accentHex: string): string {
 export function evaluateKeepsakeAwards(
   ctx: KeepsakeAwardEvalContext,
 ): EvaluatedKeepsakeAward[] {
-  const { pages, puzzles, vaultCracked = false, sessionSolvedCount = 0 } = ctx;
+  const { pages, puzzles, vaultCracked = false, sessionSolvedCount = 0, earnedStampIds } = ctx;
+  const persistedStampIds = new Set<string>(earnedStampIds ?? []);
   const orderedStamps = [...KEEPSAKE_AWARDS_CATALOG.stamps].sort(
     (a, b) => a.order - b.order,
   );
@@ -555,6 +608,11 @@ export function evaluateKeepsakeAwards(
         break;
     }
 
+    if (persistedStampIds.has(stamp.id)) {
+      unlocked = true;
+      progressCurrent = progressTarget;
+    }
+
     const progressLabel = unlocked
       ? 'Earned'
       : progressTarget > 1
@@ -614,7 +672,9 @@ export function evaluateExpandedCollectorAwards(
     publishedVolumes,
     loadedVolumeManifests,
     allVolumeEntries,
+    earnedStampIds,
   } = ctx;
+  const persistedStampIds = new Set<string>(earnedStampIds ?? []);
 
   const orderedStamps = [...EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps].sort(
     (a, b) => a.order - b.order,
@@ -633,14 +693,20 @@ export function evaluateExpandedCollectorAwards(
 
   for (const volId of volumeIdSet) {
     const loaded = loadBookSave(volId);
-    if (volId === activeVolumeId && activePuzzles) {
+    if (Array.isArray(loaded.earnedStampIds)) {
+      for (const sid of loaded.earnedStampIds) {
+        if (sid) persistedStampIds.add(sid);
+      }
+    }
+    if (volId === activeVolumeId && (activePuzzles || activeVaultCracked !== undefined)) {
+      const mergedPuzzles = activePuzzles ?? loaded.puzzles;
       const merged: BookSaveState = {
         ...loaded,
-        puzzles: activePuzzles,
+        puzzles: mergedPuzzles,
         vaultCracked: activeVaultCracked !== undefined ? activeVaultCracked : loaded.vaultCracked,
       };
       saveByVolume.set(volId, merged);
-      puzzleMapByVolume.set(volId, activePuzzles);
+      puzzleMapByVolume.set(volId, mergedPuzzles);
     } else {
       saveByVolume.set(volId, loaded);
       puzzleMapByVolume.set(volId, loaded.puzzles);
@@ -822,6 +888,33 @@ export function evaluateExpandedCollectorAwards(
   );
   const v4SpotDiffCleared = Boolean(vol4SpotDiffEnv && isPageStamped(vol4SpotDiffEnv));
 
+  // Vol. 5 Cloud-Top Botanical Observatory milestones (award-37..40)
+  const vol5Puzzles = puzzleMapByVolume.get('vol5') ?? {};
+  const vol5Total = getTotalForVolume('vol5');
+  const vol5Solved = countSolvedPagesForVolume({
+    volumeId: 'vol5',
+    puzzles: vol5Puzzles,
+    manifest: getManifestForVolume('vol5'),
+    fallbackPageCount: vol5Total,
+  });
+  const vol5VaultCracked = Boolean(saveByVolume.get('vol5')?.vaultCracked);
+  // Resilient across both v5-p03-coloring-* and v5-p03-dot-to-dot-* studio prefix variants
+  const vol5StudioEnv = Object.values(vol5Puzzles).find(
+    (e) =>
+      e.kind === 'dot-to-dot' ||
+      e.kind === 'coloring' ||
+      e.puzzleId.startsWith('v5-p03-'),
+  );
+  const v5PlatePainted = Boolean(
+    vol5StudioEnv &&
+      (isPageStamped(vol5StudioEnv) ||
+        hasCustomArtworkDataUrl(vol5StudioEnv.puzzleId, vol5StudioEnv.data)),
+  );
+  const vol5SpotDiffEnv = Object.values(vol5Puzzles).find(
+    (e) => e.kind === 'spot-the-difference' || e.puzzleId.includes('spot-diff'),
+  );
+  const v5SpotDiffCleared = Boolean(vol5SpotDiffEnv && isPageStamped(vol5SpotDiffEnv));
+
   // Curated Mini-Book playlist completion (award-22)
   let completedPlaylists = 0;
   const entryPool = allVolumeEntries ?? [];
@@ -865,10 +958,15 @@ export function evaluateExpandedCollectorAwards(
     }
   }
 
+  // Dynamic Grand Omnibus target: scales cleanly 5 -> 6 -> 7 -> 12 as volumes publish while keeping legacy 5-vol tests green!
+  const liveOmnibusTarget =
+    publishedVolumes && publishedVolumes.length >= 5 ? publishedVolumes.length : 5;
+
   return orderedStamps.map((stamp) => {
     let unlocked = false;
     let progressCurrent = 0;
     let progressTarget = 1;
+    let effectiveStamp = stamp;
 
     switch (stamp.id) {
       case 'award-13-harbor-skipper':
@@ -927,9 +1025,15 @@ export function evaluateExpandedCollectorAwards(
         unlocked = crackedVaultsCount >= 3;
         break;
       case 'award-24-grand-omnibus':
-        progressTarget = 5;
-        progressCurrent = Math.min(5, completedVolumesCount);
-        unlocked = completedVolumesCount >= 5;
+        progressTarget = liveOmnibusTarget;
+        progressCurrent = Math.min(liveOmnibusTarget, completedVolumesCount);
+        unlocked = completedVolumesCount >= liveOmnibusTarget;
+        if (liveOmnibusTarget > 5) {
+          effectiveStamp = {
+            ...stamp,
+            criteria: `Complete all ${liveOmnibusTarget} published Grand Miniature volumes`,
+          };
+        }
         break;
       case 'award-25-conservatory-virtuoso':
         progressTarget = 6;
@@ -991,8 +1095,33 @@ export function evaluateExpandedCollectorAwards(
         progressCurrent = v4SpotDiffCleared ? 1 : 0;
         unlocked = v4SpotDiffCleared;
         break;
+      case 'award-37-cloud-top-botanist':
+        progressTarget = 6;
+        progressCurrent = Math.min(6, vol5Solved);
+        unlocked = vol5Solved >= 6;
+        break;
+      case 'award-38-observatory-vault':
+        progressTarget = 1;
+        progressCurrent = vol5VaultCracked ? 1 : 0;
+        unlocked = vol5VaultCracked;
+        break;
+      case 'award-39-celestial-plate-artist':
+        progressTarget = 1;
+        progressCurrent = v5PlatePainted ? 1 : 0;
+        unlocked = v5PlatePainted;
+        break;
+      case 'award-40-skyline-hawkeye':
+        progressTarget = 1;
+        progressCurrent = v5SpotDiffCleared ? 1 : 0;
+        unlocked = v5SpotDiffCleared;
+        break;
       default:
         break;
+    }
+
+    if (persistedStampIds.has(effectiveStamp.id)) {
+      unlocked = true;
+      progressCurrent = progressTarget;
     }
 
     const progressLabel = unlocked
@@ -1002,12 +1131,12 @@ export function evaluateExpandedCollectorAwards(
         : 'Locked';
 
     return {
-      stamp,
+      stamp: effectiveStamp,
       unlocked,
       progressCurrent,
       progressTarget,
       progressLabel,
-      parchmentInkHex: getLegibleParchmentInk(stamp.accentHex),
+      parchmentInkHex: getLegibleParchmentInk(effectiveStamp.accentHex),
     };
   });
 }

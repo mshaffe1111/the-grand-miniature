@@ -3,6 +3,7 @@
   "volume": 6,
   "brandIdentity": "THE GRAND MINIATURE",
   "issueTitle": "The Sunken Lighthouse Library",
+  "pageCount": 13,
   "editorialContract": {
     "voice": "NYT Mon-Wed x Jules Verne x New Yorker — salt-mist maritime bookishness, brass-Fresnel poise, dry wit, zero spoilers on loss.",
     "maxStandardQuipChars": 65,
@@ -10,7 +11,268 @@
     "maxMurdleVoiceChars": 68,
     "zeroSpoilersOnLoss": true,
     "zeroOSEmojis": true,
-    "zeroBannedSlop": true
+    "zeroBannedSlop": true,
+    "zeroVaultSubstrings": true
+  },
+  "pageFlavorWit": [
+    {
+      "pageNumber": 1,
+      "pageId": "v6-p01-mini-crossword",
+      "kind": "mini-crossword",
+      "title": "Nautilus Study Warm-Up 5×5",
+      "introLine": "Salt mist clears—warm up your brass nib on a brisk five-by-five.",
+      "solveCelebration": "Nautilus Study 5×5 solved—porthole gleaming with calm surf!",
+      "nudgeLine": "Tap any clue to flip Across and Down; crossing letters steer true."
+    },
+    {
+      "pageNumber": 2,
+      "pageId": "v6-p02-whats-wrong",
+      "kind": "whats-wrong",
+      "title": "Chaos Inside the Nautilus Study",
+      "introLine": "Ten dryly absurd maritime blunders crept into the reading dome.",
+      "solveCelebration": "All ten Nautilus Study oddities logged before high tide!",
+      "nudgeLine": "Pinch-zoom near the Fresnel rings and spiral shelves for sly gags."
+    },
+    {
+      "pageNumber": 3,
+      "pageId": "v6-p02b-hidden-pictures",
+      "kind": "hidden-pictures",
+      "title": "The Sunken Fresnel Study",
+      "introLine": "Ten keeper's curios hide smoothly along the flooded glass curves.",
+      "solveCelebration": "All ten Fresnel Study curios cataloged—dry ink and sharp eyes win!",
+      "nudgeLine": "Trace brass moldings, iron banisters, and helmet collars at two-times zoom."
+    },
+    {
+      "pageNumber": 4,
+      "pageId": "v6-p03-coloring-nautilus-sextant",
+      "kind": "coloring",
+      "title": "Copperplate Nautilus & Brass Sextant Folio",
+      "introLine": "Dip fine studio gouache into chambered shell whorls and aged brass.",
+      "solveCelebration": "Copperplate Nautilus plate glazed luminous—ready for framing!",
+      "nudgeLine": "Layer warm ochre brass beside deep sea teal for gallery contrast."
+    },
+    {
+      "pageNumber": 5,
+      "pageId": "v6-p04-nonogram",
+      "kind": "nonogram",
+      "title": "The Chambered Nautilus Shell",
+      "introLine": "Coax a golden-ratio sea shell strictly out of numbered margins.",
+      "solveCelebration": "Golden ratio complete! Your Chambered Nautilus gleams sharp!",
+      "nudgeLine": "Start with the longest numeric runs and mark × on confirmed gaps."
+    },
+    {
+      "pageNumber": 6,
+      "pageId": "v6-p05-wordle",
+      "kind": "wordle",
+      "title": "Lighthouse Five-Letter Press",
+      "introLine": "Six brass rows to lock down a brisk five-letter keeper's word.",
+      "solveCelebration": "Five-letter press stamped emerald—every ledger folio bone-dry!",
+      "nudgeLine": "Test common vowels early; gold tiles show letters seeking new berths."
+    },
+    {
+      "pageNumber": 7,
+      "pageId": "v6-p06-word-search",
+      "kind": "word-search",
+      "title": "Sunken Lighthouse Reading Bench",
+      "introLine": "Eight archival relics drift forward, backward, and askew in ink.",
+      "solveCelebration": "All eight sunken-library finds cleared—lantern burning gold!",
+      "nudgeLine": "Scan for uncommon anchor letters along diagonals before sweeping rows."
+    },
+    {
+      "pageNumber": 8,
+      "pageId": "v6-p07-hangman",
+      "kind": "hangman",
+      "title": "Diving-Bell Brass Cable Rescue",
+      "introLine": "Keep all six bronze dive-bolts fast while deducing the sea phrase.",
+      "solveCelebration": "Winch locked tight! Every gilded folio rose clean and dry.",
+      "nudgeLine": "Short connector words and high-frequency vowels steady the winch."
+    },
+    {
+      "pageNumber": 9,
+      "pageId": "v6-p08-connections",
+      "kind": "connections",
+      "title": "Sunken Lighthouse Archive Sort",
+      "introLine": "Sixteen maritime and literary tiles hiding two salty decoy traps.",
+      "solveCelebration": "All four archive tiers shelved spotless—not one decoy bought!",
+      "nudgeLine": "Spot five-tile lookalikes early; one always belongs to a wordplay tier."
+    },
+    {
+      "pageNumber": 10,
+      "pageId": "v6-p09-rebus",
+      "kind": "rebus",
+      "title": "Lighthouse Brass Sight-Puns",
+      "introLine": "Five typographic puzzles where position says as much as spelling.",
+      "solveCelebration": "Every engraved sight-pun read aloud cleanly—sharp lateral wit!",
+      "nudgeLine": "Say literally what sits over, inside, or split across the type."
+    },
+    {
+      "pageNumber": 11,
+      "pageId": "v6-p10-murdle",
+      "kind": "murdle",
+      "title": "Case #13: The Waterlogged First Folio",
+      "introLine": "Salt droplets on a priceless volume—cross-check every alibi cold.",
+      "solveCelebration": "Case #13 solved watertight—Captain Verne owns up to the sea breeze!",
+      "nudgeLine": "Mark every firm × exclusion first; truth surfaces by pure elimination."
+    },
+    {
+      "pageNumber": 12,
+      "pageId": "v6-p11-classic-crossword",
+      "kind": "classic-crossword",
+      "title": "Abyssal Finale 7×7: Tidal Edition",
+      "introLine": "Seven-by-seven broadsheet finale echoing salt spray and fine ink.",
+      "solveCelebration": "Tidal Edition 7×7 inked spotless—bell buoy ringing applause!",
+      "nudgeLine": "Lock shorter crossings first to reveal the grand seven-letter spine."
+    },
+    {
+      "pageNumber": 13,
+      "pageId": "v6-p12-spot-diff",
+      "kind": "spot-the-difference",
+      "title": "The Keeper's Spiral Reading Desk",
+      "introLine": "Twin plates of the keeper's desk conceal eight sneaky tide-hour edits.",
+      "solveCelebration": "All eight Lighthouse Keeper desk tweaks caught clean!",
+      "nudgeLine": "Compare brass rivets, lamp flames, and small desk props quadrant by quadrant."
+    }
+  ],
+  "keepersTips": {
+    "tipLabel": "Keeper's Tip",
+    "byPage": [
+      {
+        "pageNumber": 1,
+        "pageId": "v6-p01-mini-crossword",
+        "kind": "mini-crossword",
+        "tip": "Anchor the middle five-letter span first, then let its crisp consonants confirm every vertical crossing without second-guessing."
+      },
+      {
+        "pageNumber": 2,
+        "pageId": "v6-p02-whats-wrong",
+        "kind": "whats-wrong",
+        "tip": "Sweep the flooded study in two passes—check the glass lens canopy overhead first, then inspect the shelves and wildlife below."
+      },
+      {
+        "pageNumber": 3,
+        "pageId": "v6-p02b-hidden-pictures",
+        "kind": "hidden-pictures",
+        "tip": "Pinch-zoom into architectural borders—our camouflaged curios borrow their exact outlines from brass struts, stair curves, and book spines."
+      },
+      {
+        "pageNumber": 4,
+        "pageId": "v6-p03-coloring-nautilus-sextant",
+        "kind": "coloring",
+        "tip": "Flood the broad ocean panes with deep sea teal first, then switch to fine brass ochre and soft ivory for the sextant arcs and shell chambers."
+      },
+      {
+        "pageNumber": 5,
+        "pageId": "v6-p04-nonogram",
+        "kind": "nonogram",
+        "tip": "Mark × cells as faithfully as inked squares—every confirmed blank trims the remaining corridor until the nautilus whorl snaps into view."
+      },
+      {
+        "pageNumber": 6,
+        "pageId": "v6-p05-wordle",
+        "kind": "wordle",
+        "tip": "Open with five distinct everyday letters heavy on vowels and common consonants, then shift yellow tiles into fresh slots on row two."
+      },
+      {
+        "pageNumber": 7,
+        "pageId": "v6-p06-word-search",
+        "kind": "word-search",
+        "tip": "Hunt the rarest letter inside each target relic rather than its first letter—one quick sweep along the diagonals saves half your time."
+      },
+      {
+        "pageNumber": 8,
+        "pageId": "v6-p07-hangman",
+        "kind": "hangman",
+        "tip": "Test E, A, R, and T before rare consonants, and read two- or three-letter helper words early to expose the whole phrase's cadence."
+      },
+      {
+        "pageNumber": 9,
+        "pageId": "v6-p08-connections",
+        "kind": "connections",
+        "tip": "When five tiles look tempting together, pause before tapping—shuffle the board once to separate literal nautical nouns from compound phrases."
+      },
+      {
+        "pageNumber": 10,
+        "pageId": "v6-p09-rebus",
+        "kind": "rebus",
+        "tip": "Read the layout aloud exactly as drawn—whether a word sits tucked inside another, stacked cleanly overhead, or split right down the middle."
+      },
+      {
+        "pageNumber": 11,
+        "pageId": "v6-p10-murdle",
+        "kind": "murdle",
+        "tip": "Every single green check immediately fills the rest of its row and column with × marks—log exclusions briskly and the culprit has nowhere to hide."
+      },
+      {
+        "pageNumber": 12,
+        "pageId": "v6-p11-classic-crossword",
+        "kind": "classic-crossword",
+        "tip": "Never stall on a stubborn clue—hop to its perpendicular crossings and come back once two anchor letters turn the riddle obvious."
+      },
+      {
+        "pageNumber": 13,
+        "pageId": "v6-p12-spot-diff",
+        "kind": "spot-the-difference",
+        "tip": "Divide the keeper's desk into four tidy corners and count small repeated brass details—rivets, rope coils, and bookmark ribbons love to multiply."
+      }
+    ]
+  },
+  "hiddenPicturesWit": {
+    "pageId": "v6-p02b-hidden-pictures",
+    "items": [
+      {
+        "id": "v6hp01-plumb-bob",
+        "shortLabel": "Plumb Bob",
+        "punchline": "Dead true even twenty fathoms down—gravity never takes leave."
+      },
+      {
+        "id": "v6hp02-pearl-cufflink",
+        "shortLabel": "Pearl Cufflink",
+        "punchline": "Formal evening wear survives even an unscheduled tide."
+      },
+      {
+        "id": "v6hp03-mini-astrolabe",
+        "shortLabel": "Astrolabe",
+        "punchline": "Still plotting constellations straight through the ocean roof!"
+      },
+      {
+        "id": "v6hp04-bosun-whistle",
+        "shortLabel": "Bosun's Whistle",
+        "punchline": "Piped the library crew to quiet hours—silently, underwater."
+      },
+      {
+        "id": "v6hp05-ink-stopper",
+        "shortLabel": "Ink Stopper",
+        "punchline": "Keeping archival sepia ink waterproof since low tide!"
+      },
+      {
+        "id": "v6hp06-coral-monocle",
+        "shortLabel": "Coral Monocle",
+        "punchline": "One sharp eye for footnotes, even in the abyssal stacks."
+      },
+      {
+        "id": "v6hp07-sextant-vernier",
+        "shortLabel": "Sextant Vernier",
+        "punchline": "Measuring library shelf elevation down to the arc-minute!"
+      },
+      {
+        "id": "v6hp08-scrimshaw-thimble",
+        "shortLabel": "Ivory Thimble",
+        "punchline": "Mending waterlogged sailcloth and vellum bindings alike."
+      },
+      {
+        "id": "v6hp09-diving-key",
+        "shortLabel": "Diving Key",
+        "punchline": "Opens the dry folio locker—handle with brisk sea etiquette."
+      },
+      {
+        "id": "v6hp10-nautilus-bookmark",
+        "shortLabel": "Nautilus Mark",
+        "punchline": "Held the keeper's exact chapter right through high water!"
+      }
+    ],
+    "halfwayToast": "Five sunken curios recovered—five more gleam in Fresnel shadows.",
+    "completeToast": "All ten Fresnel Study curios cataloged—dry ink and sharp eyes win!",
+    "missTapNudge": "Just drifting kelp and glass refraction there—pinch-zoom closer!"
   },
   "hangmanRigQuips": {
     "pageId": "v6-p07-hangman",
@@ -100,7 +362,7 @@
       {
         "id": "v6ww-toaster-diver",
         "shortLabel": "Scroll-Drying Toaster",
-        "punchline": "Pop-up brass toaster drying damp sea-charts to golden brown."
+        "punchline": "Pop-up brass toaster drying damp sea-maps to golden brown."
       },
       {
         "id": "v6ww-bathtub-rowboat",
@@ -122,7 +384,7 @@
       {
         "id": "v6sd-seahorse-swim",
         "shortLabel": "Reversed Seahorse",
-        "punchline": "Etched seahorse flipped direction right across the chart!"
+        "punchline": "Etched seahorse flipped direction right across the folio!"
       },
       {
         "id": "v6sd-lantern-flame",
@@ -161,7 +423,7 @@
   "connectionsWit": {
     "pageId": "v6-p08-connections",
     "oneAway": "Three volumes shelved straight—just one tile drifted off course.",
-    "alreadyGuessed": "Already logged that quartet—chart a fresh four-tile bearing.",
+    "alreadyGuessed": "Already logged that quartet—plot a fresh four-tile bearing.",
     "lossNoSpoiler": "Tide rolled in! Reset the archive shelves and sort fresh.",
     "redHerrings": [
       {
@@ -207,7 +469,7 @@
       },
       "2": {
         "rankTitle": "Master Navigator",
-        "line": "Two clean stamps—charted straight into calm harbor waters."
+        "line": "Two clean stamps—steered straight into calm harbor waters."
       },
       "3": {
         "rankTitle": "Golden Spiral",

@@ -495,7 +495,7 @@ def audit_all_mega_packs(
                     no_spoiler_violations.append(f"{src}: missing/false noSpoilerOnLoss")
 
                 # --- Dispatch by exact board family ---
-                if key == "wordleReplayTargets":
+                if key in ("wordleReplayTargets", "wordleReplayBoards", "wordleBoards"):
                     w = str(b["word"]).upper()
                     if len(w) != 5 or not w.isalpha() or w not in allowed_wordle:
                         errors.append(f"[WORDLE] {src}: invalid/missing SGB word {w!r}")
@@ -507,7 +507,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key in ("hangmanReplayRounds", "hangmanReplayEntries", "hangmanRounds", "hangmanEntries"):
+                elif key in ("hangmanReplayRounds", "hangmanReplayEntries", "hangmanReplayBoards", "hangmanRounds", "hangmanEntries"):
                     ph = _norm_ws(b["phrase"])
                     if not (6 <= len(ph) <= 32 and all(ch.isupper() or ch == " " for ch in ph)):
                         errors.append(f"[HANGMAN] {src}: invalid phrase {ph!r}")
@@ -550,7 +550,7 @@ def audit_all_mega_packs(
                     pack_proven += 1
                     total_solver_proven += 1
 
-                elif key in ("bonusMiniCrosswords", "classicCrosswordReplayBoards", "classicCrosswordBoards"):
+                elif key in ("bonusMiniCrosswords", "miniCrosswordBoards", "classicCrosswordReplayBoards", "classicCrosswordBoards"):
                     cw = _adapt_crossword(b)
                     reg_geom("crossword-grid", _canonical_json(cw["solutionGrid"]), src)
                     if prove_solvers:
@@ -647,7 +647,9 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key in ("zipReplayBoards", "zipBoards"):
+                elif key in ("zipReplayBoards", "zipBoards") or (
+                    key == "mazeZipBoards" and ("waypoints" in b or str(b.get("mode") or "").lower() == "zip")
+                ):
                     rows_z, cols_z = int(b["rows"]), int(b["cols"])
                     wps = b["waypoints"]
                     norm_wps = [[int(w["number"]), int(w.get("row", w.get("r"))), int(w.get("col", w.get("c")))] for w in wps]
@@ -662,7 +664,9 @@ def audit_all_mega_packs(
                             pack_proven += 1
                             total_solver_proven += 1
 
-                elif key in ("mazeReplayBoards", "mazeBoards"):
+                elif key in ("mazeReplayBoards", "mazeBoards") or (
+                    key == "mazeZipBoards" and ("walls" in b or str(b.get("mode") or "").lower() == "maze")
+                ):
                     rows_m, cols_m = int(b["rows"]), int(b["cols"])
                     walls = b["walls"]
                     reg_geom("maze-board", _canonical_json({"r": rows_m, "c": cols_m, "w": walls}), src)

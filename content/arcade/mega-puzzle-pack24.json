@@ -3,8 +3,8 @@
   "volume": "arcade2",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-24",
-  "packTitle": "Sprint 6 Mega Puzzle Pack #24 — Arcade Vol. 2 Classics Wave 4",
-  "packSubtitle": "Seventy-six mathematically proven expansion boards scaling all nine Arcade Vol. 2 classics from 344 to 420 boards: Brass Filigree (+8 -> 44), Golden Thread (+12 -> 68!), Brass Kakuro (+8 -> 44), Lantern Tents (+8 -> 44), Clockwork Skyscrapers (+8 -> 44), Starlight Battle (+8 -> 44), Clockwork Tectonic (+8 -> 44), Brass Hitori (+8 -> 44), and Brass Nurikabe (+8 -> 44) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume XXIV",
+  "packSubtitle": "Fresh Slitherlink, Word Strands, Kakuro, Tents & Trees, Skyscrapers, Star Battle, Tectonic, Hitori, and Nurikabe boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -1088,7 +1088,7 @@
       "id": "bf-44-apex-filigree",
       "difficulty": "spicy",
       "title": "Apex Filigree 6×6",
-      "subtitle": "Our spiciest 6×6 Slitherlink finale—one unique golden circuit!",
+      "subtitle": "A sharp 6×6 Slitherlink challenge—trace one unbroken golden loop!",
       "rows": 6,
       "cols": 6,
       "clues": [
@@ -4564,7 +4564,7 @@
       "id": "bk-40-cashier-docket",
       "difficulty": "medium",
       "title": "Cashier Docket 5×5",
-      "subtitle": "Clever 5×5 Kakuro—interlocking sums lock with zero guessing.",
+      "subtitle": "Clever 5×5 Kakuro—let interlocking sum clues guide every digit.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -5772,7 +5772,7 @@
       "id": "lt-42-oakleaf-glade",
       "difficulty": "spicy",
       "title": "Oakleaf Glade 7×7",
-      "subtitle": "Deep 7×7 camp—ten trees, ten non-touching tents, zero guesses!",
+      "subtitle": "Shade squares by the edge counts to reveal a crisp ink illustration.",
       "rows": 7,
       "cols": 7,
       "rowClues": [
@@ -6421,7 +6421,7 @@
       "id": "cs-41-viaduct-towers",
       "difficulty": "medium",
       "title": "Viaduct Watch Towers",
-      "subtitle": "Sharp 5×5 skyline—lean on Latin-square elimination across 4s and 5s.",
+      "subtitle": "Sharp 5×5 skyline—use tall towers and opposite views to lock each street.",
       "size": 5,
       "top": [
         3,
@@ -6984,7 +6984,7 @@
       "id": "sb-40-equinox-prism",
       "difficulty": "medium",
       "title": "Equinox Prism 6×6",
-      "subtitle": "Sleek 6×6 sky plate—every brass star forced with zero guesswork.",
+      "subtitle": "Sleek 6×6 sky plate—pin down every untouched star by region logic.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -9982,7 +9982,7 @@
       "id": "bh-44-apex-proof",
       "difficulty": "spicy",
       "title": "Apex Proof 7×7",
-      "subtitle": "Our spiciest 7×7 Hitori finale—uniquely solved with zero guesses!",
+      "subtitle": "A sharp 7×7 Hitori challenge—shade duplicates cleanly without splitting the grid.",
       "size": 7,
       "numbers": [
         [

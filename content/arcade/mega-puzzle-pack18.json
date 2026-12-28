@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-18",
-  "packTitle": "Sprint 5/6 Mega Puzzle Pack #18 — Newer Games Mega Expansion Wave 5",
-  "packSubtitle": "Sixty-eight mathematically proven boards expanding Codewords (+12 -> 45), Letter Wheels (+12 -> 54), Word Ladders (+12 -> 63), Cryptograms (+12 -> 62), Brass Cross-Wordles (+10 -> 62), and Clockwork Jumbles (+10 -> 61)!",
+  "packTitle": "Grand Collection Volume XVIII",
+  "packSubtitle": "Fresh Codeword, Letter Wheel, Word Ladder, Cryptogram, Cross-Wordle, and Jumble boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -232,7 +232,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Cellar Desk 7×7",
       "title": "Vintage Cellar Cipher 7×7",
-      "flavorNote": "Sixteen wine-vault cipher digits set in clean 180° symmetry.",
+      "flavorNote": "Sixteen cellar cipher numbers ready to unlock crisp everyday words.",
       "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "With A, C, and E stamped, both top-row three-letter words open with C-A-_!",
@@ -639,7 +639,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Paper Desk 7×7",
       "title": "Paper Studio Cipher 7×7",
-      "flavorNote": "Seventeen crisp studio digits balanced in 180° symmetry!",
+      "flavorNote": "Seventeen crisp studio numbers ready to decode letter by letter!",
       "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "With A, D, and O stamped, both center row and lower-right row-five open D-O-_!",
@@ -854,7 +854,7 @@
       "featuredPangrams": [
         "CRAFTED"
       ],
-      "flavorNote": "F-centered workbench ring spinning forty-four S-free words!",
+      "flavorNote": "F-centered workbench ring spinning forty-four lively everyday words!",
       "validWords": [
         "AFTER",
         "CAFE",
@@ -1996,7 +1996,7 @@
       "id": "wl-pack-58-grain-grand",
       "order": 58,
       "type": "word-ladder",
-      "title": "Woodshop Waltz",
+      "title": "Woodshop Cadence",
       "startWord": "GRAIN",
       "endWord": "GRAND",
       "stepCount": 4,
@@ -2030,7 +2030,7 @@
       "id": "wl-pack-59-bread-clock",
       "order": 59,
       "type": "word-ladder",
-      "title": "Bakery Chime",
+      "title": "Bakery Bell",
       "startWord": "BREAD",
       "endWord": "CLOCK",
       "stepCount": 5,

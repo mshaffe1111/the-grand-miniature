@@ -1,8 +1,8 @@
 {
   "id": "v4-p01-mini-crossword",
   "kind": "mini-crossword",
-  "title": "Departure Board 5\u00d75",
-  "authorNote": "Ten crisp everyday words crossing SATIN and LATER\u2014tuned for a brisk platform sprint.",
+  "title": "Departure Board 5×5",
+  "authorNote": "Ten crisp everyday words tuned for a brisk departure-platform sprint.",
   "rows": 5,
   "cols": 5,
   "solutionGrid": [
@@ -19,7 +19,7 @@
       "row": 0,
       "col": 2,
       "answer": "LAY",
-      "clue": "Set down carefully\u2014or what hens do in a coop"
+      "clue": "Set down carefully—or what hens do in a coop"
     },
     {
       "number": 4,
@@ -59,7 +59,7 @@
       "row": 0,
       "col": 2,
       "answer": "LATER",
-      "clue": "Casual goodbye\u2014or behind the posted timetable"
+      "clue": "Casual goodbye—or behind the posted timetable"
     },
     {
       "number": 2,
@@ -75,7 +75,7 @@
       "row": 0,
       "col": 4,
       "answer": "YEN",
-      "clue": "Japanese coin\u2014or a sudden midnight craving"
+      "clue": "Japanese coin—or a sudden midnight craving"
     },
     {
       "number": 4,

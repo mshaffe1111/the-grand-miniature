@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-8",
-  "packTitle": "Sprint 4/5 Mega Puzzle Pack #8 — Newer Games Mega Expansion Wave 3",
-  "packSubtitle": "Fifty-six mathematically proven boards deepening Codewords (+10 -> 20), Letter Wheels (+10 -> 27), Word Ladders (+10 -> 35), Cryptograms (+10 -> 33), Brass Cross-Wordles (+8 -> 40), and Clockwork Jumbles (+8 -> 40)!",
+  "packTitle": "Grand Collection Volume VIII",
+  "packSubtitle": "Fresh Codeword, Letter Wheel, Word Ladder, Cryptogram, Cross-Wordle, and Jumble boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -574,7 +574,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Timber Cove 7×7",
       "title": "Timber Cove Cipher 7×7",
-      "flavorNote": "Fifteen woodland-and-harbor digits locked in crisp 180° balance.",
+      "flavorNote": "Fifteen woodland-and-harbor cipher numbers waiting to be decoded.",
       "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "With A, C, and E stamped, spot the top-right opener starting C-A-_ right away.",
@@ -641,7 +641,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Cliffside 7×7",
       "title": "Cliffside Press Cipher 7×7",
-      "flavorNote": "Fifteen coastal cipher numbers packed with clever symmetry!",
+      "flavorNote": "Fifteen coastal cipher numbers packed with bright everyday words!",
       "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "Stamped A, G, and S highlight a clean bottom-left palindrome and doubled G down bottom-right.",
@@ -772,7 +772,7 @@
       "featuredPangrams": [
         "FOUNDER"
       ],
-      "flavorNote": "F-centered shipyard wheel with forty-two crisp S-free words!",
+      "flavorNote": "F-centered shipyard wheel hiding forty-two lively everyday words!",
       "validWords": [
         "DEFEND",
         "DEFER",
@@ -1147,7 +1147,7 @@
       "featuredPangrams": [
         "ROMANCE"
       ],
-      "flavorNote": "C-centered evening ring spinning fifty S-free parlor words!",
+      "flavorNote": "C-centered evening ring spinning fifty lively parlor words!",
       "validWords": [
         "ACME",
         "ACRE",

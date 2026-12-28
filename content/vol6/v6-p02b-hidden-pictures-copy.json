@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 6,
+  "issueId": "issue-06-sunken-lighthouse",
+  "pageId": "v6-p02b-hidden-pictures",
+  "kind": "hidden-pictures",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "aspectRatio": "3:4",
+  "targetResolution": {
+    "width": 1536,
+    "height": 2048
+  },
+  "accentHex": "#1B6B6E",
+  "textOnAccentHex": "#F7F3E9",
+  "noSpoilerOnLoss": true,
+  "title": "The Sunken Fresnel Study",
+  "subtitle": "Ten maritime and optical curios camouflaged inside the flooded lighthouse reading room.",
+  "prompt": "Pinch-zoom across the submerged prism dome and spiral library stacks to uncover ten cleverly hidden keeper's curios.",
+  "plateArtDirectionNote": "Portrait 3:4 museum-grade watercolor and brass-engraved diorama of a flooded circular lighthouse study beneath refracted emerald shafts of ocean light, towering concentric Fresnel glass rings overhead, mahogany tide-stained bookshelves, brass diving helmets, kelp-draped reading lamps, and drifting silver minnows—every curio tucked organically into architectural silhouette lines with zero pasted stickers.",
+  "editorialContract": {
+    "audience": "Casual Smart Adults (NYT Mon-Wed x Jules Verne x New Yorker)",
+    "maxDiscoveryPunchlineChars": 65,
+    "objectCount": 10,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroVaultWords": true
+  },
+  "objects": [
+    {
+      "id": "v6hp01-plumb-bob",
+      "name": "Brass Plumb Bob",
+      "shortLabel": "Plumb Bob",
+      "clue": "Tapered brass drop weight dangling flush along the bronze Fresnel frame strut.",
+      "discoveryPunchline": "Dead true even twenty fathoms down—gravity never takes leave."
+    },
+    {
+      "id": "v6hp02-pearl-cufflink",
+      "name": "Pearl Cufflink",
+      "shortLabel": "Pearl Cufflink",
+      "clue": "Lustrous mother-of-pearl stud nestled inside a carved scallop cornice molding.",
+      "discoveryPunchline": "Formal evening wear survives even an unscheduled tide."
+    },
+    {
+      "id": "v6hp03-mini-astrolabe",
+      "name": "Miniature Astrolabe",
+      "shortLabel": "Astrolabe",
+      "clue": "Engraved brass star dial aligned with the concentric prism rings overhead.",
+      "discoveryPunchline": "Still plotting constellations straight through the ocean roof!"
+    },
+    {
+      "id": "v6hp04-bosun-whistle",
+      "name": "Bosun's Whistle",
+      "shortLabel": "Bosun's Whistle",
+      "clue": "Tarnished silver pipe curving organically along a mahogany scroll-shelf bracket.",
+      "discoveryPunchline": "Piped the library crew to quiet hours—silently, underwater."
+    },
+    {
+      "id": "v6hp05-ink-stopper",
+      "name": "Glass Ink Stopper",
+      "shortLabel": "Ink Stopper",
+      "clue": "Faceted sea-green crystal plug mimicking an air bubble beside the brass desk lamp.",
+      "discoveryPunchline": "Keeping archival sepia ink waterproof since low tide!"
+    },
+    {
+      "id": "v6hp06-coral-monocle",
+      "name": "Coral-Rim Monocle",
+      "shortLabel": "Coral Monocle",
+      "clue": "Delicate rimmed eyepiece ringed with pink reef polyps on a brass porthole latch.",
+      "discoveryPunchline": "One sharp eye for footnotes, even in the abyssal stacks."
+    },
+    {
+      "id": "v6hp07-sextant-vernier",
+      "name": "Sextant Vernier",
+      "shortLabel": "Sextant Vernier",
+      "clue": "Graduated silver arc tucked smoothly into the curved iron handrail of the spiral stair.",
+      "discoveryPunchline": "Measuring library shelf elevation down to the arc-minute!"
+    },
+    {
+      "id": "v6hp08-scrimshaw-thimble",
+      "name": "Scrimshaw Thimble",
+      "shortLabel": "Ivory Thimble",
+      "clue": "Etched bone cap seated like a tiny finial atop a leather spine corner.",
+      "discoveryPunchline": "Mending waterlogged sailcloth and vellum bindings alike."
+    },
+    {
+      "id": "v6hp09-diving-key",
+      "name": "Copper Diving Key",
+      "shortLabel": "Diving Key",
+      "clue": "Notched copper valve key resting horizontally along the flanged helmet collar.",
+      "discoveryPunchline": "Opens the dry folio locker—handle with brisk sea etiquette."
+    },
+    {
+      "id": "v6hp10-nautilus-bookmark",
+      "name": "Nautilus Bookmark",
+      "shortLabel": "Nautilus Mark",
+      "clue": "Spiral gilt ribbon clip peeking quietly out of a tilted maritime atlas spine.",
+      "discoveryPunchline": "Held the keeper's exact chapter right through high water!"
+    }
+  ],
+  "toasts": {
+    "halfway": "Five sunken curios recovered—five more gleam inside the Fresnel shadows.",
+    "almostDone": "Nine logged in the brass ledger—just one last optic treasure hides!",
+    "complete": "All ten Fresnel Study curios cataloged—dry ink and sharp eyes prevail!",
+    "missTapNudge": "Just drifting kelp and glass refraction there—pinch-zoom closer!"
+  }
+}

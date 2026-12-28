@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "volume": 6,
+  "issueTitle": "The Sunken Lighthouse Library",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroStockSubjects": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "zeroCookieCutterTemplateRecycling": true,
+    "totalQueuedSoloPlates": 22,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)",
+    "spineSpec": "96x128 (<3KB) + 192x256 (@2x)"
+  },
+  "cover": {
+    "output": "public/assets/art/vol6-cover.webp",
+    "aspect": "3:4",
+    "prompt": "Ultra-HD 19th-century European storybook gouache and crisp ink-and-watercolor miniature diorama cover illustration for Issue 6 (The Sunken Lighthouse Library). Centered on an antique salt-weathered oak desk sits an extraordinary open crystal-and-verdigris sunken lighthouse Fresnel cupola half-submerged in glowing turquoise seawater inside a heavy brass-ribbed bathysphere cradle, revealing bustling two-inch maritime scholars reading leather scrolls on spiral coral-and-walnut balconies, tiny brass diving-bell reading lamps glowing warmly, and iridescent angelfish gliding past vaulted portholes. Keep the ENTIRE TOP 28% clean luminous sunlit cream-parchment wallpaper with gentle golden sea-caustic rays for crisp dark serif masthead contrast (>= 14:1 WCAG). Distinct silhouette from pocket-watch, ship-in-a-bottle, gramophone, train viaduct, and cloud-observatory covers. ZERO text, ZERO letters, ZERO numerals, ZERO logos, ZERO speech bubbles."
+  },
+  "whatsWrong": {
+    "puzzleId": "v6-p02-whats-wrong",
+    "aspect": "3:4",
+    "witTargetIds": [
+      "v6ww-snorkel-fish", "v6ww-waffle-fresnel", "v6ww-umbrella-crab",
+      "v6ww-bookshelf-cheese", "v6ww-submarine-teapot", "v6ww-octopus-glasses",
+      "v6ww-bowling-buoy", "v6ww-seahorse-bookmark", "v6ww-toaster-diver", "v6ww-bathtub-rowboat"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait architectural cutaway diorama in luminous 19th-century European copperplate ink and watercolor gouache of the four-level Sunken Lighthouse Library Lens Hall bathed in sunlit turquoise underwater caustics, vaulted brass Fresnel ribs, coral-carved walnut stacks, and spiral iron walkways. Seamlessly camouflage these EXACT 10 hilarious absurdities across interior zones (strictly inside x=0.14..0.86, never clipped by frame edges, matching the exact brass/turquoise/walnut color palette so they delight at 2x pinch-zoom): (1) top dome: golden Belgian waffle slotted into the brass Fresnel prism lamp; (2) upper-left porthole: bright angelfish swimming past wearing a miniature snorkel and mask; (3) upper-right reading tier: scholarly ruby octopus juggling four pairs of brass reading spectacles; (4) mid-left walnut stack: wedge of Swiss cheese shelved upright among bound maritime folios; (5) mid-center desk: ornate brass teapot sporting a raised submarine periscope; (6) mid-right coral ledge: hermit crab strolling calmly under an open striped parasol; (7) lower-left pier: classic three-hole bowling ball tied by hemp rope as an anchor buoy; (8) lower-center desk: tiny seahorse playing a miniature folded accordion tucked between open folio pages; (9) lower-right drying station: antique pop-up brass toaster toasting rolled sea-charts golden brown; (10) bottom canal: Victorian claw-foot porcelain bathtub being rowed past the submerged book stacks with wooden oars. ZERO text, ZERO numerals, ZERO speech bubbles."
+  },
+  "hiddenPictures": {
+    "puzzleId": "v6-p02b-hidden-pictures",
+    "aspect": "3:4",
+    "objectIds": [
+      "v6hp01-plumb-bob",
+      "v6hp02-pearl-cufflink",
+      "v6hp03-mini-astrolabe",
+      "v6hp04-bosun-whistle",
+      "v6hp05-ink-stopper",
+      "v6hp06-coral-monocle",
+      "v6hp07-sextant-vernier",
+      "v6hp08-scrimshaw-thimble",
+      "v6hp09-diving-key",
+      "v6hp10-nautilus-bookmark"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait museum-grade watercolor and brass-engraved copperplate diorama of The Sunken Fresnel Study — a flooded circular lighthouse reading room bathed in refracted emerald shafts of ocean light, towering concentric Fresnel glass rings overhead, mahogany tide-stained scroll-shelves, spiral iron staircase, brass diving helmets, kelp-draped reading lamps, and drifting silver minnows. Naturally forge and camouflage these EXACT 10 maritime and optical keeper's curios directly into the room's architectural lines (well-spaced across interior x=0.12..0.88, y=0.10..0.90, zero pasted stickers, subtle at 1-second glance, unmistakable at 2x pinch-zoom): (1) upper-left bronze Fresnel frame strut: tapered Brass Plumb Bob dangling flush along the strut; (2) upper-center carved scallop cornice molding: lustrous mother-of-pearl Pearl Cufflink nestled in the molding; (3) upper-right concentric prism rings overhead: engraved Miniature Astrolabe star dial aligned with the glass rings; (4) mid-left mahogany scroll-shelf bracket: tarnished silver Bosun's Whistle curving organically along the bracket; (5) center brass desk lamp: faceted sea-green crystal Glass Ink Stopper mimicking an air bubble beside the lamp; (6) mid-right brass porthole latch: delicate Coral-Rim Monocle ringed with pink reef polyps resting on the latch; (7) lower-left spiral iron staircase handrail: graduated silver Sextant Vernier arc tucked smoothly into the curved handrail; (8) lower-center leather folio spine corner: etched bone Scrimshaw Thimble seated like a tiny finial atop the binding; (9) lower-right flanged brass diving helmet collar: notched Copper Diving Key resting horizontally along the helmet flange; (10) bottom-right tilted maritime atlas spine: spiral gilt Nautilus Bookmark ribbon clip peeking quietly out of the pages. ZERO text, ZERO numerals, ZERO stock clipart."
+  },
+  "coloringPlate": {
+    "puzzleId": "v6-p03-coloring-nautilus-sextant",
+    "aspect": "3:4",
+    "prompt": "Museum-grade 19th-century Ernst Haeckel x antique copperplate marine naturalist broadsheet coloring engraving (NOT an arched stained-glass window!). Pure solid crisp uniform charcoal-black ink outlines (#1C1B19, 3px-5px clean watertight strokes) on spotless pure flat warm cream paper (#FAF7F0) with generous clean outer margin. Central symmetrical composition: a grand spiral chambered nautilus shell cradling an antique nautical brass sextant, framed by curving botanical sea-kelp fronds, scalloped sea-fans, starfish, and tiny compass roses. Every single chamber, frond, petal, and bezel MUST be a clean, completely closed, open white compartment (between 65 and 115 medium-to-large paintable pockets) ready for zero-ink-bleed coloring. ZERO shading, ZERO stippling, ZERO crosshatching, ZERO gray wash, ZERO color fills, ZERO text, ZERO numerals."
+  },
+  "hangmanStages": [
+    {
+      "stage": 0,
+      "prompt": "Ultra-HD 4:3 fixed-camera 19th-century storybook gouache illustration inside the vaulted glass diving-bell chamber of The Sunken Lighthouse Library. An expressive bespectacled Underwater Archivist in a brass-trimmed emerald coat steadies an ornate wicker-and-brass waterproof book-basket packed with golden folios suspended from a heavy curved brass beam locked by SIX gleaming bronze dive-bolts arranged cleanly in a row along the upper rail, hovering right over a plush giant buoyant turquoise sea-sponge & pearl cushion couch below while colorful reef fish watch excitedly through the curved glass dome. Generous 35% clean headroom above the rail, rich lighting, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 1,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera, underwater glass dome, plush sea-sponge cushion couch, and book-basket as Stage 0. Change ONLY Stage 1 of 6: far-left bronze dive-bolt #1 of 6 has popped cleanly unlatched with tiny golden bubbles rising, leaving 5 bronze bolts tight; the book-basket tilts gently as the Archivist raises an eyebrow adjusting their brass spectacles. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 2,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and underwater glass dome as Stage 0. Change ONLY Stage 2 of 6: leftmost TWO bronze dive-bolts (#1 and #2) are unlatched with trailing brass chains, 4 bolts tight; the book-basket dips lower on one side as the Archivist leans back holding the leather folio high. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 3,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and underwater glass dome as Stage 0. Change ONLY Stage 3 of 6: THREE bronze dive-bolts (#1-#3) have sprung free, 3 right bolts holding; the brass cable hums taut with rising bubbles while the Archivist plants boots firmly in comedic determination. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 4,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and underwater glass dome as Stage 0. Change ONLY Stage 4 of 6: FOUR bronze dive-bolts (#1-#4) are loose and only 2 remain fast; the book-basket tilts steeply while a curious striped angelfish peers directly at the open folio margin right beside the wide-eyed Archivist. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 5,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and underwater glass dome as Stage 0. Change ONLY Stage 5 of 6 (peak tension): FIVE bronze dive-bolts are unlatched and ONLY the final 6th bronze dive-bolt on the far right holds, glowing warm amber-gold with straining tension sparks! The Archivist hugs the floating leather folio tight with legs dangling comically above the giant sea-sponge cushion. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 6,
+      "anchor": "vol6-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and underwater glass dome as Stage 0. Change ONLY Stage 6 of 6 (harmless dry slapstick): ALL SIX bronze dive-bolts are unlatched; the buoyant brass book-basket has landed completely harmlessly and bone-dry right in the middle of the big fluffy turquoise sea-sponge & pearl cushion couch with the Archivist popping happily out amid fluttering pages and cheering angelfish! ZERO danger, ZERO text, ZERO numerals."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v6-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v6sd-porthole-bolts", "v6sd-seahorse-swim", "v6sd-lantern-flame", "v6sd-hourglass-sand",
+      "v6sd-quill-notch", "v6sd-folio-ribbon", "v6sd-rope-coils", "v6sd-shell-clasp"
+    ],
+    "plateAPrompt": "Ultra-HD 3:2 landscape 19th-century European storybook gouache close-up of The Lighthouse Keeper's Spiral Desk inside the sunlit Sunken Lighthouse Library, overlooking turquoise underwater coral through a brass porthole. Cleanly space 8 distinct hero props across the desk with clear visual breathing room: (1) upper-left brass porthole ring featuring exactly FIVE prominent bronze rivets; (2) upper-center-left framed marine engraving showing a tiny etched seahorse facing RIGHT; (3) upper-right brass desk reading lamp burning with ONE single steady golden flame; (4) mid-left brass sand hourglass still HALF-FULL of golden sand in the upper bulb; (5) mid-center crystal inkwell with a white feathered quill leaning RIGHT; (6) mid-right open antique folio marked by ONE crimson-and-gold silk bookmark ribbon; (7) lower-left coiled hemp nautical rope neatly wound in THREE loops; (8) lower-right walnut desk drawer fitted with a plain round brass pull knob. Rich warm copperplate lighting, ZERO text, ZERO numerals, ZERO coffee mugs.",
+    "plateBPrompt": "Edit ONLY these exact 8 well-spaced props from reference Plate A while keeping camera angle, underwater lighting, woodgrain, and every background pixel 100% locked: (1) upper-left brass porthole ring: add a sixth bronze rivet (SIX rivets total); (2) upper-center-left marine engraving: flip the etched seahorse to face LEFT; (3) upper-right reading lamp: split the flame cleanly into TWIN double golden flames; (4) mid-left hourglass: drain ALL the golden sand completely into the bottom bulb; (5) mid-center feathered quill: tilt the quill cleanly to lean LEFT; (6) mid-right open folio: add a SECOND gold silk bookmark ribbon beside the first; (7) lower-left hemp rope coil: add a fourth neat loop (FOUR loops total); (8) lower-right drawer knob: replace the plain round brass knob with a carved miniature nautilus shell knob. ZERO other changes, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v6-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead storybook gouache tabletop still-life in The Sunken Lighthouse Library: blank ivory-and-mother-of-pearl mosaic tiles arranged on tide-polished walnut beside a tiny brass compass, sea-glass pebbles, and glowing turquoise porthole caustics. Full-bleed framing, ZERO letters, ZERO numerals, ZERO text."
+    },
+    {
+      "thumb": "v6-p03.webp",
+      "anchor": "vol6-nautilus-clean-colored",
+      "prompt": "Ultra-HD 4:3 storybook gouache overhead tabletop still-life showing the exact completed jewel-toned copperplate chambered nautilus and brass sextant engraving from the reference image resting on a sunlit oak keeper's desk beside antique brass dividers and emerald sea-glass inkwells. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p04.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: a gleaming sliced mother-of-pearl chambered nautilus shell resting beside dark obsidian and warm cream square inlay tiles on a turquoise-lit oak workbench. Full-bleed framing, ZERO numbers, ZERO letters, ZERO text."
+    },
+    {
+      "thumb": "v6-p05.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: miniature vintage sea-emerald, brass-gold, and slate-iron letterpress blocks embossed with tiny wave, anchor, and nautilus reliefs (NO alphabet letters!) seated in a walnut printing tray beside a Fresnel prism. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p06.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: an ornate antique brass magnifying lens resting over a hand-drawn nautical treasure map of coral reefs, miniature brass compasses, and sea-shells in glowing underwater light. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p08.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: four glazed ceramic maritime specimen dishes (amber gold, deep kelp emerald, abyssal sapphire, royal amethyst) holding polished sea-shells, tiny brass ship wheels, crystal droplets, and pearl buttons on walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p09.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: a clever Victorian nautical curio cabinet tray displaying a miniature glass prism over a brass spyglass, interlocking coral rings, and a tiny silver bell under luminous caustic light. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p10.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache twilight detective tabletop still-life in The Sunken Lighthouse Library: a damp velvet-lined brass folio clasp standing open with tiny glistening pearl droplets leading beside a jeweler's magnifying glass, an ivory quill, and a bronze skeleton key on walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v6-p11.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life in The Sunken Lighthouse Library: a grand submerged Fresnel desk with an inlaid ebony-and-ivory checkered maritime chart board, brass parallel ruler, fountain pen, and glowing coral reef visible through a round brass porthole. Full-bleed framing, ZERO text, ZERO numerals."
+    }
+  ]
+}

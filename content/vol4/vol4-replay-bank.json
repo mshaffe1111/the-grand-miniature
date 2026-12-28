@@ -9,8 +9,8 @@
       "id": "v4-mini02-train-board",
       "type": "mini-crossword",
       "shortTitle": "All Aboard 5×5",
-      "title": "Express Bonus 5×5: All Aboard",
-      "authorNote": "180° symmetrical railway sprint crossing TRAIN and BOARD—ten crisp everyday words.",
+      "title": "All Aboard",
+      "authorNote": "A brisk five-by-five crossword with crisp everyday clues.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -23,18 +23,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "BAD", "row": 0, "col": 2, "length": 3, "clue": "Spoiled, like sour milk—or a terrible pun" },
-          { "number": 4, "answer": "BORE", "row": 1, "col": 1, "length": 4, "clue": "Tire out dinner guests—or drill a mountain tunnel" },
-          { "number": 5, "answer": "TRAIN", "row": 2, "col": 0, "length": 5, "clue": "Iron express gliding across snow-dusted Alpine rails" },
-          { "number": 6, "answer": "HARD", "row": 3, "col": 0, "length": 4, "clue": "Solid as granite—or a tough Saturday clue" },
-          { "number": 7, "answer": "END", "row": 4, "col": 0, "length": 3, "clue": "Last stop along the line—or a book's final page" }
+          {
+            "number": 1,
+            "answer": "BAD",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Spoiled, like sour milk—or a terrible pun"
+          },
+          {
+            "number": 4,
+            "answer": "BORE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Tire out dinner guests—or drill a mountain tunnel"
+          },
+          {
+            "number": 5,
+            "answer": "TRAIN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Iron express gliding across snow-dusted Alpine rails"
+          },
+          {
+            "number": 6,
+            "answer": "HARD",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Solid as granite—or a tough Saturday clue"
+          },
+          {
+            "number": 7,
+            "answer": "END",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Last stop along the line—or a book's final page"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "BOARD", "row": 0, "col": 2, "length": 5, "clue": "Step onto the sleeper car—or a chess surface" },
-          { "number": 2, "answer": "ARID", "row": 0, "col": 3, "length": 4, "clue": "Bone-dry as the Sahara—or a humorless lecture" },
-          { "number": 3, "answer": "DEN", "row": 0, "col": 4, "length": 3, "clue": "Bear's winter shelter—or a quiet reading room" },
-          { "number": 4, "answer": "BRAN", "row": 1, "col": 1, "length": 4, "clue": "Wholesome wheat husk baked into breakfast muffins" },
-          { "number": 5, "answer": "THE", "row": 2, "col": 0, "length": 3, "clue": "Definite article opening almost every classic title" }
+          {
+            "number": 1,
+            "answer": "BOARD",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Step onto the sleeper car—or a chess surface"
+          },
+          {
+            "number": 2,
+            "answer": "ARID",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Bone-dry as the Sahara—or a humorless lecture"
+          },
+          {
+            "number": 3,
+            "answer": "DEN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Bear's winter shelter—or a quiet reading room"
+          },
+          {
+            "number": 4,
+            "answer": "BRAN",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Wholesome wheat husk baked into breakfast muffins"
+          },
+          {
+            "number": 5,
+            "answer": "THE",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Definite article opening almost every classic title"
+          }
         ]
       }
     },
@@ -42,8 +112,8 @@
       "id": "v4-mini03-steam-creme",
       "type": "mini-crossword",
       "shortTitle": "Steam & Crème",
-      "title": "Express Bonus 5×5: Steam & Crème",
-      "authorNote": "180° symmetrical dining-car warm-up crossing STEAM and CREME—zero obscure fill.",
+      "title": "Steam & Crème",
+      "authorNote": "Short, punchy clues with plenty of satisfying crossing clicks.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -56,18 +126,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "CRY", "row": 0, "col": 2, "length": 3, "clue": "Shed tears at a finale—or a conductor's loud call" },
-          { "number": 4, "answer": "AREA", "row": 1, "col": 1, "length": 4, "clue": "Length times width—or a distinct neighborhood zone" },
-          { "number": 5, "answer": "STEAM", "row": 2, "col": 0, "length": 5, "clue": "Billowing white vapor powering a vintage locomotive" },
-          { "number": 6, "answer": "POMP", "row": 3, "col": 0, "length": 4, "clue": "Grand ceremony paired famously with circumstance" },
-          { "number": 7, "answer": "APE", "row": 4, "col": 0, "length": 3, "clue": "Tailless jungle primate—or mimic someone's walk" }
+          {
+            "number": 1,
+            "answer": "CRY",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Shed tears at a finale—or a conductor's loud call"
+          },
+          {
+            "number": 4,
+            "answer": "AREA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Length times width—or a distinct neighborhood zone"
+          },
+          {
+            "number": 5,
+            "answer": "STEAM",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Billowing white vapor powering a vintage locomotive"
+          },
+          {
+            "number": 6,
+            "answer": "POMP",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Grand ceremony paired famously with circumstance"
+          },
+          {
+            "number": 7,
+            "answer": "APE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Tailless jungle primate—or mimic someone's walk"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "CREME", "row": 0, "col": 2, "length": 5, "clue": "Silky French custard base in ___ brûlée" },
-          { "number": 2, "answer": "REAP", "row": 0, "col": 3, "length": 4, "clue": "Harvest autumn wheat—or gather earned rewards" },
-          { "number": 3, "answer": "YAM", "row": 0, "col": 4, "length": 3, "clue": "Sweet starchy root roasted for autumn suppers" },
-          { "number": 4, "answer": "ATOP", "row": 1, "col": 1, "length": 4, "clue": "Perched squarely on the summit or luggage rack" },
-          { "number": 5, "answer": "SPA", "row": 2, "col": 0, "length": 3, "clue": "Alpine mineral-spring resort for weary travelers" }
+          {
+            "number": 1,
+            "answer": "CREME",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Silky French custard base in ___ brûlée"
+          },
+          {
+            "number": 2,
+            "answer": "REAP",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Harvest autumn wheat—or gather earned rewards"
+          },
+          {
+            "number": 3,
+            "answer": "YAM",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Sweet starchy root roasted for autumn suppers"
+          },
+          {
+            "number": 4,
+            "answer": "ATOP",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Perched squarely on the summit or luggage rack"
+          },
+          {
+            "number": 5,
+            "answer": "SPA",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Alpine mineral-spring resort for weary travelers"
+          }
         ]
       }
     },
@@ -75,8 +215,8 @@
       "id": "v4-mini04-diner-banal",
       "type": "mini-crossword",
       "shortTitle": "Midnight Diner",
-      "title": "Express Bonus 5×5: Midnight Diner",
-      "authorNote": "Mirror 180° symmetrical dining-car grid crossing DINER and BANAL.",
+      "title": "Midnight Diner",
+      "authorNote": "A swift, witty five-by-five warm-up for sharp mornings.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -89,18 +229,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "BIB", "row": 0, "col": 0, "length": 3, "clue": "Lobster-supper apron protecting a crisp tuxedo shirt" },
-          { "number": 4, "answer": "ERAS", "row": 1, "col": 0, "length": 4, "clue": "Distinct historic chapters like Jazz or Art Deco" },
-          { "number": 6, "answer": "DINER", "row": 2, "col": 0, "length": 5, "clue": "Late-night railway meal car—or a patron seated inside" },
-          { "number": 8, "answer": "SAME", "row": 3, "col": 1, "length": 4, "clue": "Identical—as in '___ time tomorrow, track four'" },
-          { "number": 9, "answer": "LID", "row": 4, "col": 2, "length": 3, "clue": "Hinged brass cover—or what to keep on a secret" }
+          {
+            "number": 1,
+            "answer": "BIB",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Lobster-supper apron protecting a crisp tuxedo shirt"
+          },
+          {
+            "number": 4,
+            "answer": "ERAS",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Distinct historic chapters like Jazz or Art Deco"
+          },
+          {
+            "number": 6,
+            "answer": "DINER",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Late-night railway meal car—or a patron seated inside"
+          },
+          {
+            "number": 8,
+            "answer": "SAME",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Identical—as in '___ time tomorrow, track four'"
+          },
+          {
+            "number": 9,
+            "answer": "LID",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Hinged brass cover—or what to keep on a secret"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "BED", "row": 0, "col": 0, "length": 3, "clue": "Pullman sleeper berth tucked behind velvet curtains" },
-          { "number": 2, "answer": "IRIS", "row": 0, "col": 1, "length": 4, "clue": "Spring garden bloom—or the colored ring in an eye" },
-          { "number": 3, "answer": "BANAL", "row": 0, "col": 2, "length": 5, "clue": "Predictably dull and utterly lacking fresh wit" },
-          { "number": 5, "answer": "SEMI", "row": 1, "col": 3, "length": 4, "clue": "Highway eighteen-wheeler—or a prefix meaning half" },
-          { "number": 7, "answer": "RED", "row": 2, "col": 4, "length": 3, "clue": "Ruby brake-lamp signal—or full-bodied Bordeaux" }
+          {
+            "number": 1,
+            "answer": "BED",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Pullman sleeper berth tucked behind velvet curtains"
+          },
+          {
+            "number": 2,
+            "answer": "IRIS",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Spring garden bloom—or the colored ring in an eye"
+          },
+          {
+            "number": 3,
+            "answer": "BANAL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Predictably dull and utterly lacking fresh wit"
+          },
+          {
+            "number": 5,
+            "answer": "SEMI",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Highway eighteen-wheeler—or a prefix meaning half"
+          },
+          {
+            "number": 7,
+            "answer": "RED",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Ruby brake-lamp signal—or full-bodied Bordeaux"
+          }
         ]
       }
     },
@@ -108,8 +318,8 @@
       "id": "v4-mini05-track-apart",
       "type": "mini-crossword",
       "shortTitle": "Alpine Track",
-      "title": "Express Bonus 5×5: Alpine Track",
-      "authorNote": "180° symmetrical railway sprint crossing TRACK and APART—ten bright everyday words.",
+      "title": "Alpine Track",
+      "authorNote": "A swift, witty five-by-five warm-up for sharp mornings.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -122,18 +332,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "ALE", "row": 0, "col": 2, "length": 3, "clue": "Amber pub draft—or ginger-flavored soda" },
-          { "number": 4, "answer": "OPAL", "row": 1, "col": 1, "length": 4, "clue": "October's shimmering iridescent rainbow gemstone" },
-          { "number": 5, "answer": "TRACK", "row": 2, "col": 0, "length": 5, "clue": "Twin steel rails—or one song on a vinyl record" },
-          { "number": 6, "answer": "ACRE", "row": 3, "col": 0, "length": 4, "clue": "Farmland measure totaling 43,560 square feet" },
-          { "number": 7, "answer": "BAT", "row": 4, "col": 0, "length": 3, "clue": "Nocturnal cave flier—or a slugger's ash club" }
+          {
+            "number": 1,
+            "answer": "ALE",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Amber pub draft—or ginger-flavored soda"
+          },
+          {
+            "number": 4,
+            "answer": "OPAL",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "October's shimmering iridescent rainbow gemstone"
+          },
+          {
+            "number": 5,
+            "answer": "TRACK",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Twin steel rails—or one song on a vinyl record"
+          },
+          {
+            "number": 6,
+            "answer": "ACRE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Farmland measure totaling 43,560 square feet"
+          },
+          {
+            "number": 7,
+            "answer": "BAT",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Nocturnal cave flier—or a slugger's ash club"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "APART", "row": 0, "col": 2, "length": 5, "clue": "Separated cleanly—or 'poles ___' in taste" },
-          { "number": 2, "answer": "LACE", "row": 0, "col": 3, "length": 4, "clue": "Delicate openwork trim—or tighten skating boots" },
-          { "number": 3, "answer": "ELK", "row": 0, "col": 4, "length": 3, "clue": "Majestic antlered deer bugling in mountain valleys" },
-          { "number": 4, "answer": "ORCA", "row": 1, "col": 1, "length": 4, "clue": "Sleek black-and-white ocean pod hunter" },
-          { "number": 5, "answer": "TAB", "row": 2, "col": 0, "length": 3, "clue": "Dining-car bar bill—or a keyboard indent key" }
+          {
+            "number": 1,
+            "answer": "APART",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Separated cleanly—or 'poles ___' in taste"
+          },
+          {
+            "number": 2,
+            "answer": "LACE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Delicate openwork trim—or tighten skating boots"
+          },
+          {
+            "number": 3,
+            "answer": "ELK",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Majestic antlered deer bugling in mountain valleys"
+          },
+          {
+            "number": 4,
+            "answer": "ORCA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Sleek black-and-white ocean pod hunter"
+          },
+          {
+            "number": 5,
+            "answer": "TAB",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Dining-car bar bill—or a keyboard indent key"
+          }
         ]
       }
     }
@@ -174,14 +454,32 @@
         }
       ],
       "items": [
-        { "id": "glove", "name": "Velvet Glove" },
-        { "id": "watch", "name": "Conductor's Chronometer" },
-        { "id": "teapot", "name": "Silver Teapot" }
+        {
+          "id": "glove",
+          "name": "Velvet Glove"
+        },
+        {
+          "id": "watch",
+          "name": "Conductor's Chronometer"
+        },
+        {
+          "id": "teapot",
+          "name": "Silver Teapot"
+        }
       ],
       "locations": [
-        { "id": "baggage", "name": "Baggage Van" },
-        { "id": "deck", "name": "Observation Deck" },
-        { "id": "lounge", "name": "Parlor Lounge" }
+        {
+          "id": "baggage",
+          "name": "Baggage Van"
+        },
+        {
+          "id": "deck",
+          "name": "Observation Deck"
+        },
+        {
+          "id": "lounge",
+          "name": "Parlor Lounge"
+        }
       ],
       "clues": [
         {
@@ -203,9 +501,18 @@
         "item": "glove",
         "location": "baggage",
         "assignments": {
-          "arthur": { "item": "teapot", "location": "lounge" },
-          "nadia": { "item": "glove", "location": "baggage" },
-          "toby": { "item": "watch", "location": "deck" }
+          "arthur": {
+            "item": "teapot",
+            "location": "lounge"
+          },
+          "nadia": {
+            "item": "glove",
+            "location": "baggage"
+          },
+          "toby": {
+            "item": "watch",
+            "location": "deck"
+          }
         }
       },
       "revealNote": "Star confetti in the glove! Nadia used the punch to stencil opera tickets.",
@@ -213,8 +520,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 6, 6],
-        "atomicSubclauseDropCounts": [2, 2, 2, 3, 2, 3]
+        "minimalClueDropCounts": [
+          4,
+          6,
+          6
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ]
       }
     },
     {
@@ -252,14 +570,32 @@
         }
       ],
       "items": [
-        { "id": "whisk", "name": "Copper Whisk" },
-        { "id": "compass", "name": "Brass Compass" },
-        { "id": "menu", "name": "Silk Menu" }
+        {
+          "id": "whisk",
+          "name": "Copper Whisk"
+        },
+        {
+          "id": "compass",
+          "name": "Brass Compass"
+        },
+        {
+          "id": "menu",
+          "name": "Silk Menu"
+        }
       ],
       "locations": [
-        { "id": "galley", "name": "Galley Kitchen" },
-        { "id": "caboose", "name": "Caboose Balcony" },
-        { "id": "salon", "name": "Reading Salon" }
+        {
+          "id": "galley",
+          "name": "Galley Kitchen"
+        },
+        {
+          "id": "caboose",
+          "name": "Caboose Balcony"
+        },
+        {
+          "id": "salon",
+          "name": "Reading Salon"
+        }
       ],
       "clues": [
         {
@@ -281,9 +617,18 @@
         "item": "whisk",
         "location": "galley",
         "assignments": {
-          "sylvie": { "item": "menu", "location": "salon" },
-          "aloysius": { "item": "compass", "location": "caboose" },
-          "hugo": { "item": "whisk", "location": "galley" }
+          "sylvie": {
+            "item": "menu",
+            "location": "salon"
+          },
+          "aloysius": {
+            "item": "compass",
+            "location": "caboose"
+          },
+          "hugo": {
+            "item": "whisk",
+            "location": "galley"
+          }
         }
       },
       "revealNote": "Caught whisk-handed! Hugo sneaked a midnight taste before the oven beeped.",
@@ -291,8 +636,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 8, 2],
-        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+        "minimalClueDropCounts": [
+          4,
+          8,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -337,16 +691,40 @@
         }
       ],
       "items": [
-        { "id": "key", "name": "Master Key" },
-        { "id": "brooch", "name": "Ruby Brooch" },
-        { "id": "bow", "name": "Cello Bow" },
-        { "id": "lantern", "name": "Tin Lantern" }
+        {
+          "id": "key",
+          "name": "Master Key"
+        },
+        {
+          "id": "brooch",
+          "name": "Ruby Brooch"
+        },
+        {
+          "id": "bow",
+          "name": "Cello Bow"
+        },
+        {
+          "id": "lantern",
+          "name": "Tin Lantern"
+        }
       ],
       "locations": [
-        { "id": "comp4", "name": "Compartment Four" },
-        { "id": "pantry", "name": "Dining Pantry" },
-        { "id": "vault", "name": "Luggage Vault" },
-        { "id": "dome", "name": "Starlight Dome" }
+        {
+          "id": "comp4",
+          "name": "Compartment Four"
+        },
+        {
+          "id": "pantry",
+          "name": "Dining Pantry"
+        },
+        {
+          "id": "vault",
+          "name": "Luggage Vault"
+        },
+        {
+          "id": "dome",
+          "name": "Starlight Dome"
+        }
       ],
       "clues": [
         {
@@ -376,10 +754,22 @@
         "item": "key",
         "location": "comp4",
         "assignments": {
-          "felix": { "item": "lantern", "location": "pantry" },
-          "ingrid": { "item": "brooch", "location": "dome" },
-          "clara": { "item": "key", "location": "comp4" },
-          "marco": { "item": "bow", "location": "vault" }
+          "felix": {
+            "item": "lantern",
+            "location": "pantry"
+          },
+          "ingrid": {
+            "item": "brooch",
+            "location": "dome"
+          },
+          "clara": {
+            "item": "key",
+            "location": "comp4"
+          },
+          "marco": {
+            "item": "bow",
+            "location": "vault"
+          }
         }
       },
       "revealNote": "Plot twist! Clara tested a locked-door stunt for her next bestseller.",
@@ -387,8 +777,22 @@
         "solutionCount": 1,
         "stateSpace": 576,
         "redundantClues": 0,
-        "minimalClueDropCounts": [8, 18, 4, 2, 2],
-        "atomicSubclauseDropCounts": [8, 4, 4, 3, 2, 2, 2]
+        "minimalClueDropCounts": [
+          8,
+          18,
+          4,
+          2,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          8,
+          4,
+          4,
+          3,
+          2,
+          2,
+          2
+        ]
       }
     }
   ],
@@ -398,16 +802,28 @@
       "type": "connections",
       "shortTitle": "Alpine Station",
       "title": "Alpine Station Sort",
-      "subtitle": "Group sixteen travel tiles into four crisp sets—mind the decoy boarding pass.",
+      "subtitle": "Uncover four secret categories hiding behind playful wordplay decoys.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Departure board stays sealed—reshuffle your hunch and try again!",
       "shuffledTiles": [
-        "PASS", "MEAL", "PILLOW", "BISQUE",
-        "GUMBO", "GOLDEN", "ROBE", "SUMMIT",
-        "BLANKET", "CRAG", "SEASON", "BROTH",
-        "CHOWDER", "SLIPPER", "GORGE", "LOTTERY"
+        "PASS",
+        "MEAL",
+        "PILLOW",
+        "BISQUE",
+        "GUMBO",
+        "GOLDEN",
+        "ROBE",
+        "SUMMIT",
+        "BLANKET",
+        "CRAG",
+        "SEASON",
+        "BROTH",
+        "CHOWDER",
+        "SLIPPER",
+        "GORGE",
+        "LOTTERY"
       ],
       "categories": [
         {
@@ -415,7 +831,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Hotel & Sleeper Amenities",
-          "words": ["BLANKET", "PILLOW", "ROBE", "SLIPPER"],
+          "words": [
+            "BLANKET",
+            "PILLOW",
+            "ROBE",
+            "SLIPPER"
+          ],
           "celebrationLine": "First-class comfort! Every sleeper-berth extra neatly folded."
         },
         {
@@ -423,7 +844,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Types of Soup",
-          "words": ["BISQUE", "BROTH", "CHOWDER", "GUMBO"],
+          "words": [
+            "BISQUE",
+            "BROTH",
+            "CHOWDER",
+            "GUMBO"
+          ],
           "celebrationLine": "Steaming bowls served! All four dining-car soups ladled clean."
         },
         {
@@ -431,7 +857,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Mountain Terrain Features",
-          "words": ["CRAG", "GORGE", "PASS", "SUMMIT"],
+          "words": [
+            "CRAG",
+            "GORGE",
+            "PASS",
+            "SUMMIT"
+          ],
           "celebrationLine": "Alpine map charted! Every peak, gorge, and pass accounted for."
         },
         {
@@ -439,7 +870,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ TICKET",
-          "words": ["GOLDEN", "LOTTERY", "MEAL", "SEASON"],
+          "words": [
+            "GOLDEN",
+            "LOTTERY",
+            "MEAL",
+            "SEASON"
+          ],
           "celebrationLine": "Punched clean! GOLDEN, LOTTERY, MEAL, and SEASON TICKET nailed."
         }
       ],
@@ -453,16 +889,28 @@
       "type": "connections",
       "shortTitle": "Conductor Sort",
       "title": "Conductor's Pocket Sort",
-      "subtitle": "Sort alpine coats, cheeses, precious stones, and four unmistakable train phrases.",
+      "subtitle": "Sort sixteen everyday words into four secret sets with crisp misdirection.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Pockets stay zipped—rethink that Swiss decoy and take another shot!",
       "shuffledTiles": [
-        "SWISS", "GRAVY", "PARKA", "OPAL",
-        "GARNET", "BULLET", "BRIE", "CLOAK",
-        "ANORAK", "WAGON", "TOPAZ", "GOUDA",
-        "CHEDDAR", "FREIGHT", "PONCHO", "JADE"
+        "SWISS",
+        "GRAVY",
+        "PARKA",
+        "OPAL",
+        "GARNET",
+        "BULLET",
+        "BRIE",
+        "CLOAK",
+        "ANORAK",
+        "WAGON",
+        "TOPAZ",
+        "GOUDA",
+        "CHEDDAR",
+        "FREIGHT",
+        "PONCHO",
+        "JADE"
       ],
       "categories": [
         {
@@ -470,7 +918,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Winter Outerwear",
-          "words": ["ANORAK", "CLOAK", "PARKA", "PONCHO"],
+          "words": [
+            "ANORAK",
+            "CLOAK",
+            "PARKA",
+            "PONCHO"
+          ],
           "celebrationLine": "Bundled for the Alps! Four crisp cold-weather wraps sorted."
         },
         {
@@ -478,7 +931,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Types of Cheese",
-          "words": ["BRIE", "CHEDDAR", "GOUDA", "SWISS"],
+          "words": [
+            "BRIE",
+            "CHEDDAR",
+            "GOUDA",
+            "SWISS"
+          ],
           "celebrationLine": "Cheese board plated! Every dining-car wedge cleanly paired."
         },
         {
@@ -486,7 +944,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Precious & Semi-Precious Gems",
-          "words": ["GARNET", "JADE", "OPAL", "TOPAZ"],
+          "words": [
+            "GARNET",
+            "JADE",
+            "OPAL",
+            "TOPAZ"
+          ],
           "celebrationLine": "Jeweler's velvet tray sparkling—four gleaming stones matched."
         },
         {
@@ -494,7 +957,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ TRAIN",
-          "words": ["BULLET", "FREIGHT", "GRAVY", "WAGON"],
+          "words": [
+            "BULLET",
+            "FREIGHT",
+            "GRAVY",
+            "WAGON"
+          ],
           "celebrationLine": "Full steam ahead! All four ___ TRAIN idioms coupled tight."
         }
       ],
@@ -508,16 +976,28 @@
       "type": "connections",
       "shortTitle": "Parlor Library",
       "title": "Parlor Car Library Sort",
-      "subtitle": "Unscramble prized hounds, pantry spices, book anatomy, and four sly line idioms.",
+      "subtitle": "Uncover four secret categories hiding behind playful wordplay decoys.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Bookplate stays closed—watch that STORY decoy and try again!",
       "shuffledTiles": [
-        "STORY", "SPINE", "BASIL", "BEAGLE",
-        "POODLE", "PUNCH", "INDEX", "NUTMEG",
-        "THYME", "BOTTOM", "COVER", "BOXER",
-        "COLLIE", "PREFACE", "FINISH", "CUMIN"
+        "STORY",
+        "SPINE",
+        "BASIL",
+        "BEAGLE",
+        "POODLE",
+        "PUNCH",
+        "INDEX",
+        "NUTMEG",
+        "THYME",
+        "BOTTOM",
+        "COVER",
+        "BOXER",
+        "COLLIE",
+        "PREFACE",
+        "FINISH",
+        "CUMIN"
       ],
       "categories": [
         {
@@ -525,7 +1005,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Dog Breeds",
-          "words": ["BEAGLE", "BOXER", "COLLIE", "POODLE"],
+          "words": [
+            "BEAGLE",
+            "BOXER",
+            "COLLIE",
+            "POODLE"
+          ],
           "celebrationLine": "Good dogs! Four pedigreed parlor companions cleanly collared."
         },
         {
@@ -533,7 +1018,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Kitchen Herbs & Spices",
-          "words": ["BASIL", "CUMIN", "NUTMEG", "THYME"],
+          "words": [
+            "BASIL",
+            "CUMIN",
+            "NUTMEG",
+            "THYME"
+          ],
           "celebrationLine": "Galley spice rack spotless—four aromatic staples alphabetized."
         },
         {
@@ -541,7 +1031,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Parts of a Book",
-          "words": ["COVER", "INDEX", "PREFACE", "SPINE"],
+          "words": [
+            "COVER",
+            "INDEX",
+            "PREFACE",
+            "SPINE"
+          ],
           "celebrationLine": "Bound to perfection! Every collector's folio piece in place."
         },
         {
@@ -549,7 +1044,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ LINE",
-          "words": ["BOTTOM", "FINISH", "PUNCH", "STORY"],
+          "words": [
+            "BOTTOM",
+            "FINISH",
+            "PUNCH",
+            "STORY"
+          ],
           "celebrationLine": "Straight down the rail! BOTTOM, FINISH, PUNCH, and STORY LINE."
         }
       ],
@@ -563,16 +1063,28 @@
       "type": "connections",
       "shortTitle": "Night Express",
       "title": "Midnight Express Salon Sort",
-      "subtitle": "Four sleek adult sets—fabrics, classic table games, solid geometry, and clockwork time.",
+      "subtitle": "Divide sixteen words into four clever themes—look past the first hunch.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Salon doors stay shut—check your groupings and deal again!",
       "shuffledTiles": [
-        "TEA", "VELVET", "CHESS", "PRISM",
-        "CUBE", "DOUBLE", "LINEN", "CLUE",
-        "SPARE", "CONE", "RISK", "FLANNEL",
-        "SORRY", "PRIME", "DENIM", "SPHERE"
+        "TEA",
+        "VELVET",
+        "CHESS",
+        "PRISM",
+        "CUBE",
+        "DOUBLE",
+        "LINEN",
+        "CLUE",
+        "SPARE",
+        "CONE",
+        "RISK",
+        "FLANNEL",
+        "SORRY",
+        "PRIME",
+        "DENIM",
+        "SPHERE"
       ],
       "categories": [
         {
@@ -580,7 +1092,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Types of Woven Fabric",
-          "words": ["DENIM", "FLANNEL", "LINEN", "VELVET"],
+          "words": [
+            "DENIM",
+            "FLANNEL",
+            "LINEN",
+            "VELVET"
+          ],
           "celebrationLine": "Tailor-made! Four distinct textiles pressed crisp as a dining cloth."
         },
         {
@@ -588,7 +1105,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Classic Board Games",
-          "words": ["CHESS", "CLUE", "RISK", "SORRY"],
+          "words": [
+            "CHESS",
+            "CLUE",
+            "RISK",
+            "SORRY"
+          ],
           "celebrationLine": "Game night ready! Four timeless tabletop classics stacked neat."
         },
         {
@@ -596,7 +1118,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "3D Geometric Solids",
-          "words": ["CONE", "CUBE", "PRISM", "SPHERE"],
+          "words": [
+            "CONE",
+            "CUBE",
+            "PRISM",
+            "SPHERE"
+          ],
           "celebrationLine": "Draftsman's compass approved—all four solid forms measured clean."
         },
         {
@@ -604,7 +1131,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ TIME",
-          "words": ["DOUBLE", "PRIME", "SPARE", "TEA"],
+          "words": [
+            "DOUBLE",
+            "PRIME",
+            "SPARE",
+            "TEA"
+          ],
           "celebrationLine": "Right on schedule! DOUBLE, PRIME, SPARE, and TEA TIME unlocked."
         }
       ],
@@ -629,7 +1161,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["HEAD OVER HEELS"],
+      "acceptedAnswers": [
+        "HEAD OVER HEELS"
+      ],
       "hint": "Utterly smitten—or tumbling wildly off balance.",
       "lateralNudge": "Read the top word first, then name where it sits relative to the bottom word!",
       "revealNote": "Literally HEAD directly OVER HEELS—classic romantic tumble!"
@@ -648,7 +1182,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["I UNDERSTAND"],
+      "acceptedAnswers": [
+        "I UNDERSTAND"
+      ],
       "hint": "Two calm words confirming the clue just clicked.",
       "lateralNudge": "Start with the bottom letter, then describe its position below the top word!",
       "revealNote": "I sitting directly UNDER STAND—loud and clear!"
@@ -667,7 +1203,11 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["CROSSROADS", "AT A CROSSROADS", "CROSS ROADS"],
+      "acceptedAnswers": [
+        "CROSSROADS",
+        "AT A CROSSROADS",
+        "CROSS ROADS"
+      ],
       "hint": "Crux of a major life decision—or a country junction.",
       "lateralNudge": "Notice the exact geometric shape those twin matching words form!",
       "revealNote": "Two intersecting ROADS forming a crisp CROSS—choose your path!"
@@ -686,7 +1226,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["LONG OVERDUE", "LONG OVER DUE"],
+      "acceptedAnswers": [
+        "LONG OVERDUE",
+        "LONG OVER DUE"
+      ],
       "hint": "What a late library book—or a well-earned vacation—eventually becomes.",
       "lateralNudge": "Say the top stretched word, then notice what sits directly underneath it!",
       "revealNote": "LONG perched OVER DUE—better late than never!"
@@ -703,7 +1246,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["ROUND OF APPLAUSE", "A ROUND OF APPLAUSE"],
+      "acceptedAnswers": [
+        "ROUND OF APPLAUSE",
+        "A ROUND OF APPLAUSE"
+      ],
       "hint": "What an appreciative audience offers right after a grand encore.",
       "lateralNudge": "Name the circular shape first, then read the word curving around it!",
       "revealNote": "Literally a ROUND ring of APPLAUSE—take a bow!"
@@ -723,7 +1269,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["FORGIVE AND FORGET"],
+      "acceptedAnswers": [
+        "FORGIVE AND FORGET"
+      ],
       "hint": "Gracious motto for letting bygones finally be bygones.",
       "lateralNudge": "Count exactly how many times each short verb repeats on its row!",
       "revealNote": "Four GIVEs and four GETs—clean slate, zero grudges!"
@@ -735,7 +1283,10 @@
       "order": 1,
       "category": "Express Mishap",
       "phrase": "OFF THE RAILS",
-      "mobileWrapLines": ["OFF THE", "RAILS"],
+      "mobileWrapLines": [
+        "OFF THE",
+        "RAILS"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Spin wildly out of control—just like an unscheduled dining-car prank.",
@@ -746,7 +1297,10 @@
       "order": 2,
       "category": "Locomotive Grit",
       "phrase": "FULL STEAM AHEAD",
-      "mobileWrapLines": ["FULL STEAM", "AHEAD"],
+      "mobileWrapLines": [
+        "FULL STEAM",
+        "AHEAD"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Charge forward at maximum energy with zero hesitation.",
@@ -757,7 +1311,10 @@
       "order": 3,
       "category": "Travel Timing",
       "phrase": "MISS THE BOAT",
-      "mobileWrapLines": ["MISS THE", "BOAT"],
+      "mobileWrapLines": [
+        "MISS THE",
+        "BOAT"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Arrive one beat too late and watch a golden chance sail away.",
@@ -768,7 +1325,10 @@
       "order": 4,
       "category": "Smooth Sailing",
       "phrase": "RIGHT ON TRACK",
-      "mobileWrapLines": ["RIGHT ON", "TRACK"],
+      "mobileWrapLines": [
+        "RIGHT ON",
+        "TRACK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Progressing smoothly and arriving squarely on schedule.",
@@ -779,7 +1339,10 @@
       "order": 5,
       "category": "Parlor Charm",
       "phrase": "BREAK THE ICE",
-      "mobileWrapLines": ["BREAK THE", "ICE"],
+      "mobileWrapLines": [
+        "BREAK THE",
+        "ICE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Spark friendly conversation among stiff, polite dining-car strangers.",
@@ -790,7 +1353,10 @@
       "order": 6,
       "category": "Sneaky Shortcuts",
       "phrase": "CUT CORNERS",
-      "mobileWrapLines": ["CUT", "CORNERS"],
+      "mobileWrapLines": [
+        "CUT",
+        "CORNERS"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Skip careful craft to finish quickly—strictly banned at our press!",
@@ -801,7 +1367,10 @@
       "order": 7,
       "category": "Evening Bell",
       "phrase": "CALL IT A DAY",
-      "mobileWrapLines": ["CALL IT", "A DAY"],
+      "mobileWrapLines": [
+        "CALL IT",
+        "A DAY"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Pack up your brass tools and declare the shift honorably finished.",
@@ -812,7 +1381,10 @@
       "order": 8,
       "category": "Alpine Draft",
       "phrase": "UNDER THE WEATHER",
-      "mobileWrapLines": ["UNDER THE", "WEATHER"],
+      "mobileWrapLines": [
+        "UNDER THE",
+        "WEATHER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Feeling a bit peaky and craving warm lemon tea and a wool throw.",
@@ -823,7 +1395,10 @@
       "order": 9,
       "category": "Sleeper Berth",
       "phrase": "HIT THE SACK",
-      "mobileWrapLines": ["HIT THE", "SACK"],
+      "mobileWrapLines": [
+        "HIT THE",
+        "SACK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Draw the velvet berth curtain and turn in for a well-earned sleep.",
@@ -834,7 +1409,10 @@
       "order": 10,
       "category": "Dessert Course",
       "phrase": "PIECE OF CAKE",
-      "mobileWrapLines": ["PIECE OF", "CAKE"],
+      "mobileWrapLines": [
+        "PIECE OF",
+        "CAKE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Effortlessly simple—disappearing as quickly as a dining-car pastry.",
@@ -845,7 +1423,10 @@
       "order": 11,
       "category": "Night Owl",
       "phrase": "BURN THE MIDNIGHT OIL",
-      "mobileWrapLines": ["BURN THE", "MIDNIGHT OIL"],
+      "mobileWrapLines": [
+        "BURN THE",
+        "MIDNIGHT OIL"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Stay up well past twelve polishing clues by warm brass lamplight.",
@@ -856,7 +1437,10 @@
       "order": 12,
       "category": "Sleuth Detour",
       "phrase": "BARK UP THE WRONG TREE",
-      "mobileWrapLines": ["BARK UP THE", "WRONG TREE"],
+      "mobileWrapLines": [
+        "BARK UP THE",
+        "WRONG TREE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the trapdoor bolts and guess again!",
       "hint": "Chase a flashy decoy clue while the real suspect strolls past.",

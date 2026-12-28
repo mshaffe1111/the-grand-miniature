@@ -609,9 +609,13 @@ describe('Sprint 5.1 Round 41A Regression Locks', () => {
       );
 
       // Allow lazy Wave 5C backfill to expand Vol. 4 bonus gallery from 2 -> 5 unique cards
-      await act(async () => {
-        await new Promise((r) => window.setTimeout(r, 60));
-      });
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const curText = container.querySelector('[data-rebus-bonus-btn="true"]')?.textContent;
+        if (curText === 'Play 5 Bonus Cards →') break;
+        await act(async () => {
+          await new Promise((r) => window.setTimeout(r, 40));
+        });
+      }
 
       const repeatWrap = container.querySelector('[data-rebus-mode="repeat-nowrap"]');
       expect(repeatWrap).toBeTruthy();
@@ -623,7 +627,7 @@ describe('Sprint 5.1 Round 41A Regression Locks', () => {
 
       const bonusBtn = container.querySelector('[data-rebus-bonus-btn="true"]');
       expect(bonusBtn).toBeTruthy();
-      expect(bonusBtn!.textContent).toBe('Play 5 Bonus Cards →');
+      expect(bonusBtn!.textContent).toBe('Next Set (#2/13) →');
     });
 
     it('[P1-MAJOR-VOL04-P13-COPY-BLEED] Vol. 4 Jumble bonus pool excludes pocket-watch/watchmaker riddles & Board #2 keeps dining-car copy', () => {

@@ -13,11 +13,22 @@ import {
   getMurdleWrongAccusationWit,
 } from '../shared/livingWorldWit';
 import { getMurdleReplayPool } from '../shared/vol1ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5cModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyMurdles,
   isCampaignPuzzleId,
-  loadWave5cModule,
+  loadLazyMurdles,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -43,6 +54,20 @@ import {
   type MurdleState,
 } from './engine';
 
+function getCleanMurdleCaseName(rawTitle: string | undefined): string {
+  return sanitizeBoardTitle(rawTitle ?? '')
+    .replace(/^case\s*#?\s*\d+\s*[:—–-]\s*/i, '')
+    .replace(/\s*\(\s*\d+\s*[x×]\s*\d+[^)]*\)\s*$/i, '')
+    .replace(/\s*\(\s*(?:easy|breezy|medium|sharp|spicy|master)\s*\)\s*$/i, '')
+    .trim();
+}
+
+function formatSequentialMurdleTitle(rawTitle: string | undefined, slotIndex: number): string {
+  const num = String(slotIndex + 1).padStart(2, '0');
+  const cleaned = getCleanMurdleCaseName(rawTitle);
+  return cleaned.length > 0 ? `Case #${num}: ${cleaned}` : `Case #${num}`;
+}
+
 export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   puzzle,
   savedState,
@@ -59,9 +84,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   const baseReplayPool = useMemo(() => getMurdleReplayPool(puzzle), [puzzle]);
   const { extras: wave5Murdles, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5cModule()?.getWave5Murdles() ?? null,
-    () => loadWave5cModule().then((m) => m.getWave5Murdles()),
-    `murdle-w5c:${puzzle.id}`,
+    () => getCachedLazyMurdles(),
+    () => loadLazyMurdles(),
+    `murdle-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Murdles.length === 0) return baseReplayPool;
@@ -69,28 +94,44 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     return [...baseReplayPool, ...wave5Murdles.filter((c) => !seen.has(c.id))];
   }, [baseReplayPool, wave5Murdles]);
   const [state, setState] = useState<MurdleState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateMurdleState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MurdleState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateMurdleState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const deepMurdleHydratedRef = useRef(false);
+  const deepMurdleHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepMurdleHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepMurdleHydratedForRef.current === puzzle.id) return;
+    deepMurdleHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MurdleState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepMurdleHydratedRef.current = true;
       const targetCase = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateMurdleState(targetCase, savedState);
+      const guarded = guardSavedStateForBoard(savedState, targetCase.id);
+      const next = hydrateMurdleState(
+        targetCase,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = targetCase;
+      solvedFiredRef.current = next.solved;
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [liveBlocks, setLiveBlocks] = useState<MurdleBlocks | null>(null);
   const [activeTab, setActiveTab] = useState<'clues' | 'accuse'>('clues');
+  const [kbCell, setKbCell] = useState<{ block: MurdleBlockKey; row: number; col: number } | null>(null);
+  const kbCellRef = useRef<{ block: MurdleBlockKey; row: number; col: number } | null>(kbCell);
+  kbCellRef.current = kbCell;
   const [feedbackBanner, setFeedbackBanner] = useState<string>('');
   const [stageHeight, setStageHeight] = useState<number>(330);
   const [hoverCell, setHoverCell] = useState<{
@@ -126,8 +167,9 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
   const liveBlocksRef = useRef<MurdleBlocks | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(state.solved);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<MurdleState | null | undefined>(savedState);
 
   const dragRef = useRef<{
     active: boolean;
@@ -140,10 +182,20 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     startSnapshot: MurdleBlocks;
   } | null>(null);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MurdleState & { boardId?: string }) | null,
+    );
     const targetCase = replayPool[idx] ?? puzzle;
-    const next = hydrateMurdleState(targetCase, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetCase.id);
+    const next = hydrateMurdleState(
+      targetCase,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetCase;
@@ -151,10 +203,38 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     liveBlocksRef.current = null;
     setActiveTab('clues');
     setFeedbackBanner('');
-    solvedFiredRef.current = next.solved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = next.solved;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.solved ||
+      (stateRef.current.replayIndex ?? 0) > 0 ||
+      stateRef.current.undoStack.length > 0 ||
+      Object.values(stateRef.current.blocks).some((mat) => mat.some((r) => r.some((v) => v !== 0)));
+    if (prevSaved != null && savedState == null && (hasProgress || solvedFiredRef.current)) {
+      solvedFiredRef.current = false;
+      setLiveBlocks(null);
+      liveBlocksRef.current = null;
+      setKbCell(null);
+      setHoverCell(null);
+      setFeedbackBanner('');
+      setActiveTab('clues');
+      startedAtRef.current = Date.now();
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialMurdleState(curBoard, curIdx);
+      stateRef.current = fresh;
+      activePuzzleRef.current = curBoard;
+      setState(fresh);
+    }
+  }, [puzzle, replayPool, savedState]);
 
   const isSolvedNow = state.solved;
 
@@ -162,10 +242,18 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeMurdleProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (MurdleState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const displayBlocks = liveBlocks ?? state.blocks;
 
@@ -175,24 +263,68 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
       stateRef.current = next;
       activePuzzleRef.current = targetCase;
       setState(next);
-      onStateChange(stripTransientUndoForSave(next), computeMurdleProgressPercent(next, targetCase));
+      onStateChange(
+        withBoardSaveStamp(next, targetCase.id),
+        computeMurdleProgressPercent(next, targetCase),
+      );
     },
     [onStateChange],
   );
 
+  const handleJumpToCase = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextCase = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      setLiveBlocks(null);
+      liveBlocksRef.current = null;
+      setKbCell(null);
+      setHoverCell(null);
+      setFeedbackBanner('');
+      setActiveTab('clues');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialMurdleState(nextCase, clampedIdx), nextCase);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: replayPool.length,
+        items: replayPool.map((c, idx) => ({
+          index: idx,
+          id: c.id,
+          title: formatSequentialMurdleTitle(c.title, idx),
+          solved: false,
+        })),
+      });
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handlePlayNextCase = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextCase = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setLiveBlocks(null);
-    liveBlocksRef.current = null;
-    setFeedbackBanner('');
-    setActiveTab('clues');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialMurdleState(nextCase, nextIdx), nextCase);
-  }, [onPlayFoley, persistState, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToCase((curIdx + 1) % replayPool.length);
+  }, [handleJumpToCase, replayPool.length]);
+
+  const murdleSummaryItems = useMemo(
+    () =>
+      replayPool.map((c, idx) => ({
+        index: idx,
+        id: c.id,
+        title: formatSequentialMurdleTitle(c.title, idx),
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: murdleSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToCase,
+  });
 
   // Pure logic grid + detective dossier cards — no bottom Shell keyboard needed
   useEffect(() => {
@@ -208,28 +340,26 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     });
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
-  // Crisp <= 54 char Context Strip (S3-02: never duplicate "CASE " prefix!)
-  const formattedCaseLabel = /^CASE\b/i.test(activePuzzle.caseNumber.trim())
-    ? activePuzzle.caseNumber.trim().toUpperCase()
-    : `CASE ${activePuzzle.caseNumber.trim().toUpperCase()}`;
+  // Clean volume-agnostic case name (never displays conflicting local "CASE #02" vs unified Book "#55"!)
+  const activeCleanTitle = getCleanMurdleCaseName(activePuzzle.title);
 
   useEffect(() => {
     if (isSolvedNow) {
       onContextStripChange({
-        label: formattedCaseLabel,
-        text: 'Case closed — verdict recorded below.',
-        counter: replayPool.length > 1 ? `Case ${replayIndex + 1}/${replayPool.length}` : 'SOLVED',
+        label: 'CASE CLOSED',
+        text: 'Verdict recorded below.',
+        counter: 'SOLVED',
       });
     } else if (feedbackBanner) {
       onContextStripChange({
         label: 'NOT QUITE',
         text: feedbackBanner,
-        counter: formattedCaseLabel,
+        counter: 'TRY AGAIN',
       });
     } else {
       const remainingClues = Math.max(0, activePuzzle.clues.length - state.crossedClueIndices.length);
       onContextStripChange({
-        label: formattedCaseLabel,
+        label: 'CASE FILE',
         text: 'Tap cells (× then ✓) to deduce who did it.',
         counter: `${remainingClues} clues`,
       });
@@ -237,11 +367,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   }, [
     activePuzzle.clues.length,
     feedbackBanner,
-    formattedCaseLabel,
     isSolvedNow,
     onContextStripChange,
-    replayIndex,
-    replayPool.length,
     state.crossedClueIndices.length,
   ]);
 
@@ -273,14 +400,18 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
         }
       },
       reset() {
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curCase = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setLiveBlocks(null);
         liveBlocksRef.current = null;
+        setKbCell(null);
+        setHoverCell(null);
         setFeedbackBanner('');
         setActiveTab('clues');
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialMurdleState(puzzle, 0), puzzle);
+        persistState(createInitialMurdleState(curCase, curIdx), curCase);
       },
       zoomReset() {
         // Fits natively without zoom
@@ -434,6 +565,73 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     };
   }, [onPlayFoley, persistState]);
 
+  useEffect(() => {
+    setKbCell(null);
+  }, [activePuzzle.id]);
+
+  // Desktop keyboard play: Arrow* across L-shaped logic grid + Space (cycle empty->×->✓) + 1/2 (Clues / Accuse tabs)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || solvedFiredRef.current) return;
+      if (e.key === '1') {
+        e.preventDefault();
+        onPlayFoley('ui_click');
+        setActiveTab('clues');
+        return;
+      }
+      if (e.key === '2') {
+        e.preventDefault();
+        onPlayFoley('ui_click');
+        setActiveTab('accuse');
+        return;
+      }
+      const n = activePuzzleRef.current.suspects.length;
+      if (n <= 0) return;
+
+      const toUnified = (cell: { block: MurdleBlockKey; row: number; col: number }) => {
+        if (cell.block === 'suspect-item') return { gr: cell.row, gc: cell.col };
+        if (cell.block === 'suspect-location') return { gr: cell.row, gc: cell.col + n };
+        return { gr: cell.row + n, gc: cell.col };
+      };
+      const fromUnified = (gr: number, gc: number): { block: MurdleBlockKey; row: number; col: number } | null => {
+        if (gr < 0 || gc < 0 || gr >= 2 * n || gc >= 2 * n) return null;
+        if (gr >= n && gc >= n) return null;
+        if (gr < n && gc < n) return { block: 'suspect-item', row: gr, col: gc };
+        if (gr < n && gc >= n) return { block: 'suspect-location', row: gr, col: gc - n };
+        return { block: 'location-item', row: gr - n, col: gc };
+      };
+
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const cur = kbCellRef.current;
+        if (!cur) {
+          setKbCell({ block: 'suspect-item', row: 0, col: 0 });
+          return;
+        }
+        const { gr, gc } = toUnified(cur);
+        const dr = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+        const dc = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        const cand = fromUnified(gr + dr, gc + dc);
+        if (cand) setKbCell(cand);
+        return;
+      }
+
+      if (e.key === ' ') {
+        const cur = kbCellRef.current;
+        if (!cur) return;
+        e.preventDefault();
+        const next = cycleMurdleCell(stateRef.current, cur.block, cur.row, cur.col);
+        const newVal = next.blocks[cur.block][cur.row][cur.col];
+        onPlayFoley(newVal === 2 ? 'reveal_pop' : 'pencil_tap', {
+          pitchRate: newVal === 2 ? 1.1 : 0.98,
+        });
+        persistState(next);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onPlayFoley, persistState]);
+
   const handleSubmitAccusation = () => {
     const currentCase = activePuzzleRef.current;
     const { state: next, result } = submitMurdleAccusation(stateRef.current, currentCase);
@@ -445,13 +643,15 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
         solvedFiredRef.current = true;
         const culprit = currentCase.suspects.find((s) => s.id === currentCase.culpritSuspectId);
         const verdictWit = replayIndex === 0 ? getMurdleCaseClosedVerdict(puzzle.id) : null;
-        onSolved({
+        notifyBoardSolved(onSolved, {
           puzzleId: puzzle.id,
+          boardId: currentCase.id,
+          difficulty: 'medium',
           elapsedMs: Date.now() - startedAtRef.current,
           hintsUsed: next.hintsUsed,
           summaryLine:
             verdictWit ??
-            `${formattedCaseLabel} solved — ${culprit?.name ?? 'Culprit'} caught!`,
+            `Case solved — ${culprit?.name ?? 'Culprit'} caught!`,
         });
       }
     } else {
@@ -503,6 +703,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
         rowArr.map((val, c) => {
           const isCrosshair =
             hoverCell?.block === blockKey && (hoverCell.row === r || hoverCell.col === c);
+          const isKbFocused =
+            !isSolvedNow && kbCell?.block === blockKey && kbCell.row === r && kbCell.col === c;
           const bg =
             val === 2
               ? '#DCEEE3' // Cheerful Press Green confirmed tint
@@ -525,6 +727,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                 border: 'none',
                 borderRadius: 0,
                 backgroundColor: bg,
+                boxShadow: isKbFocused ? `inset 0 0 0 2.5px ${PRINT_PALETTE.cobalt}` : 'none',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -575,6 +778,8 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
       {/* Left / Top: Compact 3x3 L-Shaped Detective Logic Grid in Mahogany & Brass Casebook Bezel */}
       <div
         data-bezel="mahogany-brass"
+        role="region"
+        aria-label={activeCleanTitle ? `Logic Grid: ${activeCleanTitle}` : 'Detective Logic Grid'}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -843,11 +1048,12 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   letterSpacing: '0.04em',
                 }}
               >
-                {formattedCaseLabel} — SOLVED!
+                CASE SOLVED!
               </div>
               {replayPool.length > 1 && (
                 <button
                   type="button"
+                  data-next-puzzle-btn="true"
                   onClick={handlePlayNextCase}
                   style={{
                     minHeight: '44px',
@@ -872,7 +1078,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  {replayIndex + 1 < replayPool.length ? 'Next Case →' : 'Replay Case #01 →'}
+                  {replayIndex + 1 < replayPool.length ? 'Next Case →' : 'Replay Cases →'}
                 </button>
               )}
             </div>

@@ -3,8 +3,8 @@
   "volume": "arcade2",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-15",
-  "packTitle": "Sprint 5 Mega Puzzle Pack #15 — Arcade Vol. 2 Classics Wave 2",
-  "packSubtitle": "Seventy-six mathematically proven expansion boards scaling all nine Arcade Vol. 2 classics from 192 to 268 boards: Brass Filigree (+8 -> 28), Golden Thread (+12 -> 44!), Brass Kakuro (+8 -> 28), Lantern Tents (+8 -> 28), Clockwork Skyscrapers (+8 -> 28), Starlight Battle (+8 -> 28), Clockwork Tectonic (+8 -> 28), Brass Hitori (+8 -> 28), and Brass Nurikabe (+8 -> 28) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume XV",
+  "packSubtitle": "Fresh Slitherlink, Word Strands, Kakuro, Tents & Trees, Skyscrapers, Star Battle, Tectonic, Hitori, and Nurikabe boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -1088,7 +1088,7 @@
       "id": "bf-28-sovereign-ring",
       "difficulty": "spicy",
       "title": "Sovereign Filigree 6×6",
-      "subtitle": "Our spiciest 6×6 Slitherlink finale—one unique golden circuit!",
+      "subtitle": "A sharp 6×6 Slitherlink challenge—trace one unbroken golden loop!",
       "rows": 6,
       "cols": 6,
       "clues": [
@@ -4574,7 +4574,7 @@
       "id": "bk-24-assay-slip",
       "difficulty": "medium",
       "title": "Assay Balance 5×5",
-      "subtitle": "Clever 5×5 Kakuro—interlocking sums lock with zero guessing.",
+      "subtitle": "Clever 5×5 Kakuro—let interlocking sum clues guide every digit.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -5782,7 +5782,7 @@
       "id": "lt-26-sequoia-glade",
       "difficulty": "spicy",
       "title": "Sequoia Glade 7×7",
-      "subtitle": "Deep 7×7 camp—ten trees, ten non-touching tents, zero guesses!",
+      "subtitle": "Shade squares by the edge counts to reveal a crisp ink illustration.",
       "rows": 7,
       "cols": 7,
       "rowClues": [
@@ -6431,7 +6431,7 @@
       "id": "cs-25-cathedral-roofs",
       "difficulty": "medium",
       "title": "Cathedral Rooflines",
-      "subtitle": "Sharp 5×5 skyline—lean on Latin-square elimination across 4s and 5s.",
+      "subtitle": "Sharp 5×5 skyline—use tall towers and opposite views to lock each street.",
       "size": 5,
       "top": [
         2,
@@ -6733,7 +6733,7 @@
       "id": "sb-21-corona-glass",
       "difficulty": "easy",
       "title": "Corona Glass 6×6",
-      "subtitle": "Breezy 6×6 star chart—place 1 brass star per row, column, and region.",
+      "subtitle": "Breezy 6×6 star map—place 1 star per row, column, and region.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -6820,7 +6820,7 @@
       "id": "sb-22-sextant-dome",
       "difficulty": "easy",
       "title": "Sextant Dome 6×6",
-      "subtitle": "Crisp 6×6 celestial chart—spot tight regions and mark halos first.",
+      "subtitle": "Crisp 6×6 star map—spot tight regions and mark empty rings first.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -6994,7 +6994,7 @@
       "id": "sb-24-transit-lens",
       "difficulty": "medium",
       "title": "Transit Lens 6×6",
-      "subtitle": "Sleek 6×6 star chart—every brass star forced with zero guesswork.",
+      "subtitle": "Sleek 6×6 star map—pin down every untouched star by region logic.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -7081,7 +7081,7 @@
       "id": "sb-25-binary-cluster",
       "difficulty": "medium",
       "title": "Binary Cluster 8×8",
-      "subtitle": "2-star 8×8 star chart—seat 2 non-touching stars per row, col, and region!",
+      "subtitle": "2-star 8×8 star map—place 2 untouched stars per row, column, and region!",
       "size": 8,
       "starsPerUnit": 2,
       "regions": [
@@ -9980,7 +9980,7 @@
       "id": "bh-28-sovereign-proof",
       "difficulty": "spicy",
       "title": "Sovereign Proof 7×7",
-      "subtitle": "Our spiciest 7×7 Hitori finale—uniquely solved with zero guesses!",
+      "subtitle": "A sharp 7×7 Hitori challenge—shade duplicates cleanly without splitting the grid.",
       "size": 7,
       "numbers": [
         [
@@ -10239,7 +10239,7 @@
       "id": "bn-22-shell-atoll",
       "difficulty": "easy",
       "title": "Shell Atoll 6×6",
-      "subtitle": "Crisp 6×6 sea chart—frame islands cleanly with narrow streams.",
+      "subtitle": "Crisp 6×6 sea map—frame islands cleanly with narrow streams.",
       "size": 6,
       "clues": [
         [
@@ -10503,7 +10503,7 @@
     {
       "id": "bn-24-tide-chart",
       "difficulty": "medium",
-      "title": "Tide Chart 6×6",
+      "title": "Tide Map 6×6",
       "subtitle": "Sharp 6×6 archipelago—use 2×2 pool avoidance to extend land!",
       "size": 6,
       "clues": [
@@ -10641,7 +10641,7 @@
       "id": "bn-25-harbor-islets",
       "difficulty": "medium",
       "title": "Harbor Islets 7×7",
-      "subtitle": "Expansive 7×7 sea chart—carve one continuous channel round every isle.",
+      "subtitle": "Expansive 7×7 sea map—carve one continuous channel round every isle.",
       "size": 7,
       "clues": [
         [
@@ -10996,7 +10996,7 @@
       "id": "bn-27-mariner-shoals",
       "difficulty": "spicy",
       "title": "Mariner Shoals 7×7",
-      "subtitle": "Spicy 7×7 sea chart—every island shape uniquely forced!",
+      "subtitle": "Spicy 7×7 sea map—deduce every island shape and linking stream!",
       "size": 7,
       "clues": [
         [

@@ -133,7 +133,7 @@
         "lantern-gallery",
         "maze-zip"
       ],
-      "collectorNote": "Zero guessing—pure deduction where every brass gear clicks home."
+      "collectorNote": "Pure logic where every clean clue clicks smoothly into place."
     },
     {
       "id": "playlist-visual-explorers-portfolio",
@@ -202,11 +202,11 @@
     {
       "id": "playlist-grand-26-game-tour",
       "order": 8,
-      "title": "The Grand 26-Game Tour",
-      "tagline": "Every press in the house—all twenty-six games.",
+      "title": "The Watchmaker & Archipelago Sampler · 26p",
+      "tagline": "Twenty-six classic puzzles selected from across the collection.",
       "estimatedMinutes": 95,
       "mood": "grand-variety",
-      "moodLabel": "Full Collector Omnibus",
+      "moodLabel": "Classic 26-Genre Sampler",
       "difficultyArc": "Breezy → Medium → Spicy",
       "accentHex": "#8F5E1E",
       "textOnAccentHex": "#F7F3E9",
@@ -240,7 +240,7 @@
         "classic-crossword",
         "coloring"
       ],
-      "collectorNote": "The complete Grand Miniature anthology—all 26 presses in one folio."
+      "collectorNote": "One hand-picked folio from each of our first 26 studio genres."
     }
   ]
 }

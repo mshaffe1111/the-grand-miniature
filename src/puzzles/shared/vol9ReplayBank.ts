@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 9 Replay Bank Adapter (`content/vol9/vol9-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 9 (*The Snowglobe Clocktower Chalet*):
@@ -156,8 +157,8 @@ function mapVol9MiniCrossword(raw: RawVol9Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -194,7 +195,7 @@ function mapVol9Murdle(raw: RawVol9Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -229,7 +230,7 @@ function mapVol9Connections(raw: RawVol9Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -375,7 +376,7 @@ export function getVol9RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v9-rebus-chalet-encore',
     kind: 'rebus',
-    title: 'Snowglobe Chalet Bonus Sight-Puns',
+    title: 'Snowglobe Chalet Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 9.',
     items,
   };

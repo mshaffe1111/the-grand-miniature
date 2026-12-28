@@ -221,9 +221,21 @@
       "pencilTip": "Toggle Graphite Mode to sketch quiet candidates before locking Sapphire Night press ink.",
       "keypadNote": "Custom 1–6 ivory-and-brass thumb keypad docked cleanly below the grid (zero OS keyboard).",
       "difficultyTiers": [
-        { "id": "calm-tide", "label": "Calm Tide", "flavor": "Smooth harbor sailing—crisp single-candidate cascades." },
-        { "id": "brisk-breeze", "label": "Brisk Breeze", "flavor": "Crisp pointing pairs to keep your margin pencil honest." },
-        { "id": "deep-sounding", "label": "Deep Sounding", "flavor": "Compact 6×6 chart with genuine naked-pair bite." }
+        {
+          "id": "calm-tide",
+          "label": "Calm Tide",
+          "flavor": "Smooth harbor sailing—crisp single-candidate cascades."
+        },
+        {
+          "id": "brisk-breeze",
+          "label": "Brisk Breeze",
+          "flavor": "Crisp pointing pairs to keep your margin pencil honest."
+        },
+        {
+          "id": "deep-sounding",
+          "label": "Deep Sounding",
+          "flavor": "Compact 6×6 chart with genuine naked-pair bite."
+        }
       ],
       "completionStamp": "CHARTED",
       "completionToasts": [
@@ -237,14 +249,26 @@
       "type": "sudoku",
       "variant": "9x9",
       "shortTitle": "9x9 Sudoku",
-      "title": "Navigator's Chart 9×9",
+      "title": "Navigator's Map 9×9",
       "editorialIntro": "Full classic 9×9 Royal Press chart—mathematically proven unique and solvable without guessing.",
       "pencilTip": "Tap any digit on the brass-trimmed tray to spotlight matching lanes and cross-hatch cleanly.",
       "keypadNote": "Custom 1–9 paper keypad + Pencil/Ink toggle docked in Portrait thumb zone or Landscape margin.",
       "difficultyTiers": [
-        { "id": "calm-tide", "label": "Calm Tide", "flavor": "Steady logic cadence—clean singles, zero guesswork." },
-        { "id": "brisk-breeze", "label": "Brisk Breeze", "flavor": "Box-line eliminations and sharp hidden singles." },
-        { "id": "deep-sounding", "label": "Deep Sounding", "flavor": "Full navigator's gauntlet—tight candidate chains, zero guesswork." }
+        {
+          "id": "calm-tide",
+          "label": "Calm Tide",
+          "flavor": "Steady logic cadence—clean singles, zero guesswork."
+        },
+        {
+          "id": "brisk-breeze",
+          "label": "Brisk Breeze",
+          "flavor": "Box-line eliminations and sharp hidden singles."
+        },
+        {
+          "id": "deep-sounding",
+          "label": "Deep Sounding",
+          "flavor": "Full navigator's gauntlet—tight candidate chains, zero guesswork."
+        }
       ],
       "completionStamp": "VERIFIED",
       "completionToasts": [
@@ -272,7 +296,7 @@
         {
           "size": 7,
           "title": "Seven-Reef Regatta (7×7)",
-          "subtitle": "Seven-region deduction—spot the narrow row lock to crack the chart.",
+          "subtitle": "Seven-region deduction—spot the narrow row lock to crack the board.",
           "completionToast": "Seven islands crowned without a single diplomatic incident."
         }
       ],
@@ -339,7 +363,7 @@
       "pageNumber": 7,
       "type": "codeword",
       "shortTitle": "Codeword",
-      "title": "Bottle-Chart Cipher 7×7",
+      "title": "Bottle-Map Cipher 7×7",
       "editorialIntro": "Zero written clues—deduce all 18 numbered letters across an interlocking 7×7 cipher grid.",
       "strategyTips": [
         "Start with your three brass-stamped letters (E, D, S) and hunt for common vowels.",
@@ -357,9 +381,18 @@
         "OWL#IRK",
         "WED#NAY"
       ],
-      "starterLetters": ["E", "D", "S"],
+      "starterLetters": [
+        "E",
+        "D",
+        "S"
+      ],
       "distinctLetterCount": 18,
-      "marqueeWords": ["BEETLES", "BEACHES", "EMERALD", "DOLPHIN"],
+      "marqueeWords": [
+        "BEETLES",
+        "BEACHES",
+        "EMERALD",
+        "DOLPHIN"
+      ],
       "completionStamp": "DECODED",
       "completionToast": "All eighteen cipher numbers cracked—zero written clues required."
     },
@@ -379,11 +412,26 @@
           "startWord": "COLD",
           "endWord": "WARM",
           "rungs": [
-            { "word": "COLD", "clue": "Like a trail gone stale, or a brisk northern squall" },
-            { "word": "CORD", "clue": "128 cubic feet of firewood, or a braided parcel tie" },
-            { "word": "WORD", "clue": "Solemn pledge of honor—or one entry in the lexicon" },
-            { "word": "WORM", "clue": "Teeth-and-spiral gear, or what the early bird claims" },
-            { "word": "WARM", "clue": "Close in a parlor hunt, or how claret should be poured" }
+            {
+              "word": "COLD",
+              "clue": "Like a trail gone stale, or a brisk northern squall"
+            },
+            {
+              "word": "CORD",
+              "clue": "128 cubic feet of firewood, or a braided parcel tie"
+            },
+            {
+              "word": "WORD",
+              "clue": "Solemn pledge of honor—or one entry in the lexicon"
+            },
+            {
+              "word": "WORM",
+              "clue": "Teeth-and-spiral gear, or what the early bird claims"
+            },
+            {
+              "word": "WARM",
+              "clue": "Close in a parlor hunt, or how claret should be poured"
+            }
           ],
           "revealToast": "Four clean swaps—the cabin stove finally earns its brass."
         },
@@ -394,11 +442,26 @@
           "startWord": "BOAT",
           "endWord": "TENT",
           "rungs": [
-            { "word": "BOAT", "clue": "Gravy vessel at Sunday roast, or a harbor tender" },
-            { "word": "BOLT", "clue": "Standard roll of drapery cloth, or a sudden sprint" },
-            { "word": "BELT", "clue": "Orion's three-star sash, or a stiff pour of scotch" },
-            { "word": "BENT", "clue": "Natural inclination, or a compass needle gone crooked" },
-            { "word": "TENT", "clue": "Staked canvas shelter, or a foil dome over prime rib" }
+            {
+              "word": "BOAT",
+              "clue": "Gravy vessel at Sunday roast, or a harbor tender"
+            },
+            {
+              "word": "BOLT",
+              "clue": "Standard roll of drapery cloth, or a sudden sprint"
+            },
+            {
+              "word": "BELT",
+              "clue": "Orion's three-star sash, or a stiff pour of scotch"
+            },
+            {
+              "word": "BENT",
+              "clue": "Natural inclination, or a compass needle gone crooked"
+            },
+            {
+              "word": "TENT",
+              "clue": "Staked canvas shelter, or a foil dome over prime rib"
+            }
           ],
           "revealToast": "Four swift swaps—from harbor launch to canvas quarters."
         },
@@ -409,11 +472,26 @@
           "startWord": "SAND",
           "endWord": "GOLD",
           "rungs": [
-            { "word": "SAND", "clue": "Hourglass measure, or smooth mahogany with fine grit" },
-            { "word": "BAND", "clue": "Shortwave radio slice, or a pit-orchestra ensemble" },
-            { "word": "BOND", "clue": "Municipal debt note, or a license-to-kill tuxedo" },
-            { "word": "BOLD", "clue": "Full-bodied Cabernet trait, or heavy lead-type weight" },
-            { "word": "GOLD", "clue": "Element 79, or a sunken Spanish doubloon's gleaming alloy" }
+            {
+              "word": "SAND",
+              "clue": "Hourglass measure, or smooth mahogany with fine grit"
+            },
+            {
+              "word": "BAND",
+              "clue": "Shortwave radio slice, or a pit-orchestra ensemble"
+            },
+            {
+              "word": "BOND",
+              "clue": "Municipal debt note, or a license-to-kill tuxedo"
+            },
+            {
+              "word": "BOLD",
+              "clue": "Full-bodied Cabernet trait, or heavy lead-type weight"
+            },
+            {
+              "word": "GOLD",
+              "clue": "Element 79, or a sunken Spanish doubloon's gleaming alloy"
+            }
           ],
           "revealToast": "Four swaps from hourglass grit to twenty-four-karat ink."
         },
@@ -424,12 +502,30 @@
           "startWord": "HEAD",
           "endWord": "TAIL",
           "rungs": [
-            { "word": "HEAD", "clue": "Foam collar atop a poured stout, or a coin's obverse" },
-            { "word": "HEAL", "clue": "Knit back together, as a fractured bone or old feud" },
-            { "word": "TEAL", "clue": "Blue-green fresco pigment named for a dabbling duck" },
-            { "word": "TELL", "clue": "Involuntary poker blink, or a Swiss crossbow legend" },
-            { "word": "TALL", "clue": "Hard to swallow, like a sailor's barroom yarn" },
-            { "word": "TAIL", "clue": "Shadow a suspect on foot, or the flip side of a sovereign" }
+            {
+              "word": "HEAD",
+              "clue": "Foam collar atop a poured stout, or a coin's obverse"
+            },
+            {
+              "word": "HEAL",
+              "clue": "Knit back together, as a fractured bone or old feud"
+            },
+            {
+              "word": "TEAL",
+              "clue": "Blue-green fresco pigment named for a dabbling duck"
+            },
+            {
+              "word": "TELL",
+              "clue": "Involuntary poker blink, or a Swiss crossbow legend"
+            },
+            {
+              "word": "TALL",
+              "clue": "Hard to swallow, like a sailor's barroom yarn"
+            },
+            {
+              "word": "TAIL",
+              "clue": "Shadow a suspect on foot, or the flip side of a sovereign"
+            }
           ],
           "revealToast": "Five clean swaps from obverse to reverse—call it in the air."
         }
@@ -441,12 +537,24 @@
       "type": "letter-wheel",
       "shortTitle": "Letter Wheel",
       "title": "The Brass Astrolabe Wheel",
-      "subtitle": "Build 4+ letter words using the center jewel tile every time—spot the 7-letter pangram for bonus ink.",
+      "subtitle": "Build 4+ letter words using the center tile every time—spot the 7-letter pangram for extra ink.",
       "ranks": [
-        { "id": "apprentice", "label": "Apprentice" },
-        { "id": "cartographer", "label": "Cartographer" },
-        { "id": "clockmaster", "label": "Clockmaster" },
-        { "id": "grand-architect", "label": "Grand Architect" }
+        {
+          "id": "apprentice",
+          "label": "Apprentice"
+        },
+        {
+          "id": "cartographer",
+          "label": "Cartographer"
+        },
+        {
+          "id": "clockmaster",
+          "label": "Clockmaster"
+        },
+        {
+          "id": "grand-architect",
+          "label": "Grand Architect"
+        }
       ],
       "pangramToast": "PANGRAM STAMPED! Every single petal on the brass wheel put to work.",
       "hives": [
@@ -455,17 +563,37 @@
           "order": 1,
           "title": "Observatory Reading Deck",
           "center": "G",
-          "outer": ["A", "D", "E", "I", "N", "R"],
-          "featuredPangrams": ["READING", "GARDENING", "DRAINAGE"],
-          "flavorNote": "Three everyday pangrams tucked into one airy astrolabe wheel—zero cheap S-plurals."
+          "outer": [
+            "A",
+            "D",
+            "E",
+            "I",
+            "N",
+            "R"
+          ],
+          "featuredPangrams": [
+            "READING",
+            "GARDENING",
+            "DRAINAGE"
+          ],
+          "flavorNote": "Three everyday pangrams tucked into one airy astrolabe wheel."
         },
         {
           "id": "lw02-squall",
           "order": 2,
           "title": "Sunshower in the Bottle",
           "center": "B",
-          "outer": ["A", "I", "N", "O", "R", "W"],
-          "featuredPangrams": ["RAINBOW"],
+          "outer": [
+            "A",
+            "I",
+            "N",
+            "O",
+            "R",
+            "W"
+          ],
+          "featuredPangrams": [
+            "RAINBOW"
+          ],
           "flavorNote": "One clean seven-letter arch waiting inside a tight vowel cluster."
         },
         {
@@ -473,8 +601,17 @@
           "order": 3,
           "title": "Captain's Sea Chest",
           "center": "K",
-          "outer": ["A", "B", "E", "L", "N", "T"],
-          "featuredPangrams": ["BLANKET"],
+          "outer": [
+            "A",
+            "B",
+            "E",
+            "L",
+            "N",
+            "T"
+          ],
+          "featuredPangrams": [
+            "BLANKET"
+          ],
           "flavorNote": "Sharp consonant K in the center keeps every four-letter find crisp and honest."
         }
       ]
@@ -485,8 +622,8 @@
       "type": "maze-zip",
       "shortTitle": "Mazes & Zip",
       "title": "Bottle-Harbor Ink Routes",
-      "subtitle": "Drag one continuous press-ink path with your thumb—lift and backtrack cleanly anytime.",
-      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant undo-backtrack.",
+      "subtitle": "Drag one continuous ink path with your thumb—lift and retrace cleanly anytime.",
+      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant step-back undo.",
       "puzzles": [
         {
           "id": "mz01-coral",

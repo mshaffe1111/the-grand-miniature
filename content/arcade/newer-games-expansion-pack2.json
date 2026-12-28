@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "newer-games-expansion-pack-2",
-  "packTitle": "Newer-Games Mega Expansion Pack #2",
-  "packSubtitle": "Thirty-six freshly verified boards scaling Cross-Wordle to 24, Clockwork Jumble to 24, Letter Wheel to 17, Word Ladder to 25, and Cryptogram to 23!",
+  "packTitle": "Word & Cipher Collection II",
+  "packSubtitle": "Fresh Cross-Wordle, Jumble, Letter Wheel, Word Ladder, and Cryptogram boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -27,7 +27,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Garden Gate Galley",
-      "subtitle": "Six crisp words weaving LATCH, ROBIN, and ABOVE in twelve smooth swaps.",
+      "subtitle": "Swap colored letter tiles until all six intersecting words lock green.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -146,7 +146,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Salon Bouquet Galley",
-      "subtitle": "Cross ENVOY, AROMA, and VIOLA across twenty-one gleaming brass tiles.",
+      "subtitle": "Swap colored letter tiles until all six intersecting words lock green.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -265,7 +265,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Parlor Hearth Galley",
-      "subtitle": "Sort POKER, KOALA, and RAYON cleanly in twelve crisp press swaps.",
+      "subtitle": "Use the green and gold letter hints to untangle six crossing words.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -384,7 +384,7 @@
       "difficulty": "breezy",
       "noSpoilerOnLoss": true,
       "title": "Alpine Drift Galley",
-      "subtitle": "Weave SCARF, SLANT, and ANGLE smoothly in just ten clean swaps.",
+      "subtitle": "Decode the color cues and swap tiles until the whole grid shines green.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -503,7 +503,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Cartographer's Galley",
-      "subtitle": "Link DELTA, DRAWN, and ARENA cleanly across six intersecting words.",
+      "subtitle": "Follow the gold and green clues to weave six intersecting words clean.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -622,7 +622,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Typesetter's Balance",
-      "subtitle": "Balance EQUAL, BELOW, and LOWER cleanly in eleven brisk swaps.",
+      "subtitle": "Trade tiles sparingly to align all six intersecting five-letter words.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -741,7 +741,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Lantern Watch Galley",
-      "subtitle": "Interlock VALID, LOYAL, and DWELL cleanly in eleven thoughtful swaps.",
+      "subtitle": "Rearrange the letter grid to complete six smooth crossing words.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -860,7 +860,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Grand Finale #24 Galley",
-      "subtitle": "Crown Board #24 weaving FROTH, FINCH, and HARDY in eleven crisp swaps!",
+      "subtitle": "Every swap counts—lock all six crossing five-letter words into place.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -1444,7 +1444,7 @@
       "featuredPangrams": [
         "TOLERANT"
       ],
-      "flavorNote": "Tolerant L-centered ring packing fifty crisp words—zero S-plurals!",
+      "flavorNote": "Lively L-centered ring hiding fifty everyday words and a crisp pangram.",
       "validWords": [
         "ALERT",
         "ALLOT",
@@ -1501,7 +1501,7 @@
     {
       "id": "lw13-atelier-painter",
       "order": 13,
-      "title": "Atelier Painter",
+      "title": "Northlight Studio",
       "center": "P",
       "outer": [
         "A",
@@ -1514,7 +1514,7 @@
       "featuredPangrams": [
         "PAINTER"
       ],
-      "flavorNote": "Bright P-centered studio wheel anchored by PAINTER and PENNANT.",
+      "flavorNote": "Bright P-centered studio wheel full of crisp artistic everyday words.",
       "validWords": [
         "APART",
         "APNEA",
@@ -1569,7 +1569,7 @@
     {
       "id": "lw14-bakery-praline",
       "order": 14,
-      "title": "Bakery Praline",
+      "title": "Sweetshop Tin",
       "center": "L",
       "outer": [
         "A",
@@ -1582,7 +1582,7 @@
       "featuredPangrams": [
         "PRALINE"
       ],
-      "flavorNote": "Confectioner's L-wheel swirling PEARL, APPLE, and crisp PRALINE.",
+      "flavorNote": "Confectioner's L-wheel packed with sweet everyday finds and a hidden pangram.",
       "validWords": [
         "AIRLINE",
         "ALIEN",
@@ -1631,7 +1631,7 @@
     {
       "id": "lw15-summit-chapter",
       "order": 15,
-      "title": "Summit Chapter",
+      "title": "Bindery Folio",
       "center": "P",
       "outer": [
         "A",
@@ -1645,7 +1645,7 @@
         "CHAPTER",
         "PATCHER"
       ],
-      "flavorNote": "Bookbinder's P-ring with twin pangrams CHAPTER and PATCHER.",
+      "flavorNote": "Bookbinder's P-ring hiding twin seven-letter pangrams in plain sight.",
       "validWords": [
         "ACCEPT",
         "APART",
@@ -1692,7 +1692,7 @@
     {
       "id": "lw16-parlor-miracle",
       "order": 16,
-      "title": "Parlor Miracle",
+      "title": "Evening Salon",
       "center": "M",
       "outer": [
         "A",
@@ -1705,7 +1705,7 @@
       "featuredPangrams": [
         "MIRACLE"
       ],
-      "flavorNote": "Crisp M-centered salon ring celebrating MIRACLE, CREAM, and CAMERA.",
+      "flavorNote": "Crisp M-centered salon ring brimming with everyday words and a bright pangram.",
       "validWords": [
         "ACME",
         "ALARM",
@@ -1749,7 +1749,7 @@
     {
       "id": "lw17-meadow-valentine",
       "order": 17,
-      "title": "Meadow Valentine",
+      "title": "February Keepsake",
       "center": "V",
       "outer": [
         "A",
@@ -1762,7 +1762,7 @@
       "featuredPangrams": [
         "VALENTINE"
       ],
-      "flavorNote": "Rare V-centered hive unlocking VELVET, VANILLA, and VALENTINE!",
+      "flavorNote": "Rare V-centered wheel hiding a sparkling nine-letter pangram!",
       "validWords": [
         "ALIVE",
         "ANVIL",

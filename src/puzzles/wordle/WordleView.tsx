@@ -10,9 +10,15 @@ import { getWordleLossWit, getWordleRankReaction } from '../shared/livingWorldWi
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import { getWordleReplayData } from '../shared/vol1ReplayBank';
 import {
-  getCachedWave5cModule,
+  guardSavedStateForBoard,
+  resolveSavedEntryIndex,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyWordleEntries,
   isCampaignPuzzleId,
-  loadWave5cModule,
+  loadLazyWordleEntries,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -69,9 +75,9 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   const basePuzzle = useMemo(() => getWordleReplayData(rawPuzzle), [rawPuzzle]);
   const { extras: wave5WordleEntries, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(rawPuzzle.id),
-    () => getCachedWave5cModule()?.getWave5WordleEntries() ?? null,
-    () => loadWave5cModule().then((m) => m.getWave5WordleEntries()),
-    `wordle-w5c:${rawPuzzle.id}`,
+    () => getCachedLazyWordleEntries(),
+    () => loadLazyWordleEntries(),
+    `wordle-lazy:${rawPuzzle.id}`,
   );
   const puzzle = useMemo(() => {
     if (wave5WordleEntries.length === 0) return basePuzzle;
@@ -91,22 +97,47 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       allowedGuesses: Array.from(allowed),
     };
   }, [basePuzzle, wave5WordleEntries]);
-  const [state, setState] = useState<WordleState>(() => hydrateWordleState(puzzle, savedState));
-  const deepWordleHydratedRef = useRef(false);
+  const wordleEntryBoardId = useCallback(
+    (entryIdx: number) => `${puzzle.id}:${getActiveWordleEntry(puzzle, entryIdx).word.toUpperCase()}`,
+    [puzzle],
+  );
+  const hydrateGuardedWordle = useCallback(
+    (saved: WordleState | null | undefined): WordleState => {
+      const typed = saved as (WordleState & { boardId?: string }) | null | undefined;
+      const idx = resolveSavedEntryIndex(
+        puzzle.entries,
+        (e) => `${puzzle.id}:${e.word.toUpperCase()}`,
+        typed,
+        typed?.entryIndex ?? 0,
+      );
+      const targetBoardId = `${puzzle.id}:${getActiveWordleEntry(puzzle, idx).word.toUpperCase()}`;
+      const guarded = guardSavedStateForBoard(saved, targetBoardId);
+      return hydrateWordleState(puzzle, guarded ? { ...guarded, entryIndex: idx } : null);
+    },
+    [puzzle],
+  );
+  const [state, setState] = useState<WordleState>(() => hydrateGuardedWordle(savedState));
+  const deepWordleHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepWordleHydratedRef.current) return;
-    const savedIdx = savedState?.entryIndex ?? 0;
+    if (lazyLoading || deepWordleHydratedForRef.current === puzzle.id) return;
+    deepWordleHydratedForRef.current = puzzle.id;
+    const typed = savedState as (WordleState & { boardId?: string }) | null | undefined;
+    const savedIdx = resolveSavedEntryIndex(
+      puzzle.entries,
+      (e) => `${puzzle.id}:${e.word.toUpperCase()}`,
+      typed,
+      typed?.entryIndex ?? 0,
+    );
     if (savedIdx >= basePuzzle.entries.length && savedIdx < puzzle.entries.length) {
-      deepWordleHydratedRef.current = true;
-      const next = hydrateWordleState(puzzle, savedState);
+      const next = hydrateGuardedWordle(savedState);
       setState(next);
       stateRef.current = next;
+      setRevealedRowCount(next.guesses.length);
+      solvedFiredRef.current = next.status === 'won';
     }
-  }, [basePuzzle.entries.length, lazyLoading, puzzle, savedState]);
+  }, [basePuzzle.entries.length, hydrateGuardedWordle, lazyLoading, puzzle, savedState]);
   // Tracks how many rows have fully finished flipping so keyboard keyStates update strictly AFTER tile #5!
-  const [revealedRowCount, setRevealedRowCount] = useState<number>(() =>
-    hydrateWordleState(puzzle, savedState).guesses.length,
-  );
+  const [revealedRowCount, setRevealedRowCount] = useState<number>(() => state.guesses.length);
   // Tracks per-tile flip midpoints for the currently flipping row
   const [flippingRow, setFlippingRow] = useState<number | null>(null);
   const [flippedTileCount, setFlippedTileCount] = useState<number>(0);
@@ -124,7 +155,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   const stateRef = useRef(state);
   stateRef.current = state;
   const flippingRef = useRef(false);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(state.status === 'won');
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<WordleState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
@@ -188,9 +219,12 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   }, []);
 
   // Re-hydrate when switching puzzles
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearAllTimers();
-    const next = hydrateWordleState(puzzle, savedState);
+    const next = hydrateGuardedWordle(savedState);
     setState(next);
     stateRef.current = next;
     setRevealedRowCount(next.guesses.length);
@@ -201,7 +235,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
     setPopTileKey(null);
     setWinningBounceRow(null);
     setToastText('');
-    solvedFiredRef.current = externalSolved || next.status === 'won';
+    solvedFiredRef.current = next.status === 'won';
     startedAtRef.current = Date.now();
     prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -214,14 +248,24 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
 
   const isFinished = state.status !== 'playing' && flippingRow === null;
 
+  const savedWordleBoardId = (savedState as (WordleState & { boardId?: string }) | null)?.boardId;
   useStaleSolvedSelfHeal({
     externalSolved,
     isSolvedNow: state.status === 'won',
     healKey: `${puzzle.id}:${state.entryIndex}`,
-    getEnvelope: () => stateRef.current,
+    getEnvelope: () =>
+      withBoardSaveStamp(stateRef.current, wordleEntryBoardId(stateRef.current.entryIndex)),
     getProgressPercent: () => computeWordleProgress(stateRef.current, puzzle),
     onStateChange,
-    paused: lazyLoading && (savedState?.entryIndex ?? 0) >= basePuzzle.entries.length,
+    paused:
+      lazyLoading &&
+      ((savedState?.entryIndex ?? 0) >= basePuzzle.entries.length ||
+        Boolean(
+          savedWordleBoardId &&
+            !basePuzzle.entries.some(
+              (e) => `${puzzle.id}:${e.word.toUpperCase()}` === savedWordleBoardId,
+            ),
+        )),
   });
 
   const showToast = useCallback(
@@ -238,9 +282,12 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
     (next: WordleState) => {
       stateRef.current = next;
       setState(next);
-      onStateChange(next, computeWordleProgress(next, puzzle));
+      onStateChange(
+        withBoardSaveStamp(next, wordleEntryBoardId(next.entryIndex)),
+        computeWordleProgress(next, puzzle),
+      );
     },
-    [onStateChange, puzzle],
+    [onStateChange, puzzle, wordleEntryBoardId],
   );
 
   // Unified clean board reset for Clear Page (EXT-02), Try Again, and Play Another Word (EXT-03)
@@ -281,7 +328,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
         counter: `0 / ${puzzle.maxGuesses}`,
       });
       if (emitPersist) {
-        onStateChange(fresh, 0);
+        onStateChange(withBoardSaveStamp(fresh, wordleEntryBoardId(fresh.entryIndex)), 0);
       }
       setShellSyncTick((t) => t + 1);
     },
@@ -293,6 +340,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       onStateChange,
       puzzle.maxGuesses,
       puzzle.wordLength,
+      wordleEntryBoardId,
     ],
   );
 
@@ -305,7 +353,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       stateRef.current.currentInput.length > 0 ||
       stateRef.current.status !== 'playing';
     if (prevSaved != null && savedState == null && !externalSolved && hasBoardContent) {
-      resetBoard(0, false);
+      resetBoard(stateRef.current.entryIndex, false);
     }
   }, [externalSolved, resetBoard, savedState]);
 
@@ -322,7 +370,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       primaryActionId: 'ENTER',
       keyStates,
     });
-  }, [isFinished, keyStates, onKeyboardSpecChange, shellSyncTick]);
+  }, [isFinished, keyStates, onKeyboardSpecChange, shellSyncTick, state.entryIndex]);
 
   // Publish Shell capabilities
   useEffect(() => {
@@ -445,8 +493,10 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
 
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: `${puzzle.id}:${activeEntry.word.toUpperCase()}`,
+            difficulty: 'medium',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: `${activeEntry.word.toUpperCase()} — ${activeEntry.definition}`,
@@ -512,7 +562,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       },
       reset() {
         onPlayFoley('page_flip');
-        resetBoard(0, true);
+        resetBoard(stateRef.current.entryIndex, true);
       },
       zoomReset() {
         // Wordle fits natively without zoom
@@ -531,6 +581,34 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
     onPlayFoley('page_flip');
     resetBoard(nextIdx, true);
   };
+
+  const handleJumpToWord = useCallback(
+    (targetIdx: number) => {
+      onPlayFoley('page_flip');
+      resetBoard(targetIdx, true);
+    },
+    [onPlayFoley, resetBoard],
+  );
+
+  const wordleSummaryItems = useMemo(
+    () =>
+      puzzle.entries.map((entry, idx) => ({
+        index: idx,
+        id: `${puzzle.id}:${entry.word.toUpperCase()}`,
+        title: `Word #${idx + 1}`,
+        solved: idx === state.entryIndex && state.status === 'won',
+      })),
+    [puzzle.entries, puzzle.id, state.entryIndex, state.status],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: state.entryIndex,
+    items: wordleSummaryItems,
+    isCurrentSolved: state.status === 'won',
+    lazyLoading,
+    onJumpToBoard: handleJumpToWord,
+  });
 
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
@@ -934,6 +1012,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
             {puzzle.entries.length > 1 && (
               <button
                 type="button"
+                data-next-puzzle-btn={state.status === 'won' ? 'true' : undefined}
                 onClick={handlePlayNextWord}
                 style={{
                   minHeight: '44px',
@@ -949,7 +1028,9 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
                   cursor: 'pointer',
                 }}
               >
-                {state.status === 'lost' ? 'Skip to Another Word →' : 'Play Another Word →'}
+                {state.status === 'lost'
+                  ? 'Skip to Next Word →'
+                  : `Next Word (#${((state.entryIndex + 1) % puzzle.entries.length) + 1}/${puzzle.entries.length}) →`}
               </button>
             )}
           </div>

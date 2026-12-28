@@ -3,7 +3,7 @@
   "order": 1,
   "difficulty": "medium",
   "title": "Comet Press Galley",
-  "subtitle": "Six crisp everyday words\u2014spot the nine gold tiles to spark a chain.",
+  "subtitle": "Six crisp everyday words—spot the nine gold tiles to spark a chain.",
   "rows": 5,
   "cols": 5,
   "screwCells": [
@@ -79,7 +79,7 @@
       {
         "row": 2,
         "word": "ENTER",
-        "clue": "Step through the doorway\u2014or tap to submit"
+        "clue": "Step through the doorway—or tap to submit"
       },
       {
         "row": 4,
@@ -101,11 +101,11 @@
       {
         "col": 4,
         "word": "THREE",
-        "clue": "Bronze-medal finish\u2014or a crowd, proverbially"
+        "clue": "Bronze-medal finish—or a crowd, proverbially"
       }
     ]
   },
-  "revealToast": "Six words aligned in ten-swap form\u2014the press bell rings clean.",
+  "revealToast": "Six words aligned in ten-swap form—the press bell rings clean.",
   "kind": "cross-wordle",
   "boards": [
     {
@@ -113,7 +113,7 @@
       "order": 1,
       "difficulty": "medium",
       "title": "Comet Press Galley",
-      "subtitle": "Six crisp everyday words\u2014spot the nine gold tiles to spark a chain.",
+      "subtitle": "Six crisp everyday words—spot the nine gold tiles to spark a chain.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -189,7 +189,7 @@
           {
             "row": 2,
             "word": "ENTER",
-            "clue": "Step through the doorway\u2014or tap to submit"
+            "clue": "Step through the doorway—or tap to submit"
           },
           {
             "row": 4,
@@ -211,11 +211,11 @@
           {
             "col": 4,
             "word": "THREE",
-            "clue": "Bronze-medal finish\u2014or a crowd, proverbially"
+            "clue": "Bronze-medal finish—or a crowd, proverbially"
           }
         ]
       },
-      "revealToast": "Six words aligned in ten-swap form\u2014the press bell rings clean.",
+      "revealToast": "Six words aligned in ten-swap form—the press bell rings clean.",
       "kind": "cross-wordle"
     },
     {
@@ -311,7 +311,7 @@
           {
             "col": 0,
             "word": "VITAL",
-            "clue": "Absolutely essential\u2014like a steady pulse"
+            "clue": "Absolutely essential—like a steady pulse"
           },
           {
             "col": 2,
@@ -325,7 +325,7 @@
           }
         ]
       },
-      "revealToast": "Ridge Lodge squared away\u2014every brass tile clicked home.",
+      "revealToast": "Ridge Lodge squared away—every brass tile clicked home.",
       "kind": "cross-wordle"
     },
     {
@@ -333,7 +333,7 @@
       "order": 3,
       "difficulty": "sharp",
       "title": "Savanna Pressroom",
-      "subtitle": "Eleven-swap precision tray\u2014eight gold hints guide your first trades.",
+      "subtitle": "Eleven-swap precision tray—eight gold hints guide your first trades.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -421,7 +421,7 @@
           {
             "col": 0,
             "word": "STRIP",
-            "clue": "Narrow ribbon of comic panels\u2014or peel away paint"
+            "clue": "Narrow ribbon of comic panels—or peel away paint"
           },
           {
             "col": 2,
@@ -435,15 +435,15 @@
           }
         ]
       },
-      "revealToast": "Savanna Pressroom cleared with swaps to spare\u2014sharp eye!",
+      "revealToast": "Savanna Pressroom cleared with swaps to spare—sharp eye!",
       "kind": "cross-wordle"
     },
     {
       "id": "cw24-04-latte-logic",
       "order": 4,
       "difficulty": "spicy",
-      "title": "Morning Caf\u00e9 Logic",
-      "subtitle": "Twelve-swap finale\u2014six gold sparks unlock a rich treasure trove.",
+      "title": "Morning Café Logic",
+      "subtitle": "Twelve-swap finale—six gold sparks unlock a rich treasure trove.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -514,12 +514,12 @@
           {
             "row": 0,
             "word": "LATTE",
-            "clue": "Steamed-milk caf\u00e9 favorite topped with foam art"
+            "clue": "Steamed-milk café favorite topped with foam art"
           },
           {
             "row": 2,
             "word": "GLOVE",
-            "clue": "Five-fingered winter warmer\u2014or baseball mitt"
+            "clue": "Five-fingered winter warmer—or baseball mitt"
           },
           {
             "row": 4,
@@ -545,7 +545,7 @@
           }
         ]
       },
-      "revealToast": "Morning Caf\u00e9 Logic conquered\u2014six fresh words brewed right.",
+      "revealToast": "Morning Café Logic conquered—six fresh words brewed right.",
       "kind": "cross-wordle"
     },
     {
@@ -553,7 +553,7 @@
       "order": 5,
       "difficulty": "medium",
       "title": "Sunday Kitchen Galley",
-      "subtitle": "Ten-swap dinner table puzzle\u2014pair the six gold tiles early.",
+      "subtitle": "Ten-swap dinner table puzzle—pair the six gold tiles early.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -655,7 +655,7 @@
           }
         ]
       },
-      "revealToast": "Dinner bell rings\u2014six household words locked cleanly in place.",
+      "revealToast": "Dinner bell rings—six household words locked cleanly in place.",
       "kind": "cross-wordle"
     },
     {
@@ -739,7 +739,7 @@
           {
             "row": 2,
             "word": "RIGHT",
-            "clue": "Correct answer\u2014or opposite of port side"
+            "clue": "Correct answer—or opposite of port side"
           },
           {
             "row": 4,
@@ -765,7 +765,7 @@
           }
         ]
       },
-      "revealToast": "Lucky Seven cleared with style\u2014not a tile out of column.",
+      "revealToast": "Lucky Seven cleared with style—not a tile out of column.",
       "kind": "cross-wordle"
     },
     {
@@ -773,7 +773,7 @@
       "order": 7,
       "difficulty": "sharp",
       "title": "Royal Orbit Tray",
-      "subtitle": "Six crisp everyday words\u2014follow the seven gold hints around.",
+      "subtitle": "Six crisp everyday words—follow the seven gold hints around.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -875,7 +875,7 @@
           }
         ]
       },
-      "revealToast": "Royal Orbit locked in emerald\u2014smooth gliding start to finish.",
+      "revealToast": "Royal Orbit locked in emerald—smooth gliding start to finish.",
       "kind": "cross-wordle"
     },
     {
@@ -883,7 +883,7 @@
       "order": 8,
       "difficulty": "spicy",
       "title": "Retro Coastal Trail",
-      "subtitle": "Twelve-swap spicy finale\u2014five gold sparks reward sharp trades.",
+      "subtitle": "Twelve-swap spicy finale—five gold sparks reward sharp trades.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -959,7 +959,7 @@
           {
             "row": 2,
             "word": "SPARE",
-            "clue": "Extra bowling strike\u2014or trunk tire for emergencies"
+            "clue": "Extra bowling strike—or trunk tire for emergencies"
           },
           {
             "row": 4,
@@ -985,7 +985,7 @@
           }
         ]
       },
-      "revealToast": "Retro Coastal Trail conquered\u2014all eight galleries complete!",
+      "revealToast": "Retro Coastal Trail conquered—all eight galleries complete!",
       "kind": "cross-wordle"
     },
     {
@@ -994,7 +994,7 @@
       "difficulty": "breezy",
       "noSpoilerOnLoss": true,
       "title": "Alpine Drift Galley",
-      "subtitle": "Weave SCARF, SLANT, and ANGLE smoothly in just ten clean swaps.",
+      "subtitle": "Weave six cozy everyday words smoothly in just ten clean swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -1082,7 +1082,7 @@
           {
             "col": 0,
             "word": "SLANT",
-            "clue": "Diagonal printing tilt\u2014or fresh playful perspective"
+            "clue": "Diagonal printing tilt—or fresh playful perspective"
           },
           {
             "col": 2,
@@ -1092,7 +1092,7 @@
           {
             "col": 4,
             "word": "FORTH",
-            "clue": "Onward and outward\u2014as in 'back and ___ on a swing'"
+            "clue": "Onward and outward—as in 'back and ___ on a swing'"
           }
         ]
       },
@@ -1105,7 +1105,7 @@
       "difficulty": "breezy",
       "noSpoilerOnLoss": true,
       "title": "Garden Noon Galley",
-      "subtitle": "Align LILAC, LIGHT, and CATCH smoothly in just ten brisk swaps!",
+      "subtitle": "Align six bright spring-table words smoothly in just ten brisk swaps!",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -1186,7 +1186,7 @@
           {
             "row": 4,
             "word": "HATCH",
-            "clue": "Cleverly dream up a plan\u2014or hinged wooden deck door"
+            "clue": "Cleverly dream up a plan—or hinged wooden deck door"
           }
         ],
         "down": [
@@ -1198,16 +1198,16 @@
           {
             "col": 2,
             "word": "LIGHT",
-            "clue": "Warm amber lantern beam\u2014or effortless breezy touch"
+            "clue": "Warm amber lantern beam—or effortless breezy touch"
           },
           {
             "col": 4,
             "word": "CATCH",
-            "clue": "Snag the gilded carousel ring\u2014or spot a sly detail"
+            "clue": "Snag the gilded carousel ring—or spot a sly detail"
           }
         ]
       },
-      "revealToast": "Garden Noon solved in ten smooth swaps\u2014LILAC and LIGHT shine!",
+      "revealToast": "Garden Noon solved in ten smooth swaps—LILAC and LIGHT shine!",
       "kind": "cross-wordle"
     },
     {
@@ -1216,7 +1216,7 @@
       "difficulty": "breezy",
       "noSpoilerOnLoss": true,
       "title": "Country Manor Galley",
-      "subtitle": "Link QUALM, QUOTE, and MANOR smoothly in just ten clean swaps!",
+      "subtitle": "Link six crisp parlor words smoothly across the tray in ten clean swaps!",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -1292,7 +1292,7 @@
           {
             "row": 2,
             "word": "OFTEN",
-            "clue": "Time and again\u2014like reaching for one more Mini grid"
+            "clue": "Time and again—like reaching for one more Mini grid"
           },
           {
             "row": 4,
@@ -1309,7 +1309,7 @@
           {
             "col": 2,
             "word": "ALTER",
-            "clue": "Adjust a tailored velvet jacket\u2014or tweak a clue neatly"
+            "clue": "Adjust a tailored velvet jacket—or tweak a clue neatly"
           },
           {
             "col": 4,
@@ -1318,7 +1318,7 @@
           }
         ]
       },
-      "revealToast": "Country Manor cracked in ten crisp swaps\u2014not one QUALM left!",
+      "revealToast": "Country Manor cracked in ten crisp swaps—not one QUALM left!",
       "kind": "cross-wordle"
     },
     {
@@ -1399,7 +1399,7 @@
           {
             "row": 0,
             "word": "FIBER",
-            "clue": "Woven linen thread\u2014or healthy oat-bran staple"
+            "clue": "Woven linen thread—or healthy oat-bran staple"
           },
           {
             "row": 2,
@@ -1416,7 +1416,7 @@
           {
             "col": 0,
             "word": "FIELD",
-            "clue": "Sunlit summer meadow\u2014or compass testing ground"
+            "clue": "Sunlit summer meadow—or compass testing ground"
           },
           {
             "col": 2,
@@ -1430,7 +1430,7 @@
           }
         ]
       },
-      "revealToast": "Marsh Weaver locked emerald\u2014every woven tile gleams!",
+      "revealToast": "Marsh Weaver locked emerald—every woven tile gleams!",
       "kind": "cross-wordle"
     },
     {
@@ -1516,7 +1516,7 @@
           {
             "row": 2,
             "word": "AMPLE",
-            "clue": "More than enough\u2014generous room to spare"
+            "clue": "More than enough—generous room to spare"
           },
           {
             "row": 4,
@@ -1533,7 +1533,7 @@
           {
             "col": 2,
             "word": "UPPER",
-            "clue": "Top sleeper berth\u2014or leather crown of a dress shoe"
+            "clue": "Top sleeper berth—or leather crown of a dress shoe"
           },
           {
             "col": 4,
@@ -1542,7 +1542,7 @@
           }
         ]
       },
-      "revealToast": "Azure Belfry aligned spotless\u2014pure brass precision!",
+      "revealToast": "Azure Belfry aligned spotless—pure brass precision!",
       "kind": "cross-wordle"
     },
     {
@@ -1650,11 +1650,11 @@
           {
             "col": 4,
             "word": "LARGE",
-            "clue": "Generous size\u2014never skimpy on a bakery pastry plate"
+            "clue": "Generous size—never skimpy on a bakery pastry plate"
           }
         ]
       },
-      "revealToast": "Highway Folio locked emerald\u2014every roadside tile gleams!",
+      "revealToast": "Highway Folio locked emerald—every roadside tile gleams!",
       "kind": "cross-wordle"
     },
     {
@@ -1752,12 +1752,12 @@
           {
             "col": 0,
             "word": "DRIFT",
-            "clue": "Float lazily downstream\u2014or catch the gist of a remark"
+            "clue": "Float lazily downstream—or catch the gist of a remark"
           },
           {
             "col": 2,
             "word": "POLKA",
-            "clue": "Bouncy accordion dance\u2014or playful dotted fabric pattern"
+            "clue": "Bouncy accordion dance—or playful dotted fabric pattern"
           },
           {
             "col": 4,
@@ -1766,7 +1766,7 @@
           }
         ]
       },
-      "revealToast": "Polar Station aligned spotless\u2014brass gears spinning smooth!",
+      "revealToast": "Polar Station aligned spotless—brass gears spinning smooth!",
       "kind": "cross-wordle"
     },
     {
@@ -1878,7 +1878,7 @@
           }
         ]
       },
-      "revealToast": "Bistro Brook snapped clean\u2014six savory tiles locked!",
+      "revealToast": "Bistro Brook snapped clean—six savory tiles locked!",
       "kind": "cross-wordle"
     },
     {
@@ -1887,7 +1887,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Cartographer's Galley",
-      "subtitle": "Six crisp everyday words\u2014pair off those seven gold tiles cleanly.",
+      "subtitle": "Six crisp everyday words—pair off those seven gold tiles cleanly.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -1963,7 +1963,7 @@
           {
             "row": 2,
             "word": "OLDER",
-            "clue": "More seasoned\u2014like vintage brass or fine cheese"
+            "clue": "More seasoned—like vintage brass or fine cheese"
           },
           {
             "row": 4,
@@ -1985,11 +1985,11 @@
           {
             "col": 4,
             "word": "SERVE",
-            "clue": "Present warm scones\u2014or open a tennis rally"
+            "clue": "Present warm scones—or open a tennis rally"
           }
         ]
       },
-      "revealToast": "Cartographer's Galley aligned in eleven-swap form\u2014atlas closed!",
+      "revealToast": "Cartographer's Galley aligned in eleven-swap form—atlas closed!",
       "kind": "cross-wordle"
     },
     {
@@ -1998,7 +1998,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Compass Bearing Galley",
-      "subtitle": "Nine glowing gold tiles guide you straight from BRAVE to NORTH.",
+      "subtitle": "Nine glowing gold tiles chart a clean path across the brass grid.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2069,7 +2069,7 @@
           {
             "row": 0,
             "word": "BRAVE",
-            "clue": "Courageous\u2014facing a spicy puzzle without flinching"
+            "clue": "Courageous—facing a spicy puzzle without flinching"
           },
           {
             "row": 2,
@@ -2096,11 +2096,11 @@
           {
             "col": 4,
             "word": "EARTH",
-            "clue": "Third planet from the sun\u2014or rich garden soil"
+            "clue": "Third planet from the sun—or rich garden soil"
           }
         ]
       },
-      "revealToast": "True NORTH locked in ten clean swaps\u2014compass approved!",
+      "revealToast": "True NORTH locked in ten clean swaps—compass approved!",
       "kind": "cross-wordle"
     },
     {
@@ -2109,7 +2109,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Baker's Measure Galley",
-      "subtitle": "Six crisp everyday words crossing SCORE and SLICE in eleven smooth swaps.",
+      "subtitle": "Six crisp everyday words interlocked across the press tray in eleven smooth swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2180,17 +2180,17 @@
           {
             "row": 0,
             "word": "SCORE",
-            "clue": "Slash bread dough lightly\u2014or twenty on a tally sheet"
+            "clue": "Slash bread dough lightly—or twenty on a tally sheet"
           },
           {
             "row": 2,
             "word": "INNER",
-            "clue": "Tucked inside\u2014like a calm watchmaker's core"
+            "clue": "Tucked inside—like a calm watchmaker's core"
           },
           {
             "row": 4,
             "word": "EVERY",
-            "clue": "Each and all\u2014as in '___ tile snaps home'"
+            "clue": "Each and all—as in '___ tile snaps home'"
           }
         ],
         "down": [
@@ -2207,11 +2207,11 @@
           {
             "col": 4,
             "word": "EARLY",
-            "clue": "Ahead of the morning rush\u2014when croissants emerge hot"
+            "clue": "Ahead of the morning rush—when croissants emerge hot"
           }
         ]
       },
-      "revealToast": "Baker's Measure aligned clean\u2014every OUNCE and SLICE squared!",
+      "revealToast": "Baker's Measure aligned clean—every OUNCE and SLICE squared!",
       "kind": "cross-wordle"
     },
     {
@@ -2220,7 +2220,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Bistro Hearth Galley",
-      "subtitle": "Seven gold cues weave BROIL, OLIVE, and GUEST across twenty-one tiles.",
+      "subtitle": "Seven glowing gold cues weave six kitchen-table words across twenty-one tiles.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2318,11 +2318,11 @@
           {
             "col": 4,
             "word": "LIMIT",
-            "clue": "Upper boundary\u2014never exceeded by clean craft"
+            "clue": "Upper boundary—never exceeded by clean craft"
           }
         ]
       },
-      "revealToast": "Bistro Hearth locked emerald\u2014serve our GUEST in style!",
+      "revealToast": "Bistro Hearth locked emerald—serve our GUEST in style!",
       "kind": "cross-wordle"
     },
     {
@@ -2331,7 +2331,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Garden Gate Galley",
-      "subtitle": "Six crisp words weaving LATCH, ROBIN, and ABOVE in twelve smooth swaps.",
+      "subtitle": "Six crisp everyday words interlocked neatly in twelve smooth swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2412,7 +2412,7 @@
           {
             "row": 4,
             "word": "ABOVE",
-            "clue": "Floating overhead\u2014like twilight stars crowning the tent"
+            "clue": "Floating overhead—like twilight stars crowning the tent"
           }
         ],
         "down": [
@@ -2424,7 +2424,7 @@
           {
             "col": 2,
             "word": "TABOO",
-            "clue": "Strictly off-limits\u2014like peeking early at an answer"
+            "clue": "Strictly off-limits—like peeking early at an answer"
           },
           {
             "col": 4,
@@ -2433,7 +2433,7 @@
           }
         ]
       },
-      "revealToast": "Garden Gate aligned clean\u2014ROBIN and LATCH locked emerald!",
+      "revealToast": "Garden Gate aligned clean—ROBIN and LATCH locked emerald!",
       "kind": "cross-wordle"
     },
     {
@@ -2442,7 +2442,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Salon Bouquet Galley",
-      "subtitle": "Cross ENVOY, AROMA, and VIOLA across twenty-one gleaming brass tiles.",
+      "subtitle": "Interlock six lively everyday words across twenty-one gleaming brass tiles.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2523,7 +2523,7 @@
           {
             "row": 4,
             "word": "ENACT",
-            "clue": "Stage a lively play\u2014or pass a formal studio rule"
+            "clue": "Stage a lively play—or pass a formal studio rule"
           }
         ],
         "down": [
@@ -2544,7 +2544,7 @@
           }
         ]
       },
-      "revealToast": "Salon Bouquet squared\u2014AROMA and VIOLA chime emerald!",
+      "revealToast": "Salon Bouquet squared—AROMA and VIOLA chime emerald!",
       "kind": "cross-wordle"
     },
     {
@@ -2553,7 +2553,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Parlor Hearth Galley",
-      "subtitle": "Sort POKER, KOALA, and RAYON cleanly in twelve crisp press swaps.",
+      "subtitle": "Sort six crisp parlor-table words cleanly in twelve brisk press swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2624,7 +2624,7 @@
           {
             "row": 0,
             "word": "POKER",
-            "clue": "Iron fireplace rod\u2014or classic five-card bluffing game"
+            "clue": "Iron fireplace rod—or classic five-card bluffing game"
           },
           {
             "row": 2,
@@ -2655,7 +2655,7 @@
           }
         ]
       },
-      "revealToast": "Parlor Hearth settled clean\u2014not one stray tile left!",
+      "revealToast": "Parlor Hearth settled clean—not one stray tile left!",
       "kind": "cross-wordle"
     },
     {
@@ -2664,7 +2664,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Cartographer's Galley",
-      "subtitle": "Link DELTA, DRAWN, and ARENA cleanly across six intersecting words.",
+      "subtitle": "Link six sharp everyday words cleanly across the interlocking brass tray.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2735,7 +2735,7 @@
           {
             "row": 0,
             "word": "DELTA",
-            "clue": "Triangular river mouth\u2014or fourth crisp Greek letter"
+            "clue": "Triangular river mouth—or fourth crisp Greek letter"
           },
           {
             "row": 2,
@@ -2752,7 +2752,7 @@
           {
             "col": 0,
             "word": "DRAWN",
-            "clue": "Hand-inked in charcoal\u2014or tied even at full time"
+            "clue": "Hand-inked in charcoal—or tied even at full time"
           },
           {
             "col": 2,
@@ -2766,7 +2766,7 @@
           }
         ]
       },
-      "revealToast": "Cartographer's Galley locked\u2014DELTA and ARENA shine!",
+      "revealToast": "Cartographer's Galley locked—DELTA and ARENA shine!",
       "kind": "cross-wordle"
     },
     {
@@ -2775,7 +2775,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Typesetter's Balance",
-      "subtitle": "Balance EQUAL, BELOW, and LOWER cleanly in eleven brisk swaps.",
+      "subtitle": "Balance six neat everyday words across the tray in eleven brisk swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2846,12 +2846,12 @@
           {
             "row": 0,
             "word": "EQUAL",
-            "clue": "Balanced perfectly\u2014like twin brass clock weights"
+            "clue": "Balanced perfectly—like twin brass clock weights"
           },
           {
             "row": 2,
             "word": "BELOW",
-            "clue": "Underneath the waterline\u2014or down in the press room"
+            "clue": "Underneath the waterline—or down in the press room"
           },
           {
             "row": 4,
@@ -2873,11 +2873,11 @@
           {
             "col": 4,
             "word": "LOWER",
-            "clue": "Drop gently downward\u2014like a velvet theater curtain"
+            "clue": "Drop gently downward—like a velvet theater curtain"
           }
         ]
       },
-      "revealToast": "Typesetter's Balance achieved\u2014every word reads crisp!",
+      "revealToast": "Typesetter's Balance achieved—every word reads crisp!",
       "kind": "cross-wordle"
     },
     {
@@ -2886,7 +2886,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Matinee Stage Galley",
-      "subtitle": "Weave SCOLD, EXTRA, and DRAMA across twenty-one tiles in eleven swaps.",
+      "subtitle": "Weave six expressive words across twenty-one brass tiles in eleven swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -2962,12 +2962,12 @@
           {
             "row": 2,
             "word": "EXTRA",
-            "clue": "Welcome bonus encores\u2014or silent crowd actor on set"
+            "clue": "Welcome bonus encores—or silent crowd actor on set"
           },
           {
             "row": 4,
             "word": "TERRA",
-            "clue": "Latin earth\u2014paired cleanly with 'firma' underfoot"
+            "clue": "Latin earth—paired cleanly with 'firma' underfoot"
           }
         ],
         "down": [
@@ -2988,7 +2988,7 @@
           }
         ]
       },
-      "revealToast": "Matinee Stage aligned emerald\u2014DRAMA and SHEET glow crisp!",
+      "revealToast": "Matinee Stage aligned emerald—DRAMA and SHEET glow crisp!",
       "kind": "cross-wordle"
     },
     {
@@ -2997,7 +2997,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Harbor Regatta Galley",
-      "subtitle": "Cross MOTIF, YACHT, and TONIC cleanly in eleven press-room swaps.",
+      "subtitle": "Cross six crisp studio words cleanly in eleven press-room swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -3085,21 +3085,21 @@
           {
             "col": 0,
             "word": "MOODY",
-            "clue": "Broodingly atmospheric\u2014like twilight fog on a pier"
+            "clue": "Broodingly atmospheric—like twilight fog on a pier"
           },
           {
             "col": 2,
             "word": "TONIC",
-            "clue": "Crisp fizzy quinine mixer\u2014or lively invigorating boost"
+            "clue": "Crisp fizzy quinine mixer—or lively invigorating boost"
           },
           {
             "col": 4,
             "word": "FIRST",
-            "clue": "Opening edition\u2014as in prized collector's ___ printing"
+            "clue": "Opening edition—as in prized collector's ___ printing"
           }
         ]
       },
-      "revealToast": "Harbor Regatta locked clean\u2014YACHT and TONIC gleam emerald!",
+      "revealToast": "Harbor Regatta locked clean—YACHT and TONIC gleam emerald!",
       "kind": "cross-wordle"
     },
     {
@@ -3108,7 +3108,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Express Card Galley",
-      "subtitle": "Pair DEALT, AGENT, and TRAIN smoothly across twenty-one brass tiles.",
+      "subtitle": "Pair six lively travel-and-table words smoothly across twenty-one brass tiles.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -3189,7 +3189,7 @@
           {
             "row": 4,
             "word": "EATEN",
-            "clue": "Polished off completely\u2014like warm morning almond tarts"
+            "clue": "Polished off completely—like warm morning almond tarts"
           }
         ],
         "down": [
@@ -3201,7 +3201,7 @@
           {
             "col": 2,
             "word": "AGENT",
-            "clue": "Undercover spy\u2014or theatrical talent representative"
+            "clue": "Undercover spy—or theatrical talent representative"
           },
           {
             "col": 4,
@@ -3210,7 +3210,7 @@
           }
         ]
       },
-      "revealToast": "Express Card Galley aligned\u2014all aboard the brass TRAIN!",
+      "revealToast": "Express Card Galley aligned—all aboard the brass TRAIN!",
       "kind": "cross-wordle"
     },
     {
@@ -3219,7 +3219,7 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Artisan Suite Galley",
-      "subtitle": "Interlock BENCH, NOMAD, and HOTEL cleanly in eleven brisk swaps.",
+      "subtitle": "Interlock six crisp everyday words cleanly in eleven brisk swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -3295,7 +3295,7 @@
           {
             "row": 2,
             "word": "ADMIT",
-            "clue": "Confess sheepishly\u2014or punch a crimson fairground pass"
+            "clue": "Confess sheepishly—or punch a crimson fairground pass"
           },
           {
             "row": 4,
@@ -3307,7 +3307,7 @@
           {
             "col": 0,
             "word": "BLAST",
-            "clue": "Joyful lively evening\u2014or crisp brass trumpet fanfare"
+            "clue": "Joyful lively evening—or crisp brass trumpet fanfare"
           },
           {
             "col": 2,
@@ -3321,7 +3321,7 @@
           }
         ]
       },
-      "revealToast": "Artisan Suite checked in spotless\u2014BENCH and HOTEL gleam!",
+      "revealToast": "Artisan Suite checked in spotless—BENCH and HOTEL gleam!",
       "kind": "cross-wordle"
     },
     {
@@ -3424,7 +3424,7 @@
           {
             "col": 2,
             "word": "ALPHA",
-            "clue": "First Greek letter\u2014and the top star in a constellation"
+            "clue": "First Greek letter—and the top star in a constellation"
           },
           {
             "col": 4,
@@ -3433,7 +3433,7 @@
           }
         ]
       },
-      "revealToast": "Starlight Dispatch locked emerald\u2014six crisp entries!",
+      "revealToast": "Starlight Dispatch locked emerald—six crisp entries!",
       "kind": "cross-wordle"
     },
     {
@@ -3541,11 +3541,11 @@
           {
             "col": 4,
             "word": "RALLY",
-            "clue": "Lively tennis exchange\u2014or spirited comeback push"
+            "clue": "Lively tennis exchange—or spirited comeback push"
           }
         ]
       },
-      "revealToast": "Regatta Vitrine aligned clean\u2014oars and relics set!",
+      "revealToast": "Regatta Vitrine aligned clean—oars and relics set!",
       "kind": "cross-wordle"
     },
     {
@@ -3748,14 +3748,14 @@
           {
             "row": 4,
             "word": "KITTY",
-            "clue": "Playful parlor pet\u2014or shared poker chip pot"
+            "clue": "Playful parlor pet—or shared poker chip pot"
           }
         ],
         "down": [
           {
             "col": 0,
             "word": "PLUCK",
-            "clue": "Spirited courage\u2014or a nimble harp-string twang"
+            "clue": "Spirited courage—or a nimble harp-string twang"
           },
           {
             "col": 2,
@@ -3765,11 +3765,11 @@
           {
             "col": 4,
             "word": "ENTRY",
-            "clue": "Contest submission\u2014or arched foyer doorway"
+            "clue": "Contest submission—or arched foyer doorway"
           }
         ]
       },
-      "revealToast": "Parlor Underdog locked spotless\u2014plucky finish!",
+      "revealToast": "Parlor Underdog locked spotless—plucky finish!",
       "kind": "cross-wordle"
     },
     {
@@ -3850,7 +3850,7 @@
           {
             "row": 0,
             "word": "STAND",
-            "clue": "Brass sheet-music rack\u2014or classic sidewalk lemonade booth"
+            "clue": "Brass sheet-music rack—or classic sidewalk lemonade booth"
           },
           {
             "row": 2,
@@ -3860,7 +3860,7 @@
           {
             "row": 4,
             "word": "TITLE",
-            "clue": "Gold-foil book cover banner\u2014or championship trophy crown"
+            "clue": "Gold-foil book cover banner—or championship trophy crown"
           }
         ],
         "down": [
@@ -3872,7 +3872,7 @@
           {
             "col": 2,
             "word": "ABOUT",
-            "clue": "Roughly speaking\u2014or turning a tall schooner onto fresh wind"
+            "clue": "Roughly speaking—or turning a tall schooner onto fresh wind"
           },
           {
             "col": 4,
@@ -3881,7 +3881,7 @@
           }
         ]
       },
-      "revealToast": "Marquee Pavilion solved emerald\u2014curtain call applause!",
+      "revealToast": "Marquee Pavilion solved emerald—curtain call applause!",
       "kind": "cross-wordle"
     },
     {
@@ -3972,7 +3972,7 @@
           {
             "row": 4,
             "word": "EIGHT",
-            "clue": "Octopus arm tally\u2014or smooth figure skated on crisp ice"
+            "clue": "Octopus arm tally—or smooth figure skated on crisp ice"
           }
         ],
         "down": [
@@ -3984,7 +3984,7 @@
           {
             "col": 2,
             "word": "DOING",
-            "clue": "Active verb\u2014as in 'how are you ___ this bright afternoon?'"
+            "clue": "Active verb—as in 'how are you ___ this bright afternoon?'"
           },
           {
             "col": 4,
@@ -3993,7 +3993,7 @@
           }
         ]
       },
-      "revealToast": "Spiced Academy locked clean\u2014sweet precision start to end!",
+      "revealToast": "Spiced Academy locked clean—sweet precision start to end!",
       "kind": "cross-wordle"
     },
     {
@@ -4079,7 +4079,7 @@
           {
             "row": 2,
             "word": "AMISS",
-            "clue": "Slightly out of place\u2014enough to alert a sharp-eyed sleuth"
+            "clue": "Slightly out of place—enough to alert a sharp-eyed sleuth"
           },
           {
             "row": 4,
@@ -4091,7 +4091,7 @@
           {
             "col": 0,
             "word": "SMALL",
-            "clue": "Pocket-sized and charming\u2014the soul of every diorama"
+            "clue": "Pocket-sized and charming—the soul of every diorama"
           },
           {
             "col": 2,
@@ -4101,7 +4101,7 @@
           {
             "col": 4,
             "word": "RISER",
-            "clue": "Vertical step face on a spiral staircase\u2014or early morning bird"
+            "clue": "Vertical step face on a spiral staircase—or early morning bird"
           }
         ]
       },
@@ -4203,7 +4203,7 @@
           {
             "col": 0,
             "word": "SHAFT",
-            "clue": "Slender wooden arrow body\u2014or sunlit beam piercing a dome"
+            "clue": "Slender wooden arrow body—or sunlit beam piercing a dome"
           },
           {
             "col": 2,
@@ -4217,7 +4217,7 @@
           }
         ]
       },
-      "revealToast": "Conservatory Box solved spotless\u2014front-row finish!",
+      "revealToast": "Conservatory Box solved spotless—front-row finish!",
       "kind": "cross-wordle"
     },
     {
@@ -4226,7 +4226,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Typesetter's Bookplate",
-      "subtitle": "Eleven gold tiles cross CRAFT and CABIN\u2014mind the doubled B's!",
+      "subtitle": "Eleven glowing gold tiles anchor a nimble trade—watch for repeating letters!",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4297,7 +4297,7 @@
           {
             "row": 0,
             "word": "CRAFT",
-            "clue": "Skilled handiwork\u2014or a stout sailing vessel"
+            "clue": "Skilled handiwork—or a stout sailing vessel"
           },
           {
             "row": 2,
@@ -4307,19 +4307,19 @@
           {
             "row": 4,
             "word": "NEEDY",
-            "clue": "Clingy\u2014constantly asking for one more hint"
+            "clue": "Clingy—constantly asking for one more hint"
           }
         ],
         "down": [
           {
             "col": 0,
             "word": "CABIN",
-            "clue": "Timber mountain lodge\u2014or a ship's sleeping berth"
+            "clue": "Timber mountain lodge—or a ship's sleeping berth"
           },
           {
             "col": 2,
             "word": "ACUTE",
-            "clue": "Sharp-angled\u2014under ninety crisp geometric degrees"
+            "clue": "Sharp-angled—under ninety crisp geometric degrees"
           },
           {
             "col": 4,
@@ -4328,7 +4328,7 @@
           }
         ]
       },
-      "revealToast": "Typesetter's Bookplate locked in emerald\u2014zero smudged ink!",
+      "revealToast": "Typesetter's Bookplate locked in emerald—zero smudged ink!",
       "kind": "cross-wordle"
     },
     {
@@ -4337,7 +4337,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Foundry Spark Galley",
-      "subtitle": "Six crisp action words crossing SPARK and DRIVE in ten sharp swaps.",
+      "subtitle": "Six crisp action words interlocked tightly in ten sharp brass-tray swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4413,7 +4413,7 @@
           {
             "row": 2,
             "word": "DRIVE",
-            "clue": "Steer along a scenic road\u2014or tee off far"
+            "clue": "Steer along a scenic road—or tee off far"
           },
           {
             "row": 4,
@@ -4425,12 +4425,12 @@
           {
             "col": 0,
             "word": "SADLY",
-            "clue": "Regrettably\u2014how you sigh when the pastry tray empties"
+            "clue": "Regrettably—how you sigh when the pastry tray empties"
           },
           {
             "col": 2,
             "word": "AGILE",
-            "clue": "Nimble on your feet\u2014like a clockwork acrobat"
+            "clue": "Nimble on your feet—like a clockwork acrobat"
           },
           {
             "col": 4,
@@ -4439,7 +4439,7 @@
           }
         ]
       },
-      "revealToast": "Foundry Spark aligned clean\u2014all six press-room words glow!",
+      "revealToast": "Foundry Spark aligned clean—all six press-room words glow!",
       "kind": "cross-wordle"
     },
     {
@@ -4448,7 +4448,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Salon Greeting Galley",
-      "subtitle": "Cross HEART, HELLO, and THEME in eleven crisp press-room swaps.",
+      "subtitle": "Cross six warm everyday words cleanly in eleven crisp press-room swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4519,7 +4519,7 @@
           {
             "row": 0,
             "word": "HEART",
-            "clue": "Crimson card suit\u2014or affectionate patisserie cookie shape"
+            "clue": "Crimson card suit—or affectionate patisserie cookie shape"
           },
           {
             "row": 2,
@@ -4541,7 +4541,7 @@
           {
             "col": 2,
             "word": "AUDIO",
-            "clue": "Crisp recorded foley\u2014paper turns and porcelain clinks"
+            "clue": "Crisp recorded foley—paper turns and porcelain clinks"
           },
           {
             "col": 4,
@@ -4550,7 +4550,7 @@
           }
         ]
       },
-      "revealToast": "Salon Greeting squared clean\u2014HEART and THEME glow emerald!",
+      "revealToast": "Salon Greeting squared clean—HEART and THEME glow emerald!",
       "kind": "cross-wordle"
     },
     {
@@ -4559,7 +4559,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Copper Glaze Galley",
-      "subtitle": "Board #16 finale\u2014link BLOND, UNION, and DONUT in eleven sharp swaps.",
+      "subtitle": "A spicy brass-tray challenge—link six interlocking words in eleven sharp swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4630,7 +4630,7 @@
           {
             "row": 0,
             "word": "BLOND",
-            "clue": "Pale golden roast\u2014like lightly toasted almond flour"
+            "clue": "Pale golden roast—like lightly toasted almond flour"
           },
           {
             "row": 2,
@@ -4640,14 +4640,14 @@
           {
             "row": 4,
             "word": "ERECT",
-            "clue": "Build upright\u2014like a tall brass macaron tower"
+            "clue": "Build upright—like a tall brass macaron tower"
           }
         ],
         "down": [
           {
             "col": 0,
             "word": "BRUTE",
-            "clue": "Sheer force\u2014never needed when clean deduction wins"
+            "clue": "Sheer force—never needed when clean deduction wins"
           },
           {
             "col": 2,
@@ -4661,7 +4661,7 @@
           }
         ]
       },
-      "revealToast": "Sixteen Brass Cross-Wordles mastered\u2014the press bell rings proud!",
+      "revealToast": "Sixteen Brass Cross-Wordles mastered—the press bell rings proud!",
       "kind": "cross-wordle"
     },
     {
@@ -4670,7 +4670,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Lantern Watch Galley",
-      "subtitle": "Interlock VALID, LOYAL, and DWELL cleanly in eleven thoughtful swaps.",
+      "subtitle": "Interlock six sharp everyday words cleanly in eleven thoughtful swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4741,7 +4741,7 @@
           {
             "row": 0,
             "word": "VALID",
-            "clue": "Mathematically sound\u2014passing every solver check"
+            "clue": "Mathematically sound—passing every solver check"
           },
           {
             "row": 2,
@@ -4751,7 +4751,7 @@
           {
             "row": 4,
             "word": "LOYAL",
-            "clue": "Steadfast and true\u2014like an everyday puzzle regular"
+            "clue": "Steadfast and true—like an everyday puzzle regular"
           }
         ],
         "down": [
@@ -4772,7 +4772,7 @@
           }
         ]
       },
-      "revealToast": "Lantern Watch squared\u2014VALID, LOYAL, and DWELL gleam!",
+      "revealToast": "Lantern Watch squared—VALID, LOYAL, and DWELL gleam!",
       "kind": "cross-wordle"
     },
     {
@@ -4781,7 +4781,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Grand Finale #24 Galley",
-      "subtitle": "Crown Board #24 weaving FROTH, FINCH, and HARDY in eleven crisp swaps!",
+      "subtitle": "A spicy showcase tray—weave six crisp words together in eleven clean swaps!",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4857,7 +4857,7 @@
           {
             "row": 2,
             "word": "NICER",
-            "clue": "Kinder and smoother\u2014like a well-edited Tuesday clue"
+            "clue": "Kinder and smoother—like a well-edited Tuesday clue"
           },
           {
             "row": 4,
@@ -4874,7 +4874,7 @@
           {
             "col": 2,
             "word": "OCCUR",
-            "clue": "Pop up suddenly\u2014like a sparkling 'Aha!' realization"
+            "clue": "Pop up suddenly—like a sparkling 'Aha!' realization"
           },
           {
             "col": 4,
@@ -4883,7 +4883,7 @@
           }
         ]
       },
-      "revealToast": "Twenty-four Brass Cross-Wordles mastered\u2014grand press encore!",
+      "revealToast": "Twenty-four Brass Cross-Wordles mastered—grand press encore!",
       "kind": "cross-wordle"
     },
     {
@@ -4892,7 +4892,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Harbor Fleet Galley",
-      "subtitle": "Weave STUFF, UNITE, and FLEET cleanly in twelve thoughtful swaps.",
+      "subtitle": "Weave six lively everyday words cleanly in twelve thoughtful swaps.",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -4968,7 +4968,7 @@
           {
             "row": 2,
             "word": "ALIKE",
-            "clue": "Cut from the very same cloth\u2014like two peas in a pod"
+            "clue": "Cut from the very same cloth—like two peas in a pod"
           },
           {
             "row": 4,
@@ -4990,11 +4990,11 @@
           {
             "col": 4,
             "word": "FLEET",
-            "clue": "Armada of tall wooden schooners\u2014or swift on one's feet"
+            "clue": "Armada of tall wooden schooners—or swift on one's feet"
           }
         ]
       },
-      "revealToast": "Harbor Fleet aligned emerald\u2014UNITE and SHAPE lock home!",
+      "revealToast": "Harbor Fleet aligned emerald—UNITE and SHAPE lock home!",
       "kind": "cross-wordle"
     },
     {
@@ -5002,8 +5002,8 @@
       "order": 45,
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
-      "title": "Board #32 Trend Galley",
-      "subtitle": "Crown Board #32 crossing IMAGE, USAGE, and TREND in twelve crisp swaps!",
+      "title": "Gilded Press Galley",
+      "subtitle": "A sharp interlocking finale—align six crisp words in twelve clean swaps!",
       "rows": 5,
       "cols": 5,
       "screwCells": [
@@ -5074,7 +5074,7 @@
           {
             "row": 0,
             "word": "SQUAT",
-            "clue": "Low and sturdy\u2014like a stout cast-iron cocoa kettle"
+            "clue": "Low and sturdy—like a stout cast-iron cocoa kettle"
           },
           {
             "row": 2,
@@ -5084,14 +5084,14 @@
           {
             "row": 4,
             "word": "TREAD",
-            "clue": "Patterned wooden stair step\u2014or walk softly on thin ice"
+            "clue": "Patterned wooden stair step—or walk softly on thin ice"
           }
         ],
         "down": [
           {
             "col": 0,
             "word": "SAINT",
-            "clue": "Remarkably patient figure\u2014or alpine rescue Bernard"
+            "clue": "Remarkably patient figure—or alpine rescue Bernard"
           },
           {
             "col": 2,
@@ -5105,7 +5105,7 @@
           }
         ]
       },
-      "revealToast": "Thirty-two Brass Cross-Wordles mastered\u2014grand studio salute!",
+      "revealToast": "Thirty-two Brass Cross-Wordles mastered—grand studio salute!",
       "kind": "cross-wordle"
     },
     {
@@ -5196,14 +5196,14 @@
           {
             "row": 4,
             "word": "ELDER",
-            "clue": "Wise senior\u2014or purple-berried hedgerow shrub"
+            "clue": "Wise senior—or purple-berried hedgerow shrub"
           }
         ],
         "down": [
           {
             "col": 0,
             "word": "ANKLE",
-            "clue": "Slim joint above the boot\u2014twisted on cobblestones"
+            "clue": "Slim joint above the boot—twisted on cobblestones"
           },
           {
             "col": 2,
@@ -5217,7 +5217,7 @@
           }
         ]
       },
-      "revealToast": "Express Academy solved emerald\u2014head of the class!",
+      "revealToast": "Express Academy solved emerald—head of the class!",
       "kind": "cross-wordle"
     },
     {
@@ -5329,7 +5329,7 @@
           }
         ]
       },
-      "revealToast": "Viaduct Trattoria aligned clean\u2014forty Cross-Wordles deep!",
+      "revealToast": "Viaduct Trattoria aligned clean—forty Cross-Wordles deep!",
       "kind": "cross-wordle"
     },
     {
@@ -5410,7 +5410,7 @@
           {
             "row": 0,
             "word": "SLIDE",
-            "clue": "Smooth brass trombone tube\u2014or glass plate under a lens"
+            "clue": "Smooth brass trombone tube—or glass plate under a lens"
           },
           {
             "row": 2,
@@ -5420,7 +5420,7 @@
           {
             "row": 4,
             "word": "DRYER",
-            "clue": "Warm tumbling laundry drum\u2014or hairstylist's handheld blower"
+            "clue": "Warm tumbling laundry drum—or hairstylist's handheld blower"
           }
         ],
         "down": [
@@ -5437,11 +5437,11 @@
           {
             "col": 4,
             "word": "ETHER",
-            "clue": "Clear upper sky of old astronomy\u2014or airy broadcast waves"
+            "clue": "Clear upper sky of old astronomy—or airy broadcast waves"
           }
         ]
       },
-      "revealToast": "Brass Chronicle locked clean\u2014wry precision in every swap!",
+      "revealToast": "Brass Chronicle locked clean—wry precision in every swap!",
       "kind": "cross-wordle"
     },
     {
@@ -5532,7 +5532,7 @@
           {
             "row": 4,
             "word": "HORSE",
-            "clue": "Carved wooden carousel charger\u2014or chess knight's silhouette"
+            "clue": "Carved wooden carousel charger—or chess knight's silhouette"
           }
         ],
         "down": [
@@ -5553,7 +5553,7 @@
           }
         ]
       },
-      "revealToast": "Carousel Stanza aligned emerald\u2014pure lyrical craft!",
+      "revealToast": "Carousel Stanza aligned emerald—pure lyrical craft!",
       "kind": "cross-wordle"
     },
     {
@@ -5634,7 +5634,7 @@
           {
             "row": 0,
             "word": "SPLIT",
-            "clue": "Divide the last warm scone\u2014or leave two bowling pins wide apart"
+            "clue": "Divide the last warm scone—or leave two bowling pins wide apart"
           },
           {
             "row": 2,
@@ -5644,7 +5644,7 @@
           {
             "row": 4,
             "word": "MINCE",
-            "clue": "Chop fragrant garlic fine\u2014or never ___ words in plain speech"
+            "clue": "Chop fragrant garlic fine—or never ___ words in plain speech"
           }
         ],
         "down": [
@@ -5665,7 +5665,7 @@
           }
         ]
       },
-      "revealToast": "Fifty Cross-Wordles deep\u2014Flax Herbarium locked spotless!",
+      "revealToast": "Fifty Cross-Wordles deep—Flax Herbarium locked spotless!",
       "kind": "cross-wordle"
     }
   ]

@@ -573,7 +573,9 @@ def main() -> int:
         assert not missing_packs, f"Cannot emit final Vol. 5 manifest while packs are missing: {missing_packs}"
 
         m_path = REPO_ROOT / "public/puzzles/vol5/manifest.json"
-        m_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        tmp_m = m_path.with_suffix(".json.tmp")
+        tmp_m.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
+        tmp_m.replace(m_path)
         print(f"  [EMITTED] {m_path} (12 pages, schema-valid)")
 
         gallery_png = REPO_ROOT / "assets-raw/art/qa-vol5-gallery.png"

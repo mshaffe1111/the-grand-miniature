@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "volume": 5,
+  "issueTitle": "The Cloud-Top Botanical Observatory",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroHotAirBalloons": true,
+    "zeroStockMugsCatsBookshelves": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "totalQueuedSoloPlates": 17,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)"
+  },
+  "hangmanStages": [
+    {
+      "stage": 1,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, lighting, sunlit Cloud-Top Botanical Observatory wooden deck, sky headroom, lush cloud-petal blossom planter bed, and brass-and-silk diamond astronomical weather-kite of the reference image. Change ONLY the rigging action for Stage 1 of 6: the FAR-LEFT brass cleat (#1 of 6) on the curved mahogany rail has sprung cleanly unlatched with its brass pin popping free and a tiny golden spark, leaving 5 sapphire-brass cleats still locked fast; the weather-kite tilts slightly higher into the sunlit breeze while the bespectacled Star-Gardener in an emerald botanist apron glances up with amused surprise. ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 2,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, sunlit Cloud-Top Observatory deck, cloud-petal blossom planter bed, and brass diamond weather-kite of the reference image. Change ONLY the rigging action for Stage 2 of 6: the TWO LEFTMOST brass cleats (#1 and #2 of 6) on the mahogany balustrade are now unlatched with loose curling ropes, leaving 4 sapphire-brass cleats still fast; the weather-kite pulls higher tugging the crimson silk tether taut while the Star-Gardener plants boots firmly leaning back on the walnut planks with determined comic grit. ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 3,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, sunlit Cloud-Top Observatory deck, cloud-petal blossom planter bed, and brass diamond weather-kite of the reference image. Change ONLY the rigging action for Stage 3 of 6: THREE brass cleats on the left (#1, #2, #3 of 6) have popped loose with whipping silk lines while 3 cleats on the right hold fast; a brisk cumulus gust ruffles the Star-Gardener's emerald apron and tips their wide straw-and-brass hat sideways as they brace hard against the rising weather-kite. ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 4,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, sunlit Cloud-Top Observatory deck, cloud-petal blossom planter bed, and brass diamond weather-kite of the reference image. Change ONLY the rigging action for Stage 4 of 6: FOUR brass cleats (#1 through #4 of 6) are unlatched with fluttering lines and only TWO sapphire-brass cleats on the right remain locked; the Star-Gardener's boots lift a few inches off the deck as the soaring weather-kite tugs upward, eyes wide with theatrical vaudeville comedy. ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 5,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, sunlit Cloud-Top Observatory deck, cloud-petal blossom planter bed, and brass diamond weather-kite of the reference image. Change ONLY the rigging action for Stage 5 of 6 (maximum tension): FIVE brass cleats (#1 through #5) are popped wide open, and ONLY the FINAL 6th brass cleat on the far right still holds—glowing warm amber-gold with straining tension sparks! The Star-Gardener dangles comically mid-air gripping the silk kite line with legs kicking and straw hat floating slightly off their head. ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    },
+    {
+      "stage": 6,
+      "anchor": "assets-raw/art/vol5-stargardener-stage0-master.png",
+      "prompt": "Ultra-HD 19th-century European storybook gouache and inked watercolor illustration matching the exact fixed camera angle, sunlit Cloud-Top Observatory deck, mahogany balustrade, and fluffy cloud-petal blossom planter bed of the reference image. Change ONLY the climax for Stage 6 of 6 (harmless joyful slapstick): ALL SIX brass cleats on the rail are unlatched and empty; the brass-and-silk diamond weather-kite sails merrily high into the golden cumulus clouds trailing silk ribbons, while the Star-Gardener has tumbled completely harmlessly upside-down into the big fluffy white-and-blush cloud-petal blossom cushion planter bed with only their boots and emerald apron hem sticking comically up amid floating petals and sparkling golden stars. ZERO injury, ZERO text, ZERO numerals, ZERO speech bubbles, ZERO hot-air balloons."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v5-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v5sd-astrolabe-pointer",
+      "v5sd-lantern-hook",
+      "v5sd-kite-bows",
+      "v5sd-terrarium-bud",
+      "v5sd-watering-rose",
+      "v5sd-shears-open",
+      "v5sd-pot-bands",
+      "v5sd-moth-perch"
+    ],
+    "plateAPrompt": "Ultra-HD 19th-century European storybook gouache and crisp ink-and-watercolor illustration, 3:2 landscape view of a sunlit Cloud-Top Botanical Observatory potting and optics wooden workbench perched on a high balcony overlooking golden cumulus clouds and a verdigris glasshouse arch. Cleanly separate 8 distinct well-spaced hero props across the bench with generous visual breathing room around every prop: (1) upper-left: hanging verdigris brass oil lantern suspended from a SHORT 2-link brass chain; (2) upper-center-left: antique brass tabletop astrolabe on a wooden stand with its pointer arm aimed diagonally UP-LEFT; (3) upper-right: folded silk weather-kite resting against the arch with exactly THREE crimson silk ribbon bows tied along its tail; (4) mid-left: long-spouted copper watering can fitted with a wide flared perforated sprinkler rose on its spout tip; (5) mid-center: clear domed glass bell terrarium housing exactly TWO coiled emerald fern fiddleheads; (6) mid-right: antique brass pruning shears resting TIGHTLY CLOSED on the cedar bench; (7) lower-left: terracotta lunar-orchid pot ringed with exactly TWO horizontal inlaid brass bands around its upper rim; (8) lower-right: pale luminous cream moon-moth perched cleanly on the LEFT rim of a round brass seed-sorting tray. Rich sunlit warmth, razor-sharp detail, ZERO text, ZERO numerals, ZERO coffee mugs, ZERO cats, ZERO hot-air balloons.",
+    "plateBPrompt": "Edit ONLY the exact 8 well-spaced props from the reference Plate A image while keeping camera angle, lighting, clouds, woodgrain, glasshouse arch, and every background pixel 100% locked and identical: (1) upper-left lantern: lengthen its brass chain from 2 links to 5 links so the lantern hangs noticeably lower; (2) upper-center-left astrolabe: rotate its brass pointer arm 35 degrees clockwise so it aims UP-RIGHT instead of up-left; (3) upper-right weather-kite tail: remove one crimson ribbon bow so only TWO bows remain instead of three; (4) mid-left copper watering can: remove the flared sprinkler rose so the spout tip is bare and narrow; (5) mid-center glass bell terrarium: add a clear THIRD tall emerald fern fiddlehead unfurling beside the two existing ones; (6) mid-right brass pruning shears: spring the blades WIDE OPEN instead of closed; (7) lower-left terracotta pot: remove the lower brass ring so only ONE single inlaid brass band remains around its rim; (8) lower-right pale moon-moth: move the moon-moth cleanly across to perch on the OPPOSITE RIGHT rim of the brass seed-sorting tray. ZERO other changes, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v5-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead storybook gouache tabletop still-life inside the sunlit Cloud-Top Botanical Observatory: blank beveled ivory-and-brass mosaic tile squares arranged on a warm walnut desk beside a beveled optical glass prism casting a delicate rainbow across pressed fern fronds and brass calipers. Warm morning sky glow, rich tactile depth, full-bleed framing, ZERO letters, ZERO numerals, ZERO text, ZERO coffee mugs, ZERO balloons."
+    },
+    {
+      "thumb": "v5-p03.webp",
+      "anchor": "assets-raw/art/vol5-starchart-clean-colored.png",
+      "prompt": "Ultra-HD 4:3 storybook gouache overhead tabletop still-life showing the exact completed jewel-toned 17th-century Ukiyo-e celestial armillary and lunar orchid woodblock print from the reference image resting warmly on a sunlit walnut observatory drafting table, flanked neatly by antique brass compass dividers, a crystal inkwell, and fresh violet orchid petals. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p04.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the Cloud-Top Botanical Observatory: a gleaming miniature antique brass refractor telescope lens barrel resting beside dark walnut and warm ivory inlaid square mosaic tiles and coiled emerald fern fronds on a sunlit cedar bench overlooking clouds. Full-bleed framing, ZERO numbers, ZERO letters, ZERO text."
+    },
+    {
+      "thumb": "v5-p05.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the Cloud-Top Botanical Observatory: miniature vintage emerald-green, sunburst-gold, and slate-brass letterpress stamp blocks embossed with tiny crescent-moon, star, and orchid flower reliefs (NO alphabet letters!) arranged inside a carved walnut compositor tray on a sunlit cloud-deck balcony rail. Full-bleed framing, ZERO letters, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p06.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the Cloud-Top Botanical Observatory: a gleaming antique brass magnifying glass resting atop a parchment botanical constellation field sketch with pressed emerald leaves, delicate brass pointer pins, and golden morning cloudlight streaming through verdigris glass panes. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p08.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the Cloud-Top Botanical Observatory: four miniature glazed ceramic sorting dishes (sunburst gold, emerald leaf, celestial sapphire, royal plum) holding tiny pressed garden blossoms, miniature brass planets, milky crystal cloud beads, and tiny gilded brass spyglasses arranged gracefully on warm walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p09.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the Cloud-Top Botanical Observatory: a playful Victorian optical curiosity tray holding a tiny brass hourglass balanced atop a silver pocket compass, split brass astronomical rings, and delicate star-shaped paper silhouettes illuminated by warm golden cloudlight. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p10.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache detective tabletop still-life inside the twilight Cloud-Top Botanical Observatory: an empty lifted glass bell-jar standing over a small brass orchid pedestal with glowing golden pollen dust leading beside an antique brass jeweler's loupe, silver pruning shears, and a fallen emerald silk ribbon on dark walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v5-p11.webp",
+      "prompt": "Ultra-HD 4:3 storybook gouache tabletop still-life inside the sunlit Cloud-Top Botanical Observatory: a miniature gleaming brass mechanical orrery with tiny orbiting glass planets beside an inlaid checkered ebony-and-ivory astrolabe board, gold nib pen, and blooming midnight-violet moon-orchids with sunlit cumulus clouds glowing beyond the glass arch. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    }
+  ]
+}

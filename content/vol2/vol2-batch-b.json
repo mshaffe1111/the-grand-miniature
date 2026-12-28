@@ -28,9 +28,18 @@
         "OWL#IRK",
         "WED#NAY"
       ],
-      "starterLetters": ["E", "D", "S"],
+      "starterLetters": [
+        "E",
+        "D",
+        "S"
+      ],
       "distinctLetterCount": 18,
-      "marqueeWords": ["BEETLES", "BEACHES", "EMERALD", "DOLPHIN"],
+      "marqueeWords": [
+        "BEETLES",
+        "BEACHES",
+        "EMERALD",
+        "DOLPHIN"
+      ],
       "completionStamp": "DECODED",
       "completionToast": "All eighteen numbers cracked—not a single written clue required."
     },
@@ -50,11 +59,26 @@
           "startWord": "COLD",
           "endWord": "WARM",
           "rungs": [
-            { "word": "COLD", "clue": "Chilly enough to see your breath on the front porch" },
-            { "word": "CORD", "clue": "Braided parcel string, or a neat stack of split firewood" },
-            { "word": "WORD", "clue": "Single dictionary entry—or a brief spoken promise" },
-            { "word": "WORM", "clue": "Pink soil tunneler surfacing after an April shower" },
-            { "word": "WARM", "clue": "Toasty as cotton socks pulled from a laundry basket" }
+            {
+              "word": "COLD",
+              "clue": "Chilly enough to see your breath on the front porch"
+            },
+            {
+              "word": "CORD",
+              "clue": "Braided parcel string, or a neat stack of split firewood"
+            },
+            {
+              "word": "WORD",
+              "clue": "Single dictionary entry—or a brief spoken promise"
+            },
+            {
+              "word": "WORM",
+              "clue": "Pink soil tunneler surfacing after an April shower"
+            },
+            {
+              "word": "WARM",
+              "clue": "Toasty as cotton socks pulled from a laundry basket"
+            }
           ],
           "revealToast": "Four crisp letter swaps and the woodstove is officially roaring."
         },
@@ -65,11 +89,26 @@
           "startWord": "BOAT",
           "endWord": "TENT",
           "rungs": [
-            { "word": "BOAT", "clue": "Timber hull bobbing peacefully beside a weathered pier" },
-            { "word": "BOLT", "clue": "Threaded steel fastener—or a sudden lightning flash" },
-            { "word": "BELT", "clue": "Buckled leather strap holding up weekend trousers" },
-            { "word": "BENT", "clue": "Crooked like an iron nail that dodged the hammer" },
-            { "word": "TENT", "clue": "Canvas A-frame shelter pitched under tall conifers" }
+            {
+              "word": "BOAT",
+              "clue": "Timber hull bobbing peacefully beside a weathered pier"
+            },
+            {
+              "word": "BOLT",
+              "clue": "Threaded steel fastener—or a sudden lightning flash"
+            },
+            {
+              "word": "BELT",
+              "clue": "Buckled leather strap holding up weekend trousers"
+            },
+            {
+              "word": "BENT",
+              "clue": "Crooked like an iron nail that dodged the hammer"
+            },
+            {
+              "word": "TENT",
+              "clue": "Canvas A-frame shelter pitched under tall conifers"
+            }
           ],
           "revealToast": "Docked the dinghy, drove the stakes, and beat the dusk mosquitoes."
         },
@@ -80,11 +119,26 @@
           "startWord": "SAND",
           "endWord": "GOLD",
           "rungs": [
-            { "word": "SAND", "clue": "Fine coastal grit that sneaks into every sneaker" },
-            { "word": "BAND", "clue": "Garage quartet, or a stretchy rubber loop" },
-            { "word": "BOND", "clue": "Firm glue grip, or a tuxedoed secret agent" },
-            { "word": "BOLD", "clue": "Heavy typeface weight—or fearless enough to leap" },
-            { "word": "GOLD", "clue": "Gleaming yellow medal for the top podium finisher" }
+            {
+              "word": "SAND",
+              "clue": "Fine coastal grit that sneaks into every sneaker"
+            },
+            {
+              "word": "BAND",
+              "clue": "Garage quartet, or a stretchy rubber loop"
+            },
+            {
+              "word": "BOND",
+              "clue": "Firm glue grip, or a tuxedoed secret agent"
+            },
+            {
+              "word": "BOLD",
+              "clue": "Heavy typeface weight—or fearless enough to leap"
+            },
+            {
+              "word": "GOLD",
+              "clue": "Gleaming yellow medal for the top podium finisher"
+            }
           ],
           "revealToast": "Sifted a whole shoreline of grit and struck pure twenty-four-karat ink."
         },
@@ -95,12 +149,30 @@
           "startWord": "HEAD",
           "endWord": "TAIL",
           "rungs": [
-            { "word": "HEAD", "clue": "Crowned portrait face of a freshly minted quarter" },
-            { "word": "HEAL", "clue": "Mend smoothly after a scraped knee or stubbed toe" },
-            { "word": "TEAL", "clue": "Deep blue-green shade named after a pond duck" },
-            { "word": "TELL", "clue": "Spin a bedtime fable—or an obvious poker giveaway" },
-            { "word": "TALL", "clue": "Lanky enough to reach the high pantry cupboard" },
-            { "word": "TAIL", "clue": "Reverse coin toss—or what an eager puppy wags" }
+            {
+              "word": "HEAD",
+              "clue": "Crowned portrait face of a freshly minted quarter"
+            },
+            {
+              "word": "HEAL",
+              "clue": "Mend smoothly after a scraped knee or stubbed toe"
+            },
+            {
+              "word": "TEAL",
+              "clue": "Deep blue-green shade named after a pond duck"
+            },
+            {
+              "word": "TELL",
+              "clue": "Spin a bedtime fable—or an obvious poker giveaway"
+            },
+            {
+              "word": "TALL",
+              "clue": "Lanky enough to reach the high pantry cupboard"
+            },
+            {
+              "word": "TAIL",
+              "clue": "Reverse coin toss—or what an eager puppy wags"
+            }
           ],
           "revealToast": "Five steps from portrait to reverse—call it in the air next time."
         }
@@ -112,12 +184,24 @@
       "type": "letter-wheel",
       "shortTitle": "Letter Wheel",
       "title": "Paper Beehive",
-      "subtitle": "Build 4+ letter words using the center ink tile every time—spot the 7-letter pangram for bonus ink.",
+      "subtitle": "Build 4+ letter words using the center tile every time—spot the 7-letter pangram for extra ink.",
       "ranks": [
-        { "id": "scribbler", "label": "Scribbler" },
-        { "id": "wordsmith", "label": "Wordsmith" },
-        { "id": "inkmaster", "label": "Inkmaster" },
-        { "id": "chief-editor", "label": "Chief Editor" }
+        {
+          "id": "scribbler",
+          "label": "Scribbler"
+        },
+        {
+          "id": "wordsmith",
+          "label": "Wordsmith"
+        },
+        {
+          "id": "inkmaster",
+          "label": "Inkmaster"
+        },
+        {
+          "id": "chief-editor",
+          "label": "Chief Editor"
+        }
       ],
       "pangramToast": "PANGRAM STAMPED! Every single petal on the wheel put to good use.",
       "hives": [
@@ -126,17 +210,37 @@
           "order": 1,
           "title": "Summer Reading Porch",
           "center": "G",
-          "outer": ["A", "D", "E", "I", "N", "R"],
-          "featuredPangrams": ["READING", "GARDENING", "DRAINAGE"],
-          "flavorNote": "Three everyday pangrams tucked into one airy porch hive—zero cheap S-plurals."
+          "outer": [
+            "A",
+            "D",
+            "E",
+            "I",
+            "N",
+            "R"
+          ],
+          "featuredPangrams": [
+            "READING",
+            "GARDENING",
+            "DRAINAGE"
+          ],
+          "flavorNote": "Three everyday pangrams tucked into one airy porch wheel."
         },
         {
           "id": "lw02-pier",
           "order": 2,
           "title": "Sunshower Over the Pier",
           "center": "B",
-          "outer": ["A", "I", "N", "O", "R", "W"],
-          "featuredPangrams": ["RAINBOW"],
+          "outer": [
+            "A",
+            "I",
+            "N",
+            "O",
+            "R",
+            "W"
+          ],
+          "featuredPangrams": [
+            "RAINBOW"
+          ],
           "flavorNote": "Follow a quick coastal squall until all seven letters arch across the sky."
         },
         {
@@ -144,8 +248,17 @@
           "order": 3,
           "title": "Campfire Packing List",
           "center": "K",
-          "outer": ["A", "B", "E", "L", "N", "T"],
-          "featuredPangrams": ["BLANKET"],
+          "outer": [
+            "A",
+            "B",
+            "E",
+            "L",
+            "N",
+            "T"
+          ],
+          "featuredPangrams": [
+            "BLANKET"
+          ],
           "flavorNote": "Sharp consonant K in the center keeps every four-letter find crisp and honest."
         }
       ]
@@ -157,7 +270,7 @@
       "shortTitle": "Mazes & Zip",
       "title": "Ink-Trail Routes",
       "subtitle": "Drag one continuous press-ink path with your thumb—lift and rewind anytime without smudging.",
-      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant undo-backtrack.",
+      "touchNote": "Continuous finger-drag draws live fountain-pen ink with magnetic corridor assist and instant step-back undo.",
       "puzzles": [
         {
           "id": "mz01-hedge",

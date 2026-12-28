@@ -10,11 +10,18 @@ import {
 } from '../../contracts';
 import { getSudokuWitLine } from '../shared/livingWorldWit';
 import { getVol2SudokuReplayPool } from '../shared/vol2ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedPack11Module,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazySudokuBoards,
   isCampaignPuzzleId,
-  loadPack11Module,
+  loadLazySudokuBoards,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -54,35 +61,43 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   const baseReplayPool = useMemo(() => getVol2SudokuReplayPool(puzzle), [puzzle]);
   const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedPack11Module()?.getPack11SudokuBoards(puzzle.size) ?? null,
-    () => loadPack11Module().then((m) => m.getPack11SudokuBoards(puzzle.size)),
-    `sudoku-p11:${puzzle.id}:${puzzle.size}`,
+    () => getCachedLazySudokuBoards(puzzle.size),
+    () => loadLazySudokuBoards(puzzle.size),
+    `sudoku-lazy:${puzzle.id}:${puzzle.size}`,
   );
   const replayPool = useMemo(() => {
     if (pack11Boards.length === 0) return baseReplayPool;
     const seen = new Set(baseReplayPool.map((b) => b.id));
     return [...baseReplayPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, pack11Boards]);
-  const [replayIndex, setReplayIndex] = useState<number>(() => {
-    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
-  });
+  const [replayIndex, setReplayIndex] = useState<number>(() =>
+    resolveSavedBoardIndex(
+      replayPool,
+      savedState as (SudokuState & { replayIndex?: number; boardId?: string }) | null,
+    ),
+  );
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
   const [state, setState] = useState<SudokuState>(() =>
-    hydrateSudokuState(activePuzzle, savedState),
+    hydrateSudokuState(activePuzzle, guardSavedStateForBoard(savedState, activePuzzle.id)),
   );
-  const deepSudokuHydratedRef = useRef(false);
+  const deepSudokuHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepSudokuHydratedRef.current) return;
-    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (lazyLoading || deepSudokuHydratedForRef.current === puzzle.id) return;
+    deepSudokuHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (SudokuState & { replayIndex?: number; boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepSudokuHydratedRef.current = true;
       const targetBoard = replayPool[savedIdx] ?? puzzle;
       setReplayIndex(savedIdx);
       replayIndexRef.current = savedIdx;
       activePuzzleRef.current = targetBoard;
-      const next = hydrateSudokuState(targetBoard, savedState);
+      const next = hydrateSudokuState(
+        targetBoard,
+        guardSavedStateForBoard(savedState, targetBoard.id),
+      );
       setState(next);
       stateRef.current = next;
       solvedFiredRef.current = isSudokuSolved(next, targetBoard);
@@ -104,14 +119,22 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   const hintTimerRef = useRef<number | null>(null);
   const prevSavedStateRef = useRef<SudokuState | null | undefined>(savedState);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const clampedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (SudokuState & { replayIndex?: number; boardId?: string }) | null,
+    );
     const targetBoard = replayPool[clampedIdx] ?? puzzle;
     setReplayIndex(clampedIdx);
     replayIndexRef.current = clampedIdx;
     activePuzzleRef.current = targetBoard;
-    const next = hydrateSudokuState(targetBoard, savedState);
+    const next = hydrateSudokuState(
+      targetBoard,
+      guardSavedStateForBoard(savedState, targetBoard.id),
+    );
     setState(next);
     stateRef.current = next;
     setHintBanner('');
@@ -142,14 +165,16 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       setHintBanner('');
       setWitToast('');
       startedAtRef.current = Date.now();
-      setReplayIndex(0);
-      replayIndexRef.current = 0;
-      activePuzzleRef.current = puzzle;
-      const fresh = createInitialSudokuState(puzzle);
+      const curIdx = Math.min(Math.max(0, replayIndexRef.current), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      setReplayIndex(curIdx);
+      replayIndexRef.current = curIdx;
+      activePuzzleRef.current = curBoard;
+      const fresh = createInitialSudokuState(curBoard);
       stateRef.current = fresh;
       setState(fresh);
     }
-  }, [puzzle, savedState]);
+  }, [puzzle, replayPool, savedState]);
 
   // Guard against transient dimension mismatch if puzzle.size switches (e.g. 6x6 -> 9x9) before useEffect rehydrates
   const renderState = useMemo(
@@ -157,7 +182,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       state.values.length === activePuzzle.size &&
       state.notes.length === activePuzzle.size
         ? state
-        : hydrateSudokuState(activePuzzle, savedState),
+        : hydrateSudokuState(activePuzzle, guardSavedStateForBoard(savedState, activePuzzle.id)),
     [activePuzzle, savedState, state],
   );
 
@@ -167,13 +192,18 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeSudokuProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused:
-      lazyLoading &&
-      ((savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
-        baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (SudokuState & { replayIndex?: number; boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const conflicts = useMemo(
     () => findSudokuConflicts(renderState.values, activePuzzle),
@@ -195,7 +225,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       stateRef.current = next;
       setState(next);
       const pct = computeSudokuProgressPercent(next, targetBoard);
-      onStateChange(stripTransientUndoForSave(envelope), pct);
+      onStateChange(withBoardSaveStamp(envelope, targetBoard.id), pct);
 
       if (isSudokuSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
@@ -206,8 +236,10 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
             targetBoard.id,
             targetBoard.size === 6 ? 'solved6x6' : 'solved9x9',
           );
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.size <= 6 ? 'easy' : 'medium',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: solvedWit ?? targetBoard.flavorNote,
@@ -232,22 +264,52 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextBoard = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      halfwayShownRef.current = false;
+      setCelebrating(false);
+      setHintBanner('');
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      setReplayIndex(clampedIdx);
+      replayIndexRef.current = clampedIdx;
+      activePuzzleRef.current = nextBoard;
+      onPlayFoley('page_flip');
+      persistState(createInitialSudokuState(nextBoard), nextBoard, clampedIdx);
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handlePlayBonusBoard = useCallback(() => {
     if (replayPool.length <= 1) return;
     const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
-    const nextBoard = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    halfwayShownRef.current = false;
-    setCelebrating(false);
-    setHintBanner('');
-    setWitToast('');
-    startedAtRef.current = Date.now();
-    setReplayIndex(nextIdx);
-    replayIndexRef.current = nextIdx;
-    activePuzzleRef.current = nextBoard;
-    onPlayFoley('page_flip');
-    persistState(createInitialSudokuState(nextBoard), nextBoard, nextIdx);
-  }, [onPlayFoley, persistState, puzzle, replayPool]);
+    handleJumpToBoard(nextIdx);
+  }, [handleJumpToBoard, replayPool.length]);
+
+  const sudokuSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Sudoku #${idx + 1}`,
+        difficulty: b.size <= 6 ? 'easy' : 'medium',
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: sudokuSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Publish Shell PaperLogicPad spec (sudoku-6 or sudoku-9)
   useEffect(() => {
@@ -256,7 +318,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       logicMode: activePuzzle.size === 6 ? 'sudoku-6' : 'sudoku-9',
       activeLogicTool: state.tool,
     });
-  }, [activePuzzle.size, isSolvedNow, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.id, activePuzzle.size, isSolvedNow, onKeyboardSpecChange, replayIndex, state.tool]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -288,7 +350,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   // Crisp <= 65 char Context Strip (wired with Vol. 2 nautical wit + clean fallback!)
   useEffect(() => {
     const pct = computeSudokuProgressPercent(renderState, activePuzzle);
-    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       const solvedWit = getSudokuWitLine(
         activePuzzle.id,
@@ -765,6 +827,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
             <button
               type="button"
               data-sudoku-next="true"
+              data-next-puzzle-btn="true"
               onClick={handlePlayBonusBoard}
               style={{
                 minHeight: '44px',
@@ -788,8 +851,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
               }}
             >
               {replayIndex + 1 < replayPool.length
-                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
-                : `Replay Board (1/${replayPool.length}) →`}
+                ? `Next Sudoku (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`}
             </button>
           )}
         </div>

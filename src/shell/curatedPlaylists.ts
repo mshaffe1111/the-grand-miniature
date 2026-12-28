@@ -1,7 +1,7 @@
 /**
  * Cross-Volume Curated Mini-Book Playlists & Multi-Volume Folio Resolver for THE GRAND MINIATURE.
  * Consumes content/shared/curated-playlists.json + content/shared/sprint4-playlists-expansion.json
- * as single source of truth (12 curated anthologies spanning our full 35-game house across all volumes!).
+ * as single source of truth (14 curated anthologies spanning our full 35-game house across all volumes!).
  */
 
 import rawPlaylists from '../../content/shared/curated-playlists.json';
@@ -27,6 +27,10 @@ export interface CuratedPlaylist {
   accentHex: string;
   textOnAccentHex: string;
   emblemSlug: string;
+  /** Optional target volumeId for issue-themed mini-books (e.g. 'vol4', 'vol5') */
+  preferredVolumeId?: string;
+  /** When true, returns empty until preferredVolumeId is live/loaded (prevents Vol. 1 fallback mismatch!) */
+  requirePreferredVolume?: boolean;
   pageCount: number;
   puzzleKinds: string[];
   collectorNote: string;
@@ -73,16 +77,19 @@ function parseCuratedCatalog(raw: unknown, rawExpansion?: unknown): CuratedPlayl
     }
   }
 
+  const merged = Array.from(deduped.values()).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   return {
     schemaVersion: typeof obj.schemaVersion === 'string' ? obj.schemaVersion : '2.0.0',
     brandIdentity: typeof obj.brandIdentity === 'string' ? obj.brandIdentity : 'THE GRAND MINIATURE',
     catalogTitle:
       typeof obj.catalogTitle === 'string' ? obj.catalogTitle : FALLBACK_CATALOG.catalogTitle,
     catalogSubtitle:
-      typeof obj.catalogSubtitle === 'string'
-        ? obj.catalogSubtitle
-        : FALLBACK_CATALOG.catalogSubtitle,
-    playlists: Array.from(deduped.values()).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)),
+      merged.length > baseList.length
+        ? `${merged.length} hand-picked pocket anthologies spanning every press in the house—from five-minute sprints to all 35 classic genres.`
+        : typeof obj.catalogSubtitle === 'string'
+          ? obj.catalogSubtitle
+          : FALLBACK_CATALOG.catalogSubtitle,
+    playlists: merged,
   };
 }
 
@@ -109,6 +116,11 @@ export function formatCuratedPlaylistTitle(
     return matchedCount > 0
       ? playlist.title.replace(/\b\d+-Game Omnibus\b/i, `${matchedCount}-Game Omnibus`)
       : playlist.title.replace(/\b\d+-Game Omnibus\b/i, 'Anthology Omnibus');
+  }
+  if (/·\s*\d+p\b/i.test(playlist.title)) {
+    return matchedCount > 0
+      ? playlist.title.replace(/·\s*\d+p\b/i, `· ${matchedCount}p`)
+      : playlist.title.replace(/\s*·\s*\d+p\b/i, '');
   }
   return playlist.title;
 }
@@ -174,6 +186,24 @@ export function resolveCuratedPlaylistEntries(
   playlist: CuratedPlaylist,
   allEntries: CrossVolumePageEntry[],
 ): CrossVolumePageEntry[] {
+  const preferredVol = playlist.preferredVolumeId?.trim() || null;
+  const preferredEntries = preferredVol
+    ? allEntries.filter((e) => e.volumeId === preferredVol)
+    : [];
+  if (preferredVol && playlist.requirePreferredVolume && preferredEntries.length === 0) {
+    return [];
+  }
+
+  const searchOrder =
+    preferredEntries.length > 0
+      ? [
+          ...preferredEntries,
+          ...(playlist.requirePreferredVolume
+            ? []
+            : allEntries.filter((e) => e.volumeId !== preferredVol)),
+        ]
+      : allEntries;
+
   const picked: CrossVolumePageEntry[] = [];
   const usedKeys = new Set<string>();
 
@@ -181,13 +211,13 @@ export function resolveCuratedPlaylistEntries(
     const normalized = normalizePlaylistKind(rawKind);
     const canonical = canonicalizeCatalogType(normalized);
 
-    let match = allEntries.find((entry) => {
+    let match = searchOrder.find((entry) => {
       const key = `${entry.volumeId}::${entry.page.puzzleId}`;
       return !usedKeys.has(key) && entry.page.kind === normalized;
     });
 
     if (!match) {
-      match = allEntries.find((entry) => {
+      match = searchOrder.find((entry) => {
         const key = `${entry.volumeId}::${entry.page.puzzleId}`;
         return !usedKeys.has(key) && canonicalizeCatalogType(entry.page.kind) === canonical;
       });

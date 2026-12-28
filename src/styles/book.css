@@ -170,8 +170,11 @@
 
 .fb-root[data-book-theme='grand-miniature'] .fb-cover-art-img {
   position: static;
+  display: block;
   width: 100%;
   height: 100%;
+  opacity: 1;
+  visibility: visible;
   transform: none;
   object-fit: cover;
   object-position: center 48%;
@@ -199,10 +202,7 @@
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='desktop']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-art-frame,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='desktop']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-art-frame {
   padding-top: 138px;
   padding-bottom: 122px;
@@ -239,66 +239,53 @@
   }
 
   .fb-root[data-book-theme='grand-miniature'] .fb-cover-art-img {
+    display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 4;
+    min-height: 240px;
     max-height: 100%;
+    opacity: 1;
+    visibility: visible;
     object-fit: contain;
     mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
   }
 }
 
-/* Portrait-tight (360x660) with 5- or 6-volume 2-row 44px shelf: crisp daylight between masthead subtitle & cover art */
+/* Portrait-tight (360x660) with 5..12-volume 2-row 44px shelf (91px ceiling): crisp daylight between masthead & cover art */
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-meta-row,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-meta-row {
   padding: calc(6px + var(--safe-top)) calc(14px + var(--safe-right)) 4px 14px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-masthead-wrap,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-masthead-wrap {
   padding: 3px calc(14px + var(--safe-right)) 6px 14px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-masthead,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-masthead {
   font-size: clamp(1.68rem, 7.1vw, 2.35rem);
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-masthead-wrap::before,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-masthead-wrap::before {
   margin: 0 auto 3px;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-masthead-wrap::after,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-masthead-wrap::after {
   margin: 4px auto 0;
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-art-frame,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-art-frame {
   align-items: flex-start;
   padding-top: 136px;
@@ -306,10 +293,7 @@
 }
 
 .fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='5'])
-  .fb-cover-art-img,
-.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight']
-  .fb-cover-body:has(.fb-cover-volume-switcher[data-vol-count='6'])
+  .fb-cover-body:has(.fb-cover-volume-switcher[data-two-row-shelf='true'])
   .fb-cover-art-img {
   width: auto;
   height: 100%;
@@ -393,7 +377,8 @@
 
 .fb-root[data-book-theme='grand-miniature'] .fb-cover-actions {
   position: relative;
-  z-index: 6;
+  z-index: 12;
+  pointer-events: auto;
   margin-top: auto;
   border-top: none;
   padding: 12px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) 16px;
@@ -608,7 +593,19 @@
   --card-border-width: 1.5px;
 }
 
-/* Sprint 5 Stage 5B: Fixed all 5 live High Contrast selectors (zero dead legacy names!) + WCAG-AAA --vol-ink override */
+/* Sprint 5 Stage 5B + Sprint 6 Stage 6F: Comprehensive WCAG-AA/AAA High-Contrast Ink Rules */
+.fb-root[data-high-contrast='true'] :is(button, a, [role='slider'], [tabindex='0']):focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Red-Team Round 44 P2 ([HC-DISABLED-UNDO-REDO-0.36]): lift disabled controls >= 0.55 (0.58 => ~4.85:1 on #FFFDF8) */
+.fb-root[data-high-contrast='true'] .fb-btn:disabled,
+.fb-root[data-high-contrast='true'] .fb-folio-step-btn:disabled,
+.fb-root[data-high-contrast='true'] .fb-toc-next-unsolved-btn:disabled {
+  opacity: 0.58;
+}
+
 .fb-root[data-high-contrast='true'] .fb-key-cap,
 .fb-root[data-high-contrast='true'] .fb-digit-key,
 .fb-root[data-high-contrast='true'] .fb-segmented-btn,
@@ -616,22 +613,72 @@
 .fb-root[data-high-contrast='true'] .fb-folio-action-btn,
 .fb-root[data-high-contrast='true'] .fb-desk-ribbon-btn,
 .fb-root[data-high-contrast='true'] .fb-mood-tab,
+.fb-root[data-high-contrast='true'] .fb-hub-filter-tab,
 .fb-root[data-high-contrast='true'] .fb-custom-preset-btn,
+.fb-root[data-high-contrast='true'] .fb-custom-type-toggle,
 .fb-root[data-high-contrast='true'] .fb-hub-card,
 .fb-root[data-high-contrast='true'] .fb-shelf-nudge,
 .fb-root[data-high-contrast='true'] .fb-award-plaque,
-.fb-root[data-high-contrast='true'] .fb-vault-slot {
+.fb-root[data-high-contrast='true'] .fb-vault-slot,
+.fb-root[data-high-contrast='true'] .fb-sheet-close-btn,
+.fb-root[data-high-contrast='true'] .fb-hub-nav-btn,
+.fb-root[data-high-contrast='true'] .fb-toc-next-unsolved-btn,
+.fb-root[data-high-contrast='true'] .fb-update-link,
+.fb-root[data-high-contrast='true'] .fb-cover-seal,
+.fb-root[data-high-contrast='true'] .fb-shelf-open-vol-btn,
+.fb-root[data-high-contrast='true'] .fb-volume-tab,
+.fb-root[data-high-contrast='true'] .fb-almanac-row,
+.fb-root[data-high-contrast='true'] .fb-awards-tab,
+.fb-root[data-high-contrast='true'] .fb-award-detail-slip,
+.fb-root[data-high-contrast='true'] .fb-howto-diagram-stage,
+.fb-root[data-high-contrast='true'] .fb-howto-protip,
+.fb-root[data-high-contrast='true'] .fb-howto-tip-row,
+.fb-root[data-high-contrast='true'] .fb-hub-vol2-plate,
+.fb-root[data-high-contrast='true'] .fb-upcoming-edition-card {
   border-color: var(--ink);
 }
 
 .fb-root[data-high-contrast='true'] .fb-hub-card,
 .fb-root[data-high-contrast='true'] .fb-award-plaque,
-.fb-root[data-high-contrast='true'] .fb-vault-slot {
+.fb-root[data-high-contrast='true'] .fb-vault-slot,
+.fb-root[data-high-contrast='true'] .fb-hub-vol2-plate,
+.fb-root[data-high-contrast='true'] .fb-upcoming-edition-card,
+.fb-root[data-high-contrast='true'] .fb-award-detail-slip {
   border-width: var(--card-border-width, 1.5px);
 }
 
-.fb-root[data-high-contrast='true'] .fb-vault-slot {
+.fb-root[data-high-contrast='true'] .fb-keepsake-sheet,
+.fb-root[data-high-contrast='true'] .fb-prefs-sheet,
+.fb-root[data-high-contrast='true'] .fb-howto-sheet,
+.fb-root[data-high-contrast='true'] .fb-ribbon-popover {
+  border: 2px solid var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-vault-slot,
+.fb-root[data-high-contrast='true'] .fb-sheet-close-btn,
+.fb-root[data-high-contrast='true'] .fb-hub-nav-btn,
+.fb-root[data-high-contrast='true'] .fb-colophon-link,
+.fb-root[data-high-contrast='true'] .fb-toc-next-unsolved-btn,
+.fb-root[data-high-contrast='true'] .fb-update-link,
+.fb-root[data-high-contrast='true'] .fb-shelf-open-vol-btn {
   color: var(--ink);
+  font-weight: 700;
+}
+
+.fb-root[data-high-contrast='true'] .fb-shelf-open-vol-btn {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tab {
+  color: var(--ink);
+  border-width: 1.5px;
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tab-tally {
+  color: var(--ink);
+  opacity: 1;
+  font-weight: 700;
 }
 
 .fb-root[data-high-contrast='true'] .fb-volume-tab[data-active='true'] {
@@ -642,9 +689,113 @@
   box-shadow: inset 0 -3px 0 var(--ink);
 }
 
+.fb-root[data-high-contrast='true'] .fb-volume-group-rule {
+  background: var(--ink);
+  opacity: 1;
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tier-issues-wrap[data-can-scroll-right='true']::after {
+  background: linear-gradient(to right, rgba(255, 253, 248, 0) 0%, var(--paper) 88%);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tier-issues-wrap[data-can-scroll-left='true']::before {
+  background: linear-gradient(to left, rgba(255, 253, 248, 0) 0%, var(--paper) 88%);
+}
+
 .fb-root[data-high-contrast='true'] .fb-almanac-row-badge {
   color: var(--ink);
   font-weight: 800;
+}
+
+.fb-root[data-high-contrast='true'] .fb-almanac-toggle-btn {
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 800;
+}
+
+.fb-root[data-high-contrast='true'] .fb-almanac-row-bar {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-warm);
+}
+
+.fb-root[data-high-contrast='true'] .fb-almanac-row-fill {
+  background: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-almanac-row-pct,
+.fb-root[data-high-contrast='true'] .fb-almanac-row-sub {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-pips {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-warm);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-pip-bar {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  opacity: 1;
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-pip-bar[data-active='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-step-btn {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.fb-root[data-high-contrast='true'] .fb-vol2-teaser {
+  border-bottom: 2px solid var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-shelf-custom-note {
+  border-left: 3px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-vol2-issue-tag,
+.fb-root[data-high-contrast='true'] .fb-vol2-kicker,
+.fb-root[data-high-contrast='true'] .fb-vol2-tagline,
+.fb-root[data-high-contrast='true'] .fb-vol2-desc,
+.fb-root[data-high-contrast='true'] .fb-hub-vol2-desc,
+.fb-root[data-high-contrast='true'] .fb-hub-vol3-footnote,
+.fb-root[data-high-contrast='true'] .fb-upcoming-edition-stamp,
+.fb-root[data-high-contrast='true'] .fb-upcoming-edition-tagline,
+.fb-root[data-high-contrast='true'] .fb-howto-kicker,
+.fb-root[data-high-contrast='true'] .fb-howto-step-num,
+.fb-root[data-high-contrast='true'] .fb-howto-protip-label,
+.fb-root[data-high-contrast='true'] .fb-howto-tip-label,
+.fb-root[data-high-contrast='true'] .fb-hub-card-board-count,
+.fb-root[data-high-contrast='true'] .fb-toc-playable-total,
+.fb-root[data-high-contrast='true'] .fb-folio-playable-total,
+.fb-root[data-high-contrast='true'] .fb-toc-edition-breakdown,
+.fb-root[data-high-contrast='true'] .fb-hub-filter-count {
+  color: var(--ink) !important;
+  opacity: 1;
+}
+
+.fb-root[data-high-contrast='true'] .fb-hub-filter-tab--unsolved[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-hub-filter-tab--unsolved[aria-pressed='true'] .fb-hub-filter-count,
+.fb-root[data-high-contrast='true'] .fb-hub-filter-tab[aria-selected='true'] .fb-hub-filter-count {
+  color: var(--paper) !important;
+}
+
+.fb-root[data-high-contrast='true'] .fb-kbd,
+.fb-root[data-high-contrast='true'] .fb-kbd-cap {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper-warm);
 }
 
 .fb-root[data-high-contrast='true'] .fb-volume-switcher-shell[data-scrollable='true']::after {
@@ -654,6 +805,8 @@
 .fb-root[data-high-contrast='true'] .fb-segmented-btn[aria-pressed='true'],
 .fb-root[data-high-contrast='true'] .fb-stamp-tool-btn[aria-pressed='true'],
 .fb-root[data-high-contrast='true'] .fb-mood-tab[aria-selected='true'],
+.fb-root[data-high-contrast='true'] .fb-awards-tab[aria-selected='true'],
+.fb-root[data-high-contrast='true'] .fb-hub-filter-tab[aria-selected='true'],
 .fb-root[data-high-contrast='true'] .fb-custom-preset-btn[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
@@ -663,8 +816,13 @@
 .fb-root[data-high-contrast='true'] .fb-cover-subtitle,
 .fb-root[data-high-contrast='true'] .fb-context-label,
 .fb-root[data-high-contrast='true'] .fb-prefs-desc,
+.fb-root[data-high-contrast='true'] .fb-keepsake-sub,
+.fb-root[data-high-contrast='true'] .fb-awards-subtitle,
+.fb-root[data-high-contrast='true'] .fb-toc-edition,
+.fb-root[data-high-contrast='true'] .fb-update-status,
 .fb-root[data-high-contrast='true'] .fb-hub-card-arcade-callout {
   color: var(--graphite);
+  opacity: 1;
   font-weight: 600;
 }
 
@@ -1315,18 +1473,13 @@ body,
   gap: 3px 5px;
 }
 
-/* [P0][S4-GOLD-44PX-VOL-TABS] + Sprint 5 Stage 5A 6-Volume Symmetrical 3x2 Bookshelf Grid:
-   Strict >=44px tap targets on ALL 5- or 6-volume switcher tabs across 360x660, 390x844 & Desktop Cover! */
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab {
+/* [P0][S4-GOLD-44PX-VOL-TABS] + Sprint 5 6-Vol 3x2 + Sprint 6 Two-Tier 7..12-Volume Bookshelf:
+   Strict >=44px tap targets & exact 91px 2-row ceiling across 360x660, 390x844 & Desktop Cover! */
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab {
   min-width: 0;
   min-height: 44px;
   padding: 2px 5px;
@@ -1338,10 +1491,8 @@ body,
   background: rgba(255, 253, 248, 0.68);
 }
 
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab {
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab {
   min-height: 44px;
   padding: 2px 4px;
   gap: 4px;
@@ -1370,29 +1521,20 @@ body,
   flex: 1 1 calc(50% - 6px);
 }
 
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'],
-.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab[data-active='true'] {
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab[data-active='true'],
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab[data-active='true'] {
   background: #FFFDF8;
   border-color: var(--vol-accent, var(--vermilion));
   border-bottom-width: 2.5px;
 }
 
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb,
-.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab-thumb {
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab-thumb {
   width: 17px;
   height: 22px;
 }
@@ -1412,18 +1554,223 @@ body,
   line-height: 1.08;
 }
 
-.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='5'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-toc-volume-switcher[data-vol-count='6'] .fb-volume-tab,
-.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-vol-count='6'] .fb-volume-tab {
+.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait'][data-high-contrast='true'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'][data-high-contrast='true'] .fb-toc-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab,
+.fb-root[data-viewport-mode='desktop'][data-high-contrast='true'] .fb-cover-volume-switcher[data-two-row-shelf='true'] .fb-volume-tab {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+/* ==========================================================================
+   SPRINT 6 TWO-TIER ISSUES + ARCADES BOOKSHELF (7..12 VOLUMES, 91px CEILING!)
+   Portrait 360/390: Row 1 Issues scroll-snap rail (~3.2 tabs + edge peek) | Row 2 pinned 50/50 Arcades
+   Landscape 844x390: ALL 7/7 in ONE zero-scroll 44px row (638px/796px) + 1px brass divider!
+   Desktop Cover 1280x800: 5-col Issues + 2-col Arcades (ALL 7/7 visible, 0px scroll, 91px ceiling!)
+   Desktop Gallery 1280x800: ALL 7/7 in ONE zero-scroll 44px single row!
+   ========================================================================== */
+
+.fb-volume-group-rule {
+  display: none;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--brass-hairline);
+  opacity: 0.72;
+}
+
+.fb-volume-tier-issues-wrap {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.fb-volume-tier-issues {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.fb-volume-tier-issues::-webkit-scrollbar {
+  display: none;
+}
+
+.fb-volume-tier-arcades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Portrait & Desktop Cover: strict 2-row column stack (44px + 3px + 44px = 91px!) */
+.fb-root[data-viewport-mode='portrait'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='portrait'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  overflow: hidden;
+  gap: 3px;
+  padding: 3px 6px;
+}
+
+/* Portrait Row 1 Issues rail: zero-horizontal-scroll equal-column CSS Grid (5 cols now, cleanly scales to 6 in Sprint 7!) */
+.fb-root[data-viewport-mode='portrait'] .fb-volume-tier-issues,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-volume-tier-issues {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  overflow-x: visible;
+  scroll-snap-type: none;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-volume-tier-issues .fb-volume-tab,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-volume-tier-issues .fb-volume-tab {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  justify-content: center;
+  padding: 2px 2px;
+  gap: 0;
+  border-top: 3px solid var(--vol-accent, var(--brass-ink));
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-volume-tier-issues .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-volume-tier-issues .fb-volume-tab-thumb {
+  display: none;
+}
+
+/* Stacked 2-line copy inside Row 1 Issues tabs on Portrait & Desktop Cover (zero clipping!) */
+.fb-root[data-viewport-mode='portrait'] .fb-volume-tier-issues .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-volume-tier-issues .fb-volume-tab-copy {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  line-height: 1.08;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues .fb-volume-tab-copy {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 1.08;
+}
+
+/* Bidirectional warm-parchment edge feathers when Desktop Cover Row 1 Issues rail scrolls (6+ issues) */
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap[data-can-scroll-left='true']::before,
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap[data-can-scroll-right='true']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap[data-can-scroll-left='true']::before {
+  left: 0;
+  background: linear-gradient(to left, rgba(247, 243, 233, 0) 0%, var(--paper) 88%);
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap[data-can-scroll-right='true']::after {
+  right: 0;
+  background: linear-gradient(to right, rgba(247, 243, 233, 0) 0%, var(--paper) 88%);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tier-issues-wrap[data-can-scroll-left='true']::before {
+  background: linear-gradient(to left, rgba(255, 253, 248, 0) 0%, var(--paper) 92%);
+}
+
+.fb-root[data-high-contrast='true'] .fb-volume-tier-issues-wrap[data-can-scroll-right='true']::after {
+  background: linear-gradient(to right, rgba(255, 253, 248, 0) 0%, var(--paper) 92%);
+}
+
+/* Desktop Cover (536px sheet): 5 numbered Issues fit cleanly in 5-col zero-scroll grid; 6..10 Issues scroll horizontally! */
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues[data-issue-count='5'] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  overflow-x: visible;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues:not([data-issue-count='5']) .fb-volume-tab {
+  flex: 0 0 102px;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab-thumb {
+  width: 17px;
+  height: 22px;
+}
+
+/* Landscape (844x390) & Desktop Gallery (1080px): Single-row grouped shelf (ALL 7/7 visible at 0px scroll + 1px brass divider!) */
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'],
+.fb-root[data-viewport-mode='desktop'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: safe center;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap,
+.fb-root[data-viewport-mode='desktop'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues-wrap,
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues,
+.fb-root[data-viewport-mode='desktop'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-issues,
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-arcades,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-arcades,
+.fb-root[data-viewport-mode='desktop'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tier-arcades {
+  display: contents;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-group-rule,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-group-rule,
+.fb-root[data-viewport-mode='desktop'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-group-rule {
+  display: inline-block;
+}
+
+/* Landscape 7+ volumes: crisp stacked 2-line copy inside 44px height (638px/796px = 158px spare!) */
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab {
+  padding: 2px 6px 2px 3px;
+  gap: 5px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab-thumb,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab-thumb {
+  width: 17px;
+  height: 22px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-cover-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab-copy,
+.fb-root[data-viewport-mode='landscape'] .fb-toc-volume-switcher[data-shelf-tier='two-tier'] .fb-volume-tab-copy {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 1.08;
 }
 
 /* Landscape (844x390) 6-volume single-row fit: crisp 44px height with zero horizontal overflow */
@@ -1779,6 +2126,213 @@ body,
   min-width: 0;
 }
 
+/* Unified silky full-height Gallery scroll canvas (eliminates cramped mail-slot inner scroll!) */
+.fb-toc-scroll-canvas {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 114, 40, 0.42) transparent;
+}
+
+.fb-toc-scroll-canvas::-webkit-scrollbar {
+  width: 5px;
+}
+
+.fb-toc-scroll-canvas::-webkit-scrollbar-thumb {
+  background: rgba(154, 114, 40, 0.38);
+  border-radius: 3px;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-toc-scroll-canvas,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-scroll-canvas {
+  scrollbar-width: none;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-toc-scroll-canvas::-webkit-scrollbar,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-toc-scroll-canvas::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+/* On Landscape (844x390), keep horizontal snap-scroll carousel locked at full viewport height */
+.fb-root[data-viewport-mode='landscape'] .fb-toc-scroll-canvas {
+  overflow: hidden;
+}
+
+/* On Desktop / Portrait-390 compact 5-page zero-scroll issues, keep full-bleed fit without scrollbars */
+.fb-root[data-viewport-mode='desktop'] .fb-hub[data-compact-issue='true'] .fb-toc-scroll-canvas,
+.fb-root[data-viewport-mode='portrait'] .fb-hub[data-compact-issue='true'] .fb-toc-scroll-canvas {
+  overflow: hidden;
+}
+
+.fb-toc-edition-breakdown {
+  margin: 2px 0 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--graphite);
+  line-height: 1.25;
+}
+
+.fb-hub-filter-count {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.76;
+  margin-left: 2px;
+}
+
+.fb-hub-filter-tab--unsolved[aria-pressed='true'] {
+  color: var(--vermilion);
+  font-weight: 800;
+  border-bottom-color: var(--vermilion);
+}
+
+.fb-hub-empty-unsolved {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 16px 12px;
+  border-top: 1px dashed var(--brass-hairline);
+  border-bottom: 1px dashed var(--brass-hairline);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--press-green);
+}
+
+.fb-hub-empty-reset-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-warm);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Cross-Edition Scope Toggle & Grouped Puzzle-Type Section Headers (Zero-BBB Editorial Hairlines) */
+.fb-folio-session-bar {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.fb-folio-session-meta {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.fb-folio-session-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  flex: 0 0 auto;
+}
+
+.fb-toc-scope-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fb-toc-scope-btn {
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: var(--graphite);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fb-toc-scope-btn[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 800;
+  border-bottom: 2px solid var(--vermilion);
+}
+
+.fb-toc-type-group-item {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 10px 0 2px;
+}
+
+.fb-toc-type-group-item:first-child {
+  padding-top: 2px;
+}
+
+.fb-toc-type-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.55);
+}
+
+.fb-toc-type-group-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.fb-toc-type-group-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brass-ink);
+  white-space: nowrap;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc-type-group-item {
+  flex: 0 0 118px;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc-type-group-header {
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-bottom: none;
+  border-left: 2.5px solid var(--brass-hairline);
+  background: rgba(244, 236, 219, 0.55);
+}
+
+.fb-root[data-high-contrast='true'] .fb-toc-type-group-header {
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-toc-type-group-meta,
+.fb-root[data-high-contrast='true'] .fb-toc-scope-btn {
+  color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-toc-scope-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
 .fb-toc-heading-block {
   padding: 6px 0 4px;
   display: flex;
@@ -1805,9 +2359,9 @@ body,
 }
 
 .fb-root[data-viewport-mode='desktop'] .fb-hub-title-group {
-  flex-direction: row;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .fb-toc-title {
@@ -1874,12 +2428,16 @@ body,
   padding: 0 6px;
 }
 
-/* Frameless Antique-Brass Hairline Mood Filter Bar (0px clipping at 360px & 390px, ZERO pill bubbles!) */
+/* Frameless Antique-Brass Hairline Quick-Filter Bar (Clean 2-row zero-clip wrap on mobile, 1-row on Landscape/Desktop!) */
 .fb-hub-filter-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
-  gap: 0;
+  justify-content: flex-start;
+  overflow-x: visible;
+  overflow-y: visible;
+  row-gap: 0;
+  column-gap: 6px;
   min-height: 44px;
   border-top: 1px solid rgba(154, 114, 40, 0.28);
   border-bottom: 1px solid rgba(154, 114, 40, 0.38);
@@ -1889,15 +2447,18 @@ body,
 .fb-root[data-viewport-mode='desktop'] .fb-hub-filter-bar,
 .fb-root[data-viewport-mode='landscape'] .fb-hub-filter-bar {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: flex-start;
+  overflow-x: visible;
   gap: 6px;
 }
 
 .fb-hub-filter-tab {
   position: relative;
-  min-width: 44px;
+  flex: 0 0 auto;
+  min-width: max-content;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 5px;
   border: none;
   border-bottom: 2.5px solid transparent;
   background: transparent;
@@ -2290,11 +2851,11 @@ body,
 }
 
 .fb-root[data-viewport-mode='portrait'] .fb-hub[data-compact-issue='false'] .fb-hub-grid-item {
-  height: 176px;
+  height: 188px;
 }
 
 .fb-root[data-viewport-mode='portrait-tight'] .fb-hub[data-compact-issue='false'] .fb-hub-grid-item {
-  height: 162px;
+  height: 176px;
 }
 
 .fb-root[data-viewport-mode='portrait-tight'] .fb-hub[data-multi-page='true'] .fb-hub-grid {
@@ -2511,6 +3072,37 @@ body,
   letter-spacing: 0.03em;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+/* Engraved Editorial Playable Board Count on Gallery Cards & Headers (Zero pills/bubbles, >= 13px, WCAG-AA) */
+.fb-hub-card-board-count {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--brass-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fb-hub-card-board-count[data-has-progress='true'] {
+  color: var(--press-green, #266541);
+}
+
+.fb-toc-playable-total,
+.fb-folio-playable-total {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brass-ink);
+  white-space: nowrap;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-hub-card:not([data-spotlight='true']) .fb-hub-card-top,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-hub-card:not([data-spotlight='true']) .fb-hub-card-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
 }
 
 .fb-toc-ornament {
@@ -2745,19 +3337,31 @@ body,
   height: 222px;
 }
 
-/* Subtle bottom warm cotton-rag scroll fade on multi-page vertical galleries (UI-TOC-05) */
+/* Multi-page Portrait & Desktop: block-level full-width expansion inside .fb-toc-scroll-canvas (zero flex-row blowup, zero double-scroll!) */
+.fb-root[data-viewport-mode='portrait'] .fb-hub[data-compact-issue='false'] .fb-hub-shelf-wrap,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-hub .fb-hub-shelf-wrap,
+.fb-root[data-viewport-mode='desktop'] .fb-hub[data-compact-issue='false'] .fb-hub-shelf-wrap {
+  display: block;
+  width: 100%;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-hub[data-compact-issue='false'] .fb-toc-list.fb-hub-grid,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-hub .fb-toc-list.fb-hub-grid,
+.fb-root[data-viewport-mode='desktop'] .fb-hub[data-compact-issue='false'] .fb-toc-list.fb-hub-grid {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 6px 0 14px;
+}
+
+/* Remove mid-scroll floating mist overlay when unified scroll is active */
 .fb-root[data-viewport-mode='desktop'] .fb-hub[data-multi-page='true'] .fb-hub-shelf-wrap::after,
 .fb-root[data-viewport-mode='portrait'] .fb-hub[data-multi-page='true'] .fb-hub-shelf-wrap::after,
 .fb-root[data-viewport-mode='portrait-tight'] .fb-hub[data-multi-page='true'] .fb-hub-shelf-wrap::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 6px;
-  bottom: 0;
-  height: 24px;
-  pointer-events: none;
-  z-index: 4;
-  background: linear-gradient(to bottom, transparent 0%, rgba(247, 243, 233, 0.94) 100%);
+  display: none;
 }
 
 .fb-root[data-viewport-mode='desktop'] .fb-hub-grid-item[data-spotlight='true'] {
@@ -2988,6 +3592,92 @@ body,
   font-weight: 800;
   font-size: 24px;
   color: #F6DFA8;
+}
+
+/* Sprint 6 Stage 6F: Forthcoming Anthology Editions (Vol. 06–10 cloth spine roster, >= 13px ink, zero dead buttons) */
+.fb-upcoming-editions-block {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--brass-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fb-upcoming-editions-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fb-upcoming-editions-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fb-upcoming-editions-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.fb-upcoming-edition-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(154, 114, 40, 0.45);
+  border-left: 3px solid var(--shelf-accent, var(--brass-hairline));
+  background: rgba(255, 252, 244, 0.72);
+}
+
+.fb-upcoming-edition-spine {
+  width: 38px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(28, 27, 25, 0.25);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.fb-upcoming-edition-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fb-upcoming-edition-stamp {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.fb-upcoming-edition-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.fb-upcoming-edition-tagline {
+  margin: 0;
+  font-size: 13px;
+  color: var(--graphite);
+  line-height: 1.3;
 }
 
 .fb-root[data-viewport-mode='landscape'] .fb-hub[data-multi-page='true'] .fb-hub-vol2-item {
@@ -3359,9 +4049,9 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2px;
+  gap: 5px;
   height: calc(48px + var(--safe-top));
-  padding: var(--safe-top) calc(4px + var(--safe-right)) 0 calc(4px + var(--safe-left));
+  padding: var(--safe-top) calc(2px + var(--safe-right)) 0 calc(2px + var(--safe-left));
   border-bottom: 1px solid var(--paper-rule);
   background-color: var(--paper);
 }
@@ -3382,15 +4072,45 @@ body,
 }
 
 .fb-folio-center {
+  display: flex;
   flex: 1 1 0;
   min-width: 0;
+  max-width: 100%;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 2px;
+  gap: 4px;
+  overflow: hidden;
   font-weight: 600;
   font-size: var(--text-sm);
   color: var(--ink);
   justify-content: center;
   white-space: nowrap;
+}
+
+.fb-pack-pill-name {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fb-pack-pill-num {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.fb-root[data-viewport-mode='portrait-tight'] .fb-pack-pill-num {
+  font-size: 13px;
+}
+
+.fb-pack-pill-caret {
+  flex: 0 0 auto;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.72;
 }
 
 /* Pass 32 P2: Inline 1-tap Prev/Next Folio Arrows beside "Folio 1/4 ▾" on Mobile (strict >= 44x44px!) */
@@ -3504,6 +4224,7 @@ body,
 }
 
 .fb-folio-icon-btn {
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   color: var(--ink);
@@ -3780,10 +4501,10 @@ body,
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width: 52px;
+  width: 54px;
   flex-shrink: 0;
   height: 100%;
-  padding: 4px 2px;
+  padding: 4px 1px;
   background-color: var(--paper-warm);
   border-left: 3.5px solid var(--genre-primary);
   border-right: 1px solid var(--paper-rule);
@@ -3797,15 +4518,46 @@ body,
 }
 
 .fb-spine-page-pill {
+  width: 46px;
+  max-width: 100%;
   min-width: 44px;
   min-height: 44px;
+  padding: 2px 1px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 13px;
   color: var(--ink);
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 0;
   line-height: 1.05;
+  overflow: hidden;
+}
+
+.fb-spine-pack-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.fb-spine-pack-den {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink-soft);
+}
+
+.fb-spine-pack-caret {
+  display: block;
+  font-size: 13px;
+  line-height: 0.72;
+  opacity: 0.72;
 }
 
 .fb-root[data-viewport-mode='landscape'] .fb-landscape-body {
@@ -3836,11 +4588,31 @@ body,
   padding: 6px 8px;
 }
 
-/* Free +8px vertical stage room on 844x390 Landscape 9x9 Sudoku so 32x32px cells fit without squeezing */
+/* Free +8px vertical stage room on 844x390 Landscape for tall multi-row logic grids so Row 1 & bottom CTAs never clip! */
 .fb-root[data-viewport-mode='landscape']
   .fb-page-frame[data-puzzle-kind='sudoku']
+  .fb-stage-canvas-host,
+.fb-root[data-viewport-mode='landscape']
+  .fb-page-frame[data-puzzle-kind='gilded-calcudoku']
+  .fb-stage-canvas-host,
+.fb-root[data-viewport-mode='landscape']
+  .fb-page-frame[data-puzzle-kind='brass-kakuro']
+  .fb-stage-canvas-host,
+.fb-root[data-viewport-mode='landscape']
+  .fb-page-frame[data-puzzle-kind='clockwork-skyscrapers']
+  .fb-stage-canvas-host,
+.fb-root[data-viewport-mode='landscape']
+  .fb-page-frame[data-puzzle-kind='clockwork-tectonic']
   .fb-stage-canvas-host {
   padding: 2px 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-spine-rail .fb-folio-icon-btn {
+  min-width: 44px;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  flex-shrink: 0;
 }
 
 /* Right Open-Margin Workbench (safe flex-start + auto-margin centering prevents y < 0 top clipping on 844x390 Admire Page!) */
@@ -3857,8 +4629,8 @@ body,
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  gap: 6px;
-  padding: 6px 8px 6px 6px;
+  gap: 4px;
+  padding: 4px 6px;
   border-left: 1px solid var(--paper-rule);
   background-color: rgba(237, 230, 214, 0.55);
 }
@@ -3971,7 +4743,26 @@ body,
   border-bottom: 1px solid var(--paper-rule);
   border-left: 2.5px solid var(--genre-primary);
   background: var(--genre-wash);
-  padding: 8px 10px;
+  padding: 5px 8px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-workbench-side .fb-page-marginalia-slot {
+  padding: 0;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-workbench-side .fb-margin-note {
+  width: 100%;
+  gap: 6px;
+  padding: 4px 2px 4px 8px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-workbench-side .fb-margin-note-fleuron {
+  display: none;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-workbench-side .fb-margin-note-text {
+  font-size: 13px;
+  line-height: 1.24;
 }
 
 .fb-root[data-viewport-mode='landscape'] .fb-context-body {
@@ -4098,14 +4889,84 @@ body,
   gap: 14px;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
   border-left: 1px solid rgba(154, 114, 40, 0.34);
   background-color: rgba(237, 230, 214, 0.28);
 }
 
 .fb-root[data-viewport-mode='desktop'] .fb-page-frame[data-dock='none'] .fb-workbench-side {
   justify-content: flex-start;
-  padding: 20px 22px;
+  padding: 12px 18px;
+  gap: 8px;
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+}
+
+/* Pass 52 [P1-CLIP]: Keep Desktop 1280x800 Botanist's/Watchmaker's Field Notes cleanly visible (>= 180px) & scrollable even when solved! */
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) {
+  justify-content: flex-start;
+  padding: 10px 18px;
+  gap: 6px;
+  max-height: calc(100dvh - 76px);
+  overflow: hidden;
+}
+
+/* When a Desktop field-ledger page (Spot-the-Difference / What's Wrong / Hidden Pictures) is SOLVED,
+   retire the redundant unsolved briefing & shortcut legend (top chrome already owns Guide/Undo/Gallery!)
+   so Botanist's/Watchmaker's Field Notes gets ~360-400px of unclipped, scrollable reading room! */
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-admire-bar):has(.fb-desktop-field-ledger) .fb-desktop-companion-meta {
+  display: none;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-context-strip {
+  padding: 7px 11px;
+  flex-shrink: 0;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-page-marginalia-slot {
+  flex-shrink: 0;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-page-marginalia-slot .fb-margin-note {
+  padding: 6px 10px;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-admire-bar {
+  padding: 4px 0;
+  gap: 4px 8px;
+  flex-shrink: 0;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-desktop-companion-meta {
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-desktop-subtitle {
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-desktop-shortcuts {
+  padding-top: 6px;
+  gap: 4px 10px;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-desktop-field-ledger {
+  flex: 1 1 0;
+  min-height: 196px;
+  padding-top: 8px;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-workbench-side:has(.fb-desktop-field-ledger) .fb-field-ledger-list {
+  flex: 1 1 0;
+  min-height: 120px;
+  overflow-y: auto;
 }
 
 .fb-desktop-briefing-head {
@@ -4187,14 +5048,14 @@ body,
 
 /* Desktop Right Sidebar Watchmaker's Field Ledger (Art Hunt gag punchlines & Murdle case clues) */
 .fb-desktop-field-ledger {
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: 156px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding-top: 10px;
   border-top: 1.5px solid rgba(154, 114, 40, 0.42);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .fb-field-ledger-head {
@@ -4527,8 +5388,8 @@ body,
 .fb-root[data-viewport-mode='desktop'] .fb-admire-bar {
   flex-wrap: wrap;
   max-height: none;
-  gap: 4px 8px;
-  padding: 4px 4px;
+  gap: 2px 6px;
+  padding: 3px 2px;
   background: transparent;
   border-bottom: 1px solid var(--paper-rule);
 }
@@ -4559,6 +5420,59 @@ body,
   color: var(--vermilion);
   font-family: var(--font-display);
   font-weight: 800;
+}
+
+.fb-admire-bar[data-has-next-puzzle='true'] {
+  flex-wrap: wrap;
+  max-height: none;
+  padding-top: 6px;
+  gap: 4px 6px;
+}
+
+.fb-admire-btn--next-puzzle {
+  flex: 1 0 100%;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--press-green, #266541);
+  color: var(--ink-on-accent, #F7F3E9);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+  border: 1.5px solid var(--press-green, #266541);
+}
+
+.fb-admire-btn--next-puzzle:hover:not(:disabled) {
+  color: var(--ink-on-accent, #F7F3E9);
+  filter: brightness(1.07);
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-admire-btn--next-puzzle {
+  order: 1;
+  padding: 4px 6px;
+  font-size: 13.5px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-admire-bar[data-has-next-puzzle='true'] .fb-admire-framed-seal {
+  order: 0;
+  flex: 1 0 100%;
+  line-height: 1.15;
+  padding: 0 2px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-admire-bar[data-has-next-puzzle='true'] .fb-admire-btn--reset,
+.fb-root[data-viewport-mode='landscape'] .fb-admire-bar[data-has-next-puzzle='true'] .fb-admire-btn--next {
+  order: 2;
+  padding: 0 4px;
+}
+
+.fb-root[data-high-contrast='true'] .fb-admire-btn--next-puzzle {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
 }
 
 /* ==========================================================================
@@ -5500,11 +6414,11 @@ body,
   right: 8px;
   bottom: calc(8px + var(--safe-bottom));
   z-index: 35;
-  background-color: var(--paper);
-  border: 1px solid var(--ink);
+  background-color: #F7F3E9;
+  border: 1.5px solid var(--ink);
   outline: 1px solid var(--paper-rule);
   outline-offset: -4px;
-  box-shadow: 0 10px 24px rgba(28, 27, 25, 0.24);
+  box-shadow: 0 12px 28px rgba(28, 27, 25, 0.28);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -5512,11 +6426,30 @@ body,
   animation: fb-ribbon-slide-up 240ms var(--ease-paper) both;
 }
 
+.fb-root[data-high-contrast='true'] .fb-completion-ribbon {
+  background-color: #FFFFFF;
+}
+
 .fb-completion-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-completion-header,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-completion-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.fb-completion-title-block {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .fb-completion-summary {
@@ -5529,14 +6462,62 @@ body,
 
 .fb-completion-stats {
   font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--graphite);
   white-space: nowrap;
+}
+
+.fb-root[data-viewport-mode='portrait'] .fb-completion-stats,
+.fb-root[data-viewport-mode='portrait-tight'] .fb-completion-stats {
+  width: 100%;
+  padding-top: 4px;
+  border-top: 1px solid rgba(154, 114, 40, 0.26);
+  white-space: normal;
 }
 
 .fb-completion-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.fb-completion-actions[data-has-next-puzzle='true'] .fb-ribbon-btn-next-puzzle {
+  flex: 1 0 100%;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-completion-actions[data-has-next-puzzle='true'] .fb-ribbon-btn-next-puzzle,
+.fb-root[data-viewport-mode='landscape'] .fb-completion-actions[data-has-next-puzzle='true'] .fb-ribbon-btn-next-puzzle {
+  flex: 1.4 1 180px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon {
+  left: 56px;
+  right: 8px;
+  bottom: 4px;
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-margin-note {
+  padding: 4px 4px 4px 8px;
+  gap: 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-margin-note-text {
+  font-size: 13px;
+  line-height: 1.24;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-completion-actions {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-ribbon-btn-secondary,
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-ribbon-btn-primary,
+.fb-root[data-viewport-mode='landscape'] .fb-completion-ribbon .fb-ribbon-btn-next-puzzle {
+  font-size: 13.5px;
+  padding: 4px 10px;
 }
 
 .fb-ribbon-btn-secondary {
@@ -5548,6 +6529,30 @@ body,
   color: var(--ink);
   font-weight: 600;
   font-size: var(--text-sm);
+}
+
+.fb-ribbon-btn-next-puzzle {
+  flex: 1.25 1 156px;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--press-green, #266541);
+  color: var(--ink-on-accent, #F7F3E9);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+
+.fb-ribbon-btn-next-puzzle:hover {
+  filter: brightness(1.06);
+}
+
+.fb-root[data-high-contrast='true'] .fb-ribbon-btn-next-puzzle {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
 }
 
 .fb-ribbon-btn-followup {
@@ -5569,6 +6574,887 @@ body,
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-md);
+}
+
+/* ==========================================================================
+   SPRINT 6.2 — 2-SECOND PLAIN-ENGLISH GAME FINDER (`By Game` | `By Book`)
+   Zero stacked shelf soup in By Game mode, 1-row 4-tab filter at 360px,
+   bold plain-English game names, and optional 1-tap Pick Book chooser.
+   ========================================================================== */
+
+.fb-toc-browse-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 2px 0 6px;
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.36);
+  flex-shrink: 0;
+}
+
+.fb-toc-mode-tab {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1.5px solid rgba(154, 114, 40, 0.44);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.85);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fb-toc-mode-tab[data-active='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.fb-by-game-view,
+.fb-by-book-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.fb-game-finder-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.fb-game-finder-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fb-game-finder-headline {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.fb-game-finder-counts {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--graphite);
+  line-height: 1.25;
+}
+
+.fb-game-category-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  border-top: 1px solid rgba(154, 114, 40, 0.28);
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.38);
+  flex-shrink: 0;
+}
+
+.fb-game-cat-tab {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--graphite);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.fb-game-cat-tab[data-active='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-game-category-bar,
+.fb-root[data-viewport-mode='landscape'] .fb-game-category-bar {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.fb-root[data-viewport-mode='desktop'] .fb-game-cat-tab,
+.fb-root[data-viewport-mode='landscape'] .fb-game-cat-tab {
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.fb-game-finder-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--paper-card, #FFFDF8);
+  border: 1px solid rgba(154, 114, 40, 0.38);
+  border-top: 3px solid var(--genre-primary, var(--brass-ink));
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fb-game-card-play {
+  flex: 1 1 auto;
+  width: 100%;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.fb-game-card-copy {
+  gap: 3px;
+}
+
+.fb-game-card-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--ink);
+  text-align: left;
+}
+
+.fb-game-card-hook {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--graphite);
+  text-align: left;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-card-hook {
+  display: none;
+}
+
+.fb-root[data-high-contrast='true'] .fb-game-card-hook {
+  color: var(--ink);
+}
+
+.fb-game-card-count {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--brass-ink, #6E4E14);
+  text-align: left;
+}
+
+.fb-game-editions-bar {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(154, 114, 40, 0.24);
+  background: rgba(244, 238, 224, 0.65);
+}
+
+.fb-game-editions-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fb-game-editions-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px dashed rgba(154, 114, 40, 0.3);
+}
+
+.fb-game-edition-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid rgba(154, 114, 40, 0.32);
+  border-radius: 3px;
+  background: #FFFDF8;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+
+.fb-game-edition-badge {
+  font-weight: 800;
+  color: var(--genre-primary, var(--ink));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fb-game-edition-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fb-game-edition-check {
+  font-weight: 800;
+  color: var(--press-green);
+  flex-shrink: 0;
+}
+
+/* Landscape 844x390: Compact By Game horizontal strip */
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-toc-scroll-canvas {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 4px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-toc-browse-mode-bar {
+  padding: 0 0 3px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-by-game-view {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 4px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-finder-subbar,
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-toc-footer {
+  display: none;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-finder-shelf-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-finder-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 8px;
+  padding: 2px 4px;
+  align-items: stretch;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-grid-item {
+  flex: 0 0 184px;
+  width: 184px;
+}
+
+.fb-root[data-viewport-mode='landscape'] .fb-toc[data-browse-mode='by-game'] .fb-game-editions-bar {
+  display: none;
+}
+
+.fb-root[data-high-contrast='true'] .fb-toc-mode-tab,
+.fb-root[data-high-contrast='true'] .fb-game-finder-card,
+.fb-root[data-high-contrast='true'] .fb-game-edition-pick {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-toc-mode-tab[data-active='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.fb-root[data-high-contrast='true'] .fb-game-cat-tab[data-active='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-game-card-count,
+.fb-root[data-high-contrast='true'] .fb-game-finder-counts {
+  color: var(--ink);
+}
+
+/* Kill duplicate stacked Next-Board buttons in the stage while CompletionRibbon or AdmireBar owns the primary CTA! */
+.fb-root[data-ribbon-open='true'] .fb-stage-shell [data-next-puzzle-btn='true'],
+.fb-root[data-ribbon-open='true'] .fb-stage-shell [data-queens-next='true'],
+.fb-root[data-ribbon-open='true'] .fb-stage-shell [data-maze-zip-next='true'],
+.fb-root[data-ribbon-open='true'] .fb-stage-shell [data-rebus-bonus-btn='true'],
+.fb-root[data-admire-open='true'] .fb-stage-shell [data-next-puzzle-btn='true'],
+.fb-root[data-admire-open='true'] .fb-stage-shell [data-queens-next='true'],
+.fb-root[data-admire-open='true'] .fb-stage-shell [data-maze-zip-next='true'],
+.fb-root[data-admire-open='true'] .fb-stage-shell [data-rebus-bonus-btn='true'] {
+  display: none !important;
+  pointer-events: none;
+}
+
+.fb-completion-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fb-completion-book-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--press-green);
+}
+
+/* Pass 51 [P0]: Sculpted horizontal archival cartouche replaces overflowing circular seal for 4-digit totals (84 / 1,909 Done) */
+.fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche,
+.fb-root[data-book-theme='grand-miniature'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche,
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='landscape'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--vermilion);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(194, 59, 43, 0.42), 0 3px 10px rgba(28, 27, 25, 0.14);
+  background: rgba(247, 243, 233, 0.96);
+  transform: none;
+  flex-direction: row;
+  top: calc(174px + var(--safe-top));
+  right: calc(12px + var(--safe-right));
+  left: auto;
+  z-index: 8;
+}
+
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='portrait-tight'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche {
+  top: calc(170px + var(--safe-top));
+  right: calc(10px + var(--safe-right));
+  left: auto;
+  padding: 4px 10px;
+}
+
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='landscape'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche {
+  top: 8px;
+  right: 8px;
+  left: auto;
+}
+
+.fb-root[data-book-theme='grand-miniature'][data-viewport-mode='desktop'] .fb-cover[data-library-mode='books-of-puzzles'] .fb-cover-seal.fb-cover-seal--cartouche {
+  top: calc(184px + var(--safe-top));
+  right: 18px;
+  left: auto;
+}
+
+.fb-cover-cartouche-text {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--vermilion);
+  letter-spacing: 0.01em;
+}
+
+.fb-cover-cartouche-text strong {
+  font-weight: 800;
+}
+
+.fb-cover-cartouche-sep {
+  opacity: 0.72;
+  padding: 0 2px;
+}
+
+.fb-cover-cartouche-done {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.fb-cover-open-blade {
+  z-index: 12;
+  pointer-events: auto;
+}
+
+.fb-cover-continue-btn {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Pass 51 [P1]: Gallery Search Bar (strictly in Books of Puzzles Gallery — NEVER inside active puzzle play!) */
+.fb-gallery-search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid rgba(154, 114, 40, 0.48);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.96);
+  padding: 0 4px 0 12px;
+  gap: 8px;
+}
+
+.fb-gallery-search-row:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 2px rgba(29, 78, 137, 0.16);
+}
+
+.fb-gallery-search-icon {
+  color: var(--brass-ink);
+  flex-shrink: 0;
+}
+
+.fb-gallery-search-input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.fb-gallery-search-input::placeholder {
+  color: var(--graphite);
+  opacity: 0.85;
+}
+
+.fb-gallery-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fb-gallery-search-clear {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--graphite);
+  line-height: 1;
+}
+
+.fb-gallery-search-clear:hover {
+  color: var(--vermilion);
+}
+
+.fb-game-card-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+/* 3-Tab Trophy Cabinet & Vaults Drawer Navigation (Tab 1 DEFAULT: Trophies) */
+.fb-drawer-top-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 14px;
+  background: var(--paper-warm);
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.36);
+  flex-shrink: 0;
+}
+
+.fb-drawer-top-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 4px;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  background: transparent;
+  color: var(--graphite);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fb-drawer-top-tab[data-active='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
+}
+
+/* Pass 52 [P1-TROPHY]: Clean 1-line Stamps header putting all 40 Collector Stamps immediately above the fold */
+.fb-stamps-unified-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  background: #FFFDF8;
+  border-top: 1.5px solid rgba(154, 114, 40, 0.45);
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.45);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--graphite);
+  text-align: center;
+}
+
+.fb-stamps-unified-header strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.fb-vault-vol-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(154, 114, 40, 0.28);
+}
+
+.fb-vault-vol-chip {
+  flex: 1 1 auto;
+  min-width: 60px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1.5px solid rgba(154, 114, 40, 0.44);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fb-vault-vol-chip[data-active='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.fb-desktop-pack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1.5px solid rgba(154, 114, 40, 0.48);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   GAME PACK SHELF (`#1..#N` Direct Picker — Inline Book View & In-Game Modal)
+   ========================================================================== */
+
+.fb-pack-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+.fb-pack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(154, 114, 40, 0.36);
+}
+
+.fb-pack-back-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1.5px solid rgba(154, 114, 40, 0.45);
+  border-radius: 3px;
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.fb-pack-tally {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--press-green);
+}
+
+.fb-pack-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px;
+  background: #FFFDF8;
+  border: 1px solid rgba(154, 114, 40, 0.36);
+  border-top: 3px solid var(--genre-primary, var(--brass-ink));
+  border-radius: 3px;
+}
+
+.fb-pack-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fb-pack-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.fb-pack-hook {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--graphite);
+}
+
+.fb-pack-play-next-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 3px;
+  background: var(--press-green, #266541);
+  color: #F7F3E9;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.fb-pack-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(154, 114, 40, 0.3);
+}
+
+.fb-pack-filter-chip {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid rgba(154, 114, 40, 0.42);
+  border-radius: 3px;
+  background: #FFFDF8;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fb-pack-filter-chip[data-active='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.fb-pack-number-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .fb-pack-number-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) {
+  .fb-pack-number-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.fb-pack-num-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 50px;
+  padding: 4px 2px;
+  border: 1.5px solid rgba(154, 114, 40, 0.38);
+  border-radius: 3px;
+  background: #FFFDF8;
+  color: var(--ink);
+}
+
+.fb-pack-num-tile[data-solved='true'] {
+  border-color: var(--press-green);
+  background: rgba(38, 101, 65, 0.09);
+}
+
+.fb-pack-num-tile[data-active='true'] {
+  border-color: var(--ink);
+  border-width: 2px;
+  background: #FAF0D7;
+}
+
+.fb-pack-num-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.fb-pack-num-sub {
+  font-size: 13px;
+  line-height: 1.1;
+  color: var(--graphite);
+}
+
+.fb-pack-num-check {
+  color: var(--press-green);
+  font-weight: 800;
+}
+
+.fb-pack-num-diff {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fb-pack-scene-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .fb-pack-scene-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.fb-pack-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  background: #FFFDF8;
+  border: 1px dashed rgba(154, 114, 40, 0.45);
+}
+
+.fb-pack-empty-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--graphite);
+}
+
+/* In-Game Pack Picker Modal Sheet */
+.fb-pack-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  background: rgba(24, 22, 19, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.fb-pack-modal-sheet {
+  width: min(680px, 100%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 14px 14px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(20, 18, 15, 0.34);
+}
+
+.fb-root[data-high-contrast='true'] .fb-pack-hero,
+.fb-root[data-high-contrast='true'] .fb-pack-back-btn,
+.fb-root[data-high-contrast='true'] .fb-pack-filter-chip,
+.fb-root[data-high-contrast='true'] .fb-pack-num-tile,
+.fb-root[data-high-contrast='true'] .fb-desktop-pack-pill,
+.fb-root[data-high-contrast='true'] .fb-gallery-search-row,
+.fb-root[data-high-contrast='true'] .fb-cover-continue-btn,
+.fb-root[data-high-contrast='true'] .fb-cover-seal--cartouche {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-cover-cartouche-text,
+.fb-root[data-high-contrast='true'] .fb-drawer-top-tab[data-active='true'] {
+  color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-pack-play-next-btn,
+.fb-root[data-high-contrast='true'] .fb-pack-filter-chip[data-active='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.fb-root[data-high-contrast='true'] .fb-completion-book-headline,
+.fb-root[data-high-contrast='true'] .fb-pack-tally,
+.fb-root[data-high-contrast='true'] .fb-pack-num-check {
+  color: var(--ink);
 }
 
 /* Editorial fallback / loading state */
@@ -6302,6 +8188,25 @@ body,
   height: 100%;
   background: var(--almanac-accent, var(--vermilion));
   transition: width 220ms var(--ease-paper);
+}
+
+.fb-almanac-toggle-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 10px 0 2px;
+  margin-top: 2px;
+  border: none;
+  border-bottom: 1.5px solid var(--brass-hairline);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.fb-almanac-toggle-btn:hover {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
 }
 
 .fb-keepsake-stat-item {

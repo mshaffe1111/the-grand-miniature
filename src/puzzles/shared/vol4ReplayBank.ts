@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 4 Replay Bank Adapter (`content/vol4/vol4-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 4 (*The Midnight Express Dining Car*):
@@ -159,8 +160,8 @@ function mapVol4MiniCrossword(raw: RawVol4Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -197,7 +198,7 @@ function mapVol4Murdle(raw: RawVol4Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -232,7 +233,7 @@ function mapVol4Connections(raw: RawVol4Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -398,7 +399,7 @@ export function getVol4RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v4-rebus-midnight-express-encore',
     kind: 'rebus',
-    title: 'Midnight Express Bonus Sight-Puns',
+    title: 'Midnight Express Sight-Puns',
     subtitle: 'Fresh grayscale-crisp visual idioms from Issue No. 4.',
     items,
   };

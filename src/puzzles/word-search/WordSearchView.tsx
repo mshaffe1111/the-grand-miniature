@@ -14,9 +14,22 @@ import { getMegaPackWordSearchAdultClues } from '../content/megaReplayBank';
 import { getWordSearchWitLine } from '../shared/livingWorldWit';
 import { getWordSearchReplayPool } from '../shared/vol1ReplayBank';
 import {
-  getCachedWave5aModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyWordSearchAdultClues,
+  getCachedLazyWordSearches,
   isCampaignPuzzleId,
-  loadWave5aModule,
+  loadLazyWordSearches,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -85,7 +98,7 @@ function getWordSearchClue(boardId: string, word: string, inlineClue?: string): 
   }
   const key = word.toUpperCase();
   const megaClues = getMegaPackWordSearchAdultClues(boardId);
-  const wave5Clues = getCachedWave5aModule()?.getWave5WordSearchAdultClues();
+  const wave5Clues = getCachedLazyWordSearchAdultClues();
   return (
     BOARD_CLUES_BY_ID[boardId]?.[key] ??
     megaClues[key] ??
@@ -111,9 +124,9 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   const baseReplayPool = useMemo(() => getWordSearchReplayPool(puzzle), [puzzle]);
   const { extras: wave5WordSearches, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5aModule()?.getWave5WordSearches() ?? null,
-    () => loadWave5aModule().then((m) => m.getWave5WordSearches()),
-    `ws-w5a:${puzzle.id}`,
+    () => getCachedLazyWordSearches(),
+    () => loadLazyWordSearches(),
+    `ws-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5WordSearches.length === 0) return baseReplayPool;
@@ -121,23 +134,38 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     return [...baseReplayPool, ...wave5WordSearches.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, wave5WordSearches]);
   const [state, setState] = useState<WordSearchState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateWordSearchState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordSearchState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateWordSearchState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const deepWsHydratedRef = useRef(false);
+  const deepWsHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepWsHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepWsHydratedForRef.current === puzzle.id) return;
+    deepWsHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordSearchState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepWsHydratedRef.current = true;
       const target = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateWordSearchState(target, savedState);
+      const guarded = guardSavedStateForBoard(savedState, target.id);
+      const next = hydrateWordSearchState(
+        target,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = target;
+      solvedBoardKeyRef.current = isWordSearchSolved(next, target)
+        ? `${puzzle.id}::${savedIdx}::${target.id}`
+        : null;
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
@@ -160,8 +188,13 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedBoardKeyRef = useRef<string | null>(
+    isWordSearchSolved(state, activePuzzle)
+      ? `${puzzle.id}::${replayIndex}::${activePuzzle.id}`
+      : null,
+  );
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<WordSearchState | null | undefined>(savedState);
 
   // Measure live stage dimensions (immune to 3D page flip!) so 10x10 hits >= 36px at 390x844 & fits 844x390!
   useEffect(() => {
@@ -222,10 +255,20 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     cells: [],
   });
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordSearchState & { boardId?: string }) | null,
+    );
     const targetPuzzle = replayPool[idx] ?? puzzle;
-    const next = hydrateWordSearchState(targetPuzzle, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetPuzzle.id);
+    const next = hydrateWordSearchState(
+      targetPuzzle,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetPuzzle;
@@ -234,23 +277,64 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     setTapAnchor(null);
     setFlashMessage('');
     setCelebrating(false);
-    solvedFiredRef.current =
-      isWordSearchSolved(next, targetPuzzle) || (idx === 0 && externalSolved);
+    solvedBoardKeyRef.current = isWordSearchSolved(next, targetPuzzle)
+      ? `${puzzle.id}::${idx}::${targetPuzzle.id}`
+      : null;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
+  // Guard against external Shell Clear Page deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.foundWords.length > 0 || (stateRef.current.replayIndex ?? 0) > 0;
+    if (prevSaved != null && savedState == null && (hasProgress || solvedBoardKeyRef.current !== null)) {
+      solvedBoardKeyRef.current = null;
+      dragRef.current.active = false;
+      dragRef.current.pointerId = null;
+      dragRef.current.cells = [];
+      setDragCells([]);
+      setDragPointerPos(null);
+      setTapAnchor(null);
+      setFlashMessage('');
+      setCelebrating(false);
+      startedAtRef.current = Date.now();
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = resetWordSearch(curIdx);
+      stateRef.current = fresh;
+      activePuzzleRef.current = curBoard;
+      setState(fresh);
+    }
+  }, [puzzle, replayPool, savedState]);
+
   const isSolvedNow = isWordSearchSolved(state, activePuzzle);
+  // Invariant: whenever the active board is NOT solved, solvedBoardKeyRef MUST be null
+  // so completing ANY board (#1, #2, #3, #4...) ALWAYS fires notifyBoardSolved + onSolved!
+  if (!isSolvedNow && solvedBoardKeyRef.current !== null) {
+    solvedBoardKeyRef.current = null;
+  }
 
   useStaleSolvedSelfHeal({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () =>
       computeWordSearchProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (WordSearchState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const { found, total } = computeWordSearchProgress(state, activePuzzle);
 
@@ -261,25 +345,69 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
       activePuzzleRef.current = targetPuz;
       setState(next);
       const { percent } = computeWordSearchProgress(next, targetPuz);
-      onStateChange(next, percent);
+      onStateChange(withBoardSaveStamp(next, targetPuz.id), percent);
     },
     [onStateChange],
   );
 
+  const handleJumpToSearch = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextPuzzle = replayPool[clampedIdx] ?? puzzle;
+      solvedBoardKeyRef.current = null;
+      dragRef.current.active = false;
+      dragRef.current.pointerId = null;
+      dragRef.current.cells = [];
+      setDragCells([]);
+      setDragPointerPos(null);
+      setTapAnchor(null);
+      setFlashMessage('');
+      setCelebrating(false);
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      commitState(createInitialWordSearchState(clampedIdx), nextPuzzle);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: replayPool.length,
+        items: replayPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Word Search #${idx + 1}`,
+          difficulty: b.words.length >= 9 ? 'medium' : 'easy',
+          solved: false,
+        })),
+      });
+    },
+    [commitState, onPlayFoley, puzzle, replayPool],
+  );
+
   const handlePlayBonusSearch = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextPuzzle = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setDragCells([]);
-    setDragPointerPos(null);
-    setTapAnchor(null);
-    setFlashMessage('');
-    setCelebrating(false);
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    commitState(createInitialWordSearchState(nextIdx), nextPuzzle);
-  }, [commitState, onPlayFoley, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToSearch((curIdx + 1) % replayPool.length);
+  }, [handleJumpToSearch, replayPool.length]);
+
+  const wsPoolSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Word Search #${idx + 1}`,
+        difficulty: b.words.length >= 9 ? 'medium' : 'easy',
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: wsPoolSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToSearch,
+  });
 
   // Word Search uses direct grid dragging — no shell keyboard dock
   useEffect(() => {
@@ -330,8 +458,8 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
         const puz = activePuzzleRef.current;
+        if (isWordSearchSolved(stateRef.current, puz)) return;
         const { state: next, word } = requestWordSearchHint(stateRef.current, puz);
         if (word) {
           onPlayFoley('hint_rustle');
@@ -352,21 +480,26 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         // Found words stay marked
       },
       reset() {
-        solvedFiredRef.current = false;
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curPuz = activePuzzleRef.current;
+        solvedBoardKeyRef.current = null;
+        dragRef.current.active = false;
+        dragRef.current.pointerId = null;
+        dragRef.current.cells = [];
         setDragCells([]);
         setTapAnchor(null);
         setFlashMessage('');
         setCelebrating(false);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        commitState(resetWordSearch(0), puzzle);
+        commitState(resetWordSearch(curIdx), curPuz);
       },
       zoomReset() {
         // Fits natively without zoom
       },
     });
     return () => registerHandle(null);
-  }, [commitState, onPlayFoley, puzzle, registerHandle]);
+  }, [commitState, onPlayFoley, puzzle, registerHandle, replayPool.length]);
 
   // Responsive sizing: >= 36px cells on 390x844, crisp fit on 360x660, Left-Grid / Right-Wordbank split on 844x390!
   const isTight = viewportMode === 'portrait-tight';
@@ -448,12 +581,15 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         if (outcome.isNowSolved) {
           // P0-SLOP-P06: Clear final-word toast cleanly on solve so it never lingers on Admire Page!
           setFlashMessage('');
-          if (!solvedFiredRef.current) {
-            solvedFiredRef.current = true;
+          const boardSolveKey = `${puzzle.id}::${next.replayIndex ?? 0}::${puz.id}`;
+          if (solvedBoardKeyRef.current !== boardSolveKey) {
+            solvedBoardKeyRef.current = boardSolveKey;
             setCelebrating(true);
             onPlayFoley('success_chime');
-            onSolved({
+            notifyBoardSolved(onSolved, {
               puzzleId: puzzle.id,
+              boardId: puz.id,
+              difficulty: puz.words.length >= 9 ? 'medium' : 'easy',
               elapsedMs: Date.now() - startedAtRef.current,
               hintsUsed: next.hintsUsed,
               summaryLine:
@@ -496,7 +632,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     if (!cell) return;
 
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
 
     const rect = gridRef.current?.getBoundingClientRect();
     if (rect) {
@@ -1147,17 +1283,21 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
           })}
         </div>
 
-        {/* Post-Solve Vol. 1 Bonus 9x9 Word Search Switcher (Zero clutter during active play!) */}
+        {/* Post-Solve Next Word Search CTA (retired Back-to-Main replaced by unified Book Picker) */}
         {isSolvedNow && replayPool.length > 1 && (
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               justifyContent: 'center',
+              gap: '8px',
               marginTop: '8px',
             }}
           >
             <button
               type="button"
+              data-ws-bonus-btn="true"
+              data-next-puzzle-btn="true"
               onClick={handlePlayBonusSearch}
               style={{
                 minHeight: '44px',
@@ -1180,7 +1320,9 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                 cursor: 'pointer',
               }}
             >
-              {replayIndex + 1 < replayPool.length ? 'Play Bonus Search →' : 'Replay Main Search →'}
+              {replayIndex + 1 < replayPool.length
+                ? `Next Search (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`}
             </button>
           </div>
         )}

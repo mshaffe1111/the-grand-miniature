@@ -586,7 +586,7 @@ describe('Multi-Volume Save Isolation & Library Catalog Parsing', () => {
         { volumeId: 'vol3', issueNumber: 3, title: 'GM', subtitle: 'Conservatory', editionLabel: 'Vol. 3', manifestUrl: './v3.json', published: true },
         { volumeId: 'arcade', issueNumber: 3, title: 'GM', subtitle: 'Arcade', editionLabel: 'Bonus Arcade • 5 Classics', manifestUrl: './a1.json', published: true },
         { volumeId: 'vol4', issueNumber: 4, title: 'GM', subtitle: 'Midnight Express', editionLabel: 'Vol. 4', manifestUrl: './v4.json', published: true },
-        { volumeId: 'arcade2', issueNumber: 12, title: 'GM', subtitle: 'Arcade II', editionLabel: 'ARCADE II · 268 BOARDS', manifestUrl: './a2.json', published: true },
+        { volumeId: 'arcade2', issueNumber: 12, title: 'GM', subtitle: 'Arcade II', editionLabel: 'ARCADE II · 420 BOARDS', manifestUrl: './a2.json', published: true },
       ],
     });
     expect(getPublishedVolumes(sixVolParsed).map((v) => v.volumeId)).toEqual([

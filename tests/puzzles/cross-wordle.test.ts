@@ -210,13 +210,95 @@ describe('Game #24: Brass Cross-Wordle (Crossword × Wordle Swap Hybrid)', () =>
     expect(onSolved).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[data-cw-next="true"]')).not.toBeNull();
 
-    // Post-solve Undo & Redo via Shell handle!
+    // Once solved (status !== 'playing'), handle.undo() is disabled so solved state stays locked
     act(() => handle!.undo());
-    expect(container.querySelector('[data-cw-tile="0,1"]')?.getAttribute('data-cw-feedback')).not.toBe('G');
-    act(() => handle!.redo());
     expect(container.querySelector('[data-cw-tile="0,1"]')?.getAttribute('data-cw-feedback')).toBe('G');
 
     act(() => root.unmount());
+    container.remove();
+  });
+
+  it('[Pass 51B P1-STATE] Hint -> Undo clears hint banner cleanly, and Loss screen disables Undo (canUndo: false), blocks zombie revival on handle.undo(), and requires clean Try Again', () => {
+    const [board] = getCrossWordleSeedPool();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onCapabilitiesChange = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+
+    // 1. Fresh board: Hint shows notice -> Undo clears notice cleanly!
+    act(() => {
+      root.render(
+        React.createElement(CrossWordleView, {
+          puzzle: board,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange,
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+    act(() => handle!.requestHint());
+    expect(container.textContent).toContain('Hint:');
+    act(() => handle!.undo());
+    expect(container.textContent).not.toContain('Hint:');
+
+    act(() => root.unmount());
+    const root2 = createRoot(container);
+
+    // 2. Start 1 swap from losing, perform 1 wrong swap to hit 0 SWAPS LEFT (status === 'lost')
+    const nearLoss = {
+      ...createInitialCrossWordleState(board, 0),
+      swapsUsed: board.parSwaps - 1,
+    };
+
+    act(() => {
+      root2.render(
+        React.createElement(CrossWordleView, {
+          puzzle: board,
+          savedState: nearLoss,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange,
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+
+    // Find two unlocked tiles (feedback !== 'G') and swap them to burn the final swap
+    const unlockedTiles = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('[data-cw-tile]'),
+    ).filter((btn) => btn.getAttribute('data-cw-feedback') !== 'G');
+    expect(unlockedTiles.length).toBeGreaterThanOrEqual(2);
+    act(() => unlockedTiles[0].click());
+    act(() => unlockedTiles[1].click());
+
+    expect(container.querySelector('[data-swaps-left]')?.getAttribute('data-swaps-left')).toBe('0');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canUndo).toBe(false);
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canRedo).toBe(false);
+
+    // Calling handle.undo() on loss MUST NOT revive 1 SWAPS LEFT or leave a zombie banner!
+    act(() => handle!.undo());
+    expect(container.querySelector('[data-swaps-left]')?.getAttribute('data-swaps-left')).toBe('0');
+
+    act(() => root2.unmount());
     container.remove();
   });
 

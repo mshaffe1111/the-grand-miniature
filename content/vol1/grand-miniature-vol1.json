@@ -28,7 +28,7 @@
       "type": "mini-crossword",
       "shortTitle": "Mini Crossword",
       "title": "Pocket-Press 5×5 Warm-Up",
-      "authorNote": "Fresh off the Pocket-Watch Press—five crisp rows to warm up your thumb.",
+      "authorNote": "Clever crossings built for a fast, satisfying solve.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -292,34 +292,152 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 0, 0, 1, 1, 0, 0, 0],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [1, 1, 0, 1, 0, 0, 1, 1],
-        [1, 1, 0, 1, 1, 1, 0, 1],
-        [1, 1, 0, 0, 0, 0, 1, 1],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0]
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
       ],
       "rowClues": [
-        [4],
-        [2],
-        [6],
-        [2, 1, 2],
-        [2, 3, 1],
-        [2, 2],
-        [6],
-        [4]
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ]
       ],
       "colClues": [
-        [3],
-        [5],
-        [1, 1, 2],
-        [5, 2],
-        [3, 1, 2],
-        [1, 1, 1, 2],
-        [2, 2],
-        [3]
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3
+        ]
       ],
       "verification": {
         "solutionCount": 1,
@@ -514,10 +632,22 @@
       "subtitle": "Sort 16 press tiles into four sly groups—beware sneaky overlaps!",
       "maxMistakes": 4,
       "shuffledTiles": [
-        "CONTACT", "PINCH", "TREE", "TAP",
-        "COOKIE", "TOOTH", "SWIPE", "SCROLL",
-        "CALL", "LIFT", "WATCH", "DRAG",
-        "ZOOM", "HAT", "RAP", "POCKET"
+        "CONTACT",
+        "PINCH",
+        "TREE",
+        "TAP",
+        "COOKIE",
+        "TOOTH",
+        "SWIPE",
+        "SCROLL",
+        "CALL",
+        "LIFT",
+        "WATCH",
+        "DRAG",
+        "ZOOM",
+        "HAT",
+        "RAP",
+        "POCKET"
       ],
       "categories": [
         {
@@ -527,7 +657,12 @@
           "swatchHex": "#F0B841",
           "textOnSwatch": "#1C1B19",
           "title": "Casual Verbs for Stealing",
-          "words": ["LIFT", "PINCH", "POCKET", "SWIPE"],
+          "words": [
+            "LIFT",
+            "PINCH",
+            "POCKET",
+            "SWIPE"
+          ],
           "explanation": "Sly everyday ways to say you walked off with something—SWIPE and PINCH aren't phone moves here."
         },
         {
@@ -537,7 +672,12 @@
           "swatchHex": "#266541",
           "textOnSwatch": "#F7F3E9",
           "title": "Touchscreen Gestures",
-          "words": ["DRAG", "SCROLL", "TAP", "ZOOM"],
+          "words": [
+            "DRAG",
+            "SCROLL",
+            "TAP",
+            "ZOOM"
+          ],
           "explanation": "The four genuine screen motions left standing once SWIPE and PINCH peel off into petty theft."
         },
         {
@@ -547,7 +687,12 @@
           "swatchHex": "#1D4E89",
           "textOnSwatch": "#F7F3E9",
           "title": "Things That Have a \"Crown\"",
-          "words": ["HAT", "TOOTH", "TREE", "WATCH"],
+          "words": [
+            "HAT",
+            "TOOTH",
+            "TREE",
+            "WATCH"
+          ],
           "explanation": "A hat's top dome, a tooth's enamel cap, a tree's leafy canopy, and a watch's winding knob."
         },
         {
@@ -557,7 +702,12 @@
           "swatchHex": "#653C78",
           "textOnSwatch": "#F7F3E9",
           "title": "___ SHEET",
-          "words": ["CALL", "CONTACT", "COOKIE", "RAP"],
+          "words": [
+            "CALL",
+            "CONTACT",
+            "COOKIE",
+            "RAP"
+          ],
           "explanation": "Film call sheet, photo contact sheet, baking cookie sheet, and police rap sheet."
         }
       ],
@@ -584,7 +734,10 @@
             "right": "WN",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["THE CRACK OF DAWN", "CRACK OF DAWN"],
+          "acceptedAnswers": [
+            "THE CRACK OF DAWN",
+            "CRACK OF DAWN"
+          ],
           "hint": "An hour most sensible adults only witness by catching a flight.",
           "revealNote": "A ruby crack straight down DAWN—hope you had coffee first!"
         },
@@ -599,7 +752,9 @@
             "text": "TO THE CHASE",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["CUT TO THE CHASE"],
+          "acceptedAnswers": [
+            "CUT TO THE CHASE"
+          ],
           "hint": "Skip the small talk and jump straight to the action.",
           "revealNote": "Silent-film editing slang: snip the slow buildup straight to action!"
         },
@@ -614,7 +769,10 @@
             "lowerBranch": "IRS",
             "accentHex": "#1C1B19"
           },
-          "acceptedAnswers": ["SPLITTING HAIRS", "SPLIT HAIRS"],
+          "acceptedAnswers": [
+            "SPLITTING HAIRS",
+            "SPLIT HAIRS"
+          ],
           "hint": "Pedantic courtroom nitpicking over microscopic distinctions.",
           "revealNote": "We accept 'split hairs' too—why argue over three extra letters?"
         },
@@ -627,7 +785,10 @@
             "text": "THUMB",
             "textHex": "#266541"
           },
-          "acceptedAnswers": ["GREEN THUMB", "A GREEN THUMB"],
+          "acceptedAnswers": [
+            "GREEN THUMB",
+            "A GREEN THUMB"
+          ],
           "hint": "Uncanny botanical gift—keeping supermarket herbs alive past Friday.",
           "revealNote": "Pure Emerald Wing press ink—zero watering can required."
         },
@@ -643,7 +804,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#1D4E89"
           },
-          "acceptedAnswers": ["IN THE NICK OF TIME", "NICK OF TIME"],
+          "acceptedAnswers": [
+            "IN THE NICK OF TIME",
+            "NICK OF TIME"
+          ],
           "hint": "Barely making the deadline with one second left on the watch dial.",
           "revealNote": "Once a real tally-stick notch carved right on the exact mark."
         }
@@ -657,19 +821,52 @@
       "title": "Case #01: The Missing Golden Gear",
       "setupBlurb": "At 12:15 sharp, the master Golden Gear vanished from the Pocket-Watch Belltower, leaving three specks of brass oil and three polite suspects.",
       "suspects": [
-        { "id": "bellini", "name": "Madame Bellini", "role": "Grand Piano Prima Donna", "iconHint": "Engraved treble-clef brooch" },
-        { "id": "bramwell", "name": "Inspector Bramwell", "role": "Monocled Watchmaker", "iconHint": "Gleaming brass monocle" },
-        { "id": "pippa", "name": "Pippa Vance", "role": "Origami Glider Pilot", "iconHint": "Folded paper-wing pin" }
+        {
+          "id": "bellini",
+          "name": "Madame Bellini",
+          "role": "Grand Piano Prima Donna",
+          "iconHint": "Engraved treble-clef brooch"
+        },
+        {
+          "id": "bramwell",
+          "name": "Inspector Bramwell",
+          "role": "Monocled Watchmaker",
+          "iconHint": "Gleaming brass monocle"
+        },
+        {
+          "id": "pippa",
+          "name": "Pippa Vance",
+          "role": "Origami Glider Pilot",
+          "iconHint": "Folded paper-wing pin"
+        }
       ],
       "items": [
-        { "id": "spyglass", "name": "Brass Spyglass" },
-        { "id": "glove", "name": "Velvet Glove" },
-        { "id": "wrench", "name": "Miniature Wrench" }
+        {
+          "id": "spyglass",
+          "name": "Brass Spyglass"
+        },
+        {
+          "id": "glove",
+          "name": "Velvet Glove"
+        },
+        {
+          "id": "wrench",
+          "name": "Miniature Wrench"
+        }
       ],
       "locations": [
-        { "id": "tower", "name": "Ruby Tower" },
-        { "id": "bakery", "name": "Gear Bakery" },
-        { "id": "coatroom", "name": "Coatroom" }
+        {
+          "id": "tower",
+          "name": "Ruby Tower"
+        },
+        {
+          "id": "bakery",
+          "name": "Gear Bakery"
+        },
+        {
+          "id": "coatroom",
+          "name": "Coatroom"
+        }
       ],
       "clues": [
         {
@@ -691,9 +888,18 @@
         "item": "wrench",
         "location": "coatroom",
         "assignments": {
-          "bellini": { "item": "spyglass", "location": "tower" },
-          "bramwell": { "item": "wrench", "location": "coatroom" },
-          "pippa": { "item": "glove", "location": "bakery" }
+          "bellini": {
+            "item": "spyglass",
+            "location": "tower"
+          },
+          "bramwell": {
+            "item": "wrench",
+            "location": "coatroom"
+          },
+          "pippa": {
+            "item": "glove",
+            "location": "bakery"
+          }
         }
       },
       "revealNote": "Caught oil-handed! Bramwell hid the Golden Gear in his spare watch.",
@@ -708,7 +914,7 @@
       "type": "classic-crossword",
       "shortTitle": "Classic Crossword",
       "title": "Royal Press 7×7 Centerpiece",
-      "authorNote": "Four seven-letter marquee entries on chunky 48px squares—zero obscure fill.",
+      "authorNote": "A leisurely classic crossword full of clever aha moments.",
       "rows": 7,
       "cols": 7,
       "grid": [

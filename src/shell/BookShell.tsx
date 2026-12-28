@@ -47,14 +47,48 @@ import {
 import {
   DEFAULT_FOLIO_FILTER,
   GAME_MODE_CATALOG,
+  getBookKeyForPage,
+  getPlainEnglishGameMeta,
+  getPlainEnglishGameName,
   pageMatchesFolioFilter,
+  type BookCatalogKey,
   type FolioFilterPreference,
 } from './gameModeCatalog';
+import {
+  buildUnifiedGamePackItems,
+  countAnthologySolvedBoards,
+  sumGalleryPlayablePuzzles,
+  type GamePackItem,
+} from './galleryBoardCounts';
+import { GamePackShelf } from './GamePackShelf';
+import {
+  getBoardPoolSummary,
+  getSolvedBoardIdsForPuzzle,
+  requestJumpToBoard,
+  subscribeBoardPoolSummary,
+} from '../puzzles/shared/boardSessionBridge';
+import {
+  diffUnlockedTrophies,
+  evaluateTrophyCabinet,
+  recordSolveForTrophyLedger,
+  type TrophyEvaluationInput,
+  type TrophyEvaluationSnapshot,
+  type TrophyVolumeProgressInput,
+} from '../puzzles/shared/trophyEngine';
+import {
+  formatUnlockedTrophyToast,
+  type FormattedTrophyUnlockToast,
+} from '../puzzles/shared/trophyCatalogAdapter';
+import { TrophyUnlockToast } from '../ui/TrophyUnlockToast';
 import { getGenreTheme } from './genreTheme';
 import { getVolumeFieldNotesCopy } from './howToPlayGuides';
 import { HowToPlaySheet } from './HowToPlaySheet';
 import { KeepsakeDrawer, type MetaVaultSymbol } from './KeepsakeDrawer';
-import { markBlenderToolUsed } from './keepsakeAwards';
+import {
+  evaluateExpandedCollectorAwards,
+  evaluateKeepsakeAwards,
+  markBlenderToolUsed,
+} from './keepsakeAwards';
 import { createKeyboardChannel } from './keyboardChannel';
 import {
   getPublishedVolumes,
@@ -67,15 +101,23 @@ import { registerProductionServiceWorker } from './registerSw';
 import {
   CompletionRibbon,
   SolvedStampMark,
+  findStageNextPuzzleButton,
+  sanitizeNoBonusLabel,
   type CelebrationPhase,
 } from './SolvedStampOverlay';
 import {
   DEFAULT_VOLUME_ID,
   getActiveVolumeId,
+  getSolvedBoardIndicesForPuzzle,
   isFramedFreeColorRecord,
   isPageStamped,
   loadBookSave,
+  loadTrophyMeta,
+  mergeEarnedStampIds,
+  pickStickyTrophyFields,
+  recordSolvedBoardIndex,
   saveBookSave,
+  saveTrophyMeta,
   setActiveVolumeId,
   type BookSaveState,
   type MotionPreference,
@@ -433,25 +475,39 @@ export const BookShell: React.FC<BookShellProps> = ({
     };
   }, []);
 
-  // Optional cotton-rag paper texture upgrade via absolute URL (Pass 18 [P0-BLOCKER-GHPAGES-404]:
-  // CSS custom properties resolve relative to dist/assets/index-*.css, so always resolve to absolute href!)
+  // Optional cotton-rag paper texture upgrade via absolute URL (Pass 18 [P0-BLOCKER-GHPAGES-404] + Sprint 6 Option B WebP:
+  // CSS custom properties resolve relative to dist/assets/index-*.css, so always resolve to absolute href!
+  // Probes 36.4 KB paper-grain.webp first with automatic fallback to paper-grain.png — 100% ST-11 green!)
   useEffect(() => {
     if (typeof window === 'undefined' || typeof Image === 'undefined') return;
     let cancelled = false;
-    const rawUrl = resolveAssetUrl('./assets/textures/paper-grain.png');
-    let url = rawUrl;
-    try {
-      url = new URL(rawUrl, window.location.href).href;
-    } catch {
-      url = rawUrl;
-    }
+    const toAbsoluteHref = (relPath: string): string => {
+      const rawUrl = resolveAssetUrl(relPath);
+      try {
+        return new URL(rawUrl, window.location.href).href;
+      } catch {
+        return rawUrl;
+      }
+    };
+    const webpUrl = toAbsoluteHref('./assets/textures/paper-grain.webp');
+    const pngUrl = toAbsoluteHref('./assets/textures/paper-grain.png');
     const probe = new Image();
     probe.onload = () => {
       if (!cancelled) {
-        document.documentElement.style.setProperty('--paper-grain-url', `url("${url}")`);
+        document.documentElement.style.setProperty('--paper-grain-url', `url("${webpUrl}")`);
       }
     };
-    probe.src = url;
+    probe.onerror = () => {
+      if (cancelled) return;
+      const fallback = new Image();
+      fallback.onload = () => {
+        if (!cancelled) {
+          document.documentElement.style.setProperty('--paper-grain-url', `url("${pngUrl}")`);
+        }
+      };
+      fallback.src = pngUrl;
+    };
+    probe.src = webpUrl;
     return () => {
       cancelled = true;
     };
@@ -651,10 +707,21 @@ export const BookShell: React.FC<BookShellProps> = ({
   const sessionSolvedIdsRef = useRef<Set<string>>(new Set());
   const [sessionSolvedCount, setSessionSolvedCount] = useState(0);
   const [keepsakeOpen, setKeepsakeOpen] = useState(false);
+  const [keepsakeDrawerTab, setKeepsakeDrawerTab] = useState<'trophies' | 'stamps' | 'vaults'>('trophies');
+  const [focusedTrophyFamilyId, setFocusedTrophyFamilyId] = useState<string | null>(null);
+  const [tocPreselectedBookKey, setTocPreselectedBookKey] = useState<BookCatalogKey | null>(null);
+  const [activeTrophyToast, setActiveTrophyToast] = useState<FormattedTrophyUnlockToast | null>(null);
+  const trophyToastTimerRef = useRef<number | null>(null);
+  const trophyBaselineSyncedRef = useRef<boolean>(false);
+  const hasSolvedInSessionRef = useRef<boolean>(false);
+  const trophySnapshotRef = useRef<TrophyEvaluationSnapshot | null>(null);
   const [openCustomFolioToken, setOpenCustomFolioToken] = useState(0);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [confirmResetArmed, setConfirmResetArmed] = useState(false);
+  const confirmResetArmedRef = useRef<boolean>(false);
+  const attemptHintsRef = useRef<number>(0);
+  const lastAttemptKeyRef = useRef<string>('');
   const [pageResetCounter, setPageResetCounter] = useState(0);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   const [folioFallbackNotice, setFolioFallbackNotice] = useState<string | null>(null);
@@ -774,6 +841,14 @@ export const BookShell: React.FC<BookShellProps> = ({
   const [celebrationPhase, setCelebrationPhase] = useState<CelebrationPhase>('idle');
   const [celebrationPayload, setCelebrationPayload] = useState<PuzzleSolvedPayload | null>(null);
   const [ribbonDismissed, setRibbonDismissed] = useState(false);
+  const [stageNextPuzzleLabel, setStageNextPuzzleLabel] = useState<string | null>(null);
+  const [solveGeneration, setSolveGeneration] = useState(0);
+  const [packModalOpen, setPackModalOpen] = useState(false);
+  const [boardBridgeTick, setBoardBridgeTick] = useState(0);
+  const [tocPreferredBrowseMode, setTocPreferredBrowseMode] = useState<'by-game' | 'by-book' | undefined>(
+    undefined,
+  );
+  const stageShellRef = useRef<HTMLElement | null>(null);
   const [marginNoteDismissed, setMarginNoteDismissed] = useState(false);
   const [peekedCurioId, setPeekedCurioId] = useState<string | null>(null);
   const [pageThud, setPageThud] = useState(false);
@@ -853,7 +928,9 @@ export const BookShell: React.FC<BookShellProps> = ({
     setContextStrip(null);
     setRibbonOpen(false);
     setHowToPlayOpen(false);
+    confirmResetArmedRef.current = false;
     setConfirmResetArmed(false);
+    attemptHintsRef.current = 0;
     setActiveReplaySession(false);
     userExplicitlyRevertedRef.current = false;
     engineHandleRef.current = null;
@@ -915,22 +992,34 @@ export const BookShell: React.FC<BookShellProps> = ({
     }
   }, []);
 
+  const tocReturnFocusSelectorRef = useRef<string | null>(null);
+  const restoreCoverFocusRef = useRef(false);
+
   const navigateToToc = useCallback(
-    (pitchRate = 0.96) => {
+    (pitchRate = 0.96, returnCoverSelector?: string) => {
       flushPendingSave();
       resetTransientPageState();
+      if (returnCoverSelector) {
+        tocReturnFocusSelectorRef.current = returnCoverSelector;
+      } else if (view === 'cover') {
+        tocReturnFocusSelectorRef.current = '[data-testid="cover-contents-btn"]';
+      }
       handlePlayFoley('page_flip', { pitchRate });
       setView('toc');
     },
-    [flushPendingSave, handlePlayFoley, resetTransientPageState],
+    [flushPendingSave, handlePlayFoley, resetTransientPageState, view],
   );
 
-  const navigateToCover = useCallback(() => {
-    flushPendingSave();
-    resetTransientPageState();
-    handlePlayFoley('page_flip', { pitchRate: 0.96 });
-    setView('cover');
-  }, [flushPendingSave, handlePlayFoley, resetTransientPageState]);
+  const navigateToCover = useCallback(
+    (restoreFocus = true) => {
+      flushPendingSave();
+      resetTransientPageState();
+      restoreCoverFocusRef.current = restoreFocus;
+      handlePlayFoley('page_flip', { pitchRate: 0.96 });
+      setView('cover');
+    },
+    [flushPendingSave, handlePlayFoley, resetTransientPageState],
+  );
 
   const navigateToVolumePage = useCallback(
     (targetVolumeId: string, pageNumber: number, explicitDir?: FlipDirection) => {
@@ -1039,7 +1128,9 @@ export const BookShell: React.FC<BookShellProps> = ({
       };
       const carriedFilter =
         saveStateRef.current.folioFilter.mode !== 'all'
-          ? saveStateRef.current.folioFilter
+          ? saveStateRef.current.folioFilter.mode === 'custom'
+            ? saveStateRef.current.folioFilter
+            : { ...saveStateRef.current.folioFilter, scope: 'current-volume' as const }
           : null;
 
       setActiveVolumeId(cleanId);
@@ -1287,10 +1378,12 @@ export const BookShell: React.FC<BookShellProps> = ({
         setRibbonDismissed(true);
         setMarginNoteDismissed(true);
         setActiveReplaySession(true);
+        attemptHintsRef.current = 0;
+        pageStartMsRef.current = Date.now();
 
         // Pass 14 [P0-BLOCKER-STALE-SOLVED-AND-SPOILERS]:
         // Clear live active-run solved=false on fresh replay / Board #2+ switch while preserving
-        // sticky everSolved=true so Gallery ("Stamped ✓"), Vault Seals & Collector Stamps stay intact!
+        // sticky everSolved=true & Trophy Cabinet ledger fields so Gallery, Vaults, Stamps & Trophies stay intact!
         commitSaveImmediate((prev) => {
           const existing = prev.puzzles[puzzleId];
           const bookmarked = Boolean(prev.bookmarks[puzzleId] || existing?.bookmarked);
@@ -1301,10 +1394,11 @@ export const BookShell: React.FC<BookShellProps> = ({
             kind,
             solved: false,
             everSolved: true,
+            ...pickStickyTrophyFields(existing),
             solvedAtIso: existing?.solvedAtIso ?? new Date().toISOString(),
             bookmarked,
             elapsedMs: existing?.elapsedMs ?? 0,
-            hintsUsed: existing?.hintsUsed ?? 0,
+            hintsUsed: 0,
             progressPercent: safeReplayPct,
             data: nextState,
           };
@@ -1338,6 +1432,7 @@ export const BookShell: React.FC<BookShellProps> = ({
           kind,
           solved: staysSolved,
           ...(stickyEverSolved ? { everSolved: true } : {}),
+          ...pickStickyTrophyFields(existing),
           solvedAtIso: staysSolved
             ? (existing?.solvedAtIso ?? new Date().toISOString())
             : existing?.solvedAtIso,
@@ -1399,6 +1494,245 @@ export const BookShell: React.FC<BookShellProps> = ({
     engineHandleRef.current = handle;
   }, []);
 
+  // Build Trophy Cabinet evaluation input across all loaded volumes aligned 1:1 with the canonical
+  // 36-Book unified pack model so Cover === Gallery === Trophies (Total Puzzles Solved) ALWAYS match!
+  const buildTrophyEvalInput = useCallback(
+    (overrideActiveSave?: BookSaveState): TrophyEvaluationInput => {
+      const volRecords: Array<{
+        volumeId: string;
+        volumeBadge: string;
+        volMan: VolumeManifest;
+        volSave: BookSaveState;
+      }> = [];
+      const seenVolIds = new Set<string>();
+      const curVolId = activeVolumeIdRef.current;
+      const activeSave = overrideActiveSave ?? saveStateRef.current;
+
+      const addVolume = (volId: string, volMan: VolumeManifest | undefined, badge?: string) => {
+        if (!volMan || seenVolIds.has(volId)) return;
+        seenVolIds.add(volId);
+        const volSave = volId === curVolId ? activeSave : loadBookSave(volId);
+        volRecords.push({
+          volumeId: volId,
+          volumeBadge: badge ?? `Vol. ${String(volMan.issueNumber).padStart(2, '0')}`,
+          volMan,
+          volSave,
+        });
+      };
+
+      for (const pub of publishedVolumes) {
+        addVolume(
+          pub.volumeId,
+          loadedManifestsRef.current[pub.volumeId] ??
+            (pub.volumeId === curVolId ? manifest ?? undefined : undefined),
+          pub.shortBadge,
+        );
+      }
+      if (manifest) {
+        addVolume(curVolId, manifest);
+      }
+
+      const saveByVolId = new Map<string, BookSaveState>();
+      const allEntries: CrossVolumePageEntry[] = [];
+      for (const vr of volRecords) {
+        saveByVolId.set(vr.volumeId, vr.volSave);
+        for (const page of vr.volMan.pages) {
+          allEntries.push({
+            volumeId: vr.volumeId,
+            volumeBadge: vr.volumeBadge,
+            page,
+          });
+        }
+      }
+
+      const getVolSaved = (entry: CrossVolumePageEntry): PageSaveRecord<unknown> | undefined =>
+        saveByVolId.get(entry.volumeId)?.puzzles[entry.page.puzzleId];
+
+      // Group identically to Cover & Gallery (36 books) and derive exact canonical per-entry solved targets
+      const byBookKey = new Map<BookCatalogKey, CrossVolumePageEntry[]>();
+      for (const entry of allEntries) {
+        const key = getBookKeyForPage(entry.page);
+        const list = byBookKey.get(key);
+        if (list) list.push(entry);
+        else byBookKey.set(key, [entry]);
+      }
+
+      const canonicalPuzzlesByVol = new Map<string, Record<string, PageSaveRecord<unknown>>>();
+      for (const vr of volRecords) {
+        canonicalPuzzlesByVol.set(vr.volumeId, {});
+      }
+
+      for (const [bookKey, bookEntries] of byBookKey.entries()) {
+        const model = buildUnifiedGamePackItems(bookKey, bookEntries, getVolSaved, null, 0);
+        const itemsByEntryKey = new Map<string, { total: number; solvedIds: string[] }>();
+        for (const item of model.items) {
+          const eKey = `${item.volumeId}::${item.page.puzzleId}`;
+          let bucket = itemsByEntryKey.get(eKey);
+          if (!bucket) {
+            bucket = { total: 0, solvedIds: [] };
+            itemsByEntryKey.set(eKey, bucket);
+          }
+          bucket.total += 1;
+          if (item.solved) {
+            bucket.solvedIds.push(item.boardId ?? `${item.page.puzzleId}#${item.localBoardIndex + 1}`);
+          }
+        }
+
+        const primaryEntry =
+          bookEntries.find((e) => itemsByEntryKey.has(`${e.volumeId}::${e.page.puzzleId}`)) ??
+          bookEntries[0];
+        let allocatedSolvedSum = 0;
+        for (const b of itemsByEntryKey.values()) {
+          allocatedSolvedSum += b.solvedIds.length;
+        }
+        const unionSurplus = Math.max(0, model.solvedCount - allocatedSolvedSum);
+
+        for (const entry of bookEntries) {
+          const eKey = `${entry.volumeId}::${entry.page.puzzleId}`;
+          const bucket = itemsByEntryKey.get(eKey);
+          if (!bucket) {
+            // Shared-pool echo skipped by buildUnifiedGamePackItems (delta <= 0) — omit so zero double-counting!
+            continue;
+          }
+          const isPrimary =
+            primaryEntry &&
+            primaryEntry.volumeId === entry.volumeId &&
+            primaryEntry.page.puzzleId === entry.page.puzzleId;
+          const targetSolved = bucket.solvedIds.length + (isPrimary ? unionSurplus : 0);
+          if (targetSolved <= 0) continue;
+
+          const orig = getVolSaved(entry);
+          const mergedIds = new Set<string>();
+          if (Array.isArray(orig?.everSolvedBoardIds)) {
+            for (const id of orig.everSolvedBoardIds) {
+              if (typeof id === 'string' && id.trim().length > 0) mergedIds.add(id.trim());
+            }
+          }
+          for (const id of getSolvedBoardIdsForPuzzle(entry.page.puzzleId)) {
+            if (id.trim().length > 0) mergedIds.add(id.trim());
+          }
+          for (const id of bucket.solvedIds) {
+            if (id.trim().length > 0) mergedIds.add(id.trim());
+          }
+          if (orig?.data && typeof orig.data === 'object' && !Array.isArray(orig.data)) {
+            const obj = orig.data as Record<string, unknown>;
+            for (const cand of [obj.solvedBoardIds, obj.completedBoardIds, obj.completedBoards]) {
+              if (Array.isArray(cand)) {
+                for (const v of cand) {
+                  if (typeof v === 'string' && v.trim().length > 0) mergedIds.add(v.trim());
+                }
+              }
+            }
+          }
+
+          let finalIds = Array.from(mergedIds);
+          if (finalIds.length > targetSolved) {
+            finalIds = finalIds.slice(0, targetSolved);
+          } else {
+            let synthIdx = 1;
+            while (finalIds.length < targetSolved) {
+              const candidate = `${entry.page.puzzleId}#canon-${synthIdx}`;
+              synthIdx += 1;
+              if (!mergedIds.has(candidate)) {
+                mergedIds.add(candidate);
+                finalIds.push(candidate);
+              }
+            }
+          }
+
+          // Clone data without legacy board-ID arrays so trophyEngine uses our exact canonical everSolvedBoardIds count
+          const sanitizedData =
+            orig?.data && typeof orig.data === 'object' && !Array.isArray(orig.data)
+              ? {
+                  ...(orig.data as Record<string, unknown>),
+                  solvedBoardIds: undefined,
+                  completedBoardIds: undefined,
+                  completedBoards: undefined,
+                  solvedCases: undefined,
+                }
+              : orig?.data ?? null;
+
+          const volMap = canonicalPuzzlesByVol.get(entry.volumeId);
+          if (volMap) {
+            volMap[entry.page.puzzleId] = {
+              stateVersion: orig?.stateVersion ?? 1,
+              puzzleId: entry.page.puzzleId,
+              kind: entry.page.kind,
+              solved: true,
+              everSolved: true,
+              everSolvedBoardIds: finalIds,
+              ...(orig?.solvedDifficultyTally
+                ? { solvedDifficultyTally: orig.solvedDifficultyTally }
+                : {}),
+              ...(orig?.everPristineSolved !== undefined
+                ? { everPristineSolved: orig.everPristineSolved }
+                : {}),
+              solvedAtIso: orig?.solvedAtIso,
+              bookmarked: Boolean(orig?.bookmarked),
+              elapsedMs: orig?.elapsedMs ?? 0,
+              hintsUsed: orig?.hintsUsed ?? 0,
+              progressPercent: 100,
+              data: sanitizedData,
+            };
+          }
+        }
+      }
+
+      const volInputs: TrophyVolumeProgressInput[] = volRecords.map((vr) => ({
+        volumeId: vr.volumeId,
+        vaultCracked: Boolean(vr.volSave.vaultCracked),
+        pages: vr.volMan.pages.map((p) => ({
+          volumeId: vr.volumeId,
+          puzzleId: p.puzzleId,
+          kind: p.kind,
+          difficulty: p.difficulty,
+        })),
+        puzzles: canonicalPuzzlesByVol.get(vr.volumeId) ?? {},
+      }));
+
+      return { volumes: volInputs };
+    },
+    [manifest, publishedVolumes],
+  );
+
+  const triggerTrophyUnlockDiff = useCallback(
+    (nextSave: BookSaveState, delayMs: number) => {
+      const nextSnap = evaluateTrophyCabinet(buildTrophyEvalInput(nextSave));
+      trophySnapshotRef.current = nextSnap;
+      const meta = loadTrophyMeta();
+      const ackSet = new Set(meta.acknowledgedTrophyIds);
+      // Diff strictly against persisted acknowledgedTrophyIds (empty prev snapshot) so pre-onSolved
+      // onStateChange writes to solvedBoardIds NEVER swallow newly struck Bronze/Silver/Gold toasts!
+      const emptyPrevSnap: TrophyEvaluationSnapshot = {
+        ...nextSnap,
+        unlockedIds: new Set<string>(),
+      };
+      const events = diffUnlockedTrophies(emptyPrevSnap, nextSnap, ackSet);
+      if (events.length === 0) return;
+
+      for (const ev of events) ackSet.add(ev.tierId);
+      saveTrophyMeta({
+        schemaVersion: 1,
+        acknowledgedTrophyIds: Array.from(ackSet),
+        retroactiveSyncedAtIso: meta.retroactiveSyncedAtIso ?? new Date().toISOString(),
+      });
+
+      const formatted = formatUnlockedTrophyToast(events);
+      if (!formatted) return;
+      if (trophyToastTimerRef.current !== null) {
+        window.clearTimeout(trophyToastTimerRef.current);
+      }
+      const effectiveDelay =
+        nextSave.reducedMotion === 'reduce' ? Math.min(delayMs, 180) : delayMs;
+      trophyToastTimerRef.current = window.setTimeout(() => {
+        trophyToastTimerRef.current = null;
+        setActiveTrophyToast(formatted);
+        handlePlayFoley(formatted.foleyCue, { volume: formatted.tier === 'gold' ? 0.92 : 0.8 });
+      }, effectiveDelay);
+    },
+    [buildTrophyEvalInput, handlePlayFoley],
+  );
+
   // 3-Beat SOLVED! Stamp Ceremony (CELEBRATION_TIMING: 0-650ms -> 650-950ms -> 1200ms+)
   const handleSolved = useCallback(
     (payload: PuzzleSolvedPayload) => {
@@ -1407,10 +1741,48 @@ export const BookShell: React.FC<BookShellProps> = ({
       const deltaMs = Math.max(0, now - pageStartMsRef.current);
       pageStartMsRef.current = now;
 
+      hasSolvedInSessionRef.current = true;
       const existing = saveStateRef.current.puzzles[activePage.puzzleId];
       const finalElapsedMs =
         payload.elapsedMs > 0 ? payload.elapsedMs : (existing?.elapsedMs ?? 0) + deltaMs;
-      const finalHintsUsed = Math.max(payload.hintsUsed, existing?.hintsUsed ?? 0);
+      // Pass 51 [P0]: Victory modal hints reflect strictly THIS board attempt (NEVER cumulative prevEnv.hintsUsed!)
+      const finalHintsUsed = attemptHintsRef.current;
+
+      const summary = getBoardPoolSummary(activePage.puzzleId);
+      const existingDataObj =
+        existing?.data && typeof existing.data === 'object' && !Array.isArray(existing.data)
+          ? (existing.data as Record<string, unknown>)
+          : null;
+      const solveLocalIdx = summary
+        ? summary.currentIndex
+        : typeof existingDataObj?.replayIndex === 'number' && Number.isFinite(existingDataObj.replayIndex)
+          ? Math.max(0, Math.floor(existingDataObj.replayIndex))
+          : 0;
+      const summaryItem = summary?.items[solveLocalIdx];
+      const solvedBoardId =
+        (payload as PuzzleSolvedPayload & { boardId?: string }).boardId ??
+        summaryItem?.id ??
+        (typeof existingDataObj?.boardId === 'string' && existingDataObj.boardId.trim().length > 0
+          ? existingDataObj.boardId.trim()
+          : solveLocalIdx === 0
+            ? activePage.puzzleId
+            : `${activePage.puzzleId}#${solveLocalIdx + 1}`);
+      const solvedDifficulty =
+        (payload as PuzzleSolvedPayload & { difficulty?: string }).difficulty ??
+        summaryItem?.difficulty ??
+        activePage.difficulty;
+
+      // Preserve legacy primary-page solve (#1) if player solved #1 pre-Sprint-6.2 and now solves #2+
+      if (
+        solveLocalIdx > 0 &&
+        isPageStamped(existing) &&
+        getSolvedBoardIndicesForPuzzle(activePage.puzzleId).size === 0 &&
+        (!Array.isArray(existing?.everSolvedBoardIds) || existing.everSolvedBoardIds.length === 0)
+      ) {
+        recordSolvedBoardIndex(activePage.puzzleId, 0);
+      }
+      // Record exact solved local index for 100% accurate #K checkmarks across hard reloads!
+      recordSolvedBoardIndex(activePage.puzzleId, solveLocalIdx);
 
       const enrichedPayload: PuzzleSolvedPayload = {
         ...payload,
@@ -1418,20 +1790,24 @@ export const BookShell: React.FC<BookShellProps> = ({
         hintsUsed: finalHintsUsed,
       };
 
-      if (!sessionSolvedIdsRef.current.has(activePage.puzzleId)) {
-        sessionSolvedIdsRef.current.add(activePage.puzzleId);
+      // Pass 52 [P1-TROPHY]: Key sitting streak per solved board (not just puzzleId) so solving 5 distinct boards
+      // in one sitting (e.g. Nonogram #1 & #2 + 3 other boards) hits 5/5 Midnight Pendulum Streak on the 5th solve!
+      const sittingSolveKey = `${activePage.puzzleId}::${solvedBoardId || solveLocalIdx}`;
+      if (!sessionSolvedIdsRef.current.has(sittingSolveKey)) {
+        sessionSolvedIdsRef.current.add(sittingSolveKey);
         setSessionSolvedCount(sessionSolvedIdsRef.current.size);
       }
 
-      commitSaveImmediate((prev) => {
+      const buildUpdatedSave = (prev: BookSaveState): BookSaveState => {
         const prevEnv = prev.puzzles[activePage.puzzleId];
         const bookmarked = Boolean(prev.bookmarks[activePage.puzzleId] || prevEnv?.bookmarked);
-        const solvedEnv: PageSaveRecord<unknown> = {
+        const baseSolvedEnv: PageSaveRecord<unknown> = {
           stateVersion: 1,
           puzzleId: activePage.puzzleId,
           kind: activePage.kind,
           solved: true,
           everSolved: true,
+          ...pickStickyTrophyFields(prevEnv),
           solvedAtIso: prevEnv?.solvedAtIso ?? new Date().toISOString(),
           bookmarked,
           elapsedMs: finalElapsedMs,
@@ -1439,15 +1815,36 @@ export const BookShell: React.FC<BookShellProps> = ({
           progressPercent: 100,
           data: prevEnv?.data ?? null,
         };
+        const trophyUpdatedEnv = recordSolveForTrophyLedger(
+          baseSolvedEnv,
+          {
+            puzzleId: activePage.puzzleId,
+            hintsUsed: finalHintsUsed,
+            boardId: solvedBoardId,
+            difficulty: solvedDifficulty,
+          },
+          activePage.difficulty,
+        );
         return {
           ...prev,
-          puzzles: { ...prev.puzzles, [activePage.puzzleId]: solvedEnv },
+          puzzles: { ...prev.puzzles, [activePage.puzzleId]: trophyUpdatedEnv },
         };
-      });
+      };
+
+      const nextSnapshotSave = buildUpdatedSave(saveStateRef.current);
+      commitSaveImmediate(buildUpdatedSave);
+
+      // Evaluate Bronze/Silver/Gold Trophy unlocks (+420ms offset after stamp_slam!)
+      triggerTrophyUnlockDiff(
+        nextSnapshotSave,
+        CELEBRATION_TIMING.stampSlamStartMs + 420,
+      );
 
       // Launch choreographed 3-beat celebration
       clearCelebrationTimers();
       setActiveReplaySession(false);
+      setSolveGeneration((n) => n + 1);
+      setBoardBridgeTick((n) => n + 1);
       userExplicitlyRevertedRef.current = false;
       setCelebrationPayload(enrichedPayload);
       setRibbonDismissed(false);
@@ -1474,12 +1871,13 @@ export const BookShell: React.FC<BookShellProps> = ({
 
       celebrationTimersRef.current = [tStamp, tThudClear, tRibbon];
     },
-    [activePage, clearCelebrationTimers, commitSaveImmediate, handlePlayFoley],
+    [activePage, clearCelebrationTimers, commitSaveImmediate, handlePlayFoley, triggerTrophyUnlockDiff],
   );
 
   const handleRequestHint = useCallback(() => {
     if (!activePage || !capabilities.canHint) return;
     handlePlayFoley('hint_rustle');
+    attemptHintsRef.current += 1;
     engineHandleRef.current?.requestHint();
 
     commitSaveThrottled((prev) => {
@@ -1491,7 +1889,7 @@ export const BookShell: React.FC<BookShellProps> = ({
           ...prev.puzzles,
           [activePage.puzzleId]: {
             ...existing,
-            hintsUsed: existing.hintsUsed + 1,
+            hintsUsed: attemptHintsRef.current,
           },
         },
       };
@@ -1515,10 +1913,13 @@ export const BookShell: React.FC<BookShellProps> = ({
     engineHandleRef.current?.redo();
   }, [capabilities.canRedo, handlePlayFoley]);
 
-  // Auto-disarm 2-tap reset confirmation after 4.5s so an accidental first tap never stays armed forever
+  // Auto-disarm 2-tap reset confirmation after 5000ms (Pass 51 P1: generous window + ref latch kills single-click drop!)
   useEffect(() => {
     if (!confirmResetArmed) return;
-    const id = window.setTimeout(() => setConfirmResetArmed(false), 4500);
+    const id = window.setTimeout(() => {
+      confirmResetArmedRef.current = false;
+      setConfirmResetArmed(false);
+    }, 5000);
     return () => window.clearTimeout(id);
   }, [confirmResetArmed]);
 
@@ -1530,7 +1931,8 @@ export const BookShell: React.FC<BookShellProps> = ({
 
   const handleResetPage = useCallback(() => {
     if (!activePage) return;
-    if (!confirmResetArmed) {
+    if (!confirmResetArmedRef.current && !confirmResetArmed) {
+      confirmResetArmedRef.current = true;
       setConfirmResetArmed(true);
       handlePlayFoley('ui_click');
       return;
@@ -1548,30 +1950,43 @@ export const BookShell: React.FC<BookShellProps> = ({
     setRibbonDismissed(true);
     setMarginNoteDismissed(true);
     setActiveReplaySession(false);
+    confirmResetArmedRef.current = false;
     setConfirmResetArmed(false);
+    attemptHintsRef.current = 0;
+    pageStartMsRef.current = Date.now();
     setRibbonOpen(false);
     userExplicitlyRevertedRef.current = false;
     handlePlayFoley('page_flip', { pitchRate: 0.92 });
 
-    // Round 12 & 13A [P0-BLOCKER-ARC04-RESET, P0-BLOCKER-V1P13-RELOAD & P1-MAJOR-RESET-PARITY]:
-    // Synchronously reset active-run state (solved: false, progressPercent: 0, data: null) BEFORE calling
-    // engineHandle.reset() + remounting via pageResetCounter, while preserving sticky `everSolved: true`
-    // if previously earned so Gallery keeps `Stamped ✓`, Volume tallies keep earned credit, and Vault Seals
-    // stay unlocked—with ZERO ghost solved state on the fresh board or after hard reload!
+    // Preserve current board index when resetting Board #2..#N (e.g. Maze #5 resets Maze #5 in-place!)
     const targetId = activePage.puzzleId;
     const targetKind = activePage.kind;
     const volId = activeVolumeIdRef.current;
+    const curSummary = getBoardPoolSummary(targetId);
+    const curEnvData = saveStateRef.current.puzzles[targetId]?.data;
+    const curReplayIdx = curSummary
+      ? curSummary.currentIndex
+      : curEnvData &&
+          typeof curEnvData === 'object' &&
+          !Array.isArray(curEnvData) &&
+          typeof (curEnvData as Record<string, unknown>).replayIndex === 'number'
+        ? Math.max(0, Math.floor((curEnvData as Record<string, unknown>).replayIndex as number))
+        : 0;
 
+    // Synchronously reset active-run state while preserving sticky everSolved + Trophy Cabinet ledger fields!
     const applyFreshReset = (prev: BookSaveState): BookSaveState => {
       const existing = prev.puzzles[targetId];
       const nextPuzzles = { ...prev.puzzles };
-      if (isPageStamped(existing)) {
+      const stickyTrophy = pickStickyTrophyFields(existing);
+      const hasStickyTrophy = Object.keys(stickyTrophy).length > 0;
+      if (isPageStamped(existing) || hasStickyTrophy) {
         nextPuzzles[targetId] = {
           stateVersion: 1,
           puzzleId: targetId,
           kind: targetKind,
           solved: false,
-          everSolved: true,
+          ...(isPageStamped(existing) ? { everSolved: true } : {}),
+          ...stickyTrophy,
           solvedAtIso: existing?.solvedAtIso,
           bookmarked: Boolean(prev.bookmarks[targetId] || existing?.bookmarked),
           elapsedMs: existing?.elapsedMs ?? 0,
@@ -1601,6 +2016,9 @@ export const BookShell: React.FC<BookShellProps> = ({
       engineHandleRef.current?.reset();
     } finally {
       isResettingPageRef.current = false;
+    }
+    if (curReplayIdx > 0) {
+      requestJumpToBoard(targetId, curReplayIdx);
     }
     setPageResetCounter((n) => n + 1);
   }, [activePage, clearCelebrationTimers, confirmResetArmed, handlePlayFoley]);
@@ -1732,12 +2150,16 @@ export const BookShell: React.FC<BookShellProps> = ({
       ? (navEntries[pageIndex + 1] ?? null)
       : null;
 
-  // Modal focus restoration: remember the exact opening trigger before React mounts the dialog,
-  // and restore keyboard focus cleanly when all modals close (via Escape, Close button, or backdrop).
+  // Modal focus restoration: remember the exact opening trigger (and fallback testid/CSS selector for touch/Safari/jsdom)
+  // before React mounts the dialog, and restore keyboard focus cleanly when all modals close.
   const modalReturnFocusRef = useRef<HTMLElement | null>(null);
+  const modalReturnSelectorRef = useRef<string | null>(null);
   const wasAnyModalOpenRef = useRef(false);
-  const captureModalTriggerFocus = useCallback(() => {
+  const captureModalTriggerFocus = useCallback((fallbackSelector?: string) => {
     if (typeof document === 'undefined') return;
+    if (fallbackSelector) {
+      modalReturnSelectorRef.current = fallbackSelector;
+    }
     const active = document.activeElement;
     if (
       active instanceof HTMLElement &&
@@ -1745,25 +2167,50 @@ export const BookShell: React.FC<BookShellProps> = ({
       !active.closest('[role="dialog"]')
     ) {
       modalReturnFocusRef.current = active;
+    } else if (fallbackSelector) {
+      modalReturnFocusRef.current = document.querySelector<HTMLElement>(fallbackSelector);
     }
+  }, []);
+
+  const clearModalReturnFocus = useCallback(() => {
+    modalReturnFocusRef.current = null;
+    modalReturnSelectorRef.current = null;
   }, []);
 
   const anyModalOpen = howToPlayOpen || keepsakeOpen || prefsOpen || ribbonOpen;
   useEffect(() => {
     if (wasAnyModalOpenRef.current && !anyModalOpen) {
       const target = modalReturnFocusRef.current;
+      const fallbackSel = modalReturnSelectorRef.current;
       modalReturnFocusRef.current = null;
+      modalReturnSelectorRef.current = null;
       if (target && target.isConnected) {
         target.focus({ preventScroll: true });
+      } else if (fallbackSel && typeof document !== 'undefined') {
+        document.querySelector<HTMLElement>(fallbackSel)?.focus({ preventScroll: true });
       }
     }
     wasAnyModalOpenRef.current = anyModalOpen;
   }, [anyModalOpen]);
 
-  // Global Escape handler across ALL views (Cover, TOC, Page) for open modal sheets + `?` Guide toggle
+  // Restore focus cleanly to the Cover trigger (e.g. Contents button) when closing TocSheet via ← Cover or Escape
   useEffect(() => {
-    if (!howToPlayOpen && !keepsakeOpen && !prefsOpen && !ribbonOpen) return;
+    if (view !== 'cover' || !restoreCoverFocusRef.current) return;
+    restoreCoverFocusRef.current = false;
+    if (typeof document === 'undefined') return;
+    const sel = tocReturnFocusSelectorRef.current ?? '[data-testid="cover-contents-btn"]';
+    tocReturnFocusSelectorRef.current = null;
+    const target =
+      document.querySelector<HTMLElement>(sel) ??
+      document.querySelector<HTMLElement>('[data-testid="cover-contents-btn"]');
+    target?.focus({ preventScroll: true });
+  }, [view]);
+
+  // Global Escape handler across ALL views (Cover, TOC, Page) for open modal sheets + TocSheet Escape-to-Cover + `?` Guide toggle
+  useEffect(() => {
+    if (!howToPlayOpen && !keepsakeOpen && !prefsOpen && !ribbonOpen && view !== 'toc') return;
     const onEscape = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key === '?' && howToPlayOpen && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         handlePlayFoley('ui_click');
@@ -1771,20 +2218,26 @@ export const BookShell: React.FC<BookShellProps> = ({
         return;
       }
       if (e.key !== 'Escape') return;
-      e.preventDefault();
       if (howToPlayOpen) {
+        e.preventDefault();
         setHowToPlayOpen(false);
       } else if (prefsOpen) {
+        e.preventDefault();
         setPrefsOpen(false);
       } else if (keepsakeOpen) {
+        e.preventDefault();
         setKeepsakeOpen(false);
       } else if (ribbonOpen) {
+        e.preventDefault();
         setRibbonOpen(false);
+      } else if (view === 'toc') {
+        e.preventDefault();
+        navigateToCover(true);
       }
     };
     window.addEventListener('keydown', onEscape);
     return () => window.removeEventListener('keydown', onEscape);
-  }, [howToPlayOpen, keepsakeOpen, prefsOpen, ribbonOpen, handlePlayFoley]);
+  }, [howToPlayOpen, keepsakeOpen, prefsOpen, ribbonOpen, view, handlePlayFoley, navigateToCover]);
 
   // Global physical PC / hardware keyboard listener feeding KeyboardInputChannel + conflict-free Desktop shortcuts
   useEffect(() => {
@@ -2032,6 +2485,7 @@ export const BookShell: React.FC<BookShellProps> = ({
   const highContrastAttr = saveState.highContrast ? 'true' : undefined;
 
   const handleVaultCracked = useCallback(() => {
+    hasSolvedInSessionRef.current = true;
     handlePlayFoley('stamp_slam');
     window.setTimeout(() => {
       handlePlayFoley('vault_unlock', { volume: 0.95 });
@@ -2047,11 +2501,373 @@ export const BookShell: React.FC<BookShellProps> = ({
     const stampName =
       volVault?.collectorEpilogue.keepsakeStampLabel ?? 'Golden Escapement';
     setLiveAnnouncement(`${headline} ${stampName} Keepsake Stamp unlocked.`);
+    const nextVaultSave: BookSaveState = { ...saveStateRef.current, vaultCracked: true };
     commitSaveImmediate((prev) => ({
       ...prev,
       vaultCracked: true,
     }));
-  }, [commitSaveImmediate, handlePlayFoley, manifest]);
+    triggerTrophyUnlockDiff(nextVaultSave, 540);
+  }, [commitSaveImmediate, handlePlayFoley, manifest, triggerTrophyUnlockDiff]);
+
+  // Compute solved/ribbon probe flags UNCONDITIONALLY above all early returns (loading/cover/toc)
+  // so BookShell NEVER violates React's Rules of Hooks across Cover -> Contents -> Page transitions!
+  const probeSavedEnvelope = activePage ? saveState.puzzles[activePage.puzzleId] : undefined;
+  const probeSavedDataObj =
+    probeSavedEnvelope?.data &&
+    typeof probeSavedEnvelope.data === 'object' &&
+    !Array.isArray(probeSavedEnvelope.data)
+      ? (probeSavedEnvelope.data as Record<string, unknown>)
+      : null;
+  const probeActiveReplayIndex =
+    probeSavedDataObj &&
+    typeof probeSavedDataObj.replayIndex === 'number' &&
+    Number.isFinite(probeSavedDataObj.replayIndex)
+      ? Math.max(0, Math.floor(probeSavedDataObj.replayIndex))
+      : 0;
+  const probeIsFramedFreeColor = probeSavedEnvelope
+    ? isFramedFreeColorRecord(
+        probeSavedEnvelope.kind,
+        probeSavedEnvelope.data,
+        probeSavedEnvelope.progressPercent ?? 0,
+      )
+    : false;
+  const probeIsSolved = Boolean(
+    probeSavedEnvelope?.solved &&
+      ((probeSavedEnvelope.progressPercent ?? 0) >= 100 || probeIsFramedFreeColor),
+  );
+  const probeIsPlayingBonusRound =
+    probeIsSolved &&
+    Boolean(
+      activePage &&
+        probeSavedDataObj &&
+        (probeSavedDataObj.status === 'playing' ||
+          ((activePage.kind === 'whats-wrong' ||
+            activePage.kind === 'spot-the-difference' ||
+            activePage.kind === 'hidden-pictures') &&
+            Array.isArray(probeSavedDataObj.foundIds) &&
+            probeSavedDataObj.foundIds.length === 0)),
+    );
+  const probeShowCompletionRibbon =
+    view === 'page' &&
+    Boolean(manifest && activePage) &&
+    celebrationPhase === 'ribbon' &&
+    celebrationPayload !== null &&
+    !ribbonDismissed;
+  const probeShowAdmireBar =
+    view === 'page' &&
+    Boolean(manifest && activePage) &&
+    probeIsSolved &&
+    !activeReplaySession &&
+    !probeIsPlayingBonusRound &&
+    !probeShowCompletionRibbon;
+
+  // Subscribe to Mechanic's live boardSessionBridge updates so top pill, Cover tallies, and Pack Shelf stay live!
+  useEffect(() => {
+    return subscribeBoardPoolSummary('*', () => setBoardBridgeTick((n) => n + 1));
+  }, []);
+
+  // Cleanup pending trophy unlock toast timer on unmount
+  useEffect(() => {
+    return () => {
+      if (trophyToastTimerRef.current !== null) {
+        window.clearTimeout(trophyToastTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Reset attempt-scoped hint counter whenever active puzzle or board index changes!
+  const activeAttemptKey = `${activeVolumeId}::${activePage?.puzzleId ?? ''}::${probeActiveReplayIndex}`;
+  useEffect(() => {
+    if (lastAttemptKeyRef.current !== activeAttemptKey) {
+      lastAttemptKeyRef.current = activeAttemptKey;
+      attemptHintsRef.current = 0;
+      pageStartMsRef.current = Date.now();
+    }
+  }, [activeAttemptKey]);
+
+  // Live 120-Medallion Bronze/Silver/Gold Trophy Cabinet snapshot across all loaded volumes
+  const trophySnapshot = useMemo<TrophyEvaluationSnapshot>(
+    () => evaluateTrophyCabinet(buildTrophyEvalInput(saveState)),
+    [buildTrophyEvalInput, saveState, loadedVolumeManifests, boardBridgeTick],
+  );
+  trophySnapshotRef.current = trophySnapshot;
+
+  // One-time anti-spam returning-player baseline sync into gm_trophy_meta_v1:
+  // ONLY seed pre-existing trophies on initial boot when the player ALREADY had >= 1 unlocked trophy
+  // BEFORE solving anything in this session (NEVER suppress brand-new unlocks on a clean 0 -> 1 save!).
+  useEffect(() => {
+    if (trophyBaselineSyncedRef.current) return;
+    if (!manifest) return;
+    if (publishedVolumes.length > 1 && Object.keys(loadedVolumeManifests).length < publishedVolumes.length) {
+      return;
+    }
+    trophyBaselineSyncedRef.current = true;
+    const meta = loadTrophyMeta();
+    if (!meta.retroactiveSyncedAtIso) {
+      if (!hasSolvedInSessionRef.current && trophySnapshot.unlockedIds.size > 0) {
+        const mergedAck = Array.from(
+          new Set([...meta.acknowledgedTrophyIds, ...Array.from(trophySnapshot.unlockedIds)]),
+        );
+        saveTrophyMeta({
+          schemaVersion: 1,
+          acknowledgedTrophyIds: mergedAck,
+          retroactiveSyncedAtIso: new Date().toISOString(),
+        });
+      } else {
+        saveTrophyMeta({
+          schemaVersion: 1,
+          acknowledgedTrophyIds: meta.acknowledgedTrophyIds,
+          retroactiveSyncedAtIso: new Date().toISOString(),
+        });
+      }
+    }
+  }, [manifest, publishedVolumes.length, loadedVolumeManifests, trophySnapshot]);
+
+  // Pass 51C [P0-PERSISTENCE]: Latch every earned Collector Stamp ID permanently into BookSaveState.earnedStampIds
+  // (both active volume AND vol1 global ledger) so session-earned stamps like Midnight Pendulum Streak NEVER revert on reload!
+  const allEarnedStampIds = useMemo(() => {
+    const vol1Stamps = activeVolumeId === 'vol1' ? saveState.earnedStampIds : loadBookSave('vol1').earnedStampIds;
+    return mergeEarnedStampIds(saveState.earnedStampIds, vol1Stamps);
+  }, [activeVolumeId, saveState.earnedStampIds]);
+
+  useEffect(() => {
+    if (!manifest) return;
+    const vol1Save = activeVolumeId === 'vol1' ? saveState : loadBookSave('vol1');
+    const vol1Manifest = activeVolumeId === 'vol1' ? manifest : loadedVolumeManifests.vol1;
+    const vol1Pages =
+      vol1Manifest?.pages ??
+      allPublishedEntries.filter((e) => e.volumeId === 'vol1').map((e) => e.page);
+    const issue1Eval = evaluateKeepsakeAwards({
+      pages: vol1Pages,
+      puzzles: vol1Save.puzzles,
+      vaultCracked: Boolean(vol1Save.vaultCracked),
+      blenderToolUsed,
+      sessionSolvedCount,
+      earnedStampIds: allEarnedStampIds,
+    });
+    const omnibusEval = evaluateExpandedCollectorAwards({
+      activeVolumeId,
+      activeManifest: manifest,
+      activePuzzles: saveState.puzzles,
+      activeVaultCracked: Boolean(saveState.vaultCracked),
+      publishedVolumes,
+      loadedVolumeManifests,
+      allVolumeEntries: allPublishedEntries,
+      earnedStampIds: allEarnedStampIds,
+    });
+    const unlockedNow = [...issue1Eval, ...omnibusEval]
+      .filter((a) => a.unlocked)
+      .map((a) => a.stamp.id);
+    if (unlockedNow.length === 0) return;
+
+    const currentActiveMerged = mergeEarnedStampIds(saveState.earnedStampIds, unlockedNow);
+    const existingActiveLen = saveState.earnedStampIds?.length ?? 0;
+    if (
+      currentActiveMerged.length !== existingActiveLen ||
+      currentActiveMerged.some((id, idx) => id !== saveState.earnedStampIds?.[idx])
+    ) {
+      commitSaveImmediate((prev) => ({
+        ...prev,
+        earnedStampIds: mergeEarnedStampIds(prev.earnedStampIds, unlockedNow),
+      }));
+    }
+    if (activeVolumeId !== 'vol1') {
+      const latestVol1 = loadBookSave('vol1');
+      const mergedVol1 = mergeEarnedStampIds(latestVol1.earnedStampIds, unlockedNow);
+      if (
+        mergedVol1.length !== (latestVol1.earnedStampIds?.length ?? 0) ||
+        mergedVol1.some((id, idx) => id !== latestVol1.earnedStampIds?.[idx])
+      ) {
+        saveBookSave({ ...latestVol1, earnedStampIds: mergedVol1 }, 'vol1');
+      }
+    }
+  }, [
+    manifest,
+    activeVolumeId,
+    saveState,
+    loadedVolumeManifests,
+    publishedVolumes,
+    allPublishedEntries,
+    blenderToolUsed,
+    sessionSolvedCount,
+    allEarnedStampIds,
+    commitSaveImmediate,
+  ]);
+
+  // Close in-game Pack Picker modal cleanly on Escape
+  useEffect(() => {
+    if (!packModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        handlePlayFoley('ui_click');
+        setPackModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [packModalOpen, handlePlayFoley]);
+
+  const getSavedForCrossEntry = useCallback(
+    (entry: CrossVolumePageEntry): PageSaveRecord<unknown> | undefined => {
+      if (entry.volumeId === activeVolumeId) {
+        return saveState.puzzles[entry.page.puzzleId];
+      }
+      return loadBookSave(entry.volumeId).puzzles[entry.page.puzzleId];
+    },
+    [activeVolumeId, saveState.puzzles],
+  );
+
+  const isUnifiedBooksLibrary = Boolean(
+    publishedVolumes.length > 1 && allPublishedEntries.length > (manifest?.pages.length ?? 0),
+  );
+
+  const anthologyCoverMetrics = useMemo(() => {
+    if (!isUnifiedBooksLibrary || allPublishedEntries.length === 0) return null;
+    const bookKeys = new Set(allPublishedEntries.map((e) => getBookKeyForPage(e.page)));
+    const totalPuzzles = sumGalleryPlayablePuzzles(allPublishedEntries);
+    const solvedPuzzles = countAnthologySolvedBoards(allPublishedEntries, getSavedForCrossEntry);
+    // Optional 1-line Continue CTA ONLY when a player has an active in-progress puzzle (progress > 0 and not solved)
+    let continueEntry: { entry: CrossVolumePageEntry; boardNum: number; label: string } | null = null;
+    for (const entry of allPublishedEntries) {
+      const saved = getSavedForCrossEntry(entry);
+      if (saved && !isPageStamped(saved) && (saved.progressPercent ?? 0) > 0) {
+        const raw =
+          saved.data && typeof saved.data === 'object' && !Array.isArray(saved.data)
+            ? (saved.data as Record<string, unknown>)
+            : null;
+        const rIdx = typeof raw?.replayIndex === 'number' ? Math.max(0, Math.floor(raw.replayIndex)) : 0;
+        const gameName = getPlainEnglishGameName(getBookKeyForPage(entry.page));
+        continueEntry = {
+          entry,
+          boardNum: rIdx + 1,
+          label: `Continue: ${gameName} #${rIdx + 1} ▸`,
+        };
+        break;
+      }
+    }
+    return {
+      gameCount: bookKeys.size,
+      totalPuzzles,
+      solvedPuzzles,
+      continueEntry,
+    };
+  }, [isUnifiedBooksLibrary, allPublishedEntries, getSavedForCrossEntry, boardBridgeTick]);
+
+  const activeBookKey: BookCatalogKey | null = activePage ? getBookKeyForPage(activePage) : null;
+
+  const activeBookEntries = useMemo(() => {
+    if (!activePage || !activeBookKey) return [];
+    if (isUnifiedBooksLibrary) {
+      return allPublishedEntries.filter((e) => getBookKeyForPage(e.page) === activeBookKey);
+    }
+    return manifest
+      ? manifest.pages
+          .filter((p) => getBookKeyForPage(p) === activeBookKey)
+          .map((page) => ({
+            volumeId: activeVolumeId,
+            volumeBadge: `Vol. ${String(manifest.issueNumber).padStart(2, '0')}`,
+            page,
+          }))
+      : [];
+  }, [activePage, activeBookKey, isUnifiedBooksLibrary, allPublishedEntries, manifest, activeVolumeId]);
+
+  const activeBookPackModel = useMemo(() => {
+    if (!activePage || !activeBookKey || activeBookEntries.length === 0) return null;
+    return buildUnifiedGamePackItems(
+      activeBookKey,
+      activeBookEntries,
+      getSavedForCrossEntry,
+      activePage.puzzleId,
+      probeActiveReplayIndex,
+    );
+  }, [activePage, activeBookKey, activeBookEntries, getSavedForCrossEntry, probeActiveReplayIndex, boardBridgeTick]);
+
+  const handleSelectPackBoard = useCallback(
+    (item: GamePackItem) => {
+      handlePlayFoley('ui_click');
+      setPackModalOpen(false);
+      clearCelebrationTimers();
+      setRibbonDismissed(true);
+      setCelebrationPhase('idle');
+      setCelebrationPayload(null);
+      confirmResetArmedRef.current = false;
+      setConfirmResetArmed(false);
+      attemptHintsRef.current = 0;
+      pageStartMsRef.current = Date.now();
+      setStageNextPuzzleLabel(null);
+      setActiveReplaySession(true);
+
+      const alreadyOnTarget =
+        view === 'page' &&
+        activeVolumeId === item.volumeId &&
+        activePage?.puzzleId === item.page.puzzleId;
+
+      // Always jump strictly by item.localBoardIndex (NEVER globalNumber!)
+      if (!alreadyOnTarget) {
+        navigateToVolumePage(item.volumeId, item.page.pageNumber, 'forward');
+      }
+      requestJumpToBoard(item.page.puzzleId, item.localBoardIndex);
+    },
+    [
+      handlePlayFoley,
+      clearCelebrationTimers,
+      view,
+      activeVolumeId,
+      activePage?.puzzleId,
+      navigateToVolumePage,
+    ],
+  );
+
+  // Detect any mounted multi-board puzzle's own Next Board / Play Bonus Board button via
+  // immediate check + live MutationObserver + lazy timers so Board #1 -> #2 -> #3 -> #N
+  // and late-hydrating bonus pools ALWAYS surface Next <Puzzle> -> in CompletionRibbon & Admire Bar!
+  useEffect(() => {
+    if (!probeShowCompletionRibbon && !probeShowAdmireBar) {
+      setStageNextPuzzleLabel(null);
+      return;
+    }
+    const syncNextBtnLabel = () => {
+      const btn = findStageNextPuzzleButton(stageShellRef.current);
+      const nextLabel = btn ? (btn.textContent ?? '').replace(/\s+/g, ' ').trim() : null;
+      setStageNextPuzzleLabel((prev) => (prev === (nextLabel || null) ? prev : nextLabel || null));
+    };
+    syncNextBtnLabel();
+    const timerShort = window.setTimeout(syncNextBtnLabel, 90);
+    const timerLazy = window.setTimeout(syncNextBtnLabel, 320);
+    const timerDeep = window.setTimeout(syncNextBtnLabel, 800);
+    let observer: MutationObserver | null = null;
+    const hostEl = stageShellRef.current;
+    if (hostEl && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver(syncNextBtnLabel);
+      observer.observe(hostEl, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: [
+          'disabled',
+          'data-next-puzzle-btn',
+          'data-maze-zip-next',
+          'data-rebus-bonus-btn',
+        ],
+        characterData: true,
+      });
+    }
+    return () => {
+      window.clearTimeout(timerShort);
+      window.clearTimeout(timerLazy);
+      window.clearTimeout(timerDeep);
+      observer?.disconnect();
+    };
+  }, [
+    probeShowCompletionRibbon,
+    probeShowAdmireBar,
+    activePage?.puzzleId,
+    activeVolumeId,
+    probeActiveReplayIndex,
+    solveGeneration,
+    celebrationPayload?.summaryLine,
+  ]);
 
   const renderSharedDrawers = () => (
     <>
@@ -2064,6 +2880,18 @@ export const BookShell: React.FC<BookShellProps> = ({
         {liveAnnouncement}
       </div>
 
+      <TrophyUnlockToast
+        toast={activeTrophyToast}
+        reducedMotion={saveState.reducedMotion === 'reduce'}
+        onOpenCabinet={(tierId) => {
+          const familyMatch = tierId.replace(/^tr-/, '').replace(/-(bronze|silver|gold)$/, '');
+          setFocusedTrophyFamilyId(familyMatch || null);
+          setKeepsakeDrawerTab('trophies');
+          setKeepsakeOpen(true);
+        }}
+        onDismiss={() => setActiveTrophyToast(null)}
+      />
+
       {keepsakeOpen && manifest && (
         <KeepsakeDrawer
           manifest={manifest}
@@ -2075,8 +2903,22 @@ export const BookShell: React.FC<BookShellProps> = ({
           allVolumeEntries={allPublishedEntries}
           loadedVolumeManifests={loadedVolumeManifests}
           activeVolumeId={activeVolumeId}
-          onSelectVolume={(volId) => handleSelectVolume(volId, 'cover')}
+          trophySnapshot={trophySnapshot}
+          initialDrawerTab={keepsakeDrawerTab}
+          initialFocusedTrophyFamilyId={focusedTrophyFamilyId}
+          anthologyBookCount={anthologyCoverMetrics?.gameCount}
+          anthologySolvedCount={anthologyCoverMetrics?.solvedPuzzles}
+          anthologyTotalCount={anthologyCoverMetrics?.totalPuzzles}
+          onJumpToGenreBook={(kind) => {
+            clearModalReturnFocus();
+            setKeepsakeOpen(false);
+            setTocPreselectedBookKey(kind === 'maze-zip' ? 'maze' : kind);
+            setTocPreferredBrowseMode('by-game');
+            navigateToToc(1.0);
+          }}
+          onSelectVolume={(volId) => handleSelectVolume(volId, view === 'toc' ? 'toc' : 'cover')}
           onOpenAlmanacVolume={(volId) => {
+            setTocPreferredBrowseMode(isUnifiedBooksLibrary ? 'by-game' : 'by-book');
             if (volId === activeVolumeIdRef.current) {
               setKeepsakeOpen(false);
               navigateToToc(0.98);
@@ -2085,23 +2927,30 @@ export const BookShell: React.FC<BookShellProps> = ({
             }
           }}
           onOpenCustomFolio={() => {
+            clearModalReturnFocus();
+            setTocPreferredBrowseMode(isUnifiedBooksLibrary ? 'by-game' : 'by-book');
             setKeepsakeOpen(false);
-            setOpenCustomFolioToken((n) => n + 1);
+            if (!isUnifiedBooksLibrary) {
+              setOpenCustomFolioToken((n) => n + 1);
+            }
             navigateToToc(1.0);
           }}
           vaultCracked={saveState.vaultCracked}
           blenderToolUsed={blenderToolUsed}
           sessionSolvedCount={sessionSolvedCount}
+          earnedStampIds={allEarnedStampIds}
           onVaultUnsealedOpen={() => handlePlayFoley('success_chime', { volume: 0.75 })}
           onVaultCracked={handleVaultCracked}
           onPlayFoley={handlePlayFoley}
           onSelectPage={(page, targetVolId) => {
+            clearModalReturnFocus();
             setKeepsakeOpen(false);
             navigateToVolumePage(targetVolId ?? activeVolumeId, page.pageNumber, 'forward');
           }}
           onClose={() => {
             handlePlayFoley('ui_click');
             setKeepsakeOpen(false);
+            setFocusedTrophyFamilyId(null);
           }}
         />
       )}
@@ -2130,6 +2979,9 @@ export const BookShell: React.FC<BookShellProps> = ({
           onSetVolume={handleSetVolume}
           onSetReducedMotion={handleSetReducedMotion}
           onSetHighContrast={handleSetHighContrast}
+          onAuditionTick={(nextVol) =>
+            handlePlayFoley('ui_click', { volume: Math.max(0.2, Math.min(1, nextVol)) })
+          }
           onClose={() => {
             handlePlayFoley('ui_click');
             setPrefsOpen(false);
@@ -2175,22 +3027,49 @@ export const BookShell: React.FC<BookShellProps> = ({
           publishedVolumes={publishedVolumes}
           loadedVolumeManifests={loadedVolumeManifests}
           activeVolumeId={activeVolumeId}
+          anthologyGameCount={anthologyCoverMetrics?.gameCount}
+          anthologyTotalPuzzles={anthologyCoverMetrics?.totalPuzzles}
+          anthologySolvedPuzzles={anthologyCoverMetrics?.solvedPuzzles}
+          trophyEarnedCount={trophySnapshot.counts.earned}
+          trophyTotalCount={trophySnapshot.counts.total}
+          continueLabel={anthologyCoverMetrics?.continueEntry?.label ?? null}
+          onContinue={
+            anthologyCoverMetrics?.continueEntry
+              ? () => {
+                  const target = anthologyCoverMetrics.continueEntry!.entry;
+                  navigateToVolumePage(target.volumeId, target.page.pageNumber, 'forward');
+                }
+              : undefined
+          }
           onSelectVolume={(volId) => handleSelectVolume(volId, 'cover')}
           onOpenPrimary={() => {
+            if (isUnifiedBooksLibrary) {
+              setTocPreselectedBookKey(null);
+              setTocPreferredBrowseMode('by-game');
+              navigateToToc(1.0, '[data-testid="cover-open-books-btn"]');
+              return;
+            }
             if (resumePage) {
               navigateToPage(resumePage.pageNumber, 'forward');
             } else {
-              navigateToToc(1.0);
+              setTocPreferredBrowseMode('by-book');
+              navigateToToc(1.0, '.fb-cover-open-blade');
             }
           }}
-          onOpenToc={() => navigateToToc(1.0)}
+          onOpenToc={() => {
+            setTocPreselectedBookKey(null);
+            setTocPreferredBrowseMode('by-game');
+            navigateToToc(1.0, '[data-testid="cover-contents-btn"]');
+          }}
           onOpenKeepsake={() => {
-            captureModalTriggerFocus();
+            captureModalTriggerFocus('[data-testid="cover-keepsake-btn"]');
             handlePlayFoley('hint_rustle');
+            setKeepsakeDrawerTab('trophies');
+            setFocusedTrophyFamilyId(null);
             setKeepsakeOpen(true);
           }}
           onOpenPreferences={() => {
-            captureModalTriggerFocus();
+            captureModalTriggerFocus('[data-testid="cover-comfort-btn"]');
             handlePlayFoley('ui_click');
             setPrefsOpen(true);
           }}
@@ -2224,6 +3103,10 @@ export const BookShell: React.FC<BookShellProps> = ({
           activeVolumeId={activeVolumeId}
           onSelectVolume={(volId) => handleSelectVolume(volId, 'toc')}
           folioFilter={saveState.folioFilter}
+          initialBrowseMode={tocPreferredBrowseMode}
+          initialSelectedBookKind={tocPreselectedBookKey}
+          trophySnapshot={trophySnapshot}
+          onSelectPackBoard={handleSelectPackBoard}
           openCustomPickerToken={openCustomFolioToken}
           folioFallbackNotice={folioFallbackNotice}
           onDismissFolioNotice={() => setFolioFallbackNotice(null)}
@@ -2234,14 +3117,16 @@ export const BookShell: React.FC<BookShellProps> = ({
           onSelectPage={(page, targetVolId) =>
             navigateToVolumePage(targetVolId ?? activeVolumeId, page.pageNumber, 'forward')
           }
-          onBackToCover={navigateToCover}
+          onBackToCover={() => navigateToCover(true)}
           onOpenKeepsake={() => {
-            captureModalTriggerFocus();
+            captureModalTriggerFocus('[data-testid="toc-keepsake-btn"]');
             handlePlayFoley('hint_rustle');
+            setKeepsakeDrawerTab('trophies');
+            setFocusedTrophyFamilyId(null);
             setKeepsakeOpen(true);
           }}
           onOpenPreferences={() => {
-            captureModalTriggerFocus();
+            captureModalTriggerFocus('[data-testid="toc-comfort-btn"]');
             handlePlayFoley('ui_click');
             setPrefsOpen(true);
           }}
@@ -2301,7 +3186,8 @@ export const BookShell: React.FC<BookShellProps> = ({
       activePage.kind !== 'murdle' ||
       !puzzleData ||
       typeof puzzleData !== 'object' ||
-      Array.isArray(puzzleData)
+      Array.isArray(puzzleData) ||
+      typeof (puzzleData as Partial<MurdleData>).id !== 'string'
     ) {
       return null;
     }
@@ -2373,16 +3259,54 @@ export const BookShell: React.FC<BookShellProps> = ({
     }
     return null;
   })();
+  const activePlainGameMeta = getPlainEnglishGameMeta(activeBookKey ?? activePage.kind);
+  const liveStageBoardSummary = getBoardPoolSummary(activePage.puzzleId);
+  const activeBookCurrentItem =
+    activeBookPackModel?.items.find((it) => it.isActive) ??
+    activeBookPackModel?.items.find(
+      (it) => it.page.puzzleId === activePage.puzzleId && it.localBoardIndex === probeActiveReplayIndex,
+    ) ??
+    activeBookPackModel?.items.find((it) => it.page.puzzleId === activePage.puzzleId) ??
+    null;
+  const activeBookNumber = activeBookCurrentItem?.globalNumber ?? probeActiveReplayIndex + 1;
+  const activeBookTotal = activeBookPackModel?.totalCount ?? 1;
+
+  // Pass 52 [P0-BLOCKER]: Derive Murdle (Logic Grid) Desktop <h1> dynamically from live boardSessionBridge
+  // active item title (stripping any hardcoded "Case #NN: " prefix -> "Case #<slotNumber>: <Clean Name>")
+  // so slots #11..#57 NEVER freeze on the last base-pool case title!
+  const activeMurdleDisplayTitle: string | null = (() => {
+    if (activePage.kind !== 'murdle') return null;
+    const liveItem = liveStageBoardSummary?.items[liveStageBoardSummary.currentIndex];
+    const rawTitle = liveItem?.title?.trim() || activeMurdleCase?.title?.trim() || activePage.title;
+    if (!isUnifiedBooksLibrary) {
+      return rawTitle;
+    }
+    const cleanName = rawTitle.replace(/^Case\s*#?\d+\s*[:—–-]\s*/i, '').trim() || rawTitle;
+    const slotNum =
+      activeBookCurrentItem && activeBookCurrentItem.localBoardIndex === activeReplayIndex
+        ? activeBookCurrentItem.globalNumber
+        : activeBookNumber;
+    return `Case #${slotNum}: ${cleanName}`;
+  })();
+
+  const activeLiveStageItemTitle: string | null = (() => {
+    if (activePage.kind === 'murdle' || activeReplayIndex <= 0) return null;
+    const liveItem = liveStageBoardSummary?.items[liveStageBoardSummary.currentIndex];
+    return liveItem?.title?.trim() || null;
+  })();
+
   const activeDisplayTitle =
-    activeMurdleCase?.title ||
+    activeMurdleDisplayTitle ||
     activeCrosswordReplayMeta?.title ||
     activeSecondaryReplayMeta?.title ||
+    activeLiveStageItemTitle ||
     activePage.title;
   const activeDisplaySubtitle =
-    activeMurdleCase?.intro ||
-    activeCrosswordReplayMeta?.subtitle ||
-    activeSecondaryReplayMeta?.subtitle ||
-    activePage.subtitle;
+    activePage.kind === 'murdle'
+      ? 'Use the clues in the Case Dossier to mark ✓ and ✗ in the grid, then submit your accusation.'
+      : activeCrosswordReplayMeta?.subtitle ||
+        activeSecondaryReplayMeta?.subtitle ||
+        activePage.subtitle;
   const isPlayingBonusRound =
     isSolved &&
     Boolean(
@@ -2395,11 +3319,14 @@ export const BookShell: React.FC<BookShellProps> = ({
             savedDataObj.foundIds.length === 0)),
     );
   const showSolvedStageChrome = isSolved && !activeReplaySession && !isPlayingBonusRound;
+  // Pass 51 [P1]: Only display Vol. 1..5 page-specific Royal Pocket Press marginalia on Edition #1 (local index 0)
+  // so Boards #2..#N (e.g. snowy mountain Zip #45) never show stale Edition #1 flavor notes!
+  const effectivePageMarginalia = activeReplayIndex === 0 ? activeMarginalia : null;
   // On mobile/landscape visual & coloring pages, show Royal Pocket Press reaction in CompletionRibbon only
   // so Admire Page NEVER steals ~80px of artwork canvas height! (Desktop keeps it in the right sidebar.)
   const showPageMarginalia =
     showSolvedStageChrome &&
-    activeMarginalia !== null &&
+    effectivePageMarginalia !== null &&
     !marginNoteDismissed &&
     !showCompletionRibbon &&
     (viewportMode === 'desktop' || !ART_VISUAL_KINDS.has(activePage.kind));
@@ -2421,6 +3348,97 @@ export const BookShell: React.FC<BookShellProps> = ({
   // (zero 48px CLS jump mid-stroke on coloring/crossword!), while completely hiding on non-undo kinds!
   const showPortraitToolsBar = !showAdmireBar && (supportsUndoRedo || showShellZoomReset);
 
+  const handleAdvanceStageNextPuzzle = () => {
+    const nextBtn = findStageNextPuzzleButton(stageShellRef.current);
+    if (!nextBtn) return;
+    handlePlayFoley('ui_click');
+    clearCelebrationTimers();
+    setRibbonDismissed(true);
+    setCelebrationPhase('idle');
+    setCelebrationPayload(null);
+    setActiveReplaySession(true);
+    confirmResetArmedRef.current = false;
+    setConfirmResetArmed(false);
+    attemptHintsRef.current = 0;
+    pageStartMsRef.current = Date.now();
+    setStageNextPuzzleLabel(null);
+    nextBtn.click();
+  };
+
+  const nextCrossEditionItem = (() => {
+    if (!activeBookPackModel) return null;
+    const curIdx = activeBookPackModel.items.findIndex((it) => it.isActive);
+    const afterCurrent =
+      curIdx >= 0
+        ? activeBookPackModel.items
+            .slice(curIdx + 1)
+            .find((it) => it.page.puzzleId !== activePage.puzzleId && !it.solved)
+        : null;
+    return (
+      afterCurrent ??
+      activeBookPackModel.items.find(
+        (it) => it.page.puzzleId !== activePage.puzzleId && !it.solved,
+      ) ??
+      null
+    );
+  })();
+
+  const effectiveNextPuzzleLabel = (() => {
+    if (stageNextPuzzleLabel) {
+      const sanitized = sanitizeNoBonusLabel(stageNextPuzzleLabel);
+      if (activeBookPackModel && activeBookTotal > 1) {
+        // Pass 52 [P0-STATE]: Read exact nextIndex from boardSessionBridge (or stage button #N) so
+        // when #3 & #4 are already solved on Jumble #2, the CTA honestly reads "Next Jumble (#5) →"!
+        let exactNextNum: number | null = null;
+        if (liveStageBoardSummary && typeof liveStageBoardSummary.nextIndex === 'number') {
+          const matchedNext = activeBookPackModel.items.find(
+            (it) =>
+              it.page.puzzleId === activePage.puzzleId &&
+              it.localBoardIndex === liveStageBoardSummary.nextIndex,
+          );
+          if (matchedNext) {
+            exactNextNum = matchedNext.globalNumber;
+          }
+        }
+        if (exactNextNum === null) {
+          const labelMatch = sanitized.match(/#(\d+)/);
+          if (labelMatch) {
+            const parsed = Number(labelMatch[1]);
+            if (Number.isFinite(parsed) && parsed >= 1 && parsed <= activeBookTotal) {
+              exactNextNum = parsed;
+            }
+          }
+        }
+        if (exactNextNum === null) {
+          const curIdx = activeBookPackModel.items.findIndex((it) => it.isActive);
+          const nextUnsolved =
+            (curIdx >= 0
+              ? activeBookPackModel.items.slice(curIdx + 1).find((it) => !it.solved)
+              : null) ??
+            activeBookPackModel.items.find((it) => !it.solved && !it.isActive) ??
+            null;
+          exactNextNum = nextUnsolved?.globalNumber ?? Math.min(activeBookTotal, activeBookNumber + 1);
+        }
+        return `Next ${activePlainGameMeta.name} (#${exactNextNum}) →`;
+      }
+      return sanitized;
+    }
+    if (isUnifiedBooksLibrary && nextCrossEditionItem && activeBookTotal > 1) {
+      return `Next ${activePlainGameMeta.name} (#${nextCrossEditionItem.globalNumber}) →`;
+    }
+    return null;
+  })();
+
+  const handleAdvanceOrCrossEditionNext = () => {
+    if (stageNextPuzzleLabel) {
+      handleAdvanceStageNextPuzzle();
+      return;
+    }
+    if (nextCrossEditionItem) {
+      handleSelectPackBoard(nextCrossEditionItem);
+    }
+  };
+
   return (
     <main
       className="fb-root"
@@ -2428,6 +3446,8 @@ export const BookShell: React.FC<BookShellProps> = ({
       data-book-theme={bookTheme}
       data-reduced-motion={reducedMotionAttr}
       data-high-contrast={highContrastAttr}
+      data-ribbon-open={showCompletionRibbon ? 'true' : 'false'}
+      data-admire-open={showAdmireBar ? 'true' : 'false'}
     >
       <div className="fb-book-viewport">
         {/* Desktop antique-brass & mahogany collector top bar (>= 44px controls, zero grey SaaS pills!) */}
@@ -2471,11 +3491,12 @@ export const BookShell: React.FC<BookShellProps> = ({
           <div className="fb-desk-chrome-group">
             <button
               type="button"
+              data-testid="desk-howto-btn"
               className="fb-btn fb-desk-ribbon-btn"
               aria-label="How to Play"
               title="How to Play (?)"
               onClick={() => {
-                captureModalTriggerFocus();
+                captureModalTriggerFocus('[data-testid="desk-howto-btn"]');
                 handlePlayFoley('hint_rustle');
                 setHowToPlayOpen(true);
               }}
@@ -2517,20 +3538,25 @@ export const BookShell: React.FC<BookShellProps> = ({
             )}
             <button
               type="button"
-              className="fb-btn fb-desk-ribbon-btn"
+              data-testid="desk-keepsake-btn"
+              className="fb-btn fb-desk-ribbon-btn fb-tabular"
+              aria-label={`Open Trophy Cabinet (${trophySnapshot.counts.earned} of ${trophySnapshot.counts.total} trophies earned)`}
               onClick={() => {
-                captureModalTriggerFocus();
+                captureModalTriggerFocus('[data-testid="desk-keepsake-btn"]');
                 handlePlayFoley('hint_rustle');
+                setKeepsakeDrawerTab('trophies');
+                setFocusedTrophyFamilyId(null);
                 setKeepsakeOpen(true);
               }}
             >
-              Keepsake
+              Trophies {trophySnapshot.counts.earned}/{trophySnapshot.counts.total}
             </button>
             <button
               type="button"
+              data-testid="desk-comfort-btn"
               className="fb-btn fb-desk-ribbon-btn"
               onClick={() => {
-                captureModalTriggerFocus();
+                captureModalTriggerFocus('[data-testid="desk-comfort-btn"]');
                 handlePlayFoley('ui_click');
                 setPrefsOpen(true);
               }}
@@ -2640,19 +3666,47 @@ export const BookShell: React.FC<BookShellProps> = ({
             ) : (
               <button
                 type="button"
+                data-testid="page-pack-pill-btn"
                 className="fb-btn fb-folio-center"
-                aria-expanded={ribbonOpen}
-                aria-label={`Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`}
+                aria-expanded={isUnifiedBooksLibrary ? packModalOpen : ribbonOpen}
+                aria-label={
+                  isUnifiedBooksLibrary && activeBookTotal > 1
+                    ? `${activePlainGameMeta.name}, puzzle ${activeBookNumber} of ${activeBookTotal}. Open puzzle book picker`
+                    : `Page ${pageNumPadded}, ${activePage.shortTitle}. Open page ribbon`
+                }
                 onClick={() => {
                   captureModalTriggerFocus();
                   handlePlayFoley('ui_click');
                   setConfirmResetArmed(false);
-                  setRibbonOpen((open) => !open);
+                  if (isUnifiedBooksLibrary) {
+                    setPackModalOpen((open) => !open);
+                  } else {
+                    setRibbonOpen((open) => !open);
+                  }
                 }}
               >
-                <span className="fb-folio-page-tag fb-tabular">p. {pageNumPadded} ·</span>
-                <span className="fb-folio-title">{activePage.shortTitle}</span>
-                <span aria-hidden="true" style={{ fontSize: 13, opacity: 0.72 }}>
+                {isUnifiedBooksLibrary ? (
+                  <>
+                    <span className="fb-folio-title fb-pack-pill-name">
+                      {activePlainGameMeta.name}
+                    </span>
+                    {activeBookTotal > 1 && (
+                      <span className="fb-folio-page-tag fb-pack-pill-num fb-tabular">
+                        #{activeBookNumber}/{activeBookTotal}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="fb-folio-page-tag fb-pack-pill-num fb-tabular">
+                      p. {pageNumPadded} ·
+                    </span>
+                    <span className="fb-folio-title fb-pack-pill-name">
+                      {activePage.shortTitle}
+                    </span>
+                  </>
+                )}
+                <span className="fb-pack-pill-caret" aria-hidden="true">
                   ▾
                 </span>
               </button>
@@ -2661,10 +3715,36 @@ export const BookShell: React.FC<BookShellProps> = ({
             <div className="fb-folio-actions">
               <button
                 type="button"
+                data-testid="page-trophies-btn"
+                className="fb-btn fb-folio-icon-btn"
+                aria-label={`Open Trophy Cabinet (${trophySnapshot.counts.earned} of ${trophySnapshot.counts.total} earned)`}
+                onClick={() => {
+                  captureModalTriggerFocus('[data-testid="page-trophies-btn"]');
+                  handlePlayFoley('hint_rustle');
+                  setKeepsakeDrawerTab('trophies');
+                  setFocusedTrophyFamilyId(null);
+                  setKeepsakeOpen(true);
+                }}
+              >
+                <svg width="19" height="19" viewBox="0 0 18 18" aria-hidden="true">
+                  <path
+                    d="M5 3h8v4.2a4 4 0 0 1-8 0V3zM5 4.5H2.8a1.8 1.8 0 0 0 1.8 3.2H5M13 4.5h2.2a1.8 1.8 0 0 1-1.8 3.2H13M9 11.2v3.3M6.2 15.5h5.6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-testid="page-howto-btn"
                 className="fb-btn fb-folio-icon-btn fb-howto-trigger"
                 aria-label="How to Play"
                 onClick={() => {
-                  captureModalTriggerFocus();
+                  captureModalTriggerFocus('[data-testid="page-howto-btn"]');
                   handlePlayFoley('hint_rustle');
                   setHowToPlayOpen(true);
                 }}
@@ -2745,33 +3825,80 @@ export const BookShell: React.FC<BookShellProps> = ({
 
             <button
               type="button"
+              data-testid="spine-pack-pill-btn"
               className="fb-btn fb-spine-page-pill fb-tabular"
               aria-label={
-                folioStatusText
-                  ? `${folioStatusText}, Page ${pageNumPadded}. Open page ribbon`
-                  : `Page ${pageNumPadded}. Open page ribbon`
+                isUnifiedBooksLibrary
+                  ? `${activePlainGameMeta.name}, #${activeBookNumber} of ${activeBookTotal}. Open puzzle book picker`
+                  : folioStatusText
+                    ? `${folioStatusText}, Page ${pageNumPadded}. Open page ribbon`
+                    : `Page ${pageNumPadded}. Open page ribbon`
               }
               onClick={() => {
                 captureModalTriggerFocus();
                 handlePlayFoley('ui_click');
                 setConfirmResetArmed(false);
-                setRibbonOpen((open) => !open);
+                if (isUnifiedBooksLibrary) {
+                  setPackModalOpen((open) => !open);
+                } else {
+                  setRibbonOpen((open) => !open);
+                }
               }}
             >
-              <span>
-                {isInsideActiveFolio
-                  ? `${activeFolioIndex + 1}/${filteredFolioEntries.length}`
-                  : `p.${pageNumPadded}`}
-              </span>
-              <span style={{ fontSize: 13 }}>▾</span>
+              {isUnifiedBooksLibrary ? (
+                <>
+                  <span className="fb-spine-pack-num">#{activeBookNumber}</span>
+                  <span className="fb-spine-pack-den">/{activeBookTotal}</span>
+                  <span className="fb-spine-pack-caret" aria-hidden="true">
+                    ▾
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span>
+                    {isInsideActiveFolio
+                      ? `${activeFolioIndex + 1}/${filteredFolioEntries.length}`
+                      : `p.${pageNumPadded}`}
+                  </span>
+                  <span className="fb-spine-pack-caret" aria-hidden="true">
+                    ▾
+                  </span>
+                </>
+              )}
             </button>
 
             <button
               type="button"
+              data-testid="spine-trophies-btn"
+              className="fb-btn fb-folio-icon-btn"
+              aria-label={`Open Trophy Cabinet (${trophySnapshot.counts.earned} of ${trophySnapshot.counts.total} earned)`}
+              onClick={() => {
+                captureModalTriggerFocus('[data-testid="spine-trophies-btn"]');
+                handlePlayFoley('hint_rustle');
+                setKeepsakeDrawerTab('trophies');
+                setFocusedTrophyFamilyId(null);
+                setKeepsakeOpen(true);
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path
+                  d="M5 3h8v4.2a4 4 0 0 1-8 0V3zM5 4.5H2.8a1.8 1.8 0 0 0 1.8 3.2H5M13 4.5h2.2a1.8 1.8 0 0 1-1.8 3.2H13M9 11.2v3.3M6.2 15.5h5.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              data-testid="spine-howto-btn"
               className="fb-btn fb-folio-icon-btn fb-howto-trigger"
               aria-label="How to Play"
               onClick={() => {
-                captureModalTriggerFocus();
+                captureModalTriggerFocus('[data-testid="spine-howto-btn"]');
                 handlePlayFoley('hint_rustle');
                 setHowToPlayOpen(true);
               }}
@@ -2857,7 +3984,7 @@ export const BookShell: React.FC<BookShellProps> = ({
 
           {/* Adaptive Body: Portrait Column (display:contents order 1/2/3) | Landscape Workbench | PC Spread */}
           <div className="fb-landscape-body">
-            <section className="fb-stage-shell">
+            <section ref={stageShellRef} className="fb-stage-shell">
               {viewportMode === 'landscape' && isInsideActiveFolio && (
                 <div
                   className="fb-landscape-folio-bar"
@@ -2924,16 +4051,35 @@ export const BookShell: React.FC<BookShellProps> = ({
                     className="fb-toc-genre-tag"
                     style={{ color: activeGenre.primary }}
                   >
-                    <span>{activeGenre.badge}</span>
+                    <span>{activePlainGameMeta.name.toUpperCase()}</span>
                   </span>
                   <span className="fb-toc-ornament" aria-hidden="true">◆</span>
                   <h1 className="fb-desktop-page-title">{activeDisplayTitle}</h1>
                 </div>
-                <span className="fb-desktop-page-num fb-tabular">
-                  {folioStatusText
-                    ? `${folioStatusText} · p. ${pageNumPadded}`
-                    : `Page ${pageNumPadded} of ${String(manifest.pages.length).padStart(2, '0')}`}
-                </span>
+                {isUnifiedBooksLibrary ? (
+                  <button
+                    type="button"
+                    data-testid="desktop-pack-pill-btn"
+                    className="fb-btn fb-desktop-pack-pill fb-tabular"
+                    aria-expanded={packModalOpen}
+                    onClick={() => {
+                      captureModalTriggerFocus('[data-testid="desktop-pack-pill-btn"]');
+                      handlePlayFoley('ui_click');
+                      setPackModalOpen((open) => !open);
+                    }}
+                  >
+                    <span>
+                      {activePlainGameMeta.name} · #{activeBookNumber} of {activeBookTotal}
+                    </span>
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                ) : (
+                  <span className="fb-desktop-page-num fb-tabular">
+                    {folioStatusText
+                      ? `${folioStatusText} · p. ${pageNumPadded}`
+                      : `Page ${pageNumPadded} of ${String(manifest.pages.length).padStart(2, '0')}`}
+                  </span>
+                )}
               </div>
 
               <div
@@ -3094,9 +4240,21 @@ export const BookShell: React.FC<BookShellProps> = ({
                 <div
                   className="fb-admire-bar"
                   data-armed={confirmResetArmed ? 'true' : 'false'}
+                  data-has-next-puzzle={effectiveNextPuzzleLabel ? 'true' : 'false'}
                   role="toolbar"
                   aria-label="Solved Page Actions"
                 >
+                  {effectiveNextPuzzleLabel && (
+                    <button
+                      type="button"
+                      data-testid="admire-next-puzzle-btn"
+                      className="fb-btn fb-admire-btn fb-admire-btn--next-puzzle fb-tabular"
+                      onClick={handleAdvanceOrCrossEditionNext}
+                    >
+                      {effectiveNextPuzzleLabel}
+                    </button>
+                  )}
+
                   {suppressFloatingSolvedStamp && (
                     <span
                       className="fb-admire-framed-seal"
@@ -3150,31 +4308,33 @@ export const BookShell: React.FC<BookShellProps> = ({
                     {confirmResetArmed ? 'Tap again to reset' : 'Play Again'}
                   </button>
 
-                  <button
-                    type="button"
-                    className="fb-btn fb-admire-btn fb-admire-btn--next"
-                    onClick={() => {
-                      if (nextEntry) {
-                        navigateToVolumePage(
-                          nextEntry.volumeId,
-                          nextEntry.page.pageNumber,
-                          'forward',
-                        );
-                      } else {
-                        navigateToToc(1.0);
-                      }
-                    }}
-                  >
-                    {nextEntry ? (
-                      <>
-                        Next<span className="fb-admire-next-word"> Page</span> →
-                      </>
-                    ) : isInsideActiveFolio ? (
-                      'Finish Folio →'
-                    ) : (
-                      'Gallery →'
-                    )}
-                  </button>
+                  {!effectiveNextPuzzleLabel && (
+                    <button
+                      type="button"
+                      className="fb-btn fb-admire-btn fb-admire-btn--next"
+                      onClick={() => {
+                        if (nextEntry) {
+                          navigateToVolumePage(
+                            nextEntry.volumeId,
+                            nextEntry.page.pageNumber,
+                            'forward',
+                          );
+                        } else {
+                          navigateToToc(1.0);
+                        }
+                      }}
+                    >
+                      {nextEntry ? (
+                        <>
+                          Next<span className="fb-admire-next-word"> Page</span> →
+                        </>
+                      ) : isInsideActiveFolio ? (
+                        'Finish Folio →'
+                      ) : (
+                        'Gallery →'
+                      )}
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -3546,51 +4706,28 @@ export const BookShell: React.FC<BookShellProps> = ({
                     );
                   }
 
-                  // Murdle Case Dossier Clue Ledger (Pass 34: synced live to activeMurdleCase on Case #02/#03+!)
+                  // Pass 50B [P1-SLOP]: MurdleView already renders the interactive Case Story + all 3 clues
+                  // inside the main stage on Desktop 1280x800 — NEVER duplicate them in the companion sidebar!
+                  // Only surface the post-solve detective epilogue card here once solved.
                   const murdleSource = (activeMurdleCase ?? pObj) as unknown as Record<string, unknown>;
-                  const clues = Array.isArray(murdleSource.clues)
-                    ? (murdleSource.clues.filter((c): c is string => typeof c === 'string'))
-                    : [];
-                  if (clues.length === 0) return null;
-                  const crossedSet = new Set<number>(
-                    Array.isArray(savedRec?.crossedClueIndices)
-                      ? (savedRec.crossedClueIndices.filter((n): n is number => typeof n === 'number'))
-                      : [],
-                  );
-                  const caseNum =
-                    typeof murdleSource.caseNumber === 'string' && murdleSource.caseNumber
-                      ? ` · ${murdleSource.caseNumber}`
-                      : '';
                   const epilogue =
                     typeof murdleSource.epilogue === 'string' ? murdleSource.epilogue : '';
+                  if (!isSolved || !epilogue) return null;
+                  const caseNum = isUnifiedBooksLibrary
+                    ? ` · CASE #${activeBookNumber}`
+                    : typeof murdleSource.caseNumber === 'string' && murdleSource.caseNumber
+                      ? ` · ${murdleSource.caseNumber}`
+                      : '';
 
                   return (
                     <section
                       className="fb-desktop-field-ledger"
-                      aria-label="Case Dossier Clues"
+                      aria-label="Case Epilogue"
                     >
                       <div className="fb-field-ledger-head">
-                        <span className="fb-field-ledger-title">Case Dossier{caseNum}</span>
-                        <span className="fb-field-ledger-count fb-tabular">
-                          {crossedSet.size} / {clues.length}
-                        </span>
+                        <span className="fb-field-ledger-title">Case Closed{caseNum}</span>
                       </div>
-                      <ol className="fb-field-ledger-list">
-                        {clues.map((clue, idx) => (
-                          <li
-                            key={idx}
-                            className="fb-field-ledger-item"
-                            data-checked={crossedSet.has(idx) ? 'true' : 'false'}
-                          >
-                            <span className="fb-field-ledger-caption">
-                              <strong className="fb-tabular">{idx + 1}.</strong> {clue}
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
-                      {isSolved && epilogue && (
-                        <p className="fb-field-ledger-epilogue">✦ {epilogue}</p>
-                      )}
+                      <p className="fb-field-ledger-epilogue">✦ {epilogue}</p>
                     </section>
                   );
                 })()}
@@ -3605,11 +4742,37 @@ export const BookShell: React.FC<BookShellProps> = ({
             nextPageNumber={nextEntry ? nextEntry.page.pageNumber : null}
             folioProgressLabel={folioStatusText}
             isFolioEnd={isInsideActiveFolio && !nextEntry}
-            marginalia={activeMarginalia}
+            marginalia={effectivePageMarginalia}
+            nextPuzzleLabel={effectiveNextPuzzleLabel}
+            bookHeadline={
+              isUnifiedBooksLibrary
+                ? `${activePlainGameMeta.name} #${activeBookNumber} Complete`
+                : null
+            }
+            bookProgressLabel={
+              isUnifiedBooksLibrary && activeBookPackModel
+                ? `${Math.max(activeBookPackModel.solvedCount, 1)} / ${activeBookPackModel.totalCount} Done`
+                : null
+            }
+            allInBookLabel={
+              isUnifiedBooksLibrary && activeBookTotal > 1
+                ? `All ${activePlainGameMeta.pluralName}`
+                : null
+            }
+            onOpenPackPicker={
+              isUnifiedBooksLibrary && activeBookTotal > 1
+                ? () => {
+                    handlePlayFoley('ui_click');
+                    setRibbonDismissed(true);
+                    setPackModalOpen(true);
+                  }
+                : undefined
+            }
             onAdmire={() => {
               handlePlayFoley('ui_click');
               setRibbonDismissed(true);
             }}
+            onNextPuzzle={handleAdvanceOrCrossEditionNext}
             onFollowUp={handleFollowUp}
             onNextPage={() => {
               if (nextEntry) {
@@ -3619,6 +4782,43 @@ export const BookShell: React.FC<BookShellProps> = ({
               }
             }}
           />
+
+          {/* In-Game Unified Book Pack Picker Modal (Triggered by tapping Sudoku · #5 of 57 ▾ or All Sudokus) */}
+          {packModalOpen && activePage && activeBookEntries.length > 0 && (
+            <div
+              className="fb-pack-modal-backdrop"
+              role="presentation"
+              onClick={() => {
+                handlePlayFoley('ui_click');
+                setPackModalOpen(false);
+              }}
+            >
+              <div
+                className="fb-pack-modal-sheet fb-paper-surface"
+                data-testid="in-game-pack-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`The ${activePlainGameMeta.name} Book`}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <GamePackShelf
+                  kind={activeBookKey ?? activePage.kind}
+                  entries={activeBookEntries}
+                  getSavedForEntry={getSavedForCrossEntry}
+                  activePuzzleId={activePage.puzzleId}
+                  activeReplayIndex={activeReplayIndex}
+                  puzzleCache={puzzleCache}
+                  currentVolId={activeVolumeId}
+                  variant="modal"
+                  backLabel="× Close"
+                  onBack={() => setPackModalOpen(false)}
+                  onSelectBoard={handleSelectPackBoard}
+                  onPlayClick={() => handlePlayFoley('ui_click')}
+                />
+              </div>
+            </div>
+          )}
 
           {/* Quick Page Ribbon Popover (Tapping p. 01 · ShortTitle ▾) */}
           {ribbonOpen && (

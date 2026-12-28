@@ -5,6 +5,7 @@
  */
 
 import rawCatalog from '../../content/shared/game-mode-catalog.json';
+import rawPlainEnglishLabels from '../../content/shared/plain-english-game-labels.json';
 import type { PuzzleKind, VolumePageRef } from '../contracts/puzzle';
 
 export type MoodId =
@@ -59,6 +60,258 @@ export interface GameModeCatalog {
 }
 
 export type FolioScope = 'all-volumes' | 'current-volume';
+
+export type SimpleGameCategory = 'all' | 'word' | 'logic' | 'visual';
+
+/**
+ * Canonical Book Shelf Key (`36` Books of Puzzles): splits `maze-zip` cleanly into
+ * `maze` (wall mazes) and `zip` (numbered 1->N Hamiltonian path puzzles) while keeping
+ * `PuzzleKind` permanently locked to the 35 canonical puzzle engines.
+ */
+export type BookCatalogKey = PuzzleKind | 'maze' | 'zip';
+
+export interface PlainEnglishGameMeta {
+  kind: PuzzleKind;
+  bookKey?: BookCatalogKey;
+  name: string;
+  pluralName: string;
+  bookTitle: string;
+  category: Exclude<SimpleGameCategory, 'all'>;
+  oneLineHook: string;
+  order: number;
+  isIllustratedScene?: boolean;
+}
+
+interface RawPlainEnglishGameEntry {
+  kind: string;
+  plainName: string;
+  pluralName?: string;
+  bookTitle?: string;
+  category: Exclude<SimpleGameCategory, 'all'>;
+  oneLineHook: string;
+}
+
+interface RawPlainEnglishCatalogFile {
+  games?: RawPlainEnglishGameEntry[];
+  byKind?: Record<string, Omit<RawPlainEnglishGameEntry, 'kind'>>;
+}
+
+const ILLUSTRATED_SCENE_KINDS: ReadonlySet<string> = new Set([
+  'spot-the-difference',
+  'whats-wrong',
+  'coloring',
+  'hidden-pictures',
+  'dot-to-dot',
+]);
+
+/** Natural English plural book names so CTAs ALWAYS read "All Cryptograms", "All Mazes", "All Zips" (NEVER "All Cryptogram"!). */
+const PLURAL_GAME_NAMES: Readonly<Record<string, string>> = {
+  'mini-crossword': 'Mini Crosswords',
+  'classic-crossword': 'Crosswords',
+  wordle: 'Wordles',
+  sudoku: 'Sudokus',
+  'word-search': 'Word Searches',
+  'maze-zip': 'Mazes & Zips',
+  maze: 'Mazes',
+  zip: 'Zips',
+  'spot-the-difference': 'Spot the Differences',
+  connections: 'Connections',
+  'whats-wrong': "What's Wrong?",
+  coloring: 'Coloring Pages',
+  'hidden-pictures': 'Hidden Pictures',
+  nonogram: 'Nonograms',
+  hangman: 'Hangmans',
+  queens: 'Queens',
+  murdle: 'Logic Grids',
+  cryptogram: 'Cryptograms',
+  rebus: 'Rebuses',
+  codeword: 'Codewords',
+  'word-ladder': 'Word Ladders',
+  'letter-wheel': 'Letter Wheels',
+  'cross-wordle': 'Cross-Wordles',
+  'clockwork-jumble': 'Word Jumbles',
+  'dot-to-dot': 'Dot-to-Dots',
+  'clockwork-bridges': 'Bridges',
+  'gilded-calcudoku': 'Calcudokus',
+  'lantern-gallery': 'Light Ups',
+  'brass-filigree': 'Slitherlinks',
+  'golden-thread': 'Word Strands',
+  'brass-kakuro': 'Kakuros',
+  'lantern-tents': 'Tents & Trees',
+  'clockwork-skyscrapers': 'Skyscrapers',
+  'starlight-battle': 'Star Battles',
+  'clockwork-tectonic': 'Sugurus',
+  'brass-hitori': 'Hitoris',
+  'brass-nurikabe': 'Nurikabes',
+};
+
+/** Extra search aliases so players typing classic genre names (Hashi, Akari, KenKen, Murdle, Strands, etc.) find any book in <1s! */
+const BOOK_SEARCH_ALIASES: Readonly<Record<string, string>> = {
+  'clockwork-bridges': 'hashi bridges islands spans',
+  'gilded-calcudoku': 'kenken calcudoku math cages',
+  'lantern-gallery': 'akari light up lamps bulbs',
+  'brass-filigree': 'slitherlink loop fences filigree',
+  'golden-thread': 'strands spangram word path thread',
+  'brass-kakuro': 'kakuro cross sums',
+  'lantern-tents': 'tents trees camping',
+  'clockwork-skyscrapers': 'skyscrapers towers buildings',
+  'starlight-battle': 'star battle stars regions',
+  'clockwork-tectonic': 'suguru tectonic chambers',
+  'brass-hitori': 'hitori shade duplicates',
+  'brass-nurikabe': 'nurikabe islands rivers',
+  murdle: 'murdle logic grid mystery detective clues',
+  nonogram: 'nonogram picross griddler',
+  maze: 'maze labyrinth path walls',
+  zip: 'zip numbered path hamiltonian connect',
+  'cross-wordle': 'cross-wordle waffle swap letters',
+  'clockwork-jumble': 'jumble anagram scramble',
+  'letter-wheel': 'letter wheel spelling bee pangram',
+};
+
+/** Everyday household classics prioritized above the fold in `Puzzle Books` so players spot favorites in < 2 seconds */
+const GAME_FAMILIARITY_ORDER: readonly BookCatalogKey[] = [
+  'mini-crossword',
+  'wordle',
+  'sudoku',
+  'word-search',
+  'maze',
+  'zip',
+  'spot-the-difference',
+  'connections',
+  'whats-wrong',
+  'coloring',
+  'hidden-pictures',
+  'nonogram',
+  'hangman',
+  'queens',
+  'murdle',
+  'classic-crossword',
+  'cryptogram',
+  'rebus',
+  'codeword',
+  'word-ladder',
+  'letter-wheel',
+  'cross-wordle',
+  'clockwork-jumble',
+  'dot-to-dot',
+  'clockwork-bridges',
+  'gilded-calcudoku',
+  'lantern-gallery',
+  'brass-filigree',
+  'golden-thread',
+  'brass-kakuro',
+  'lantern-tents',
+  'clockwork-skyscrapers',
+  'starlight-battle',
+  'clockwork-tectonic',
+  'brass-hitori',
+  'brass-nurikabe',
+];
+
+const FAMILIARITY_RANK = new Map<string, number>(
+  GAME_FAMILIARITY_ORDER.map((k, idx) => [k, idx + 1]),
+);
+
+const RAW_LABEL_FILE = rawPlainEnglishLabels as unknown as RawPlainEnglishCatalogFile;
+const RAW_PLAIN_ENGLISH_GAMES: readonly RawPlainEnglishGameEntry[] = RAW_LABEL_FILE.games ?? [];
+const RAW_PLAIN_ENGLISH_BY_KIND = RAW_LABEL_FILE.byKind ?? {};
+
+function buildMetaFromRaw(
+  key: string,
+  entry: Omit<RawPlainEnglishGameEntry, 'kind'>,
+  fallbackOrder: number,
+): PlainEnglishGameMeta {
+  const engineKind: PuzzleKind = key === 'maze' || key === 'zip' ? 'maze-zip' : (key as PuzzleKind);
+  return {
+    kind: engineKind,
+    bookKey: key as BookCatalogKey,
+    name: entry.plainName,
+    pluralName: entry.pluralName ?? PLURAL_GAME_NAMES[key] ?? `${entry.plainName}s`,
+    bookTitle: entry.bookTitle ?? `The ${entry.plainName} Book`,
+    category: entry.category,
+    oneLineHook: entry.oneLineHook,
+    order: FAMILIARITY_RANK.get(key) ?? fallbackOrder,
+    isIllustratedScene: ILLUSTRATED_SCENE_KINDS.has(engineKind),
+  };
+}
+
+/** All 36 Books-of-Puzzles entries (with standalone `maze` & `zip` + `Word Strands`) from `plain-english-game-labels.json`. */
+export const PLAIN_ENGLISH_BOOK_CATALOG: Record<string, PlainEnglishGameMeta> =
+  RAW_PLAIN_ENGLISH_GAMES.reduce(
+    (acc, entry, idx) => {
+      acc[entry.kind] = buildMetaFromRaw(entry.kind, entry, 50 + idx);
+      return acc;
+    },
+    {} as Record<string, PlainEnglishGameMeta>,
+  );
+
+/**
+ * Canonical Plain-English 2-Second Game Finder catalog covering all 35 locked PuzzleKinds,
+ * consuming `content/shared/plain-english-game-labels.json` as single source of truth.
+ */
+export const PLAIN_ENGLISH_GAME_CATALOG: Record<PuzzleKind, PlainEnglishGameMeta> =
+  Object.entries(RAW_PLAIN_ENGLISH_BY_KIND).reduce(
+    (acc, [key, entry], idx) => {
+      if (key === 'maze' || key === 'zip') return acc;
+      acc[key as PuzzleKind] = buildMetaFromRaw(key, entry, 50 + idx);
+      return acc;
+    },
+    {} as Record<PuzzleKind, PlainEnglishGameMeta>,
+  );
+
+/** Map any manifest page onto its canonical 36-book key (`maze` vs `zip` cleanly split from `maze-zip`!). */
+export function getBookKeyForPage(page: Pick<VolumePageRef, 'kind' | 'puzzleId' | 'shortTitle'>): BookCatalogKey {
+  if (page.kind === 'maze-zip') {
+    const idLower = (page.puzzleId ?? '').toLowerCase();
+    const titleLower = (page.shortTitle ?? '').toLowerCase();
+    if (idLower.includes('zip') || /\bzip\b/.test(titleLower)) {
+      return 'zip';
+    }
+    return 'maze';
+  }
+  return page.kind;
+}
+
+/** Map a 36-book key back to its underlying locked 35-engine PuzzleKind (for Trophy lookup & genre theming). */
+export function getPuzzleKindForBookKey(key: BookCatalogKey | string): PuzzleKind {
+  if (key === 'maze' || key === 'zip') return 'maze-zip';
+  return key as PuzzleKind;
+}
+
+export function getPlainEnglishGameMeta(kind: BookCatalogKey | PuzzleKind | string): PlainEnglishGameMeta {
+  const fromBooks = PLAIN_ENGLISH_BOOK_CATALOG[String(kind)];
+  if (fromBooks) return fromBooks;
+  const fromKinds = PLAIN_ENGLISH_GAME_CATALOG[kind as PuzzleKind];
+  if (fromKinds) return fromKinds;
+  const fallbackName = String(kind)
+    .split('-')
+    .map((s) => (s ? s[0]!.toUpperCase() + s.slice(1) : ''))
+    .join(' ');
+  return {
+    kind: getPuzzleKindForBookKey(kind),
+    bookKey: kind as BookCatalogKey,
+    name: fallbackName,
+    pluralName: PLURAL_GAME_NAMES[String(kind)] ?? `${fallbackName}s`,
+    bookTitle: `The ${fallbackName} Book`,
+    category: 'logic',
+    oneLineHook: 'Solve this classic printed puzzle page.',
+    order: 99,
+  };
+}
+
+export function getPlainEnglishGameName(kind: BookCatalogKey | PuzzleKind | string): string {
+  return getPlainEnglishGameMeta(kind).name;
+}
+
+export function getPlainEnglishGamePlural(kind: BookCatalogKey | PuzzleKind | string): string {
+  return getPlainEnglishGameMeta(kind).pluralName;
+}
+
+export function getBookSearchText(key: BookCatalogKey | string): string {
+  const meta = getPlainEnglishGameMeta(key);
+  const aliases = BOOK_SEARCH_ALIASES[String(key)] ?? BOOK_SEARCH_ALIASES[meta.kind] ?? '';
+  return `${meta.name} ${meta.pluralName} ${meta.oneLineHook} ${meta.category} ${aliases}`.toLowerCase();
+}
 
 export interface FolioFilterPreference {
   mode: GalleryFilterMode;

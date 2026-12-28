@@ -20,7 +20,7 @@
   "genreAnchor": "Kakuro / Cross-Sums",
   "catalogEntry": {
     "moodId": "clockwork-logic",
-    "hook": "Crack numeric crosswords with zero repeats",
+    "hook": "Solve numeric crosswords without repeating digits",
     "durationTag": "5–7 min",
     "difficultyRange": "Clever–Master",
     "tactileVerb": "Sum & Lock",

@@ -380,7 +380,10 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
         const midX = (anchor.x + target.x) / 2;
         const midY = (anchor.y + target.y) / 2;
         const curScale = viewportRef.current?.getCurrentScale() ?? 1;
-        viewportRef.current?.focusNormalizedPoint(midX, midY, Math.max(curScale, 2.0));
+        const segmentSpan = Math.max(0.01, Math.abs(target.x - anchor.x), Math.abs(target.y - anchor.y));
+        const maxFrameScale = Math.max(1.25, 0.68 / segmentSpan);
+        const targetScale = Math.min(maxFrameScale, Math.max(curScale, Math.min(2.0, maxFrameScale)));
+        viewportRef.current?.focusNormalizedPoint(midX, midY, targetScale);
         commitState({ ...stateRef.current, hintsUsed: stateRef.current.hintsUsed + 1 });
         window.setTimeout(() => setHintActive(false), 2600);
       },
@@ -435,11 +438,11 @@ export const DotToDotView: React.FC<PuzzlePageProps<DotToDotData, DotToDotState>
       // P1-PASS4: Completing Stage 1 Dots unlocks Coloring at 50% with chime & banner — NEVER premature SOLVED!
       setDragTip(null);
       prevDragPtRef.current = null;
-      onPlayFoley('dot_snap', { pitchRate: 1.5 });
+      onPlayFoley('brass_wire_snap', { volume: 0.82, pitchRate: 1.28 });
       onPlayFoley('success_chime');
       viewportRef.current?.resetZoom();
     } else {
-      onPlayFoley('dot_snap', { pitchRate: res.pitchRate });
+      onPlayFoley('brass_wire_snap', { volume: 0.78, pitchRate: Math.min(1.28, res.pitchRate) });
     }
   }, [commitState, onPlayFoley, puzzle]);
 

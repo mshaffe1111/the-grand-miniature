@@ -10,11 +10,22 @@ import {
 } from '../../contracts';
 import { getQueensWitLine } from '../shared/livingWorldWit';
 import { getVol2QueensReplayPool } from '../shared/vol2ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedPack11Module,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyQueensBoards,
   isCampaignPuzzleId,
-  loadPack11Module,
+  loadLazyQueensBoards,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -113,36 +124,43 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   const queensSize = puzzle.size === 6 || puzzle.size === 7 ? puzzle.size : null;
   const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id) && queensSize !== null,
-    () => (queensSize ? getCachedPack11Module()?.getPack11QueensBoards(queensSize) ?? null : []),
-    () =>
-      queensSize
-        ? loadPack11Module().then((m) => m.getPack11QueensBoards(queensSize))
-        : Promise.resolve([]),
-    `queens-p11:${puzzle.id}:${puzzle.size}`,
+    () => (queensSize ? getCachedLazyQueensBoards(queensSize) : []),
+    () => (queensSize ? loadLazyQueensBoards(queensSize) : Promise.resolve([])),
+    `queens-lazy:${puzzle.id}:${puzzle.size}`,
   );
   const replayPool = useMemo(() => {
     if (pack11Boards.length === 0) return baseReplayPool;
     const seen = new Set(baseReplayPool.map((b) => b.id));
     return [...baseReplayPool, ...pack11Boards.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, pack11Boards]);
-  const [replayIndex, setReplayIndex] = useState<number>(() => {
-    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
-  });
+  const [replayIndex, setReplayIndex] = useState<number>(() =>
+    resolveSavedBoardIndex(
+      replayPool,
+      savedState as (QueensState & { replayIndex?: number; boardId?: string }) | null,
+    ),
+  );
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const [state, setState] = useState<QueensState>(() => hydrateQueensState(activePuzzle, savedState));
-  const deepQueensHydratedRef = useRef(false);
+  const [state, setState] = useState<QueensState>(() =>
+    hydrateQueensState(activePuzzle, guardSavedStateForBoard(savedState, activePuzzle.id)),
+  );
+  const deepQueensHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepQueensHydratedRef.current) return;
-    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (lazyLoading || deepQueensHydratedForRef.current === puzzle.id) return;
+    deepQueensHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (QueensState & { replayIndex?: number; boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepQueensHydratedRef.current = true;
       const targetBoard = replayPool[savedIdx] ?? puzzle;
       setReplayIndex(savedIdx);
       replayIndexRef.current = savedIdx;
       activePuzzleRef.current = targetBoard;
-      const next = hydrateQueensState(targetBoard, savedState);
+      const next = hydrateQueensState(
+        targetBoard,
+        guardSavedStateForBoard(savedState, targetBoard.id),
+      );
       setState(next);
       stateRef.current = next;
       solvedFiredRef.current = isQueensSolved(next, targetBoard);
@@ -153,6 +171,9 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   const [hintPulse, setHintPulse] = useState<{ row: number; col: number } | null>(null);
   const [witToast, setWitToast] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
+  const [kbCursor, setKbCursor] = useState<{ r: number; c: number } | null>(null);
+  const kbCursorRef = useRef<{ r: number; c: number } | null>(kbCursor);
+  kbCursorRef.current = kbCursor;
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -176,14 +197,22 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     startSnapshot: QueensCell[][];
   } | null>(null);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const clampedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (QueensState & { replayIndex?: number; boardId?: string }) | null,
+    );
     const targetBoard = replayPool[clampedIdx] ?? puzzle;
     setReplayIndex(clampedIdx);
     replayIndexRef.current = clampedIdx;
     activePuzzleRef.current = targetBoard;
-    const next = hydrateQueensState(targetBoard, savedState);
+    const next = hydrateQueensState(
+      targetBoard,
+      guardSavedStateForBoard(savedState, targetBoard.id),
+    );
     setState(next);
     stateRef.current = next;
     setLiveGrid(null);
@@ -220,14 +249,16 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       setHintPulse(null);
       setWitToast('');
       startedAtRef.current = Date.now();
-      setReplayIndex(0);
-      replayIndexRef.current = 0;
-      activePuzzleRef.current = puzzle;
-      const fresh = createInitialQueensState(puzzle);
+      const curIdx = Math.min(Math.max(0, replayIndexRef.current), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      setReplayIndex(curIdx);
+      replayIndexRef.current = curIdx;
+      activePuzzleRef.current = curBoard;
+      const fresh = createInitialQueensState(curBoard);
       stateRef.current = fresh;
       setState(fresh);
     }
-  }, [puzzle, savedState]);
+  }, [puzzle, replayPool, savedState]);
 
   // 280ms grace delay before displaying crown clash crosshatching (prevents flash mid double-tap!)
   const rawConflicts = useMemo(
@@ -261,13 +292,18 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeQueensProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused:
-      lazyLoading &&
-      ((savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
-        baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (QueensState & { replayIndex?: number; boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
 
   const persistState = useCallback(
@@ -278,7 +314,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       stateRef.current = next;
       setState(next);
       onStateChange(
-        stripTransientUndoForSave(envelope),
+        withBoardSaveStamp(envelope, targetBoard.id),
         computeQueensProgressPercent(next, targetBoard),
       );
 
@@ -287,8 +323,10 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
           solvedFiredRef.current = true;
           setCelebrating(true);
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.size <= 6 ? 'easy' : 'medium',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: getQueensWitLine(targetBoard.id, 'solved') ?? targetBoard.flavorNote,
@@ -320,25 +358,64 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextBoard = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      milestoneFlagsRef.current = { first: false, half: false };
+      setCelebrating(false);
+      setLiveGrid(null);
+      liveGridRef.current = null;
+      setVisibleConflicts(new Set());
+      setHintPulse(null);
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      setReplayIndex(clampedIdx);
+      replayIndexRef.current = clampedIdx;
+      activePuzzleRef.current = nextBoard;
+      onPlayFoley('page_flip');
+      persistState(createInitialQueensState(nextBoard), nextBoard, clampedIdx);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: replayPool.length,
+        items: replayPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Queens #${idx + 1}`,
+          solved: false,
+        })),
+      });
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handlePlayBonusBoard = useCallback(() => {
     if (replayPool.length <= 1) return;
     const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
-    const nextBoard = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    milestoneFlagsRef.current = { first: false, half: false };
-    setCelebrating(false);
-    setLiveGrid(null);
-    liveGridRef.current = null;
-    setVisibleConflicts(new Set());
-    setHintPulse(null);
-    setWitToast('');
-    startedAtRef.current = Date.now();
-    setReplayIndex(nextIdx);
-    replayIndexRef.current = nextIdx;
-    activePuzzleRef.current = nextBoard;
-    onPlayFoley('page_flip');
-    persistState(createInitialQueensState(nextBoard), nextBoard, nextIdx);
-  }, [onPlayFoley, persistState, puzzle, replayPool]);
+    handleJumpToBoard(nextIdx);
+  }, [handleJumpToBoard, replayPool.length]);
+
+  const queensSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Queens #${idx + 1}`,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: queensSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Publish Shell PaperLogicPad spec (queens)
   useEffect(() => {
@@ -347,7 +424,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       logicMode: 'queens',
       activeLogicTool: state.tool,
     });
-  }, [isSolvedNow, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.id, isSolvedNow, onKeyboardSpecChange, replayIndex, state.tool]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -366,7 +443,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
 
   // Crisp <= 65 char Context Strip (wired with Vol. 2 nautical archipelago wit!)
   useEffect(() => {
-    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
         label: `QUEENS SOLVED${boardTag}`,
@@ -562,6 +639,65 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
     };
   }, [onPlayFoley, persistState, puzzle]);
 
+  useEffect(() => {
+    setKbCursor(null);
+  }, [activePuzzle.id]);
+
+  // Desktop keyboard play: Arrow grid cursor + Space/Q (crown) + X (mark) + Backspace (clear)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || solvedFiredRef.current) return;
+      const puz = activePuzzleRef.current;
+      const n = puz.size;
+      if (n <= 0) return;
+
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const base = kbCursorRef.current ?? { r: 0, c: 0 };
+        const dr = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+        const dc = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        setKbCursor({
+          r: Math.max(0, Math.min(n - 1, base.r + dr)),
+          c: Math.max(0, Math.min(n - 1, base.c + dc)),
+        });
+        return;
+      }
+
+      const cur = kbCursorRef.current;
+      if (!cur) return;
+      const lower = e.key.toLowerCase();
+      if (e.key === ' ' || lower === 'q') {
+        e.preventDefault();
+        const { state: next, placedCrown } = tapQueensCell(stateRef.current, puz, cur.r, cur.c);
+        onPlayFoley(placedCrown ? 'reveal_pop' : 'pencil_tap', {
+          pitchRate: placedCrown ? 1.08 : 0.96,
+        });
+        persistState(next);
+      } else if (lower === 'x') {
+        e.preventDefault();
+        const curVal = stateRef.current.grid[cur.r]?.[cur.c] ?? 0;
+        const snapshot = cloneQueensGrid(stateRef.current.grid);
+        const res = applyQueensDragMark(cloneQueensGrid(stateRef.current.grid), cur.r, cur.c, curVal === 1 ? 0 : 1);
+        if (res.changed) {
+          onPlayFoley('pencil_tap', { pitchRate: 0.96 });
+          persistState(commitQueensGrid(stateRef.current, puz, res.grid, snapshot));
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        const curVal = stateRef.current.grid[cur.r]?.[cur.c] ?? 0;
+        if (curVal !== 0) {
+          const snapshot = cloneQueensGrid(stateRef.current.grid);
+          const nextGrid = cloneQueensGrid(stateRef.current.grid);
+          nextGrid[cur.r][cur.c] = 0;
+          onPlayFoley('ui_click');
+          persistState(commitQueensGrid(stateRef.current, puz, nextGrid, snapshot));
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onPlayFoley, persistState]);
+
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const isDesktop = viewportMode === 'desktop';
@@ -664,6 +800,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             const regionBg = distinctSwatch?.bg ?? activePuzzle.regionHexes[reg] ?? PUZZLE_CSS_TOKENS.paperWarm;
             const isClash = visibleConflicts.has(`${r},${c}`);
             const isHint = hintPulse?.row === r && hintPulse?.col === c;
+            const isKbFocused = kbCursor?.r === r && kbCursor?.c === c;
             const wallTop = r > 0 && activePuzzle.regions[r - 1][c] !== reg;
             const wallLeft = c > 0 && activePuzzle.regions[r][c - 1] !== reg;
             const wallRight = c < activePuzzle.size - 1 && activePuzzle.regions[r][c + 1] !== reg;
@@ -706,7 +843,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                   backgroundColor: isClash ? '#F9C6BE' : regionBg,
                   backgroundImage: isClash ? 'none' : distinctSwatch?.pattern ?? 'none',
                   backgroundSize: !isClash && distinctSwatch?.patternSize ? distinctSwatch.patternSize : undefined,
-                  boxShadow: isHint
+                  boxShadow: isHint || isKbFocused
                     ? `inset 0 0 0 3px ${PRINT_PALETTE.cobalt}`
                     : isClash
                       ? `inset 0 0 0 2.5px ${PRINT_PALETTE.vermilion}`
@@ -782,6 +919,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             <button
               type="button"
               data-queens-next="true"
+              data-next-puzzle-btn="true"
               onClick={handlePlayBonusBoard}
               style={{
                 minHeight: '44px',
@@ -805,8 +943,8 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
               }}
             >
               {replayIndex + 1 < replayPool.length
-                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
-                : `Replay Board (1/${replayPool.length}) →`}
+                ? 'Next Queens →'
+                : 'Replay Queens →'}
             </button>
           )}
         </div>

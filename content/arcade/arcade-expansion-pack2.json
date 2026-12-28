@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "arcade-bonus-pack-2",
-  "packTitle": "Brass Arcade Bonus Pack #2",
-  "packSubtitle": "Four new 6-word Brass Cross-Wordle galleys (cw24-13..16) and four strict zero-anagram Clockwork Jumbles (cj-13..16) pushing both fan favorites to 16 boards each.",
+  "packTitle": "Brass Arcade Collection II",
+  "packSubtitle": "Additional Cross-Wordle grids and classic word Jumbles for relaxed daily play.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -19,11 +19,49 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Baker's Measure Galley",
-      "subtitle": "Six crisp everyday words crossing SCORE and SLICE in eleven smooth swaps.",
+      "subtitle": "Read the color clues closely and slide every letter into its true slot.",
       "rows": 5,
       "cols": 5,
-      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
-      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
       "parSwaps": 15,
       "minSwaps": 11,
       "startGrid": [
@@ -49,14 +87,38 @@
       ],
       "words": {
         "across": [
-          { "row": 0, "word": "SCORE", "clue": "Slash bread dough lightly—or twenty on a tally sheet" },
-          { "row": 2, "word": "INNER", "clue": "Tucked inside—like a calm watchmaker's core" },
-          { "row": 4, "word": "EVERY", "clue": "Each and all—as in '___ tile snaps home'" }
+          {
+            "row": 0,
+            "word": "SCORE",
+            "clue": "Slash bread dough lightly—or twenty on a tally sheet"
+          },
+          {
+            "row": 2,
+            "word": "INNER",
+            "clue": "Tucked inside—like a calm watchmaker's core"
+          },
+          {
+            "row": 4,
+            "word": "EVERY",
+            "clue": "Each and all—as in '___ tile snaps home'"
+          }
         ],
         "down": [
-          { "col": 0, "word": "SLICE", "clue": "Generous cut of warm torte or artisan sourdough" },
-          { "col": 2, "word": "OUNCE", "clue": "Sixteenth of a pound measured on brass scales" },
-          { "col": 4, "word": "EARLY", "clue": "Ahead of the morning rush—when croissants emerge hot" }
+          {
+            "col": 0,
+            "word": "SLICE",
+            "clue": "Generous cut of warm torte or artisan sourdough"
+          },
+          {
+            "col": 2,
+            "word": "OUNCE",
+            "clue": "Sixteenth of a pound measured on brass scales"
+          },
+          {
+            "col": 4,
+            "word": "EARLY",
+            "clue": "Ahead of the morning rush—when croissants emerge hot"
+          }
         ]
       },
       "revealToast": "Baker's Measure aligned clean—every OUNCE and SLICE squared!",
@@ -76,11 +138,49 @@
       "difficulty": "medium",
       "noSpoilerOnLoss": true,
       "title": "Bistro Hearth Galley",
-      "subtitle": "Seven gold cues weave BROIL, OLIVE, and GUEST across twenty-one tiles.",
+      "subtitle": "Decode the color cues and swap tiles until the whole grid shines green.",
       "rows": 5,
       "cols": 5,
-      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
-      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
       "parSwaps": 15,
       "minSwaps": 11,
       "startGrid": [
@@ -106,14 +206,38 @@
       ],
       "words": {
         "across": [
-          { "row": 0, "word": "BROIL", "clue": "Crisp a custard crust quickly under top oven heat" },
-          { "row": 2, "word": "IDIOM", "clue": "Witty everyday phrase powering our Hangman pages" },
-          { "row": 4, "word": "GUEST", "clue": "Welcome visitor arriving right on cue for tea" }
+          {
+            "row": 0,
+            "word": "BROIL",
+            "clue": "Crisp a custard crust quickly under top oven heat"
+          },
+          {
+            "row": 2,
+            "word": "IDIOM",
+            "clue": "Witty everyday phrase powering our Hangman pages"
+          },
+          {
+            "row": 4,
+            "word": "GUEST",
+            "clue": "Welcome visitor arriving right on cue for tea"
+          }
         ],
         "down": [
-          { "col": 0, "word": "BRING", "clue": "Carry freshly baked scones straight to the parlor" },
-          { "col": 2, "word": "OLIVE", "clue": "Savory Mediterranean fruit pressed into golden oil" },
-          { "col": 4, "word": "LIMIT", "clue": "Upper boundary—never exceeded by clean craft" }
+          {
+            "col": 0,
+            "word": "BRING",
+            "clue": "Carry freshly baked scones straight to the parlor"
+          },
+          {
+            "col": 2,
+            "word": "OLIVE",
+            "clue": "Savory Mediterranean fruit pressed into golden oil"
+          },
+          {
+            "col": 4,
+            "word": "LIMIT",
+            "clue": "Upper boundary—never exceeded by clean craft"
+          }
         ]
       },
       "revealToast": "Bistro Hearth locked emerald—serve our GUEST in style!",
@@ -133,11 +257,49 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Salon Greeting Galley",
-      "subtitle": "Cross HEART, HELLO, and THEME in eleven crisp press-room swaps.",
+      "subtitle": "Use the green and gold letter hints to untangle six crossing words.",
       "rows": 5,
       "cols": 5,
-      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
-      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
       "parSwaps": 15,
       "minSwaps": 11,
       "startGrid": [
@@ -163,14 +325,38 @@
       ],
       "words": {
         "across": [
-          { "row": 0, "word": "HEART", "clue": "Crimson card suit—or affectionate patisserie cookie shape" },
-          { "row": 2, "word": "LEDGE", "clue": "Narrow marble window sill cooling fresh brioche tins" },
-          { "row": 4, "word": "OZONE", "clue": "High protective sky layer above our cloud observatory" }
+          {
+            "row": 0,
+            "word": "HEART",
+            "clue": "Crimson card suit—or affectionate patisserie cookie shape"
+          },
+          {
+            "row": 2,
+            "word": "LEDGE",
+            "clue": "Narrow marble window sill cooling fresh brioche tins"
+          },
+          {
+            "row": 4,
+            "word": "OZONE",
+            "clue": "High protective sky layer above our cloud observatory"
+          }
         ],
         "down": [
-          { "col": 0, "word": "HELLO", "clue": "Warm salon greeting offered when the brass bell rings" },
-          { "col": 2, "word": "AUDIO", "clue": "Crisp recorded foley—paper turns and porcelain clinks" },
-          { "col": 4, "word": "THEME", "clue": "Central creative thread tying an entire issue together" }
+          {
+            "col": 0,
+            "word": "HELLO",
+            "clue": "Warm salon greeting offered when the brass bell rings"
+          },
+          {
+            "col": 2,
+            "word": "AUDIO",
+            "clue": "Crisp recorded foley—paper turns and porcelain clinks"
+          },
+          {
+            "col": 4,
+            "word": "THEME",
+            "clue": "Central creative thread tying an entire issue together"
+          }
         ]
       },
       "revealToast": "Salon Greeting squared clean—HEART and THEME glow emerald!",
@@ -190,11 +376,49 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "title": "Copper Glaze Galley",
-      "subtitle": "Board #16 finale—link BLOND, UNION, and DONUT in eleven sharp swaps.",
+      "subtitle": "Rearrange the letter grid to complete six smooth crossing words.",
       "rows": 5,
       "cols": 5,
-      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
-      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
       "parSwaps": 15,
       "minSwaps": 11,
       "startGrid": [
@@ -220,14 +444,38 @@
       ],
       "words": {
         "across": [
-          { "row": 0, "word": "BLOND", "clue": "Pale golden roast—like lightly toasted almond flour" },
-          { "row": 2, "word": "UNION", "clue": "Harmonious pairing of flaky pastry and dark espresso" },
-          { "row": 4, "word": "ERECT", "clue": "Build upright—like a tall brass macaron tower" }
+          {
+            "row": 0,
+            "word": "BLOND",
+            "clue": "Pale golden roast—like lightly toasted almond flour"
+          },
+          {
+            "row": 2,
+            "word": "UNION",
+            "clue": "Harmonious pairing of flaky pastry and dark espresso"
+          },
+          {
+            "row": 4,
+            "word": "ERECT",
+            "clue": "Build upright—like a tall brass macaron tower"
+          }
         ],
         "down": [
-          { "col": 0, "word": "BRUTE", "clue": "Sheer force—never needed when clean deduction wins" },
-          { "col": 2, "word": "OXIDE", "clue": "Aged patina toning vintage copper kettles and brass" },
-          { "col": 4, "word": "DONUT", "clue": "Glazed ring-shaped morning favorite beside hot tea" }
+          {
+            "col": 0,
+            "word": "BRUTE",
+            "clue": "Sheer force—never needed when clean deduction wins"
+          },
+          {
+            "col": 2,
+            "word": "OXIDE",
+            "clue": "Aged patina toning vintage copper kettles and brass"
+          },
+          {
+            "col": 4,
+            "word": "DONUT",
+            "clue": "Glazed ring-shaped morning favorite beside hot tea"
+          }
         ]
       },
       "revealToast": "Sixteen Brass Cross-Wordles mastered—the press bell rings proud!",
@@ -252,12 +500,44 @@
       "riddleSetup": "Why did the Parisian baker hang a gilded tart tray where the afternoon sun hit warmest?",
       "punchlinePrompt": "He had found the exact —",
       "punchlineAnswer": "SWEET SPOT",
-      "punchlinePattern": [5, 4],
+      "punchlinePattern": [
+        5,
+        4
+      ],
       "words": [
-        { "word": "POLAR", "scrambled": "RAPOL", "circledIndices": [0, 1] },
-        { "word": "SHIRT", "scrambled": "TSHIR", "circledIndices": [0, 4] },
-        { "word": "WRITER", "scrambled": "RWREIT", "circledIndices": [0, 3, 4] },
-        { "word": "CHOOSE", "scrambled": "OSHEOC", "circledIndices": [4, 5] }
+        {
+          "word": "POLAR",
+          "scrambled": "RAPOL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "SHIRT",
+          "scrambled": "TSHIR",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "WRITER",
+          "scrambled": "RWREIT",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "CHOOSE",
+          "scrambled": "OSHEOC",
+          "circledIndices": [
+            4,
+            5
+          ]
+        }
       ],
       "circledLetterBank": "POSTWTESE",
       "revealToast": "Dead center in the sunbeam—a genuine SWEET SPOT!",
@@ -277,12 +557,44 @@
       "riddleSetup": "How did the head chef describe the apprentice's scheme to rush croissants in five minutes?",
       "punchlinePrompt": "She sighed that the idea was —",
       "punchlineAnswer": "HALF BAKED",
-      "punchlinePattern": [4, 5],
+      "punchlinePattern": [
+        4,
+        5
+      ],
       "words": [
-        { "word": "ALONG", "scrambled": "GNAOL", "circledIndices": [0, 1] },
-        { "word": "FLUSH", "scrambled": "HULFS", "circledIndices": [0, 4] },
-        { "word": "PACKED", "scrambled": "EPDCAK", "circledIndices": [1, 3, 5] },
-        { "word": "BECOME", "scrambled": "EMOCEB", "circledIndices": [0, 1] }
+        {
+          "word": "ALONG",
+          "scrambled": "GNAOL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "FLUSH",
+          "scrambled": "HULFS",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PACKED",
+          "scrambled": "EPDCAK",
+          "circledIndices": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "BECOME",
+          "scrambled": "EMOCEB",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
       ],
       "circledLetterBank": "ALFHAKDBE",
       "revealToast": "Back into the copper oven—strictly HALF BAKED!",
@@ -302,12 +614,43 @@
       "riddleSetup": "Why did the Parisian bakery's prize braided brioche earn a seat at the Duchess's table?",
       "punchlinePrompt": "Because every slice was —",
       "punchlineAnswer": "WELL BRED",
-      "punchlinePattern": [4, 4],
+      "punchlinePattern": [
+        4,
+        4
+      ],
       "words": [
-        { "word": "HOARD", "scrambled": "ARDHO", "circledIndices": [3, 4] },
-        { "word": "JEWEL", "scrambled": "LWEJE", "circledIndices": [1, 2, 4] },
-        { "word": "ALMOST", "scrambled": "SOTALM", "circledIndices": [1] },
-        { "word": "BEHAVE", "scrambled": "VAEEHB", "circledIndices": [0, 1] }
+        {
+          "word": "HOARD",
+          "scrambled": "ARDHO",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "JEWEL",
+          "scrambled": "LWEJE",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "ALMOST",
+          "scrambled": "SOTALM",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "BEHAVE",
+          "scrambled": "VAEEHB",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
       ],
       "circledLetterBank": "RDEWLLBE",
       "revealToast": "Impeccable bakery manners—undeniably WELL BRED!",
@@ -327,12 +670,43 @@
       "riddleSetup": "When the watchmaker finally oiled the belfry chimes perched eighty feet above Paris, what did he declare?",
       "punchlinePrompt": "Up on this roof, it's —",
       "punchlineAnswer": "HIGH TIME",
-      "punchlinePattern": [4, 4],
+      "punchlinePattern": [
+        4,
+        4
+      ],
       "words": [
-        { "word": "WOVEN", "scrambled": "OWNVE", "circledIndices": [3] },
-        { "word": "HAUNT", "scrambled": "AUNTH", "circledIndices": [0, 4] },
-        { "word": "BRIGHT", "scrambled": "IGHTRB", "circledIndices": [2, 3, 4] },
-        { "word": "MOBILE", "scrambled": "IBELOM", "circledIndices": [0, 3] }
+        {
+          "word": "WOVEN",
+          "scrambled": "OWNVE",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "HAUNT",
+          "scrambled": "AUNTH",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "BRIGHT",
+          "scrambled": "IGHTRB",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "MOBILE",
+          "scrambled": "IBELOM",
+          "circledIndices": [
+            0,
+            3
+          ]
+        }
       ],
       "circledLetterBank": "EHTIGHMI",
       "revealToast": "Board #16 chimed sharp—HIGH TIME for a golden encore!",

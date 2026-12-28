@@ -306,9 +306,9 @@ def main() -> int:
     im_a.save(pub_a_p, format="WEBP", quality=90, method=6)
     im_b_clean.save(pub_b_p, format="WEBP", quality=90, method=6)
 
-    # Crisp 640x480 WebP gallery thumbnail cropped cleanly from Plate A
+    # Crisp Option-B 512x384 q=82 gallery thumbnail cropped cleanly from Plate A ([GT-08] >= 480px)
     thumb_p = out_art / "thumbs" / args.thumb_name
-    center_crop_to_aspect(im_a, 640, 480).save(thumb_p, format="WEBP", quality=88, method=6)
+    center_crop_to_aspect(im_a, 512, 384).save(thumb_p, format="WEBP", quality=82, method=6)
 
     qa_sheet = out_raw / f"qa-{args.slug}-diff.png"
     render_diff_qa_sheet(im_a, im_b_clean, targets, stats["ssimDiffMap"], qa_sheet)
@@ -336,7 +336,9 @@ def main() -> int:
     }
     out_json = Path(args.out_json)
     out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    tmp_json = out_json.with_suffix(".json.tmp")
+    tmp_json.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    tmp_json.replace(out_json)
 
     if args.lock_protected:
         prot_path = Path("assets-raw/PROTECTED_ASSETS.json")
@@ -351,7 +353,9 @@ def main() -> int:
             p = Path(rel)
             if p.exists():
                 prot["assets"][rel] = hashlib.sha256(p.read_bytes()).hexdigest()
-        prot_path.write_text(json.dumps(prot, indent=2) + "\n", encoding="utf-8")
+        tmp_prot = prot_path.with_suffix(".json.tmp")
+        tmp_prot.write_bytes((json.dumps(prot, indent=2) + "\n").encode("utf-8"))
+        tmp_prot.replace(prot_path)
 
     print(
         f"[PASS] [V2-01] Spot-the-Difference certified ({args.slug}):\n"

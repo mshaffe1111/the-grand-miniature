@@ -30,6 +30,7 @@ export interface CrossWordleState {
   hintsUsed: number;
   replayIndex: number;
   boardId?: string;
+  solvedBoardIds?: string[];
 }
 
 export interface CrossWordleEvaluation {
@@ -237,13 +238,20 @@ export function hydrateCrossWordleState(
   saved: CrossWordleState | null | undefined,
   fallbackReplayIndex = 0,
 ): CrossWordleState {
+  const preservedSolvedIds = Array.isArray(saved?.solvedBoardIds)
+    ? saved.solvedBoardIds.filter((id): id is string => typeof id === 'string')
+    : undefined;
   if (
     !saved ||
     typeof saved !== 'object' ||
     !Array.isArray(saved.grid) ||
     (saved.boardId && saved.boardId !== puzzle.id)
   ) {
-    return { ...createInitialCrossWordleState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
+    return {
+      ...createInitialCrossWordleState(puzzle, fallbackReplayIndex),
+      boardId: puzzle.id,
+      ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
+    };
   }
   const cleanGrid = parseGrid(puzzle.startGrid);
   for (let r = 0; r < puzzle.rows; r++) {
@@ -282,6 +290,8 @@ export function hydrateCrossWordleState(
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
         ? saved.replayIndex
         : fallbackReplayIndex,
+    boardId: puzzle.id,
+    ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
   };
   const ev = evaluateCrossWordle(base, puzzle);
   return { ...base, status: ev.status };

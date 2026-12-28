@@ -15,9 +15,17 @@ import {
 } from '../shared/livingWorldWit';
 import { getConnectionsReplayPool } from '../shared/vol1ReplayBank';
 import {
-  getCachedWave5cModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyConnections,
   isCampaignPuzzleId,
-  loadWave5cModule,
+  loadLazyConnections,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -55,9 +63,9 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   const baseReplayPool = useMemo(() => getConnectionsReplayPool(puzzle), [puzzle]);
   const { extras: wave5Connections, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5cModule()?.getWave5Connections() ?? null,
-    () => loadWave5cModule().then((m) => m.getWave5Connections()),
-    `conn-w5c:${puzzle.id}`,
+    () => getCachedLazyConnections(),
+    () => loadLazyConnections(),
+    `conn-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Connections.length === 0) return baseReplayPool;
@@ -66,23 +74,36 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   }, [baseReplayPool, wave5Connections]);
 
   const [state, setState] = useState<ConnectionsState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateConnectionsState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (ConnectionsState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateConnectionsState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const deepConnHydratedRef = useRef(false);
+  const deepConnHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepConnHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepConnHydratedForRef.current === puzzle.id) return;
+    deepConnHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (ConnectionsState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepConnHydratedRef.current = true;
       const targetBoard = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateConnectionsState(targetBoard, savedState);
+      const guarded = guardSavedStateForBoard(savedState, targetBoard.id);
+      const next = hydrateConnectionsState(
+        targetBoard,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
+      solvedFiredRef.current = next.status === 'won';
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
@@ -90,14 +111,18 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   const [shakingSelection, setShakingSelection] = useState(false);
   const [toastText, setToastText] = useState('');
   const [pinMode, setPinMode] = useState(false);
+  const [kbIndex, setKbIndex] = useState<number | null>(null);
+  const kbIndexRef = useRef<number | null>(kbIndex);
+  kbIndexRef.current = kbIndex;
   const [pinnedWords, setPinnedWords] = useState<string[]>([]);
 
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(state.status === 'won');
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<ConnectionsState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -113,11 +138,21 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (ConnectionsState & { boardId?: string }) | null,
+    );
     const targetBoard = replayPool[idx] ?? puzzle;
-    const next = hydrateConnectionsState(targetBoard, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetBoard.id);
+    const next = hydrateConnectionsState(
+      targetBoard,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetBoard;
@@ -126,10 +161,38 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
     setToastText('');
     setPinMode(false);
     setPinnedWords([]);
-    solvedFiredRef.current = next.status === 'won' || (idx === 0 && externalSolved);
+    solvedFiredRef.current = next.status === 'won';
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.solvedGroupIds.length > 0 ||
+      stateRef.current.selectedWords.length > 0 ||
+      stateRef.current.mistakesMade > 0 ||
+      (stateRef.current.replayIndex ?? 0) > 0;
+    if (prevSaved != null && savedState == null && (hasProgress || solvedFiredRef.current)) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      setSubmitting(false);
+      setShakingSelection(false);
+      setToastText('');
+      setPinMode(false);
+      setPinnedWords([]);
+      startedAtRef.current = Date.now();
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialConnectionsState(curBoard, curIdx);
+      stateRef.current = fresh;
+      activePuzzleRef.current = curBoard;
+      setState(fresh);
+    }
+  }, [clearTimers, puzzle, replayPool, savedState]);
 
   const showToast = useCallback(
     (msg: string, durationMs = 1700) => {
@@ -147,7 +210,10 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
       stateRef.current = next;
       activePuzzleRef.current = targetBoard;
       setState(next);
-      onStateChange(next, computeConnectionsProgressPercent(next, targetBoard));
+      onStateChange(
+        withBoardSaveStamp(next, targetBoard.id),
+        computeConnectionsProgressPercent(next, targetBoard),
+      );
     },
     [onStateChange],
   );
@@ -156,28 +222,65 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
     externalSolved,
     isSolvedNow: state.status === 'won',
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () =>
       computeConnectionsProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (ConnectionsState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
+
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextBoard = replayPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      setSubmitting(false);
+      setShakingSelection(false);
+      setToastText('');
+      setPinMode(false);
+      setPinnedWords([]);
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialConnectionsState(nextBoard, clampedIdx), nextBoard);
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, replayPool],
+  );
 
   const handlePlayNextBoard = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextBoard = replayPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    setSubmitting(false);
-    setShakingSelection(false);
-    setToastText('');
-    setPinMode(false);
-    setPinnedWords([]);
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialConnectionsState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % replayPool.length);
+  }, [handleJumpToBoard, replayPool.length]);
+
+  const connSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Connections #${idx + 1}`,
+        solved: idx === replayIndex && state.status === 'won',
+      })),
+    [replayIndex, replayPool, state.status],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: connSummaryItems,
+    isCurrentSolved: state.status === 'won',
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Pure 4x4 touch tiles — no bottom Shell keyboard needed
   useEffect(() => {
@@ -199,7 +302,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   // Crisp <= 54 char Context Strip prompt (zero mid-word slicing!)
   useEffect(() => {
     const solvedCount = state.solvedGroupIds.length;
-    const boardTag = replayIndex > 0 && replayPool.length > 1 ? ` · #${replayIndex + 1}` : '';
+    const boardTag = '';
     if (state.status === 'won') {
       onContextStripChange({
         label: `CONNECTIONS${boardTag}`,
@@ -214,7 +317,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
       });
     } else {
       onContextStripChange({
-        label: replayIndex > 0 ? `BOARD ${replayIndex + 1}/${replayPool.length}` : '4 GROUPS',
+        label: '4 GROUPS',
         text: 'Group 16 words into 4 matching categories.',
         counter: `${solvedCount} / 4`,
       });
@@ -242,6 +345,8 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
         // Group submissions are committed
       },
       reset() {
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curBoard = activePuzzleRef.current;
         clearTimers();
         solvedFiredRef.current = false;
         setSubmitting(false);
@@ -251,7 +356,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
         setPinnedWords([]);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialConnectionsState(puzzle, 0), puzzle);
+        persistState(createInitialConnectionsState(curBoard, curIdx), curBoard);
       },
       zoomReset() {
         // Fits natively without zoom
@@ -272,7 +377,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
     }
     const { state: next, outcome } = toggleConnectionsWord(stateRef.current, word);
     if (outcome === 'selected' || outcome === 'deselected') {
-      onPlayFoley('ui_click');
+      onPlayFoley('ivory_tile_clack', { volume: 0.74, pitchRate: outcome === 'selected' ? 1.02 : 0.94 });
       persistState(next);
     } else if (outcome === 'max-selected') {
       onPlayFoley('pencil_tap', { volume: 0.5, pitchRate: 0.9 });
@@ -283,7 +388,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
   const handleSubmit = () => {
     if (submitting || stateRef.current.selectedWords.length !== 4) return;
     setSubmitting(true);
-    onPlayFoley('pencil_tap', { pitchRate: 1.05 });
+    onPlayFoley('ivory_tile_clack', { volume: 0.82, pitchRate: 1.05 });
 
     // Anticipation hop wave (340ms) before locking the verdict
     schedule(() => {
@@ -316,8 +421,10 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
           onPlayFoley('success_chime');
           if (!solvedFiredRef.current) {
             solvedFiredRef.current = true;
-            onSolved({
+            notifyBoardSolved(onSolved, {
               puzzleId: puzzle.id,
+              boardId: currentBoard.id,
+              difficulty: 'medium',
               elapsedMs: Date.now() - startedAtRef.current,
               hintsUsed: next.hintsUsed,
               summaryLine:
@@ -372,6 +479,80 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
 
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
+
+  const displayBoardWordsRef = useRef<string[]>(displayBoardWords);
+  displayBoardWordsRef.current = displayBoardWords;
+  const pinnedWordsRef = useRef<string[]>(pinnedWords);
+  pinnedWordsRef.current = pinnedWords;
+  const submittingRef = useRef<boolean>(submitting);
+  submittingRef.current = submitting;
+  const handleTileTapRef = useRef(handleTileTap);
+  handleTileTapRef.current = handleTileTap;
+  const handleSubmitRef = useRef(handleSubmit);
+  handleSubmitRef.current = handleSubmit;
+
+  useEffect(() => {
+    setKbIndex(null);
+  }, [activePuzzle.id]);
+
+  // Desktop keyboard play: Arrow* across 4×4 matrix + Space (toggle) + Enter (submit) + S (shuffle) + Escape (clear)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || submittingRef.current || isFinished) return;
+      const words = displayBoardWordsRef.current;
+      if (words.length === 0) return;
+
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const cur = kbIndexRef.current;
+        if (cur === null) {
+          setKbIndex(0);
+          return;
+        }
+        let nextIdx = cur;
+        if (e.key === 'ArrowLeft') nextIdx = Math.max(0, cur - 1);
+        else if (e.key === 'ArrowRight') nextIdx = Math.min(words.length - 1, cur + 1);
+        else if (e.key === 'ArrowUp') nextIdx = cur >= 4 ? cur - 4 : cur;
+        else if (e.key === 'ArrowDown') nextIdx = cur + 4 < words.length ? cur + 4 : cur;
+        setKbIndex(nextIdx);
+        return;
+      }
+
+      if (e.key === ' ') {
+        const cur = kbIndexRef.current;
+        if (cur !== null && words[cur]) {
+          e.preventDefault();
+          handleTileTapRef.current(words[cur]);
+        }
+        return;
+      }
+
+      if (e.key === 'Enter') {
+        if (stateRef.current.selectedWords.length === 4) {
+          e.preventDefault();
+          handleSubmitRef.current();
+        }
+        return;
+      }
+
+      if (e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        onPlayFoley('ivory_tile_clack', { volume: 0.8, pitchRate: 0.96 });
+        persistState(shuffleConnectionsBoard(stateRef.current, Math.random, pinnedWordsRef.current));
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (stateRef.current.selectedWords.length > 0) {
+          e.preventDefault();
+          onPlayFoley('ui_click');
+          persistState(deselectConnectionsWords(stateRef.current));
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFinished, onPlayFoley, persistState]);
 
   const getTileFontPx = (word: string) => {
     const len = word.length;
@@ -625,11 +806,12 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                 boxShadow: 'inset 0 2px 5px rgba(28, 27, 25, 0.1)',
               }}
             >
-            {displayBoardWords.map((word) => {
+            {displayBoardWords.map((word, wordIdx) => {
               const selIdx = state.selectedWords.indexOf(word);
               const isSelected = selIdx >= 0;
               const isHinted = state.hintedWords.includes(word);
               const isPinned = pinnedWords.includes(word);
+              const isKbFocused = kbIndex === wordIdx;
 
               let anim = 'none';
               if (submitting && isSelected) {
@@ -653,12 +835,12 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                     padding: '4px 4px',
                     boxSizing: 'border-box',
                     borderRadius: '2px',
-                    borderWidth: isSelected || isHinted || isPinned ? '2px' : '1.5px',
+                    borderWidth: isSelected || isHinted || isPinned || isKbFocused ? '2px' : '1.5px',
                     borderStyle: 'solid',
                     borderColor:
                       shakingSelection && isSelected
                         ? PRINT_PALETTE.vermilion
-                        : isSelected
+                        : isSelected || isKbFocused
                           ? PRINT_PALETTE.cobalt
                           : isHinted || isPinned
                             ? '#9B7426'
@@ -809,7 +991,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
               type="button"
               disabled={submitting}
               onClick={() => {
-                onPlayFoley('page_flip');
+                onPlayFoley('ivory_tile_clack', { volume: 0.8, pitchRate: 0.96 });
                 persistState(shuffleConnectionsBoard(stateRef.current, Math.random, pinnedWords));
               }}
               style={{
@@ -1011,6 +1193,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
             {replayPool.length > 1 && (
               <button
                 type="button"
+                data-next-puzzle-btn={state.status === 'won' ? 'true' : undefined}
                 onClick={handlePlayNextBoard}
                 style={{
                   minHeight: '44px',
@@ -1036,7 +1219,9 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
                   cursor: 'pointer',
                 }}
               >
-                {replayIndex + 1 < replayPool.length ? 'Next Board →' : 'Replay Main Board →'}
+                {replayIndex + 1 < replayPool.length
+                  ? `Next Board (#${replayIndex + 2}/${replayPool.length}) →`
+                  : `Replay #1/${replayPool.length} →`}
               </button>
             )}
           </div>

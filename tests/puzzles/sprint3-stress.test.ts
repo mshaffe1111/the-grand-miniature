@@ -963,7 +963,7 @@ describe('Sprint 3 13-Engine Stress & Parity Audit', () => {
       );
     });
     const cwNextBtn = container.querySelector<HTMLButtonElement>('[data-codeword-next]');
-    expect(cwNextBtn?.textContent).toBe('Play Bonus Board (2/2) →');
+    expect(cwNextBtn?.textContent).toBe('Next Codeword (#2/2) →');
     act(() => cwNextBtn!.click());
     expect(cwCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-codeword-next]')).toBeNull();

@@ -344,6 +344,13 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
     const [panMode, setPanMode] = useState<boolean>(false);
     const [zoomScale, setZoomScale] = useState<number>(1);
     const [resetMenuOpen, setResetMenuOpen] = useState<boolean>(false);
+
+    // Round 44 P2: Auto-cancel open 2-tap reset confirm strip after 3000ms (cleaned up on unmount)
+    useEffect(() => {
+      if (!resetMenuOpen) return;
+      const id = window.setTimeout(() => setResetMenuOpen(false), 3000);
+      return () => window.clearTimeout(id);
+    }, [resetMenuOpen]);
     const [frameSavedToast, setFrameSavedToast] = useState<boolean>(false);
     const frameToastTimerRef = useRef<number | null>(null);
     const [containerSize, setContainerSize] = useState<{ w: number; h: number }>({

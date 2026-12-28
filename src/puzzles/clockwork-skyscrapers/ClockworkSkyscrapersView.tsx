@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { getDifficultyBadgeMeta, resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyClockworkSkyscrapers,
+  isCampaignPuzzleId,
+  loadLazyClockworkSkyscrapers,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -48,7 +55,18 @@ export const ClockworkSkyscrapersView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getClockworkSkyscrapersSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getClockworkSkyscrapersSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyClockworkSkyscrapers(),
+    () => loadLazyClockworkSkyscrapers(),
+    `cs-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<ClockworkSkyscrapersState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateSkyscrapersState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -67,10 +85,9 @@ export const ClockworkSkyscrapersView: React.FC<
 
   const [hintPulseKey, setHintPulseKey] = useState<string | null>(null);
   const [noticeText, setNoticeText] = useState<string>('');
-  const [stageBox, setStageBox] = useState<{ width: number; height: number }>({
-    width: 374,
-    height: 460,
-  });
+  const [stageBox, setStageBox] = useState<{ width: number; height: number }>(() =>
+    viewportMode === 'landscape' ? { width: 520, height: 268 } : { width: 374, height: 460 },
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stateRef = useRef(state);
@@ -85,9 +102,25 @@ export const ClockworkSkyscrapersView: React.FC<
     getProgressPercent: () =>
       computeSkyscrapersProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const hydrated = hydrateSkyscrapersState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    solvedFiredRef.current = evaluateClockworkSkyscrapers(hydrated, nextBoard).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<ClockworkSkyscrapersState | null | undefined>(savedState);
@@ -144,7 +177,10 @@ export const ClockworkSkyscrapersView: React.FC<
   }, []);
 
   // Re-hydrate on puzzle.id change
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -179,10 +215,11 @@ export const ClockworkSkyscrapersView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialSkyscrapersState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialSkyscrapersState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -214,8 +251,10 @@ export const ClockworkSkyscrapersView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: targetBoard.revealToast ?? CLOCKWORK_SKYSCRAPERS_WIT.winQuip,
@@ -247,7 +286,7 @@ export const ClockworkSkyscrapersView: React.FC<
       maxDigit: activePuzzle.size,
       activeLogicTool: state.tool,
     });
-  }, [activePuzzle.size, isSolvedNow, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.id, activePuzzle.size, isSolvedNow, onKeyboardSpecChange, replayIndex, state.tool]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -260,7 +299,7 @@ export const ClockworkSkyscrapersView: React.FC<
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
         label: `SKYSCRAPERS${boardTag}`,
@@ -313,8 +352,10 @@ export const ClockworkSkyscrapersView: React.FC<
         if (!nextEv.isSolved) {
           if (nextEv.duplicateCells.size > 0 || nextEv.mismatchCount > 0) {
             onPlayFoley('error_thud', { volume: 0.65 });
+          } else if (stateRef.current.tool === 'pencil') {
+            onPlayFoley('pencil_tap');
           } else {
-            onPlayFoley(stateRef.current.tool === 'pencil' ? 'pencil_tap' : 'key_tap');
+            onPlayFoley('ivory_tile_clack', { volume: 0.78, pitchRate: 0.94 + digit * 0.03 });
           }
         }
         persistState(next);
@@ -393,19 +434,49 @@ export const ClockworkSkyscrapersView: React.FC<
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleDigitEntry, onPlayFoley, persistState]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialSkyscrapersState(nextBoard, clampedIdx), nextBoard);
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialSkyscrapersState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const skySummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Skyscrapers #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: skySummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Register PuzzleEngineHandle
   useEffect(() => {
@@ -457,18 +528,20 @@ export const ClockworkSkyscrapersView: React.FC<
   // Responsive layout math across 360x660, 390x844, 844x390 Landscape, 1280x800 Desktop
   const isLandscape = viewportMode === 'landscape';
   const isTight = viewportMode === 'portrait-tight';
-  const bezelPadPx = isLandscape ? 6 : isTight ? 7 : 10;
-  const edgePx = isLandscape ? 24 : 28;
+  const sideDockLandscape = isLandscape && stageBox.width >= 380;
+  const bezelPadPx = isLandscape ? 5 : isTight ? 7 : 10;
+  const edgePx = isLandscape ? 20 : 28;
   const n = activePuzzle.size;
 
-  const availW = Math.max(220, stageBox.width - bezelPadPx * 2 - 12);
+  const sideColReserve = sideDockLandscape ? 168 : 0;
+  const availW = Math.max(160, stageBox.width - sideColReserve - bezelPadPx * 2 - 12);
   const availH = Math.max(
-    200,
-    stageBox.height - (isLandscape ? 38 : isTight ? 54 : 74) - bezelPadPx * 2,
+    132,
+    stageBox.height - (sideDockLandscape ? 8 : isLandscape ? 54 : isTight ? 54 : 74) - bezelPadPx * 2 - 6,
   );
   const cellByW = Math.floor((availW - edgePx * 2) / n);
   const cellByH = Math.floor((availH - edgePx * 2) / n);
-  const minCell = isLandscape ? 36 : n >= 5 ? 40 : 44;
+  const minCell = isLandscape ? 24 : n >= 5 ? 40 : 44;
   const cellPx = Math.max(minCell, Math.min(68, Math.min(cellByW, cellByH)));
 
   const totalPx = edgePx * 2 + cellPx * n;
@@ -560,6 +633,7 @@ export const ClockworkSkyscrapersView: React.FC<
         ? PRINT_PALETTE.pressGreen
         : '#5A3E10';
 
+  const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
   const footerText =
     noticeText ||
     (isSolvedNow
@@ -575,10 +649,10 @@ export const ClockworkSkyscrapersView: React.FC<
         width: '100%',
         height: '100%',
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: sideDockLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isLandscape ? '4px' : isTight ? '6px' : '8px',
+        gap: sideDockLandscape ? '12px' : isLandscape ? '4px' : isTight ? '6px' : '8px',
         padding: isLandscape ? '2px 6px' : '4px 6px',
         boxSizing: 'border-box',
         overflow: 'hidden',
@@ -716,7 +790,7 @@ export const ClockworkSkyscrapersView: React.FC<
                         <span
                           style={{
                             fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                            fontSize: `${Math.max(20, Math.min(28, Math.round(cellPx * 0.46)))}px`,
+                            fontSize: `${Math.max(14, Math.min(28, Math.round(cellPx * 0.46)))}px`,
                             fontWeight: 800,
                             fontVariantNumeric: 'tabular-nums',
                             color: isDup
@@ -793,25 +867,27 @@ export const ClockworkSkyscrapersView: React.FC<
       {/* Stationary Editorial Status Line + Post-Solve Next Board Switcher */}
       <div
         style={{
-          width: `${totalPx + bezelPadPx * 2 + 4}px`,
+          width: sideDockLandscape ? 'clamp(136px, 28%, 196px)' : `${totalPx + bezelPadPx * 2 + 4}px`,
           maxWidth: '100%',
+          minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          alignItems: sideDockLandscape ? 'flex-start' : 'center',
           gap: '6px',
-          flexShrink: 0,
+          flexShrink: sideDockLandscape ? 1 : 0,
         }}
       >
         <div
           aria-live="polite"
-          data-skyscrapers-notice="true"
           style={{
             minHeight: '22px',
             width: '100%',
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
+            justifyContent: sideDockLandscape ? 'flex-start' : 'center',
+            gap: '6px',
+            textAlign: sideDockLandscape ? 'left' : 'center',
             fontFamily: PRINT_TYPOGRAPHY.uiFamily,
             fontSize: '12px',
             fontWeight: 700,
@@ -819,13 +895,34 @@ export const ClockworkSkyscrapersView: React.FC<
             color: statusColor,
           }}
         >
-          {footerText}
+          <span
+            data-difficulty-tier={tierMeta.label.toLowerCase()}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '1px 5px',
+              borderTop: `1px solid ${tierMeta.borderColor}`,
+              borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+              backgroundColor: tierMeta.bgColor,
+              color: tierMeta.inkColor,
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              lineHeight: 1.1,
+              flexShrink: 0,
+            }}
+          >
+            {tierMeta.label}
+          </span>
+          <span data-skyscrapers-notice="true">{footerText}</span>
         </div>
 
         {isSolvedNow && seedPool.length > 1 && (
           <button
             type="button"
             data-skyscrapers-next="true"
+            data-next-puzzle-btn="true"
             onClick={handlePlayNextBoard}
             style={{
               minHeight: '44px',

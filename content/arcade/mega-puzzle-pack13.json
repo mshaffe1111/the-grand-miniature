@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-13",
-  "packTitle": "Sprint 5 Mega Puzzle Pack #13 — Newer Games Mega Expansion Wave 4",
-  "packSubtitle": "Sixty-eight mathematically proven boards expanding Codewords (+12 -> 32), Letter Wheels (+12 -> 39), Word Ladders (+12 -> 47), Cryptograms (+12 -> 45), Brass Cross-Wordles (+10 -> 50), and Clockwork Jumbles (+10 -> 50)!",
+  "packTitle": "Grand Collection Volume XIII",
+  "packSubtitle": "Fresh Codeword, Letter Wheel, Word Ladder, Cryptogram, Cross-Wordle, and Jumble boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -231,7 +231,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Almanac 7×7",
       "title": "Copper Almanac Cipher 7×7",
-      "flavorNote": "Fifteen sunlit cipher numbers tucked into crisp 180° symmetry!",
+      "flavorNote": "Fifteen sunlit cipher numbers waiting to be cracked one letter at a time!",
       "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "Stamped A, R, and S highlight two _AR endings—center row and lower-right corner!",
@@ -434,7 +434,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Grand Foyer 7×7",
       "title": "Grand Foyer Cipher 7×7",
-      "flavorNote": "Seventeen symmetrical brass digits—pure deduction start to end!",
+      "flavorNote": "Seventeen numbered letters—pure wordplay deduction from start to finish!",
       "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "Starters C, E, and S spell the dead-center three-letter entry completely on arrival!",
@@ -639,7 +639,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Matinee Box 7×7",
       "title": "Matinee Box Cipher 7×7",
-      "flavorNote": "Sixteen theater-district digits balanced in clean 180° symmetry.",
+      "flavorNote": "Sixteen theater-district numbers ready for your sharpest alphabet sleuthing.",
       "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two interlocking words.",
       "strategyTips": [
         "Your starters (A, C, T) spell the top-left row-one three-letter word outright!",
@@ -855,7 +855,7 @@
       "featuredPangrams": [
         "BREADTH"
       ],
-      "flavorNote": "H-centered brass ring spanning forty-four crisp S-free words!",
+      "flavorNote": "H-centered brass ring spanning forty-four crisp everyday words!",
       "validWords": [
         "AHEAD",
         "BATH",
@@ -1394,7 +1394,7 @@
       "featuredPangrams": [
         "TOWLINE"
       ],
-      "flavorNote": "N-centered harbor hive pulling forty-four crisp S-free words!",
+      "flavorNote": "N-centered harbor wheel hiding forty-four crisp everyday words!",
       "validWords": [
         "INLET",
         "INTO",
@@ -2024,7 +2024,7 @@
       "endWord": "TRAIN",
       "stepCount": 6,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Six steel-and-brass hops moving cargo onto express rails!",
+      "flavorNote": "Six crisp letter hops moving cargo onto the express line!",
       "rungs": [
         {
           "word": "CRANE",

@@ -210,7 +210,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     });
 
     const nextBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-      b.textContent?.includes('Next Mini'),
+      b.textContent?.includes('Next Crossword'),
     );
     expect(nextBtn).not.toBeUndefined();
 
@@ -223,8 +223,8 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     expect(nextPct).toBe(0);
     expect(nextState.replayIndex).toBe(1);
     expect(nextState.undoStack).toEqual([]);
-    // Zero clutter while actively playing Bonus Mini #2 -> Next Mini button disappears until solved!
-    expect(container.textContent).not.toContain('Next Mini');
+    // Zero clutter while actively playing Board #2 -> Next Crossword button disappears until solved!
+    expect(container.textContent).not.toContain('Next Crossword');
     expect(container.querySelector('[role="grid"]')?.getAttribute('aria-label')).toContain('Express Line');
   });
 
@@ -377,7 +377,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
 
     expect(container.querySelector('[data-curio-frame="mahogany-brass"]')).not.toBeNull();
     const bonusBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-      b.textContent?.includes('Play 2 Bonus Cards'),
+      b.textContent?.includes('Next Set (#2/'),
     );
     expect(bonusBtn).not.toBeUndefined();
 
@@ -449,7 +449,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
 
     expect(container.querySelector('[data-bezel="walnut-brass"]')).not.toBeNull();
     const bonusBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-      b.textContent?.includes('Play Bonus Search'),
+      b.textContent?.includes('Next Search (#2/'),
     );
     expect(bonusBtn).not.toBeUndefined();
 
@@ -514,7 +514,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     });
 
     const bonusBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-      b.textContent?.includes('Play Bonus Watch'),
+      b.textContent?.includes('Next Nonogram (#2/'),
     );
     expect(bonusBtn).not.toBeUndefined();
 
@@ -526,7 +526,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     expect(nextPct).toBe(0);
     expect(nextState.replayIndex).toBe(1);
     expect(nextState.grid).toHaveLength(8);
-    expect(container.textContent).not.toContain('Play Bonus Watch');
+    expect(container.textContent).not.toContain('Next Nonogram');
   });
 
   it('delegates v4-..v10- IDs seamlessly across Mini Crossword, Connections, Murdle, Rebus, and unified Hangman replay banks, and scales Vol 1 Wordle to 70 curated targets', () => {

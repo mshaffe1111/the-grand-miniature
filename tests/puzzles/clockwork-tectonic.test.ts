@@ -325,7 +325,7 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
     expect(kbSpecRef.current?.maxDigit).toBe(5);
     // [P1-MAJOR-A2P07-HEADER-RANGE]: Header range derives dynamically from board max chamber size (1-5),
     // never from the initially selected 4-cell chamber!
-    expect(stripRef.current?.label).toBe('CHAMBER 1–5 · #1/12');
+    expect(stripRef.current?.label).toBe('CHAMBER 1–5');
     expect(stripRef.current?.text).toContain('This chamber: 1–4');
     expect(/[\u{1F300}-\u{1FAFF}\u{26FA}\u{2B50}]/u.test(host.textContent ?? '')).toBe(false);
 

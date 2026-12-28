@@ -10,11 +10,18 @@ import {
 import { getCrosswordSolvedWit } from '../shared/livingWorldWit';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import { getMiniCrosswordReplayPool } from '../shared/vol1ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5aModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyCrosswords,
   isCampaignPuzzleId,
-  loadWave5aModule,
+  loadLazyCrosswords,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -36,7 +43,6 @@ import {
   isMiniCrosswordSolved,
   moveMiniCrosswordArrow,
   redoMiniCrossword,
-  resetMiniCrossword,
   selectClueByMeta,
   selectMiniCrosswordCell,
   stepMiniCrosswordClue,
@@ -62,22 +68,12 @@ export const MiniCrosswordView: React.FC<
   registerHandle,
 }) => {
   const baseReplayPool = useMemo(() => getMiniCrosswordReplayPool(puzzle), [puzzle]);
+  const cwKind = puzzle.kind === 'classic-crossword' ? 'classic-crossword' : 'mini-crossword';
   const { extras: wave5Crosswords, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => {
-      const m = getCachedWave5aModule();
-      if (!m) return null;
-      return puzzle.kind === 'classic-crossword'
-        ? m.getWave5ClassicCrosswords()
-        : m.getWave5MiniCrosswords();
-    },
-    () =>
-      loadWave5aModule().then((m) =>
-        puzzle.kind === 'classic-crossword'
-          ? m.getWave5ClassicCrosswords()
-          : m.getWave5MiniCrosswords(),
-      ),
-    `cw-w5a:${puzzle.id}:${puzzle.kind}`,
+    () => getCachedLazyCrosswords(cwKind),
+    () => loadLazyCrosswords(cwKind),
+    `cw-lazy:${puzzle.id}:${cwKind}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Crosswords.length === 0) return baseReplayPool;
@@ -85,23 +81,36 @@ export const MiniCrosswordView: React.FC<
     return [...baseReplayPool, ...wave5Crosswords.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, wave5Crosswords]);
   const [state, setState] = useState<MiniCrosswordState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateMiniCrosswordState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MiniCrosswordState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateMiniCrosswordState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
-  const deepCwHydratedRef = useRef(false);
+  const deepCwHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepCwHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepCwHydratedForRef.current === puzzle.id) return;
+    deepCwHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MiniCrosswordState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepCwHydratedRef.current = true;
       const target = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateMiniCrosswordState(target, savedState);
+      const guarded = guardSavedStateForBoard(savedState, target.id);
+      const next = hydrateMiniCrosswordState(
+        target,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = target;
+      solvedFiredRef.current = isMiniCrosswordSolved(next, target);
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
@@ -160,10 +169,20 @@ export const MiniCrosswordView: React.FC<
   }, [puzzle.id]);
 
   // Re-hydrate if switching puzzles
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (MiniCrosswordState & { boardId?: string }) | null,
+    );
     const targetPuzzle = replayPool[idx] ?? puzzle;
-    const next = hydrateMiniCrosswordState(targetPuzzle, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetPuzzle.id);
+    const next = hydrateMiniCrosswordState(
+      targetPuzzle,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetPuzzle;
@@ -198,9 +217,11 @@ export const MiniCrosswordView: React.FC<
       setCheckToast('');
       setCluesDrawerOpen(false);
       startedAtRef.current = Date.now();
-      const fresh = resetMiniCrossword(puzzle);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialMiniCrosswordState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = puzzle;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
       onKeyboardSpecChange({
         kind: 'qwerty',
@@ -243,11 +264,19 @@ export const MiniCrosswordView: React.FC<
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () =>
       computeMiniCrosswordProgress(stateRef.current, activePuzzleRef.current).percent,
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (MiniCrosswordState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
 
   const commitState = useCallback(
@@ -258,7 +287,7 @@ export const MiniCrosswordView: React.FC<
       activePuzzleRef.current = targetPuz;
       setState(next);
       const { percent } = computeMiniCrosswordProgress(next, targetPuz);
-      onStateChange(stripTransientUndoForSave(next), percent);
+      onStateChange(withBoardSaveStamp(next, targetPuz.id), percent);
 
       // Detect newly completed Across/Down word for joyful celebratory bounce ripple
       if (!targetPuzzleOverride) {
@@ -288,8 +317,10 @@ export const MiniCrosswordView: React.FC<
           window.setTimeout(() => setCelebratePulse(false), CELEBRATION_TIMING.rippleMs);
           onPlayFoley('success_chime');
           const witLine = getCrosswordSolvedWit(puzzle.id, puzzle.kind);
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetPuz.id,
+            difficulty: targetPuz.kind === 'classic-crossword' ? 'medium' : 'easy',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine:
@@ -316,23 +347,52 @@ export const MiniCrosswordView: React.FC<
     [onPlayFoley, onSolved, onStateChange, orderedClues, puzzle.id, puzzle.kind],
   );
 
+  const handleJumpToMini = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextPuzzle = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      setCelebrating(false);
+      setCelebratePulse(false);
+      setAlmostNotice(false);
+      setCheckToast('');
+      setCluesDrawerOpen(false);
+      setWordBounceKeys(new Set());
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      const fresh = createInitialMiniCrosswordState(nextPuzzle, clampedIdx);
+      commitState(fresh, nextPuzzle);
+      setShellSyncTick((t) => t + 1);
+    },
+    [commitState, onPlayFoley, puzzle, replayPool],
+  );
+
   const handlePlayNextMini = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextPuzzle = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setCelebrating(false);
-    setCelebratePulse(false);
-    setAlmostNotice(false);
-    setCheckToast('');
-    setCluesDrawerOpen(false);
-    setWordBounceKeys(new Set());
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    const fresh = createInitialMiniCrosswordState(nextPuzzle, nextIdx);
-    commitState(fresh, nextPuzzle);
-    setShellSyncTick((t) => t + 1);
-  }, [commitState, onPlayFoley, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToMini((curIdx + 1) % replayPool.length);
+  }, [handleJumpToMini, replayPool.length]);
+
+  const cwPoolSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Crossword #${idx + 1}`,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: cwPoolSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToMini,
+  });
 
   // Publish Shell keyboard spec
   useEffect(() => {
@@ -359,19 +419,11 @@ export const MiniCrosswordView: React.FC<
     state.undoStack.length,
   ]);
 
-  // Publish active clue to Shell contextStrip (<= 72 chars guaranteed!)
+  // Publish active clue to Shell contextStrip (<= 72 chars guaranteed; zero conflicting inner #k/M counter!)
   useEffect(() => {
     const strip = formatCrosswordContextStrip(state, activePuzzle);
-    if (replayIndex > 0 && replayPool.length > 1) {
-      const prefix = activePuzzle.kind === 'classic-crossword' ? 'Board' : 'Mini';
-      onContextStripChange({
-        ...strip,
-        counter: `${prefix} ${replayIndex + 1}/${replayPool.length}`,
-      });
-    } else {
-      onContextStripChange(strip);
-    }
-  }, [activePuzzle, onContextStripChange, replayIndex, replayPool.length, shellSyncTick, state]);
+    onContextStripChange(strip);
+  }, [activePuzzle, onContextStripChange, shellSyncTick, state]);
 
   const runCheckMistakes = useCallback(() => {
     if (solvedFiredRef.current) return;
@@ -436,7 +488,7 @@ export const MiniCrosswordView: React.FC<
   // Physical PC arrow grid navigation ONLY (letters, backspace, enter, AND Tab flow strictly via BookShell keyboardChannel — RT-108!)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (solvedFiredRef.current) return;
+      if (e.defaultPrevented || solvedFiredRef.current) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const cur = stateRef.current;
       const puz = activePuzzleRef.current;
@@ -487,6 +539,8 @@ export const MiniCrosswordView: React.FC<
         }
       },
       reset() {
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curPuz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setCelebrating(false);
         setCelebratePulse(false);
@@ -495,8 +549,8 @@ export const MiniCrosswordView: React.FC<
         setCluesDrawerOpen(false);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        const fresh = resetMiniCrossword(puzzle);
-        commitState(fresh, puzzle);
+        const fresh = createInitialMiniCrosswordState(curPuz, curIdx);
+        commitState(fresh, curPuz);
         onKeyboardSpecChange({
           kind: 'qwerty',
           primaryActionLabel: fresh.direction === 'across' ? 'Across ⇄' : 'Down ⇄',
@@ -1039,6 +1093,7 @@ export const MiniCrosswordView: React.FC<
             </span>
             <button
               type="button"
+              data-next-puzzle-btn="true"
               onClick={handlePlayNextMini}
               style={{
                 minHeight: '44px',
@@ -1066,11 +1121,11 @@ export const MiniCrosswordView: React.FC<
             >
               {activePuzzle.kind === 'classic-crossword'
                 ? replayIndex + 1 < replayPool.length
-                  ? 'Play Bonus 7×7 →'
-                  : 'Replay Main 7×7 →'
+                  ? `Next 7×7 (#${replayIndex + 2}/${replayPool.length}) →`
+                  : `Replay #1/${replayPool.length} →`
                 : replayIndex + 1 < replayPool.length
-                  ? 'Next Mini →'
-                  : 'Replay Main Mini →'}
+                  ? `Next Crossword (#${replayIndex + 2}/${replayPool.length}) →`
+                  : `Replay #1/${replayPool.length} →`}
             </button>
           </div>
         )}
@@ -1109,6 +1164,7 @@ export const MiniCrosswordView: React.FC<
           </span>
           <button
             type="button"
+            data-next-puzzle-btn="true"
             onClick={handlePlayNextMini}
             style={{
               minHeight: '44px',
@@ -1136,11 +1192,11 @@ export const MiniCrosswordView: React.FC<
           >
             {activePuzzle.kind === 'classic-crossword'
               ? replayIndex + 1 < replayPool.length
-                ? 'Play Bonus 7×7 →'
-                : 'Replay Main 7×7 →'
+                ? `Next 7×7 (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`
               : replayIndex + 1 < replayPool.length
-                ? 'Next Mini →'
-                : 'Replay Main Mini →'}
+                ? `Next Crossword (#${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay #1/${replayPool.length} →`}
           </button>
         </div>
       )}

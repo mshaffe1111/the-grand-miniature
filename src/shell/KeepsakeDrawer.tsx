@@ -12,13 +12,17 @@ import type { FoleyCueId, FoleyPlayOptions } from '../contracts/audio';
 import {
   resolveAssetUrl,
   type ColoringSwatch,
+  type PuzzleKind,
   type VolumeManifest,
   type VolumePageRef,
 } from '../contracts/puzzle';
+import type { TrophyEvaluationSnapshot } from '../puzzles/shared/trophyEngine';
+import { TrophyCabinetPanel } from '../ui/TrophyCabinetPanel';
 import type { CrossVolumePageEntry } from './curatedPlaylists';
 import { getGenreTheme } from './genreTheme';
 import {
   ISSUE_SHELF_COPY,
+  getAnthologyUpcomingEditions,
   getArcadeVolumeMeta,
   getIssueRomanNumeral,
   getIssueShelfEntry,
@@ -33,7 +37,11 @@ import {
   getLegibleParchmentInk,
   type EvaluatedKeepsakeAward,
 } from './keepsakeAwards';
-import type { LibraryVolumeRef } from './libraryCatalog';
+import {
+  resolveVolumeThumbSrcSet,
+  resolveVolumeThumbUrl,
+  type LibraryVolumeRef,
+} from './libraryCatalog';
 import {
   countSolvedPagesForVolume,
   isPageStamped,
@@ -83,10 +91,24 @@ export interface KeepsakeDrawerProps {
   blenderToolUsed?: boolean;
   /** Count of puzzles solved in the current sitting (for Midnight Chime Streak award) */
   sessionSolvedCount?: number;
+  /** Permanently latched Collector Stamp IDs persisted across reloads */
+  earnedStampIds?: readonly string[];
   /** Optional celebratory chime callback triggered once when opening an unsealed 5/5 Vault */
   onVaultUnsealedOpen?: () => void;
   /** Optional callback fired when player taps C -> H -> I -> M -> E to crack the Watchmaker's Riddle */
   onVaultCracked?: () => void;
+  /** Live 120-Medallion Trophy Cabinet snapshot (enables 3-tab drawer with Trophies as Tab 1 default!) */
+  trophySnapshot?: TrophyEvaluationSnapshot | null;
+  /** Initial active tab inside the 3-tab drawer (defaults to 'trophies' whenever trophySnapshot is provided) */
+  initialDrawerTab?: 'trophies' | 'stamps' | 'vaults';
+  /** Optional deep-link family ID focused when opening directly from a live Trophy Unlock Toast */
+  initialFocusedTrophyFamilyId?: string | null;
+  /** Canonical unified Books-of-Puzzles totals for crisp 1-line Stamps tab header */
+  anthologyBookCount?: number;
+  anthologySolvedCount?: number;
+  anthologyTotalCount?: number;
+  /** Optional jump handler from an inspected genre trophy plaque directly into that Book */
+  onJumpToGenreBook?: (kind: PuzzleKind | 'maze' | 'zip') => void;
   /** Optional tactile foley trigger for brass dial taps */
   onPlayFoley?: (cue: FoleyCueId, options?: FoleyPlayOptions) => void;
   onSelectPage: (page: VolumePageRef, targetVolumeId?: string) => void;
@@ -186,7 +208,7 @@ const GoldenEscapementStamp: React.FC<{
         : issueNumber === 4
           ? 'TICKET'
           : issueNumber === 5
-            ? 'MOON-ORCHID'
+            ? 'GLASSHOUSE'
             : issueNumber === 6
               ? 'FRESNEL'
               : issueNumber === 7
@@ -625,6 +647,51 @@ const CollectorStampMedallion: React.FC<{
             <circle cx="28" cy="18.5" r="2" />
             <circle cx="34.5" cy="25.5" r="4.2" />
             <line x1="37.6" y1="28.6" x2="40.5" y2="32" strokeWidth="1.7" />
+          </g>
+        );
+      case 'award-37-cloud-top-botanist':
+        // Ribbed glasshouse observatory dome over cloud-deck arc + zenith star
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 34 A12 12 0 0 1 40 34 Z" />
+            <path d="M22 34 A6 12 0 0 1 28 22 A6 12 0 0 1 34 34" />
+            <line x1="28" y1="22" x2="28" y2="34" />
+            <path d="M15 38 Q21 35 28 38 Q35 41 41 38" />
+            <circle cx="28" cy="17.5" r="1.7" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-38-observatory-vault':
+        // Ornate brass skylight turn-key with star-notched bit (zero password letters!)
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="23" cy="26" r="5.5" />
+            <circle cx="23" cy="26" r="2.1" />
+            <line x1="28.5" y1="26" x2="40" y2="26" />
+            <line x1="35" y1="26" x2="35" y2="31" />
+            <line x1="39" y1="26" x2="39" y2="30" />
+          </g>
+        );
+      case 'award-39-celestial-plate-artist':
+        // Concentric brass astrolabe ring with diagonal alidade rule & star dots
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="28" cy="28" r="10.5" />
+            <circle cx="28" cy="28" r="6" strokeDasharray="2.5 2" />
+            <line x1="19" y1="35" x2="37" y2="21" />
+            <circle cx="28" cy="28" r="1.8" fill={motifStroke} stroke="none" />
+            <circle cx="24" cy="23.5" r="1.2" fill={motifStroke} stroke="none" />
+            <circle cx="32.5" cy="32" r="1.2" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-40-skyline-hawkeye':
+        // Angled brass refractor telescope mounted on a tripod with objective glint
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M18 29 L36 20 L38 24 L20 33 Z" />
+            <line x1="28" y1="29" x2="23" y2="39" />
+            <line x1="28" y1="29" x2="33" y2="39" />
+            <line x1="28" y1="29" x2="28" y2="38.5" />
+            <circle cx="39.5" cy="18.5" r="1.5" fill={motifStroke} stroke="none" />
           </g>
         );
       case 'award-12-connections-master':
@@ -1333,7 +1400,7 @@ function inspectStudioProgress(
 const ARCADE2_KEEPSAKE_META = {
   editionStamp: 'ARCADE EDITION · VOL. II',
   title: 'THE BRASS ARCADE II',
-  tagline: 'Nine classic logic & word presses—268 solver-proven boards.',
+  tagline: 'Nine classic logic & word presses—420 solver-proven boards.',
   teaserNote:
     'Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.',
   grandCompletePostscript:
@@ -1357,12 +1424,36 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   vaultCracked = false,
   blenderToolUsed = false,
   sessionSolvedCount = 0,
+  earnedStampIds,
   onVaultUnsealedOpen,
   onVaultCracked,
+  trophySnapshot = null,
+  initialDrawerTab,
+  initialFocusedTrophyFamilyId = null,
+  anthologyBookCount,
+  anthologySolvedCount,
+  anthologyTotalCount,
+  onJumpToGenreBook,
   onPlayFoley,
   onSelectPage,
   onClose,
 }) => {
+  const hasTrophyCabinet = Boolean(trophySnapshot);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [drawerTab, setDrawerTab] = useState<'trophies' | 'stamps' | 'vaults'>(
+    () => initialDrawerTab ?? (trophySnapshot ? 'trophies' : 'vaults'),
+  );
+  useEffect(() => {
+    if (initialDrawerTab) {
+      setDrawerTab(initialDrawerTab);
+    }
+  }, [initialDrawerTab]);
+  // Pass 51C [P1-UX]: Always reset drawer scroll position to top when switching Trophies / Stamps / Vaults
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+  }, [drawerTab]);
   const [thumbFailed, setThumbFailed] = useState(false);
   const [failedShelfSlugs, setFailedShelfSlugs] = useState<Record<string, boolean>>({});
   const [savedPrintId, setSavedPrintId] = useState<string | null>(null);
@@ -1433,6 +1524,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   const chimeFiredRef = useRef(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const [inspectedAwardId, setInspectedAwardId] = useState<string | null>(null);
+  const [almanacExpanded, setAlmanacExpanded] = useState(false);
   const awardDetailRef = useRef<HTMLDivElement | null>(null);
   const [fetchedStudioMedia, setFetchedStudioMedia] = useState<{
     puzzleId: string;
@@ -1506,12 +1598,27 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
       ? ARCADE2_KEEPSAKE_META.grandCompletePostscript
       : arcadeMeta?.grandCompletePostscript
     : currentIssueShelf?.grandCompletePostscript;
-  const shelfIssues = useMemo(
+  const shelfIssues = useMemo(() => {
+    const pubList = publishedVolumes ?? [];
+    if (pubList.length > 0) {
+      const matched = pubList
+        .filter(
+          (v) => v.volumeId !== currentVolId && !isArcadeVolume(v.volumeId, v.editionLabel),
+        )
+        .map((v) => getIssueShelfEntry(v.issueNumber))
+        .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+      return matched.sort((a, b) => a.issueNumber - b.issueNumber);
+    }
+    return ISSUE_SHELF_COPY.issues
+      .filter((i) => (isArcade ? true : i.issueNumber !== manifest.issueNumber))
+      .sort((a, b) => a.issueNumber - b.issueNumber);
+  }, [publishedVolumes, currentVolId, isArcade, manifest.issueNumber]);
+  const upcomingAnthologyIssues = useMemo(
     () =>
-      ISSUE_SHELF_COPY.issues
-        .filter((i) => (isArcade ? true : i.issueNumber !== manifest.issueNumber))
-        .sort((a, b) => a.issueNumber - b.issueNumber),
-    [isArcade, manifest.issueNumber],
+      (publishedVolumes?.length ?? 0) > 0
+        ? getAnthologyUpcomingEditions(publishedVolumes)
+        : [],
+    [publishedVolumes],
   );
   const hasOtherPublishedVolumes = useMemo(
     () => (publishedVolumes ?? []).some((v) => v.volumeId !== currentVolId),
@@ -1598,6 +1705,21 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     setInspectedAwardId(null);
   }, [currentVolId, manifest.issueNumber]);
 
+  const persistedEarnedStampIds = useMemo(() => {
+    const merged = new Set<string>(earnedStampIds ?? []);
+    const vol1SavedStamps = loadBookSave('vol1').earnedStampIds;
+    if (Array.isArray(vol1SavedStamps)) {
+      for (const id of vol1SavedStamps) merged.add(id);
+    }
+    if (currentVolId !== 'vol1') {
+      const curSavedStamps = loadBookSave(currentVolId).earnedStampIds;
+      if (Array.isArray(curSavedStamps)) {
+        for (const id of curSavedStamps) merged.add(id);
+      }
+    }
+    return Array.from(merged);
+  }, [earnedStampIds, currentVolId]);
+
   // Pass 19 [P1]: Always evaluate Issue No. 01 collector stamps against Vol. 1's own save & manifest
   // (never the active sibling volume's save!), so opening Keepsake from Vol. 02 or Arcade still shows true 12/12!
   const issue1Awards = useMemo(() => {
@@ -1609,6 +1731,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
         vaultCracked: isVaultCracked,
         blenderToolUsed,
         sessionSolvedCount,
+        earnedStampIds: persistedEarnedStampIds,
       });
     }
     const vol1Save = loadBookSave('vol1');
@@ -1637,6 +1760,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
       vaultCracked: Boolean(vol1Save.vaultCracked),
       blenderToolUsed,
       sessionSolvedCount,
+      earnedStampIds: persistedEarnedStampIds,
     });
   }, [
     currentVolId,
@@ -1648,6 +1772,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     isVaultCracked,
     blenderToolUsed,
     sessionSolvedCount,
+    persistedEarnedStampIds,
   ]);
   const omnibusAwards = useMemo(
     () =>
@@ -1659,6 +1784,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
         publishedVolumes,
         loadedVolumeManifests,
         allVolumeEntries,
+        earnedStampIds: persistedEarnedStampIds,
       }),
     [
       currentVolId,
@@ -1668,6 +1794,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
       publishedVolumes,
       loadedVolumeManifests,
       allVolumeEntries,
+      persistedEarnedStampIds,
     ],
   );
 
@@ -1849,9 +1976,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
       >
         <header className="fb-keepsake-header" data-testid="keepsake-header">
           <div>
-            <h2 className="fb-keepsake-title">Back-Cover Keepsake</h2>
+            <h2 className="fb-keepsake-title">
+              {hasTrophyCabinet ? 'Trophy Cabinet & Vaults' : 'Back-Cover Keepsake'}
+            </h2>
             <p className="fb-keepsake-sub fb-tabular">
-              {isArcade ? 'Bonus Volume' : `Issue No. ${issueNumPadded}`} · {manifest.editionLabel}
+              {hasTrophyCabinet && trophySnapshot
+                ? `${trophySnapshot.counts.earned} / ${trophySnapshot.counts.total} Medallions · 40 Stamps · 5 Vaults`
+                : `${isArcade ? 'Arcade Edition' : `Issue No. ${issueNumPadded}`} · ${manifest.editionLabel}`}
             </p>
           </div>
           <button
@@ -1865,8 +1996,95 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           </button>
         </header>
 
-        <div className="fb-keepsake-scroll" data-testid="keepsake-scroll">
-          {/* Grand Master Solver Certificate & Gold-Vermilion Wax Seal (Unlocked at 100%) */}
+        {hasTrophyCabinet && trophySnapshot && (
+          <nav
+            className="fb-drawer-top-tabs"
+            role="tablist"
+            aria-label="Trophy Cabinet Sections"
+            data-testid="keepsake-drawer-tabs"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-testid="drawer-tab-trophies"
+              aria-selected={drawerTab === 'trophies'}
+              data-active={drawerTab === 'trophies' ? 'true' : 'false'}
+              className="fb-btn fb-drawer-top-tab fb-tabular"
+              onClick={() => {
+                onPlayFoley?.('ui_click');
+                setDrawerTab('trophies');
+              }}
+            >
+              Trophies ({trophySnapshot.counts.earned}/{trophySnapshot.counts.total})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-testid="drawer-tab-stamps"
+              aria-selected={drawerTab === 'stamps'}
+              data-active={drawerTab === 'stamps' ? 'true' : 'false'}
+              className="fb-btn fb-drawer-top-tab fb-tabular"
+              onClick={() => {
+                onPlayFoley?.('ui_click');
+                setDrawerTab('stamps');
+              }}
+            >
+              Stamps ({earnedIssue1Count + earnedOmnibusCount}/{issue1Awards.length + omnibusAwards.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-testid="drawer-tab-vaults"
+              aria-selected={drawerTab === 'vaults'}
+              data-active={drawerTab === 'vaults' ? 'true' : 'false'}
+              className="fb-btn fb-drawer-top-tab fb-tabular"
+              onClick={() => {
+                onPlayFoley?.('ui_click');
+                setDrawerTab('vaults');
+              }}
+            >
+              Vaults (5)
+            </button>
+          </nav>
+        )}
+
+        <div ref={scrollContainerRef} className="fb-keepsake-scroll" data-testid="keepsake-scroll">
+          {hasTrophyCabinet && trophySnapshot && drawerTab === 'trophies' && (
+            <TrophyCabinetPanel
+              snapshot={trophySnapshot}
+              initialFocusedFamilyId={initialFocusedTrophyFamilyId}
+              onPlayFoley={(cue) => onPlayFoley?.(cue)}
+              onJumpToGenre={
+                onJumpToGenreBook
+                  ? (kind) => {
+                      onJumpToGenreBook(kind);
+                    }
+                  : undefined
+              }
+            />
+          )}
+
+          {hasTrophyCabinet && drawerTab === 'stamps' && (
+            <div
+              className="fb-stamps-unified-header fb-tabular"
+              data-testid="stamps-unified-header"
+            >
+              <span>{anthologyBookCount ?? 36} Puzzle Books</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {(anthologySolvedCount ?? trophySnapshot?.stats.totalSolvedPuzzles ?? solvedCount).toLocaleString()} /{' '}
+                {(anthologyTotalCount ?? totalPages).toLocaleString()} Done
+              </span>
+              <span aria-hidden="true">·</span>
+              <strong>
+                {earnedIssue1Count + earnedOmnibusCount} / {issue1Awards.length + omnibusAwards.length} Stamps Earned
+              </strong>
+            </div>
+          )}
+
+          {!hasTrophyCabinet && (
+          <>
+          {/* Grand Master Solver Certificate & Gold-Vermilion Wax Seal (Legacy single-volume view only!) */}
           {isIssueComplete ? (
             <div
               className="fb-certificate-card"
@@ -1880,7 +2098,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
               <div className="fb-certificate-inner">
                 <div className="fb-certificate-copy">
                   <p className="fb-certificate-kicker fb-tabular">
-                    {isArcade ? 'Bonus Volume' : `Issue No. ${issueNumPadded}`} · Complete Edition
+                    {isArcade ? 'Arcade Edition' : `Issue No. ${issueNumPadded}`} · Complete Edition
                   </p>
                   <h3 className="fb-certificate-heading">Master Solver Certificate</h3>
                   <p className="fb-certificate-body">
@@ -2013,46 +2231,145 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
               </div>
 
               <div className="fb-almanac-rows">
-                {almanacLedger.volumes.map((row) => (
-                  <button
-                    key={row.volumeId}
-                    type="button"
-                    className="fb-btn fb-almanac-row"
-                    data-almanac-volume={row.volumeId}
-                    data-active={row.isActive ? 'true' : 'false'}
-                    style={
-                      {
-                        '--almanac-accent': row.accentHex,
-                        '--almanac-ink': getLegibleParchmentInk(row.accentHex),
-                      } as React.CSSProperties
-                    }
-                    aria-label={`${row.shortBadge} ${row.shortSubtitle}: ${row.solvedCount} of ${row.totalPages} solved. ${row.isActive ? 'Open Gallery' : 'Switch to volume gallery'}`}
-                    onClick={() => handleOpenAlmanacRow(row)}
-                  >
-                    <span className="fb-almanac-row-top">
-                      <span className="fb-almanac-row-label">
-                        <span className="fb-almanac-row-badge fb-tabular">{row.shortBadge}</span>
-                        <span className="fb-almanac-row-dot" aria-hidden="true">·</span>
-                        <span className="fb-almanac-row-sub">{row.shortSubtitle}</span>
-                      </span>
-                      <span className="fb-almanac-row-meta fb-tabular">
-                        <span className="fb-almanac-row-tally">
-                          {row.solvedCount}/{row.totalPages}
-                        </span>
-                        <span className="fb-almanac-row-cta">
-                          {row.isActive ? 'Gallery ▸' : 'Open ▸'}
-                        </span>
-                      </span>
-                    </span>
-                    <span className="fb-almanac-row-track" aria-hidden="true">
-                      <span
-                        className="fb-almanac-row-fill"
-                        style={{ width: `${row.completionPct}%` }}
-                      />
-                    </span>
-                  </button>
-                ))}
+                {(() => {
+                  const allRows = almanacLedger.volumes;
+                  const canCollapse = allRows.length >= 7;
+                  const visibleRows = (() => {
+                    if (!canCollapse || almanacExpanded) return allRows;
+                    const topFive = allRows.slice(0, 5);
+                    if (topFive.some((r) => r.isActive)) return topFive;
+                    const activeRow = allRows.find((r) => r.isActive);
+                    return activeRow ? [...allRows.slice(0, 4), activeRow] : topFive;
+                  })();
+                  return (
+                    <>
+                      {visibleRows.map((row) =>
+                        hasTrophyCabinet ? (
+                          <div
+                            key={row.volumeId}
+                            className="fb-almanac-row fb-almanac-row--readonly"
+                            data-almanac-volume={row.volumeId}
+                            data-active={row.isActive ? 'true' : 'false'}
+                            style={
+                              {
+                                '--almanac-accent': row.accentHex,
+                                '--almanac-ink': getLegibleParchmentInk(row.accentHex),
+                              } as React.CSSProperties
+                            }
+                            aria-label={`${row.shortBadge} ${row.shortSubtitle}: ${row.solvedCount} of ${row.totalPages} solved`}
+                          >
+                            <span className="fb-almanac-row-top">
+                              <span className="fb-almanac-row-label">
+                                <span className="fb-almanac-row-badge fb-tabular">{row.shortBadge}</span>
+                                <span className="fb-almanac-row-dot" aria-hidden="true">·</span>
+                                <span className="fb-almanac-row-sub">{row.shortSubtitle}</span>
+                              </span>
+                              <span className="fb-almanac-row-meta fb-tabular">
+                                <span className="fb-almanac-row-tally">
+                                  {row.solvedCount}/{row.totalPages}
+                                </span>
+                              </span>
+                            </span>
+                            <span className="fb-almanac-row-track" aria-hidden="true">
+                              <span
+                                className="fb-almanac-row-fill"
+                                style={{ width: `${row.completionPct}%` }}
+                              />
+                            </span>
+                          </div>
+                        ) : (
+                          <button
+                            key={row.volumeId}
+                            type="button"
+                            className="fb-btn fb-almanac-row"
+                            data-almanac-volume={row.volumeId}
+                            data-active={row.isActive ? 'true' : 'false'}
+                            style={
+                              {
+                                '--almanac-accent': row.accentHex,
+                                '--almanac-ink': getLegibleParchmentInk(row.accentHex),
+                              } as React.CSSProperties
+                            }
+                            aria-label={`${row.shortBadge} ${row.shortSubtitle}: ${row.solvedCount} of ${row.totalPages} solved. ${row.isActive ? 'Open Gallery' : 'Switch to volume gallery'}`}
+                            onClick={() => handleOpenAlmanacRow(row)}
+                          >
+                            <span className="fb-almanac-row-top">
+                              <span className="fb-almanac-row-label">
+                                <span className="fb-almanac-row-badge fb-tabular">{row.shortBadge}</span>
+                                <span className="fb-almanac-row-dot" aria-hidden="true">·</span>
+                                <span className="fb-almanac-row-sub">{row.shortSubtitle}</span>
+                              </span>
+                              <span className="fb-almanac-row-meta fb-tabular">
+                                <span className="fb-almanac-row-tally">
+                                  {row.solvedCount}/{row.totalPages}
+                                </span>
+                                <span className="fb-almanac-row-cta">
+                                  {row.isActive ? 'Gallery ▸' : 'Open ▸'}
+                                </span>
+                              </span>
+                            </span>
+                            <span className="fb-almanac-row-track" aria-hidden="true">
+                              <span
+                                className="fb-almanac-row-fill"
+                                style={{ width: `${row.completionPct}%` }}
+                              />
+                            </span>
+                          </button>
+                        ),
+                      )}
+                      {canCollapse && (
+                        <button
+                          type="button"
+                          data-testid="almanac-ledger-show-all-btn"
+                          className="fb-btn fb-almanac-toggle-btn fb-tabular"
+                          aria-expanded={almanacExpanded}
+                          onClick={() => {
+                            onPlayFoley?.('ui_click');
+                            setAlmanacExpanded((prev) => !prev);
+                          }}
+                        >
+                          {almanacExpanded
+                            ? 'Show Fewer ▴'
+                            : `Show All (${allRows.length}) ▾`}
+                        </button>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
+            </div>
+          )}
+
+          </>
+          )}
+
+          {(!hasTrophyCabinet || drawerTab === 'vaults') && (
+          <>
+          {/* 5-Volume Vault Switcher inside Vaults tab so players can reach all 5 illustrated Vaults in 1 tap */}
+          {hasTrophyCabinet && onSelectVolume && publishedVolumes && publishedVolumes.length > 1 && (
+            <div className="fb-vault-vol-switcher" role="group" aria-label="Choose Volume Vault">
+              {publishedVolumes
+                .filter((v) => !isArcadeVolume(v.volumeId, v.editionLabel))
+                .slice(0, 5)
+                .map((v) => {
+                  const active = v.volumeId === currentVolId;
+                  return (
+                    <button
+                      key={v.volumeId}
+                      type="button"
+                      data-testid={`vault-switch-${v.volumeId}`}
+                      data-active={active ? 'true' : 'false'}
+                      aria-pressed={active}
+                      className="fb-btn fb-vault-vol-chip fb-tabular"
+                      onClick={() => {
+                        onPlayFoley?.('ui_click');
+                        onSelectVolume(v.volumeId);
+                      }}
+                    >
+                      {v.shortBadge ?? `Vol. 0${v.issueNumber}`}
+                    </button>
+                  );
+                })}
             </div>
           )}
 
@@ -2363,7 +2680,12 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           </div>
           )}
 
-          {/* Watchmaker's & Grand Omnibus Collector Brass Stamps (32 bespoke seals across 2 frameless folio tabs — zero bubbles/boxes!) */}
+          </>
+          )}
+
+          {(!hasTrophyCabinet || drawerTab === 'stamps') && (
+          <>
+          {/* Watchmaker's & Grand Omnibus Collector Brass Stamps (40 bespoke seals across 2 frameless folio tabs — zero bubbles/boxes!) */}
           <div
             className="fb-keepsake-section"
             role="region"
@@ -2420,7 +2742,17 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
 
             <p className="fb-awards-subtitle">
               {awardsTab === 'omnibus'
-                ? 'Twenty-four brass folio seals across 68 pages, 6 volumes, and all 35 puzzle genres—including Conservatory, Midnight Express, and Brass Arcade. Tap any seal to inspect unlock criteria.'
+                ? (() => {
+                    const liveVolCount = publishedVolumes?.length ?? 6;
+                    const livePages =
+                      almanacLedger && almanacLedger.grandTotal > 0
+                        ? almanacLedger.grandTotal
+                        : liveVolCount >= 7
+                          ? 80
+                          : 68;
+                    const hasVol5 = publishedVolumes?.some((v) => v.volumeId === 'vol5');
+                    return `${omnibusAwards.length} brass folio seals across ${livePages} pages, ${liveVolCount} volumes, and all 35 puzzle genres—including Conservatory, Midnight Express${hasVol5 ? ', Cloud-Top Observatory' : ''}, and Brass Arcade. Tap any seal to inspect unlock criteria.`;
+                  })()
                 : `${activeAwardsCatalog.gallerySubtitle} Tap any seal to inspect unlock criteria.`}
             </p>
 
@@ -2865,7 +3197,12 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
             )}
           </div>
 
-          {/* The Royal Collector's Shelf — Data-Driven Anthology Issues 02 & 03 + Custom Folio Press (ZERO hardcoded shelf copy, ZERO dead buttons!) */}
+          </>
+          )}
+
+          {!hasTrophyCabinet && (
+          <>
+          {/* The Royal Collector's Shelf — Legacy single-volume view only (retired in unified 36-Book + 3-Tab Trophy Drawer!) */}
           <div
             className="fb-keepsake-section"
             role="region"
@@ -2893,7 +3230,11 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                     v.volumeId !== currentVolId,
                 );
                 const coverPath =
-                  getVerifiedShelfCoverUrl(issue.coverAssetSlug) ?? pubVol?.coverArtUrl ?? null;
+                  (pubVol ? resolveVolumeThumbUrl(pubVol) : null) ??
+                  getVerifiedShelfCoverUrl(issue.coverAssetSlug) ??
+                  pubVol?.coverArtUrl ??
+                  null;
+                const coverSrcSet = pubVol ? resolveVolumeThumbSrcSet(pubVol) : undefined;
                 const showCover = Boolean(coverPath && !failedShelfSlugs[issue.coverAssetSlug]);
                 const pubManifest = pubVol ? loadedVolumeManifests?.[pubVol.volumeId] : undefined;
                 const pubTotal = pubManifest?.pages.length ?? pubVol?.pageCount ?? issue.pageCount ?? 0;
@@ -2919,7 +3260,10 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                       {showCover && coverPath && resolveAssetUrl(coverPath).trim().length > 0 ? (
                         <img
                           src={resolveAssetUrl(coverPath)}
+                          srcSet={coverSrcSet}
                           alt=""
+                          loading="lazy"
+                          decoding="async"
                           className="fb-vol2-cover-img"
                           onError={() =>
                             setFailedShelfSlugs((prev) => ({
@@ -2963,19 +3307,21 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 );
               })}
 
-              {/* Any extra published Sprint 3 volumes (e.g. The Brass Arcade) not matched by numbered shelf issues */}
+              {/* Any extra published volumes (e.g. The Brass Arcade / Arcade II) not matched by numbered shelf issues */}
               {(publishedVolumes ?? [])
                 .filter(
                   (v) =>
                     v.volumeId !== currentVolId &&
                     (isArcadeVolume(v.volumeId, v.editionLabel) ||
-                      !ISSUE_SHELF_COPY.issues.some((i) => i.issueNumber === v.issueNumber)),
+                      !getIssueShelfEntry(v.issueNumber)),
                 )
                 .map((extraVol) => {
                   const slugKey = `extra-${extraVol.volumeId}`;
                   const isExtraArcade = isArcadeVolume(extraVol.volumeId, extraVol.editionLabel);
                   const isExtraArcade2 = extraVol.volumeId === 'arcade2';
-                  const showCover = Boolean(extraVol.coverArtUrl && !failedShelfSlugs[slugKey]);
+                  const extraThumbUrl = resolveVolumeThumbUrl(extraVol);
+                  const extraThumbSrcSet = resolveVolumeThumbSrcSet(extraVol);
+                  const showCover = Boolean(extraThumbUrl && !failedShelfSlugs[slugKey]);
                   const accent =
                     extraVol.accentHex ?? (isExtraArcade ? arcadeMeta?.accentHex : undefined) ?? '#653C78';
                   const extraManifest = loadedVolumeManifests?.[extraVol.volumeId];
@@ -3009,11 +3355,14 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                         aria-hidden="true"
                       >
                         {showCover &&
-                        extraVol.coverArtUrl &&
-                        resolveAssetUrl(extraVol.coverArtUrl).trim().length > 0 ? (
+                        extraThumbUrl &&
+                        resolveAssetUrl(extraThumbUrl).trim().length > 0 ? (
                           <img
-                            src={resolveAssetUrl(extraVol.coverArtUrl)}
+                            src={resolveAssetUrl(extraThumbUrl)}
+                            srcSet={extraThumbSrcSet}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             className="fb-vol2-cover-img"
                             onError={() =>
                               setFailedShelfSlugs((prev) => ({ ...prev, [slugKey]: true }))
@@ -3073,6 +3422,55 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   );
                 })}
 
+              {hasOtherPublishedVolumes && upcomingAnthologyIssues.length > 0 && (
+                <div
+                  className="fb-upcoming-editions-block"
+                  data-testid="keepsake-upcoming-editions"
+                  aria-label="Forthcoming Anthology Editions"
+                >
+                  <div className="fb-upcoming-editions-header">
+                    <h4 className="fb-upcoming-editions-heading">Forthcoming Editions</h4>
+                    <span className="fb-vol2-kicker fb-tabular">
+                      Issues {getIssueRomanNumeral(upcomingAnthologyIssues[0]!.issueNumber)}–
+                      {getIssueRomanNumeral(
+                        upcomingAnthologyIssues[upcomingAnthologyIssues.length - 1]!.issueNumber,
+                      )}
+                    </span>
+                  </div>
+                  <div className="fb-upcoming-editions-list">
+                    {upcomingAnthologyIssues.map((upcoming) => (
+                      <div
+                        key={upcoming.id}
+                        className="fb-upcoming-edition-card"
+                        data-upcoming-issue={upcoming.issueNumber}
+                        style={{ '--shelf-accent': upcoming.accentHex } as React.CSSProperties}
+                      >
+                        <div
+                          className="fb-upcoming-edition-spine"
+                          style={{
+                            backgroundColor: upcoming.accentHex,
+                            color: upcoming.textOnAccentHex,
+                          }}
+                          aria-hidden="true"
+                        >
+                          {getIssueRomanNumeral(upcoming.issueNumber)}
+                        </div>
+                        <div className="fb-upcoming-edition-copy">
+                          <span
+                            className="fb-upcoming-edition-stamp fb-tabular"
+                            style={{ color: getLegibleParchmentInk(upcoming.accentHex) }}
+                          >
+                            {upcoming.editionStamp}
+                          </span>
+                          <h5 className="fb-upcoming-edition-title">{upcoming.title}</h5>
+                          <p className="fb-upcoming-edition-tagline">{upcoming.tagline}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div
                 className="fb-shelf-custom-note"
                 style={
@@ -3088,7 +3486,11 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   {ISSUE_SHELF_COPY.customFolioShelfCard.title}
                 </span>
                 <span className="fb-vol2-desc">
-                  {ISSUE_SHELF_COPY.customFolioShelfCard.tagline}{' '}
+                  {(publishedVolumes?.length ?? 0) >= 7 &&
+                  almanacLedger &&
+                  almanacLedger.grandTotal > 68
+                    ? `Mix and match ${almanacLedger.grandTotal} pages across ${publishedVolumes!.length} volumes and all 35 classic puzzle genres.`
+                    : ISSUE_SHELF_COPY.customFolioShelfCard.tagline}{' '}
                   {ISSUE_SHELF_COPY.customFolioShelfCard.teaserNote}
                 </span>
                 {onOpenCustomFolio && (
@@ -3107,6 +3509,8 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
               </div>
             </div>
           </div>
+          </>
+          )}
         </div>
       </section>
     </div>

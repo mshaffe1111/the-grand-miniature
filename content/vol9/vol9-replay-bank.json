@@ -9,8 +9,8 @@
       "id": "v9-mini02-tiger-rigid",
       "type": "mini-crossword",
       "shortTitle": "Alpine Tiger 5×5",
-      "title": "Chalet Bonus 5×5: Alpine Tiger",
-      "authorNote": "180° symmetrical winter-lodge sprint crossing TIGER and RIGID—ten crisp everyday words.",
+      "title": "Alpine Tiger",
+      "authorNote": "Lighthearted five-by-five wordplay with a bright midweek sparkle.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -23,18 +23,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "RUM", "row": 0, "col": 2, "length": 3, "clue": "Warm spiced tot stirred into buttered winter toddies" },
-          { "number": 4, "answer": "VISA", "row": 1, "col": 1, "length": 4, "clue": "Passport stamp clearing grand alpine border crossings" },
-          { "number": 5, "answer": "TIGER", "row": 2, "col": 0, "length": 5, "clue": "Striped big cat—or fierce competitor on puzzle night" },
-          { "number": 6, "answer": "AVID", "row": 3, "col": 0, "length": 4, "clue": "Enthusiastic and devoted—like our loyal solvers" },
-          { "number": 7, "answer": "RAD", "row": 4, "col": 0, "length": 3, "clue": "Retro ski-slope slang meaning seriously cool" }
+          {
+            "number": 1,
+            "answer": "RUM",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Warm spiced tot stirred into buttered winter toddies"
+          },
+          {
+            "number": 4,
+            "answer": "VISA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Passport stamp clearing grand alpine border crossings"
+          },
+          {
+            "number": 5,
+            "answer": "TIGER",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Striped big cat—or fierce competitor on puzzle night"
+          },
+          {
+            "number": 6,
+            "answer": "AVID",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Enthusiastic and devoted—like our loyal solvers"
+          },
+          {
+            "number": 7,
+            "answer": "RAD",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Retro ski-slope slang meaning seriously cool"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "RIGID", "row": 0, "col": 2, "length": 5, "clue": "Stiff and unbending—unlike flexible lateral clues" },
-          { "number": 2, "answer": "USED", "row": 0, "col": 3, "length": 4, "clue": "Pre-loved at an antique bookstall—or put into play" },
-          { "number": 3, "answer": "MAR", "row": 0, "col": 4, "length": 3, "clue": "Scratch a polished brass rim—or third month abbr." },
-          { "number": 4, "answer": "VIVA", "row": 1, "col": 1, "length": 4, "clue": "'Long live!'—rousing Italian toast at chalet banquets" },
-          { "number": 5, "answer": "TAR", "row": 2, "col": 0, "length": 3, "clue": "Dark sticky pitch—or classic nickname for a sailor" }
+          {
+            "number": 1,
+            "answer": "RIGID",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Stiff and unbending—unlike flexible lateral clues"
+          },
+          {
+            "number": 2,
+            "answer": "USED",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Pre-loved at an antique bookstall—or put into play"
+          },
+          {
+            "number": 3,
+            "answer": "MAR",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Scratch a polished brass rim—or third month abbr."
+          },
+          {
+            "number": 4,
+            "answer": "VIVA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "'Long live!'—rousing Italian toast at chalet banquets"
+          },
+          {
+            "number": 5,
+            "answer": "TAR",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Dark sticky pitch—or classic nickname for a sailor"
+          }
         ]
       }
     },
@@ -42,8 +112,8 @@
       "id": "v9-mini03-envoy-naval",
       "type": "mini-crossword",
       "shortTitle": "Summit Envoy 5×5",
-      "title": "Chalet Bonus 5×5: Summit Envoy",
-      "authorNote": "Mirror 180° symmetrical grid crossing ENVOY and NAVAL—zero repeats vs Vols 1–9.",
+      "title": "Summit Envoy",
+      "authorNote": "Short, punchy clues with plenty of satisfying crossing clicks.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -56,18 +126,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "URN", "row": 0, "col": 0, "length": 3, "clue": "Tall brass vessel pouring hot cocoa at alpine buffets" },
-          { "number": 4, "answer": "SEAL", "row": 1, "col": 0, "length": 4, "clue": "Stamped brass wax emblem—or whiskered ocean swimmer" },
-          { "number": 6, "answer": "ENVOY", "row": 2, "col": 0, "length": 5, "clue": "Diplomatic messenger traveling between grand capitals" },
-          { "number": 8, "answer": "DARE", "row": 3, "col": 1, "length": 4, "clue": "Bold challenge paired playfully with truth" },
-          { "number": 9, "answer": "LEA", "row": 4, "col": 2, "length": 3, "clue": "Poetic grassy hillside meadow beneath snowy summits" }
+          {
+            "number": 1,
+            "answer": "URN",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Tall brass vessel pouring hot cocoa at alpine buffets"
+          },
+          {
+            "number": 4,
+            "answer": "SEAL",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Stamped brass wax emblem—or whiskered ocean swimmer"
+          },
+          {
+            "number": 6,
+            "answer": "ENVOY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Diplomatic messenger traveling between grand capitals"
+          },
+          {
+            "number": 8,
+            "answer": "DARE",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Bold challenge paired playfully with truth"
+          },
+          {
+            "number": 9,
+            "answer": "LEA",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Poetic grassy hillside meadow beneath snowy summits"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "USE", "row": 0, "col": 0, "length": 3, "clue": "Put a freshly sharpened pencil smoothly to work" },
-          { "number": 2, "answer": "REND", "row": 0, "col": 1, "length": 4, "clue": "Split clean apart—like thunder cracking alpine quiet" },
-          { "number": 3, "answer": "NAVAL", "row": 0, "col": 2, "length": 5, "clue": "Relating to seagoing fleets and brass admiralty charts" },
-          { "number": 5, "answer": "LORE", "row": 1, "col": 3, "length": 4, "clue": "Fireside folk tales passed down by Swiss woodcarvers" },
-          { "number": 7, "answer": "YEA", "row": 2, "col": 4, "length": 3, "clue": "Affirmative ballot vote—opposite of a chorus 'nay'" }
+          {
+            "number": 1,
+            "answer": "USE",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Put a freshly sharpened pencil smoothly to work"
+          },
+          {
+            "number": 2,
+            "answer": "REND",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Split clean apart—like thunder cracking alpine quiet"
+          },
+          {
+            "number": 3,
+            "answer": "NAVAL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Relating to seagoing fleets and brass admiralty charts"
+          },
+          {
+            "number": 5,
+            "answer": "LORE",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Fireside folk tales passed down by Swiss woodcarvers"
+          },
+          {
+            "number": 7,
+            "answer": "YEA",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Affirmative ballot vote—opposite of a chorus 'nay'"
+          }
         ]
       }
     },
@@ -75,8 +215,8 @@
       "id": "v9-mini04-bawdy-gawky",
       "type": "mini-crossword",
       "shortTitle": "Chalet Gem 5×5",
-      "title": "Chalet Bonus 5×5: Chalet Gem",
-      "authorNote": "180° symmetrical chalet sprint crossing BAWDY and GAWKY—ten vivid everyday words.",
+      "title": "Chalet Gem",
+      "authorNote": "Breezy parlor wordplay that rewards a quick double-take.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -89,18 +229,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "GEM", "row": 0, "col": 2, "length": 3, "clue": "Tiny ruby bearing ticking smoothly inside a Swiss watch" },
-          { "number": 4, "answer": "NADA", "row": 1, "col": 1, "length": 4, "clue": "Zilch, zero, nothing—Spanish word for an empty slate" },
-          { "number": 5, "answer": "BAWDY", "row": 2, "col": 0, "length": 5, "clue": "Cheekily irreverent—like a classic tavern limerick" },
-          { "number": 6, "answer": "INKY", "row": 3, "col": 0, "length": 4, "clue": "Deep press-charcoal dark—like midnight alpine skies" },
-          { "number": 7, "answer": "NAY", "row": 4, "col": 0, "length": 3, "clue": "Formal dissenting vote—or old-fashioned 'indeed not'" }
+          {
+            "number": 1,
+            "answer": "GEM",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Tiny ruby bearing ticking smoothly inside a Swiss watch"
+          },
+          {
+            "number": 4,
+            "answer": "NADA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Zilch, zero, nothing—Spanish word for an empty slate"
+          },
+          {
+            "number": 5,
+            "answer": "BAWDY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Cheekily irreverent—like a classic tavern limerick"
+          },
+          {
+            "number": 6,
+            "answer": "INKY",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Deep press-charcoal dark—like midnight alpine skies"
+          },
+          {
+            "number": 7,
+            "answer": "NAY",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Formal dissenting vote—or old-fashioned 'indeed not'"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "GAWKY", "row": 0, "col": 2, "length": 5, "clue": "Awkwardly gangly—like a first-time skier on tall poles" },
-          { "number": 2, "answer": "EDDY", "row": 0, "col": 3, "length": 4, "clue": "Swirling miniature current of snow inside a crystal dome" },
-          { "number": 3, "answer": "MAY", "row": 0, "col": 4, "length": 3, "clue": "Spring month melting alpine snowdrifts into blossoms" },
-          { "number": 4, "answer": "NANA", "row": 1, "col": 1, "length": 4, "clue": "Affectionate name for a knitting grandmother by the hearth" },
-          { "number": 5, "answer": "BIN", "row": 2, "col": 0, "length": 3, "clue": "Sturdy timber storage box holding firewood or skis" }
+          {
+            "number": 1,
+            "answer": "GAWKY",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Awkwardly gangly—like a first-time skier on tall poles"
+          },
+          {
+            "number": 2,
+            "answer": "EDDY",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Swirling miniature current of snow inside a crystal dome"
+          },
+          {
+            "number": 3,
+            "answer": "MAY",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Spring month melting alpine snowdrifts into blossoms"
+          },
+          {
+            "number": 4,
+            "answer": "NANA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Affectionate name for a knitting grandmother by the hearth"
+          },
+          {
+            "number": 5,
+            "answer": "BIN",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Sturdy timber storage box holding firewood or skis"
+          }
         ]
       }
     }
@@ -141,14 +351,32 @@
         }
       ],
       "items": [
-        { "id": "lantern", "name": "Brass Lantern" },
-        { "id": "ski", "name": "Wooden Ski" },
-        { "id": "bell", "name": "Sleigh Bell" }
+        {
+          "id": "lantern",
+          "name": "Brass Lantern"
+        },
+        {
+          "id": "ski",
+          "name": "Wooden Ski"
+        },
+        {
+          "id": "bell",
+          "name": "Sleigh Bell"
+        }
       ],
       "locations": [
-        { "id": "bridge", "name": "Covered Bridge" },
-        { "id": "cellar", "name": "Fondue Cellar" },
-        { "id": "attic", "name": "Clock Attic" }
+        {
+          "id": "bridge",
+          "name": "Covered Bridge"
+        },
+        {
+          "id": "cellar",
+          "name": "Fondue Cellar"
+        },
+        {
+          "id": "attic",
+          "name": "Clock Attic"
+        }
       ],
       "clues": [
         {
@@ -170,9 +398,18 @@
         "item": "lantern",
         "location": "bridge",
         "assignments": {
-          "fritz": { "item": "bell", "location": "cellar" },
-          "clara": { "item": "lantern", "location": "bridge" },
-          "oskar": { "item": "ski", "location": "attic" }
+          "fritz": {
+            "item": "bell",
+            "location": "cellar"
+          },
+          "clara": {
+            "item": "lantern",
+            "location": "bridge"
+          },
+          "oskar": {
+            "item": "ski",
+            "location": "attic"
+          }
         }
       },
       "revealNote": "Clara borrowed the Brass Lantern on the Covered Bridge for midnight stargazing!",
@@ -180,8 +417,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [5, 4, 4],
-        "atomicSubclauseDropCounts": [3, 3, 2, 3, 2, 2]
+        "minimalClueDropCounts": [
+          5,
+          4,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          3,
+          3,
+          2,
+          3,
+          2,
+          2
+        ]
       }
     },
     {
@@ -219,14 +467,32 @@
         }
       ],
       "items": [
-        { "id": "wrench", "name": "Brass Wrench" },
-        { "id": "kettle", "name": "Cocoa Kettle" },
-        { "id": "scarf", "name": "Wool Scarf" }
+        {
+          "id": "wrench",
+          "name": "Brass Wrench"
+        },
+        {
+          "id": "kettle",
+          "name": "Cocoa Kettle"
+        },
+        {
+          "id": "scarf",
+          "name": "Wool Scarf"
+        }
       ],
       "locations": [
-        { "id": "roof", "name": "Snowy Belfry Roof" },
-        { "id": "parlor", "name": "Chalet Parlor" },
-        { "id": "workshop", "name": "Carving Workshop" }
+        {
+          "id": "roof",
+          "name": "Snowy Belfry Roof"
+        },
+        {
+          "id": "parlor",
+          "name": "Chalet Parlor"
+        },
+        {
+          "id": "workshop",
+          "name": "Carving Workshop"
+        }
       ],
       "clues": [
         {
@@ -248,9 +514,18 @@
         "item": "wrench",
         "location": "roof",
         "assignments": {
-          "bruno": { "item": "scarf", "location": "parlor" },
-          "anna": { "item": "wrench", "location": "roof" },
-          "max": { "item": "kettle", "location": "workshop" }
+          "bruno": {
+            "item": "scarf",
+            "location": "parlor"
+          },
+          "anna": {
+            "item": "wrench",
+            "location": "roof"
+          },
+          "max": {
+            "item": "kettle",
+            "location": "workshop"
+          }
         }
       },
       "revealNote": "Anna climbed the Snowy Belfry Roof with her Brass Wrench for pure Swiss silence!",
@@ -258,8 +533,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [6, 6, 2],
-        "atomicSubclauseDropCounts": [6, 4, 2, 2]
+        "minimalClueDropCounts": [
+          6,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          6,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -304,16 +588,40 @@
         }
       ],
       "items": [
-        { "id": "compass", "name": "Pocket Compass" },
-        { "id": "mallet", "name": "Carving Mallet" },
-        { "id": "locket", "name": "Silver Locket" },
-        { "id": "goggles", "name": "Ski Goggles" }
+        {
+          "id": "compass",
+          "name": "Pocket Compass"
+        },
+        {
+          "id": "mallet",
+          "name": "Carving Mallet"
+        },
+        {
+          "id": "locket",
+          "name": "Silver Locket"
+        },
+        {
+          "id": "goggles",
+          "name": "Ski Goggles"
+        }
       ],
       "locations": [
-        { "id": "belfry", "name": "Clock Belfry" },
-        { "id": "hearth", "name": "Hearth Lounge" },
-        { "id": "veranda", "name": "Snow Veranda" },
-        { "id": "cellar", "name": "Cocoa Cellar" }
+        {
+          "id": "belfry",
+          "name": "Clock Belfry"
+        },
+        {
+          "id": "hearth",
+          "name": "Hearth Lounge"
+        },
+        {
+          "id": "veranda",
+          "name": "Snow Veranda"
+        },
+        {
+          "id": "cellar",
+          "name": "Cocoa Cellar"
+        }
       ],
       "clues": [
         {
@@ -335,10 +643,22 @@
         "item": "mallet",
         "location": "belfry",
         "assignments": {
-          "elsa": { "item": "locket", "location": "veranda" },
-          "hans": { "item": "mallet", "location": "belfry" },
-          "marta": { "item": "goggles", "location": "cellar" },
-          "otto": { "item": "compass", "location": "hearth" }
+          "elsa": {
+            "item": "locket",
+            "location": "veranda"
+          },
+          "hans": {
+            "item": "mallet",
+            "location": "belfry"
+          },
+          "marta": {
+            "item": "goggles",
+            "location": "cellar"
+          },
+          "otto": {
+            "item": "compass",
+            "location": "hearth"
+          }
         }
       },
       "revealNote": "Hans couldn't resist testing the Clock Belfry gong with his Carving Mallet!",
@@ -346,8 +666,19 @@
         "solutionCount": 1,
         "stateSpace": 576,
         "redundantClues": 0,
-        "minimalClueDropCounts": [16, 16, 4],
-        "atomicSubclauseDropCounts": [4, 3, 5, 4, 2, 2]
+        "minimalClueDropCounts": [
+          16,
+          16,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          3,
+          5,
+          4,
+          2,
+          2
+        ]
       }
     }
   ],
@@ -357,16 +688,28 @@
       "type": "connections",
       "shortTitle": "Snowdrift Sort",
       "title": "Alpine Workshop Four-Way Sort",
-      "subtitle": "Sort winter storms, woodshop gear, snow motion, and four crisp icy compounds.",
+      "subtitle": "Separate sixteen words into four sharp sets without taking the bait.",
       "difficulty": "breezy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Board stays frosted—check that wintry decoy and try again!",
       "shuffledTiles": [
-        "SLEET", "PLANE", "SKI", "BERG",
-        "GLIDE", "CREAM", "HAIL", "CHISEL",
-        "MALLET", "RINK", "FLURRY", "SLED",
-        "SKATE", "BREAKER", "BLIZZARD", "SAW"
+        "SLEET",
+        "PLANE",
+        "SKI",
+        "BERG",
+        "GLIDE",
+        "CREAM",
+        "HAIL",
+        "CHISEL",
+        "MALLET",
+        "RINK",
+        "FLURRY",
+        "SLED",
+        "SKATE",
+        "BREAKER",
+        "BLIZZARD",
+        "SAW"
       ],
       "categories": [
         {
@@ -374,7 +717,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Winter Weather Phenomena",
-          "words": ["BLIZZARD", "FLURRY", "HAIL", "SLEET"],
+          "words": [
+            "BLIZZARD",
+            "FLURRY",
+            "HAIL",
+            "SLEET"
+          ],
           "celebrationLine": "Alpine barometer read! Four snowy squalls logged cleanly."
         },
         {
@@ -382,7 +730,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Carpentry Tools",
-          "words": ["CHISEL", "MALLET", "PLANE", "SAW"],
+          "words": [
+            "CHISEL",
+            "MALLET",
+            "PLANE",
+            "SAW"
+          ],
           "celebrationLine": "Swiss carving bench tidy! Four classic joiner's tools racked."
         },
         {
@@ -390,7 +743,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Ways to Move on Snow",
-          "words": ["GLIDE", "SKATE", "SKI", "SLED"],
+          "words": [
+            "GLIDE",
+            "SKATE",
+            "SKI",
+            "SLED"
+          ],
           "celebrationLine": "Smooth downhill run! Four brisk winter glides grouped."
         },
         {
@@ -398,7 +756,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "ICE ___",
-          "words": ["BERG", "BREAKER", "CREAM", "RINK"],
+          "words": [
+            "BERG",
+            "BREAKER",
+            "CREAM",
+            "RINK"
+          ],
           "celebrationLine": "Crisp chill! ICEBERG, ICEBREAKER, ICE CREAM, and ICE RINK!"
         }
       ],
@@ -412,16 +775,28 @@
       "type": "connections",
       "shortTitle": "Swiss Pass Sort",
       "title": "High Pass Four-Way Sort",
-      "subtitle": "Separate Swiss classics, mountain wildlife, sturdy spans, and chilly idioms.",
+      "subtitle": "Divide sixteen words into four clever themes—look past the first hunch.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Board stays sealed—spot the alpine double-meaning and try again!",
       "shuffledTiles": [
-        "WATCH", "IBEX", "ARCH", "SNAP",
-        "FEET", "TRUSS", "CHEESE", "MARMOT",
-        "CARIBOU", "CASE", "KNIFE", "CABLE",
-        "SUSPENSION", "SHOULDER", "CHOCOLATE", "REINDEER"
+        "WATCH",
+        "IBEX",
+        "ARCH",
+        "SNAP",
+        "FEET",
+        "TRUSS",
+        "CHEESE",
+        "MARMOT",
+        "CARIBOU",
+        "CASE",
+        "KNIFE",
+        "CABLE",
+        "SUSPENSION",
+        "SHOULDER",
+        "CHOCOLATE",
+        "REINDEER"
       ],
       "categories": [
         {
@@ -429,7 +804,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Swiss Exports",
-          "words": ["CHEESE", "CHOCOLATE", "KNIFE", "WATCH"],
+          "words": [
+            "CHEESE",
+            "CHOCOLATE",
+            "KNIFE",
+            "WATCH"
+          ],
           "celebrationLine": "Geneva customs cleared! Four legendary Swiss crafts boxed."
         },
         {
@@ -437,7 +817,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Alpine & Arctic Animals",
-          "words": ["CARIBOU", "IBEX", "MARMOT", "REINDEER"],
+          "words": [
+            "CARIBOU",
+            "IBEX",
+            "MARMOT",
+            "REINDEER"
+          ],
           "celebrationLine": "High-ridge fauna spotted! Four sure-footed snow dwellers paired."
         },
         {
@@ -445,7 +830,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Kinds of Bridges",
-          "words": ["ARCH", "CABLE", "SUSPENSION", "TRUSS"],
+          "words": [
+            "ARCH",
+            "CABLE",
+            "SUSPENSION",
+            "TRUSS"
+          ],
           "celebrationLine": "Gorge crossed safe! Four engineering bridge spans logged."
         },
         {
@@ -453,7 +843,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "COLD ___",
-          "words": ["CASE", "FEET", "SHOULDER", "SNAP"],
+          "words": [
+            "CASE",
+            "FEET",
+            "SHOULDER",
+            "SNAP"
+          ],
           "celebrationLine": "Brisk wit! COLD CASE, COLD FEET, COLD SHOULDER, and COLD SNAP!"
         }
       ],
@@ -467,16 +862,28 @@
       "type": "connections",
       "shortTitle": "Fireside Sort",
       "title": "Chalet Salon Four-Way Sort",
-      "subtitle": "Divide deep valleys, stemmed glassware, classical masters, and four crisp timepieces.",
+      "subtitle": "Find four unmistakable themes hidden among sneaky look-alike decoys.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Salon board stays locked—watch that musical decoy and try again!",
       "shuffledTiles": [
-        "GORGE", "FLUTE", "BACH", "WALL",
-        "MOZART", "ALARM", "RAVINE", "COUPE",
-        "HIGHBALL", "CUCKOO", "CANYON", "VIVALDI",
-        "CHOPIN", "GRANDFATHER", "GULCH", "TUMBLER"
+        "GORGE",
+        "FLUTE",
+        "BACH",
+        "WALL",
+        "MOZART",
+        "ALARM",
+        "RAVINE",
+        "COUPE",
+        "HIGHBALL",
+        "CUCKOO",
+        "CANYON",
+        "VIVALDI",
+        "CHOPIN",
+        "GRANDFATHER",
+        "GULCH",
+        "TUMBLER"
       ],
       "categories": [
         {
@@ -484,7 +891,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Words for a Narrow Valley",
-          "words": ["CANYON", "GORGE", "GULCH", "RAVINE"],
+          "words": [
+            "CANYON",
+            "GORGE",
+            "GULCH",
+            "RAVINE"
+          ],
           "celebrationLine": "Alpine atlas mapped! Four dramatic mountain cuts paired."
         },
         {
@@ -492,7 +904,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Classic Cocktail Glassware",
-          "words": ["COUPE", "FLUTE", "HIGHBALL", "TUMBLER"],
+          "words": [
+            "COUPE",
+            "FLUTE",
+            "HIGHBALL",
+            "TUMBLER"
+          ],
           "celebrationLine": "Crystal barware polished! Four timeless stemmed and tall glasses."
         },
         {
@@ -500,7 +917,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Famous Classical Composers",
-          "words": ["BACH", "CHOPIN", "MOZART", "VIVALDI"],
+          "words": [
+            "BACH",
+            "CHOPIN",
+            "MOZART",
+            "VIVALDI"
+          ],
           "celebrationLine": "Evening recital set! Four immortal masters of melody."
         },
         {
@@ -508,7 +930,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ CLOCK",
-          "words": ["ALARM", "CUCKOO", "GRANDFATHER", "WALL"],
+          "words": [
+            "ALARM",
+            "CUCKOO",
+            "GRANDFATHER",
+            "WALL"
+          ],
           "celebrationLine": "Category #132! ALARM, CUCKOO, GRANDFATHER, and WALL CLOCK!"
         }
       ],
@@ -531,7 +958,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#1D4E89"
       },
-      "acceptedAnswers": ["THIN ICE", "ON THIN ICE"],
+      "acceptedAnswers": [
+        "THIN ICE",
+        "ON THIN ICE"
+      ],
       "hint": "Precarious frozen footing—tread very softly here!",
       "lateralNudge": "Read the three-letter wintry word, then describe how skinny its lettering looks!",
       "revealNote": "Skinny hairline lettering spelling ICE—classic THIN ICE!"
@@ -550,7 +980,10 @@
         "outerHex": "#1C1B19",
         "innerHex": "#8F5E1E"
       },
-      "acceptedAnswers": ["FORK IN THE ROAD", "A FORK IN THE ROAD"],
+      "acceptedAnswers": [
+        "FORK IN THE ROAD",
+        "A FORK IN THE ROAD"
+      ],
       "hint": "Classic turning point where one mountain trail splits cleanly in two.",
       "lateralNudge": "Read the four-letter utensil tucked neatly inside the split four-letter highway word!",
       "revealNote": "Literally FORK tucked cleanly IN THE ROAD!"
@@ -567,7 +1000,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["TIME IS UP", "TIME'S UP"],
+      "acceptedAnswers": [
+        "TIME IS UP",
+        "TIME'S UP"
+      ],
       "hint": "Pencils down—the brass stopwatch bell just chimed!",
       "lateralNudge": "Read the four letters from bottom to top and note which vertical way they travel!",
       "revealNote": "TIME reading straight upward—pencils down, TIME IS UP!"
@@ -585,7 +1021,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#1B6B6E"
       },
-      "acceptedAnswers": ["BACK TO BACK"],
+      "acceptedAnswers": [
+        "BACK TO BACK"
+      ],
       "hint": "Two consecutive wins—or dueling partners standing shoulder-to-shoulder.",
       "lateralNudge": "Notice the same four-letter word twice, turned squarely away from each other!",
       "revealNote": "Twin mirrored words aligned literally BACK TO BACK!"
@@ -602,7 +1040,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#266541"
       },
-      "acceptedAnswers": ["CIRCLE OF FRIENDS", "A CIRCLE OF FRIENDS"],
+      "acceptedAnswers": [
+        "CIRCLE OF FRIENDS",
+        "A CIRCLE OF FRIENDS"
+      ],
       "hint": "Warm trusted companions gathered around a winter hearth.",
       "lateralNudge": "Name the round geometric shape formed cleanly by that seven-letter word!",
       "revealNote": "Seven letters bent round into a literal CIRCLE OF FRIENDS!"
@@ -614,7 +1055,10 @@
       "order": 4,
       "category": "Chilly Snub",
       "phrase": "LEAVE OUT IN THE COLD",
-      "mobileWrapLines": ["LEAVE OUT IN", "THE COLD"],
+      "mobileWrapLines": [
+        "LEAVE OUT IN",
+        "THE COLD"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Forget to invite someone inside where the warm cocoa flows.",
@@ -625,7 +1069,10 @@
       "order": 5,
       "category": "Buried in Work",
       "phrase": "SNOWED UNDER",
-      "mobileWrapLines": ["SNOWED", "UNDER"],
+      "mobileWrapLines": [
+        "SNOWED",
+        "UNDER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Swamped beneath a towering drift of winter letters and tasks.",
@@ -636,7 +1083,10 @@
       "order": 6,
       "category": "Abrupt Stop",
       "phrase": "COLD TURKEY",
-      "mobileWrapLines": ["COLD", "TURKEY"],
+      "mobileWrapLines": [
+        "COLD",
+        "TURKEY"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Quit an old habit completely all at once without tapering.",
@@ -647,7 +1097,10 @@
       "order": 7,
       "category": "Spotless Record",
       "phrase": "PURE AS DRIVEN SNOW",
-      "mobileWrapLines": ["PURE AS", "DRIVEN SNOW"],
+      "mobileWrapLines": [
+        "PURE AS",
+        "DRIVEN SNOW"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Completely blameless and untouched—unlike most Murdle suspects!",
@@ -658,7 +1111,10 @@
       "order": 8,
       "category": "Unflappable Poise",
       "phrase": "COOL AS A CUCUMBER",
-      "mobileWrapLines": ["COOL AS A", "CUCUMBER"],
+      "mobileWrapLines": [
+        "COOL AS A",
+        "CUCUMBER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Calm, collected, and completely unruffled even on spicy grids.",
@@ -669,7 +1125,10 @@
       "order": 9,
       "category": "Swift Finish",
       "phrase": "BEAT THE CLOCK",
-      "mobileWrapLines": ["BEAT THE", "CLOCK"],
+      "mobileWrapLines": [
+        "BEAT THE",
+        "CLOCK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Finish the challenge cleanly right before the midnight chime.",
@@ -680,7 +1139,10 @@
       "order": 10,
       "category": "Timed Sprint",
       "phrase": "AGAINST THE CLOCK",
-      "mobileWrapLines": ["AGAINST", "THE CLOCK"],
+      "mobileWrapLines": [
+        "AGAINST",
+        "THE CLOCK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Racing briskly while the pendulum swings steady overhead.",
@@ -691,7 +1153,10 @@
       "order": 11,
       "category": "Steady Payoff",
       "phrase": "IN THE LONG RUN",
-      "mobileWrapLines": ["IN THE", "LONG RUN"],
+      "mobileWrapLines": [
+        "IN THE",
+        "LONG RUN"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Over time—when patient craft beats hurried shortcuts every turn.",
@@ -702,7 +1167,10 @@
       "order": 12,
       "category": "Steep Climb",
       "phrase": "UPHILL BATTLE",
-      "mobileWrapLines": ["UPHILL", "BATTLE"],
+      "mobileWrapLines": [
+        "UPHILL",
+        "BATTLE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Tough ascent rewarding grit and clever strategy at the summit.",
@@ -713,7 +1181,10 @@
       "order": 13,
       "category": "Top Form",
       "phrase": "PEAK PERFORMANCE",
-      "mobileWrapLines": ["PEAK", "PERFORMANCE"],
+      "mobileWrapLines": [
+        "PEAK",
+        "PERFORMANCE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
       "hint": "Operating at your absolute sharpest summit standard.",

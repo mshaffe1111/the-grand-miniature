@@ -9,11 +9,20 @@ import {
 } from '../../contracts';
 import { getCryptogramSolvedLine, getCryptogramWitLine } from '../shared/livingWorldWit';
 import { getVol2CryptogramData } from '../shared/vol2ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5bModule,
+  guardSavedStateForBoard,
+  resolveSavedEntryIndex,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyCryptograms,
   isCampaignPuzzleId,
-  loadWave5bModule,
+  loadLazyCryptograms,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -51,9 +60,9 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
   const basePuzzle = useMemo(() => getVol2CryptogramData(rawPuzzle), [rawPuzzle]);
   const { extras: wave5CryptoEntries, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(rawPuzzle.id),
-    () => getCachedWave5bModule()?.getWave5CryptogramEntries() ?? null,
-    () => loadWave5bModule().then((m) => m.getWave5CryptogramEntries()),
-    `crypto-w5b:${rawPuzzle.id}`,
+    () => getCachedLazyCryptograms(),
+    () => loadLazyCryptograms(),
+    `crypto-lazy:${rawPuzzle.id}`,
   );
   const puzzle = useMemo(() => {
     if (wave5CryptoEntries.length === 0) return basePuzzle;
@@ -65,21 +74,40 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
       entries: [...basePuzzle.entries, ...extras],
     };
   }, [basePuzzle, wave5CryptoEntries]);
-  const [state, setState] = useState<CryptogramState>(() =>
-    hydrateCryptogramState(puzzle, savedState),
+  const hydrateGuardedCryptogram = useCallback(
+    (saved: CryptogramState | null | undefined): CryptogramState => {
+      const typed = saved as (CryptogramState & { boardId?: string }) | null | undefined;
+      const idx = resolveSavedEntryIndex(
+        puzzle.entries,
+        (e) => e.id,
+        typed,
+        typed?.entryIndex ?? 0,
+      );
+      const targetBoardId = getActiveCryptogramEntry(puzzle, idx).id;
+      const guarded = guardSavedStateForBoard(saved, targetBoardId);
+      return hydrateCryptogramState(puzzle, guarded ? { ...guarded, entryIndex: idx } : null);
+    },
+    [puzzle],
   );
-  const deepCryptoHydratedRef = useRef(false);
+  const [state, setState] = useState<CryptogramState>(() => hydrateGuardedCryptogram(savedState));
+  const deepCryptoHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepCryptoHydratedRef.current) return;
-    const savedIdx = savedState?.entryIndex ?? 0;
+    if (lazyLoading || deepCryptoHydratedForRef.current === puzzle.id) return;
+    deepCryptoHydratedForRef.current = puzzle.id;
+    const typed = savedState as (CryptogramState & { boardId?: string }) | null | undefined;
+    const savedIdx = resolveSavedEntryIndex(
+      puzzle.entries,
+      (e) => e.id,
+      typed,
+      typed?.entryIndex ?? 0,
+    );
     if (savedIdx >= basePuzzle.entries.length && savedIdx < puzzle.entries.length) {
-      deepCryptoHydratedRef.current = true;
-      const next = hydrateCryptogramState(puzzle, savedState);
+      const next = hydrateGuardedCryptogram(savedState);
       setState(next);
       stateRef.current = next;
       solvedFiredRef.current = isCryptogramEntrySolved(next, puzzle);
     }
-  }, [basePuzzle.entries.length, lazyLoading, puzzle, savedState]);
+  }, [basePuzzle.entries.length, hydrateGuardedCryptogram, lazyLoading, puzzle, savedState]);
   const [witToast, setWitToast] = useState<string>('');
 
   const stateRef = useRef(state);
@@ -94,8 +122,11 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [puzzle.id, state.entryIndex]);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const next = hydrateCryptogramState(puzzle, savedState);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const next = hydrateGuardedCryptogram(savedState);
     setState(next);
     stateRef.current = next;
     setWitToast('');
@@ -120,7 +151,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
       halfwayShownRef.current = false;
       setWitToast('');
       startedAtRef.current = Date.now();
-      const fresh = createInitialCryptogramState(puzzle, 0);
+      const fresh = createInitialCryptogramState(puzzle, stateRef.current.entryIndex);
       stateRef.current = fresh;
       setState(fresh);
     }
@@ -132,14 +163,24 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
   );
   const isEntrySolved = isCryptogramEntrySolved(state, puzzle);
 
+  const savedCryptoBoardId = (savedState as (CryptogramState & { boardId?: string }) | null)?.boardId;
   useStaleSolvedSelfHeal({
     externalSolved,
     isSolvedNow: isEntrySolved,
     healKey: `${puzzle.id}:${state.entryIndex}`,
-    getEnvelope: () => stripTransientUndoForSave(stateRef.current),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        stateRef.current,
+        getActiveCryptogramEntry(puzzle, stateRef.current.entryIndex).id,
+      ),
     getProgressPercent: () => computeCryptogramProgressPercent(stateRef.current, puzzle),
     onStateChange,
-    paused: lazyLoading && (savedState?.entryIndex ?? 0) >= basePuzzle.entries.length,
+    paused:
+      lazyLoading &&
+      ((savedState?.entryIndex ?? 0) >= basePuzzle.entries.length ||
+        Boolean(
+          savedCryptoBoardId && !basePuzzle.entries.some((e) => e.id === savedCryptoBoardId),
+        )),
   });
   const dupes = useMemo(() => findDuplicatePlainMappings(state.mappings), [state.mappings]);
   const keyStates = useMemo(() => computeCryptogramKeyboardStates(state), [state]);
@@ -149,7 +190,14 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
       stateRef.current = next;
       setState(next);
       const pct = computeCryptogramProgressPercent(next, puzzle);
-      onStateChange(stripTransientUndoForSave(next), pct);
+      const activeForStamp = getActiveCryptogramEntry(puzzle, next.entryIndex);
+      onStateChange(
+        withBoardSaveStamp(
+          { ...next, replayIndex: next.entryIndex } as CryptogramState,
+          activeForStamp.id,
+        ),
+        pct,
+      );
 
       if (isCryptogramEntrySolved(next, puzzle)) {
         if (!solvedFiredRef.current) {
@@ -157,8 +205,10 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
           onPlayFoley('success_chime');
           const active = getActiveCryptogramEntry(puzzle, next.entryIndex);
           const solvedWit = getCryptogramSolvedLine(active.id);
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: active.id,
+            difficulty: 'medium',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: solvedWit ?? `Decoded "${active.author}"!`,
@@ -185,7 +235,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
       kind: isEntrySolved ? 'none' : 'qwerty',
       keyStates,
     });
-  }, [isEntrySolved, keyStates, onKeyboardSpecChange]);
+  }, [isEntrySolved, keyStates, onKeyboardSpecChange, state.entryIndex]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -335,6 +385,50 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     });
     return () => registerHandle(null);
   }, [onPlayFoley, persistState, puzzle, registerHandle]);
+
+  const handleJumpToQuote = useCallback(
+    (targetIdx: number) => {
+      const clampedIdx = Math.min(Math.max(0, targetIdx), Math.max(0, puzzle.entries.length - 1));
+      solvedFiredRef.current = false;
+      halfwayShownRef.current = false;
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      const next = createInitialCryptogramState(puzzle, clampedIdx);
+      persistState(next);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: puzzle.entries.length,
+        items: puzzle.entries.map((e, idx) => ({
+          index: idx,
+          id: e.id,
+          title: `Quote #${idx + 1}`,
+          solved: false,
+        })),
+      });
+    },
+    [onPlayFoley, persistState, puzzle],
+  );
+
+  const cryptoSummaryItems = useMemo(
+    () =>
+      puzzle.entries.map((e, idx) => ({
+        index: idx,
+        id: e.id,
+        title: `Quote #${idx + 1}`,
+        solved: idx === state.entryIndex && isEntrySolved,
+      })),
+    [isEntrySolved, puzzle.entries, state.entryIndex],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: state.entryIndex,
+    items: cryptoSummaryItems,
+    isCurrentSolved: isEntrySolved,
+    lazyLoading,
+    onJumpToBoard: handleJumpToQuote,
+  });
 
   const cipherWords = useMemo(
     () => entry.ciphertext.toUpperCase().trim().split(/\s+/).filter(Boolean),
@@ -588,13 +682,25 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
             <button
               type="button"
               data-cryptogram-next="true"
+              data-next-puzzle-btn="true"
               onClick={() => {
                 solvedFiredRef.current = false;
                 halfwayShownRef.current = false;
                 setWitToast('');
                 startedAtRef.current = Date.now();
                 onPlayFoley('page_flip');
-                persistState(advanceCryptogramEntry(stateRef.current, puzzle));
+                const advanced = advanceCryptogramEntry(stateRef.current, puzzle);
+                persistState(advanced);
+                publishBoardPoolSummary(puzzle.id, {
+                  currentIndex: advanced.entryIndex,
+                  total: puzzle.entries.length,
+                  items: puzzle.entries.map((e, idx) => ({
+                    index: idx,
+                    id: e.id,
+                    title: `Quote #${idx + 1}`,
+                    solved: false,
+                  })),
+                });
               }}
               style={{
                 marginTop: '8px',
@@ -611,7 +717,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                 cursor: 'pointer',
               }}
             >
-              Next Quote ({((state.entryIndex + 1) % puzzle.entries.length) + 1}/
+              Next Quote (#{((state.entryIndex + 1) % puzzle.entries.length) + 1}/
               {puzzle.entries.length}) →
             </button>
           )}

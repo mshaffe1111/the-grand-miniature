@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "volume": 8,
+  "issueTitle": "The Parisian Clockwork Patisserie",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroHotAirBalloons": true,
+    "zeroStockSubjects": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "zeroCookieCutterTemplateRecycling": true,
+    "totalQueuedSoloPlates": 21,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)",
+    "spineSpec": "96x128 (<3KB) + 192x256 (@2x)"
+  },
+  "cover": {
+    "output": "public/assets/art/vol8-cover.webp",
+    "aspect": "3:4",
+    "prompt": "Ultra-HD 19th-century Belle Epoque European storybook gouache and crisp ink-and-watercolor miniature diorama cover illustration for Issue 8 (The Parisian Clockwork Patisserie). Centered on an antique veined-marble Montmartre bakery counter sits an extraordinary ornate domed copper-and-glass clockwork patisserie pavilion with revolving brass pastry gears, miniature bakers in crisp white toques glazing pastel macarons and golden croissants on tiny scalloped porcelain tiers, a gleaming hammered brass-and-copper dome oven glowing warmly, and tiny brass icing calipers resting beside fresh lavender sprigs. Keep the ENTIRE TOP 28% clean luminous sunlit cream-parchment Parisian plaster wall with gentle golden window light for crisp dark serif masthead contrast (>= 14:1 WCAG). Distinct silhouette from pocket-watch, ship-in-a-bottle, gramophone, train viaduct, cloud-observatory, sunken-lighthouse, and music-box theater covers. ZERO text, ZERO letters, ZERO numerals, ZERO logos, ZERO coffee mugs, ZERO cats, ZERO speech bubbles, ZERO hot-air balloons."
+  },
+  "whatsWrong": {
+    "puzzleId": "v8-p02-whats-wrong",
+    "aspect": "3:4",
+    "witTargetIds": [
+      "v8ww-trombone-piping",
+      "v8ww-poodle-toque",
+      "v8ww-chess-tart",
+      "v8ww-umbrella-oven",
+      "v8ww-hourglass-espresso",
+      "v8ww-roller-skates",
+      "v8ww-typewriter-scale",
+      "v8ww-goldfish-teapot",
+      "v8ww-violin-peel",
+      "v8ww-bicycle-whisk"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait architectural cutaway diorama in luminous Belle Epoque Parisian storybook gouache and crisp ink of The Parisian Clockwork Patisserie multi-level kitchen and salon — gleaming copper ovens, veined marble pastry benches, tiered crystal macaron displays, brass clockwork gears driving miniature whisks, and sunlit Montmartre arched windows. Seamlessly camouflage these EXACT 10 hilarious patisserie absurdities strictly across interior zones (x=0.14..0.86, never clipped by edges, matching the warm copper/cream/rose/walnut palette so players burst out laughing at 2x pinch-zoom): (1) upper-left pastry tier: tiny baker aiming a gleaming brass slide trombone like a piping bag to squirt swirls of Chantilly cream onto éclairs; (2) upper-center baking balcony: curly white French poodle sitting proudly wearing a towering starched white baker's toque; (3) upper-right showcase shelf: glazed raspberry tart neatly crowned with tiny carved ivory chess rooks; (4) mid-left copper hearth: tiny open striped sun parasol popped open inside the warm glowing oven to shade rising brioche loaves; (5) mid-center brass espresso counter: ornate antique brass sandglass hourglass mounted atop the espresso boiler brewing drops grain by grain; (6) mid-right tiled salon floor: dapper bow-tied café waiter zipping past on vintage four-wheel roller skates while balancing a three-tier macaron stand; (7) lower-left weighing table: baker weighing a mound of powdered sugar in a brass scoop balanced on top of an antique mechanical typewriter (blank keys, ZERO letters); (8) lower-center tea cart: clear blown-glass salon teapot filled with sparkling water and a cheerful bright orange goldfish swimming laps inside; (9) lower-right marble rolling bench: pastry cook earnestly rolling out flaky croissant dough flat using an antique varnished wooden concert violin as a rolling pin; (10) bottom-center mixing corner: miniature baker pedaling a gleaming stationary brass bicycle wired by gears to spin a giant copper meringue whisk! ZERO text, ZERO letters, ZERO numerals, ZERO coffee mugs, ZERO cats, ZERO speech bubbles."
+  },
+  "coloringPlate": {
+    "puzzleId": "v8-p03-coloring-patisserie-porcelain",
+    "aspect": "3:4",
+    "prompt": "Museum-grade 19th-century French Limoges porcelain medallion x Belle Epoque engraved patisserie broadsheet coloring plate (NOT an arched stained-glass window, NOT a marine shell, NOT a masquerade mask!). Pure solid crisp uniform charcoal-black ink outlines (#1C1B19, 3px-5px clean watertight strokes) on spotless pure flat warm cream paper (#FAF7F0) with generous clean outer margin. Grand symmetrical decorative composition: an ornate scalloped porcelain three-tier patisserie stand crowned with braided brioche, scalloped madeleines, layered macarons, and delicate ribboned pastries, flanked by curved antique silver teapots, botanical vanilla-orchid sprays, and scalloped lace doily borders. Every single pastry lobe, porcelain flute, ribbon curl, petal, and scallop MUST be a clean, completely closed, open white compartment (between 65 and 115 medium-to-large paintable pockets) engineered for zero-ink-bleed coloring. ZERO shading, ZERO stippling, ZERO crosshatching, ZERO gray wash, ZERO color fills, ZERO text, ZERO numerals."
+  },
+  "hangmanStages": [
+    {
+      "stage": 0,
+      "outputMaster": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "aspect": "4:3",
+      "prompt": "Ultra-HD 4:3 Belle Epoque European storybook gouache and crisp ink-and-watercolor illustration of The Parisian Clockwork Patisserie grand copper dome soufflé hearth. Wide joyful sunlit kitchen composition with generous clean cream-plaster top ceiling headroom: front-and-center along the curved brass oven cornice sit EXACTLY SIX evenly spaced, clearly distinct circular brass steam-release oven vents (numbered visually only by position left-to-right #1 through #6, ZERO printed numerals!), ALL SIX TIGHTLY LATCHED SHUT with gleaming brass turn-handles locked horizontally. Through the arched crystal oven dome sits a magnificent golden-brown cheese-and-vanilla soufflé rising tall and proud inside a fluted porcelain ramekin; beside the hearth stands a charming miniature Parisian pastry chef in a tall white toque, crisp apron, and round brass spectacles beaming proudly with a brass whisk. Full-bleed framing, warm copper and cream lighting, ZERO text, ZERO numerals, ZERO coffee mugs, ZERO cats, ZERO speech bubbles."
+    },
+    {
+      "stage": 1,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, fluted ramekin, cream-plaster headroom, and miniature Parisian pastry chef of the reference image. Change ONLY Stage 1 of 6: the FAR-LEFT brass oven vent (#1 of 6) has popped slightly ajar releasing a dainty curling wisp of white vanilla steam while vents #2 through #6 remain locked shut; the chef glances sideways toward vent #1 with polite raised-eyebrow caution holding a finger to lips for quiet. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 2,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, cream headroom, and pastry chef of the reference image. Change ONLY Stage 2 of 6: the TWO LEFTMOST brass oven vents (#1 and #2 of 6) are popped open puffing slender twin curls of vanilla steam while vents #3 through #6 stay latched tight; the golden soufflé inside the glass dome quivers very slightly as the pastry chef tiptoes gently past the marble counter with comical care. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 3,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, cream headroom, and pastry chef of the reference image. Change ONLY Stage 3 of 6: THREE left brass oven vents (#1, #2, #3 of 6) are sprung open trailing brisk ribbons of warm steam while the three right vents (#4, #5, #6) hold tight; the towering golden soufflé leans playfully to one side inside the dome while the pastry chef braces both hands near the glass with comic kitchen suspense. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 4,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, cream headroom, and pastry chef of the reference image. Change ONLY Stage 4 of 6: FOUR brass oven vents (#1 through #4 of 6) are wide open hissing lively clouds of aromatic steam while only vents #5 and #6 remain shut; the golden soufflé wobbles dramatically back and forth inside the dome as the pastry chef's tall white toque tilts sideways and brass spectacles slip slightly down the nose in theatrical vaudeville comedy. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 5,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, cream headroom, and pastry chef of the reference image. Change ONLY Stage 5 of 6 (maximum comedic suspense): FIVE brass oven vents (#1 through #5) are popped wide open streaming dramatic swirling curls of white steam, and ONLY the FINAL 6th brass vent on the far right still holds shut—glowing warm amber-gold with trembling tension! The golden soufflé teeters tall on its rim while the pastry chef holds breath clutching the copper whisk with wide comic eyes. ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 6,
+      "anchor": "assets-raw/art/vol8-patisserie-stage0-master.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache matching the exact fixed camera angle, copper soufflé oven, cream headroom, and pastry chef of the reference image. Change ONLY Stage 6 of 6 (harmless joyful patisserie slapstick): ALL SIX brass oven vents are popped wide open in a soft, fluffy billow of rosy-white vanilla steam and floating powdered-sugar stars; inside the dome the golden soufflé has settled gently into a cozy dimpled golden pudding cushion, while the pastry chef stands smiling good-naturedly dusted head-to-toque in snowy powdered sugar holding up the whisk ready to bake a fresh batch! ZERO injury, ZERO burned mess, ZERO text, ZERO numerals, ZERO speech bubbles."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v8-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v8sd-gauge-needle",
+      "v8sd-pendant-flutes",
+      "v8sd-macaron-top",
+      "v8sd-cloche-handle",
+      "v8sd-tongs-sugar",
+      "v8sd-spoon-saucer",
+      "v8sd-mold-ribs",
+      "v8sd-apron-ribbon"
+    ],
+    "plateAPrompt": "Ultra-HD 19th-century Belle Epoque European storybook gouache and crisp ink-and-watercolor illustration, 3:2 landscape view of a sunlit Parisian Clockwork Patisserie marble espresso and tea service counter beside arched leaded Montmartre café windows. Cleanly separate EXACTLY 8 distinct well-spaced hero props across the counter with generous visual breathing room around every prop: (1) upper-left: antique pleated frosted-glass brass pendant lamp hanging overhead with exactly ONE thin gilded trim band around its rim; (2) upper-center-left: polished copper Belle Epoque espresso boiler fitted with a clean round blank cream brass dial (NO printed numbers!) whose black pointer needle aims diagonally LEFT-DOWN; (3) upper-right: gleaming hanging copper fluted brioche mold suspended from a brass wall rail with its curved handle facing LEFT; (4) mid-left: folded cream linen pastry apron draped neatly over a wooden peg displaying exactly TWO parallel woven burgundy ribbon stripes along its hem; (5) mid-center: tiered crystal pastry stand topped on its highest crown with exactly THREE pastel macarons (rose, pistachio, lemon); (6) mid-right: crystal pastry dome cloche resting on a marble stand topped with a classic solid round brass ball finial knob; (7) lower-left: ornate silver pastry tongs holding exactly TWO crisp white square sugar cubes beside a faceted crystal sugar bowl; (8) lower-right: delicate gilt-rimmed porcelain demitasse cup and saucer with a miniature gold spoon resting cleanly on the LEFT side of the saucer rim. Rich sunlit Montmartre warmth, razor-sharp detail, ZERO text, ZERO numerals, ZERO plain coffee mugs, ZERO cats, ZERO balloons.",
+    "plateBPrompt": "Edit ONLY the exact 8 well-spaced props from the reference Plate A image while keeping camera angle, lighting, marble veining, arched café windows, and every background pixel 100% locked and identical: (1) upper-left pendant lamp: add a clear SECOND thin gilded trim band parallel to the first band around the frosted-glass shade; (2) upper-center-left brass espresso boiler dial: swing the black pointer needle sharply clockwise so it points UP-RIGHT toward the red zone instead of left-down; (3) upper-right hanging copper brioche mold: flip the mold horizontally so its curved handle faces RIGHT instead of left; (4) mid-left folded linen apron: remove the lower burgundy ribbon stripe so only ONE single woven burgundy stripe remains along the hem; (5) mid-center tiered pastry stand crown: remove the top lemon macaron so only TWO pastel macarons sit on the peak instead of three; (6) mid-right crystal cloche dome: replace the solid round brass ball finial with an open dainty circular silver ring pull handle; (7) lower-left silver pastry tongs: tuck a clear THIRD white square sugar cube neatly inside the tongs beside the two existing cubes; (8) lower-right porcelain demitasse saucer: move the miniature gold spoon cleanly across to rest on the OPPOSITE RIGHT side of the saucer rim. ZERO other changes, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v8-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead Belle Epoque storybook gouache tabletop still-life inside the sunlit Parisian Clockwork Patisserie: blank beveled ivory-porcelain mosaic tile squares arranged neatly on a veined white marble pastry slab beside warm golden flaky croissants, a copper dusting sieve, and brass dividers. Warm sunlit morning glow, full-bleed framing, ZERO letters, ZERO numerals, ZERO text, ZERO coffee mugs."
+    },
+    {
+      "thumb": "v8-p03.webp",
+      "anchor": "assets-raw/art/vol8-porcelain-clean-colored.png",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache overhead tabletop still-life showing the exact completed jewel-toned French Limoges porcelain patisserie broadsheet print from the reference image resting warmly on a sunlit walnut-and-marble salon drafting table, flanked neatly by fine sable gilding brushes, porcelain watercolor dishes, and pastel pink rose petals. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p04.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the Parisian Clockwork Patisserie: a gleaming miniature chased silver Belle Epoque salon teapot resting beside dark ebony and ivory inlaid square mosaic tiles and delicate coiled copper pastry ribbons on warm veined marble. Full-bleed framing, ZERO letters, ZERO numerals, ZERO text."
+    },
+    {
+      "thumb": "v8-p05.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the Parisian Clockwork Patisserie: miniature vintage emerald-green, sunburst-gold, and copper confectionery stamp blocks embossed with tiny croissant, fleur-de-lis, and whisk reliefs (NO alphabet letters!) arranged inside a carved walnut patisserie box on warm marble. Full-bleed framing, ZERO letters, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p06.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the Parisian Clockwork Patisserie: a gleaming antique brass magnifying glass resting atop a parchment patisserie inventory sheet alongside miniature copper tartlet molds, brass pastry cutters, vanilla pods, and star anise on a sunlit copper bench. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p08.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the Parisian Clockwork Patisserie: four miniature glazed scalloped porcelain tasting dishes (sunburst gold, sage pistachio, celestial blue, royal plum) holding tiny colorful pastel macarons, gilded sugar pearls, miniature brass whisks, and silk satin ribbon bows arranged gracefully on warm veined marble. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p09.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the Parisian Clockwork Patisserie: a playful Parisian brass curiosity tray holding a tiny copper pastry bell balanced atop silver sugar tongs, interlocking brass tart rings, and delicate scalloped paper lace silhouettes glowing in sunlit morning rays. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p10.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache detective tabletop still-life inside the twilight Parisian Clockwork Patisserie: an empty lifted crystal pastry cloche standing over a gleaming porcelain plate bearing a single delicate flake of edible gold leaf and faint powdered-sugar footprints beside an antique brass jeweler's loupe and silver pastry fork on dark walnut wood. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v8-p11.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life inside the sunlit Parisian Clockwork Patisserie: an ornate brass clockwork revolving dessert carousel beside an inlaid ebony-and-ivory checkered marble board, antique gilded brass dip pen, and delicate glazed raspberry tartlets bathed in golden Montmartre window light. Full-bleed framing, ZERO text, ZERO letters, ZERO numerals."
+    }
+  ]
+}

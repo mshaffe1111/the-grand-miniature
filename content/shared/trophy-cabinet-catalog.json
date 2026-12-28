@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint7-trophy-cabinet",
+  "cabinetTitle": "The Collector's Trophy Cabinet",
+  "cabinetSubtitle": "Engraved Bronze, Silver, and Gold medallions struck for puzzle craft across all thirty-six disciplines.",
+  "designContract": {
+    "overallMilestoneFamilies": 5,
+    "overallMilestoneTiers": 15,
+    "genreCount": 36,
+    "genreTrophyTiers": 108,
+    "totalTrophyTiers": 123,
+    "maxTitleChars": 32,
+    "maxInscriptionChars": 64,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroVaultWords": true,
+    "presentation": "Walnut-and-brass collector medallion trays with engraved plaques—zero loud XP popups or blocky SaaS cards."
+  },
+  "tierDefinitions": {
+    "bronze": {
+      "label": "Bronze",
+      "rankOrder": 1,
+      "medalHex": "#7D4722",
+      "textOnMedalHex": "#F7F3E9",
+      "rimHex": "#B57342",
+      "motto": "First clean mark struck in the collector's ledger."
+    },
+    "silver": {
+      "label": "Silver",
+      "rankOrder": 2,
+      "medalHex": "#4A5662",
+      "textOnMedalHex": "#F7F3E9",
+      "rimHex": "#8D99A6",
+      "motto": "Seasoned parlor poise across sharper pages."
+    },
+    "gold": {
+      "label": "Gold",
+      "rankOrder": 3,
+      "medalHex": "#75520A",
+      "textOnMedalHex": "#F7F3E9",
+      "rimHex": "#D4A438",
+      "motto": "Master-grade deduction struck in solid gilt."
+    }
+  },
+  "cabinetUiCopy": {
+    "drawerHeading": "Royal Collector's Medallions",
+    "overallSectionTitle": "Grand Anthology Milestones",
+    "genreSectionTitle": "Thirty-Six Discipline Plaques",
+    "emptyCabinetLine": "Solve your first page to strike an opening Bronze medallion.",
+    "unlockedBannerLabel": "MEDALLION STRUCK",
+    "tierUpToast": "{tier} Medallion struck: {title}!",
+    "lockedHintLine": "Engraved bronze, silver, and gold plaques await your ink.",
+    "progressSummaryFormat": "{earned} of {total} Medallions Struck",
+    "filterLabels": {
+      "all": "All Thirty-Six",
+      "earned": "Struck",
+      "inProgress": "In Pursuit",
+      "goldOnly": "Solid Gold"
+    }
+  },
+  "overallMilestones": [
+    {
+      "id": "total-puzzles-solved",
+      "displayName": "Total Puzzles Solved",
+      "category": "volume",
+      "trackingMetric": "totalSolvedPuzzles",
+      "description": "Awarded for steady cumulative mastery across every issue and arcade folio.",
+      "tiers": {
+        "bronze": {
+          "id": "ms-solved-bronze",
+          "title": "Parlor Regular",
+          "threshold": 15,
+          "criteria": "Solve 15 puzzles across any volume or arcade mode.",
+          "inscription": "Fifteen clean pages turned; the fountain pen warms nicely."
+        },
+        "silver": {
+          "id": "ms-solved-silver",
+          "title": "Seasoned Anthologist",
+          "threshold": 60,
+          "criteria": "Solve 60 puzzles across volumes and arcade editions.",
+          "inscription": "Sixty crisp proofs logged without a single smudge."
+        },
+        "gold": {
+          "id": "ms-solved-gold",
+          "title": "Grand Miniature Laureate",
+          "threshold": 150,
+          "criteria": "Solve 150 puzzles across the entire anthology.",
+          "inscription": "One hundred fifty triumphs bound forever in gilt leather."
+        }
+      }
+    },
+    {
+      "id": "genre-variety-explorer",
+      "displayName": "Genre Variety Explorer",
+      "category": "breadth",
+      "trackingMetric": "distinctGenresSolved",
+      "description": "Awarded for venturing across wordplay, pure logic, paths, and illustrated art plates.",
+      "tiers": {
+        "bronze": {
+          "id": "ms-variety-bronze",
+          "title": "Curious Polymath",
+          "threshold": 6,
+          "criteria": "Conquer at least 1 puzzle in 6 distinct puzzle types.",
+          "inscription": "Six varied tables sampled with bright curiosity."
+        },
+        "silver": {
+          "id": "ms-variety-silver",
+          "title": "Renaissance Salonist",
+          "threshold": 18,
+          "criteria": "Conquer at least 1 puzzle in 18 distinct puzzle types.",
+          "inscription": "Half the grand cabinet mastered—fluent in words and logic."
+        },
+        "gold": {
+          "id": "ms-variety-gold",
+          "title": "Master of the Thirty-Six",
+          "threshold": 36,
+          "criteria": "Conquer at least 1 puzzle in all 36 locked puzzle types.",
+          "inscription": "Every last craft in the house conquered from cover to cover."
+        }
+      }
+    },
+    {
+      "id": "difficulty-conqueror",
+      "displayName": "Difficulty Conqueror",
+      "category": "rigor",
+      "trackingMetric": "difficultyTierClears",
+      "description": "Awarded for ascending from breezy warm-ups through sharp midweights to spicy master boards.",
+      "tiers": {
+        "bronze": {
+          "id": "ms-diff-bronze",
+          "title": "Morning Warm-Up Brass",
+          "threshold": 5,
+          "criteria": "Clear 5 Easy or Breezy puzzles across any genres.",
+          "inscription": "Crisp opening poise—five smooth warm-ups dispatched cleanly.",
+          "difficultyRequirement": "easy-breezy"
+        },
+        "silver": {
+          "id": "ms-diff-silver",
+          "title": "Wednesday Sharp Edge",
+          "threshold": 15,
+          "criteria": "Clear 15 Medium or Sharp puzzles across any genres.",
+          "inscription": "Fifteen midweek challenges outwitted with cool precision.",
+          "difficultyRequirement": "medium-sharp"
+        },
+        "gold": {
+          "id": "ms-diff-gold",
+          "title": "Apex Deduction Crown",
+          "threshold": 15,
+          "criteria": "Clear 15 Spicy or Master puzzles across any genres.",
+          "inscription": "Fifteen high-wire masterworks cracked with nerves of steel.",
+          "difficultyRequirement": "spicy-master"
+        }
+      }
+    },
+    {
+      "id": "atelier-art-patron",
+      "displayName": "Atelier Art Patron",
+      "category": "art-craft",
+      "trackingMetric": "illustratedArtPlatesCompleted",
+      "description": "Awarded for completing hand-inked coloring, seek-and-find, spot-the-difference, and dot-to-dot plates.",
+      "tiers": {
+        "bronze": {
+          "id": "ms-art-bronze",
+          "title": "Gallery Apprentice",
+          "threshold": 2,
+          "criteria": "Complete 2 illustrated art, coloring, or seek-and-find plates.",
+          "inscription": "Two framed studio plates examined with a keen eye."
+        },
+        "silver": {
+          "id": "ms-art-silver",
+          "title": "Curator of Fine Ink",
+          "threshold": 6,
+          "criteria": "Complete 6 illustrated art, coloring, or seek-and-find plates.",
+          "inscription": "Six gallery folios glazed, traced, and inspected clean."
+        },
+        "gold": {
+          "id": "ms-art-gold",
+          "title": "Royal Atelier Benefactor",
+          "threshold": 12,
+          "criteria": "Complete 12 illustrated art, coloring, or seek-and-find plates.",
+          "inscription": "Twelve museum plates preserved in dazzling archival detail."
+        }
+      }
+    },
+    {
+      "id": "vault-archivist",
+      "displayName": "Vault Archivist",
+      "category": "meta-vault",
+      "trackingMetric": "backCoverVaultsUnsealed",
+      "description": "Awarded for deducing hidden five-letter Back-Cover Vault combinations across collectible issues.",
+      "tiers": {
+        "bronze": {
+          "id": "ms-vault-bronze",
+          "title": "First Brass Tumbler",
+          "threshold": 1,
+          "criteria": "Unseal 1 Back-Cover Vault across any collectible issue.",
+          "inscription": "First brass lock clicked open—secret ink greets the light."
+        },
+        "silver": {
+          "id": "ms-vault-silver",
+          "title": "Keeper of Three Seals",
+          "threshold": 3,
+          "criteria": "Unseal 3 Back-Cover Vaults across collectible issues.",
+          "inscription": "Three stubborn iron clasps yielded to sharp deduction."
+        },
+        "gold": {
+          "id": "ms-vault-gold",
+          "title": "Sovereign Keymaster",
+          "threshold": 5,
+          "criteria": "Unseal 5 Back-Cover Vaults across collectible issues.",
+          "inscription": "Five locked worlds unsealed—the inner archive stands open."
+        }
+      }
+    }
+  ],
+  "genreTrophies": {
+    "mini-crossword": {
+      "genreKey": "mini-crossword",
+      "displayName": "Mini Crossword",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-mini-crossword-bronze",
+        "title": "Espresso Sprint Nib",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Mini Crossword board.",
+        "inscription": "Five-by-five ink dried before the kettle even whistled.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-mini-crossword-silver",
+        "title": "Quick-Wit Crosser",
+        "threshold": 3,
+        "criteria": "Solve 3 Mini Crossword boards, including 1 Medium or Sharp.",
+        "inscription": "Three brisk sprints filled cleanly across every seam.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-mini-crossword-gold",
+        "title": "Pocket-Grid Virtuoso",
+        "threshold": 8,
+        "criteria": "Solve 8 Mini Crossword boards, including 1 Spicy or Master.",
+        "inscription": "Eight rapid minis conquered without a single wrong cross.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "classic-crossword": {
+      "genreKey": "classic-crossword",
+      "displayName": "Classic Crossword",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-classic-crossword-bronze",
+        "title": "Fountain-Pen Initiate",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Classic Crossword board.",
+        "inscription": "First full grid inked cleanly from 1-Across to finish.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-classic-crossword-silver",
+        "title": "Midweek Ink Savant",
+        "threshold": 3,
+        "criteria": "Solve 3 Classic Crossword boards, including 1 Medium or Sharp.",
+        "inscription": "Three full grids untangled with crisp broadsheet wit.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-classic-crossword-gold",
+        "title": "Sunday Folio Sovereign",
+        "threshold": 8,
+        "criteria": "Solve 8 Classic Crossword boards, including 1 Spicy or Master.",
+        "inscription": "Eight classic crosswords mastered in timeless print style.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "whats-wrong": {
+      "genreKey": "whats-wrong",
+      "displayName": "What's Wrong?",
+      "isIllustratedArtGenre": true,
+      "bronze": {
+        "id": "tr-whats-wrong-bronze",
+        "title": "Raised-Eyebrow Spotter",
+        "threshold": 1,
+        "criteria": "Complete 1 illustrated What's Wrong? plate.",
+        "inscription": "Caught every sly studio blunder hiding in plain sight.",
+        "difficultyRequirement": "any"
+      },
+      "silver": {
+        "id": "tr-whats-wrong-silver",
+        "title": "Parlor Absurdity Scout",
+        "threshold": 2,
+        "criteria": "Complete 2 illustrated What's Wrong? plates across volumes.",
+        "inscription": "Two mischief plates audited down to the tiniest gag.",
+        "difficultyRequirement": "multi-volume"
+      },
+      "gold": {
+        "id": "tr-whats-wrong-gold",
+        "title": "Grand Nonsense Inspector",
+        "threshold": 3,
+        "criteria": "Complete 3 illustrated What's Wrong? plates with full mastery.",
+        "inscription": "Three full plates cleared—not one visual joke slips past.",
+        "difficultyRequirement": "pristine-or-all"
+      }
+    },
+    "hidden-pictures": {
+      "genreKey": "hidden-pictures",
+      "displayName": "Hidden Pictures",
+      "isIllustratedArtGenre": true,
+      "bronze": {
+        "id": "tr-hidden-pictures-bronze",
+        "title": "Brass Loupe Seeker",
+        "threshold": 1,
+        "criteria": "Complete 1 illustrated Hidden Pictures plate.",
+        "inscription": "Pinched, zoomed, and rescued ten camouflaged curios.",
+        "difficultyRequirement": "any"
+      },
+      "silver": {
+        "id": "tr-hidden-pictures-silver",
+        "title": "Curio Cabinet Scout",
+        "threshold": 2,
+        "criteria": "Complete 2 illustrated Hidden Pictures plates across volumes.",
+        "inscription": "Two hidden-object dioramas cataloged with sharp focus.",
+        "difficultyRequirement": "multi-volume"
+      },
+      "gold": {
+        "id": "tr-hidden-pictures-gold",
+        "title": "Master of Camouflage",
+        "threshold": 3,
+        "criteria": "Complete 3 illustrated Hidden Pictures plates with full mastery.",
+        "inscription": "Three studio plates swept clean—every tucked curio logged.",
+        "difficultyRequirement": "pristine-or-all"
+      }
+    },
+    "dot-to-dot": {
+      "genreKey": "dot-to-dot",
+      "displayName": "Dot-to-Dot",
+      "isIllustratedArtGenre": true,
+      "bronze": {
+        "id": "tr-dot-to-dot-bronze",
+        "title": "Steady-Hand Draftsman",
+        "threshold": 1,
+        "criteria": "Complete 1 illustrated Dot-to-Dot plate.",
+        "inscription": "Joined every numbered pin into one sweeping ink contour.",
+        "difficultyRequirement": "any"
+      },
+      "silver": {
+        "id": "tr-dot-to-dot-silver",
+        "title": "Copperplate Tracer",
+        "threshold": 2,
+        "criteria": "Complete 2 illustrated Dot-to-Dot plates across volumes.",
+        "inscription": "Two precision plates connected without missing a mark.",
+        "difficultyRequirement": "multi-volume"
+      },
+      "gold": {
+        "id": "tr-dot-to-dot-gold",
+        "title": "Master Silhouette Ink",
+        "threshold": 3,
+        "criteria": "Complete 3 illustrated Dot-to-Dot plates with full mastery.",
+        "inscription": "Three gallery contours drawn crisp as museum engravings.",
+        "difficultyRequirement": "pristine-or-all"
+      }
+    },
+    "coloring": {
+      "genreKey": "coloring",
+      "displayName": "Atelier Coloring",
+      "isIllustratedArtGenre": true,
+      "bronze": {
+        "id": "tr-coloring-bronze",
+        "title": "Pigment Apprentice",
+        "threshold": 1,
+        "criteria": "Complete 1 illustrated Atelier Coloring plate.",
+        "inscription": "Laid rich archival gouache cleanly inside every border.",
+        "difficultyRequirement": "any"
+      },
+      "silver": {
+        "id": "tr-coloring-silver",
+        "title": "Atelier Colorist",
+        "threshold": 2,
+        "criteria": "Complete 2 illustrated Atelier Coloring plates across volumes.",
+        "inscription": "Two collector plates glazed in balanced studio hues.",
+        "difficultyRequirement": "multi-volume"
+      },
+      "gold": {
+        "id": "tr-coloring-gold",
+        "title": "Master of Stained Glass",
+        "threshold": 3,
+        "criteria": "Complete 3 illustrated Atelier Coloring plates with full mastery.",
+        "inscription": "Three full luminous folios finished fit for framing.",
+        "difficultyRequirement": "pristine-or-all"
+      }
+    },
+    "nonogram": {
+      "genreKey": "nonogram",
+      "displayName": "Nonogram",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-nonogram-bronze",
+        "title": "Margin-Code Beginner",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Nonogram board.",
+        "inscription": "First hidden woodcut coaxed cleanly out of row clues.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-nonogram-silver",
+        "title": "Cross-Hatch Carver",
+        "threshold": 3,
+        "criteria": "Solve 3 Nonogram boards, including 1 Medium or Sharp.",
+        "inscription": "Three picture-logic grids shaded with pure deduction.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-nonogram-gold",
+        "title": "Woodcut Logic Artisan",
+        "threshold": 8,
+        "criteria": "Solve 8 Nonogram boards, including 1 Spicy or Master.",
+        "inscription": "Eight nonogram plates revealed with spotless precision.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "wordle": {
+      "genreKey": "wordle",
+      "displayName": "Five-Letter Wordle",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-wordle-bronze",
+        "title": "Five-Tile Sleuth",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Five-Letter Wordle board.",
+        "inscription": "Cracked a fresh five-letter mystery before the sixth row.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-wordle-silver",
+        "title": "Emerald-Row Strategist",
+        "threshold": 3,
+        "criteria": "Solve 3 Five-Letter Wordle boards, including 1 Medium or Sharp.",
+        "inscription": "Three words locked green via disciplined vowel deduction.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-wordle-gold",
+        "title": "Lexicon Sharp-Shooter",
+        "threshold": 8,
+        "criteria": "Solve 8 Five-Letter Wordle boards, including 1 Spicy or Master.",
+        "inscription": "Eight five-letter targets solved with surgical economy.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "word-search": {
+      "genreKey": "word-search",
+      "displayName": "Word Search",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-word-search-bronze",
+        "title": "Diagonal Eagle Eye",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Word Search board.",
+        "inscription": "Swept every hidden clue word cleanly off the letter grid.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-word-search-silver",
+        "title": "Letter-Grid Hunter",
+        "threshold": 3,
+        "criteria": "Solve 3 Word Search boards, including 1 Medium or Sharp.",
+        "inscription": "Three packed grids scanned forward, backward, and askew.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-word-search-gold",
+        "title": "Grand Word Hound",
+        "threshold": 8,
+        "criteria": "Solve 8 Word Search boards, including 1 Spicy or Master.",
+        "inscription": "Eight word searches cleared down to the final stray letter.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "connections": {
+      "genreKey": "connections",
+      "displayName": "Connections",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-connections-bronze",
+        "title": "Red-Herring Dodger",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Connections board.",
+        "inscription": "Sorted four sly categories without biting the decoy trap.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-connections-silver",
+        "title": "Lateral Linker",
+        "threshold": 3,
+        "criteria": "Solve 3 Connections boards, including 1 Medium or Sharp.",
+        "inscription": "Three sixteen-tile boards grouped cleanly across all tiers.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-connections-gold",
+        "title": "Purple-Tier Oracle",
+        "threshold": 8,
+        "criteria": "Solve 8 Connections boards, including 1 Spicy or Master.",
+        "inscription": "Eight Connections boards outsmarted—puns and traps alike.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "murdle": {
+      "genreKey": "murdle",
+      "displayName": "Murdle Logic Grid",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-murdle-bronze",
+        "title": "Parlor Magnifier",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Murdle Logic Grid board.",
+        "inscription": "Pinned down suspect, prop, and room with airtight logic.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-murdle-silver",
+        "title": "Drawing-Room Detective",
+        "threshold": 3,
+        "criteria": "Solve 3 Murdle Logic Grid boards, including 1 Medium or Sharp.",
+        "inscription": "Three classic whodunits cracked strictly on hard evidence.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-murdle-gold",
+        "title": "Chief Deduction Inspector",
+        "threshold": 8,
+        "criteria": "Solve 8 Murdle Logic Grid boards, including 1 Spicy or Master.",
+        "inscription": "Eight Murdle dossiers closed—Agatha herself would applaud.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "rebus": {
+      "genreKey": "rebus",
+      "displayName": "Visual Rebus",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-rebus-bronze",
+        "title": "Picture-Pun Reader",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Visual Rebus board.",
+        "inscription": "Decoded your first stacked-type idiom at a sharp glance.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-rebus-silver",
+        "title": "Typographic Wit",
+        "threshold": 3,
+        "criteria": "Solve 3 Visual Rebus boards, including 1 Medium or Sharp.",
+        "inscription": "Three clever visual wordplays read cleanly between lines.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-rebus-gold",
+        "title": "Grand Rebus Decipherer",
+        "threshold": 8,
+        "criteria": "Solve 8 Visual Rebus boards, including 1 Spicy or Master.",
+        "inscription": "Eight letter-art riddles solved with effortless sideways wit.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "hangman": {
+      "genreKey": "hangman",
+      "displayName": "Parlor Hangman",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-hangman-bronze",
+        "title": "Steady Rope Hand",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Parlor Hangman board.",
+        "inscription": "Saved the rig with sharp vowels and cool parlor nerve.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-hangman-silver",
+        "title": "Idiom Rescuer",
+        "threshold": 3,
+        "criteria": "Solve 3 Parlor Hangman boards, including 1 Medium or Sharp.",
+        "inscription": "Three classic turns of phrase deduced well ahead of trouble.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-hangman-gold",
+        "title": "Gallows-Free Wordsmith",
+        "threshold": 8,
+        "criteria": "Solve 8 Parlor Hangman boards, including 1 Spicy or Master.",
+        "inscription": "Eight witty idioms unmasked with crisp alphabetical flair.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "spot-the-difference": {
+      "genreKey": "spot-the-difference",
+      "displayName": "Spot the Difference",
+      "isIllustratedArtGenre": true,
+      "bronze": {
+        "id": "tr-spot-the-difference-bronze",
+        "title": "Twin-Plate Auditor",
+        "threshold": 1,
+        "criteria": "Complete 1 illustrated Spot the Difference plate.",
+        "inscription": "Caught every subtle brush swap across twin studio plates.",
+        "difficultyRequirement": "any"
+      },
+      "silver": {
+        "id": "tr-spot-the-difference-silver",
+        "title": "Archival Proofreader",
+        "threshold": 2,
+        "criteria": "Complete 2 illustrated Spot the Difference plates across volumes.",
+        "inscription": "Two matched scenes audited down to the finest gilt stroke.",
+        "difficultyRequirement": "multi-volume"
+      },
+      "gold": {
+        "id": "tr-spot-the-difference-gold",
+        "title": "Sovereign Eagle Eye",
+        "threshold": 3,
+        "criteria": "Complete 3 illustrated Spot the Difference plates with full mastery.",
+        "inscription": "Three twin-plate folios cleared—zero sneaky edits escaped.",
+        "difficultyRequirement": "pristine-or-all"
+      }
+    },
+    "sudoku": {
+      "genreKey": "sudoku",
+      "displayName": "Classic Sudoku",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-sudoku-bronze",
+        "title": "Nine-Digit Apprentice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Classic Sudoku board.",
+        "inscription": "Balanced every row, column, and box with clean pencilwork.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-sudoku-silver",
+        "title": "Pencil-Mark Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Classic Sudoku boards, including 1 Medium or Sharp.",
+        "inscription": "Three classic grids resolved via naked pairs and sharp scans.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-sudoku-gold",
+        "title": "Grand Sudoku Architect",
+        "threshold": 8,
+        "criteria": "Solve 8 Classic Sudoku boards, including 1 Spicy or Master.",
+        "inscription": "Eight Sudoku folios mastered with zero guessing needed.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "queens": {
+      "genreKey": "queens",
+      "displayName": "Crown Queens",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-queens-bronze",
+        "title": "First Royal Diadem",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Crown Queens board.",
+        "inscription": "Placed every brass crown safely clear of neighbors and rows.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-queens-silver",
+        "title": "Region-Exclusion Ace",
+        "threshold": 3,
+        "criteria": "Solve 3 Crown Queens boards, including 1 Medium or Sharp.",
+        "inscription": "Three royal boards crowned strictly by color-zone deduction.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-queens-gold",
+        "title": "Sovereign Crownmaster",
+        "threshold": 8,
+        "criteria": "Solve 8 Crown Queens boards, including 1 Spicy or Master.",
+        "inscription": "Eight Queen courts seated cleanly—zero regal clashes.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "maze": {
+      "genreKey": "maze",
+      "displayName": "Maze",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-maze-bronze",
+        "title": "Corridor Pathfinder",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Maze board.",
+        "inscription": "Threaded one clean unbroken ink line straight to the exit.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-maze-silver",
+        "title": "Labyrinth Cartographer",
+        "threshold": 3,
+        "criteria": "Solve 3 Maze boards, including 1 Medium or Sharp.",
+        "inscription": "Three winding corridors traced smoothly past every dead end.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-maze-gold",
+        "title": "Sovereign Navigator",
+        "threshold": 8,
+        "criteria": "Solve 8 Maze boards, including 1 Spicy or Master.",
+        "inscription": "Eight tangled labyrinths mastered in crisp single-stroke ink.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "zip": {
+      "genreKey": "zip",
+      "displayName": "Zip",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-zip-bronze",
+        "title": "Pin Connector",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Zip board.",
+        "inscription": "Linked every numbered pin cleanly across the full grid.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-zip-silver",
+        "title": "Circuit Weaver",
+        "threshold": 3,
+        "criteria": "Solve 3 Zip boards, including 1 Medium or Sharp.",
+        "inscription": "Three unbroken numbered ribbons sweeping every last square.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-zip-gold",
+        "title": "Grand Ribbon Master",
+        "threshold": 8,
+        "criteria": "Solve 8 Zip boards, including 1 Spicy or Master.",
+        "inscription": "Eight full-grid pin paths closed cleanly without a single gap.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "codeword": {
+      "genreKey": "codeword",
+      "displayName": "Cipher Codeword",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-codeword-bronze",
+        "title": "Number-Key Breaker",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Cipher Codeword board.",
+        "inscription": "Cracked all twenty-six numbered tiles from bare starter ink.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-codeword-silver",
+        "title": "Frequency Analyst",
+        "threshold": 3,
+        "criteria": "Solve 3 Cipher Codeword boards, including 1 Medium or Sharp.",
+        "inscription": "Three full cipher crosswords decoded from letter patterns.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-codeword-gold",
+        "title": "Master of Twenty-Six",
+        "threshold": 8,
+        "criteria": "Solve 8 Cipher Codeword boards, including 1 Spicy or Master.",
+        "inscription": "Eight Codeword grids unlocked—every numeral cleanly named.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "letter-wheel": {
+      "genreKey": "letter-wheel",
+      "displayName": "Letter Wheel",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-letter-wheel-bronze",
+        "title": "Center-Hub Spinner",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Letter Wheel board.",
+        "inscription": "Wove crisp everyday words around the golden hub letter.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-letter-wheel-silver",
+        "title": "Spoke-Word Collector",
+        "threshold": 3,
+        "criteria": "Solve 3 Letter Wheel boards, including 1 Medium or Sharp.",
+        "inscription": "Three brass wheels spun clean through pangram and all.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-letter-wheel-gold",
+        "title": "Golden Wheel Maestro",
+        "threshold": 8,
+        "criteria": "Solve 8 Letter Wheel boards, including 1 Spicy or Master.",
+        "inscription": "Eight Letter Wheels mastered with abundant vocabulary.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "word-ladder": {
+      "genreKey": "word-ladder",
+      "displayName": "Word Ladder",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-word-ladder-bronze",
+        "title": "Single-Rung Climber",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Word Ladder board.",
+        "inscription": "Morphed one word cleanly into another one letter at a time.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-word-ladder-silver",
+        "title": "Stepwise Alchemist",
+        "threshold": 3,
+        "criteria": "Solve 3 Word Ladder boards, including 1 Medium or Sharp.",
+        "inscription": "Three lexical ladders climbed with crisp minimal rungs.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-word-ladder-gold",
+        "title": "Grand Rung Strategist",
+        "threshold": 8,
+        "criteria": "Solve 8 Word Ladder boards, including 1 Spicy or Master.",
+        "inscription": "Eight Word Ladders scaled cleanly from base to summit.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "cryptogram": {
+      "genreKey": "cryptogram",
+      "displayName": "Cryptogram",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-cryptogram-bronze",
+        "title": "Cipher Desk Novice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Cryptogram board.",
+        "inscription": "Unscrambled a classic maxim straight out of shifting ink.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-cryptogram-silver",
+        "title": "Substitution Savant",
+        "threshold": 3,
+        "criteria": "Solve 3 Cryptogram boards, including 1 Medium or Sharp.",
+        "inscription": "Three bijective quotes decoded without a single wrong guess.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-cryptogram-gold",
+        "title": "Royal Cryptographer",
+        "threshold": 8,
+        "criteria": "Solve 8 Cryptogram boards, including 1 Spicy or Master.",
+        "inscription": "Eight witty epigrams unlocked from pure letter cadence.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "clockwork-bridges": {
+      "genreKey": "clockwork-bridges",
+      "displayName": "Clockwork Bridges",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-clockwork-bridges-bronze",
+        "title": "Brass Span Joiner",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Clockwork Bridges board.",
+        "inscription": "Coupled every gear island cleanly with zero crossing struts.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-clockwork-bridges-silver",
+        "title": "Viaduct Engineer",
+        "threshold": 3,
+        "criteria": "Solve 3 Clockwork Bridges boards, including 1 Medium or Sharp.",
+        "inscription": "Three connected bridge networks balanced to exact loads.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-clockwork-bridges-gold",
+        "title": "Master Bridgewright",
+        "threshold": 8,
+        "criteria": "Solve 8 Clockwork Bridges boards, including 1 Spicy or Master.",
+        "inscription": "Eight Hashi layouts spanning true in one unbroken circuit.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "gilded-calcudoku": {
+      "genreKey": "gilded-calcudoku",
+      "displayName": "Gilded Calcudoku",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-gilded-calcudoku-bronze",
+        "title": "Brass Cage Balancer",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Gilded Calcudoku board.",
+        "inscription": "Squared every arithmetic cage across clean Latin rows.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-gilded-calcudoku-silver",
+        "title": "Exchequer Auditor",
+        "threshold": 3,
+        "criteria": "Solve 3 Gilded Calcudoku boards, including 1 Medium or Sharp.",
+        "inscription": "Three Calcudoku ledgers factored smoothly to the digit.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-gilded-calcudoku-gold",
+        "title": "Treasury Mint Master",
+        "threshold": 8,
+        "criteria": "Solve 8 Gilded Calcudoku boards, including 1 Spicy or Master.",
+        "inscription": "Eight golden arithmetic grids reconciled with pure logic.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "lantern-gallery": {
+      "genreKey": "lantern-gallery",
+      "displayName": "Lantern Gallery",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-lantern-gallery-bronze",
+        "title": "First Wick Lighter",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Lantern Gallery board.",
+        "inscription": "Bathed every gallery tile in warm glow with zero glare.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-lantern-gallery-silver",
+        "title": "Corridor Lamplighter",
+        "threshold": 3,
+        "criteria": "Solve 3 Lantern Gallery boards, including 1 Medium or Sharp.",
+        "inscription": "Three Akari halls illuminated around crisp numbered walls.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-lantern-gallery-gold",
+        "title": "Keeper of the Lamps",
+        "threshold": 8,
+        "criteria": "Solve 8 Lantern Gallery boards, including 1 Spicy or Master.",
+        "inscription": "Eight grand galleries lit spotless—not one shadow left.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "cross-wordle": {
+      "genreKey": "cross-wordle",
+      "displayName": "Cross-Wordle",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-cross-wordle-bronze",
+        "title": "Tile-Swap Initiate",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Cross-Wordle board.",
+        "inscription": "Aligned six crossing words cleanly within par brass swaps.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-cross-wordle-silver",
+        "title": "Waffle-Grid Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Cross-Wordle boards, including 1 Medium or Sharp.",
+        "inscription": "Three intersecting boards locked emerald with crisp economy.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-cross-wordle-gold",
+        "title": "Master Tile Swapper",
+        "threshold": 8,
+        "criteria": "Solve 8 Cross-Wordle boards, including 1 Spicy or Master.",
+        "inscription": "Eight Cross-Wordle galleys solved right near optimal swaps.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "clockwork-jumble": {
+      "genreKey": "clockwork-jumble",
+      "displayName": "Clockwork Jumble",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-clockwork-jumble-bronze",
+        "title": "Anagram Unscrambler",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Clockwork Jumble board.",
+        "inscription": "Decoded four clean scrambles to land the final adult pun.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-clockwork-jumble-silver",
+        "title": "Punchline Mechanic",
+        "threshold": 3,
+        "criteria": "Solve 3 Clockwork Jumble boards, including 1 Medium or Sharp.",
+        "inscription": "Three brass Jumbles untangled straight to the laugh line.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-clockwork-jumble-gold",
+        "title": "Grand Jumble Wit",
+        "threshold": 8,
+        "criteria": "Solve 8 Clockwork Jumble boards, including 1 Spicy or Master.",
+        "inscription": "Eight witty pun boards cracked with brisk verbal agility.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "brass-filigree": {
+      "genreKey": "brass-filigree",
+      "displayName": "Brass Filigree",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-brass-filigree-bronze",
+        "title": "First Wire Loop",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Brass Filigree board.",
+        "inscription": "Wound one unbroken brass circuit cleanly around every clue.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-brass-filigree-silver",
+        "title": "Filigree Scrollsmith",
+        "threshold": 3,
+        "criteria": "Solve 3 Brass Filigree boards, including 1 Medium or Sharp.",
+        "inscription": "Three Slitherlink loops closed with zero forks or islands.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-brass-filigree-gold",
+        "title": "Gilded Loop Engraver",
+        "threshold": 8,
+        "criteria": "Solve 8 Brass Filigree boards, including 1 Spicy or Master.",
+        "inscription": "Eight filigree grids traced in one continuous golden line.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "golden-thread": {
+      "genreKey": "golden-thread",
+      "displayName": "Golden Thread",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-golden-thread-bronze",
+        "title": "Theme-Word Weaver",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Golden Thread board.",
+        "inscription": "Found the spangram and cleared every themed word clean.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-golden-thread-silver",
+        "title": "Loom-Grid Embroiderer",
+        "threshold": 3,
+        "criteria": "Solve 3 Golden Thread boards, including 1 Medium or Sharp.",
+        "inscription": "Three cloth letter grids stitched neatly to the last tile.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-golden-thread-gold",
+        "title": "Master of the Spangram",
+        "threshold": 8,
+        "criteria": "Solve 8 Golden Thread boards, including 1 Spicy or Master.",
+        "inscription": "Eight Golden Thread folios woven clean from edge to edge.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "brass-kakuro": {
+      "genreKey": "brass-kakuro",
+      "displayName": "Brass Kakuro",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-brass-kakuro-bronze",
+        "title": "Cross-Sum Initiate",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Brass Kakuro board.",
+        "inscription": "Balanced intersecting digit sums with zero repeated numbers.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-brass-kakuro-silver",
+        "title": "Sum-Ledger Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Brass Kakuro boards, including 1 Medium or Sharp.",
+        "inscription": "Three Kakuro runs factored neatly via unique combinations.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-brass-kakuro-gold",
+        "title": "Master of Cross-Sums",
+        "threshold": 8,
+        "criteria": "Solve 8 Brass Kakuro boards, including 1 Spicy or Master.",
+        "inscription": "Eight brass Kakuro boards tallied with pure arithmetic poise.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "lantern-tents": {
+      "genreKey": "lantern-tents",
+      "displayName": "Lantern Tents",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-lantern-tents-bronze",
+        "title": "Campground Setter",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Lantern Tents board.",
+        "inscription": "Pitched every canvas tent cleanly beside its matching tree.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-lantern-tents-silver",
+        "title": "Meadow Quartermaster",
+        "threshold": 3,
+        "criteria": "Solve 3 Lantern Tents boards, including 1 Medium or Sharp.",
+        "inscription": "Three grove grids arranged with zero touching tent corners.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-lantern-tents-gold",
+        "title": "Grand Pavilion Warden",
+        "threshold": 8,
+        "criteria": "Solve 8 Lantern Tents boards, including 1 Spicy or Master.",
+        "inscription": "Eight Lantern Tents meadows pitched in spotless symmetry.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "clockwork-skyscrapers": {
+      "genreKey": "clockwork-skyscrapers",
+      "displayName": "Clockwork Skyscrapers",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-clockwork-skyscrapers-bronze",
+        "title": "Skyline Surveyor",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Clockwork Skyscrapers board.",
+        "inscription": "Stacked tiered brass towers matching every street-level view.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-clockwork-skyscrapers-silver",
+        "title": "Horizon Sight-Setter",
+        "threshold": 3,
+        "criteria": "Solve 3 Clockwork Skyscrapers boards, including 1 Medium or Sharp.",
+        "inscription": "Three Latin skylines raised cleanly from edge visibility.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-clockwork-skyscrapers-gold",
+        "title": "Grand Spire Architect",
+        "threshold": 8,
+        "criteria": "Solve 8 Clockwork Skyscrapers boards, including 1 Spicy or Master.",
+        "inscription": "Eight Skyscrapers blocks built tall—zero obstructed views.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "starlight-battle": {
+      "genreKey": "starlight-battle",
+      "displayName": "Starlight Battle",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-starlight-battle-bronze",
+        "title": "First Star Placer",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Starlight Battle board.",
+        "inscription": "Seated twin brass stars cleanly across every row and zone.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-starlight-battle-silver",
+        "title": "Constellation Keeper",
+        "threshold": 3,
+        "criteria": "Solve 3 Starlight Battle boards, including 1 Medium or Sharp.",
+        "inscription": "Three Star Battle boards aligned with zero diagonal touches.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-starlight-battle-gold",
+        "title": "Astral Logic Laureate",
+        "threshold": 8,
+        "criteria": "Solve 8 Starlight Battle boards, including 1 Spicy or Master.",
+        "inscription": "Eight Starlight grids balanced cleanly across every region.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "clockwork-tectonic": {
+      "genreKey": "clockwork-tectonic",
+      "displayName": "Clockwork Tectonic",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-clockwork-tectonic-bronze",
+        "title": "Zone-Digit Novice",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Clockwork Tectonic board.",
+        "inscription": "Filled every shaped chamber cleanly with zero neighbor clashes.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-clockwork-tectonic-silver",
+        "title": "Chamber-Grid Tactician",
+        "threshold": 3,
+        "criteria": "Solve 3 Clockwork Tectonic boards, including 1 Medium or Sharp.",
+        "inscription": "Three Suguru layouts settled strictly by adjacency logic.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-clockwork-tectonic-gold",
+        "title": "Grand Tectonic Mason",
+        "threshold": 8,
+        "criteria": "Solve 8 Clockwork Tectonic boards, including 1 Spicy or Master.",
+        "inscription": "Eight Tectonic boards fitted tight—zero touching twins.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "brass-hitori": {
+      "genreKey": "brass-hitori",
+      "displayName": "Brass Hitori",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-brass-hitori-bronze",
+        "title": "Duplicate Shifter",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Brass Hitori board.",
+        "inscription": "Shaded stray twin numbers while keeping white paths linked.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-brass-hitori-silver",
+        "title": "Continuity Sculptor",
+        "threshold": 3,
+        "criteria": "Solve 3 Brass Hitori boards, including 1 Medium or Sharp.",
+        "inscription": "Three Hitori grids pruned cleanly with zero walled-off tiles.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-brass-hitori-gold",
+        "title": "Master of White Space",
+        "threshold": 8,
+        "criteria": "Solve 8 Brass Hitori boards, including 1 Spicy or Master.",
+        "inscription": "Eight Hitori boards cleared—every open corridor connected.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    },
+    "brass-nurikabe": {
+      "genreKey": "brass-nurikabe",
+      "displayName": "Brass Nurikabe",
+      "isIllustratedArtGenre": false,
+      "bronze": {
+        "id": "tr-brass-nurikabe-bronze",
+        "title": "Island Shaper",
+        "threshold": 1,
+        "criteria": "Solve 1 Easy or opening Brass Nurikabe board.",
+        "inscription": "Carved crisp numbered islands inside one winding dark canal.",
+        "difficultyRequirement": "easy-or-any"
+      },
+      "silver": {
+        "id": "tr-brass-nurikabe-silver",
+        "title": "Canal Cartographer",
+        "threshold": 3,
+        "criteria": "Solve 3 Brass Nurikabe boards, including 1 Medium or Sharp.",
+        "inscription": "Three Nurikabe boards sculpted with zero two-by-two pools.",
+        "difficultyRequirement": "medium-or-sharp"
+      },
+      "gold": {
+        "id": "tr-brass-nurikabe-gold",
+        "title": "Grand Archipelago Mason",
+        "threshold": 8,
+        "criteria": "Solve 8 Brass Nurikabe boards, including 1 Spicy or Master.",
+        "inscription": "Eight Nurikabe waters joined clean around every island.",
+        "difficultyRequirement": "spicy-or-master"
+      }
+    }
+  }
+}

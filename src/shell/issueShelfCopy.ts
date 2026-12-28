@@ -66,11 +66,17 @@ export interface IssueShelfCopy {
   shelfTitle: string;
   shelfSubtitle: string;
   issues: IssueShelfEntry[];
+  upcomingIssues?: IssueShelfEntry[];
   customFolioShelfCard: CustomFolioShelfCard;
   arcadeVolumeMeta?: ArcadeVolumeMeta;
 }
 
 export const ISSUE_SHELF_COPY: IssueShelfCopy = rawShelfJson as unknown as IssueShelfCopy;
+
+const ALL_SHELF_ISSUES: IssueShelfEntry[] = [
+  ...ISSUE_SHELF_COPY.issues,
+  ...(ISSUE_SHELF_COPY.upcomingIssues ?? []),
+].sort((a, b) => a.issueNumber - b.issueNumber);
 
 /** Known bundled cover art plates mapped strictly by canonical coverAssetSlug (zero speculative 404 probes!) */
 const VERIFIED_SHELF_COVERS: Record<string, string> = {
@@ -79,6 +85,8 @@ const VERIFIED_SHELF_COVERS: Record<string, string> = {
   'vol3-cover-gramophone': './assets/art/vol3-cover.webp',
   'vol4-cover-express': './assets/art/vol4-cover.webp',
   'vol4-cover-midnight-express': './assets/art/vol4-cover.webp',
+  'vol5-cover-observatory': './assets/art/vol5-cover.webp',
+  'vol5-cover-botanical-observatory': './assets/art/vol5-cover.webp',
   'bonus-cover-brass-arcade': './assets/art/arcade-cover.webp',
   'bonus-cover-brass-arcade2': './assets/art/arcade2-cover.webp',
 };
@@ -100,13 +108,33 @@ export function getArcadeMarginReaction(kind: PuzzleKind): ArcadeMarginReaction 
 }
 
 export function getIssueShelfEntry(issueNumber: number): IssueShelfEntry | null {
-  return ISSUE_SHELF_COPY.issues.find((i) => i.issueNumber === issueNumber) ?? null;
+  return ALL_SHELF_ISSUES.find((i) => i.issueNumber === issueNumber) ?? null;
 }
 
 export function getUpcomingShelfIssues(currentIssueNumber: number): IssueShelfEntry[] {
-  return ISSUE_SHELF_COPY.issues
-    .filter((i) => i.issueNumber > currentIssueNumber)
-    .sort((a, b) => a.issueNumber - b.issueNumber);
+  return ALL_SHELF_ISSUES.filter((i) => i.issueNumber > currentIssueNumber).sort(
+    (a, b) => a.issueNumber - b.issueNumber,
+  );
+}
+
+/**
+ * Returns canonical future anthology editions (e.g. Issues 06–10 once Vol. 05 publishes)
+ * strictly excluding every numbered issue already present in publishedVolumes.
+ */
+export function getAnthologyUpcomingEditions(
+  publishedVolumes?: ReadonlyArray<{
+    volumeId: string;
+    issueNumber: number;
+    editionLabel?: string;
+  }>,
+): IssueShelfEntry[] {
+  const publishedIssueNums = new Set<number>();
+  for (const vol of publishedVolumes ?? []) {
+    if (!isArcadeVolume(vol.volumeId, vol.editionLabel)) {
+      publishedIssueNums.add(vol.issueNumber);
+    }
+  }
+  return ALL_SHELF_ISSUES.filter((issue) => !publishedIssueNums.has(issue.issueNumber));
 }
 
 /** Returns relative art path ONLY when that issue's cover asset is verified bundled (zero 404s!) */

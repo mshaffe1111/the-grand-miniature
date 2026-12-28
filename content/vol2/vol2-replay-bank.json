@@ -937,7 +937,7 @@
     {
       "id": "lw04-pelican-pier",
       "order": 4,
-      "title": "Pelican Pier",
+      "title": "Harbor Pier",
       "center": "P",
       "outer": [
         "A",
@@ -951,7 +951,7 @@
         "PELICAN",
         "PINNACLE"
       ],
-      "flavorNote": "Two crisp coastal pangrams plus forty-three everyday words—zero S-plurals!",
+      "flavorNote": "Two crisp coastal pangrams plus forty-three lively everyday words!",
       "validWords": [
         "ALPINE",
         "APPEAL",
@@ -1001,7 +1001,7 @@
     {
       "id": "lw05-barnacle-bay",
       "order": 5,
-      "title": "Barnacle Bay",
+      "title": "Tidepool Cove",
       "center": "B",
       "outer": [
         "A",
@@ -1014,7 +1014,7 @@
       "featuredPangrams": [
         "BARNACLE"
       ],
-      "flavorNote": "Anchored by BARNACLE with thirty-three punchy words—zero cheap S-plurals!",
+      "flavorNote": "Thirty-three punchy coastal words built around a hidden eight-letter pangram!",
       "validWords": [
         "ABLE",
         "BALE",
@@ -1060,7 +1060,7 @@
       "difficulty": "medium",
       "tierLabel": "Brisk Breeze",
       "shortTitle": "Sextant Chart 9×9",
-      "title": "Sextant Chart 9×9",
+      "title": "Sextant Map 9×9",
       "boxRows": 3,
       "boxCols": 3,
       "givensCount": 34,
@@ -2169,7 +2169,7 @@
       "difficulty": "medium",
       "shortTitle": "Harbor Press 7×7",
       "title": "Harbor Press 7×7",
-      "authorNote": "Fourteen fresh everyday answers anchored by twin seven-letter marquees.",
+      "authorNote": "Classic newspaper-style wordplay tailored for unhurried solving.",
       "rows": 7,
       "cols": 7,
       "grid": [
@@ -2313,7 +2313,7 @@
       "difficulty": "spicy",
       "shortTitle": "Atlas Parade 7×7",
       "title": "Atlas Parade 7×7",
-      "authorNote": "Fresh symmetrical 7×7 chartroom grid—100% disjoint from Issue 1–3 grids.",
+      "authorNote": "Crisp everyday vocabulary woven into a handsome parlor grid.",
       "rows": 7,
       "cols": 7,
       "grid": [

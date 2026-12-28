@@ -23,6 +23,9 @@ const MICRO_VARIANCE_CUES = new Set<FoleyCueId>([
   'pencil_stroke',
   'page_flip',
   'ui_click',
+  'brass_wire_snap',
+  'glass_lantern_chime',
+  'ivory_tile_clack',
 ]);
 
 const HERO_FOLEY_CUES = new Set<FoleyCueId>([
@@ -31,8 +34,19 @@ const HERO_FOLEY_CUES = new Set<FoleyCueId>([
   'vault_unlock',
 ]);
 
-const RAPID_DEBOUNCE_CUES = new Set<FoleyCueId>(['pencil_stroke', 'pencil_tap']);
+const RAPID_DEBOUNCE_CUES = new Set<FoleyCueId>([
+  'pencil_stroke',
+  'pencil_tap',
+  'brass_wire_snap',
+]);
 const RAPID_DEBOUNCE_MS = 40;
+
+const FALLBACK_CUE_MAP: Partial<Record<FoleyCueId, { cue: FoleyCueId; pitchMult: number }>> = {
+  vault_unlock: { cue: 'success_chime', pitchMult: 1.06 },
+  brass_wire_snap: { cue: 'dot_snap', pitchMult: 1.06 },
+  glass_lantern_chime: { cue: 'reveal_pop', pitchMult: 1.12 },
+  ivory_tile_clack: { cue: 'key_tap', pitchMult: 0.94 },
+};
 
 interface ActiveVoice {
   source: AudioBufferSourceNode;
@@ -199,10 +213,10 @@ export class FoleyEngine implements AudioEngine {
     }
 
     const effectiveCue = this.resolveAvailableCue(cue);
-    const effectiveOptions =
-      cue === 'vault_unlock' && effectiveCue !== 'vault_unlock'
-        ? { ...options, pitchRate: options?.pitchRate ?? 1.06 }
-        : options;
+    const fallbackSpec = effectiveCue !== cue ? FALLBACK_CUE_MAP[cue] : undefined;
+    const effectiveOptions = fallbackSpec
+      ? { ...options, pitchRate: options?.pitchRate ?? fallbackSpec.pitchMult }
+      : options;
 
     const pool = this.decodedPools.get(effectiveCue);
     if (!pool || pool.length === 0) {
@@ -220,11 +234,12 @@ export class FoleyEngine implements AudioEngine {
     this.triggerBuffer(ctx, effectiveCue, buffer, effectiveOptions);
   }
 
-  /** Gracefully map newly added hero cues (e.g. vault_unlock) to success_chime if dedicated stems are not yet in manifest.json */
+  /** Gracefully map newly added Sprint 5/6 cues to existing decoded stems if not yet listed in manifest.json */
   private resolveAvailableCue(cue: FoleyCueId): FoleyCueId {
     if (this.variantPaths.has(cue)) return cue;
-    if (cue === 'vault_unlock' && this.variantPaths.has('success_chime')) {
-      return 'success_chime';
+    const fallback = FALLBACK_CUE_MAP[cue];
+    if (fallback && this.variantPaths.has(fallback.cue)) {
+      return fallback.cue;
     }
     return cue;
   }
@@ -296,6 +311,9 @@ export class FoleyEngine implements AudioEngine {
       'stamp_slam',
       'success_chime',
       'vault_unlock',
+      'brass_wire_snap',
+      'glass_lantern_chime',
+      'ivory_tile_clack',
     ];
     for (const cue of core) {
       if (this.variantPaths.has(cue)) {

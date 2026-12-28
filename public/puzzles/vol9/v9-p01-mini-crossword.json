@@ -1,8 +1,8 @@
 {
   "id": "v9-p01-mini-crossword",
   "kind": "mini-crossword",
-  "title": "Alpine Chalet Warm-Up 5\u00d75",
-  "authorNote": "180\u00b0 symmetrical winter sprint crossing WOOLY, ROOST, and SOLO\u2014100% fresh vs Vols 1\u20138.",
+  "title": "Alpine Chalet Warm-Up 5×5",
+  "authorNote": "A brisk fireside winter warm-up with ten lively everyday entries.",
   "rows": 5,
   "cols": 5,
   "solutionGrid": [
@@ -19,7 +19,7 @@
       "row": 0,
       "col": 2,
       "answer": "RIB",
-      "clue": "Tease playfully\u2014or a curved umbrella spoke"
+      "clue": "Tease playfully—or a curved umbrella spoke"
     },
     {
       "number": 4,
@@ -27,7 +27,7 @@
       "row": 1,
       "col": 1,
       "answer": "SODA",
-      "clue": "Fizzy fountain pop\u2014or baking ___ leavening scones"
+      "clue": "Fizzy fountain pop—or baking ___ leavening scones"
     },
     {
       "number": 5,
@@ -43,7 +43,7 @@
       "row": 3,
       "col": 0,
       "answer": "ELSE",
-      "clue": "Otherwise\u2014as in 'what ___ hides inside the dome?'"
+      "clue": "Otherwise—as in 'what ___ hides inside the dome?'"
     },
     {
       "number": 7,
@@ -59,7 +59,7 @@
       "row": 0,
       "col": 2,
       "answer": "ROOST",
-      "clue": "Perch for the night\u2014like our carved wooden cuckoo"
+      "clue": "Perch for the night—like our carved wooden cuckoo"
     },
     {
       "number": 2,
@@ -67,7 +67,7 @@
       "row": 0,
       "col": 3,
       "answer": "IDLE",
-      "clue": "Paused calmly between turns\u2014never our busy studio!"
+      "clue": "Paused calmly between turns—never our busy studio!"
     },
     {
       "number": 3,
@@ -75,7 +75,7 @@
       "row": 0,
       "col": 4,
       "answer": "BAY",
-      "clue": "Fragrant stew leaf\u2014or sheltered alpine inlet"
+      "clue": "Fragrant stew leaf—or sheltered alpine inlet"
     },
     {
       "number": 4,
@@ -83,7 +83,7 @@
       "row": 1,
       "col": 1,
       "answer": "SOLO",
-      "clue": "Single-handed performance\u2014or quiet evening solve"
+      "clue": "Single-handed performance—or quiet evening solve"
     },
     {
       "number": 5,
@@ -91,7 +91,7 @@
       "row": 2,
       "col": 0,
       "answer": "WED",
-      "clue": "Tie the knot beneath winter bells\u2014or midweek abbr."
+      "clue": "Tie the knot beneath winter bells—or midweek abbr."
     }
   ]
 }

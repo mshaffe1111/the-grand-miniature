@@ -9,11 +9,18 @@ import {
 } from '../../contracts';
 import { getWordLadderSolvedLine, getWordLadderWitLine } from '../shared/livingWorldWit';
 import { getVol2WordLadderReplayPool } from '../shared/vol2ReplayBank';
-import { stripTransientUndoForSave } from '../shared/saveHygiene';
 import {
-  getCachedWave5bModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyWordLadders,
   isCampaignPuzzleId,
-  loadWave5bModule,
+  loadLazyWordLadders,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -51,41 +58,43 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   const baseReplayPool = useMemo(() => getVol2WordLadderReplayPool(puzzle), [puzzle]);
   const { extras: wave5Ladders, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () =>
-      getCachedWave5bModule()?.getWave5WordLadders(
-        baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords,
-      ) ?? null,
-    () =>
-      loadWave5bModule().then((m) =>
-        m.getWave5WordLadders(baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords),
-      ),
-    `ladder-w5b:${puzzle.id}`,
+    () => getCachedLazyWordLadders(baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords),
+    () => loadLazyWordLadders(baseReplayPool[0]?.allowedWords ?? puzzle.allowedWords),
+    `ladder-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5Ladders.length === 0) return baseReplayPool;
     const seen = new Set(baseReplayPool.map((b) => b.id));
     return [...baseReplayPool, ...wave5Ladders.filter((b) => !seen.has(b.id))];
   }, [baseReplayPool, wave5Ladders]);
-  const [replayIndex, setReplayIndex] = useState<number>(() => {
-    const savedIdx = (savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
-  });
+  const [replayIndex, setReplayIndex] = useState<number>(() =>
+    resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordLadderState & { replayIndex?: number; boardId?: string }) | null,
+    ),
+  );
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
   const [state, setState] = useState<WordLadderState>(() =>
-    hydrateWordLadderState(activePuzzle, savedState),
+    hydrateWordLadderState(activePuzzle, guardSavedStateForBoard(savedState, activePuzzle.id)),
   );
-  const deepLadderHydratedRef = useRef(false);
+  const deepLadderHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepLadderHydratedRef.current) return;
-    const savedIdx = (savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    if (lazyLoading || deepLadderHydratedForRef.current === puzzle.id) return;
+    deepLadderHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordLadderState & { replayIndex?: number; boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepLadderHydratedRef.current = true;
       const targetBoard = replayPool[savedIdx] ?? puzzle;
       setReplayIndex(savedIdx);
       replayIndexRef.current = savedIdx;
       activePuzzleRef.current = targetBoard;
-      const next = hydrateWordLadderState(targetBoard, savedState);
+      const next = hydrateWordLadderState(
+        targetBoard,
+        guardSavedStateForBoard(savedState, targetBoard.id),
+      );
       setState(next);
       stateRef.current = next;
       solvedFiredRef.current = isWordLadderSolved(next, targetBoard);
@@ -104,14 +113,22 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<WordLadderState | null | undefined>(savedState);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const savedIdx = (savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
-    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const clampedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (WordLadderState & { replayIndex?: number; boardId?: string }) | null,
+    );
     const targetBoard = replayPool[clampedIdx] ?? puzzle;
     setReplayIndex(clampedIdx);
     replayIndexRef.current = clampedIdx;
     activePuzzleRef.current = targetBoard;
-    const next = hydrateWordLadderState(targetBoard, savedState);
+    const next = hydrateWordLadderState(
+      targetBoard,
+      guardSavedStateForBoard(savedState, targetBoard.id),
+    );
     setState(next);
     stateRef.current = next;
     setShaking(false);
@@ -138,14 +155,16 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
       setShaking(false);
       setToastText('');
       startedAtRef.current = Date.now();
-      setReplayIndex(0);
-      replayIndexRef.current = 0;
-      activePuzzleRef.current = puzzle;
+      const curIdx = Math.min(Math.max(0, replayIndexRef.current), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      setReplayIndex(curIdx);
+      replayIndexRef.current = curIdx;
+      activePuzzleRef.current = curBoard;
       const fresh = createInitialWordLadderState();
       stateRef.current = fresh;
       setState(fresh);
     }
-  }, [puzzle, savedState]);
+  }, [puzzle, replayPool, savedState]);
 
   const editableRungs = useMemo(() => getEditableRungs(activePuzzle), [activePuzzle]);
   const wordLen = getWordLength(activePuzzle);
@@ -156,14 +175,19 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
     externalSolved,
     isSolvedNow,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => stripTransientUndoForSave({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () =>
       computeWordLadderProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused:
-      lazyLoading &&
-      ((savedState as (WordLadderState & { replayIndex?: number }) | null)?.replayIndex ?? 0) >=
-        baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (WordLadderState & { replayIndex?: number; boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const activeRung = !isSolvedNow ? editableRungs[activeIdx] ?? null : null;
 
@@ -175,7 +199,7 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
       stateRef.current = next;
       setState(next);
       onStateChange(
-        stripTransientUndoForSave(envelope),
+        withBoardSaveStamp(envelope, targetBoard.id),
         computeWordLadderProgressPercent(next, targetBoard),
       );
 
@@ -183,8 +207,10 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: 'easy',
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine:
@@ -199,20 +225,51 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
     [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextBoard = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      setShaking(false);
+      setToastText('');
+      startedAtRef.current = Date.now();
+      setReplayIndex(clampedIdx);
+      replayIndexRef.current = clampedIdx;
+      activePuzzleRef.current = nextBoard;
+      onPlayFoley('page_flip');
+      persistState(createInitialWordLadderState(), nextBoard, clampedIdx);
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handlePlayBonusBoard = useCallback(() => {
     if (replayPool.length <= 1) return;
     const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
-    const nextBoard = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setShaking(false);
-    setToastText('');
-    startedAtRef.current = Date.now();
-    setReplayIndex(nextIdx);
-    replayIndexRef.current = nextIdx;
-    activePuzzleRef.current = nextBoard;
-    onPlayFoley('page_flip');
-    persistState(createInitialWordLadderState(), nextBoard, nextIdx);
-  }, [onPlayFoley, persistState, puzzle, replayPool]);
+    handleJumpToBoard(nextIdx);
+  }, [handleJumpToBoard, replayPool.length]);
+
+  const ladderSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title:
+          sanitizeBoardTitle(b.title) ||
+          `${b.startWord.toUpperCase()} → ${b.endWord.toUpperCase()}`,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: ladderSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Publish Shell PaperKeyboard spec (ENTER, zero <input> tags!)
   useEffect(() => {
@@ -221,7 +278,7 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
       primaryActionLabel: 'ENTER',
       primaryActionId: 'ENTER',
     });
-  }, [isSolvedNow, onKeyboardSpecChange]);
+  }, [activePuzzle.id, isSolvedNow, onKeyboardSpecChange, replayIndex]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -235,7 +292,7 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   // Crisp rung clue in Context Strip (<= 65 chars per contract, zero slicing!)
   useEffect(() => {
     const counter = `${state.solvedRungs.length} / ${editableRungs.length}`;
-    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
         label: `LADDER COMPLETE${boardTag}`,
@@ -655,6 +712,7 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
         <button
           type="button"
           data-word-ladder-next="true"
+          data-next-puzzle-btn="true"
           onClick={handlePlayBonusBoard}
           style={{
             minHeight: '44px',
@@ -678,8 +736,8 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
           }}
         >
           {replayIndex + 1 < replayPool.length
-            ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
-            : `Replay Board (1/${replayPool.length}) →`}
+            ? `Next Ladder (#${replayIndex + 2}/${replayPool.length}) →`
+            : `Replay #1/${replayPool.length} →`}
         </button>
       )}
     </div>

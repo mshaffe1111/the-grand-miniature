@@ -1,8 +1,8 @@
 {
   "id": "v6-p11-classic-crossword",
   "kind": "classic-crossword",
-  "title": "Abyssal Finale 7\u00d77: Tidal Edition",
-  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing EDITION and TIDAL\u2014fourteen crisp everyday words, zero repeats vs Vols 1\u20135.",
+  "title": "Abyssal Finale 7×7: Tidal Edition",
+  "authorNote": "Fourteen crisp everyday words crowning our submerged lighthouse library.",
   "rows": 7,
   "cols": 7,
   "solutionGrid": [
@@ -29,7 +29,7 @@
       "row": 1,
       "col": 0,
       "answer": "ICED",
-      "clue": "Chilled with cubes\u2014like summer tea or espresso"
+      "clue": "Chilled with cubes—like summer tea or espresso"
     },
     {
       "number": 6,
@@ -61,7 +61,7 @@
       "row": 5,
       "col": 3,
       "answer": "RARE",
-      "clue": "Prized by book hunters\u2014or lightly seared steak"
+      "clue": "Prized by book hunters—or lightly seared steak"
     },
     {
       "number": 13,
@@ -77,7 +77,7 @@
       "row": 0,
       "col": 0,
       "answer": "DIRE",
-      "clue": "Urgent and perilous\u2014as in '___ straits'"
+      "clue": "Urgent and perilous—as in '___ straits'"
     },
     {
       "number": 2,
@@ -85,7 +85,7 @@
       "row": 0,
       "col": 1,
       "answer": "ACID",
-      "clue": "Sharp citrus tang\u2014or classic copperplate etcher"
+      "clue": "Sharp citrus tang—or classic copperplate etcher"
     },
     {
       "number": 3,
@@ -93,7 +93,7 @@
       "row": 0,
       "col": 2,
       "answer": "DEVIL",
-      "clue": "Mischievous imp\u2014as in 'speak of the ___'"
+      "clue": "Mischievous imp—as in 'speak of the ___'"
     },
     {
       "number": 5,
@@ -125,7 +125,7 @@
       "row": 3,
       "col": 6,
       "answer": "NEED",
-      "clue": "Genuine necessity\u2014as in 'a friend in ___'"
+      "clue": "Genuine necessity—as in 'a friend in ___'"
     }
   ]
 }

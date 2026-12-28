@@ -1,11 +1,25 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
-  getCachedPack11Module,
+  appendSolvedBoardId,
+  formatNextSequentialBoardCta,
+  getDifficultyBadgeMeta,
+  pickNextSequentialBoardIndex,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  getSolvedBoardIdsForPuzzle,
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyGildedCalcudoku,
   isCampaignPuzzleId,
-  loadPack11Module,
+  loadLazyGildedCalcudoku,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -53,9 +67,9 @@ export const GildedCalcudokuView: React.FC<
   const baseSeedPool = useMemo(() => getGildedCalcudokuSeedPool(puzzle), [puzzle]);
   const { extras: pack11Boards, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedPack11Module()?.getPack11GildedCalcudoku() ?? null,
-    () => loadPack11Module().then((m) => m.getPack11GildedCalcudoku()),
-    `gc-p11:${puzzle.id}`,
+    () => getCachedLazyGildedCalcudoku(),
+    () => loadLazyGildedCalcudoku(),
+    `gc-lazy:${puzzle.id}`,
   );
   const seedPool = useMemo(() => {
     if (pack11Boards.length === 0) return baseSeedPool;
@@ -66,12 +80,12 @@ export const GildedCalcudokuView: React.FC<
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateCalcudokuState(seedPool[idx] ?? puzzle, savedState, idx);
   });
-  const deepGcHydratedRef = useRef(false);
+  const deepGcHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepGcHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepGcHydratedForRef.current === puzzle.id) return;
+    deepGcHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
     if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
-      deepGcHydratedRef.current = true;
       const targetBoard = seedPool[savedIdx] ?? puzzle;
       const next = hydrateCalcudokuState(targetBoard, savedState, savedIdx);
       setState(next);
@@ -88,10 +102,9 @@ export const GildedCalcudokuView: React.FC<
   const evaluation = useMemo(() => evaluateCalcudoku(state, activePuzzle), [activePuzzle, state]);
 
   const [noticeText, setNoticeText] = useState<string>('');
-  const [stageBox, setStageBox] = useState<{ width: number; height: number }>({
-    width: 374,
-    height: 460,
-  });
+  const [stageBox, setStageBox] = useState<{ width: number; height: number }>(() =>
+    viewportMode === 'landscape' ? { width: 520, height: 268 } : { width: 374, height: 460 },
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stateRef = useRef(state);
@@ -162,7 +175,10 @@ export const GildedCalcudokuView: React.FC<
     return () => window.clearTimeout(t);
   }, []);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -194,10 +210,11 @@ export const GildedCalcudokuView: React.FC<
       halfwayFiredRef.current = false;
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialCalcudokuState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialCalcudokuState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -215,22 +232,27 @@ export const GildedCalcudokuView: React.FC<
   const persistState = useCallback(
     (next: GildedCalcudokuState, boardOverride?: GildedCalcudokuData) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
-      stateRef.current = next;
-      activePuzzleRef.current = targetBoard;
-      setState(next);
-      const pct = computeCalcudokuProgressPercent(next, targetBoard);
-      onStateChange(withBoardSaveStamp(next, targetBoard.id), pct);
-
       const ev = evaluateCalcudoku(next, targetBoard);
+      const finalState: GildedCalcudokuState = ev.isSolved
+        ? { ...next, solvedBoardIds: appendSolvedBoardId(next.solvedBoardIds, targetBoard.id) }
+        : next;
+      stateRef.current = finalState;
+      activePuzzleRef.current = targetBoard;
+      setState(finalState);
+      const pct = computeCalcudokuProgressPercent(finalState, targetBoard);
+      onStateChange(withBoardSaveStamp(finalState, targetBoard.id), pct);
+
       if (ev.isSolved) {
         setNoticeText('');
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
-            hintsUsed: next.hintsUsed,
+            hintsUsed: finalState.hintsUsed,
             summaryLine: targetBoard.revealToast ?? GILDED_CALCUDOKU_WIT.winQuip,
           });
         }
@@ -257,7 +279,7 @@ export const GildedCalcudokuView: React.FC<
       maxDigit: activePuzzle.size,
       activeLogicTool: state.tool,
     });
-  }, [activePuzzle.size, evaluation.isSolved, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.id, activePuzzle.size, evaluation.isSolved, onKeyboardSpecChange, replayIndex, state.tool]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -270,7 +292,7 @@ export const GildedCalcudokuView: React.FC<
   }, [evaluation.isSolved, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (evaluation.isSolved) {
       onContextStripChange({
         label: `CALCUDOKU${boardTag}`,
@@ -398,18 +420,89 @@ export const GildedCalcudokuView: React.FC<
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleDigitEntry, onPlayFoley, persistState]);
 
+  const handleJumpToLedger = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const curBoard = activePuzzleRef.current;
+      const curSolved = evaluateCalcudoku(stateRef.current, curBoard).isSolved;
+      const solvedIds = curSolved
+        ? appendSolvedBoardId(stateRef.current.solvedBoardIds, curBoard.id)
+        : stateRef.current.solvedBoardIds ?? [];
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(
+        { ...createInitialCalcudokuState(nextBoard, clampedIdx), solvedBoardIds: solvedIds },
+        nextBoard,
+      );
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: seedPool.length,
+        items: seedPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Calcudoku #${idx + 1}`,
+          difficulty: b.difficulty,
+          solved: solvedIds.includes(b.id),
+        })),
+      });
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextLedger = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialCalcudokuState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    const curBoard = activePuzzleRef.current;
+    const curSolved = evaluateCalcudoku(stateRef.current, curBoard).isSolved;
+    const mergedSolved = new Set<string>([
+      ...(stateRef.current.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (curSolved) mergedSolved.add(curBoard.id);
+    const nextIdx = pickNextSequentialBoardIndex(seedPool, curIdx, Array.from(mergedSolved));
+    handleJumpToLedger(nextIdx);
+  }, [handleJumpToLedger, puzzle.id, seedPool]);
+
+  const mergedSolvedIds = useMemo(() => {
+    const solvedSet = new Set<string>([
+      ...(state.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (evaluation.isSolved) solvedSet.add(activePuzzle.id);
+    return Array.from(solvedSet);
+  }, [activePuzzle.id, evaluation.isSolved, puzzle.id, state.solvedBoardIds]);
+
+  const nextSequentialIdx = useMemo(
+    () => pickNextSequentialBoardIndex(seedPool, replayIndex, mergedSolvedIds),
+    [mergedSolvedIds, replayIndex, seedPool],
+  );
+
+  const gcSummaryItems = useMemo(() => {
+    const solvedSet = new Set(mergedSolvedIds);
+    return seedPool.map((b, idx) => ({
+      index: idx,
+      id: b.id,
+      title: sanitizeBoardTitle(b.title) || `Calcudoku #${idx + 1}`,
+      difficulty: b.difficulty,
+      solved: solvedSet.has(b.id),
+    }));
+  }, [mergedSolvedIds, seedPool]);
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    nextIndex: nextSequentialIdx,
+    items: gcSummaryItems,
+    isCurrentSolved: evaluation.isSolved,
+    lazyLoading,
+    onJumpToBoard: handleJumpToLedger,
+  });
 
   useEffect(() => {
     registerHandle({
@@ -455,16 +548,22 @@ export const GildedCalcudokuView: React.FC<
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const isDesktop = viewportMode === 'desktop';
+  const sideDockLandscape = isLandscape && stageBox.width >= 380;
 
   const n = activePuzzle.size;
   const bezelPadPx = isTight || isLandscape ? 4 : 6;
   const bezelChromePx = bezelPadPx * 2 + 10;
-  const availW = stageBox.width - 12 - bezelChromePx;
-  const availH = stageBox.height - (isLandscape ? 16 : isTight ? 54 : 64) - bezelChromePx;
+  const sideColReserve = sideDockLandscape ? 168 : 0;
+  const availW = Math.max(150, stageBox.width - 12 - sideColReserve - bezelChromePx);
+  const availH = Math.max(
+    132,
+    stageBox.height - (sideDockLandscape ? 8 : isLandscape ? 54 : isTight ? 54 : 64) - bezelChromePx,
+  );
 
   const computedCell = Math.floor(Math.min(availW / n, availH / n));
-  const fallbackCell = isDesktop ? (n === 5 ? 64 : 56) : isLandscape ? (n === 5 ? 52 : 44) : n === 5 ? 60 : 52;
-  const cellPx = Math.max(42, Math.min(isDesktop ? 68 : 64, computedCell > 30 ? computedCell : fallbackCell));
+  const fallbackCell = isDesktop ? (n === 5 ? 64 : 56) : isLandscape ? (n === 5 ? 46 : 38) : n === 5 ? 60 : 52;
+  const minCell = isLandscape ? 26 : 42;
+  const cellPx = Math.max(minCell, Math.min(isDesktop ? 68 : 64, computedCell > 22 ? computedCell : fallbackCell));
   const boardPx = cellPx * n;
 
   const selectedCageId = cageIndex.cageIdGrid[state.selectedRow]?.[state.selectedCol] ?? '';
@@ -474,14 +573,14 @@ export const GildedCalcudokuView: React.FC<
       ref={containerRef}
       style={{
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: sideDockLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: isLandscape ? 'center' : 'flex-start',
-        gap: isTight || isLandscape ? '5px' : '8px',
+        gap: sideDockLandscape ? '12px' : isTight || isLandscape ? '5px' : '8px',
         width: '100%',
         height: '100%',
         paddingTop: isTight || isLandscape ? '2px' : '6px',
-        paddingBottom: '4px',
+        paddingBottom: isLandscape ? '2px' : '4px',
         paddingLeft: '6px',
         paddingRight: '6px',
         boxSizing: 'border-box',
@@ -661,10 +760,10 @@ export const GildedCalcudokuView: React.FC<
                     <span
                       style={{
                         fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                        fontSize: `${Math.max(19, Math.min(26, Math.round(cellPx * 0.44)))}px`,
+                        fontSize: `${Math.max(15, Math.min(26, Math.round(cellPx * 0.44)))}px`,
                         fontWeight: 800,
                         lineHeight: 1,
-                        paddingTop: anchorCage ? '9px' : '2px',
+                        paddingTop: anchorCage ? (cellPx < 42 ? '7px' : '9px') : '2px',
                         color: isDuplicate || isCageMismatch
                           ? PRINT_PALETTE.vermilion
                           : isHinted
@@ -708,68 +807,106 @@ export const GildedCalcudokuView: React.FC<
       {/* Editorial Status & Post-Solve Ledger Switcher */}
       <div
         style={{
-          width: `${boardPx + bezelPadPx * 2 + 4}px`,
+          width: sideDockLandscape ? 'clamp(136px, 28%, 196px)' : `${boardPx + bezelPadPx * 2 + 4}px`,
           maxWidth: '100%',
+          minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          gap: '4px',
-          flexShrink: 0,
+          alignItems: sideDockLandscape ? 'flex-start' : 'center',
+          gap: '6px',
+          flexShrink: sideDockLandscape ? 1 : 0,
         }}
       >
         <div
           aria-live="polite"
-          data-calc-notice="true"
           style={{
             minHeight: '20px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: sideDockLandscape ? 'flex-start' : 'center',
+            gap: '6px',
             fontSize: '12px',
             fontWeight: 700,
-            textAlign: 'center',
+            textAlign: sideDockLandscape ? 'left' : 'center',
             color:
               evaluation.duplicateCells.size > 0 || evaluation.mismatchedCageIds.length > 0
                 ? PRINT_PALETTE.vermilion
                 : '#5A3E10',
           }}
         >
-          {noticeText ||
-            (evaluation.isSolved
-              ? activePuzzle.revealToast ?? GILDED_CALCUDOKU_WIT.winQuip
-              : `${evaluation.satisfiedCageCount}/${evaluation.totalCageCount} cages balanced · ${
-                  state.tool === 'pencil' ? 'Graphite Mode ON' : 'Ink Mode'
-                }`)}
+          {(() => {
+            const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
+            return (
+              <span
+                data-difficulty-tier={tierMeta.label.toLowerCase()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '1px 5px',
+                  borderTop: `1px solid ${tierMeta.borderColor}`,
+                  borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+                  backgroundColor: tierMeta.bgColor,
+                  color: tierMeta.inkColor,
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.1,
+                  flexShrink: 0,
+                }}
+              >
+                {tierMeta.label}
+              </span>
+            );
+          })()}
+          <span data-calc-notice="true">
+            {noticeText ||
+              (evaluation.isSolved
+                ? activePuzzle.revealToast ?? GILDED_CALCUDOKU_WIT.winQuip
+                : `${evaluation.satisfiedCageCount}/${evaluation.totalCageCount} cages balanced · ${
+                    state.tool === 'pencil' ? 'Graphite Mode ON' : 'Ink Mode'
+                  }`)}
+          </span>
         </div>
 
-        {evaluation.isSolved && seedPool.length > 1 && (
-          <button
-            type="button"
-            data-calc-next="true"
-            onClick={handlePlayNextLedger}
-            style={{
-              minHeight: '44px',
-              padding: '0 16px',
-              borderTopWidth: '1.5px',
-              borderBottomWidth: '2.5px',
-              borderLeftWidth: '0px',
-              borderRightWidth: '0px',
-              borderStyle: 'solid',
-              borderTopColor: '#C9A045',
-              borderBottomColor: '#735318',
-              borderLeftColor: 'transparent',
-              borderRightColor: 'transparent',
-              backgroundColor: '#EFE4CE',
-              color: PUZZLE_CSS_TOKENS.ink,
-              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-              fontSize: '13px',
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-              cursor: 'pointer',
-            }}
-          >
-            {replayIndex + 1 < seedPool.length
-              ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
-              : `Replay Board (1/${seedPool.length}) →`}
-          </button>
-        )}
+        {evaluation.isSolved && seedPool.length > 1 && (() => {
+          const nextBoard = seedPool[nextSequentialIdx];
+          const allSolved = seedPool.every((b) => mergedSolvedIds.includes(b.id));
+          return (
+            <button
+              type="button"
+              data-calc-next="true"
+              data-next-puzzle-btn="true"
+              data-next-board-id={nextBoard?.id}
+              data-next-board-index={nextSequentialIdx}
+              data-next-difficulty={nextBoard?.difficulty ?? 'medium'}
+              onClick={handlePlayNextLedger}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PUZZLE_CSS_TOKENS.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {formatNextSequentialBoardCta(seedPool.length, nextSequentialIdx, allSolved)}
+            </button>
+          );
+        })()}
       </div>
     </div>
   );

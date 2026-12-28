@@ -11,9 +11,17 @@ import {
 import { getRebusWrongNudge } from '../shared/livingWorldWit';
 import { getRebusReplayPool } from '../shared/vol1ReplayBank';
 import {
-  getCachedWave5cModule,
+  guardSavedStateForBoard,
+  isSavedBoardPendingLazy,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyRebusGalleries,
   isCampaignPuzzleId,
-  loadWave5cModule,
+  loadLazyRebusGalleries,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -1292,9 +1300,9 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   const baseReplayPool = useMemo(() => getRebusReplayPool(puzzle), [puzzle]);
   const { extras: wave5RebusGalleries, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5cModule()?.getWave5RebusGalleries() ?? null,
-    () => loadWave5cModule().then((m) => m.getWave5RebusGalleries()),
-    `rebus-w5c:${puzzle.id}`,
+    () => getCachedLazyRebusGalleries(),
+    () => loadLazyRebusGalleries(),
+    `rebus-lazy:${puzzle.id}`,
   );
   const replayPool = useMemo(() => {
     if (wave5RebusGalleries.length === 0) return baseReplayPool;
@@ -1354,51 +1362,99 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   }, [baseReplayPool, wave5RebusGalleries]);
 
   const [state, setState] = useState<RebusState>(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
-    return hydrateRebusState(replayPool[idx] ?? puzzle, savedState);
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (RebusState & { boardId?: string }) | null,
+    );
+    const target = replayPool[idx] ?? puzzle;
+    const guarded = guardSavedStateForBoard(savedState, target.id);
+    return hydrateRebusState(target, guarded ? { ...guarded, replayIndex: idx } : null);
   });
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), replayPool.length - 1);
   const activePuzzle = replayPool[replayIndex] ?? puzzle;
 
   // Re-hydrate deep saved Wave 5 gallery once lazy chunk finishes loading
-  const deepRebusHydratedRef = useRef(false);
+  const deepRebusHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepRebusHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepRebusHydratedForRef.current === puzzle.id) return;
+    deepRebusHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (RebusState & { boardId?: string }) | null,
+    );
     if (savedIdx >= baseReplayPool.length && savedIdx < replayPool.length) {
-      deepRebusHydratedRef.current = true;
       const target = replayPool[savedIdx] ?? puzzle;
-      const next = hydrateRebusState(target, savedState);
+      const guarded = guardSavedStateForBoard(savedState, target.id);
+      const next = hydrateRebusState(
+        target,
+        guarded ? { ...guarded, replayIndex: savedIdx } : null,
+      );
       setState(next);
       stateRef.current = next;
       activePuzzleRef.current = target;
+      solvedFiredRef.current = isRebusGallerySolved(next, target);
     }
   }, [baseReplayPool.length, lazyLoading, puzzle, replayPool, savedState]);
 
   const [shaking, setShaking] = useState(false);
   const [toastText, setToastText] = useState('');
+  const wrongPendingClearRef = useRef(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isRebusGallerySolved(state, activePuzzle));
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<RebusState | null | undefined>(savedState);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
-    const idx = Math.min(Math.max(0, savedState?.replayIndex ?? 0), replayPool.length - 1);
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
+    const idx = resolveSavedBoardIndex(
+      replayPool,
+      savedState as (RebusState & { boardId?: string }) | null,
+    );
     const targetPuzzle = replayPool[idx] ?? puzzle;
-    const next = hydrateRebusState(targetPuzzle, savedState);
+    const guarded = guardSavedStateForBoard(savedState, targetPuzzle.id);
+    const next = hydrateRebusState(
+      targetPuzzle,
+      guarded ? { ...guarded, replayIndex: idx } : null,
+    );
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetPuzzle;
     setShaking(false);
     setToastText('');
-    solvedFiredRef.current =
-      isRebusGallerySolved(next, targetPuzzle) || (idx === 0 && externalSolved);
+    solvedFiredRef.current = isRebusGallerySolved(next, targetPuzzle);
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.solvedIds.length > 0 ||
+      (stateRef.current.replayIndex ?? 0) > 0 ||
+      stateRef.current.currentInput.length > 0;
+    if (prevSaved != null && savedState == null && (hasProgress || solvedFiredRef.current)) {
+      solvedFiredRef.current = false;
+      wrongPendingClearRef.current = false;
+      setShaking(false);
+      setToastText('');
+      startedAtRef.current = Date.now();
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, replayPool.length - 1));
+      const curBoard = replayPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialRebusState(curIdx);
+      stateRef.current = fresh;
+      activePuzzleRef.current = curBoard;
+      setState(fresh);
+    }
+  }, [puzzle, replayPool, savedState]);
 
   const activeItem = activePuzzle.items[state.activeIndex] ?? activePuzzle.items[0];
   const isCardSolved = activeItem ? state.solvedIds.includes(activeItem.id) : false;
@@ -1408,10 +1464,18 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
     externalSolved,
     isSolvedNow: isAllSolved,
     healKey: `${puzzle.id}:${replayIndex}`,
-    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getEnvelope: () =>
+      withBoardSaveStamp(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current.id,
+      ),
     getProgressPercent: () => computeRebusProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
-    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseReplayPool.length,
+    paused: isSavedBoardPendingLazy(
+      baseReplayPool,
+      savedState as (RebusState & { boardId?: string }) | null,
+      lazyLoading,
+    ),
   });
   const isHintShown = activeItem ? state.hintShownIds.includes(activeItem.id) : false;
 
@@ -1421,23 +1485,56 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
       stateRef.current = next;
       activePuzzleRef.current = targetPuz;
       setState(next);
-      onStateChange(next, computeRebusProgressPercent(next, targetPuz));
+      onStateChange(
+        withBoardSaveStamp(next, targetPuz.id),
+        computeRebusProgressPercent(next, targetPuz),
+      );
     },
     [onStateChange],
   );
 
+  const handleJumpToGallery = useCallback(
+    (targetIdx: number) => {
+      if (replayPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), replayPool.length - 1);
+      const nextPuzzle = replayPool[clampedIdx] ?? puzzle;
+      solvedFiredRef.current = false;
+      wrongPendingClearRef.current = false;
+      setShaking(false);
+      setToastText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      const fresh = createInitialRebusState(clampedIdx);
+      persistState(fresh, nextPuzzle);
+    },
+    [onPlayFoley, persistState, puzzle, replayPool],
+  );
+
   const handleSwitchReplayGallery = useCallback(() => {
     if (replayPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % replayPool.length;
-    const nextPuzzle = replayPool[nextIdx] ?? puzzle;
-    solvedFiredRef.current = false;
-    setShaking(false);
-    setToastText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    const fresh = createInitialRebusState(nextIdx);
-    persistState(fresh, nextPuzzle);
-  }, [onPlayFoley, persistState, puzzle, replayIndex, replayPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+    handleJumpToGallery((curIdx + 1) % replayPool.length);
+  }, [handleJumpToGallery, replayPool.length]);
+
+  const rebusSummaryItems = useMemo(
+    () =>
+      replayPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Rebus Gallery #${idx + 1}`,
+        solved: idx === replayIndex && isAllSolved,
+      })),
+    [isAllSolved, replayIndex, replayPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: rebusSummaryItems,
+    isCurrentSolved: isAllSolved,
+    lazyLoading,
+    onJumpToBoard: handleJumpToGallery,
+  });
 
   // Publish Shell PaperKeyboard spec (zero <input> tags!)
   useEffect(() => {
@@ -1446,7 +1543,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
       primaryActionLabel: 'ENTER',
       primaryActionId: 'ENTER',
     });
-  }, [isAllSolved, isCardSolved, onKeyboardSpecChange]);
+  }, [activePuzzle.id, isAllSolved, isCardSolved, onKeyboardSpecChange, replayIndex]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -1461,10 +1558,9 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   useEffect(() => {
     const totalCards = activePuzzle.items.length;
     const counter = `${state.solvedIds.length} / ${totalCards}`;
-    const prefix = replayIndex > 0 ? 'BONUS' : 'REBUS';
     if (isAllSolved) {
       onContextStripChange({
-        label: replayIndex > 0 ? 'BONUS CLEAR' : 'GALLERY CLEAR',
+        label: 'GALLERY CLEAR',
         text: `All ${totalCards} visual wordplay cards decoded!`,
         counter,
       });
@@ -1476,7 +1572,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
       });
     } else {
       onContextStripChange({
-        label: `${prefix} ${state.activeIndex + 1}/${totalCards}`,
+        label: totalCards > 1 ? `CARD ${state.activeIndex + 1} OF ${totalCards}` : 'REBUS',
         text: 'Type the hidden phrase (spaces optional).',
         counter,
       });
@@ -1498,6 +1594,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
     if (outcome.kind === 'empty' || outcome.kind === 'already-solved') return;
 
     if (outcome.kind === 'wrong') {
+      wrongPendingClearRef.current = true;
       onPlayFoley('error_thud');
       setShaking(true);
       const currentItem = puz.items[stateRef.current.activeIndex];
@@ -1512,6 +1609,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
       return;
     }
 
+    wrongPendingClearRef.current = false;
     persistState(next, puz);
     setToastText('');
 
@@ -1519,8 +1617,10 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
       onPlayFoley('success_chime');
       if (!solvedFiredRef.current) {
         solvedFiredRef.current = true;
-        onSolved({
+        notifyBoardSolved(onSolved, {
           puzzleId: puzzle.id,
+          boardId: puz.id,
+          difficulty: 'medium',
           elapsedMs: Date.now() - startedAtRef.current,
           hintsUsed: next.hintsUsed,
           summaryLine: `All ${puz.items.length} visual wordplay cards solved!`,
@@ -1538,12 +1638,24 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
     return keyboardChannel.subscribe((ev) => {
       const puz = activePuzzleRef.current;
       if (ev.type === 'char') {
-        const next = appendRebusChar(stateRef.current, puz, ev.value);
+        let baseState = stateRef.current;
+        if (wrongPendingClearRef.current) {
+          wrongPendingClearRef.current = false;
+          setShaking(false);
+          setToastText('');
+          baseState = { ...baseState, currentInput: '' };
+        }
+        const next = appendRebusChar(baseState, puz, ev.value);
         if (next !== stateRef.current) {
           onPlayFoley('key_tap');
           persistState(next, puz);
         }
       } else if (ev.type === 'backspace') {
+        if (wrongPendingClearRef.current) {
+          wrongPendingClearRef.current = false;
+          setShaking(false);
+          setToastText('');
+        }
         const next = backspaceRebus(stateRef.current, ev.clearWord);
         if (next !== stateRef.current) {
           onPlayFoley('key_backspace');
@@ -1558,10 +1670,18 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   // Allow PC physical Spacebar nicely alongside Shell keyboardChannel
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === ' ' && !isCardSolved && !isAllSolved) {
         e.preventDefault();
         const puz = activePuzzleRef.current;
-        const next = appendRebusChar(stateRef.current, puz, ' ');
+        let baseState = stateRef.current;
+        if (wrongPendingClearRef.current) {
+          wrongPendingClearRef.current = false;
+          setShaking(false);
+          setToastText('');
+          baseState = { ...baseState, currentInput: '' };
+        }
+        const next = appendRebusChar(baseState, puz, ' ');
         if (next !== stateRef.current) persistState(next, puz);
       }
     };
@@ -1586,12 +1706,14 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
         // Not applicable
       },
       reset() {
+        const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), replayPool.length - 1);
+        const curPuz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setShaking(false);
         setToastText('');
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialRebusState(0), puzzle);
+        persistState(createInitialRebusState(curIdx), curPuz);
       },
       zoomReset() {
         // Fits natively without zoom
@@ -1833,7 +1955,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
         >
           {/* Pin Next Card / Play 2 Bonus Cards AT THE TOP so Win Drawer NEVER covers it! */}
           {(!isAllSolved || replayPool.length > 1) && (
-            <div style={{ marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ marginBottom: '6px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
               {!isAllSolved ? (
                 <button
                   type="button"
@@ -1858,6 +1980,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                 <button
                   type="button"
                   data-rebus-bonus-btn="true"
+                  data-next-puzzle-btn="true"
                   onClick={handleSwitchReplayGallery}
                   style={{
                     minHeight: '44px',
@@ -1879,9 +2002,9 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  {replayIndex === 0
-                    ? `Play ${replayPool[1]?.items.length ?? 2} Bonus Cards →`
-                    : 'Back to Main Gallery →'}
+                  {replayIndex + 1 < replayPool.length
+                    ? `Next Set (#${replayIndex + 2}/${replayPool.length}) →`
+                    : `Replay #1/${replayPool.length} →`}
                 </button>
               )}
             </div>

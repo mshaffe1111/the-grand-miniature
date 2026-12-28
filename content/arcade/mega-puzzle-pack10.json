@@ -3,8 +3,8 @@
   "volume": "arcade2",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-10",
-  "packTitle": "Sprint 5 Mega Puzzle Pack #10 — Arcade Vol. 2 Classics Expansion",
-  "packSubtitle": "Seventy-six mathematically proven expansion boards across all nine Arcade Vol. 2 classics: Brass Filigree (+8), Golden Thread (+12 -> 32 total!), Brass Kakuro (+8), Lantern Tents (+8), Clockwork Skyscrapers (+8), Starlight Battle (+8), Clockwork Tectonic (+8), Brass Hitori (+8), and Brass Nurikabe (+8) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume X",
+  "packSubtitle": "Fresh Slitherlink, Word Strands, Kakuro, Tents & Trees, Skyscrapers, Star Battle, Tectonic, Hitori, and Nurikabe boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -1088,7 +1088,7 @@
       "id": "bf-20-grand-medallion",
       "difficulty": "spicy",
       "title": "The Grand Medallion 6×6",
-      "subtitle": "Our spiciest 6×6 Slitherlink finale—one unique golden circuit!",
+      "subtitle": "A sharp 6×6 Slitherlink challenge—trace one unbroken golden loop!",
       "rows": 6,
       "cols": 6,
       "clues": [
@@ -5817,7 +5817,7 @@
       "id": "lt-18-hemlock-pass",
       "difficulty": "spicy",
       "title": "Hemlock Pass 7×7",
-      "subtitle": "Deep 7×7 camp—ten trees, ten non-touching tents, zero guesses!",
+      "subtitle": "Read the margin numbers carefully to bring a secret picture into focus.",
       "rows": 7,
       "cols": 7,
       "rowClues": [
@@ -6616,7 +6616,7 @@
       "id": "cs-19-alpine-towers",
       "difficulty": "spicy",
       "title": "Alpine Bell Towers",
-      "subtitle": "Minimal-clue 5×5 summit—zero guessing across twenty-five tiles.",
+      "subtitle": "Minimal-clue 5×5 summit—read every skyline sightline carefully.",
       "size": 5,
       "top": [
         3,
@@ -6768,7 +6768,7 @@
       "id": "sb-13-solstice-ring",
       "difficulty": "easy",
       "title": "Solstice Ring 6×6",
-      "subtitle": "Breezy 6×6 star chart—place 1 brass star per row, column, and region.",
+      "subtitle": "Breezy 6×6 star map—place 1 star per row, column, and region.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -6855,7 +6855,7 @@
       "id": "sb-14-meridian-glass",
       "difficulty": "easy",
       "title": "Meridian Glass 6×6",
-      "subtitle": "Crisp 6×6 celestial chart—spot compact regions first.",
+      "subtitle": "Crisp 6×6 star map—spot compact regions first.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -7029,7 +7029,7 @@
       "id": "sb-16-astrolabe-arc",
       "difficulty": "medium",
       "title": "Astrolabe Arc 6×6",
-      "subtitle": "Sleek 6×6 star chart—deduce every crown with zero guesses.",
+      "subtitle": "Sleek 6×6 star map—place every untouched star with crisp logic.",
       "size": 6,
       "starsPerUnit": 1,
       "regions": [
@@ -7116,7 +7116,7 @@
       "id": "sb-17-twin-nebula",
       "difficulty": "medium",
       "title": "Twin Nebula 8×8",
-      "subtitle": "2-star 8×8 star chart—seat 2 non-touching stars per row, col, and region!",
+      "subtitle": "2-star 8×8 star map—place 2 untouched stars per row, column, and region!",
       "size": 8,
       "starsPerUnit": 2,
       "regions": [
@@ -10019,7 +10019,7 @@
       "id": "bh-20-grand-colophon",
       "difficulty": "spicy",
       "title": "The Grand Colophon 7×7",
-      "subtitle": "Our spiciest 7×7 Hitori finale—uniquely solved with zero guesses!",
+      "subtitle": "A sharp 7×7 Hitori challenge—shade duplicates cleanly without splitting the grid.",
       "size": 7,
       "numbers": [
         [
@@ -10278,7 +10278,7 @@
       "id": "bn-14-tidal-atolls",
       "difficulty": "easy",
       "title": "Tidal Atolls 6×6",
-      "subtitle": "Crisp 6×6 sea chart—separate numbered islands with narrow streams.",
+      "subtitle": "Crisp 6×6 sea map—separate numbered islands with narrow streams.",
       "size": 6,
       "clues": [
         [
@@ -10537,7 +10537,7 @@
     {
       "id": "bn-16-shoal-chart",
       "difficulty": "medium",
-      "title": "Shoal Chart 6×6",
+      "title": "Shoal Map 6×6",
       "subtitle": "Sharp 6×6 archipelago—use 2×2 pool avoidance to extend land!",
       "size": 6,
       "clues": [
@@ -10671,7 +10671,7 @@
       "id": "bn-17-fjord-isles",
       "difficulty": "medium",
       "title": "Fjord Isles 7×7",
-      "subtitle": "Expansive 7×7 sea chart—carve one continuous channel round every isle.",
+      "subtitle": "Expansive 7×7 sea map—carve one continuous channel round every isle.",
       "size": 7,
       "clues": [
         [
@@ -11040,7 +11040,7 @@
       "id": "bn-19-archipelago-folio",
       "difficulty": "spicy",
       "title": "Archipelago Folio 7×7",
-      "subtitle": "Spicy 7×7 sea chart—every island shape uniquely forced!",
+      "subtitle": "Spicy 7×7 sea map—deduce every island shape and linking stream!",
       "size": 7,
       "clues": [
         [

@@ -248,7 +248,8 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
           onPlayFoley('hint_rustle');
           commitState(next);
           const curScale = viewportRef.current?.getCurrentScale() ?? 1;
-          viewportRef.current?.focusNormalizedPoint(target.x, target.y, Math.max(curScale, 1.8));
+          const minHintScale = viewportMode === 'portrait-tight' ? 2.1 : 1.8;
+          viewportRef.current?.focusNormalizedPoint(target.x, target.y, Math.max(curScale, minHintScale));
         }
       },
       undo() {
@@ -281,7 +282,7 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
       },
     });
     return () => registerHandle(null);
-  }, [commitState, onCapabilitiesChange, onPlayFoley, puzzle, registerHandle, shellSyncTick]);
+  }, [commitState, onCapabilitiesChange, onPlayFoley, puzzle, registerHandle, shellSyncTick, viewportMode]);
 
   const spawnMissPuff = useCallback((nx: number, ny: number) => {
     const id = puffIdRef.current++;

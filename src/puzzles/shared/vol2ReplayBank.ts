@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 2 Replay Bank Adapter (`content/vol2/vol2-replay-bank.json`).
  * Powers zero-clutter post-solve bonus board switchers across Vol. 2:
@@ -139,7 +140,7 @@ export function getVol2SudokuReplayPool(primary: SudokuData): SudokuData[] {
   const mapped: SudokuData[] = rawList.map((raw) => ({
     id: raw.id,
     kind: 'sudoku',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.tierLabel ?? primary.subtitle,
     size: primary.size,
     boxRows: raw.boxRows,
@@ -170,7 +171,7 @@ export function getVol2QueensReplayPool(primary: QueensData): QueensData[] {
     return {
       id: raw.id,
       kind: 'queens',
-      title: raw.title,
+      title: sanitizeBoardTitle(raw.title),
       subtitle: raw.subtitle,
       size: raw.size,
       regions: raw.regions.map((r) => [...r]),
@@ -272,7 +273,7 @@ export function getVol2WordLadderReplayPool(primary: WordLadderData): WordLadder
   const mapped: WordLadderData[] = normalizedBonus.map(({ raw, startUpper, endUpper, rungs }) => ({
     id: raw.id,
     kind: 'word-ladder',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.revealToast ?? primary.subtitle,
     startWord: startUpper,
     endWord: endUpper,
@@ -292,7 +293,7 @@ export function getVol2MazeZipReplayPool(primary: MazeZipData): MazeZipData[] {
   const mapped: MazeZipData[] = rawList.map((raw) => ({
     id: raw.id,
     kind: 'maze-zip',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     mode: 'zip',
     rows: raw.rows,
@@ -341,8 +342,8 @@ export function getVol2ClassicCrosswordReplayPool(primary: MiniCrosswordData): M
     return {
       id: raw.id,
       kind: 'classic-crossword',
-      title: raw.title,
-      authorNote: raw.authorNote,
+      title: sanitizeBoardTitle(raw.title),
+      authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
       rows: raw.rows,
       cols: raw.cols,
       solutionGrid: [...raw.grid],
@@ -402,7 +403,7 @@ export function getVol2CodewordReplayPool(primary: CodewordData): CodewordData[]
       pushUnique({
         id: raw.id,
         kind: 'codeword',
-        title: raw.title,
+        title: sanitizeBoardTitle(raw.title),
         subtitle: raw.editorialIntro ?? raw.subtitle ?? primary.subtitle,
         rows: raw.rows,
         cols: raw.cols,

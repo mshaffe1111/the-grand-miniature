@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint7-final",
+  "catalogTitle": "Curated Mini-Books Collection III",
+  "catalogSubtitle": "Two grand collector folios celebrating the Sunken Lighthouse Library and Gold-Medallion mastery.",
+  "designContract": {
+    "newPlaylistsCount": 2,
+    "playlistOrderRange": [
+      15,
+      16
+    ],
+    "maxTaglineChars": 52,
+    "maxCollectorNoteChars": 68,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroVaultSubstrings": true,
+    "uiPresentation": "Cloth-bound collector ribbon cards with burnished brass dividers—zero blocky SaaS grids or bubbly pill clouds."
+  },
+  "playlists": [
+    {
+      "id": "playlist-sunken-keepers-watch",
+      "order": 15,
+      "title": "The Sunken Keeper's Watch",
+      "tagline": "Lamp-lit coastal classics from the flooded library.",
+      "estimatedMinutes": 32,
+      "mood": "coastal-archive",
+      "moodLabel": "Coastal Archive",
+      "difficultyArc": "Breezy → Medium → Sharp",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9",
+      "emblemSlug": "fresnel-prism-seal",
+      "pageCount": 8,
+      "puzzleKinds": [
+        "mini-crossword",
+        "hidden-pictures",
+        "nonogram",
+        "wordle",
+        "connections",
+        "murdle",
+        "clockwork-bridges",
+        "brass-nurikabe"
+      ],
+      "featuredAnchorIds": [
+        "v6-p01-mini-crossword",
+        "v6-p02b-hidden-pictures",
+        "v6-p04-nonogram",
+        "v6-p05-wordle",
+        "v6-p08-connections",
+        "v6-p10-murdle",
+        "cb-pack-62-rivet-quay",
+        "nu-pack-38-tide-canal"
+      ],
+      "collectorNote": "Eight sheltered maritime folios from Issue Six and harbor presses.",
+      "completionStamp": "WATCH KEPT",
+      "completionToast": "The Sunken Keeper's Watch logged clean—Fresnel light shines gold!"
+    },
+    {
+      "id": "playlist-gold-medallion-gauntlet",
+      "order": 16,
+      "title": "The Gold-Medallion Gauntlet",
+      "tagline": "Spicy adult word, logic, and visual masterworks.",
+      "estimatedMinutes": 45,
+      "mood": "gold-mastery",
+      "moodLabel": "Gold Mastery",
+      "difficultyArc": "Sharp → Spicy → Master",
+      "accentHex": "#75520A",
+      "textOnAccentHex": "#F7F3E9",
+      "emblemSlug": "sovereign-gold-medallion",
+      "pageCount": 8,
+      "puzzleKinds": [
+        "mini-crossword",
+        "sudoku",
+        "queens",
+        "murdle",
+        "nonogram",
+        "connections",
+        "brass-filigree",
+        "gilded-calcudoku"
+      ],
+      "featuredAnchorIds": [
+        "cw27-09-prima-aegis",
+        "sud-pack-59-obsidian-vault",
+        "q-pack-60-gold-coronation",
+        "murdle-pack-84-gold-medal",
+        "nono27-01-trophy-chalice",
+        "conn-pack-90-gold-encore",
+        "bf-pack-44-gilded-spire",
+        "gc-pack-64-jubilee-mint"
+      ],
+      "collectorNote": "Eight sharp-to-master boards forged for Gold Trophy hunters.",
+      "completionStamp": "SOLID GOLD",
+      "completionToast": "Gold-Medallion Gauntlet conquered—struck forever in solid gilt!"
+    }
+  ]
+}

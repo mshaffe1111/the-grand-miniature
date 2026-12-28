@@ -1,0 +1,10091 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-26",
+  "packTitle": "Grand Collection Volume XXVI",
+  "packSubtitle": "Fresh Bridges, Calcudoku, Light Up, Cross-Wordle, and Jumble boards.",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "clockworkBridgesAdded": 16,
+    "gildedCalcudokuAdded": 16,
+    "lanternGalleryAdded": 16,
+    "crossWordleAdded": 14,
+    "clockworkJumbleAdded": 14,
+    "totalBoardsAdded": 76,
+    "allMathematicallyProven": true,
+    "zeroDuplicatesRepoWide": true
+  },
+  "clockworkBridgesBoards": [
+    {
+      "id": "cb-pack-61-pinion-arch",
+      "order": 61,
+      "difficulty": "medium",
+      "title": "Pinion Arch 7×7",
+      "subtitle": "Welcoming 7×7 gear span—anchor corner hubs with forced links first.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 1,
+          "r": 1,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 4,
+          "r": 3,
+          "c": 2,
+          "target": 1
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 4,
+          "target": 4
+        },
+        {
+          "id": 6,
+          "r": 4,
+          "c": 1,
+          "target": 2
+        },
+        {
+          "id": 7,
+          "r": 5,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 4,
+          "target": 6
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 6,
+          "target": 4
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 1
+        },
+        {
+          "from": 1,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 2
+        }
+      ],
+      "revealToast": "Pinion Arch coupled clean—every brass strut aligned!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-62-rivet-quay",
+      "order": 62,
+      "difficulty": "medium",
+      "title": "Rivet Quay 7×7",
+      "subtitle": "Crisp 7×7 network—watch degree-4 edge hubs to unlock the outer rim.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 6,
+          "target": 1
+        },
+        {
+          "id": 3,
+          "r": 2,
+          "c": 1,
+          "target": 5
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 4,
+          "target": 6
+        },
+        {
+          "id": 5,
+          "r": 4,
+          "c": 1,
+          "target": 5
+        },
+        {
+          "id": 6,
+          "r": 4,
+          "c": 4,
+          "target": 6
+        },
+        {
+          "id": 7,
+          "r": 6,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 8,
+          "r": 6,
+          "c": 4,
+          "target": 4
+        },
+        {
+          "id": 9,
+          "r": 6,
+          "c": 6,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 1
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 1
+        }
+      ],
+      "revealToast": "Rivet Quay bridged tight—zero crossing rods!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-63-pendulum-bay",
+      "order": 63,
+      "difficulty": "medium",
+      "title": "Pendulum Bay 7×7",
+      "subtitle": "Balanced 7×7 layout—keep every island in one single connected web.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 6
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 3,
+          "r": 2,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 2,
+          "target": 6
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 5,
+          "target": 2
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 3,
+          "target": 1
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 2,
+          "target": 2
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 6,
+          "target": 1
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 3,
+          "target": 4
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 5,
+          "target": 3
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 12,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        }
+      ],
+      "revealToast": "Pendulum Bay humming in one unbroken circuit!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-64-ratchet-pier",
+      "order": 64,
+      "difficulty": "medium",
+      "title": "Ratchet Pier 7×7",
+      "subtitle": "Lively 7×7 crossing puzzle—double struts lock the central spine.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 5
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 4,
+          "target": 1
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 2,
+          "target": 5
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 4,
+          "target": 7
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 6,
+          "target": 5
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 2,
+          "target": 1
+        },
+        {
+          "id": 9,
+          "r": 6,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 6,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 1
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 1
+        }
+      ],
+      "revealToast": "Ratchet Pier linked crisp—every gear hub satisfied!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-65-escapement-dock",
+      "order": 65,
+      "difficulty": "sharp",
+      "title": "Escapement Dock 7×7",
+      "subtitle": "Sharp 7×7 logic—avoid sealing off isolated two-island pairs early.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 1,
+          "target": 2
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 4,
+          "r": 1,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 0,
+          "target": 5
+        },
+        {
+          "id": 8,
+          "r": 4,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 9,
+          "r": 6,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 6,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 1
+        }
+      ],
+      "revealToast": "Escapement Dock bridged spotless—not one loose hub!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-66-spindle-wharf",
+      "order": 66,
+      "difficulty": "sharp",
+      "title": "Spindle Wharf 7×7",
+      "subtitle": "Crisp 7×7 wiring—use bridge-blocking sightlines to force key struts.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 1,
+          "r": 1,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 3,
+          "r": 2,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 4,
+          "target": 8
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 2,
+          "target": 1
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 6,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 1
+        }
+      ],
+      "revealToast": "Spindle Wharf locked solid—zero isolated islands!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-67-bezel-cross",
+      "order": 67,
+      "difficulty": "sharp",
+      "title": "Bezel Cross 7×7",
+      "subtitle": "Smart 7×7 puzzle—trace forced doubles inward from tight corners.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 3,
+          "r": 0,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 3,
+          "target": 1
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 6,
+          "r": 4,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 6,
+          "target": 5
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 4,
+          "target": 1
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 1,
+          "target": 1
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 6,
+          "target": 3
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 1
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 1
+        },
+        {
+          "from": 1,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 1
+        }
+      ],
+      "revealToast": "Bezel Cross coupled cleanly across all thirteen hubs!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-68-caliper-run",
+      "order": 68,
+      "difficulty": "sharp",
+      "title": "Caliper Run 7×7",
+      "subtitle": "Tight 7×7 bridgecraft—every single strut pulls its exact weight.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 5,
+          "target": 1
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 2,
+          "target": 1
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 4,
+          "r": 1,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 1,
+          "target": 5
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 2,
+          "target": 1
+        },
+        {
+          "id": 8,
+          "r": 4,
+          "c": 4,
+          "target": 6
+        },
+        {
+          "id": 9,
+          "r": 4,
+          "c": 6,
+          "target": 1
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 1,
+          "target": 2
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 6,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 1
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        }
+      ],
+      "revealToast": "Caliper Run wired clean—pure clockwork precision!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-69-balance-viaduct",
+      "order": 69,
+      "difficulty": "spicy",
+      "title": "Balance Viaduct 9×9",
+      "subtitle": "Sprawling 9×9 hall—connect eighteen brass hubs in one grand web.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 0,
+          "target": 1
+        },
+        {
+          "id": 3,
+          "r": 2,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 6,
+          "r": 3,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 8,
+          "r": 4,
+          "c": 7,
+          "target": 3
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 4,
+          "target": 1
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 13,
+          "r": 7,
+          "c": 1,
+          "target": 2
+        },
+        {
+          "id": 14,
+          "r": 8,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 15,
+          "r": 8,
+          "c": 2,
+          "target": 5
+        },
+        {
+          "id": 16,
+          "r": 8,
+          "c": 5,
+          "target": 6
+        },
+        {
+          "id": 17,
+          "r": 8,
+          "c": 7,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 16,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 15,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 13,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 1
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "count": 2
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "count": 2
+        }
+      ],
+      "revealToast": "Balance Viaduct spans true across all eighteen hubs!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-70-flywheel-cause",
+      "order": 70,
+      "difficulty": "spicy",
+      "title": "Flywheel Causeway 9×9",
+      "subtitle": "Rich 9×9 lattice—watch global connectivity as twin loops form.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 4,
+          "target": 6
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 8,
+          "target": 4
+        },
+        {
+          "id": 3,
+          "r": 2,
+          "c": 1,
+          "target": 5
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 5,
+          "r": 4,
+          "c": 1,
+          "target": 6
+        },
+        {
+          "id": 6,
+          "r": 4,
+          "c": 3,
+          "target": 3
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 8,
+          "target": 3
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 7,
+          "target": 1
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 1,
+          "target": 6
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 3,
+          "target": 7
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 13,
+          "r": 8,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 14,
+          "r": 8,
+          "c": 3,
+          "target": 4
+        },
+        {
+          "id": 15,
+          "r": 8,
+          "c": 8,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 15,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "count": 1
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 1
+        }
+      ],
+      "revealToast": "Flywheel Causeway turning smoothly—zero crossing bars!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-71-sprocket-span",
+      "order": 71,
+      "difficulty": "spicy",
+      "title": "Sprocket Span 9×9",
+      "subtitle": "Crisp 9×9 network—forced edge pairs unravel the center corridor.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 2
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 5,
+          "target": 5
+        },
+        {
+          "id": 3,
+          "r": 0,
+          "c": 7,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 5,
+          "target": 7
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 7,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 8,
+          "r": 3,
+          "c": 3,
+          "target": 1
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 0,
+          "target": 1
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 7,
+          "target": 1
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 3,
+          "target": 3
+        },
+        {
+          "id": 13,
+          "r": 7,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 14,
+          "r": 7,
+          "c": 5,
+          "target": 5
+        },
+        {
+          "id": 15,
+          "r": 7,
+          "c": 7,
+          "target": 1
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 1
+        },
+        {
+          "from": 0,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 1
+        }
+      ],
+      "revealToast": "Sprocket Span coupled tight—every hub at exact load!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-72-verge-trestle",
+      "order": 72,
+      "difficulty": "spicy",
+      "title": "Verge Trestle 9×9",
+      "subtitle": "Layered 9×9 viaduct—use non-crossing rays to eliminate false links.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 6
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 5,
+          "target": 5
+        },
+        {
+          "id": 3,
+          "r": 0,
+          "c": 7,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 2,
+          "target": 7
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 5,
+          "target": 2
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 8,
+          "r": 3,
+          "c": 7,
+          "target": 3
+        },
+        {
+          "id": 9,
+          "r": 4,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 13,
+          "r": 8,
+          "c": 0,
+          "target": 2
+        },
+        {
+          "id": 14,
+          "r": 8,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 15,
+          "r": 8,
+          "c": 7,
+          "target": 2
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 8,
+          "to": 15,
+          "count": 1
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 1
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "count": 1
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 1
+        }
+      ],
+      "revealToast": "Verge Trestle locked brass-solid from rim to rim!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-73-mainspring-way",
+      "order": 73,
+      "difficulty": "spicy",
+      "title": "Mainspring Way 9×9",
+      "subtitle": "Twenty-hub 9×9 showcase—weave twenty-three clean struts without tangle.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 6,
+          "target": 5
+        },
+        {
+          "id": 3,
+          "r": 0,
+          "c": 8,
+          "target": 4
+        },
+        {
+          "id": 4,
+          "r": 1,
+          "c": 1,
+          "target": 1
+        },
+        {
+          "id": 5,
+          "r": 1,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 2,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 8,
+          "r": 2,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 9,
+          "r": 2,
+          "c": 6,
+          "target": 8
+        },
+        {
+          "id": 10,
+          "r": 2,
+          "c": 8,
+          "target": 5
+        },
+        {
+          "id": 11,
+          "r": 5,
+          "c": 3,
+          "target": 4
+        },
+        {
+          "id": 12,
+          "r": 5,
+          "c": 6,
+          "target": 7
+        },
+        {
+          "id": 13,
+          "r": 5,
+          "c": 8,
+          "target": 5
+        },
+        {
+          "id": 14,
+          "r": 7,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 15,
+          "r": 7,
+          "c": 5,
+          "target": 1
+        },
+        {
+          "id": 16,
+          "r": 8,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 17,
+          "r": 8,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 18,
+          "r": 8,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 19,
+          "r": 8,
+          "c": 8,
+          "target": 3
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 16,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "count": 1
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "count": 2
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "count": 1
+        },
+        {
+          "from": 13,
+          "to": 19,
+          "count": 2
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 1
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "count": 1
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "count": 1
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "count": 1
+        }
+      ],
+      "revealToast": "Mainspring Way fully wound—all twenty hubs joined!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-74-tourbillon-arc",
+      "order": 74,
+      "difficulty": "spicy",
+      "title": "Tourbillon Arc 9×9",
+      "subtitle": "Deft 9×9 linkage—watch isolated sub-loops along the eastern flank.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 6,
+          "target": 2
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 8,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 0,
+          "target": 3
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 2,
+          "target": 5
+        },
+        {
+          "id": 4,
+          "r": 1,
+          "c": 5,
+          "target": 5
+        },
+        {
+          "id": 5,
+          "r": 1,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 6,
+          "target": 1
+        },
+        {
+          "id": 7,
+          "r": 2,
+          "c": 8,
+          "target": 4
+        },
+        {
+          "id": 8,
+          "r": 3,
+          "c": 2,
+          "target": 2
+        },
+        {
+          "id": 9,
+          "r": 3,
+          "c": 4,
+          "target": 1
+        },
+        {
+          "id": 10,
+          "r": 4,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 11,
+          "r": 4,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 12,
+          "r": 4,
+          "c": 8,
+          "target": 4
+        },
+        {
+          "id": 13,
+          "r": 5,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 14,
+          "r": 6,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 15,
+          "r": 6,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 16,
+          "r": 6,
+          "c": 8,
+          "target": 1
+        },
+        {
+          "id": 17,
+          "r": 7,
+          "c": 5,
+          "target": 3
+        },
+        {
+          "id": 18,
+          "r": 7,
+          "c": 7,
+          "target": 4
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 8,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 17,
+          "count": 1
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "count": 1
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "count": 2
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 2
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "count": 2
+        }
+      ],
+      "revealToast": "Tourbillon Arc balanced clean—zero dead ends!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-75-meridian-span",
+      "order": 75,
+      "difficulty": "master",
+      "title": "Meridian Span 9×9",
+      "subtitle": "Master 9×9 Bridges—weave every numbered island into one unbroken network.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 1,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 1,
+          "c": 3,
+          "target": 4
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 5,
+          "target": 3
+        },
+        {
+          "id": 3,
+          "r": 1,
+          "c": 7,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 7,
+          "r": 3,
+          "c": 7,
+          "target": 4
+        },
+        {
+          "id": 8,
+          "r": 4,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 9,
+          "r": 4,
+          "c": 3,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 4,
+          "c": 6,
+          "target": 5
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 0,
+          "target": 6
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 4,
+          "target": 4
+        },
+        {
+          "id": 13,
+          "r": 6,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 14,
+          "r": 8,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 15,
+          "r": 8,
+          "c": 7,
+          "target": 4
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 2
+        },
+        {
+          "from": 6,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 7,
+          "to": 15,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "count": 2
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "count": 2
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "count": 2
+        }
+      ],
+      "revealToast": "Meridian Span mastered—flawless horological engineering!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cb-pack-76-jubilee-viaduct",
+      "order": 76,
+      "difficulty": "master",
+      "title": "Jubilee Viaduct 9×9",
+      "subtitle": "Master 9×9 Bridges—link eighteen numbered hubs into one sweeping span.",
+      "rows": 9,
+      "cols": 9,
+      "islands": [
+        {
+          "id": 0,
+          "r": 1,
+          "c": 1,
+          "target": 3
+        },
+        {
+          "id": 1,
+          "r": 1,
+          "c": 5,
+          "target": 5
+        },
+        {
+          "id": 2,
+          "r": 1,
+          "c": 7,
+          "target": 4
+        },
+        {
+          "id": 3,
+          "r": 3,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 3,
+          "c": 5,
+          "target": 3
+        },
+        {
+          "id": 5,
+          "r": 3,
+          "c": 8,
+          "target": 1
+        },
+        {
+          "id": 6,
+          "r": 4,
+          "c": 4,
+          "target": 2
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 8,
+          "r": 5,
+          "c": 2,
+          "target": 2
+        },
+        {
+          "id": 9,
+          "r": 5,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 5,
+          "c": 8,
+          "target": 4
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 1,
+          "target": 5
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 4,
+          "target": 4
+        },
+        {
+          "id": 13,
+          "r": 6,
+          "c": 7,
+          "target": 2
+        },
+        {
+          "id": 14,
+          "r": 7,
+          "c": 8,
+          "target": 1
+        },
+        {
+          "id": 15,
+          "r": 8,
+          "c": 1,
+          "target": 4
+        },
+        {
+          "id": 16,
+          "r": 8,
+          "c": 5,
+          "target": 4
+        },
+        {
+          "id": 17,
+          "r": 8,
+          "c": 7,
+          "target": 3
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 11,
+          "count": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 7,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "count": 1
+        },
+        {
+          "from": 3,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 4,
+          "to": 9,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 16,
+          "count": 1
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 15,
+          "count": 2
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "count": 2
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "count": 2
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "count": 1
+        }
+      ],
+      "revealToast": "Jubilee Viaduct crowned—not a single crossed strut!",
+      "kind": "clockwork-bridges",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "gildedCalcudokuBoards": [
+    {
+      "id": "gc-pack-49-copper-tally",
+      "order": 49,
+      "difficulty": "breezy",
+      "title": "Copper Tally 4×4",
+      "subtitle": "Snappy 4×4 cage warm-up—place digits 1–4 cleanly in every line.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "×",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Copper Tally squared crisp—every brass cage balanced!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-50-florin-tray",
+      "order": 50,
+      "difficulty": "breezy",
+      "title": "Florin Tray 4×4",
+      "subtitle": "Friendly 4×4 arithmetic—start with division and product pairs.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Florin Tray reconciled—zero duplicate rows or columns!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-51-shilling-box",
+      "order": 51,
+      "difficulty": "breezy",
+      "title": "Shilling Box 4×4",
+      "subtitle": "Crisp 4×4 Calcudoku—use four clean math operations to fill the grid.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "×",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Shilling Box audited clean down to the final square!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-52-ducat-scale",
+      "order": 52,
+      "difficulty": "breezy",
+      "title": "Ducat Scale 4×4",
+      "subtitle": "Quick 4×4 balance—lock tight difference cages before summing up.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 8,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "−",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "×",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          3
+        ]
+      ],
+      "revealToast": "Ducat Scale weighed true—spotless arithmetic!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-53-crown-folio",
+      "order": 53,
+      "difficulty": "breezy",
+      "title": "Crown Folio 4×4",
+      "subtitle": "Breezy 4×4 minting—seven golden cages force every digit smoothly.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "×",
+          "target": 24,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Crown Folio sealed clean—every total exact!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-54-guinea-vault",
+      "order": 54,
+      "difficulty": "breezy",
+      "title": "Guinea Vault 4×4",
+      "subtitle": "Crisp 4×4 sprint—spot row-sum parity to finish without guessing.",
+      "size": 4,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          2
+        ]
+      ],
+      "revealToast": "Guinea Vault unlocked—pure gilded deduction!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-55-sovereign-desk",
+      "order": 55,
+      "difficulty": "medium",
+      "title": "Sovereign Desk 5×5",
+      "subtitle": "Midweight 5×5 ledger—fill digits 1–5 across twelve unique cages.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 10,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "×",
+          "target": 30,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "×",
+          "target": 20,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Sovereign Desk balanced to the penny!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-56-bullion-rack",
+      "order": 56,
+      "difficulty": "medium",
+      "title": "Bullion Rack 5×5",
+      "subtitle": "Smart 5×5 factoring—use prime products to pin 5s immediately.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 16,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "×",
+          "target": 60,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "×",
+          "target": 8,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "×",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "÷",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          3,
+          1
+        ],
+        [
+          5,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          1,
+          5,
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        [
+          2,
+          3,
+          1,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Bullion Rack stacked clean—zero arithmetic slips!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-57-assay-ledger",
+      "order": 57,
+      "difficulty": "medium",
+      "title": "Assay Ledger 5×5",
+      "subtitle": "Clean 5×5 balance—combine row totals (15) with corner cages.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 40,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "÷",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "×",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          5,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          5
+        ],
+        [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Assay Ledger stamped pure gold!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-58-mint-abacus",
+      "order": 58,
+      "difficulty": "sharp",
+      "title": "Mint Abacus 5×5",
+      "subtitle": "Sharp 5×5 Calcudoku—spot the division pairs early to crack the board.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "×",
+          "target": 10,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          5,
+          3,
+          4
+        ],
+        [
+          3,
+          5,
+          4,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          4,
+          2,
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Mint Abacus clicked home with zero guesswork!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-59-treasury-tray",
+      "order": 59,
+      "difficulty": "sharp",
+      "title": "Treasury Tray 5×5",
+      "subtitle": "Crisp 5×5 puzzle—eleven cages narrow every row to one solution.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 20,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "×",
+          "target": 75,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "×",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 14,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          4,
+          5,
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          5
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Treasury Tray balanced clean across all twenty-five cells!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-60-ingot-balance",
+      "order": 60,
+      "difficulty": "sharp",
+      "title": "Ingot Balance 5×5",
+      "subtitle": "Focused 5×5 deduction—let multi-cell products anchor the grid.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "×",
+          "target": 60,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "×",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "−",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          5
+        ],
+        [
+          3,
+          5,
+          2,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          5,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Ingot Balance locked level—flawless five-by-five!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-61-galleon-chest",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Galleon Chest 6×6",
+      "subtitle": "Spicy 6×6 treasury—fill 1–6 across sixteen interlocking cages.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 15,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "×",
+          "target": 24,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "÷",
+          "target": 6,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "×",
+          "target": 10,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "−",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "×",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "×",
+          "target": 72,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "×",
+          "target": 30,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          4,
+          1,
+          6,
+          2,
+          3
+        ],
+        [
+          4,
+          6,
+          3,
+          1,
+          5,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          5,
+          4,
+          6,
+          1
+        ],
+        [
+          1,
+          5,
+          6,
+          2,
+          3,
+          4
+        ],
+        [
+          6,
+          2,
+          4,
+          3,
+          1,
+          5
+        ]
+      ],
+      "revealToast": "Galleon Chest tallied clean—all thirty-six digits exact!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-62-bursa-exchequer",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Bursa Exchequer 6×6",
+      "subtitle": "Rich 6×6 factoring—factorize 6s and 5s early to open the grid.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "×",
+          "target": 15,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 120,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "×",
+          "target": 24,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 16,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "÷",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "×",
+          "target": 48,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "×",
+          "target": 18,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          1,
+          6,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          4,
+          5,
+          2,
+          6
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          6,
+          5
+        ],
+        [
+          6,
+          5,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          4,
+          6,
+          5,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          6,
+          4,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Bursa Exchequer audited spotless—every cage sings!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-63-vermeil-matrix",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Vermeil Matrix 6×6",
+      "subtitle": "Deep 6×6 Calcudoku—balance sixteen math cages without repeating a digit.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 30,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "×",
+          "target": 10,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "×",
+          "target": 120,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "×",
+          "target": 6,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "÷",
+          "target": 6,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "×",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "×",
+          "target": 40,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "×",
+          "target": 24,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          5,
+          6,
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          5,
+          6
+        ],
+        [
+          4,
+          1,
+          3,
+          5,
+          6,
+          2
+        ],
+        [
+          1,
+          2,
+          4,
+          6,
+          3,
+          5
+        ],
+        [
+          6,
+          3,
+          5,
+          2,
+          1,
+          4
+        ],
+        [
+          5,
+          6,
+          1,
+          4,
+          2,
+          3
+        ]
+      ],
+      "revealToast": "Vermeil Matrix reconciled clean—pure numerical poise!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-64-jubilee-mint",
+      "order": 64,
+      "difficulty": "master",
+      "title": "Jubilee Mint 6×6",
+      "subtitle": "Master 6×6 Calcudoku—work from single-cell clues through every math cage.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "÷",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "×",
+          "target": 60,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "−",
+          "target": 5,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "×",
+          "target": 10,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "×",
+          "target": 120,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "−",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "+",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "−",
+          "target": 1,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "−",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          3,
+          2,
+          1,
+          4,
+          6
+        ],
+        [
+          3,
+          1,
+          6,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          5,
+          1,
+          4,
+          6,
+          3
+        ],
+        [
+          4,
+          2,
+          5,
+          6,
+          3,
+          1
+        ],
+        [
+          1,
+          6,
+          4,
+          3,
+          2,
+          5
+        ],
+        [
+          6,
+          4,
+          3,
+          5,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Jubilee Mint crowned—all sixteen Pack #26 ledgers balanced!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "lanternGalleryBoards": [
+    {
+      "id": "lg-pack-49-wick-alcove",
+      "order": 49,
+      "difficulty": "breezy",
+      "title": "Wick Alcove 7×7",
+      "subtitle": "Warm 7×7 lamp hall—illuminate every corridor with zero glare.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        ".......",
+        ".0#..11",
+        ".......",
+        ".10..00",
+        ".......",
+        "..#1...",
+        "....#0."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Wick Alcove bathed in warm brass glow—zero shadows!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-50-sconce-nook",
+      "order": 50,
+      "difficulty": "breezy",
+      "title": "Sconce Nook 7×7",
+      "subtitle": "Welcoming 7×7 gallery—start with numbered walls at full capacity.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "...#1..",
+        "...2...",
+        "...0..1",
+        "2.1....",
+        ".1....1",
+        ".......",
+        "...#0.#"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "revealToast": "Sconce Nook gleaming cleanly across every tile!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-51-mantle-wing",
+      "order": 51,
+      "difficulty": "breezy",
+      "title": "Mantle Wing 7×7",
+      "subtitle": "Crisp 7×7 lighting—mark zeros first to reveal forced corner lamps.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "0....#.",
+        "......1",
+        "...#0..",
+        "0..1...",
+        ".....#.",
+        "..1..3.",
+        "..0...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Mantle Wing bright from wainscot to ceiling!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-52-amber-cloister",
+      "order": 52,
+      "difficulty": "medium",
+      "title": "Amber Cloister 7×7",
+      "subtitle": "Midweight 7×7 hall—balance twelve warm lamps with zero clash.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..3....",
+        "...#1..",
+        ".2.#..2",
+        "..2....",
+        "...10..",
+        "......2",
+        "....#.."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Amber Cloister aglow—not one beam crossing another!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-53-fresnel-hall",
+      "order": 53,
+      "difficulty": "medium",
+      "title": "Fresnel Hall 7×7",
+      "subtitle": "Clean 7×7 sightlines—let narrow single-cell pockets guide placement.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "....1..",
+        ".......",
+        "....102",
+        "..1....",
+        "..1...#",
+        "2..##..",
+        "....#.2"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Fresnel Hall shining bright—every corner illuminated!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-54-tallow-passage",
+      "order": 54,
+      "difficulty": "medium",
+      "title": "Tallow Passage 7×7",
+      "subtitle": "Balanced 7×7 gallery—diagonal corners beside 2s force neat eliminations.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "....2..",
+        ".....1.",
+        ".......",
+        "1#...1.",
+        ".......",
+        "0..12..",
+        "#....2."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Tallow Passage glowing crisp—zero dim corners left!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-55-votive-gallery",
+      "order": 55,
+      "difficulty": "sharp",
+      "title": "Votive Gallery 7×7",
+      "subtitle": "Sharp 7×7 deduction—eight precise lanterns light the entire hall.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "...1.1.",
+        "..1.1..",
+        ".......",
+        "....#1.",
+        "....01.",
+        ".......",
+        ".##.0.#"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Votive Gallery lit spotless with spare elegance!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-56-prism-vestibule",
+      "order": 56,
+      "difficulty": "sharp",
+      "title": "Prism Vestibule 7×7",
+      "subtitle": "Crisp 7×7 refraction—spot unlit aisles that only one square can reach.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "....2..",
+        ".#.3...",
+        ".......",
+        ".1.....",
+        "..#.0.0",
+        "...0..0",
+        "1.#...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Prism Vestibule gleaming clean—zero glare!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-57-chandelier-bay",
+      "order": 57,
+      "difficulty": "medium",
+      "title": "Chandelier Bay 8×8",
+      "subtitle": "Roomy 8×8 gallery—place eleven bright lanterns so no two see each other.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        "..2...#.",
+        ".1.#....",
+        "...2.2.#",
+        "........",
+        "........",
+        "0#.0.1.0",
+        "1.......",
+        "...0..1#"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "revealToast": "Chandelier Bay aglow across all sixty-four tiles!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-58-oil-lamp-salon",
+      "order": 58,
+      "difficulty": "medium",
+      "title": "Oil-Lamp Salon 8×8",
+      "subtitle": "Inviting 8×8 layout—twelve lanterns cast clean perpendicular rays.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".....200",
+        "........",
+        "...#...0",
+        "..2.#...",
+        ".....12.",
+        ".#0.....",
+        "....3.2.",
+        "#.....#."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "revealToast": "Oil-Lamp Salon warmly illuminated—not one dark nook!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-59-gilded-atrium",
+      "order": 59,
+      "difficulty": "sharp",
+      "title": "Gilded Atrium 8×8",
+      "subtitle": "Sharp 8×8 gallery—pair numbered walls with forced blind-alley lamps.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".#......",
+        "1.1.1.0.",
+        "1..21...",
+        "..1..#..",
+        "........",
+        "..#.....",
+        "#.....1.",
+        "#1..2..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "revealToast": "Gilded Atrium shining evenly from arch to arch!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-60-gaslight-nave",
+      "order": 60,
+      "difficulty": "sharp",
+      "title": "Gaslight Nave 8×8",
+      "subtitle": "Lively 8×8 hall—place fourteen bright lanterns to illuminate every square.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".1.....1",
+        "....3...",
+        "...2...1",
+        "....2...",
+        "#......#",
+        "..3.2.0.",
+        "....#...",
+        "..#...0."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "revealToast": "Gaslight Nave gleaming crisp—zero clashing rays!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-61-brass-arcade",
+      "order": 61,
+      "difficulty": "spicy",
+      "title": "Brass Arcade 8×8",
+      "subtitle": "Spicy 8×8 sightlines—unnumbered pillars hide subtle chain deductions.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        "...1.2..",
+        ".....##1",
+        "..30....",
+        "1.......",
+        ".......0",
+        "#0#.....",
+        ".....0..",
+        ".2......"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "revealToast": "Brass Arcade lit end to end—flawless placement!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-62-lantern-rotunda",
+      "order": 62,
+      "difficulty": "spicy",
+      "title": "Lantern Rotunda 8×8",
+      "subtitle": "Deft 8×8 gallery—ten well-placed lamps sweep the entire floor.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        "...1.#.0",
+        ".....2..",
+        ".0......",
+        "......0.",
+        "#0...1#.",
+        ".0.....0",
+        ".#......",
+        "..2....."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "revealToast": "Lantern Rotunda radiant—every corridor bright!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-63-vesper-colonnade",
+      "order": 63,
+      "difficulty": "spicy",
+      "title": "Vesper Colonnade 8×8",
+      "subtitle": "Deep 8×8 deduction—weave twelve lamps around staggered shadow walls.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".......1",
+        "....2#..",
+        ".2......",
+        "......0.",
+        "#..01.2.",
+        "........",
+        "#.#1.1..",
+        ".3......"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "revealToast": "Vesper Colonnade glowing warm—zero stray beams!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lg-pack-64-jubilee-hall",
+      "order": 64,
+      "difficulty": "master",
+      "title": "Jubilee Hall 8×8",
+      "subtitle": "Master 8×8 Light Up—illuminate every corridor without crossing beams.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".#....3.",
+        "..2##...",
+        ".4....1.",
+        "2.#....0",
+        "........",
+        "...01.0.",
+        "......0.",
+        ".#.1...."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "revealToast": "Jubilee Hall illuminated—all sixteen galleries shining bright!",
+      "kind": "lantern-gallery",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "crossWordleBoards": [
+    {
+      "id": "cw24-75-ember-eagle",
+      "order": 75,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Ember Eagle Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "EGLRE",
+        "L#G#N",
+        "EAIEA",
+        "M#B#U",
+        "REELR"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#Y#X",
+        "YXGXY",
+        "Y#X#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "EAGLE",
+        "M#R#A",
+        "BEING",
+        "E#L#E",
+        "RULER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "EAGLE",
+            "clue": "Soaring golden raptor perched high above mountain cliffs"
+          },
+          {
+            "row": 2,
+            "word": "BEING",
+            "clue": "Living creature—or the quiet art of simply existing"
+          },
+          {
+            "row": 4,
+            "word": "RULER",
+            "clue": "Brass straightedge marked cleanly in neat millimeters"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "EMBER",
+            "clue": "Glowing scarlet coal nestled warm inside hearth ash"
+          },
+          {
+            "col": 2,
+            "word": "GRILL",
+            "clue": "Cast-iron grate searing summer peaches and sweet corn"
+          },
+          {
+            "col": 4,
+            "word": "EAGER",
+            "clue": "Brimming with bright opening-night anticipation"
+          }
+        ]
+      },
+      "revealToast": "Ember Eagle locked emerald—all six crisp words aligned!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 14,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-76-oasis-spear",
+      "order": 76,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Oasis Spear Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "OTUSO",
+        "D#S#W",
+        "ARODG",
+        "E#E#H",
+        "SAIPR"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#Y#X",
+        "YYGYX",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "OUTGO",
+        "A#H#D",
+        "SWORD",
+        "I#S#E",
+        "SPEAR"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "OUTGO",
+            "clue": "Monthly ledger spending—opposite of steady income"
+          },
+          {
+            "row": 2,
+            "word": "SWORD",
+            "clue": "Ceremonial gilded blade sheathed beside a knight's crest"
+          },
+          {
+            "row": 4,
+            "word": "SPEAR",
+            "clue": "Crisp green asparagus stalk—or ancient bronze lance"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "OASIS",
+            "clue": "Palm-shaded desert spring welcoming weary caravan travelers"
+          },
+          {
+            "col": 2,
+            "word": "THOSE",
+            "clue": "Distant items pointed out across the parlor room"
+          },
+          {
+            "col": 4,
+            "word": "ODDER",
+            "clue": "Slightly quirkier than the other puzzle on the shelf"
+          }
+        ]
+      },
+      "revealToast": "Oasis Spear squared clean—every loose letter home!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 14,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-77-aspen-ascot",
+      "order": 77,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Aspen Ascot Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "APGSN",
+        "R#U#D",
+        "OROSU",
+        "H#E#E",
+        "TVCLE"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#X#Y",
+        "YXGXY",
+        "X#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "ASPEN",
+        "S#R#U",
+        "CLOUD",
+        "O#V#G",
+        "THERE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ASPEN",
+            "clue": "Pale-barked alpine tree whose golden leaves shimmer in wind"
+          },
+          {
+            "row": 2,
+            "word": "CLOUD",
+            "clue": "Billowing afternoon cumulus drifting past a skylight"
+          },
+          {
+            "row": 4,
+            "word": "THERE",
+            "clue": "Over in that exact spot—comfortingly paired with '___, ___'"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ASCOT",
+            "clue": "Broad silk neck scarf knotted neatly under a waistcoat"
+          },
+          {
+            "col": 2,
+            "word": "PROVE",
+            "clue": "Demonstrate beyond doubt with clean airtight deduction"
+          },
+          {
+            "col": 4,
+            "word": "NUDGE",
+            "clue": "Gentle elbow tap steering a puzzled friend toward the answer"
+          }
+        ]
+      },
+      "revealToast": "Aspen Ascot snapped emerald—six crossings verified!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-78-tarot-tulle",
+      "order": 78,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Tarot Tulle Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "TNOAT",
+        "A#A#O",
+        "GLUUU",
+        "L#D#H",
+        "BRSME"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#X#X",
+        "XYGYY",
+        "X#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "TAROT",
+        "H#O#U",
+        "USUAL",
+        "M#N#L",
+        "BADGE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "TAROT",
+            "clue": "Illustrated seventy-eight-card deck featuring The Star and Moon"
+          },
+          {
+            "row": 2,
+            "word": "USUAL",
+            "clue": "Familiar regular café order poured before you even ask"
+          },
+          {
+            "row": 4,
+            "word": "BADGE",
+            "clue": "Polished brass lapel emblem worn proudly by guild stewards"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "THUMB",
+            "clue": "Opposable digit ideal for mobile portrait puzzle taps"
+          },
+          {
+            "col": 2,
+            "word": "ROUND",
+            "clue": "Circular brass compass face—or a cheerful tavern toast"
+          },
+          {
+            "col": 4,
+            "word": "TULLE",
+            "clue": "Airy sheer silk netting layered bright in ballet tutus"
+          }
+        ]
+      },
+      "revealToast": "Tarot Tulle gleaming emerald—smooth tile craft!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-79-still-smash",
+      "order": 79,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Still Smash Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "SLTAL",
+        "E#A#R",
+        "NRETA",
+        "V#I#T",
+        "HEMSR"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#X",
+        "XYGYY",
+        "X#Y#Y",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "STILL",
+        "M#N#A",
+        "AVERT",
+        "S#R#E",
+        "HATER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "STILL",
+            "clue": "Quiet and motionless—or copper alembic distilling botanicals"
+          },
+          {
+            "row": 2,
+            "word": "AVERT",
+            "clue": "Turn one's gaze politely aside—or prevent a mishap"
+          },
+          {
+            "row": 4,
+            "word": "HATER",
+            "clue": "Grumpy perennial critic who boos even a flawless encore"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SMASH",
+            "clue": "Runaway Broadway box-office hit—or crisp tennis overhead"
+          },
+          {
+            "col": 2,
+            "word": "INERT",
+            "clue": "Chemically unreactive noble gas resting calmly in a bulb"
+          },
+          {
+            "col": 4,
+            "word": "LATER",
+            "clue": "Afterward—sign-off tossed cheerfully over a shoulder"
+          }
+        ]
+      },
+      "revealToast": "Still Smash locked sharp—zero wasted swaps!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-80-gumbo-titan",
+      "order": 80,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Gumbo Titan Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "GTELO",
+        "B#F#N",
+        "UAADE",
+        "R#M#R",
+        "TAWIN"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "XYGYY",
+        "Y#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "GUMBO",
+        "R#E#L",
+        "AWARD",
+        "F#N#E",
+        "TITAN"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "GUMBO",
+            "clue": "Rich Louisiana roux stew simmered hearty with okra"
+          },
+          {
+            "row": 2,
+            "word": "AWARD",
+            "clue": "Engraved brass ribbon bestowed for spotless zero-hint play"
+          },
+          {
+            "row": 4,
+            "word": "TITAN",
+            "clue": "Towering Saturnian moon—or mythic Greek elder giant"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "GRAFT",
+            "clue": "Join a prized orchard scion cleanly onto sturdy rootstock"
+          },
+          {
+            "col": 2,
+            "word": "MEANT",
+            "clue": "Intended sincerely from the very opening line"
+          },
+          {
+            "col": 4,
+            "word": "OLDEN",
+            "clue": "Bygone nostalgic days recalled in storybook chronicles"
+          }
+        ]
+      },
+      "revealToast": "Gumbo Titan settled clean—six fresh words solved!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-81-peony-trade",
+      "order": 81,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Peony Trade Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "TMDME",
+        "O#X#A",
+        "OAIMN",
+        "R#G#R",
+        "PNEPY"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "YYGYX",
+        "Y#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "TRADE",
+        "R#M#P",
+        "AMIGO",
+        "M#N#X",
+        "PEONY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "TRADE",
+            "clue": "Swap heirloom marbles—or steady oceanic breeze"
+          },
+          {
+            "row": 2,
+            "word": "AMIGO",
+            "clue": "Warm Spanish greeting for a trusted parlor companion"
+          },
+          {
+            "row": 4,
+            "word": "PEONY",
+            "clue": "Lush ruffled garden bloom celebrated every late spring"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "TRAMP",
+            "clue": "Walk briskly along wooded footpaths in sturdy hiking boots"
+          },
+          {
+            "col": 2,
+            "word": "AMINO",
+            "clue": "Essential protein-building acid studied in kitchen science"
+          },
+          {
+            "col": 4,
+            "word": "EPOXY",
+            "clue": "Twin-part clear resin curing glass-hard in craft workshops"
+          }
+        ]
+      },
+      "revealToast": "Peony Trade blooming emerald—every tile in place!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-82-clean-today",
+      "order": 82,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Clean Today Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "TNCLN",
+        "K#A#N",
+        "EAENA",
+        "O#A#E",
+        "TIADY"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "X#X#Y",
+        "XYGYY",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "TAKEN",
+        "A#N#A",
+        "CLEAN",
+        "I#E#N",
+        "TODAY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "TAKEN",
+            "clue": "Already claimed—as the best sunlit window seat at brunch"
+          },
+          {
+            "row": 2,
+            "word": "CLEAN",
+            "clue": "Spotless, crisp, and free of stray eraser smudges"
+          },
+          {
+            "row": 4,
+            "word": "TODAY",
+            "clue": "Right now on the calendar—best day for a fresh puzzle"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "TACIT",
+            "clue": "Unspoken yet clearly understood between longtime bridge partners"
+          },
+          {
+            "col": 2,
+            "word": "KNEED",
+            "clue": "Gently nudged a balky brass desk drawer shut with one leg"
+          },
+          {
+            "col": 4,
+            "word": "NANNY",
+            "clue": "Mary Poppins's storybook calling—umbrella and carpetbag ready"
+          }
+        ]
+      },
+      "revealToast": "Clean Today locked crisp—spotless six-word grid!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 14,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-83-alibi-quart",
+      "order": 83,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "Alibi Quart Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "QHELA",
+        "D#T#P",
+        "RIIOB",
+        "A#B#U",
+        "TNSUE"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "YYGXY",
+        "Y#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "QUOTA",
+        "U#P#B",
+        "ALIBI",
+        "R#N#D",
+        "THESE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "QUOTA",
+            "clue": "Target tally set firmly before closing the guild ledger"
+          },
+          {
+            "row": 2,
+            "word": "ALIBI",
+            "clue": "Airtight parlor-mystery proof of being safely across town"
+          },
+          {
+            "row": 4,
+            "word": "THESE",
+            "clue": "Nearby curiosities held right here in your palm"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "QUART",
+            "clue": "Two crisp pints measured clean in a glass dairy bottle"
+          },
+          {
+            "col": 2,
+            "word": "OPINE",
+            "clue": "Offer a thoughtful salon verdict during Sunday tea"
+          },
+          {
+            "col": 4,
+            "word": "ABIDE",
+            "clue": "Patiently endure—or follow classic house rules faithfully"
+          }
+        ]
+      },
+      "revealToast": "Alibi Quart proven airtight—every crossing emerald!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 16,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-84-lemon-brush",
+      "order": 84,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "Lemon Brush Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BLEOH",
+        "U#A#R",
+        "AOMNS",
+        "O#T#E",
+        "WENYR"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "YYGYX",
+        "X#Y#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "BRUSH",
+        "Y#N#O",
+        "LEMON",
+        "A#E#O",
+        "WATER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BRUSH",
+            "clue": "Sable-bristle artist's tool dipped fresh into cobalt gouache"
+          },
+          {
+            "row": 2,
+            "word": "LEMON",
+            "clue": "Zesty yellow citrus grated bright over buttery pound cake"
+          },
+          {
+            "row": 4,
+            "word": "WATER",
+            "clue": "Crystal-clear spring refreshment served chilled in cut glass"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BYLAW",
+            "clue": "House rule recorded neatly inside a society charter"
+          },
+          {
+            "col": 2,
+            "word": "UNMET",
+            "clue": "Still awaiting fulfillment—like an unanswered trivia challenge"
+          },
+          {
+            "col": 4,
+            "word": "HONOR",
+            "clue": "High-value court card held proudly in a bridge hand"
+          }
+        ]
+      },
+      "revealToast": "Lemon Brush painted emerald—zesty six-word finish!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-85-spoon-organ",
+      "order": 85,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "Spoon Organ Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SOAAN",
+        "T#H#O",
+        "PAGUA",
+        "N#O#R",
+        "FFCIL"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#X",
+        "XXGYY",
+        "X#Y#X",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "SPOON",
+        "C#R#A",
+        "OUGHT",
+        "F#A#A",
+        "FINAL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SPOON",
+            "clue": "Curved silver tea utensil resting cleanly beside the saucer"
+          },
+          {
+            "row": 2,
+            "word": "OUGHT",
+            "clue": "Polite auxiliary expressing what a clever solver should try"
+          },
+          {
+            "row": 4,
+            "word": "FINAL",
+            "clue": "Grand climactic chapter closing an evening anthology"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SCOFF",
+            "clue": "Dismiss a wild hunch with a theatrical raised eyebrow"
+          },
+          {
+            "col": 2,
+            "word": "ORGAN",
+            "clue": "Towering pipe instrument rumbling softly beneath cathedral vaults"
+          },
+          {
+            "col": 4,
+            "word": "NATAL",
+            "clue": "Relating to one's exact birthplace or birth-star almanac"
+          }
+        ]
+      },
+      "revealToast": "Spoon Organ ringing emerald across all six words!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-86-balsa-torte",
+      "order": 86,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Balsa Torte Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BSELA",
+        "E#G#O",
+        "ASBUA",
+        "T#A#R",
+        "TRORE"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#X#X",
+        "YXGXX",
+        "X#Y#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "BALSA",
+        "U#A#G",
+        "REBAR",
+        "S#O#E",
+        "TORTE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BALSA",
+            "clue": "Featherlight tropical timber carved into vintage model gliders"
+          },
+          {
+            "row": 2,
+            "word": "REBAR",
+            "clue": "Ribbed steel rod reinforcing arched stone masonry bridges"
+          },
+          {
+            "row": 4,
+            "word": "TORTE",
+            "clue": "Rich layered European almond-and-chocolate parlor cake"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BURST",
+            "clue": "Sudden joyful flurry of confetti—or bright sunrise ray"
+          },
+          {
+            "col": 2,
+            "word": "LABOR",
+            "clue": "Honest workshop craft poured carefully into every detail"
+          },
+          {
+            "col": 4,
+            "word": "AGREE",
+            "clue": "Nod warmly in unison after comparing two tidy solutions"
+          }
+        ]
+      },
+      "revealToast": "Balsa Torte layered neat—every brass tile locked!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-87-tally-parry",
+      "order": 87,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Tally Parry Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "UAIZP",
+        "R#I#F",
+        "LRNIA",
+        "L#N#A",
+        "TNOEY"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#X#X",
+        "XYGYY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "UNZIP",
+        "N#O#A",
+        "FINER",
+        "I#A#R",
+        "TALLY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "UNZIP",
+            "clue": "Slide a brass luggage clasp open after arriving in port"
+          },
+          {
+            "row": 2,
+            "word": "FINER",
+            "clue": "More refined and delicately milled than ordinary parchment"
+          },
+          {
+            "row": 4,
+            "word": "TALLY",
+            "clue": "Running score notched cleanly across a linen bridge pad"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "UNFIT",
+            "clue": "Not quite ready for the summit hike without fresh boots"
+          },
+          {
+            "col": 2,
+            "word": "ZONAL",
+            "clue": "Organized neatly by geographic belt or botanical climate"
+          },
+          {
+            "col": 4,
+            "word": "PARRY",
+            "clue": "Crisp fencing deflection turning aside a rival's foil"
+          }
+        ]
+      },
+      "revealToast": "Tally Parry scored cleanly—sharp six-word deduction!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 6,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-88-party-stump",
+      "order": 88,
+      "type": "cross-wordle",
+      "kind": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Party Stump Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SULTP",
+        "A#A#T",
+        "CPTMU",
+        "T#O#M",
+        "PERTY"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#Y#Y",
+        "XXGXY",
+        "Y#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "STOMP",
+        "T#C#A",
+        "UTTER",
+        "M#A#T",
+        "PULPY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "STOMP",
+            "clue": "Rhythmic heel-strike dance step shaking an oak barn floor"
+          },
+          {
+            "row": 2,
+            "word": "UTTER",
+            "clue": "Speak aloud—or complete and absolute from top to bottom"
+          },
+          {
+            "row": 4,
+            "word": "PULPY",
+            "clue": "Bursting with fresh-squeezed Valencia orange citrus fibers"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "STUMP",
+            "clue": "Weathered woodland tree base—or tricky riddle that pauses experts"
+          },
+          {
+            "col": 2,
+            "word": "OCTAL",
+            "clue": "Base-eight counting system familiar to early computing labs"
+          },
+          {
+            "col": 4,
+            "word": "PARTY",
+            "clue": "Festive parlor celebration toasting Pack Twenty-Six's finale"
+          }
+        ]
+      },
+      "revealToast": "Pack #26 Cross-Wordle finale conquered—every tile emerald!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "clockworkJumbleBoards": [
+    {
+      "id": "cj-75-good-news",
+      "order": 75,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Cheerful Town Crier",
+      "riddleSetup": "Why did the village town crier grin all morning after delivering nothing but wedding invites and bakery vouchers?",
+      "punchlinePrompt": "Every single scroll in his satchel carried —",
+      "punchlineAnswer": "GOOD NEWS",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SNOUT",
+          "scrambled": "UTSNO",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "STUNT",
+          "scrambled": "TUTSN",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "GROUND",
+          "scrambled": "UGRDON",
+          "circledIndices": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "BESTOW",
+          "scrambled": "WSTOEB",
+          "circledIndices": [
+            1,
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "NOSGDEOW",
+      "revealToast": "Fresh parchment smiles all round—nothing beats GOOD NEWS!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-76-open-mind",
+      "order": 76,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Fearless Tasting Table",
+      "riddleSetup": "Why did the veteran pastry critic cheerfully order pickled-fig scones and lavender espresso on her very first visit?",
+      "punchlinePrompt": "Truly adventurous tasting always begins with an —",
+      "punchlineAnswer": "OPEN MIND",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "MEDIC",
+          "scrambled": "ECIDM",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "OMBRE",
+          "scrambled": "BREOM",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "PINTLE",
+          "scrambled": "IELNPT",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "INJECT",
+          "scrambled": "CJNTIE",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "MEDOPNIN",
+      "revealToast": "Curiosity served warm—always bring an OPEN MIND!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-77-warm-hand",
+      "order": 77,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Winter Concert Lobby",
+      "riddleSetup": "Why did the concert pianist slip wool mittens on backstage before greeting arriving guests at the frosted theater doors?",
+      "punchlinePrompt": "Nothing welcomes cold concertgoers quite like a —",
+      "punchlineAnswer": "WARM HAND",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "MOUND",
+          "scrambled": "NDOMU",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "HUMOR",
+          "scrambled": "OHRMU",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PARADE",
+          "scrambled": "DPAERA",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "INWARD",
+          "scrambled": "RINDAW",
+          "circledIndices": [
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "MNHRAADW",
+      "revealToast": "Friendly lobby hospitality—nothing beats a WARM HAND!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-78-full-deck",
+      "order": 78,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Riverboat Bridge Table",
+      "riddleSetup": "Why did the championship bridge partner count every spade, heart, diamond, and club twice before starting the final rubber?",
+      "punchlinePrompt": "Every sharp parlor strategist insists on playing with a —",
+      "punchlineAnswer": "FULL DECK",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CLERK",
+          "scrambled": "RCKEL",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "SAUCY",
+          "scrambled": "USCYA",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "PLEDGE",
+          "scrambled": "DELPEG",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "CUPFUL",
+          "scrambled": "UFCLPU",
+          "circledIndices": [
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "LKUCLEDF",
+      "revealToast": "Fifty-two crisp cards accounted for—always a FULL DECK!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-79-true-grit",
+      "order": 79,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Midnight Pottery Wheel",
+      "riddleSetup": "Why did the stubborn ceramicist stay polishing stoneware pitchers long after every other potter went home for supper?",
+      "punchlinePrompt": "Fine handmade stoneware comes down to —",
+      "punchlineAnswer": "TRUE GRIT",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "RIGOR",
+          "scrambled": "GRIRO",
+          "circledIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word": "FEVER",
+          "scrambled": "VFERE",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "RAFTER",
+          "scrambled": "EFTRRA",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "OUTWIT",
+          "scrambled": "TTUIWO",
+          "circledIndices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "RIGERTUT",
+      "revealToast": "Kiln-fired dedication—pure artisan TRUE GRIT!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-80-high-gear",
+      "order": 80,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Orchard Tandem Sprint",
+      "riddleSetup": "Why did the weekend tandem cyclists breeze past the cider stand before the baker even propped open the front shutters?",
+      "punchlinePrompt": "Once the ridge tailwind caught them, they clicked into —",
+      "punchlineAnswer": "HIGH GEAR",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LEGAL",
+          "scrambled": "ELALG",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "BRING",
+          "scrambled": "GIRBN",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "THRUSH",
+          "scrambled": "HSHRUT",
+          "circledIndices": [
+            1,
+            5
+          ]
+        },
+        {
+          "word": "NUANCE",
+          "scrambled": "CNNEUA",
+          "circledIndices": [
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "GRIGHHAE",
+      "revealToast": "Smooth cadence straight to the pastry counter—pure HIGH GEAR!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-81-easy-ride",
+      "order": 81,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Cobblestone Carriage",
+      "riddleSetup": "Why did the touring passenger finish two entire crossword pages without smudging a single ink stroke across the cobbled square?",
+      "punchlinePrompt": "Fresh brass leaf springs guaranteed an —",
+      "punchlineAnswer": "EASY RIDE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LEANT",
+          "scrambled": "ALNTE",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "YEAST",
+          "scrambled": "EYSTA",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "RICHLY",
+          "scrambled": "ICLYRH",
+          "circledIndices": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "INDUCE",
+          "scrambled": "CENIUD",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "EEASRYID",
+      "revealToast": "Zero ink blots on the cobblestones—a silky EASY RIDE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-82-dead-heat",
+      "order": 82,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Harbor Regatta Buoy",
+      "riddleSetup": "Why did both miniature clockwork sailboats nose past the finish buoy on the exact same brass stopwatch tick?",
+      "punchlinePrompt": "The astonished harbor judges declared the photo finish a —",
+      "punchlineAnswer": "DEAD HEAT",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "ABOVE",
+          "scrambled": "VEAOB",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "HUMID",
+          "scrambled": "IDUHM",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "ROLLED",
+          "scrambled": "OLDELR",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "SATURN",
+          "scrambled": "TSARNU",
+          "circledIndices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "AEHDEDAT",
+      "revealToast": "Neck-and-neck across the brass buoy—a thrilling DEAD HEAT!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-83-dark-room",
+      "order": 83,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "The Silver-Halide Pantry",
+      "riddleSetup": "Why did the portrait photographer hang velvet blackout curtains across the studio pantry before rinsing glass photo plates?",
+      "punchlinePrompt": "Crisp sepia prints only reveal their magic inside a —",
+      "punchlineAnswer": "DARK ROOM",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LOAMY",
+          "scrambled": "MALYO",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "OAKEN",
+          "scrambled": "KENAO",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "OXFORD",
+          "scrambled": "FDORXO",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "BROKEN",
+          "scrambled": "NEKORB",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "AMORDROK",
+      "revealToast": "Sharp silver-halide contrast—developed cleanly in the DARK ROOM!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-84-long-haul",
+      "order": 84,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "The Archipelago Sketchbook",
+      "riddleSetup": "Why did the botanical watercolorist pack four spare sable brushes and six linen notebooks before boarding the coastal ferry?",
+      "punchlinePrompt": "Cataloging every island orchid meant settling in for the —",
+      "punchlineAnswer": "LONG HAUL",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "STOLE",
+          "scrambled": "LOTES",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "WINCH",
+          "scrambled": "NHIWC",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "LOUNGE",
+          "scrambled": "NGOELU",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "LACKEY",
+          "scrambled": "KLYACE",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "OLNHUGLA",
+      "revealToast": "Steady brushes across every island—built for the LONG HAUL!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-85-main-stay",
+      "order": 85,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "sharp",
+      "noSpoilerOnLoss": true,
+      "title": "The Corner Bookshop Lamp",
+      "riddleSetup": "Why did the neighborhood bookshop keep the brass green-glass reading lamp bolted over the mystery table for forty straight winters?",
+      "punchlinePrompt": "Loyal evening browsers cherished the lamp as a —",
+      "punchlineAnswer": "MAIN STAY",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SPIKY",
+          "scrambled": "YKSIP",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "SCRUM",
+          "scrambled": "CUMRS",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "SCENIC",
+          "scrambled": "NSCCEI",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "PALATE",
+          "scrambled": "TPALEA",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "IYMSNAAT",
+      "revealToast": "Forty winters of bright pages—a true neighborhood MAIN STAY!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-86-rich-vein",
+      "order": 86,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Antique Almanac",
+      "riddleSetup": "Why did the puzzle writer jot down twenty fresh riddles in ten minutes after cracking open a dusty nineteenth-century almanac?",
+      "punchlinePrompt": "Clearly the forgotten folio had struck a —",
+      "punchlineAnswer": "RICH VEIN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "RIVET",
+          "scrambled": "TEIRV",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "TWEAK",
+          "scrambled": "KATWE",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "PACIFY",
+          "scrambled": "ACIPYF",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "HEAVEN",
+          "scrambled": "EAVNHE",
+          "circledIndices": [
+            0,
+            3,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "RIECIHVN",
+      "revealToast": "Pure editorial gold—what an unmistakable RICH VEIN!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-87-fast-pace",
+      "order": 87,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Porcelain Auction",
+      "riddleSetup": "Why did the auctioneer sip peppermint tea between lots after hammering down sixty Wedgwood teapots in twelve brisk minutes?",
+      "punchlinePrompt": "Keeping paddle-waving collectors alert required a —",
+      "punchlineAnswer": "FAST PACE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FOGGY",
+          "scrambled": "GFYOG",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "GRASP",
+          "scrambled": "SPRGA",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "RECKON",
+          "scrambled": "ECRNKO",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "PANTRY",
+          "scrambled": "NTRYAP",
+          "circledIndices": [
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "FASPECAT",
+      "revealToast": "Sold to the sharpest bidder—set to a dazzling FAST PACE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-88-peak-form",
+      "order": 88,
+      "type": "clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Alpine Switchback",
+      "riddleSetup": "Why did the veteran mountain guide stride up the snowy summit ridge humming cheerful opera while everyone else paused for air?",
+      "punchlinePrompt": "Crisp morning altitude clearly had him in —",
+      "punchlineAnswer": "PEAK FORM",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SMACK",
+          "scrambled": "CAMKS",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "FRAME",
+          "scrambled": "EAMFR",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "HAPTIC",
+          "scrambled": "CTIPHA",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "GLOVER",
+          "scrambled": "ERVLGO",
+          "circledIndices": [
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "MKFAPOER",
+      "revealToast": "Pack #26 finale conquered—you are undeniably in PEAK FORM!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ]
+}

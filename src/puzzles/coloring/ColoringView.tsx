@@ -113,6 +113,13 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   const [resetMenuOpen, setResetMenuOpen] = useState(false);
+
+  // Round 44 P2: Auto-cancel open 2-tap reset confirm strip after 3000ms (cleaned up on unmount)
+  useEffect(() => {
+    if (!resetMenuOpen) return;
+    const id = window.setTimeout(() => setResetMenuOpen(false), 3000);
+    return () => window.clearTimeout(id);
+  }, [resetMenuOpen]);
   const [assetsReady, setAssetsReady] = useState(false);
   const [assetsError, setAssetsError] = useState(false);
   const [pulseRegion, setPulseRegion] = useState<ColoringRegion | null>(null);

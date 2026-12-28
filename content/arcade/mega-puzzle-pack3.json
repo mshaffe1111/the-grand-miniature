@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-3",
-  "packTitle": "Sprint 4/5 Mega Puzzle Pack #3",
-  "packSubtitle": "Fifty-nine freshly verified boards deepening Golden Thread (+8 -> 20), 7x7 Codeword (+7 -> 10), Classic 7x7 Crosswords (+4 -> 614 unique CW words!), and Curated Wordles (+40 -> 119+).",
+  "packTitle": "Grand Collection Volume III",
+  "packSubtitle": "Fresh Word Strands, Codeword, Classic Crossword, and Wordle boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -44,7 +44,7 @@
       "id": "gt-14-antique-bookshop",
       "order": 14,
       "difficulty": "breezy",
-      "title": "Antique Bookshop",
+      "title": "Old Bindery Row",
       "themeClue": "Inside the leather-bound stacks",
       "spangram": "BOOKSHOP",
       "themeWords": [
@@ -67,7 +67,7 @@
       "id": "gt-15-coastal-boardwalk",
       "order": 15,
       "difficulty": "medium",
-      "title": "Coastal Boardwalk",
+      "title": "Seaside Promenade",
       "themeClue": "Strolling beside salty breezes",
       "spangram": "BOARDWALK",
       "themeWords": [
@@ -113,7 +113,7 @@
       "id": "gt-17-botanical-apothecary",
       "order": 17,
       "difficulty": "medium",
-      "title": "Botanical Apothecary",
+      "title": "Herbalist's Shelf",
       "themeClue": "Fragrant dried blooms and herbs",
       "spangram": "APOTHECARY",
       "themeWords": [
@@ -182,7 +182,7 @@
       "id": "gt-20-grand-architecture",
       "order": 20,
       "difficulty": "spicy",
-      "title": "Grand Architecture",
+      "title": "Draftsman's Guild",
       "themeClue": "Classical marble building details",
       "spangram": "ARCHITECT",
       "themeWords": [
@@ -685,7 +685,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Sunday Salon 7×7",
       "title": "NYT-Style 7×7: Closest Finish",
-      "authorNote": "180° symmetrical Tuesday-level 7×7 crossing CLOSEST and NASAL—100% fresh vs all 558 prior CW words.",
+      "authorNote": "Classic crossings balancing breezy anchors with sly wordplay.",
       "rotationalSymmetry": true,
       "rows": 7,
       "cols": 7,
@@ -825,7 +825,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Harbor Trident 7×7",
       "title": "NYT-Style 7×7: Sea Trident",
-      "authorNote": "180° symmetrical nautical-meets-noir 7×7 crossing TRIDENT and RADAR—zero repeats across 572+ words.",
+      "authorNote": "Classic crossings balancing breezy anchors with sly wordplay.",
       "rotationalSymmetry": true,
       "rows": 7,
       "cols": 7,
@@ -965,7 +965,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Coastal Seabird 7×7",
       "title": "NYT-Style 7×7: Coastal Wing",
-      "authorNote": "180° symmetrical coastal 7×7 crossing SEABIRD and TUBER—fourteen crisp everyday words.",
+      "authorNote": "Classic newspaper-style wordplay tailored for unhurried solving.",
       "rotationalSymmetry": true,
       "rows": 7,
       "cols": 7,
@@ -1105,7 +1105,7 @@
       "noSpoilerOnLoss": true,
       "shortTitle": "Grand Topsail 7×7",
       "title": "NYT-Style 7×7: High Topsail",
-      "authorNote": "180° symmetrical Wednesday-spicy 7×7 crossing TOPSAIL and AISLE—pushing omnibus to 614 unique CW words!",
+      "authorNote": "A classic miniature crossword with rich, lively everyday crossings.",
       "rotationalSymmetry": true,
       "rows": 7,
       "cols": 7,
@@ -1356,7 +1356,7 @@
       "order": 17,
       "word": "DAISY",
       "noSpoilerOnLoss": true,
-      "flavorNote": "Crisp white-petaled meadow blossom greeting bright morning sun."
+      "flavorNote": "Crisp white meadow blossom greeting bright morning sun."
     },
     {
       "id": "wordle-pack-18-easel",

@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { getDifficultyBadgeMeta, resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyBrassKakuro,
+  isCampaignPuzzleId,
+  loadLazyBrassKakuro,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -45,7 +52,18 @@ export const BrassKakuroView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getBrassKakuroSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getBrassKakuroSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyBrassKakuro(),
+    () => loadLazyBrassKakuro(),
+    `bk-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<BrassKakuroState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateKakuroState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -65,10 +83,9 @@ export const BrassKakuroView: React.FC<
 
   const [hintPulseKey, setHintPulseKey] = useState<string | null>(null);
   const [noticeText, setNoticeText] = useState<string>('');
-  const [stageBox, setStageBox] = useState<{ width: number; height: number }>({
-    width: 374,
-    height: 460,
-  });
+  const [stageBox, setStageBox] = useState<{ width: number; height: number }>(() =>
+    viewportMode === 'landscape' ? { width: 520, height: 268 } : { width: 374, height: 460 },
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stateRef = useRef(state);
@@ -85,9 +102,27 @@ export const BrassKakuroView: React.FC<
     getProgressPercent: () =>
       computeKakuroProgressPercent(stateRef.current, activePuzzleRef.current, indexRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   indexRef.current = kakuroIndex;
   const solvedFiredRef = useRef(isSolvedNow);
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const nextIdxObj = buildKakuroIndex(nextBoard);
+    const hydrated = hydrateKakuroState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    indexRef.current = nextIdxObj;
+    solvedFiredRef.current = evaluateBrassKakuro(hydrated, nextBoard, nextIdxObj).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<BrassKakuroState | null | undefined>(savedState);
@@ -144,7 +179,10 @@ export const BrassKakuroView: React.FC<
   }, []);
 
   // Re-hydrate on puzzle.id change
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -179,11 +217,12 @@ export const BrassKakuroView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialKakuroState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialKakuroState(curBoard, curIdx, Boolean(stateRef.current.spotlessBoardSolved));
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
-      indexRef.current = buildKakuroIndex(firstBoard);
+      activePuzzleRef.current = curBoard;
+      indexRef.current = buildKakuroIndex(curBoard);
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -226,8 +265,10 @@ export const BrassKakuroView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: stampedNext.hintsUsed,
             summaryLine: targetBoard.revealToast ?? BRASS_KAKURO_WIT.winQuip,
@@ -265,7 +306,7 @@ export const BrassKakuroView: React.FC<
       logicMode: 'sudoku-9',
       activeLogicTool: state.tool,
     });
-  }, [isSolvedNow, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.id, isSolvedNow, onKeyboardSpecChange, replayIndex, state.tool]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -291,7 +332,7 @@ export const BrassKakuroView: React.FC<
   }, [evaluation.runEvals, kakuroIndex.downByCell, state.selected]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
         label: `BRASS KAKURO${boardTag}`,
@@ -428,22 +469,52 @@ export const BrassKakuroView: React.FC<
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleDigitEntry, onPlayFoley, persistState]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(
+        createInitialKakuroState(nextBoard, clampedIdx, Boolean(stateRef.current.spotlessBoardSolved)),
+        nextBoard,
+      );
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(
-      createInitialKakuroState(nextBoard, nextIdx, Boolean(stateRef.current.spotlessBoardSolved)),
-      nextBoard,
-    );
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const kakuroSummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Kakuro #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: kakuroSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   // Register PuzzleEngineHandle
   useEffect(() => {
@@ -523,16 +594,18 @@ export const BrassKakuroView: React.FC<
   // Responsive board sizing across 360x660, 390x844, 844x390 Landscape, 1280x800 Desktop
   const isLandscape = viewportMode === 'landscape';
   const isTight = viewportMode === 'portrait-tight';
-  const bezelPadPx = isLandscape ? 6 : isTight ? 8 : 10;
-  const availW = Math.max(220, stageBox.width - bezelPadPx * 2 - 12);
+  const sideDockLandscape = isLandscape && stageBox.width >= 380;
+  const bezelPadPx = isLandscape ? 5 : isTight ? 8 : 10;
+  const sideColReserve = sideDockLandscape ? 168 : 0;
+  const availW = Math.max(160, stageBox.width - sideColReserve - bezelPadPx * 2 - 12);
   const availH = Math.max(
-    200,
-    stageBox.height - (isLandscape ? 42 : isTight ? 56 : 74) - bezelPadPx * 2,
+    132,
+    stageBox.height - (sideDockLandscape ? 8 : isLandscape ? 56 : isTight ? 56 : 74) - bezelPadPx * 2 - 6,
   );
   const cellByW = Math.floor(availW / activePuzzle.cols);
   const cellByH = Math.floor(availH / activePuzzle.rows);
   const minCell = isLandscape
-    ? 34
+    ? 24
     : activePuzzle.rows >= 6 || activePuzzle.cols >= 6
       ? 38
       : 44;
@@ -555,6 +628,7 @@ export const BrassKakuroView: React.FC<
         ? PRINT_PALETTE.pressGreen
         : '#5A3E10';
 
+  const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
   const footerText =
     noticeText ||
     (isSolvedNow
@@ -570,10 +644,10 @@ export const BrassKakuroView: React.FC<
         width: '100%',
         height: '100%',
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: sideDockLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isLandscape ? '4px' : isTight ? '6px' : '8px',
+        gap: sideDockLandscape ? '12px' : isLandscape ? '4px' : isTight ? '6px' : '8px',
         padding: isLandscape ? '2px 6px' : '4px 6px',
         boxSizing: 'border-box',
         overflow: 'hidden',
@@ -827,7 +901,7 @@ export const BrassKakuroView: React.FC<
                     <span
                       style={{
                         fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                        fontSize: `${Math.max(20, Math.min(30, Math.round(cellPx * 0.48)))}px`,
+                        fontSize: `${Math.max(14, Math.min(30, Math.round(cellPx * 0.48)))}px`,
                         fontWeight: 800,
                         fontVariantNumeric: 'tabular-nums',
                         color: digitColor,
@@ -864,25 +938,27 @@ export const BrassKakuroView: React.FC<
       {/* Stationary Editorial Status Line + Post-Solve Next Board Switcher */}
       <div
         style={{
-          width: `${gridPxW + bezelPadPx * 2 + 4}px`,
+          width: sideDockLandscape ? 'clamp(136px, 28%, 196px)' : `${gridPxW + bezelPadPx * 2 + 4}px`,
           maxWidth: '100%',
+          minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          alignItems: sideDockLandscape ? 'flex-start' : 'center',
           gap: '6px',
-          flexShrink: 0,
+          flexShrink: sideDockLandscape ? 1 : 0,
         }}
       >
         <div
           aria-live="polite"
-          data-kakuro-notice="true"
           style={{
             minHeight: '22px',
             width: '100%',
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
+            justifyContent: sideDockLandscape ? 'flex-start' : 'center',
+            gap: '6px',
+            textAlign: sideDockLandscape ? 'left' : 'center',
             fontFamily: PRINT_TYPOGRAPHY.uiFamily,
             fontSize: '12px',
             fontWeight: 700,
@@ -890,13 +966,34 @@ export const BrassKakuroView: React.FC<
             color: statusColor,
           }}
         >
-          {footerText}
+          <span
+            data-difficulty-tier={tierMeta.label.toLowerCase()}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '1px 5px',
+              borderTop: `1px solid ${tierMeta.borderColor}`,
+              borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+              backgroundColor: tierMeta.bgColor,
+              color: tierMeta.inkColor,
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              lineHeight: 1.1,
+              flexShrink: 0,
+            }}
+          >
+            {tierMeta.label}
+          </span>
+          <span data-kakuro-notice="true">{footerText}</span>
         </div>
 
         {isSolvedNow && seedPool.length > 1 && (
           <button
             type="button"
             data-kakuro-next="true"
+            data-next-puzzle-btn="true"
             onClick={handlePlayNextBoard}
             style={{
               minHeight: '44px',

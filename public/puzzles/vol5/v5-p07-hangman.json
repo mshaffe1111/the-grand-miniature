@@ -1,0 +1,109 @@
+{
+  "id": "v5-p07-hangman",
+  "kind": "hangman",
+  "title": "Observatory Sky-Rope Rescue",
+  "subtitle": "Keep the brass weather-kite anchored before six sapphire-brass cleats slip loose!",
+  "maxWrongGuesses": 6,
+  "stageImageUrls": [
+    "./assets/art/hangman-stargardener-0.webp",
+    "./assets/art/hangman-stargardener-1.webp",
+    "./assets/art/hangman-stargardener-2.webp",
+    "./assets/art/hangman-stargardener-3.webp",
+    "./assets/art/hangman-stargardener-4.webp",
+    "./assets/art/hangman-stargardener-5.webp",
+    "./assets/art/hangman-stargardener-6.webp"
+  ],
+  "entries": [
+    {
+      "id": "v5-hm01-over-the-moon",
+      "phrase": "OVER THE MOON",
+      "category": "Starlight Joy",
+      "hint": "Thrilled beyond words\u2014floating clear above the glass dome.",
+      "flavorNote": "Echoes the nursery cow's famous leap into delighted adult slang."
+    },
+    {
+      "id": "v5-hm02-cloud-nine",
+      "phrase": "CLOUD NINE",
+      "category": "High Altitude",
+      "hint": "Pure floating bliss right outside our observatory railing.",
+      "flavorNote": "Named after the 1896 International Cloud Atlas's towering cumulonimbus."
+    },
+    {
+      "id": "v5-hm03-shoot-for-the-stars",
+      "phrase": "SHOOT FOR THE STARS",
+      "category": "Dome Ambition",
+      "hint": "Aim boldly high\u2014just like an ambitious cloud-top astronomer.",
+      "flavorNote": "Favorite rallying toast at the Royal Observatory's midnight banquet."
+    },
+    {
+      "id": "v5-hm04-silver-lining",
+      "phrase": "SILVER LINING",
+      "category": "Sky Optimism",
+      "hint": "Bright gleam of hope hiding along the rim of a dark storm cloud.",
+      "flavorNote": "First penned by John Milton in 1634 while watching moonlit clouds."
+    },
+    {
+      "id": "v5-hm05-out-of-the-blue",
+      "phrase": "OUT OF THE BLUE",
+      "category": "Sudden Surprise",
+      "hint": "Completely unexpected\u2014like a bolt arriving from a spotless sky.",
+      "flavorNote": "Shortened from the Victorian phrase 'a bolt out of the blue.'"
+    },
+    {
+      "id": "v5-hm06-head-in-the-clouds",
+      "phrase": "HEAD IN THE CLOUDS",
+      "category": "High Daydream",
+      "hint": "Dreamily distracted\u2014or literally working at our observatory deck.",
+      "flavorNote": "In print since the 1600s for philosophers drifting past small talk."
+    },
+    {
+      "id": "v5-hm07-weather-the-storm",
+      "phrase": "WEATHER THE STORM",
+      "category": "Steady Nerve",
+      "hint": "Hold calm through rough squalls until clear starlight returns.",
+      "flavorNote": "Old sailing term for guiding a stout hull safely upwind past gales."
+    },
+    {
+      "id": "v5-hm08-walk-on-air",
+      "phrase": "WALK ON AIR",
+      "category": "Pure Elation",
+      "hint": "Float two inches off the marble floor after marvelous good news.",
+      "flavorNote": "How every solver feels after cracking a tough 4\u00d74 Murdle cold."
+    },
+    {
+      "id": "v5-hm09-stars-align",
+      "phrase": "STARS ALIGN",
+      "category": "Lucky Timing",
+      "hint": "Everything falls into place at the exact ideal moment.",
+      "flavorNote": "Borrowed from ancient stargazers awaiting rare planetary conjunctions."
+    },
+    {
+      "id": "v5-hm10-clear-the-air",
+      "phrase": "CLEAR THE AIR",
+      "category": "Candid Talk",
+      "hint": "Speak honestly to sweep away lingering tension or guesswork.",
+      "flavorNote": "Just like cracking open a high glasshouse vent after summer rain."
+    },
+    {
+      "id": "v5-hm11-bright-idea",
+      "phrase": "BRIGHT IDEA",
+      "category": "Spark of Wit",
+      "hint": "Sudden flash of clever inspiration lighting up the notebook.",
+      "flavorNote": "Why inventors and puzzle setters alike keep pencils sharp beside bed."
+    },
+    {
+      "id": "v5-hm12-blue-sky-thinking",
+      "phrase": "BLUE SKY THINKING",
+      "category": "Open Horizon",
+      "hint": "Imaginative brainstorming freed from narrow, predictable walls.",
+      "flavorNote": "An everyday motto inside our cloud-top conservatory studio."
+    },
+    {
+      "id": "v5-hm13-save-for-a-rainy-day",
+      "phrase": "SAVE FOR A RAINY DAY",
+      "category": "Wise Reserve",
+      "hint": "Tuck a little extra away now for calmer comfort when clouds roll in.",
+      "flavorNote": "Coined in sixteenth-century England and still sound advice today."
+    }
+  ]
+}

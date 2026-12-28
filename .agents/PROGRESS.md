@@ -1,10 +1,10 @@
 # CLASSIC PUZZLES — PROGRESS & HANDOFF LOG
 
 ## Current Status
-- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — **Sprint 5 Gold Master (`sprint-5-0.5.2`, 6 LIVE VOLUMES — 68 LIVE PAGES ACROSS ALL 35 LOCKED PUZZLE ENGINES, 464 LIVE ARCADE BOARDS, 962 UNIQUE LIVE ROUNDS, 62-CLIP FOLEY, 36 STAMPS)** **CERTIFIED `UNCONDITIONAL GO` (`59/59` LIVE PLAYWRIGHT E2E, `332/332` VITEST, `0` STATIC FINDINGS `ST-01..ST-12`, `0` CHUNKS >= 500 kB, `index = 338.61 kB`, `6/6` LIVE MANIFESTS PASS) & PUBLISHING LIVE TO GITHUB PAGES!**
-- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (`sprint-5-0.5.2`).
+- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — **Sprint 6 Gold Master (`sprint-6-0.6.4` — 36 BOOKS OF PUZZLES, `1,909` UNIQUE PLAYABLE PUZZLES, 7 LIVE VOLUMES / 80 PAGES INCL. ISSUE NO. 05 *THE CLOUD-TOP BOTANICAL OBSERVATORY*, 123 ENGRAVED BRONZE/SILVER/GOLD TROPHIES, 40 STAMPS, 18-CUE / 74-CLIP FOLEY, `-6.34 MB` 4G OPTIMIZATION)** **CERTIFIED `UNCONDITIONAL GO` (`414/414` VITEST, `12/12` LIVE PLAYWRIGHT E2E, `0` STATIC FINDINGS `ST-01..ST-13`, `index = 343.44 kB`, `7/7` LIVE MANIFESTS PASS) + EXTERNAL INDEPENDENT QA PASS 54 SIGNED OFF AT `9.2 / 10` (`0` CONSOLE ERRORS, `0` HTTP >= 400) — PUBLISHING LIVE TO GITHUB PAGES!**
+- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (`sprint-6-0.6.4`).
 - **Real-Time Test Machine URL:** `http://127.0.0.1:4173` (Vite dev live server running via `task-221`).
-- **Next Active Sprint:** **Sprint 6 (`sprint-6-0.6.0`) — TWO-TIER 7–12 VOLUME SHELF + MOBILE 4G `-6.34 MB` / `-84.5%` COLD START + 3 NEW ORGANIC FOLEY CUES (`18` CUES / `74` CLIPS) + WAVE 7/8 LAZY CHUNKS (`1,715+` UNIQUE LIVE BOARDS AT `+0 kB` BOOT!) + `pickNextSmoothBoardIndex()` + 5 MOBILE TOUCH/LOUPE UPGRADES + ISSUE NO. 05 (*THE CLOUD-TOP BOTANICAL OBSERVATORY*, 12p — FINAL 17 NANO BANANA PLATES RESUMING AT `~13:23 UTC`!)**
+- **Next Active Sprint (FINAL SPRINT BEFORE CLEAN PAUSE + PROTOTYPE PHASE!):** **Sprint 7 (`sprint-7-0.7.0`) — PROMOTE ISSUE NO. 06 (*THE SUNKEN LIGHTHOUSE LIBRARY*, 13p — `22/22` SOLO PLATES ALREADY 10/10 PAINTED & STAGED!) + WIRE MEGA PACKS `#26` (`+76` ARCADE I) & `#27` (`+60` GOLD-MEDALLION ENCORE -> `2,055+` UNIQUE PLAYABLE PUZZLES!) + `44` STAMPS (`award-41..44`) + `6` COLLECTOR VAULTS (`FLARE`) + PASS 54 TINY P2 MOBILE SHORT HEADER LABELS (`Crossword 7×7` / `Spot Diff`)!**
   - Hard Production Law locked with User: **Roster permanently locked at 35 puzzle engines** — 100% focus on rock-solid stability, External QA `>= 9.4/10` craft, fresh Collectible Issues (`Vol. 05`–`Vol. 10`), and deep non-repetitive puzzle volume across both classic and newer games!
 
 ## Completed & Certified

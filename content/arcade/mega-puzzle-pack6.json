@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-6",
-  "packTitle": "Sprint 4/5 Mega Puzzle Pack #6",
-  "packSubtitle": "Thirty-two mathematically proven logic gems deepening Sudoku 6x6 (+6) & 9x9 (+6), Queens 6x6 (+6) & 7x7 (+6), and Tramway Zip 5x5 & 6x6 (+8) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume VI",
+  "packSubtitle": "Fresh Sudoku, Queens, and Zip path logic boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -30,7 +30,7 @@
       "boxCols": 3,
       "givensCount": 18,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Balanced six-digit gear dial—wind up smoothly with zero guesses!",
+      "flavorNote": "Balanced 6×6 Sudoku—a brisk, approachable warm-up for clear minds!",
       "puzzle": [
         [
           3,
@@ -1212,7 +1212,7 @@
       "boxCols": 3,
       "givensCount": 32,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Crisp Tuesday tempo across nine balanced three-by-three acts.",
+      "flavorNote": "Crisp Tuesday pace across nine balanced three-by-three boxes.",
       "puzzle": [
         [
           0,
@@ -1884,7 +1884,7 @@
       "boxCols": 3,
       "givensCount": 25,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Lean twenty-five-given finale—100% logical, zero guesswork!",
+      "flavorNote": "Lean twenty-five-given 9×9 challenge—patient, rewarding deduction!",
       "puzzle": [
         [
           0,
@@ -2361,7 +2361,7 @@
       "shortTitle": "Atelier 6×6",
       "title": "Atelier Tile Mosaic",
       "subtitle": "Pin the tight peacock bar early to clear neighboring diagonals.",
-      "flavorNote": "Six enameled court tiles crowned with museum-grade symmetry!",
+      "flavorNote": "Six enameled court regions crowned in crisp royal balance!",
       "regionPalette": [
         {
           "regionId": 0,
@@ -3324,7 +3324,7 @@
       "shortTitle": "Shoals 7×7",
       "title": "Sunken Lighthouse Shoals 7×7",
       "subtitle": "Narrow the twin four-cell bays before conquering the open sea.",
-      "flavorNote": "Seven coastal shoals charted clean under calm amber light!",
+      "flavorNote": "Seven coastal shoals mapped clean under calm amber light!",
       "regionPalette": [
         {
           "regionId": 0,
@@ -3475,7 +3475,7 @@
       "shortTitle": "Clocktower 7×7",
       "title": "Clocktower Gearworks 7×7",
       "subtitle": "Every region holds three-plus tiles—chain row and column locks!",
-      "flavorNote": "Seven precision brass plates crowned right on the twelve chime!",
+      "flavorNote": "Seven precision brass plates crowned right on the stroke of twelve!",
       "regionPalette": [
         {
           "regionId": 0,
@@ -3624,7 +3624,7 @@
       "difficulty": "spicy",
       "noSpoilerOnLoss": true,
       "shortTitle": "Omnibus 7×7",
-      "title": "Grand Omnibus Court 7×7",
+      "title": "Grand Sovereign Court 7×7",
       "subtitle": "Our spiciest seven-by-seven—let subtle diagonal trims shine!",
       "flavorNote": "Twelve new Queens courts mastered—undisputed royal tactician!",
       "regionPalette": [

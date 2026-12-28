@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 8 Replay Bank Adapter (`content/vol8/vol8-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 8 (*The Parisian Clockwork Patisserie*):
@@ -158,8 +159,8 @@ function mapVol8MiniCrossword(raw: RawVol8Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -196,7 +197,7 @@ function mapVol8Murdle(raw: RawVol8Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -231,7 +232,7 @@ function mapVol8Connections(raw: RawVol8Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -379,7 +380,7 @@ export function getVol8RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v8-rebus-patisserie-encore',
     kind: 'rebus',
-    title: 'Patisserie Bonus Sight-Puns',
+    title: 'Patisserie Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 8.',
     items,
   };

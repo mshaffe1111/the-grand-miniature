@@ -159,16 +159,16 @@ export function computeWaypointPitchRate(reachedCount: number, totalWaypoints: n
 }
 
 export function isMazeZipSolved(state: MazeZipState, puzzle: MazeZipData): boolean {
-  if (state.path.length === 0) return false;
+  const sorted = getSortedWaypoints(puzzle);
+  if (sorted.length < 2 || state.path.length < 2) return false;
   if (!isWaypointOrderValid(state.path, puzzle)) return false;
 
-  const sorted = getSortedWaypoints(puzzle);
   const reached = countReachedWaypoints(state.path, puzzle);
   if (reached < sorted.length) return false;
 
   const head = state.path[state.path.length - 1];
   const lastWp = sorted[sorted.length - 1];
-  if (lastWp && (head.row !== lastWp.row || head.col !== lastWp.col)) return false;
+  if (head.row !== lastWp.row || head.col !== lastWp.col) return false;
 
   if (puzzle.mode === 'zip') {
     return state.path.length === puzzle.rows * puzzle.cols;

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "volume": 7,
+  "issueTitle": "The Velvet Theater Music Box",
+  "studioTastePreAudit": {
+    "checkedAgainst": ".agents/skills/studio-taste-training/SKILL.md",
+    "zeroStockSubjects": true,
+    "zeroBubblesBlocksBlotches": true,
+    "zeroRenderedTextOrNumerals": true,
+    "zeroCookieCutterTemplateRecycling": true,
+    "totalQueuedSoloPlates": 22,
+    "targetThumbSpec": "512x384 q=82 ([GT-08] >= 480px Option B)",
+    "spineSpec": "96x128 (<3KB) + 192x256 (@2x)"
+  },
+  "cover": {
+    "output": "public/assets/art/vol7-cover.webp",
+    "aspect": "3:4",
+    "prompt": "Ultra-HD 19th-century Belle Epoque European storybook gouache and crisp ink-and-watercolor miniature diorama cover illustration for Issue 7 (The Velvet Theater Music Box). Centered on an antique mahogany salon desk sits an open ornate gilded-walnut music-box opera house: parted crimson velvet brocade curtains reveal miniature costumed actors and two-inch orchestra musicians performing under warm brass footlights, while a gleaming revolving pinned brass music-box cylinder and steel comb glint below the stage apron beside tiny velvet opera glasses and a conductor's baton. Keep the ENTIRE TOP 28% clean luminous sunlit ivory-cream parlor wallpaper with soft golden spotlight beams for crisp dark serif masthead contrast (>= 14:1 WCAG). Completely distinct silhouette from pocket-watch, ship-in-a-bottle, gramophone, train viaduct, cloud-observatory, and sunken-lighthouse covers. ZERO text, ZERO letters, ZERO numerals, ZERO logos, ZERO speech bubbles."
+  },
+  "whatsWrong": {
+    "puzzleId": "v7-p02-whats-wrong",
+    "aspect": "3:4",
+    "witTargetIds": [
+      "v7ww-whisk-baton", "v7ww-flamingo-balcony", "v7ww-anchor-flyloft",
+      "v7ww-celery-bouquet", "v7ww-lawnmower-wing", "v7ww-snorkel-tuba",
+      "v7ww-cheese-spotlight", "v7ww-toaster-prompter", "v7ww-giraffe-dressing", "v7ww-vacuum-cylinder"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait cutaway architectural diorama in luminous Belle Epoque Parisian storybook gouache and crisp ink of The Velvet Theater Music Box stagehouse — crimson velvet drapes, gilded balcony boxes, upper fly-loft rigging, backstage dressing wings, orchestra pit, and lower music-box mechanism. Seamlessly camouflage these EXACT 10 hilarious backstage absurdities strictly across interior zones (x=0.14..0.86, matching the warm crimson/gilt/mahogany palette so players burst out laughing at 2x pinch-zoom): (1) upper fly-loft: heavy iron battleship anchor rigged on velvet ropes to lower a tiny painted paper moon; (2) upper-right lighting gallery: thick slice of Swiss cheese clipped over a brass spotlight casting a polka-dot beam; (3) mid-left gilded Box One: stately pink flamingo standing gracefully on one leg watching through opera glasses; (4) center stage apron: soprano happily catching a crisp leafy stalk of celery tossed as an opening-night bouquet; (5) mid-right backstage wing: stagehand pushing an antique reel lawnmower across the crimson velvet wing carpet; (6) far backstage dressing nook: tall polite giraffe wearing a towering powdered Baroque opera wig; (7) orchestra pit center: enthusiastic conductor leading the strings with a wire kitchen pastry whisk; (8) orchestra pit left: solemn brass tuba player wearing rubber swim flippers; (9) front prompter's box: shiny pop-up toaster popping golden buttered toast out of the cue hatch; (10) lower stage music-box vault: red-and-white spiral barber pole spinning against the brass music-box comb! ZERO text, ZERO numerals, ZERO speech bubbles."
+  },
+  "hiddenPictures": {
+    "puzzleId": "v7-p02b-hidden-pictures",
+    "aspect": "3:4",
+    "objectIds": [
+      "v7hp01-opera-lorgnette",
+      "v7hp02-tuning-fork",
+      "v7hp03-playbill-tassel",
+      "v7hp04-mask-hairpin",
+      "v7hp05-baton-tip",
+      "v7hp06-cameo-brooch",
+      "v7hp07-ticket-punch",
+      "v7hp08-smelling-salts",
+      "v7hp09-box-key",
+      "v7hp10-pearl-button"
+    ],
+    "prompt": "Ultra-HD 3:4 portrait museum-grade Belle Epoque gouache and gilt-ink illustration of The Backstage Opera Box — an ornate crimson velvet balcony box overlooking warm golden footlights, carved plaster cherub scrollwork, heavy gold-fringed silk curtain tiebacks, mahogany music stands, tufted velvet chairs, scattered blank cream programs, and brass chandelier sconces. Naturally weave and camouflage these EXACT 10 Belle Epoque opening-night keepsakes directly into the gilt filigree, plaster, and velvet folds (well-spaced across interior x=0.12..0.88, y=0.10..0.90, zero pasted stickers, hidden at first glance, unmistakable at 2x pinch-zoom): (1) upper-left gilded balcony rail scroll: mother-of-pearl folding Opera Lorgnette glasses resting diagonally along the scroll; (2) upper-center crystal chandelier prism drops: faceted cut-glass Smelling-Salts Vial perfume flask glistening among the prisms; (3) upper-right crimson curtain valance trim: scroll-bowed brass Velvet-Box Key nested horizontally along the valance trim; (4) mid-left brass candlestick sconce stem: twin brass prongs of a Stage Tuning Fork rising cleanly beside the vertical stem; (5) mid-center carved plaster garland molding: miniature gold comedy Gilded Mask Hairpin tucked within the garland; (6) mid-right heavy gold-fringed curtain tieback: crimson braided Playbill Tassel cord blending smoothly into the tieback; (7) lower-left mahogany music-stand ledge: ivory-capped ebony Miniature Baton Tip aligned parallel to the ledge; (8) lower-center tufted crimson velvet chair crest: oval carved shell Cameo Brooch masquerading as a crest medallion; (9) lower-right brass door-latch plate shadow: hinged Silver Ticket Punch usher's clipper disguised along the latch plate; (10) bottom-right crimson velvet bolster tuft: tiny iridescent Pearl Cuff Button stud tucked smoothly into the velvet tuft. ZERO text, ZERO numerals, ZERO stock clipart."
+  },
+  "coloringPlate": {
+    "puzzleId": "v7-p03-coloring-masquerade-box",
+    "aspect": "3:4",
+    "prompt": "Museum-grade 18th-century Venetian marbled-folio x Baroque theatrical paper-cut broadsheet coloring engraving (NOT an arched stained-glass window and NOT a marine shell!). Pure solid crisp uniform charcoal-black ink outlines (#1C1B19, 3px-5px clean watertight strokes) on spotless pure flat warm cream paper (#FAF7F0) with generous clean outer margin. Grand symmetrical composition: an ornate feathered Venetian masquerade opera mask perched atop a carved miniature music-box pedestal, framed by flowing scalloped silk opera ribbons, twin gilded laurel sprays, miniature theatrical lute and violin silhouettes, and sunburst stage medallions. Every single feather, ribbon fold, mask facet, and floral motif MUST be a clean, completely closed, open white compartment (between 65 and 115 medium-to-large paintable pockets) engineered for zero-ink-bleed coloring. ZERO shading, ZERO stippling, ZERO crosshatching, ZERO gray wash, ZERO color fills, ZERO text, ZERO numerals."
+  },
+  "hangmanStages": [
+    {
+      "stage": 0,
+      "prompt": "Ultra-HD 4:3 fixed-camera Belle Epoque storybook gouache illustration inside the gilded crimson fly-loft and stage wings of The Velvet Theater Music Box. An expressive theatrical Stagehand Maestro in a velvet vest holds the braided gold pulley rope keeping a giant cheerful painted golden crescent-moon stage prop suspended smoothly above the stage apron, anchored by SIX gleaming brass counterweight sandbags hooked cleanly in a neat row along the gilded wooden fly-rail, with a towering plush crimson velvet cushion chaise resting safely on the stage below. Generous 35% clean headroom above the rail, warm footlight glow, ZERO text, ZERO numerals, ZERO speech bubbles."
+    },
+    {
+      "stage": 1,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera, velvet theater stage, golden crescent moon prop, and plush velvet chaise as Stage 0. Change ONLY Stage 1 of 6: far-left brass sandbag #1 of 6 has unhooked cleanly with a tiny golden dust puff, leaving 5 sandbags balanced; the giant crescent moon tilts gently as the Stagehand Maestro glances up in amused theatrical surprise. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 2,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and velvet theater stage as Stage 0. Change ONLY Stage 2 of 6: leftmost TWO brass sandbags (#1 and #2) are unhooked, 4 sandbags fast; the gilded crescent moon dips noticeably lower while the Stagehand Maestro plants boots firmly gripping the braided gold rope. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 3,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and velvet theater stage as Stage 0. Change ONLY Stage 3 of 6: THREE brass sandbags (#1-#3) have dropped off the rail, 3 right sandbags holding; the gold pulley rope vibrates with musical sparkles as the Stagehand leans way back with comic vaudeville grit. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 4,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and velvet theater stage as Stage 0. Change ONLY Stage 4 of 6: FOUR brass sandbags (#1-#4) are gone and only 2 remain hooked; the big smiling crescent moon swoops halfway down while miniature violinists peek playfully from the orchestra pit. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 5,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and velvet theater stage as Stage 0. Change ONLY Stage 5 of 6 (peak tension): FIVE brass sandbags are unhooked and ONLY the final 6th brass sandbag on the far right still holds, glowing warm amber-gold with straining tension sparks! The Stagehand dangles comically mid-air clinging to the gold rope above the plush velvet chaise. ZERO text, ZERO numerals."
+    },
+    {
+      "stage": 6,
+      "anchor": "vol7-hangman-stage0-master",
+      "prompt": "Exact same fixed camera and velvet theater stage as Stage 0. Change ONLY Stage 6 of 6 (harmless vaudeville slapstick): ALL SIX brass sandbags are unhooked; the grand crimson velvet curtain has swooshed merrily closed across the wobbling moon while the Stagehand Maestro lands completely harmlessly lounging upright in the plush velvet pillow chaise showered in crimson rose petals! ZERO harm, ZERO text, ZERO numerals."
+    }
+  ],
+  "spotDiff": {
+    "puzzleId": "v7-p12-spot-diff",
+    "aspect": "3:2",
+    "witTargetIds": [
+      "v7sd-mirror-bulbs", "v7sd-mask-plumes", "v7sd-drape-tassel", "v7sd-vase-roses",
+      "v7sd-key-handle", "v7sd-atomizer-tassel", "v7sd-opera-glasses", "v7sd-glove-buttons"
+    ],
+    "plateAPrompt": "Ultra-HD 3:2 landscape Belle Epoque European storybook gouache close-up of The Prima Donna's Vanity Mirror backstage inside The Velvet Theater Music Box, bathed in warm golden dressing-room glow. Cleanly space 8 distinct hero props across the marble vanity with generous visual breathing room: (1) upper-left gilded mirror rim lined with FOUR brightly glowing glass vanity bulbs; (2) upper-center-left feathered Venetian masquerade mask crowned with THREE sweeping ivory-and-crimson plumes; (3) upper-right crimson velvet wing drape gathered with ONE gold braided silk tassel; (4) mid-left cut-crystal vase holding exactly TWO long-stemmed crimson roses; (5) mid-center ornate wind-up brass music-box key resting vertically UPRIGHT; (6) mid-right crystal perfume atomizer with its braided silk bulb tassel draped to the RIGHT; (7) lower-left mother-of-pearl opera glasses standing WIDE OPEN on the marble; (8) lower-right long ivory satin evening glove fastened with THREE tiny pearl wrist buttons. Rich gilded theater warmth, ZERO text, ZERO numerals, ZERO coffee mugs.",
+    "plateBPrompt": "Edit ONLY these exact 8 well-spaced props from reference Plate A while keeping camera angle, mirror reflection, lighting, marble veining, and every background pixel 100% locked: (1) upper-left mirror rim: dim out ONE bulb so only THREE bulbs glow brightly; (2) upper-center-left masquerade mask: remove one feather plume so only TWO plumes remain; (3) upper-right crimson drape: add a SECOND twin gold silk tassel beside the first; (4) mid-left crystal vase: add a clear THIRD crimson rose into the bouquet; (5) mid-center brass music-box key: rotate the key handle a crisp 90-degree quarter-turn HORIZONTAL; (6) mid-right perfume atomizer: flip the silk bulb tassel cleanly across to drape LEFT; (7) lower-left opera glasses: fold the mother-of-pearl opera glasses neatly SHUT; (8) lower-right satin glove: remove one pearl button so only TWO pearl buttons remain. ZERO other changes, ZERO text, ZERO numerals."
+  },
+  "tabletopCards": [
+    {
+      "thumb": "v7-p01.webp",
+      "prompt": "Ultra-HD 4:3 overhead Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: blank ivory-and-ebony mosaic squares arranged on crimson velvet beside an ivory conductor's baton, brass tuning fork, and glowing warm footlight reflections. Full-bleed framing, ZERO letters, ZERO numerals, ZERO text."
+    },
+    {
+      "thumb": "v7-p03.webp",
+      "anchor": "vol7-masquerade-clean-colored",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache overhead tabletop still-life showing the exact completed jewel-toned Venetian masquerade mask and ribbon broadsheet print from the reference image resting warmly on a mahogany salon desk beside gilt paintbrushes and ruby inkwells. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p04.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: a gleaming miniature carved concert violin resting beside inlaid ebony and warm ivory square mosaic tiles and a golden bow on velvet-draped mahogany. Full-bleed framing, ZERO numbers, ZERO letters, ZERO text."
+    },
+    {
+      "thumb": "v7-p05.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: miniature vintage emerald, gilded-amber, and charcoal-brass letterpress stamp blocks embossed with tiny treble-clef, mask, and rose reliefs (NO alphabet letters!) arranged in a velvet-lined compositor tray. Full-bleed framing, ZERO letters, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p06.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: mother-of-pearl opera glasses resting atop an illustrated theatrical stage-plan diagram surrounded by miniature gilded ribbons, brass pins, and a crimson rose petal. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p08.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: four miniature gilded porcelain salon trays (amber gold, emerald velvet, royal sapphire, deep plum) holding tiny brass trumpets, velvet ribbons, porcelain comedy masks, and glass spotlight beads on mahogany. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p09.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: a playful Victorian backstage riddle box holding a tiny golden metronome balanced beside interlocking silk ribbons, a miniature gilded crescent moon, and a brass bell under warm spotlight glow. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p10.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache twilight backstage detective still-life in The Velvet Theater Music Box: an empty crimson velvet baton case standing open with glittering rosin dust leading beside a brass magnifying glass, a fallen Venetian feather, and a gilded opera key on dark mahogany. Full-bleed framing, ZERO text, ZERO numerals."
+    },
+    {
+      "thumb": "v7-p11.webp",
+      "prompt": "Ultra-HD 4:3 Belle Epoque storybook gouache tabletop still-life in The Velvet Theater Music Box: a grand mahogany maestro's music desk featuring an inlaid ebony-and-ivory checkered salon board, gleaming brass music-box comb cylinder, ivory fountain pen, and glowing footlights beyond crimson curtains. Full-bleed framing, ZERO text, ZERO numerals."
+    }
+  ]
+}

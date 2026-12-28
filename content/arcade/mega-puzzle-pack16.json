@@ -3,8 +3,8 @@
   "volume": "arcade",
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "mega-puzzle-pack-16",
-  "packTitle": "Sprint 5 Mega Puzzle Pack #16 — Arcade Vol. 1 & Classic Logic Wave 2",
-  "packSubtitle": "Sixty-four mathematically proven expansion boards scaling Brass Arcade Vol. 1 & Classic Logic: Clockwork Bridges (+12 -> 32), Gilded Calcudoku (+12 -> 32), Lantern Gallery (+12 -> 32), Sudoku (+14 -> 38+ replay), and Queens (+14 -> 38+ replay) — 100% unique solutionCount === 1!",
+  "packTitle": "Grand Collection Volume XVI",
+  "packSubtitle": "Fresh Bridges, Calcudoku, Light Up, Sudoku, and Queens logic boards.",
   "editorialContract": {
     "noSpoilerOnLoss": true,
     "zeroOSEmojis": true,
@@ -5885,7 +5885,7 @@
       "order": 26,
       "difficulty": "spicy",
       "title": "Glass Sanctum 6×6",
-      "subtitle": "Lean-clue 6×6 sanctum—blind stones hide one unique glow!",
+      "subtitle": "Lean-clue 6×6 hall—place lanterns carefully to light every last tile!",
       "rows": 6,
       "cols": 6,
       "grid": [
@@ -6547,7 +6547,7 @@
       "boxCols": 3,
       "givensCount": 16,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Friendly 6×6 chime grid—spot clean singles around the rim.",
+      "flavorNote": "Friendly 6×6 clocktower grid—spot clean singles around the rim.",
       "puzzle": [
         [
           0,
@@ -6791,7 +6791,7 @@
       "boxCols": 3,
       "givensCount": 14,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Sleek 6×6 edition—leaner givens, zero guesswork required.",
+      "flavorNote": "Sleek 6×6 Sudoku—leaner starting numbers for crisp midweek logic.",
       "puzzle": [
         [
           0,
@@ -7035,7 +7035,7 @@
       "boxCols": 3,
       "givensCount": 12,
       "noSpoilerOnLoss": true,
-      "flavorNote": "Our leanest 6×6 Sudoku—pure logic, zero guessing!",
+      "flavorNote": "Our leanest 6×6 Sudoku—sharp, rewarding deduction from start to finish!",
       "puzzle": [
         [
           1,
@@ -10217,7 +10217,7 @@
       "shortTitle": "Pastry 7×7",
       "title": "Patisserie Case 7×7",
       "subtitle": "Rich 7×7 pastry beds—trim diagonal halos across every tier.",
-      "flavorNote": "Patisserie Case topped crisp—zero overlapping crowns!",
+      "flavorNote": "Patisserie Case crowned spotless—every pastry bay neatly claimed!",
       "regionPalette": [
         {
           "regionId": 0,
@@ -10368,7 +10368,7 @@
       "shortTitle": "Star Hall 7×7",
       "title": "Planetarium Hall 7×7",
       "subtitle": "Deep 7×7 deduction—spot two-row pairs to unlock the skylight!",
-      "flavorNote": "Planetarium Hall crowned spotless—zero guesswork!",
+      "flavorNote": "Planetarium Hall crowned spotless—every dome region cleanly solved!",
       "regionPalette": [
         {
           "regionId": 0,

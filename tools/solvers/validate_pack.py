@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -61,6 +62,109 @@ BACK_COVER_VAULT_CODES = frozenset({
 })
 REBUS_PAPER_HEX = "#FAF7F0"
 
+# [ST-13] Permanent Zero-Spoiler & Zero-Dev-Speak Guardrail Patterns
+ST13_DEVSPEAK_RE = re.compile(
+    r"(?:fresh\s+vs(?:\s+Vols?)?"
+    r"|zero\s+overlap"
+    r"|zero\s+repeats?\s+(?:across|vs|in)"
+    r"|zero\s+Vol\.?\s*1"
+    r"|Issues?\s+1[\s\-–—]+(?:through|to)?\s*\d"
+    r"|Vols?\.?\s*1[\s\-–—]+\d"
+    r"|180\s*°(?:\s*-?\s*symmetr\w*)?"
+    r"|\bsymmetrical\b"
+    r"|grayscale-solvable"
+    r"|\bBonus\s+(?:Board|5\s*[x×]\s*5|7\s*[x×]\s*7|Grid|Puzzle)\b"
+    r"|\bBoard\s*#\d+\b"
+    r"|truly\s+(?:belong|ride)"
+    r"|borrowed\s+the\s+pruner)",
+    re.IGNORECASE,
+)
+ST13_CROSSING_CAPS_RE = re.compile(r"\bcrossing\s+[A-Z]{3,}\b")
+ST13_PLAYER_FIELDS = frozenset({
+    "title", "subtitle", "authorNote", "editorialIntro",
+    "flavorNote", "intro", "summary", "blurb", "description", "tagline",
+})
+ST13_ANSWER_SPOILER_FIELDS = frozenset({"title", "subtitle", "authorNote"})
+
+
+def _extract_puzzle_answers(obj: Any) -> set[str]:
+    """Collect >=4-letter uppercase solution words from Crossword, Cross-Wordle, or Connections payloads."""
+    ans: set[str] = set()
+    if not isinstance(obj, dict):
+        return ans
+    clues = obj.get("clues")
+    if isinstance(clues, list):
+        for cl in clues:
+            if isinstance(cl, dict) and cl.get("answer"):
+                ans.add(str(cl["answer"]).strip().upper())
+    ws = obj.get("words")
+    if isinstance(ws, dict):
+        for direction in ("across", "down"):
+            for item in ws.get(direction, []):
+                if isinstance(item, dict) and item.get("word"):
+                    ans.add(str(item["word"]).strip().upper())
+    for grp in obj.get("groups", []):
+        if isinstance(grp, dict):
+            for w in grp.get("words", []):
+                if isinstance(w, str):
+                    ans.add(w.strip().upper())
+    return {w for w in ans if len(w) >= 4 and w.isalpha()}
+
+
+def check_spoiler_and_devspeak(doc: Any, label: str) -> list[str]:
+    """
+    [ST-13] Deterministic Zero-Spoiler / Zero-Dev-Speak Audit on manifest or puzzle JSON.
+    Flags dev-speak phrases (`fresh vs Vols`, `zero overlap`, `Issues 1 through`, `180° symmetrical`,
+    `grayscale-solvable`, `Bonus Board`, `Bonus 5x5`, `crossing <ALLCAPS>`) and ALL-CAPS solution
+    word spoilers inside player-facing header copy (`title`, `subtitle`, `authorNote`, etc.).
+    """
+    errors: list[str] = []
+
+    def _walk(node: Any, path_str: str, inherited_answers: set[str]) -> None:
+        if isinstance(node, dict):
+            local_answers = inherited_answers | _extract_puzzle_answers(node)
+            for k, v in node.items():
+                if k in ST13_PLAYER_FIELDS and isinstance(v, str):
+                    m_dev = ST13_DEVSPEAK_RE.search(v) or ST13_CROSSING_CAPS_RE.search(v)
+                    if m_dev:
+                        errors.append(
+                            f"[ST-13] {label} {path_str}.{k} contains dev-speak/spoiler {m_dev.group(0)!r}: {v!r}"
+                        )
+                    if k in ST13_ANSWER_SPOILER_FIELDS and local_answers:
+                        leaked = sorted({w for w in re.findall(r"\b[A-Z]{4,}\b", v) if w in local_answers})
+                        if leaked:
+                            errors.append(
+                                f"[ST-13] {label} {path_str}.{k} leaks ALL-CAPS answer word(s) {leaked}: {v!r}"
+                            )
+                elif isinstance(v, (dict, list)):
+                    _walk(v, f"{path_str}.{k}", local_answers)
+        elif isinstance(node, list):
+            for idx, item in enumerate(node):
+                _walk(item, f"{path_str}[{idx}]", inherited_answers)
+
+    _walk(doc, "$", set())
+    return errors
+
+
+def resolve_ref_path(ref: str, public_dir: Path, staging_dir: Path | None = None) -> Path:
+    """Resolve a `./assets/...` or `./puzzles/...` URL against `public/`, falling back to `staging_dir` if given."""
+    rel = ref.lstrip("./")
+    primary = public_dir / rel
+    if primary.exists() or staging_dir is None:
+        return primary
+    # Map staged art (`./assets/art/<rel>`) and staged puzzle JSON (`./puzzles/<vol>/<name>`) into staging_dir
+    if rel.startswith("assets/art/"):
+        cand = staging_dir / rel[len("assets/art/") :]
+        if cand.exists():
+            return cand
+    if rel.startswith("puzzles/"):
+        parts = Path(rel).parts
+        if len(parts) >= 3:
+            cand = staging_dir / Path(*parts[2:])
+            if cand.exists():
+                return cand
+    return primary
+
 
 def _wcag_contrast(hex_a: str, hex_b: str) -> float:
     """Compute WCAG 2.1 contrast ratio between two #RRGGBB hex colors."""
@@ -100,13 +204,14 @@ def check_png_alpha_border(path: Path) -> tuple[bool, int]:
 def verify_coloring_region_map(
     plate: dict[str, Any],
     public_dir: Path,
+    staging_dir: Path | None = None,
 ) -> list[str]:
     """Verify every region ID in JSON exists in lossless RGB regionMapUrl via (R<<16)|(G<<8)|B."""
     errors: list[str] = []
     rmap_rel = plate["regionMapUrl"].lstrip("./")
     ink_rel = plate["inkOverlayUrl"].lstrip("./")
-    rmap_path = public_dir / rmap_rel
-    ink_path = public_dir / ink_rel
+    rmap_path = resolve_ref_path(plate["regionMapUrl"], public_dir, staging_dir)
+    ink_path = resolve_ref_path(plate["inkOverlayUrl"], public_dir, staging_dir)
 
     if not rmap_path.exists():
         return [f"Missing regionMapUrl on disk: {rmap_path}"]
@@ -226,10 +331,13 @@ def validate_pack(
     schema_path: Path,
     repo_root: Path,
     extra_puzzle_paths: list[Path] | None = None,
+    staging_dir: Path | None = None,
 ) -> tuple[bool, list[str], list[str]]:
     errors: list[str] = []
     notes: list[str] = []
     public_dir = repo_root / "public"
+    if staging_dir is None and manifest_path.parent.name.endswith("-staging"):
+        staging_dir = manifest_path.parent
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -241,18 +349,21 @@ def validate_pack(
     for err in validator.iter_errors(manifest):
         errors.append(f"Schema error in {manifest_path.name}: {err.message} (at {list(err.path)})")
 
+    st13_leaks = check_spoiler_and_devspeak(manifest, manifest_path.name)
+    errors.extend(st13_leaks)
+
     # Verify coverArtUrl and all asset refs in manifest
     manifest_refs: list[str] = []
     collect_asset_urls(manifest, manifest_refs)
     for ref in manifest_refs:
-        disk_path = public_dir / ref.lstrip("./")
+        disk_path = resolve_ref_path(ref, public_dir, staging_dir)
         if not disk_path.exists():
             errors.append(f"Manifest references missing file on disk: {ref} -> {disk_path}")
 
     puzzle_files_to_check: list[Path] = []
     for page in manifest.get("pages", []):
         data_url = page["dataUrl"]
-        puzzle_path = public_dir / data_url.lstrip("./")
+        puzzle_path = resolve_ref_path(data_url, public_dir, staging_dir)
         if not puzzle_path.exists():
             errors.append(f"Page {page['pageNumber']} missing dataUrl: {puzzle_path}")
             continue
@@ -265,6 +376,7 @@ def validate_pack(
             else:
                 puzzle_files_to_check.append(ep)
 
+    st13_puzzle_leaks = 0
     # Validate each puzzle JSON
     for puzzle_path in puzzle_files_to_check:
 
@@ -275,11 +387,15 @@ def validate_pack(
                 errors.append(f"Schema error in {puzzle_path.name}: {se.message} (at {list(se.path)})")
             continue
 
+        p_st13 = check_spoiler_and_devspeak(pdata, puzzle_path.name)
+        st13_puzzle_leaks += len(p_st13)
+        errors.extend(p_st13)
+
         # Verify all referenced ./assets/ paths exist on disk
         refs: list[str] = []
         collect_asset_urls(pdata, refs)
         for ref in refs:
-            disk_path = public_dir / ref.lstrip("./")
+            disk_path = resolve_ref_path(ref, public_dir, staging_dir)
             if not disk_path.exists():
                 errors.append(f"{puzzle_path.name} references missing asset: {ref} -> {disk_path}")
 
@@ -310,7 +426,7 @@ def validate_pack(
                 errors.append(
                     f"[{puzzle_path.name}] Missing cubic Bezier curveToNext ({actual_curves}/{expected_curves})"
                 )
-            col_errs = verify_coloring_region_map(pdata["coloringPlate"], public_dir)
+            col_errs = verify_coloring_region_map(pdata["coloringPlate"], public_dir, staging_dir)
             if col_errs:
                 errors.extend(f"[{puzzle_path.name}] {e}" for e in col_errs)
             else:
@@ -321,14 +437,14 @@ def validate_pack(
                 )
 
         elif kind == "coloring":
-            col_errs = verify_coloring_region_map(pdata, public_dir)
+            col_errs = verify_coloring_region_map(pdata, public_dir, staging_dir)
             if col_errs:
                 errors.extend(f"[{puzzle_path.name}] {e}" for e in col_errs)
             else:
                 notes.append(f"[PASS] {puzzle_path.name} (coloring): regions={len(pdata['regions'])}")
 
         elif kind == "whats-wrong":
-            img_path = public_dir / pdata["imageUrl"].lstrip("./")
+            img_path = resolve_ref_path(pdata["imageUrl"], public_dir, staging_dir)
             if img_path.exists():
                 im = Image.open(img_path)
                 if im.size != (pdata["imageWidth"], pdata["imageHeight"]):
@@ -338,8 +454,8 @@ def validate_pack(
             notes.append(f"[PASS] {puzzle_path.name} (whats-wrong): targets={len(pdata.get('targets', []))}")
 
         elif kind == "spot-the-difference":
-            pa = public_dir / pdata["imageAUrl"].lstrip("./")
-            pb = public_dir / pdata["imageBUrl"].lstrip("./")
+            pa = resolve_ref_path(pdata["imageAUrl"], public_dir, staging_dir)
+            pb = resolve_ref_path(pdata["imageBUrl"], public_dir, staging_dir)
             for tag, ip in (("imageAUrl", pa), ("imageBUrl", pb)):
                 if ip.exists():
                     im = Image.open(ip)
@@ -353,7 +469,7 @@ def validate_pack(
             )
 
         elif kind == "hidden-pictures":
-            hp_path = public_dir / pdata["imageUrl"].lstrip("./")
+            hp_path = resolve_ref_path(pdata["imageUrl"], public_dir, staging_dir)
             if hp_path.exists():
                 im = Image.open(hp_path)
                 if im.size != (pdata["imageWidth"], pdata["imageHeight"]):
@@ -407,7 +523,7 @@ def validate_pack(
                 errors.append(f"[{puzzle_path.name}] Expected 7 stageImageUrls, got {len(urls)}")
             sizes = set()
             for u in urls:
-                sp = public_dir / u.lstrip("./")
+                sp = resolve_ref_path(u, public_dir, staging_dir)
                 if sp.exists():
                     sizes.add(Image.open(sp).size)
             if len(sizes) > 1:
@@ -734,6 +850,11 @@ def validate_pack(
                     f"[PASS] {puzzle_path.name} (brass-nurikabe): {bn_st['boards']}/{bn_st['boards']} Nurikabe boards proven unique (solutionCount=1)"
                 )
 
+    if len(st13_leaks) == 0 and st13_puzzle_leaks == 0:
+        notes.append(
+            f"[PASS] ST-13 zero-spoiler/dev-speak guardrail: 0 leaks across {manifest_path.name} + {len(puzzle_files_to_check)} puzzle files"
+        )
+
     # Check audio manifest if present
     audio_manifest_path = public_dir / "assets" / "audio" / "manifest.json"
     if audio_manifest_path.exists():
@@ -803,14 +924,22 @@ def main() -> int:
         default=[],
         help="Optional standalone puzzle JSON files to validate alongside the manifest",
     )
+    parser.add_argument(
+        "--staging-dir",
+        default=None,
+        help="Optional staging directory fallback for pre-promotion manifests (auto-detected for *-staging)",
+    )
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
     manifest_path = (repo_root / args.manifest).resolve()
     schema_path = (repo_root / args.schema).resolve()
     extra_paths = [(repo_root / p).resolve() for p in args.extra]
+    staging_dir = (repo_root / args.staging_dir).resolve() if args.staging_dir else None
 
-    ok, errors, notes = validate_pack(manifest_path, schema_path, repo_root, extra_puzzle_paths=extra_paths)
+    ok, errors, notes = validate_pack(
+        manifest_path, schema_path, repo_root, extra_puzzle_paths=extra_paths, staging_dir=staging_dir
+    )
     for n in notes:
         print(n)
     if not ok:

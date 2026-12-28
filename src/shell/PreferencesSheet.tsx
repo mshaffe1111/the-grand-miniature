@@ -20,6 +20,8 @@ export interface PreferencesSheetProps {
   onSetVolume: (volume: number) => void;
   onSetReducedMotion: (pref: MotionPreference) => void;
   onSetHighContrast?: (enabled: boolean) => void;
+  /** Optional subtle tactile audition tick fired when the 5-pip volume step changes */
+  onAuditionTick?: (volume: number) => void;
   onClose: () => void;
 }
 
@@ -32,32 +34,46 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
   onSetVolume,
   onSetReducedMotion,
   onSetHighContrast,
+  onAuditionTick,
   onClose,
 }) => {
   const doneBtnRef = useRef<HTMLButtonElement | null>(null);
+  const scrubbingRef = useRef(false);
+  const lastPipRef = useRef<number>(-1);
   const effectivePct = muted ? 0 : Math.round(volume * 100);
 
   useEffect(() => {
     doneBtnRef.current?.focus({ preventScroll: true });
   }, []);
 
+  const commitSteppedVolume = (chosen: number) => {
+    if (muted) onSetMuted(false);
+    if (Math.abs(chosen - volume) > 0.01 || muted) {
+      onSetVolume(chosen);
+    }
+    if (lastPipRef.current !== chosen) {
+      lastPipRef.current = chosen;
+      onAuditionTick?.(chosen);
+    }
+  };
+
   const stepDown = () => {
     const lower = [...VOLUME_STEPS].reverse().find((s) => s < volume - 0.01);
     if (lower !== undefined) {
-      onSetVolume(lower);
+      commitSteppedVolume(lower);
     } else {
+      lastPipRef.current = 0;
       onSetMuted(true);
     }
   };
 
   const stepUp = () => {
     if (muted) {
-      onSetMuted(false);
-      onSetVolume(Math.max(0.2, volume));
+      commitSteppedVolume(Math.max(0.2, volume));
       return;
     }
     const higher = VOLUME_STEPS.find((s) => s > volume + 0.01);
-    onSetVolume(higher ?? 1.0);
+    commitSteppedVolume(higher ?? 1.0);
   };
 
   const handleSliderKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -67,6 +83,13 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
     } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
       e.preventDefault();
       stepUp();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      lastPipRef.current = 0;
+      onSetMuted(true);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      commitSteppedVolume(1.0);
     }
   };
 
@@ -76,8 +99,7 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const idx = Math.min(VOLUME_STEPS.length - 1, Math.floor(ratio * VOLUME_STEPS.length));
     const chosen = VOLUME_STEPS[idx] ?? 0.8;
-    if (muted) onSetMuted(false);
-    onSetVolume(chosen);
+    commitSteppedVolume(chosen);
   };
 
   return (
@@ -167,7 +189,34 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
                 onKeyDown={handleSliderKeyDown}
                 onPointerDown={(e) => {
                   e.preventDefault();
+                  scrubbingRef.current = true;
+                  lastPipRef.current = -1;
+                  if (typeof e.currentTarget.setPointerCapture === 'function') {
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {
+                      // Synthetic pointer events in jsdom have no active pointerId
+                    }
+                  }
                   handleSliderPointer(e);
+                }}
+                onPointerMove={(e) => {
+                  if (!scrubbingRef.current) return;
+                  handleSliderPointer(e);
+                }}
+                onPointerUp={(e) => {
+                  if (!scrubbingRef.current) return;
+                  scrubbingRef.current = false;
+                  if (typeof e.currentTarget.releasePointerCapture === 'function') {
+                    try {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
+                    } catch {
+                      // Safe cleanup
+                    }
+                  }
+                }}
+                onPointerCancel={() => {
+                  scrubbingRef.current = false;
                 }}
               >
                 {VOLUME_STEPS.map((step, index) => {

@@ -1,11 +1,25 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
 import {
-  getCachedWave5bModule,
+  appendSolvedBoardId,
+  formatNextSequentialBoardCta,
+  getDifficultyBadgeMeta,
+  pickNextSequentialBoardIndex,
+  resolveSavedBoardIndex,
+  sanitizeBoardTitle,
+  withBoardSaveStamp,
+} from '../shared/saveHygiene';
+import {
+  getSolvedBoardIdsForPuzzle,
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyCrossWordles,
   isCampaignPuzzleId,
-  loadWave5bModule,
+  loadLazyCrossWordles,
   useLazyReplayExtras,
 } from '../content/lazyReplayLoader';
 import {
@@ -55,9 +69,9 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   const baseSeedPool = useMemo(() => getCrossWordleSeedPool(puzzle), [puzzle]);
   const { extras: wave5Boards, loading: lazyLoading } = useLazyReplayExtras(
     isCampaignPuzzleId(puzzle.id),
-    () => getCachedWave5bModule()?.getWave5CrossWordles() ?? null,
-    () => loadWave5bModule().then((m) => m.getWave5CrossWordles()),
-    `cw-w5b:${puzzle.id}`,
+    () => getCachedLazyCrossWordles(),
+    () => loadLazyCrossWordles(),
+    `cw-lazy:${puzzle.id}`,
   );
   const seedPool = useMemo(() => {
     if (wave5Boards.length === 0) return baseSeedPool;
@@ -68,12 +82,12 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateCrossWordleState(seedPool[idx] ?? puzzle, savedState, idx);
   });
-  const deepCwHydratedRef = useRef(false);
+  const deepCwHydratedForRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lazyLoading || deepCwHydratedRef.current) return;
-    const savedIdx = savedState?.replayIndex ?? 0;
+    if (lazyLoading || deepCwHydratedForRef.current === puzzle.id) return;
+    deepCwHydratedForRef.current = puzzle.id;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
     if (savedIdx >= baseSeedPool.length && savedIdx < seedPool.length) {
-      deepCwHydratedRef.current = true;
       const targetBoard = seedPool[savedIdx] ?? puzzle;
       const next = hydrateCrossWordleState(targetBoard, savedState, savedIdx);
       setState(next);
@@ -169,7 +183,10 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     return () => window.clearTimeout(t);
   }, []);
 
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -212,12 +229,13 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       setActiveClueKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialCrossWordleState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialCrossWordleState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
-      onStateChange(fresh, 0);
+      onStateChange(withBoardSaveStamp(fresh, curBoard.id), 0);
     }
   }, [clearTimers, onStateChange, puzzle, savedState, seedPool]);
 
@@ -267,27 +285,32 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   const persistState = useCallback(
     (next: CrossWordleState, boardOverride?: CrossWordleData) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
-      stateRef.current = next;
+      const ev = evaluateCrossWordle(next, targetBoard);
+      const finalState: CrossWordleState = ev.isSolved
+        ? { ...next, solvedBoardIds: appendSolvedBoardId(next.solvedBoardIds, targetBoard.id) }
+        : next;
+      stateRef.current = finalState;
       activePuzzleRef.current = targetBoard;
-      setState(next);
+      setState(finalState);
       onStateChange(
-        withBoardSaveStamp(next, targetBoard.id),
-        computeCrossWordleProgressPercent(next, targetBoard),
+        withBoardSaveStamp(finalState, targetBoard.id),
+        computeCrossWordleProgressPercent(finalState, targetBoard),
       );
 
-      const ev = evaluateCrossWordle(next, targetBoard);
       if (ev.isSolved) {
         setSelectedTile(null);
         setNoticeText('');
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
-            hintsUsed: next.hintsUsed,
+            hintsUsed: finalState.hintsUsed,
             summaryLine:
-              next.swapsUsed <= targetBoard.minSwaps
+              finalState.swapsUsed <= targetBoard.minSwaps
                 ? CROSS_WORDLE_WIT.winPerfectQuip
                 : targetBoard.revealToast ?? CROSS_WORDLE_WIT.winQuip,
           });
@@ -313,18 +336,18 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     [onPlayFoley, onSolved, onStateChange, puzzle.id, showNotice],
   );
 
-  // Full multi-step Undo & Redo (even post-solve!)
+  // Full multi-step Undo & Redo during active play (disabled once lost or solved so Loss requires clean Try Again!)
   useEffect(() => {
     onCapabilitiesChange({
-      canUndo: state.undoStack.length > 0,
-      canRedo: state.redoStack.length > 0,
+      canUndo: evaluation.status === 'playing' && state.undoStack.length > 0,
+      canRedo: evaluation.status === 'playing' && state.redoStack.length > 0,
       canHint: evaluation.status === 'playing',
       isZoomed: false,
     });
   }, [evaluation.status, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (evaluation.isSolved) {
       onContextStripChange({
         label: `CROSS-WORDLE${boardTag}`,
@@ -378,24 +401,101 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       Math.max(0, stateRef.current.replayIndex ?? 0),
       Math.max(0, seedPool.length - 1),
     );
-    persistState(createInitialCrossWordleState(targetBoard, targetIdx), targetBoard);
+    persistState(
+      {
+        ...createInitialCrossWordleState(targetBoard, targetIdx),
+        ...(stateRef.current.solvedBoardIds?.length ? { solvedBoardIds: stateRef.current.solvedBoardIds } : {}),
+      },
+      targetBoard,
+    );
   }, [clearTimers, onPlayFoley, persistState, seedPool.length]);
+
+  const handleJumpToGalley = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const curBoard = activePuzzleRef.current;
+      const curSolved = evaluateCrossWordle(stateRef.current, curBoard).isSolved;
+      const solvedIds = curSolved
+        ? appendSolvedBoardId(stateRef.current.solvedBoardIds, curBoard.id)
+        : stateRef.current.solvedBoardIds ?? [];
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setSelectedTile(null);
+      setRecentSwapKeys([]);
+      setActiveClueKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(
+        { ...createInitialCrossWordleState(nextBoard, clampedIdx), solvedBoardIds: solvedIds },
+        nextBoard,
+      );
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: seedPool.length,
+        items: seedPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Cross-Wordle #${idx + 1}`,
+          difficulty: b.difficulty,
+          solved: solvedIds.includes(b.id),
+        })),
+      });
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
 
   const handlePlayNextGalley = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setSelectedTile(null);
-    setRecentSwapKeys([]);
-    setActiveClueKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialCrossWordleState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    const curBoard = activePuzzleRef.current;
+    const curSolved = evaluateCrossWordle(stateRef.current, curBoard).isSolved;
+    const mergedSolved = new Set<string>([
+      ...(stateRef.current.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (curSolved) mergedSolved.add(curBoard.id);
+    const nextIdx = pickNextSequentialBoardIndex(seedPool, curIdx, Array.from(mergedSolved));
+    handleJumpToGalley(nextIdx);
+  }, [handleJumpToGalley, puzzle.id, seedPool]);
+
+  const mergedSolvedIds = useMemo(() => {
+    const solvedSet = new Set<string>([
+      ...(state.solvedBoardIds ?? []),
+      ...getSolvedBoardIdsForPuzzle(puzzle.id),
+    ]);
+    if (evaluation.isSolved) solvedSet.add(activePuzzle.id);
+    return Array.from(solvedSet);
+  }, [activePuzzle.id, evaluation.isSolved, puzzle.id, state.solvedBoardIds]);
+
+  const nextSequentialIdx = useMemo(
+    () => pickNextSequentialBoardIndex(seedPool, replayIndex, mergedSolvedIds),
+    [mergedSolvedIds, replayIndex, seedPool],
+  );
+
+  const cwArcadeSummaryItems = useMemo(() => {
+    const solvedSet = new Set(mergedSolvedIds);
+    return seedPool.map((b, idx) => ({
+      index: idx,
+      id: b.id,
+      title: sanitizeBoardTitle(b.title) || `Cross-Wordle #${idx + 1}`,
+      difficulty: b.difficulty,
+      solved: solvedSet.has(b.id),
+    }));
+  }, [mergedSolvedIds, seedPool]);
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    nextIndex: nextSequentialIdx,
+    items: cwArcadeSummaryItems,
+    isCurrentSolved: evaluation.isSolved,
+    lazyLoading,
+    onJumpToBoard: handleJumpToGalley,
+  });
 
   useEffect(() => {
     registerHandle({
@@ -411,15 +511,19 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
         persistState(res.state);
       },
       undo() {
-        if (stateRef.current.undoStack.length === 0) return;
+        const curEv = evaluateCrossWordle(stateRef.current, activePuzzleRef.current);
+        if (curEv.status !== 'playing' || stateRef.current.undoStack.length === 0) return;
         onPlayFoley('ui_click');
         setSelectedTile(null);
+        setNoticeText('');
         persistState(undoCrossWordle(stateRef.current, activePuzzleRef.current));
       },
       redo() {
-        if (stateRef.current.redoStack.length === 0) return;
+        const curEv = evaluateCrossWordle(stateRef.current, activePuzzleRef.current);
+        if (curEv.status !== 'playing' || stateRef.current.redoStack.length === 0) return;
         onPlayFoley('ui_click');
         setSelectedTile(null);
+        setNoticeText('');
         persistState(redoCrossWordle(stateRef.current, activePuzzleRef.current));
       },
       reset() {
@@ -447,14 +551,14 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
 
     if (!selectedTile) {
       setSelectedTile([r, c]);
-      onPlayFoley('ui_click');
+      onPlayFoley('ivory_tile_clack', { volume: 0.74, pitchRate: 1.0 });
       return;
     }
 
     const [sr, sc] = selectedTile;
     if (sr === r && sc === c) {
       setSelectedTile(null);
-      onPlayFoley('ui_click', { pitchRate: 0.9 });
+      onPlayFoley('ivory_tile_clack', { volume: 0.68, pitchRate: 0.9 });
       return;
     }
 
@@ -463,8 +567,9 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     if (res.outcome.kind === 'swapped') {
       setRecentSwapKeys([`${sr},${sc}`, `${r},${c}`]);
       schedule(() => setRecentSwapKeys([]), 320);
-      onPlayFoley(res.outcome.newlyLocked > 0 ? 'reveal_pop' : 'dot_snap', {
-        pitchRate: res.outcome.newlyLocked >= 2 ? 1.2 : res.outcome.newlyLocked === 1 ? 1.08 : 0.96,
+      onPlayFoley('ivory_tile_clack', {
+        volume: res.outcome.newlyLocked > 0 ? 0.82 : 0.78,
+        pitchRate: res.outcome.newlyLocked >= 2 ? 1.12 : res.outcome.newlyLocked === 1 ? 1.05 : 0.96,
       });
       persistState(res.state);
     }
@@ -929,7 +1034,6 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
         {/* Live Notice / Zero-Spoiler Loss Message */}
         <div
           aria-live="polite"
-          data-cw-notice="true"
           style={{
             minHeight: '20px',
             width: '100%',
@@ -938,16 +1042,48 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
             fontWeight: 700,
             lineHeight: 1.25,
             color: evaluation.isLost ? PRINT_PALETTE.vermilion : '#5A3E10',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
           }}
         >
-          {noticeText ||
-            (evaluation.isSolved
-              ? state.swapsUsed <= activePuzzle.minSwaps
-                ? CROSS_WORDLE_WIT.winPerfectQuip
-                : activePuzzle.revealToast ?? CROSS_WORDLE_WIT.winQuip
-              : evaluation.isLost
-                ? CROSS_WORDLE_WIT.outOfSwapsQuip
-                : 'Tap any two unlocked tiles to swap · tap 1A–3D for clues')}
+          {(() => {
+            const tierMeta = getDifficultyBadgeMeta(activePuzzle.difficulty);
+            return (
+              <span
+                data-difficulty-tier={tierMeta.label.toLowerCase()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '1px 5px',
+                  borderTop: `1px solid ${tierMeta.borderColor}`,
+                  borderBottom: `1.5px solid ${tierMeta.borderColor}`,
+                  backgroundColor: tierMeta.bgColor,
+                  color: tierMeta.inkColor,
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.1,
+                  flexShrink: 0,
+                }}
+              >
+                {tierMeta.label}
+              </span>
+            );
+          })()}
+          <span data-cw-notice="true">
+            {noticeText ||
+              (evaluation.isSolved
+                ? state.swapsUsed <= activePuzzle.minSwaps
+                  ? CROSS_WORDLE_WIT.winPerfectQuip
+                  : activePuzzle.revealToast ?? CROSS_WORDLE_WIT.winQuip
+                : evaluation.isLost
+                  ? CROSS_WORDLE_WIT.outOfSwapsQuip
+                  : 'Tap any two unlocked tiles to swap · tap 1A–3D for clues')}
+          </span>
         </div>
 
         {/* Post-Round Actions: Zero-Spoiler Try Again on Loss + Next Galley → */}
@@ -983,39 +1119,45 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                 Try Again
               </button>
             )}
-            {seedPool.length > 1 && (
-              <button
-                type="button"
-                data-cw-next="true"
-                onClick={handlePlayNextGalley}
-                style={{
-                  minHeight: '44px',
-                  padding: '0 16px',
-                  borderTopWidth: '1.5px',
-                  borderBottomWidth: '2.5px',
-                  borderLeftWidth: '0px',
-                  borderRightWidth: '0px',
-                  borderStyle: 'solid',
-                  borderTopColor: '#C9A045',
-                  borderBottomColor: '#735318',
-                  borderLeftColor: 'transparent',
-                  borderRightColor: 'transparent',
-                  backgroundColor: '#EFE4CE',
-                  color: PUZZLE_CSS_TOKENS.ink,
-                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  whiteSpace: 'nowrap',
-                  cursor: 'pointer',
-                }}
-              >
-                {evaluation.isLost
-                  ? 'Try Another Board →'
-                  : replayIndex + 1 < seedPool.length
-                    ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
-                    : `Replay Board (1/${seedPool.length}) →`}
-              </button>
-            )}
+            {seedPool.length > 1 && (() => {
+              const nextBoard = seedPool[nextSequentialIdx];
+              const allSolved = seedPool.every((b) => mergedSolvedIds.includes(b.id));
+              return (
+                <button
+                  type="button"
+                  data-cw-next="true"
+                  data-next-puzzle-btn={evaluation.isSolved ? 'true' : undefined}
+                  data-next-board-id={nextBoard?.id}
+                  data-next-board-index={nextSequentialIdx}
+                  data-next-difficulty={nextBoard?.difficulty ?? 'medium'}
+                  onClick={handlePlayNextGalley}
+                  style={{
+                    minHeight: '44px',
+                    padding: '0 16px',
+                    borderTopWidth: '1.5px',
+                    borderBottomWidth: '2.5px',
+                    borderLeftWidth: '0px',
+                    borderRightWidth: '0px',
+                    borderStyle: 'solid',
+                    borderTopColor: '#C9A045',
+                    borderBottomColor: '#735318',
+                    borderLeftColor: 'transparent',
+                    borderRightColor: 'transparent',
+                    backgroundColor: '#EFE4CE',
+                    color: PUZZLE_CSS_TOKENS.ink,
+                    fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {evaluation.isLost
+                    ? 'Try Another Board →'
+                    : formatNextSequentialBoardCta(seedPool.length, nextSequentialIdx, allSolved)}
+                </button>
+              );
+            })()}
           </div>
         )}
       </div>

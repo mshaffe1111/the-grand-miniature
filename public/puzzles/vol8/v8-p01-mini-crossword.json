@@ -1,8 +1,8 @@
 {
   "id": "v8-p01-mini-crossword",
   "kind": "mini-crossword",
-  "title": "Morning Patisserie Warm-Up 5\u00d75",
-  "authorNote": "180\u00b0 symmetrical cafe sprint crossing SCONE, WHOLE, and KALE\u2014100% fresh vs Vols 1\u20137.",
+  "title": "Morning Patisserie Warm-Up 5×5",
+  "authorNote": "A brisk morning-patisserie warm-up with ten lively everyday entries.",
   "rows": 5,
   "cols": 5,
   "solutionGrid": [
@@ -27,7 +27,7 @@
       "row": 1,
       "col": 1,
       "answer": "SHOW",
-      "clue": "Present proudly in a glass pastry case\u2014or stage hit"
+      "clue": "Present proudly in a glass pastry case—or stage hit"
     },
     {
       "number": 5,
@@ -51,7 +51,7 @@
       "row": 4,
       "col": 0,
       "answer": "IRE",
-      "clue": "Spark of indignation when someone takes the last \u00e9clair"
+      "clue": "Spark of indignation when someone takes the last éclair"
     },
     {
       "number": 1,
@@ -59,7 +59,7 @@
       "row": 0,
       "col": 2,
       "answer": "WHOLE",
-      "clue": "Undivided\u2014like rich full-fat milk steamed for lattes"
+      "clue": "Undivided—like rich full-fat milk steamed for lattes"
     },
     {
       "number": 2,
@@ -67,7 +67,7 @@
       "row": 0,
       "col": 3,
       "answer": "HONE",
-      "clue": "Sharpen a pastry knife\u2014or polish deductive instincts"
+      "clue": "Sharpen a pastry knife—or polish deductive instincts"
     },
     {
       "number": 3,

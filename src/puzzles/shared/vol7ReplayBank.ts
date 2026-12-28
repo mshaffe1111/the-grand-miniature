@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 7 Replay Bank Adapter (`content/vol7/vol7-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 7 (*The Velvet Theater Music Box*):
@@ -160,8 +161,8 @@ function mapVol7MiniCrossword(raw: RawVol7Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -198,7 +199,7 @@ function mapVol7Murdle(raw: RawVol7Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -233,7 +234,7 @@ function mapVol7Connections(raw: RawVol7Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -378,7 +379,7 @@ export function getVol7RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v7-rebus-velvet-encore',
     kind: 'rebus',
-    title: 'Velvet Theater Bonus Sight-Puns',
+    title: 'Velvet Theater Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 7.',
     items,
   };

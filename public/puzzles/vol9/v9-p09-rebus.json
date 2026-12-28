@@ -2,7 +2,7 @@
   "id": "v9-p09-rebus",
   "kind": "rebus",
   "title": "Snowglobe Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v9-rb01-jack-in-the-box",
@@ -15,7 +15,7 @@
         "A JACK IN THE BOX"
       ],
       "hint": "Spring-loaded vintage clockwork toy popping up on the final note.",
-      "revealNote": "Literally JACK tucked snugly IN THE BOX\u2014pop goes the spring!"
+      "revealNote": "Literally JACK tucked snugly IN THE BOX—pop goes the spring!"
     },
     {
       "id": "v9-rb02-foot-in-the-door",
@@ -28,7 +28,7 @@
         "A FOOT IN THE DOOR"
       ],
       "hint": "Promising first step securing a golden opening opportunity.",
-      "revealNote": "FOOT wedged cleanly IN THE DOOR\u2014welcome inside!"
+      "revealNote": "FOOT wedged cleanly IN THE DOOR—welcome inside!"
     },
     {
       "id": "v9-rb03-step-on-it",
@@ -40,7 +40,7 @@
         "STEP ON IT"
       ],
       "hint": "Lively hurry-up cry when the last mountain funicular bell rings!",
-      "revealNote": "Literally STEP perched straight ON IT\u2014pick up the pace!"
+      "revealNote": "Literally STEP perched straight ON IT—pick up the pace!"
     },
     {
       "id": "v9-rb04-under-the-weather",
@@ -52,20 +52,20 @@
         "FEELING UNDER THE WEATHER",
         "UNDER THE WEATHER"
       ],
-      "hint": "A touch sniffly\u2014fixed fast by steaming alpine cocoa by the fire.",
-      "revealNote": "FEELING tucked right UNDER THE WEATHER\u2014warm blanket recommended!"
+      "hint": "A touch sniffly—fixed fast by steaming alpine cocoa by the fire.",
+      "revealNote": "FEELING tucked right UNDER THE WEATHER—warm blanket recommended!"
     },
     {
       "id": "v9-rb05-cut-loose",
       "layoutType": "crossed",
       "primaryText": "LOOSE",
-      "secondaryText": "\u2014 \u2014 \u2014",
+      "secondaryText": "— — —",
       "accentHex": "#653C78",
       "acceptedAnswers": [
         "CUT LOOSE"
       ],
       "hint": "Shake off formality and celebrate a spotless alpine finish!",
-      "revealNote": "Brass tailor shears slicing straight toward LOOSE\u2014time to unwind!"
+      "revealNote": "Brass tailor shears slicing straight toward LOOSE—time to unwind!"
     }
   ]
 }

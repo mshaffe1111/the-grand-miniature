@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyBrassFiligree,
+  isCampaignPuzzleId,
+  loadLazyBrassFiligree,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -50,7 +57,18 @@ export const BrassFiligreeView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getBrassFiligreeSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getBrassFiligreeSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyBrassFiligree(),
+    () => loadLazyBrassFiligree(),
+    `bf-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<BrassFiligreeState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateFiligreeState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -88,6 +106,7 @@ export const BrassFiligreeView: React.FC<
     getEnvelope: () => withBoardSaveStamp({ ...stateRef.current, replayIndex }, activePuzzleRef.current.id),
     getProgressPercent: () => computeFiligreeProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
@@ -95,6 +114,22 @@ export const BrassFiligreeView: React.FC<
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<BrassFiligreeState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
+
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const hydrated = hydrateFiligreeState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    solvedFiredRef.current = evaluateBrassFiligree(hydrated, nextBoard).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const lastPointerUpAtRef = useRef<number>(0);
 
   const dragRef = useRef<{
@@ -168,7 +203,10 @@ export const BrassFiligreeView: React.FC<
   }, []);
 
   // Re-hydrate when puzzle.id changes
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -206,10 +244,11 @@ export const BrassFiligreeView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialFiligreeState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialFiligreeState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -247,8 +286,10 @@ export const BrassFiligreeView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: targetBoard.revealToast ?? BRASS_FILIGREE_WIT.winQuip,
@@ -286,7 +327,7 @@ export const BrassFiligreeView: React.FC<
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     if (isSolvedNow) {
       onContextStripChange({
         label: `BRASS FILIGREE${boardTag}`,
@@ -324,20 +365,50 @@ export const BrassFiligreeView: React.FC<
     seedPool.length,
   ]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setFocusedEdge(null);
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialFiligreeState(nextBoard, clampedIdx), nextBoard);
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setFocusedEdge(null);
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialFiligreeState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const filigreeSummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Filigree #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: filigreeSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   const handleSelectTool = useCallback(
     (tool: FiligreeTool) => {
@@ -479,7 +550,7 @@ export const BrassFiligreeView: React.FC<
       if (evAfter.branchVertices.length > 0 || evAfter.overClueCells.length > 0) {
         onPlayFoley('error_thud');
       } else if (nextVal === 1) {
-        onPlayFoley('dot_snap', { pitchRate: 1.04 });
+        onPlayFoley('brass_wire_snap', { volume: 0.78, pitchRate: 1.04 });
       } else if (nextVal === 2) {
         onPlayFoley('pencil_tap');
       } else {
@@ -576,8 +647,9 @@ export const BrassFiligreeView: React.FC<
       if (working !== stateRef.current) {
         stateRef.current = working;
         setState(working);
-        onPlayFoley(drag.paintValue === 1 ? 'dot_snap' : 'pencil_tap', {
-          pitchRate: Math.min(1.32, 0.98 + drag.visitedKeys.size * 0.03),
+        onPlayFoley(drag.paintValue === 1 ? 'brass_wire_snap' : 'pencil_tap', {
+          volume: 0.78,
+          pitchRate: Math.min(1.28, 1.0 + Math.max(0, drag.visitedKeys.size - 1) * 0.04),
         });
       }
     },
@@ -1226,6 +1298,7 @@ export const BrassFiligreeView: React.FC<
           <button
             type="button"
             data-filigree-next="true"
+            data-next-puzzle-btn="true"
             onClick={handlePlayNextBoard}
             style={{
               minHeight: '44px',

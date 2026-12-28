@@ -457,7 +457,15 @@ export function getHowToPlayGuide(
       : HOW_TO_PLAY_GUIDES['mini-crossword'];
 
   const volId = (ctx?.volumeId ?? '').trim().toLowerCase();
-  const isVol4 = volId === 'vol4' || (volId === '' && ctx?.issueNumber === 4);
+  const resolvedIssueNum =
+    volId === 'arcade' || volId === 'arcade2'
+      ? 0
+      : volId.startsWith('vol') && /^\d+$/.test(volId.slice(3))
+        ? Number(volId.slice(3))
+        : typeof ctx?.issueNumber === 'number'
+          ? ctx.issueNumber
+          : 1;
+  const isVol4 = resolvedIssueNum === 4;
 
   if (isVol4 && kind === 'clockwork-bridges') {
     return {
@@ -501,15 +509,95 @@ export function getHowToPlayGuide(
     };
   }
 
-  if (isVol4 && kind === 'hangman') {
-    return {
-      ...base,
-      steps: [
-        'Read the dining-car category and clue to size up the hidden railway idiom.',
-        'Tap letters on the A–Z keyboard to fill every matching blank.',
-        'Solve the full phrase before all six stability jewels pop loose.',
-      ],
+  if (kind === 'hangman') {
+    switch (resolvedIssueNum) {
+      case 4:
+        return {
+          ...base,
+          steps: [
+            'Read the dining-car category and clue to size up the hidden railway idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six stability jewels pop loose.',
+          ],
+        };
+      case 5:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Cloud Kite!',
+          steps: [
+            'Read the observatory category and clue to size up the hidden sky-craft idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six brass cleats slip loose on the observatory weather-kite.',
+          ],
+        };
+      case 6:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Dive Bell!',
+          steps: [
+            'Read the sunken lighthouse category and clue to size up the hidden deep-sea idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six bronze dive-bolts give way on the sunken lighthouse bell.',
+          ],
+        };
+      case 7:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Curtain Rig!',
+          steps: [
+            'Read the velvet theater category and clue to size up the hidden backstage idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six brass sandbags drop across the velvet theater stage.',
+          ],
+        };
+      case 8:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Souffl\u00e9 Dome!',
+          steps: [
+            'Read the clockwork patisserie category and clue to size up the hidden baker\u2019s idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six brass oven vents pop open in the clockwork patisserie.',
+          ],
+        };
+      case 9:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Alpine Sled!',
+          steps: [
+            'Read the snowglobe chalet category and clue to size up the hidden winter idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six brass brakes slip loose on the snowglobe chalet rail.',
+          ],
+        };
+      case 10:
+        return {
+          ...base,
+          title: ctx?.pageTitle?.trim() || 'Hold the Calliope!',
+          steps: [
+            'Read the carousel fair category and clue to size up the hidden showground idiom.',
+            'Tap letters on the A–Z keyboard to fill every matching blank.',
+            'Solve the full phrase before all six calliope valves whistle open at the carousel fair.',
+          ],
+        };
+      default:
+        break;
+    }
+  }
+
+  if (kind === 'spot-the-difference') {
+    const spotDiffProTipByIssue: Record<number, string> = {
+      5: 'Sweep left to right in bands—watch brass lenses, jars, gauges, and ferns.',
+      6: 'Sweep left to right in bands—watch brass lenses, charts, lanterns, and shelves.',
+      7: 'Sweep left to right in bands—watch opera masks, lamps, curtains, and props.',
+      8: 'Sweep left to right in bands—watch copper tins, pastries, clocks, and trays.',
+      9: 'Sweep left to right in bands—watch shutters, lanterns, skis, and pine trim.',
+      10: 'Sweep left to right in bands—watch brass poles, pennants, lamps, and ribbons.',
     };
+    const worldTip = spotDiffProTipByIssue[resolvedIssueNum];
+    if (worldTip) {
+      return { ...base, proTip: worldTip };
+    }
   }
 
   return base;

@@ -204,12 +204,24 @@
     {
       "id": "burst-01-clockwork",
       "title": "Burst #1: Brass Foundry Bench",
-      "wordIds": ["w21-anvil", "w22-lathe", "w23-rivet", "w24-hinge", "w25-bevel"]
+      "wordIds": [
+        "w21-anvil",
+        "w22-lathe",
+        "w23-rivet",
+        "w24-hinge",
+        "w25-bevel"
+      ]
     },
     {
       "id": "burst-02-stage-pantry",
       "title": "Burst #2: Stage & Gear Bakery",
-      "wordIds": ["w26-scone", "w27-plume", "w28-cider", "w29-blimp", "w30-fable"]
+      "wordIds": [
+        "w26-scone",
+        "w27-plume",
+        "w28-cider",
+        "w29-blimp",
+        "w30-fable"
+      ]
     }
   ],
   "hangmanReplayRounds": [
@@ -315,8 +327,8 @@
       "id": "p01b-mini-train-scale",
       "type": "mini-crossword",
       "shortTitle": "Bonus Mini #1",
-      "title": "Pocket-Press Bonus 5×5: Express Line",
-      "authorNote": "Ten crisp everyday words crossing TRAIN and SCALE—zero obscure fill.",
+      "title": "Express Line",
+      "authorNote": "Crisp everyday entries tuned for an effortless two-minute solve.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -417,8 +429,8 @@
       "id": "p01c-mini-lemon-comet",
       "type": "mini-crossword",
       "shortTitle": "Bonus Mini #2",
-      "title": "Pocket-Press Bonus 5×5: Zesty Sky",
-      "authorNote": "Bright everyday words crossing LEMON and COMET—crisp 90-second sprint.",
+      "title": "Zesty Sky",
+      "authorNote": "Lighthearted five-by-five wordplay with a bright midweek sparkle.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -519,8 +531,8 @@
       "id": "p01d-mini-clock-boost",
       "type": "mini-crossword",
       "shortTitle": "Bonus Mini #3",
-      "title": "Pocket-Press Bonus 5×5: Tick-Tock Rush",
-      "authorNote": "Ten everyday words crossing CLOCK and BOOST—brass-watch rhythm.",
+      "title": "Tick-Tock Rush",
+      "authorNote": "Fast-paced mini crossings crafted for smart casual solvers.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -621,8 +633,8 @@
       "id": "p01e-mini-press-crest",
       "type": "mini-crossword",
       "shortTitle": "Bonus Mini #4",
-      "title": "Pocket-Press Bonus 5×5: Royal Crest",
-      "authorNote": "Ten crisp everyday words crossing PRESS and CREST—zero obscure fill.",
+      "title": "Royal Crest",
+      "authorNote": "Clever crossings built for a fast, satisfying solve.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -726,13 +738,25 @@
       "type": "connections",
       "shortTitle": "Watchmaker Sort",
       "title": "Inside the Watchmaker's Bench",
-      "subtitle": "Sort 16 workshop tiles into four sharp sets—dodge the clockwork decoys.",
+      "subtitle": "Find four linked quartets before sneaky overlaps lead you astray.",
       "maxMistakes": 4,
       "shuffledTiles": [
-        "DIAL", "PEAL", "CLAMP", "FIRE",
-        "GONG", "SPRING", "FRAME", "AWL",
-        "CLOCK", "CLASP", "TOLL", "VISE",
-        "FILE", "PATCH", "GEAR", "CLANG"
+        "DIAL",
+        "PEAL",
+        "CLAMP",
+        "FIRE",
+        "GONG",
+        "SPRING",
+        "FRAME",
+        "AWL",
+        "CLOCK",
+        "CLASP",
+        "TOLL",
+        "VISE",
+        "FILE",
+        "PATCH",
+        "GEAR",
+        "CLANG"
       ],
       "categories": [
         {
@@ -740,7 +764,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Parts of a Pocket Watch",
-          "words": ["CLASP", "DIAL", "GEAR", "SPRING"],
+          "words": [
+            "CLASP",
+            "DIAL",
+            "GEAR",
+            "SPRING"
+          ],
           "celebrationLine": "Ticking cleanly! Four genuine pocket-watch internals sorted."
         },
         {
@@ -748,7 +777,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Bell & Tower Sounds",
-          "words": ["CLANG", "GONG", "PEAL", "TOLL"],
+          "words": [
+            "CLANG",
+            "GONG",
+            "PEAL",
+            "TOLL"
+          ],
           "celebrationLine": "Loud and clear across the brass rooftops—four tower rings!"
         },
         {
@@ -756,7 +790,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Tiny Workbench Tools",
-          "words": ["AWL", "CLAMP", "FILE", "VISE"],
+          "words": [
+            "AWL",
+            "CLAMP",
+            "FILE",
+            "VISE"
+          ],
           "celebrationLine": "Bench swept neat! Every miniature clamp and file returned."
         },
         {
@@ -764,7 +803,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___WORK",
-          "words": ["CLOCK", "FIRE", "FRAME", "PATCH"],
+          "words": [
+            "CLOCK",
+            "FIRE",
+            "FRAME",
+            "PATCH"
+          ],
           "celebrationLine": "Runs like CLOCKWORK! All four hidden compounds cracked."
         }
       ],
@@ -778,13 +822,25 @@
       "type": "connections",
       "shortTitle": "Press-Room Sort",
       "title": "Backstage at the Royal Pocket Press",
-      "subtitle": "Four sets of four hiding across type trays, magic props, and paper rolls.",
+      "subtitle": "Separate sixteen words into four sharp sets without taking the bait.",
       "maxMistakes": 4,
       "shuffledTiles": [
-        "FONT", "WAND", "OUNCE", "WAX",
-        "RICE", "MARGIN", "CANE", "DASH",
-        "DROP", "GRAPH", "CAPE", "SERIF",
-        "TISSUE", "HEADER", "INCH", "MASK"
+        "FONT",
+        "WAND",
+        "OUNCE",
+        "WAX",
+        "RICE",
+        "MARGIN",
+        "CANE",
+        "DASH",
+        "DROP",
+        "GRAPH",
+        "CAPE",
+        "SERIF",
+        "TISSUE",
+        "HEADER",
+        "INCH",
+        "MASK"
       ],
       "categories": [
         {
@@ -792,7 +848,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Printed-Page Typography Terms",
-          "words": ["FONT", "HEADER", "MARGIN", "SERIF"],
+          "words": [
+            "FONT",
+            "HEADER",
+            "MARGIN",
+            "SERIF"
+          ],
           "celebrationLine": "Typeset to perfection—the Royal Press proofreader approves!"
         },
         {
@@ -800,7 +861,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Vaudeville Stage Props",
-          "words": ["CANE", "CAPE", "MASK", "WAND"],
+          "words": [
+            "CANE",
+            "CAPE",
+            "MASK",
+            "WAND"
+          ],
           "celebrationLine": "Curtain up! All four backstage showman props accounted for."
         },
         {
@@ -808,7 +874,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Small Units of Measure",
-          "words": ["DASH", "DROP", "INCH", "OUNCE"],
+          "words": [
+            "DASH",
+            "DROP",
+            "INCH",
+            "OUNCE"
+          ],
           "celebrationLine": "Measured to the millimeter—not a single drop spilled."
         },
         {
@@ -816,7 +887,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ PAPER",
-          "words": ["GRAPH", "RICE", "TISSUE", "WAX"],
+          "words": [
+            "GRAPH",
+            "RICE",
+            "TISSUE",
+            "WAX"
+          ],
           "celebrationLine": "Fresh sheets off the press—all four ___ PAPER types nailed!"
         }
       ],
@@ -830,16 +906,28 @@
       "type": "connections",
       "shortTitle": "Parlor Sort",
       "title": "Afternoon in the Brass Parlor",
-      "subtitle": "Four crisp parlor quartets—watch out for that sly poker-night trap.",
+      "subtitle": "Crack four hidden groupings—some words gladly fit more than one lane.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Board stays sealed—reshuffle your hunch and take another crack!",
       "shuffledTiles": [
-        "POKER", "HEARTH", "BERET", "FULL",
-        "FEDORA", "SAFE", "CHIMNEY", "BRIDGE",
-        "WHITE", "RUMMY", "PANAMA", "FLUE",
-        "MANTEL", "BOWLER", "OPEN", "HEARTS"
+        "POKER",
+        "HEARTH",
+        "BERET",
+        "FULL",
+        "FEDORA",
+        "SAFE",
+        "CHIMNEY",
+        "BRIDGE",
+        "WHITE",
+        "RUMMY",
+        "PANAMA",
+        "FLUE",
+        "MANTEL",
+        "BOWLER",
+        "OPEN",
+        "HEARTS"
       ],
       "categories": [
         {
@@ -847,7 +935,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Card Games",
-          "words": ["BRIDGE", "HEARTS", "POKER", "RUMMY"],
+          "words": [
+            "BRIDGE",
+            "HEARTS",
+            "POKER",
+            "RUMMY"
+          ],
           "celebrationLine": "Shuffle up! Four timeless parlor card games cleanly dealt."
         },
         {
@@ -855,7 +948,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Classic Styles of Hat",
-          "words": ["BERET", "BOWLER", "FEDORA", "PANAMA"],
+          "words": [
+            "BERET",
+            "BOWLER",
+            "FEDORA",
+            "PANAMA"
+          ],
           "celebrationLine": "Hats off! Four dapper silhouettes straight from the coat rack."
         },
         {
@@ -863,7 +961,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Parts of a Fireplace",
-          "words": ["CHIMNEY", "FLUE", "HEARTH", "MANTEL"],
+          "words": [
+            "CHIMNEY",
+            "FLUE",
+            "HEARTH",
+            "MANTEL"
+          ],
           "celebrationLine": "Fireside warm! Every brick, flue, and mantel accounted for."
         },
         {
@@ -871,7 +974,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ HOUSE",
-          "words": ["FULL", "OPEN", "SAFE", "WHITE"],
+          "words": [
+            "FULL",
+            "OPEN",
+            "SAFE",
+            "WHITE"
+          ],
           "celebrationLine": "Bringing down the house—FULL, OPEN, SAFE, and WHITE cracked!"
         }
       ],
@@ -885,16 +993,28 @@
       "type": "connections",
       "shortTitle": "Sunday Gazette",
       "title": "Morning Edition Desk Sort",
-      "subtitle": "Sort chessmen, warm pastries, winds, and one sly four-word phrase trap.",
+      "subtitle": "Uncover four secret categories hiding behind playful wordplay decoys.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Headline stays under wraps—rethink those red herrings and try again!",
       "shuffledTiles": [
-        "RAIN", "BREEZE", "BISHOP", "SCONE",
-        "DANISH", "FACT", "SQUALL", "PAWN",
-        "ROOK", "COAT", "MUFFIN", "GALE",
-        "GUST", "KNIGHT", "BLANK", "BRIOCHE"
+        "RAIN",
+        "BREEZE",
+        "BISHOP",
+        "SCONE",
+        "DANISH",
+        "FACT",
+        "SQUALL",
+        "PAWN",
+        "ROOK",
+        "COAT",
+        "MUFFIN",
+        "GALE",
+        "GUST",
+        "KNIGHT",
+        "BLANK",
+        "BRIOCHE"
       ],
       "categories": [
         {
@@ -902,7 +1022,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Chess Pieces",
-          "words": ["BISHOP", "KNIGHT", "PAWN", "ROOK"],
+          "words": [
+            "BISHOP",
+            "KNIGHT",
+            "PAWN",
+            "ROOK"
+          ],
           "celebrationLine": "Checkmate! All four carved wooden chessmen marched into rank."
         },
         {
@@ -910,7 +1035,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Bakery Breakfast Pastries",
-          "words": ["BRIOCHE", "DANISH", "MUFFIN", "SCONE"],
+          "words": [
+            "BRIOCHE",
+            "DANISH",
+            "MUFFIN",
+            "SCONE"
+          ],
           "celebrationLine": "Fresh from the Gear Bakery—four golden morning pastries plated!"
         },
         {
@@ -918,7 +1048,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Types of Wind",
-          "words": ["BREEZE", "GALE", "GUST", "SQUALL"],
+          "words": [
+            "BREEZE",
+            "GALE",
+            "GUST",
+            "SQUALL"
+          ],
           "celebrationLine": "Breezy work! Four gusts and squalls pinned cleanly to the map."
         },
         {
@@ -926,7 +1061,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ CHECK",
-          "words": ["BLANK", "COAT", "FACT", "RAIN"],
+          "words": [
+            "BLANK",
+            "COAT",
+            "FACT",
+            "RAIN"
+          ],
           "celebrationLine": "Double-checked! BLANK, COAT, FACT, and RAIN all precede CHECK."
         }
       ],
@@ -972,14 +1112,32 @@
         }
       ],
       "items": [
-        { "id": "tweezers", "name": "Silver Tweezers" },
-        { "id": "spool", "name": "Crimson Thread Spool" },
-        { "id": "ladle", "name": "Brass Soup Ladle" }
+        {
+          "id": "tweezers",
+          "name": "Silver Tweezers"
+        },
+        {
+          "id": "spool",
+          "name": "Crimson Thread Spool"
+        },
+        {
+          "id": "ladle",
+          "name": "Brass Soup Ladle"
+        }
       ],
       "locations": [
-        { "id": "belfry", "name": "Escapement Belfry" },
-        { "id": "atelier", "name": "Thimble Atelier" },
-        { "id": "canteen", "name": "Mainspring Canteen" }
+        {
+          "id": "belfry",
+          "name": "Escapement Belfry"
+        },
+        {
+          "id": "atelier",
+          "name": "Thimble Atelier"
+        },
+        {
+          "id": "canteen",
+          "name": "Mainspring Canteen"
+        }
       ],
       "clues": [
         {
@@ -1001,9 +1159,18 @@
         "item": "tweezers",
         "location": "belfry",
         "assignments": {
-          "gideon": { "item": "tweezers", "location": "belfry" },
-          "clara": { "item": "spool", "location": "atelier" },
-          "barnaby": { "item": "ladle", "location": "canteen" }
+          "gideon": {
+            "item": "tweezers",
+            "location": "belfry"
+          },
+          "clara": {
+            "item": "spool",
+            "location": "atelier"
+          },
+          "barnaby": {
+            "item": "ladle",
+            "location": "canteen"
+          }
         }
       },
       "revealNote": "Caught on the chimes! Gideon borrowed it to inspect a loose gear.",
@@ -1011,8 +1178,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [6, 4, 6],
-        "atomicSubclauseDropCounts": [2, 3, 2, 2, 2, 3]
+        "minimalClueDropCounts": [
+          6,
+          4,
+          6
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          3,
+          2,
+          2,
+          2,
+          3
+        ]
       }
     },
     {
@@ -1050,14 +1228,32 @@
         }
       ],
       "items": [
-        { "id": "punch", "name": "Brass Ticket Punch" },
-        { "id": "inkpot", "name": "Emerald Inkpot" },
-        { "id": "kerchief", "name": "Silk Kerchief" }
+        {
+          "id": "punch",
+          "name": "Brass Ticket Punch"
+        },
+        {
+          "id": "inkpot",
+          "name": "Emerald Inkpot"
+        },
+        {
+          "id": "kerchief",
+          "name": "Silk Kerchief"
+        }
       ],
       "locations": [
-        { "id": "platform", "name": "Pendulum Platform" },
-        { "id": "pressroom", "name": "Pocket Pressroom" },
-        { "id": "greenroom", "name": "Velvet Greenroom" }
+        {
+          "id": "platform",
+          "name": "Pendulum Platform"
+        },
+        {
+          "id": "pressroom",
+          "name": "Pocket Pressroom"
+        },
+        {
+          "id": "greenroom",
+          "name": "Velvet Greenroom"
+        }
       ],
       "clues": [
         {
@@ -1079,9 +1275,18 @@
         "item": "punch",
         "location": "greenroom",
         "assignments": {
-          "otto": { "item": "kerchief", "location": "pressroom" },
-          "margo": { "item": "punch", "location": "greenroom" },
-          "felix": { "item": "inkpot", "location": "platform" }
+          "otto": {
+            "item": "kerchief",
+            "location": "pressroom"
+          },
+          "margo": {
+            "item": "punch",
+            "location": "greenroom"
+          },
+          "felix": {
+            "item": "inkpot",
+            "location": "platform"
+          }
         }
       },
       "revealNote": "Glaze on the punch! Margo snuck the tart backstage before Act Two.",
@@ -1089,8 +1294,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 8, 2],
-        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+        "minimalClueDropCounts": [
+          4,
+          8,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -1135,16 +1349,40 @@
         }
       ],
       "items": [
-        { "id": "loupe", "name": "Brass Loupe" },
-        { "id": "quill", "name": "Emerald Quill" },
-        { "id": "pliers", "name": "Jeweler's Pliers" },
-        { "id": "monocle", "name": "Crystal Monocle" }
+        {
+          "id": "loupe",
+          "name": "Brass Loupe"
+        },
+        {
+          "id": "quill",
+          "name": "Emerald Quill"
+        },
+        {
+          "id": "pliers",
+          "name": "Jeweler's Pliers"
+        },
+        {
+          "id": "monocle",
+          "name": "Crystal Monocle"
+        }
       ],
       "locations": [
-        { "id": "belfry", "name": "Clockwork Belfry" },
-        { "id": "pressroom", "name": "Royal Pressroom" },
-        { "id": "skylight", "name": "Tiffany Skylight" },
-        { "id": "mainspring", "name": "Mainspring Vault" }
+        {
+          "id": "belfry",
+          "name": "Clockwork Belfry"
+        },
+        {
+          "id": "pressroom",
+          "name": "Royal Pressroom"
+        },
+        {
+          "id": "skylight",
+          "name": "Tiffany Skylight"
+        },
+        {
+          "id": "mainspring",
+          "name": "Mainspring Vault"
+        }
       ],
       "clues": [
         {
@@ -1174,18 +1412,44 @@
         "item": "quill",
         "location": "mainspring",
         "assignments": {
-          "barnabas": { "item": "pliers", "location": "belfry" },
-          "celeste": { "item": "monocle", "location": "skylight" },
-          "monty": { "item": "loupe", "location": "pressroom" },
-          "pippa": { "item": "quill", "location": "mainspring" }
+          "barnabas": {
+            "item": "pliers",
+            "location": "belfry"
+          },
+          "celeste": {
+            "item": "monocle",
+            "location": "skylight"
+          },
+          "monty": {
+            "item": "loupe",
+            "location": "pressroom"
+          },
+          "pippa": {
+            "item": "quill",
+            "location": "mainspring"
+          }
         }
       },
       "revealNote": "Acrobat in the vault! Pippa pried the pin loose with an emerald quill.",
       "verification": {
         "solutionCount": 1,
         "stateSpace": 576,
-        "minimalClueDropCounts": [7, 16, 6, 4, 2],
-        "atomicSubclauseDropCounts": [7, 14, 2, 6, 3, 2, 2]
+        "minimalClueDropCounts": [
+          7,
+          16,
+          6,
+          4,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          7,
+          14,
+          2,
+          6,
+          3,
+          2,
+          2
+        ]
       }
     }
   ],
@@ -1196,12 +1460,19 @@
       "layoutCue": "HIGHLIGHT_ORDINAL: Two identical bold serif words 'HAND' side-by-side—first 'HAND' muted light parchment-gray, second 'HAND' boldly stamped in Ruby Escapement (#C23B2B) with a clean brass pointer tick above it",
       "displaySpec": {
         "primitive": "ORDINAL_HIGHLIGHT",
-        "items": ["HAND", "HAND"],
+        "items": [
+          "HAND",
+          "HAND"
+        ],
         "highlightedIndex": 1,
         "mutedHex": "#9A9182",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["SECOND HAND", "SECONDHAND", "THE SECOND HAND"],
+      "acceptedAnswers": [
+        "SECOND HAND",
+        "SECONDHAND",
+        "THE SECOND HAND"
+      ],
       "hint": "Sweeps sixty ticks a minute—or fills an estate-sale showroom.",
       "lateralNudge": "Count which of the two identical words is highlighted in ruby!",
       "revealNote": "Literally the second 'HAND'—ticking on watches and thrift racks!"
@@ -1218,7 +1489,10 @@
         "outerHex": "#1C1B19",
         "innerHex": "#C23B2B"
       },
-      "acceptedAnswers": ["JUST BETWEEN US", "STRICTLY BETWEEN US"],
+      "acceptedAnswers": [
+        "JUST BETWEEN US",
+        "STRICTLY BETWEEN US"
+      ],
       "hint": "Off-the-record confidence shared strictly under Chatham House rules.",
       "lateralNudge": "Say the middle word, then notice which two letters bracket it!",
       "revealNote": "U + S = US, with JUST tucked right in the middle—mum's the word!"
@@ -1236,17 +1510,149 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 1, 1, 1, 1, 0, 0, 0],
-        [1, 1, 0, 0, 1, 1, 0, 0],
-        [1, 0, 1, 0, 0, 1, 0, 0],
-        [1, 0, 0, 0, 0, 1, 0, 0],
-        [1, 1, 0, 0, 1, 1, 0, 0],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [0, 0, 0, 0, 0, 1, 1, 1],
-        [0, 0, 0, 0, 0, 0, 1, 1]
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
       ],
-      "rowClues": [[4], [2, 2], [1, 1, 1], [1, 1], [2, 2], [6], [3], [2]],
-      "colClues": [[4], [2, 2], [1, 1, 1], [1, 1], [2, 2], [6], [3], [2]],
+      "rowClues": [
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "colClues": [
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -1265,17 +1671,144 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 0, 1, 0, 0, 1, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [1, 1, 1, 1, 1, 1, 1, 1],
-        [0, 1, 1, 1, 1, 1, 1, 0]
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       ],
-      "rowClues": [[6], [4], [4], [4], [1, 1], [4], [8], [6]],
-      "colClues": [[1], [1, 2], [8], [4, 3], [4, 3], [8], [1, 2], [1]],
+      "rowClues": [
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
+      ],
+      "colClues": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -1293,7 +1826,16 @@
       "editorialIntro": "Eight gleaming stage props tucked behind the Ringmaster's velvet wing.",
       "revealToast": "Backstage trunk packed! Curtain rises in five brass ticks.",
       "recommendedGridSize": 9,
-      "words": ["CURTAIN", "MONOCLE", "TRAPEZE", "FEATHER", "TICKET", "BOWTIE", "TOPHAT", "STAGE"],
+      "words": [
+        "CURTAIN",
+        "MONOCLE",
+        "TRAPEZE",
+        "FEATHER",
+        "TICKET",
+        "BOWTIE",
+        "TOPHAT",
+        "STAGE"
+      ],
       "grid": [
         "RCTBOWTIE",
         "EMUEGATSE",
@@ -1306,14 +1848,94 @@
         "BVVDEMPIM"
       ],
       "placements": [
-        { "word": "CURTAIN", "start": [0, 1], "end": [6, 7] },
-        { "word": "MONOCLE", "start": [8, 8], "end": [2, 8] },
-        { "word": "TRAPEZE", "start": [2, 2], "end": [2, 8] },
-        { "word": "FEATHER", "start": [6, 0], "end": [0, 0] },
-        { "word": "TICKET", "start": [2, 2], "end": [7, 7] },
-        { "word": "BOWTIE", "start": [0, 3], "end": [0, 8] },
-        { "word": "TOPHAT", "start": [7, 2], "end": [2, 2] },
-        { "word": "STAGE", "start": [1, 7], "end": [1, 3] }
+        {
+          "word": "CURTAIN",
+          "start": [
+            0,
+            1
+          ],
+          "end": [
+            6,
+            7
+          ]
+        },
+        {
+          "word": "MONOCLE",
+          "start": [
+            8,
+            8
+          ],
+          "end": [
+            2,
+            8
+          ]
+        },
+        {
+          "word": "TRAPEZE",
+          "start": [
+            2,
+            2
+          ],
+          "end": [
+            2,
+            8
+          ]
+        },
+        {
+          "word": "FEATHER",
+          "start": [
+            6,
+            0
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "TICKET",
+          "start": [
+            2,
+            2
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "BOWTIE",
+          "start": [
+            0,
+            3
+          ],
+          "end": [
+            0,
+            8
+          ]
+        },
+        {
+          "word": "TOPHAT",
+          "start": [
+            7,
+            2
+          ],
+          "end": [
+            2,
+            2
+          ]
+        },
+        {
+          "word": "STAGE",
+          "start": [
+            1,
+            7
+          ],
+          "end": [
+            1,
+            3
+          ]
+        }
       ]
     },
     {
@@ -1324,7 +1946,16 @@
       "editorialIntro": "Eight artist studio essentials scattered beside the Tiffany workbench.",
       "revealToast": "Artist tray spotless! Every brush, crayon, and smudger accounted for.",
       "recommendedGridSize": 9,
-      "words": ["GOUACHE", "PALETTE", "SMUDGER", "CRAYON", "PENCIL", "TIFFANY", "MULLION", "GLASS"],
+      "words": [
+        "GOUACHE",
+        "PALETTE",
+        "SMUDGER",
+        "CRAYON",
+        "PENCIL",
+        "TIFFANY",
+        "MULLION",
+        "GLASS"
+      ],
       "grid": [
         "PENCILFTS",
         "ETTELAPMY",
@@ -1337,14 +1968,94 @@
         "BNCTKKNRA"
       ],
       "placements": [
-        { "word": "GOUACHE", "start": [7, 0], "end": [1, 0] },
-        { "word": "PALETTE", "start": [1, 6], "end": [1, 0] },
-        { "word": "SMUDGER", "start": [0, 8], "end": [6, 2] },
-        { "word": "CRAYON", "start": [3, 6], "end": [8, 6] },
-        { "word": "PENCIL", "start": [0, 0], "end": [0, 5] },
-        { "word": "TIFFANY", "start": [1, 2], "end": [7, 8] },
-        { "word": "MULLION", "start": [2, 1], "end": [8, 1] },
-        { "word": "GLASS", "start": [5, 4], "end": [5, 8] }
+        {
+          "word": "GOUACHE",
+          "start": [
+            7,
+            0
+          ],
+          "end": [
+            1,
+            0
+          ]
+        },
+        {
+          "word": "PALETTE",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            1,
+            0
+          ]
+        },
+        {
+          "word": "SMUDGER",
+          "start": [
+            0,
+            8
+          ],
+          "end": [
+            6,
+            2
+          ]
+        },
+        {
+          "word": "CRAYON",
+          "start": [
+            3,
+            6
+          ],
+          "end": [
+            8,
+            6
+          ]
+        },
+        {
+          "word": "PENCIL",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "TIFFANY",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            7,
+            8
+          ]
+        },
+        {
+          "word": "MULLION",
+          "start": [
+            2,
+            1
+          ],
+          "end": [
+            8,
+            1
+          ]
+        },
+        {
+          "word": "GLASS",
+          "start": [
+            5,
+            4
+          ],
+          "end": [
+            5,
+            8
+          ]
+        }
       ]
     }
   ],
@@ -1353,8 +2064,8 @@
       "id": "p11b-classic-encores",
       "type": "classic-crossword",
       "shortTitle": "Encore 7x7",
-      "title": "Royal Press Bonus 7×7: Standing Encores",
-      "authorNote": "180° symmetrical 7×7 anchored by ENCORES—fourteen crisp everyday words.",
+      "title": "Standing Encores",
+      "authorNote": "A classic miniature crossword with rich, lively everyday crossings.",
       "rows": 7,
       "cols": 7,
       "grid": [

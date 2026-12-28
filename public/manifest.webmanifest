@@ -1,7 +1,7 @@
 {
   "name": "THE GRAND MINIATURE",
   "short_name": "Grand Miniature",
-  "description": "A tactile collector's puzzle & activity almanac — 68 pages across 6 illustrated volumes & 35 puzzle genres.",
+  "description": "A tactile collector's puzzle & activity almanac — 80 pages across 7 illustrated volumes & 35 puzzle genres.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

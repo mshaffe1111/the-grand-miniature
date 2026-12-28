@@ -47,6 +47,7 @@ export interface ClockworkBridgesState {
   /** Optional replay index when stepping across the 4 seeded Sprint 3 boards */
   replayIndex: number;
   boardId?: string;
+  solvedBoardIds?: string[];
 }
 
 export interface ClockworkEvaluation {
@@ -264,13 +265,20 @@ export function hydrateClockworkState(
   saved: ClockworkBridgesState | null | undefined,
   fallbackReplayIndex = 0,
 ): ClockworkBridgesState {
+  const preservedSolvedIds = Array.isArray(saved?.solvedBoardIds)
+    ? saved.solvedBoardIds.filter((id): id is string => typeof id === 'string')
+    : undefined;
   if (
     !saved ||
     typeof saved !== 'object' ||
     !saved.bridges ||
     (saved.boardId && saved.boardId !== puzzle.id)
   ) {
-    return { ...createInitialClockworkState(fallbackReplayIndex), boardId: puzzle.id };
+    return {
+      ...createInitialClockworkState(fallbackReplayIndex),
+      boardId: puzzle.id,
+      ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
+    };
   }
   const graph = buildClockworkGraph(puzzle);
   const cleanBridges: Record<string, 1 | 2> = {};
@@ -285,6 +293,8 @@ export function hydrateClockworkState(
     redoStack: Array.isArray(saved.redoStack) ? saved.redoStack.slice(-MAX_UNDO_DEPTH).map(cloneBridges) : [],
     hintsUsed: typeof saved.hintsUsed === 'number' && saved.hintsUsed >= 0 ? saved.hintsUsed : 0,
     replayIndex: typeof saved.replayIndex === 'number' && saved.replayIndex >= 0 ? saved.replayIndex : fallbackReplayIndex,
+    boardId: puzzle.id,
+    ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
   };
 }
 

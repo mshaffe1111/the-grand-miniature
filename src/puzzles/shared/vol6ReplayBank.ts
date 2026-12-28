@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 6 Replay Bank Adapter (`content/vol6/vol6-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 6 (*The Sunken Lighthouse Library*):
@@ -157,8 +158,8 @@ function mapVol6MiniCrossword(raw: RawVol6Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -195,7 +196,7 @@ function mapVol6Murdle(raw: RawVol6Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -230,7 +231,7 @@ function mapVol6Connections(raw: RawVol6Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -376,7 +377,7 @@ export function getVol6RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v6-rebus-lighthouse-encore',
     kind: 'rebus',
-    title: 'Sunken Lighthouse Bonus Sight-Puns',
+    title: 'Sunken Lighthouse Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 6.',
     items,
   };

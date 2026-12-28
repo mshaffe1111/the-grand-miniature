@@ -9,8 +9,8 @@
       "id": "v8-mini02-taste-haste",
       "type": "mini-crossword",
       "shortTitle": "Sweet Taste 5×5",
-      "title": "Patisserie Bonus 5×5: Sweet Taste",
-      "authorNote": "180° symmetrical tasting-room sprint crossing TASTE and HASTE—ten bright everyday words.",
+      "title": "Sweet Taste",
+      "authorNote": "Clever crossings built for a fast, satisfying solve.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -23,18 +23,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "HAS", "row": 0, "col": 2, "length": 3, "clue": "Possesses—as in 'the oven ___ one warm tart left'" },
-          { "number": 4, "answer": "MALE", "row": 1, "col": 1, "length": 4, "clue": "Rooster, stag, or peacock sporting bright plumes" },
-          { "number": 5, "answer": "TASTE", "row": 2, "col": 0, "length": 5, "clue": "Refined aesthetic eye—or sample warm vanilla custard" },
-          { "number": 6, "answer": "UNTO", "row": 3, "col": 0, "length": 4, "clue": "Classic Golden-Rule preposition preceding 'others'" },
-          { "number": 7, "answer": "BYE", "row": 4, "col": 0, "length": 3, "clue": "Cheerful farewell at the patisserie door—or tournament pass" }
+          {
+            "number": 1,
+            "answer": "HAS",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Possesses—as in 'the oven ___ one warm tart left'"
+          },
+          {
+            "number": 4,
+            "answer": "MALE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Rooster, stag, or peacock sporting bright plumes"
+          },
+          {
+            "number": 5,
+            "answer": "TASTE",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Refined aesthetic eye—or sample warm vanilla custard"
+          },
+          {
+            "number": 6,
+            "answer": "UNTO",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Classic Golden-Rule preposition preceding 'others'"
+          },
+          {
+            "number": 7,
+            "answer": "BYE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Cheerful farewell at the patisserie door—or tournament pass"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "HASTE", "row": 0, "col": 2, "length": 5, "clue": "Frantic hurry famously warned to make waste" },
-          { "number": 2, "answer": "ALTO", "row": 0, "col": 3, "length": 4, "clue": "Rich lower female chorus voice—or saxophone range" },
-          { "number": 3, "answer": "SEE", "row": 0, "col": 4, "length": 3, "clue": "Spot a clever visual joke—or '___ you at tea!'" },
-          { "number": 4, "answer": "MANY", "row": 1, "col": 1, "length": 4, "clue": "A generous plenty—like flaky layers in puff pastry" },
-          { "number": 5, "answer": "TUB", "row": 2, "col": 0, "length": 3, "clue": "Stout butter vat—or classic claw-foot soaking basin" }
+          {
+            "number": 1,
+            "answer": "HASTE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Frantic hurry famously warned to make waste"
+          },
+          {
+            "number": 2,
+            "answer": "ALTO",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Rich lower female chorus voice—or saxophone range"
+          },
+          {
+            "number": 3,
+            "answer": "SEE",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Spot a clever visual joke—or '___ you at tea!'"
+          },
+          {
+            "number": 4,
+            "answer": "MANY",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "A generous plenty—like flaky layers in puff pastry"
+          },
+          {
+            "number": 5,
+            "answer": "TUB",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Stout butter vat—or classic claw-foot soaking basin"
+          }
         ]
       }
     },
@@ -42,8 +112,8 @@
       "id": "v8-mini03-berry-scram",
       "type": "mini-crossword",
       "shortTitle": "Tart Berry 5×5",
-      "title": "Patisserie Bonus 5×5: Tart Berry",
-      "authorNote": "Mirror 180° symmetrical salon grid crossing BERRY and SCRAM—zero repeats vs Vols 1–7.",
+      "title": "Tart Berry",
+      "authorNote": "Short, punchy clues with plenty of satisfying crossing clicks.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -56,18 +126,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "GAS", "row": 0, "col": 0, "length": 3, "clue": "Blue flame fuel warming vintage Parisian brass ovens" },
-          { "number": 4, "answer": "ONCE", "row": 1, "col": 0, "length": 4, "clue": "A single time—as in '___ upon a velvet evening'" },
-          { "number": 6, "answer": "BERRY", "row": 2, "col": 0, "length": 5, "clue": "Jewel-bright raspberry or blackberry crowning a glazed tart" },
-          { "number": 8, "answer": "WAGE", "row": 3, "col": 1, "length": 4, "clue": "Fair hourly pay—or launch a spirited trivia campaign" },
-          { "number": 9, "answer": "MOW", "row": 4, "col": 2, "length": 3, "clue": "Trim tall summer grass across a courtyard lawn" }
+          {
+            "number": 1,
+            "answer": "GAS",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Blue flame fuel warming vintage Parisian brass ovens"
+          },
+          {
+            "number": 4,
+            "answer": "ONCE",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "A single time—as in '___ upon a velvet evening'"
+          },
+          {
+            "number": 6,
+            "answer": "BERRY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Jewel-bright raspberry or blackberry crowning a glazed tart"
+          },
+          {
+            "number": 8,
+            "answer": "WAGE",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Fair hourly pay—or launch a spirited trivia campaign"
+          },
+          {
+            "number": 9,
+            "answer": "MOW",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Trim tall summer grass across a courtyard lawn"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "GOB", "row": 0, "col": 0, "length": 3, "clue": "Generous sticky dollop of warm caramel frosting" },
-          { "number": 2, "answer": "ANEW", "row": 0, "col": 1, "length": 4, "clue": "Fresh from the top—how you tackle a clean retry" },
-          { "number": 3, "answer": "SCRAM", "row": 0, "col": 2, "length": 5, "clue": "'Beat it!'—shouted at hungry pigeons eyeing croissants" },
-          { "number": 5, "answer": "ERGO", "row": 1, "col": 3, "length": 4, "clue": "Latin logician's crisp 'therefore' on a deduction grid" },
-          { "number": 7, "answer": "YEW", "row": 2, "col": 4, "length": 3, "clue": "Evergreen English courtyard tree famed for longbows" }
+          {
+            "number": 1,
+            "answer": "GOB",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Generous sticky dollop of warm caramel frosting"
+          },
+          {
+            "number": 2,
+            "answer": "ANEW",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Fresh from the top—how you tackle a clean retry"
+          },
+          {
+            "number": 3,
+            "answer": "SCRAM",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "'Beat it!'—shouted at hungry pigeons eyeing croissants"
+          },
+          {
+            "number": 5,
+            "answer": "ERGO",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Latin logician's crisp 'therefore' on a deduction grid"
+          },
+          {
+            "number": 7,
+            "answer": "YEW",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Evergreen English courtyard tree famed for longbows"
+          }
         ]
       }
     },
@@ -75,8 +215,8 @@
       "id": "v8-mini04-fancy-hence",
       "type": "mini-crossword",
       "shortTitle": "Fancy Tea 5×5",
-      "title": "Patisserie Bonus 5×5: Fancy Tea",
-      "authorNote": "180° symmetrical bistro sprint crossing FANCY and HENCE—ten crisp everyday words.",
+      "title": "Fancy Tea",
+      "authorNote": "Lighthearted five-by-five wordplay with a bright midweek sparkle.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -89,18 +229,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "HIT", "row": 0, "col": 2, "length": 3, "clue": "Wildly popular pastry—or a sharp baseball line drive" },
-          { "number": 4, "answer": "VETO", "row": 1, "col": 1, "length": 4, "clue": "Executive rejection blocking a bland recipe draft" },
-          { "number": 5, "answer": "FANCY", "row": 2, "col": 0, "length": 5, "clue": "Dressed up in silk and silver—or '___ a warm scone?'" },
-          { "number": 6, "answer": "ARCH", "row": 3, "col": 0, "length": 4, "clue": "Curved stone bridge span—or a playful raised eyebrow" },
-          { "number": 7, "answer": "RYE", "row": 4, "col": 0, "length": 3, "clue": "Hearty dark bakery grain baked with caraway seeds" }
+          {
+            "number": 1,
+            "answer": "HIT",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Wildly popular pastry—or a sharp baseball line drive"
+          },
+          {
+            "number": 4,
+            "answer": "VETO",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Executive rejection blocking a bland recipe draft"
+          },
+          {
+            "number": 5,
+            "answer": "FANCY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Dressed up in silk and silver—or '___ a warm scone?'"
+          },
+          {
+            "number": 6,
+            "answer": "ARCH",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Curved stone bridge span—or a playful raised eyebrow"
+          },
+          {
+            "number": 7,
+            "answer": "RYE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Hearty dark bakery grain baked with caraway seeds"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "HENCE", "row": 0, "col": 2, "length": 5, "clue": "For that exact reason—classic deduction conclusion" },
-          { "number": 2, "answer": "ITCH", "row": 0, "col": 3, "length": 4, "clue": "Restless urge to flip straight to the next puzzle page" },
-          { "number": 3, "answer": "TOY", "row": 0, "col": 4, "length": 3, "clue": "Clockwork tin train—or a miniature parlor poodle" },
-          { "number": 4, "answer": "VARY", "row": 1, "col": 1, "length": 4, "clue": "Mix up flavors and formats so nothing turns stale" },
-          { "number": 5, "answer": "FAR", "row": 2, "col": 0, "length": 3, "clue": "Distant down the boulevard—as in 'by ___ the best tart'" }
+          {
+            "number": 1,
+            "answer": "HENCE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "For that exact reason—classic deduction conclusion"
+          },
+          {
+            "number": 2,
+            "answer": "ITCH",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Restless urge to flip straight to the next puzzle page"
+          },
+          {
+            "number": 3,
+            "answer": "TOY",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Clockwork tin train—or a miniature parlor poodle"
+          },
+          {
+            "number": 4,
+            "answer": "VARY",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Mix up flavors and formats so nothing turns stale"
+          },
+          {
+            "number": 5,
+            "answer": "FAR",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Distant down the boulevard—as in 'by ___ the best tart'"
+          }
         ]
       }
     }
@@ -141,14 +351,32 @@
         }
       ],
       "items": [
-        { "id": "spatula", "name": "Brass Spatula" },
-        { "id": "ladle", "name": "Copper Ladle" },
-        { "id": "grinder", "name": "Coffee Mill" }
+        {
+          "id": "spatula",
+          "name": "Brass Spatula"
+        },
+        {
+          "id": "ladle",
+          "name": "Copper Ladle"
+        },
+        {
+          "id": "grinder",
+          "name": "Coffee Mill"
+        }
       ],
       "locations": [
-        { "id": "cellar", "name": "Cold Cellar" },
-        { "id": "veranda", "name": "Tea Veranda" },
-        { "id": "kitchen", "name": "Brioche Kitchen" }
+        {
+          "id": "cellar",
+          "name": "Cold Cellar"
+        },
+        {
+          "id": "veranda",
+          "name": "Tea Veranda"
+        },
+        {
+          "id": "kitchen",
+          "name": "Brioche Kitchen"
+        }
       ],
       "clues": [
         {
@@ -170,9 +398,18 @@
         "item": "spatula",
         "location": "cellar",
         "assignments": {
-          "rene": { "item": "grinder", "location": "kitchen" },
-          "claudette": { "item": "spatula", "location": "cellar" },
-          "paul": { "item": "ladle", "location": "veranda" }
+          "rene": {
+            "item": "grinder",
+            "location": "kitchen"
+          },
+          "claudette": {
+            "item": "spatula",
+            "location": "cellar"
+          },
+          "paul": {
+            "item": "ladle",
+            "location": "veranda"
+          }
         }
       },
       "revealNote": "Caught icing-handed! Claudette chilled a secret raspberry cake down in the cellar.",
@@ -180,8 +417,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 6, 6],
-        "atomicSubclauseDropCounts": [2, 2, 2, 3, 2, 3]
+        "minimalClueDropCounts": [
+          4,
+          6,
+          6
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ]
       }
     },
     {
@@ -219,14 +467,32 @@
         }
       ],
       "items": [
-        { "id": "scale", "name": "Brass Scale" },
-        { "id": "scoop", "name": "Silver Scoop" },
-        { "id": "timer", "name": "Egg Timer" }
+        {
+          "id": "scale",
+          "name": "Brass Scale"
+        },
+        {
+          "id": "scoop",
+          "name": "Silver Scoop"
+        },
+        {
+          "id": "timer",
+          "name": "Egg Timer"
+        }
       ],
       "locations": [
-        { "id": "loft", "name": "Flour Loft" },
-        { "id": "display", "name": "Pastry Display" },
-        { "id": "terrace", "name": "Bistro Terrace" }
+        {
+          "id": "loft",
+          "name": "Flour Loft"
+        },
+        {
+          "id": "display",
+          "name": "Pastry Display"
+        },
+        {
+          "id": "terrace",
+          "name": "Bistro Terrace"
+        }
       ],
       "clues": [
         {
@@ -248,9 +514,18 @@
         "item": "scale",
         "location": "loft",
         "assignments": {
-          "simone": { "item": "timer", "location": "terrace" },
-          "louis": { "item": "scoop", "location": "display" },
-          "gabrielle": { "item": "scale", "location": "loft" }
+          "simone": {
+            "item": "timer",
+            "location": "terrace"
+          },
+          "louis": {
+            "item": "scoop",
+            "location": "display"
+          },
+          "gabrielle": {
+            "item": "scale",
+            "location": "loft"
+          }
         }
       },
       "revealNote": "Weighed and found guilty! Gabrielle snuck extra almond meal for jumbo macarons.",
@@ -258,8 +533,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 8, 2],
-        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+        "minimalClueDropCounts": [
+          4,
+          8,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -304,16 +588,40 @@
         }
       ],
       "items": [
-        { "id": "torch", "name": "Brûlée Torch" },
-        { "id": "mold", "name": "Copper Mold" },
-        { "id": "tray", "name": "Porcelain Tray" },
-        { "id": "book", "name": "Recipe Ledger" }
+        {
+          "id": "torch",
+          "name": "Brûlée Torch"
+        },
+        {
+          "id": "mold",
+          "name": "Copper Mold"
+        },
+        {
+          "id": "tray",
+          "name": "Porcelain Tray"
+        },
+        {
+          "id": "book",
+          "name": "Recipe Ledger"
+        }
       ],
       "locations": [
-        { "id": "vault", "name": "Vanilla Vault" },
-        { "id": "parlor", "name": "Velvet Parlor" },
-        { "id": "bar", "name": "Espresso Bar" },
-        { "id": "alcove", "name": "Sugar Alcove" }
+        {
+          "id": "vault",
+          "name": "Vanilla Vault"
+        },
+        {
+          "id": "parlor",
+          "name": "Velvet Parlor"
+        },
+        {
+          "id": "bar",
+          "name": "Espresso Bar"
+        },
+        {
+          "id": "alcove",
+          "name": "Sugar Alcove"
+        }
       ],
       "clues": [
         {
@@ -343,10 +651,22 @@
         "item": "book",
         "location": "vault",
         "assignments": {
-          "odette": { "item": "tray", "location": "alcove" },
-          "pierre": { "item": "torch", "location": "parlor" },
-          "margaux": { "item": "book", "location": "vault" },
-          "henriette": { "item": "mold", "location": "bar" }
+          "odette": {
+            "item": "tray",
+            "location": "alcove"
+          },
+          "pierre": {
+            "item": "torch",
+            "location": "parlor"
+          },
+          "margaux": {
+            "item": "book",
+            "location": "vault"
+          },
+          "henriette": {
+            "item": "mold",
+            "location": "bar"
+          }
         }
       },
       "revealNote": "Spiced to perfection! Margaux tweaked the custard—and Odette secretly loved it.",
@@ -354,8 +674,22 @@
         "solutionCount": 1,
         "stateSpace": 576,
         "redundantClues": 0,
-        "minimalClueDropCounts": [7, 8, 16, 3, 2],
-        "atomicSubclauseDropCounts": [7, 6, 2, 14, 2, 3, 2]
+        "minimalClueDropCounts": [
+          7,
+          8,
+          16,
+          3,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          7,
+          6,
+          2,
+          14,
+          2,
+          3,
+          2
+        ]
       }
     }
   ],
@@ -365,16 +699,28 @@
       "type": "connections",
       "shortTitle": "Montmartre Sort",
       "title": "Montmartre Morning Sort",
-      "subtitle": "Sort gelato scoops, motorcar parts, spans of history, and four crisp tea styles.",
+      "subtitle": "Four secret links hide in plain sight across sixteen tangled tiles.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Salon menu stays shut—watch that sweet decoy and try again!",
       "shuffledTiles": [
-        "SWEET", "MINT", "TRUNK", "DECADE",
-        "ERA", "ICED", "BUMPER", "VANILLA",
-        "PISTACHIO", "GREEN", "AXLE", "CENTURY",
-        "EPOCH", "HERBAL", "CHOCOLATE", "FENDER"
+        "SWEET",
+        "MINT",
+        "TRUNK",
+        "DECADE",
+        "ERA",
+        "ICED",
+        "BUMPER",
+        "VANILLA",
+        "PISTACHIO",
+        "GREEN",
+        "AXLE",
+        "CENTURY",
+        "EPOCH",
+        "HERBAL",
+        "CHOCOLATE",
+        "FENDER"
       ],
       "categories": [
         {
@@ -382,7 +728,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Ice Cream Flavors",
-          "words": ["CHOCOLATE", "MINT", "PISTACHIO", "VANILLA"],
+          "words": [
+            "CHOCOLATE",
+            "MINT",
+            "PISTACHIO",
+            "VANILLA"
+          ],
           "celebrationLine": "Scooped spotless! Four timeless parlor flavors boxed clean."
         },
         {
@@ -390,7 +741,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Parts of a Car",
-          "words": ["AXLE", "BUMPER", "FENDER", "TRUNK"],
+          "words": [
+            "AXLE",
+            "BUMPER",
+            "FENDER",
+            "TRUNK"
+          ],
           "celebrationLine": "Smooth boulevard ride! Four classic motorcar parts paired."
         },
         {
@@ -398,7 +754,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Units of Time",
-          "words": ["CENTURY", "DECADE", "EPOCH", "ERA"],
+          "words": [
+            "CENTURY",
+            "DECADE",
+            "EPOCH",
+            "ERA"
+          ],
           "celebrationLine": "Chronicle stamped! Four sweeping spans of history ordered."
         },
         {
@@ -406,7 +767,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ TEA",
-          "words": ["GREEN", "HERBAL", "ICED", "SWEET"],
+          "words": [
+            "GREEN",
+            "HERBAL",
+            "ICED",
+            "SWEET"
+          ],
           "celebrationLine": "Steeped to perfection! GREEN, HERBAL, ICED, and SWEET TEA."
         }
       ],
@@ -420,16 +786,28 @@
       "type": "connections",
       "shortTitle": "Copper Kitchen",
       "title": "Copper Kitchen Sort",
-      "subtitle": "Group hearth verbs, classic shoes, Greek letters, and four golden bakery compounds.",
+      "subtitle": "Crack four hidden groupings—some words gladly fit more than one lane.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Kitchen rack stays locked—rethink that oven decoy and try again!",
       "shuffledTiles": [
-        "SHORT", "ROAST", "LOAFER", "DELTA",
-        "OMEGA", "CORN", "SANDAL", "BOIL",
-        "BAKE", "GINGER", "ALPHA", "BOOT",
-        "MOCCASIN", "FLAT", "SEAR", "GAMMA"
+        "SHORT",
+        "ROAST",
+        "LOAFER",
+        "DELTA",
+        "OMEGA",
+        "CORN",
+        "SANDAL",
+        "BOIL",
+        "BAKE",
+        "GINGER",
+        "ALPHA",
+        "BOOT",
+        "MOCCASIN",
+        "FLAT",
+        "SEAR",
+        "GAMMA"
       ],
       "categories": [
         {
@@ -437,7 +815,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Cooking Verbs Using Heat",
-          "words": ["BAKE", "BOIL", "ROAST", "SEAR"],
+          "words": [
+            "BAKE",
+            "BOIL",
+            "ROAST",
+            "SEAR"
+          ],
           "celebrationLine": "Copper stoves humming! Four essential culinary heat verbs."
         },
         {
@@ -445,7 +828,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Footwear Styles",
-          "words": ["BOOT", "LOAFER", "MOCCASIN", "SANDAL"],
+          "words": [
+            "BOOT",
+            "LOAFER",
+            "MOCCASIN",
+            "SANDAL"
+          ],
           "celebrationLine": "Ready for Parisian cobbles—four classic shoe styles matched."
         },
         {
@@ -453,7 +841,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Greek Alphabet Letters",
-          "words": ["ALPHA", "DELTA", "GAMMA", "OMEGA"],
+          "words": [
+            "ALPHA",
+            "DELTA",
+            "GAMMA",
+            "OMEGA"
+          ],
           "celebrationLine": "Classical scholars approve—from ALPHA all the way to OMEGA!"
         },
         {
@@ -461,7 +854,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ BREAD",
-          "words": ["CORN", "FLAT", "GINGER", "SHORT"],
+          "words": [
+            "CORN",
+            "FLAT",
+            "GINGER",
+            "SHORT"
+          ],
           "celebrationLine": "Warm from the hearth! CORN, FLAT, GINGER, and SHORTBREAD."
         }
       ],
@@ -475,16 +873,28 @@
       "type": "connections",
       "shortTitle": "Seine Evening",
       "title": "Seine Evening Sort",
-      "subtitle": "Four sleek night sets—nocturnal wildlife, heirloom jewelry, grand rivers, and rich creams.",
+      "subtitle": "Crack four hidden groupings—some words gladly fit more than one lane.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Evening salon stays closed—watch that pastry decoy and deal again!",
       "shuffledTiles": [
-        "ICE", "OWL", "LOCKET", "SEINE",
-        "THAMES", "COLD", "BROOCH", "BADGER",
-        "RACCOON", "SOUR", "NILE", "PENDANT",
-        "BRACELET", "WHIPPED", "BAT", "DANUBE"
+        "ICE",
+        "OWL",
+        "LOCKET",
+        "SEINE",
+        "THAMES",
+        "COLD",
+        "BROOCH",
+        "BADGER",
+        "RACCOON",
+        "SOUR",
+        "NILE",
+        "PENDANT",
+        "BRACELET",
+        "WHIPPED",
+        "BAT",
+        "DANUBE"
       ],
       "categories": [
         {
@@ -492,7 +902,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Nocturnal Animals",
-          "words": ["BADGER", "BAT", "OWL", "RACCOON"],
+          "words": [
+            "BADGER",
+            "BAT",
+            "OWL",
+            "RACCOON"
+          ],
           "celebrationLine": "Moonlight watch! Four sharp-eyed night prowlers logged clean."
         },
         {
@@ -500,7 +915,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Jewelry Items",
-          "words": ["BRACELET", "BROOCH", "LOCKET", "PENDANT"],
+          "words": [
+            "BRACELET",
+            "BROOCH",
+            "LOCKET",
+            "PENDANT"
+          ],
           "celebrationLine": "Velvet keepsake tray gleaming—four timeless heirlooms paired."
         },
         {
@@ -508,7 +928,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Famous World Rivers",
-          "words": ["DANUBE", "NILE", "SEINE", "THAMES"],
+          "words": [
+            "DANUBE",
+            "NILE",
+            "SEINE",
+            "THAMES"
+          ],
           "celebrationLine": "Grand river cruise! Four legendary waterways linked smooth."
         },
         {
@@ -516,7 +941,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ CREAM",
-          "words": ["COLD", "ICE", "SOUR", "WHIPPED"],
+          "words": [
+            "COLD",
+            "ICE",
+            "SOUR",
+            "WHIPPED"
+          ],
           "celebrationLine": "Category #116! COLD, ICE, SOUR, and WHIPPED CREAM nailed."
         }
       ],
@@ -540,7 +970,11 @@
         "inkHex": "#1C1B19",
         "accentHex": "#8F5E1E"
       },
-      "acceptedAnswers": ["SUGAR CUBE", "A SUGAR CUBE", "SUGAR CUBED"],
+      "acceptedAnswers": [
+        "SUGAR CUBE",
+        "A SUGAR CUBE",
+        "SUGAR CUBED"
+      ],
       "hint": "Dainty white square dropped with silver tongs into hot Earl Grey.",
       "lateralNudge": "Read the five-letter sweetener, then say the math term for raising something to the third power!",
       "revealNote": "SUGAR raised to the third power—a crisp mathematical SUGAR CUBE!"
@@ -558,7 +992,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#653C78"
       },
-      "acceptedAnswers": ["SPLIT PERSONALITY", "A SPLIT PERSONALITY"],
+      "acceptedAnswers": [
+        "SPLIT PERSONALITY",
+        "A SPLIT PERSONALITY"
+      ],
       "hint": "Classic Jekyll-and-Hyde contrast of two completely different sides.",
       "lateralNudge": "Join the two separated halves into one eleven-letter noun—and name what happened in the middle!",
       "revealNote": "Literally a cleanly SPLIT PERSONALITY!"
@@ -577,7 +1014,10 @@
         "outerHex": "#1C1B19",
         "innerHex": "#1B6B6E"
       },
-      "acceptedAnswers": ["ONCE IN A WHILE", "EVERY ONCE IN A WHILE"],
+      "acceptedAnswers": [
+        "ONCE IN A WHILE",
+        "EVERY ONCE IN A WHILE"
+      ],
       "hint": "Now and then—just often enough to savor a second éclair.",
       "lateralNudge": "Read the centered word first, then spot what five-letter word wraps around it!",
       "revealNote": "ONCE tucked neatly inside WHILE—enjoy a treat now and then!"
@@ -594,7 +1034,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["HANDS DOWN"],
+      "acceptedAnswers": [
+        "HANDS DOWN"
+      ],
       "hint": "Effortlessly and indisputably—the clear winner by a mile.",
       "lateralNudge": "Read the five-letter word and notice which exact direction it runs!",
       "revealNote": "HANDS running straight DOWN—uncontested victory!"
@@ -635,7 +1077,10 @@
       "order": 1,
       "category": "Finest Grade",
       "phrase": "CREAM OF THE CROP",
-      "mobileWrapLines": ["CREAM OF", "THE CROP"],
+      "mobileWrapLines": [
+        "CREAM OF",
+        "THE CROP"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Absolute finest specimens rising straight to the very top.",
@@ -646,7 +1091,10 @@
       "order": 2,
       "category": "Sweet Flattery",
       "phrase": "BUTTER SOMEONE UP",
-      "mobileWrapLines": ["BUTTER", "SOMEONE UP"],
+      "mobileWrapLines": [
+        "BUTTER",
+        "SOMEONE UP"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Shower someone with warm praise right before asking a favor.",
@@ -657,7 +1105,10 @@
       "order": 3,
       "category": "Core Craft",
       "phrase": "BREAD AND BUTTER",
-      "mobileWrapLines": ["BREAD AND", "BUTTER"],
+      "mobileWrapLines": [
+        "BREAD AND",
+        "BUTTER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Essential daily staple—or a craftsman's dependable specialty.",
@@ -668,7 +1119,10 @@
       "order": 4,
       "category": "Personal Taste",
       "phrase": "MY CUP OF TEA",
-      "mobileWrapLines": ["MY CUP", "OF TEA"],
+      "mobileWrapLines": [
+        "MY CUP",
+        "OF TEA"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Exactly the sort of refined pastime you genuinely enjoy.",
@@ -679,7 +1133,10 @@
       "order": 5,
       "category": "Top Prize",
       "phrase": "TAKE THE CAKE",
-      "mobileWrapLines": ["TAKE", "THE CAKE"],
+      "mobileWrapLines": [
+        "TAKE",
+        "THE CAKE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Outdo every rival—whether wonderfully grand or hilariously bold.",
@@ -690,7 +1147,10 @@
       "order": 6,
       "category": "Sharp Mind",
       "phrase": "A SMART COOKIE",
-      "mobileWrapLines": ["A SMART", "COOKIE"],
+      "mobileWrapLines": [
+        "A SMART",
+        "COOKIE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Clever, quick-witted solver who spots red herrings instantly.",
@@ -701,7 +1161,10 @@
       "order": 7,
       "category": "Crisp Summary",
       "phrase": "IN A NUTSHELL",
-      "mobileWrapLines": ["IN A", "NUTSHELL"],
+      "mobileWrapLines": [
+        "IN A",
+        "NUTSHELL"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Summed up neatly in just a few unmistakable words.",
@@ -712,7 +1175,10 @@
       "order": 8,
       "category": "Fresh Spark",
       "phrase": "SPICE THINGS UP",
-      "mobileWrapLines": ["SPICE", "THINGS UP"],
+      "mobileWrapLines": [
+        "SPICE",
+        "THINGS UP"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Add a dash of lively flair so routine never turns bland.",
@@ -723,7 +1189,10 @@
       "order": 9,
       "category": "Earned Triumph",
       "phrase": "BRING HOME THE BACON",
-      "mobileWrapLines": ["BRING HOME", "THE BACON"],
+      "mobileWrapLines": [
+        "BRING HOME",
+        "THE BACON"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Deliver a proud, rewarding win straight back to the table.",
@@ -734,7 +1203,10 @@
       "order": 10,
       "category": "Kitchen Crowding",
       "phrase": "TOO MANY COOKS",
-      "mobileWrapLines": ["TOO MANY", "COOKS"],
+      "mobileWrapLines": [
+        "TOO MANY",
+        "COOKS"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
       "hint": "Famous proverb warning against crowding one small broth pot.",

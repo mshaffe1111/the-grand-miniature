@@ -1061,7 +1061,7 @@ test.describe('Sprint 4 Pass 17 Regression Locks & 9 New Classics', () => {
             ),
           { timeout: 8000, message: '--paper-grain-url must hydrate via resolveAssetUrl' },
         )
-        .toMatch(/^url\(["']?https?:\/\/.+\/assets\/textures\/paper-grain\.png["']?\)$/i);
+        .toMatch(/^url\(["']?https?:\/\/.+\/assets\/textures\/paper-grain\.(webp|png)["']?\)$/i);
 
       const paperGrainVar = await page.evaluate(() =>
         document.documentElement.style.getPropertyValue('--paper-grain-url').trim(),

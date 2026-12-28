@@ -242,18 +242,22 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
       );
     });
 
-    // Detached Shell context strip MUST be suppressed in Landscape
-    expect(onContextStripChange).toHaveBeenCalledWith(null);
-    // Integrated rank/progress header lives cleanly inside the right-hand workbench panel
-    const panel = container.querySelector('[data-wheel-workbench-panel="true"]');
-    expect(panel).not.toBeNull();
-    const header = panel?.querySelector('[data-wheel-landscape-header="true"]');
-    expect(header).not.toBeNull();
-    expect(header?.textContent).toContain(`#1/${vol2Data.hives.length}`);
-    expect(panel?.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain('Found Words (0)');
-
-    act(() => root.unmount());
-    container.remove();
+    try {
+      // Detached Shell context strip MUST be suppressed in Landscape
+      expect(onContextStripChange).toHaveBeenCalledWith(null);
+      // Integrated rank/progress header lives cleanly inside the right-hand workbench panel
+      // without duplicating the top Book Pack Pill (#1 of N) board index.
+      const panel = container.querySelector('[data-wheel-workbench-panel="true"]');
+      expect(panel).not.toBeNull();
+      const header = panel?.querySelector('[data-wheel-landscape-header="true"]');
+      expect(header).not.toBeNull();
+      expect(header?.textContent).toContain('NOVICE');
+      expect(header?.textContent).not.toContain(`#1/${vol2Data.hives.length}`);
+      expect(panel?.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain('Found Words (0)');
+    } finally {
+      act(() => root.unmount());
+      container.remove();
+    }
   });
 
   it('LetterWheelView Portrait-Tight mastered state compacts wheel while keeping >=44px tap targets, renders Next Hive, and avoids duplicate word-count tallies', () => {
@@ -294,7 +298,7 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
     const centerBtn = container.querySelector<HTMLButtonElement>('[data-wheel-center]')!;
     expect(parseInt(centerBtn.style.width, 10)).toBeGreaterThanOrEqual(44);
     expect(parseInt(centerBtn.style.height, 10)).toBeGreaterThanOrEqual(44);
-    expect(container.querySelector('[data-wheel-next="true"]')?.textContent).toContain('Next Hive (2/');
+    expect(container.querySelector('[data-wheel-next="true"]')?.textContent).toContain('Next Hive (#2/');
     expect(container.querySelector('[data-wheel-rank]')?.textContent).toContain('pangrams');
     expect(container.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain(
       `Found Words (${masteredState.foundWords.length})`,
@@ -406,7 +410,7 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
     });
     const nextBtn = container.querySelector<HTMLButtonElement>('[data-wheel-next="true"]');
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn?.textContent).toContain('Next Hive (2/');
+    expect(nextBtn?.textContent).toContain('Next Hive (#2/');
     act(() => root.unmount());
     container.remove();
   });

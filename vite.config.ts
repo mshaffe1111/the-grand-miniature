@@ -38,6 +38,16 @@ const SPRINT4_PUZZLE_SEGMENTS_B = [
   '/src/puzzles/brass-nurikabe/',
 ];
 
+const SHELL_GALLERY_SEGMENTS = [
+  '/src/shell/TocSheet.tsx',
+  '/src/shell/GamePackShelf.tsx',
+  '/src/shell/PreferencesSheet.tsx',
+  '/src/shell/puzzleArtwork.tsx',
+  '/src/shell/galleryBoardCounts.ts',
+  '/src/puzzles/content/boardCountCatalog.ts',
+  '/content/shared/plain-english-game-labels.json',
+];
+
 const SHELL_ALMANAC_SEGMENTS = [
   '/src/shell/KeepsakeDrawer.tsx',
   '/src/shell/HowToPlaySheet.tsx',
@@ -51,6 +61,11 @@ const SHELL_ALMANAC_SEGMENTS = [
   '/src/shell/genreTheme.ts',
   '/src/shell/libraryCatalog.ts',
   '/src/shell/storage.ts',
+  '/src/ui/TrophyCabinetPanel.tsx',
+  '/src/ui/TrophyUnlockToast.tsx',
+  '/src/ui/trophyCabinet.css',
+  '/src/puzzles/shared/trophyCatalogAdapter.ts',
+  '/content/shared/trophy-cabinet-catalog.json',
 ];
 
 export default defineConfig({
@@ -92,11 +107,105 @@ export default defineConfig({
           ) {
             return 'content-mega-pack11';
           }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack12.json') ||
+            id.includes('/src/puzzles/content/wave6aLazy.ts')
+          ) {
+            return 'content-mega-wave6a';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack13.json') ||
+            id.includes('/src/puzzles/content/wave6bLazy.ts')
+          ) {
+            return 'content-mega-wave6b';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack14.json') ||
+            id.includes('/src/puzzles/content/wave6cLazy.ts')
+          ) {
+            return 'content-mega-wave6c';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack16.json') ||
+            id.includes('/src/puzzles/content/wave6dLazy.ts')
+          ) {
+            return 'content-mega-wave6d';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack17.json') ||
+            id.includes('/src/puzzles/content/wave7aLazy.ts')
+          ) {
+            return 'content-mega-wave7a';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack18.json') ||
+            id.includes('/src/puzzles/content/wave7bLazy.ts')
+          ) {
+            return 'content-mega-wave7b';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack19.json') ||
+            id.includes('/src/puzzles/content/wave7cLazy.ts')
+          ) {
+            return 'content-mega-wave7c';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack20.json') ||
+            id.includes('/src/puzzles/content/arcade2Wave1Lazy.ts')
+          ) {
+            return 'content-mega-arcade2-w1';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack24.json') ||
+            id.includes('/src/puzzles/content/arcade2Wave2Lazy.ts')
+          ) {
+            return 'content-mega-arcade2-w2';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack21.json') ||
+            id.includes('/src/puzzles/content/arcade1Wave1Lazy.ts')
+          ) {
+            return 'content-mega-arcade1-w1';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack22.json') ||
+            id.includes('/src/puzzles/content/wave8aLazy.ts')
+          ) {
+            return 'content-mega-wave8a';
+          }
+          if (
+            id.includes('/src/puzzles/content/pack23LogicData.json') ||
+            id.includes('/src/puzzles/content/wave8bLazy.ts')
+          ) {
+            return 'content-mega-wave8b';
+          }
+          if (
+            id.includes('/src/puzzles/content/pack23ProseData.json') ||
+            id.includes('/src/puzzles/content/wave8cLazy.ts')
+          ) {
+            return 'content-mega-wave8c';
+          }
+          if (
+            id.includes('/content/arcade/mega-puzzle-pack25.json') ||
+            id.includes('/src/puzzles/content/wave9aLazy.ts')
+          ) {
+            return 'content-mega-wave9a';
+          }
+          if (
+            id.includes('/src/puzzles/content/packMappers.ts') ||
+            id.includes('/src/puzzles/content/lazyReplayLoader.ts') ||
+            id.includes('/src/puzzles/content/boardCountCatalog.ts')
+          ) {
+            return 'puzzles-shared';
+          }
           if (id.includes('/content/vol')) {
             return 'content-volumes';
           }
           if (id.includes('/content/')) {
             return 'content-arcade';
+          }
+          if (SHELL_GALLERY_SEGMENTS.some((seg) => id.includes(seg))) {
+            return 'shell-gallery';
           }
           if (SHELL_ALMANAC_SEGMENTS.some((seg) => id.includes(seg))) {
             return 'shell-almanac';

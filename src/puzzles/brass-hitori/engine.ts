@@ -130,6 +130,7 @@ export function createInitialHitoriState(
     redoStack: [],
     hintsUsed: 0,
     replayIndex,
+    boardId: board.id,
   };
 }
 
@@ -175,6 +176,7 @@ export function hydrateHitoriState(
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
         ? saved.replayIndex
         : replayIndex,
+    boardId: board.id,
   };
 }
 

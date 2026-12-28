@@ -92,7 +92,7 @@
       "type": "connections",
       "shortTitle": "Bandstand Sort",
       "title": "Backstage at the Brass Bandstand",
-      "subtitle": "Sort 16 conservatory tiles into four crisp sets—watch the note traps.",
+      "subtitle": "Spot four hidden connections across sixteen slyly overlapping tiles.",
       "maxMistakes": 4,
       "shuffledTiles": [
         "BUGLE",
@@ -176,7 +176,7 @@
       "type": "connections",
       "shortTitle": "Vinyl & Garden",
       "title": "Inside the Vinyl & Garden Vault",
-      "subtitle": "Four sets of four spanning jazz rhythms, glasshouse roots, and bands.",
+      "subtitle": "Uncover four secret categories hiding behind playful wordplay decoys.",
       "maxMistakes": 4,
       "shuffledTiles": [
         "BUD",
@@ -261,8 +261,8 @@
       "id": "v3-p01b-mini-music-resin",
       "type": "mini-crossword",
       "shortTitle": "Encore Mini #1",
-      "title": "Conservatory Bonus 5×5: Bow & Resin",
-      "authorNote": "Ten crisp everyday words crossing MUSIC and RESIN—tuned for a 90-second sprint.",
+      "title": "Bow & Resin",
+      "authorNote": "Fast-paced mini crossings crafted for smart casual solvers.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -363,8 +363,8 @@
       "id": "v3-p01c-mini-swing-alive",
       "type": "mini-crossword",
       "shortTitle": "Encore Mini #2",
-      "title": "Conservatory Bonus 5×5: Alive With Swing",
-      "authorNote": "Ten everyday words crossing SWING and ALIVE—zero obscure fill.",
+      "title": "Alive With Swing",
+      "authorNote": "Short, punchy clues with plenty of satisfying crossing clicks.",
       "rows": 5,
       "cols": 5,
       "grid": [
@@ -1353,7 +1353,7 @@
       "type": "classic-crossword",
       "shortTitle": "Conservatory 7×7 #2",
       "title": "Conservatory Encore 7×7",
-      "authorNote": "Fourteen lively everyday answers crossing SEAGULL and BADGERS—zero repeats across Issues 1–3.",
+      "authorNote": "Classic crossings balancing breezy anchors with sly wordplay.",
       "rows": 7,
       "cols": 7,
       "grid": [

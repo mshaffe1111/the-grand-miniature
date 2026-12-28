@@ -9,8 +9,8 @@
       "id": "v6-mini02-coast-elate",
       "type": "mini-crossword",
       "shortTitle": "Coastal Wind 5×5",
-      "title": "Abyssal Bonus 5×5: Coastal Wind",
-      "authorNote": "180° symmetrical sea-breeze sprint crossing COAST and ELATE—ten bright everyday words.",
+      "title": "Coastal Wind",
+      "authorNote": "Tight five-by-five wordplay with a friendly wink in every clue.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -23,18 +23,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "ELM", "row": 0, "col": 2, "length": 3, "clue": "Graceful shade tree lending its name to classic streets" },
-          { "number": 4, "answer": "FLEE", "row": 1, "col": 1, "length": 4, "clue": "Bolt rapidly—like minnows darting past a lantern beam" },
-          { "number": 5, "answer": "COAST", "row": 2, "col": 0, "length": 5, "clue": "Rocky shoreline—or glide smoothly downhill without pedaling" },
-          { "number": 6, "answer": "ARTS", "row": 3, "col": 0, "length": 4, "clue": "Painting, music, and sculpture paired with crafts" },
-          { "number": 7, "answer": "WEE", "row": 4, "col": 0, "length": 3, "clue": "Tiny in Scottish speech—or the '___ hours' past midnight" }
+          {
+            "number": 1,
+            "answer": "ELM",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Graceful shade tree lending its name to classic streets"
+          },
+          {
+            "number": 4,
+            "answer": "FLEE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Bolt rapidly—like minnows darting past a lantern beam"
+          },
+          {
+            "number": 5,
+            "answer": "COAST",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Rocky shoreline—or glide smoothly downhill without pedaling"
+          },
+          {
+            "number": 6,
+            "answer": "ARTS",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Painting, music, and sculpture paired with crafts"
+          },
+          {
+            "number": 7,
+            "answer": "WEE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Tiny in Scottish speech—or the '___ hours' past midnight"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "ELATE", "row": 0, "col": 2, "length": 5, "clue": "Fill with buoyant pride after a spotless puzzle solve" },
-          { "number": 2, "answer": "LESS", "row": 0, "col": 3, "length": 4, "clue": "Smaller share—as in minimalist '___ is more'" },
-          { "number": 3, "answer": "MET", "row": 0, "col": 4, "length": 3, "clue": "Greeted at the quay—or famed Manhattan art museum" },
-          { "number": 4, "answer": "FORE", "row": 1, "col": 1, "length": 4, "clue": "Front end of a ship—or a golfer's loud warning shout" },
-          { "number": 5, "answer": "CAW", "row": 2, "col": 0, "length": 3, "clue": "Hoarse morning greeting from a coastal crow" }
+          {
+            "number": 1,
+            "answer": "ELATE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Fill with buoyant pride after a spotless puzzle solve"
+          },
+          {
+            "number": 2,
+            "answer": "LESS",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Smaller share—as in minimalist '___ is more'"
+          },
+          {
+            "number": 3,
+            "answer": "MET",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Greeted at the quay—or famed Manhattan art museum"
+          },
+          {
+            "number": 4,
+            "answer": "FORE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Front end of a ship—or a golfer's loud warning shout"
+          },
+          {
+            "number": 5,
+            "answer": "CAW",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Hoarse morning greeting from a coastal crow"
+          }
         ]
       }
     },
@@ -42,8 +112,8 @@
       "id": "v6-mini03-novel-lever",
       "type": "mini-crossword",
       "shortTitle": "Spiral Novel 5×5",
-      "title": "Abyssal Bonus 5×5: Spiral Novel",
-      "authorNote": "Mirror 180° symmetrical library sprint crossing NOVEL and LEVER—zero repeats vs Vols 1–5.",
+      "title": "Spiral Novel",
+      "authorNote": "A compact daily-style mini packed with playful clues.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -56,18 +126,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "PAL", "row": 0, "col": 0, "length": 3, "clue": "Trusted sidekick sharing late-night library tea" },
-          { "number": 4, "answer": "ITEM", "row": 1, "col": 0, "length": 4, "clue": "Single listed entry on an archivist's checklist" },
-          { "number": 6, "answer": "NOVEL", "row": 2, "col": 0, "length": 5, "clue": "Fresh and original—or a leather-bound work of fiction" },
-          { "number": 8, "answer": "META", "row": 3, "col": 1, "length": 4, "clue": "Self-referential—like a back-cover puzzle about a book" },
-          { "number": 9, "answer": "REP", "row": 4, "col": 2, "length": 3, "clue": "Single gym lift—or a theater's rotating season, briefly" }
+          {
+            "number": 1,
+            "answer": "PAL",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Trusted sidekick sharing late-night library tea"
+          },
+          {
+            "number": 4,
+            "answer": "ITEM",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Single listed entry on an archivist's checklist"
+          },
+          {
+            "number": 6,
+            "answer": "NOVEL",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Fresh and original—or a leather-bound work of fiction"
+          },
+          {
+            "number": 8,
+            "answer": "META",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Self-referential—like a back-cover puzzle about a book"
+          },
+          {
+            "number": 9,
+            "answer": "REP",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Single gym lift—or a theater's rotating season, briefly"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "PIN", "row": 0, "col": 0, "length": 3, "clue": "Brass map tack marking a sunken shoal" },
-          { "number": 2, "answer": "ATOM", "row": 0, "col": 1, "length": 4, "clue": "Tiny building block of every element in the sea" },
-          { "number": 3, "answer": "LEVER", "row": 0, "col": 2, "length": 5, "clue": "Brass handle pulled to swing open a porthole hatch" },
-          { "number": 5, "answer": "METE", "row": 1, "col": 3, "length": 4, "clue": "Dole ___ out fairly, like justice or rations" },
-          { "number": 7, "answer": "LAP", "row": 2, "col": 4, "length": 3, "clue": "One full track circuit—or gentle ripple along a hull" }
+          {
+            "number": 1,
+            "answer": "PIN",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Brass map tack marking a sunken shoal"
+          },
+          {
+            "number": 2,
+            "answer": "ATOM",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Tiny building block of every element in the sea"
+          },
+          {
+            "number": 3,
+            "answer": "LEVER",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Brass handle pulled to swing open a porthole hatch"
+          },
+          {
+            "number": 5,
+            "answer": "METE",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Dole ___ out fairly, like justice or rations"
+          },
+          {
+            "number": 7,
+            "answer": "LAP",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "One full track circuit—or gentle ripple along a hull"
+          }
         ]
       }
     },
@@ -75,8 +215,8 @@
       "id": "v6-mini04-light-bagel",
       "type": "mini-crossword",
       "shortTitle": "Prism Light 5×5",
-      "title": "Abyssal Bonus 5×5: Prism Light",
-      "authorNote": "180° symmetrical cupola sprint crossing LIGHT and BAGEL—ten bright everyday words.",
+      "title": "Prism Light",
+      "authorNote": "Breezy parlor wordplay that rewards a quick double-take.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -89,18 +229,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "BAN", "row": 0, "col": 2, "length": 3, "clue": "Forbid officially—like wet umbrellas near dry folios" },
-          { "number": 4, "answer": "VASE", "row": 1, "col": 1, "length": 4, "clue": "Glazed porcelain vessel displaying cut kelp fronds" },
-          { "number": 5, "answer": "LIGHT", "row": 2, "col": 0, "length": 5, "clue": "Warm golden beam sweeping out from our cut-glass cupola" },
-          { "number": 6, "answer": "OBEY", "row": 3, "col": 0, "length": 4, "clue": "Follow maritime rules and every quiet-study sign" },
-          { "number": 7, "answer": "GEL", "row": 4, "col": 0, "length": 3, "clue": "Smooth pen ink—or come together cleanly as a team" }
+          {
+            "number": 1,
+            "answer": "BAN",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Forbid officially—like wet umbrellas near dry folios"
+          },
+          {
+            "number": 4,
+            "answer": "VASE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Glazed porcelain vessel displaying cut kelp fronds"
+          },
+          {
+            "number": 5,
+            "answer": "LIGHT",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Warm golden beam sweeping out from our cut-glass cupola"
+          },
+          {
+            "number": 6,
+            "answer": "OBEY",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Follow maritime rules and every quiet-study sign"
+          },
+          {
+            "number": 7,
+            "answer": "GEL",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Smooth pen ink—or come together cleanly as a team"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "BAGEL", "row": 0, "col": 2, "length": 5, "clue": "Chewy ring-shaped breakfast roll topped with sesame" },
-          { "number": 2, "answer": "ASHY", "row": 0, "col": 3, "length": 4, "clue": "Pale smoky grey, like a cooled hearth ember" },
-          { "number": 3, "answer": "NET", "row": 0, "col": 4, "length": 3, "clue": "Woven harbor trawl—or take-home pay after deductions" },
-          { "number": 4, "answer": "VIBE", "row": 1, "col": 1, "length": 4, "clue": "Unmistakable mood felt the instant you enter a room" },
-          { "number": 5, "answer": "LOG", "row": 2, "col": 0, "length": 3, "clue": "Captain's nightly journal—or a timber floating ashore" }
+          {
+            "number": 1,
+            "answer": "BAGEL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Chewy ring-shaped breakfast roll topped with sesame"
+          },
+          {
+            "number": 2,
+            "answer": "ASHY",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Pale smoky grey, like a cooled hearth ember"
+          },
+          {
+            "number": 3,
+            "answer": "NET",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Woven harbor trawl—or take-home pay after deductions"
+          },
+          {
+            "number": 4,
+            "answer": "VIBE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Unmistakable mood felt the instant you enter a room"
+          },
+          {
+            "number": 5,
+            "answer": "LOG",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Captain's nightly journal—or a timber floating ashore"
+          }
         ]
       }
     }
@@ -141,14 +351,32 @@
         }
       ],
       "items": [
-        { "id": "sextant", "name": "Brass Sextant" },
-        { "id": "key", "name": "Bronze Key" },
-        { "id": "quill", "name": "Gull Quill" }
+        {
+          "id": "sextant",
+          "name": "Brass Sextant"
+        },
+        {
+          "id": "key",
+          "name": "Bronze Key"
+        },
+        {
+          "id": "quill",
+          "name": "Gull Quill"
+        }
       ],
       "locations": [
-        { "id": "vault", "name": "Coral Vault" },
-        { "id": "gallery", "name": "Shell Gallery" },
-        { "id": "pier", "name": "Submerged Pier" }
+        {
+          "id": "vault",
+          "name": "Coral Vault"
+        },
+        {
+          "id": "gallery",
+          "name": "Shell Gallery"
+        },
+        {
+          "id": "pier",
+          "name": "Submerged Pier"
+        }
       ],
       "clues": [
         {
@@ -170,9 +398,18 @@
         "item": "sextant",
         "location": "vault",
         "assignments": {
-          "cora": { "item": "quill", "location": "pier" },
-          "finn": { "item": "sextant", "location": "vault" },
-          "petra": { "item": "key", "location": "gallery" }
+          "cora": {
+            "item": "quill",
+            "location": "pier"
+          },
+          "finn": {
+            "item": "sextant",
+            "location": "vault"
+          },
+          "petra": {
+            "item": "key",
+            "location": "gallery"
+          }
         }
       },
       "revealNote": "Polished red-handed! Finn hid the sextant in the vault to buff a tiny scratch.",
@@ -180,8 +417,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 6, 6],
-        "atomicSubclauseDropCounts": [2, 2, 2, 3, 2, 3]
+        "minimalClueDropCounts": [
+          4,
+          6,
+          6
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ]
       }
     },
     {
@@ -219,14 +467,32 @@
         }
       ],
       "items": [
-        { "id": "hourglass", "name": "Sand Hourglass" },
-        { "id": "bell", "name": "Ship Bell" },
-        { "id": "ledger", "name": "Tide Ledger" }
+        {
+          "id": "hourglass",
+          "name": "Sand Hourglass"
+        },
+        {
+          "id": "bell",
+          "name": "Ship Bell"
+        },
+        {
+          "id": "ledger",
+          "name": "Tide Ledger"
+        }
       ],
       "locations": [
-        { "id": "dome", "name": "Prism Dome" },
-        { "id": "bindery", "name": "Oak Bindery" },
-        { "id": "deck", "name": "Lantern Deck" }
+        {
+          "id": "dome",
+          "name": "Prism Dome"
+        },
+        {
+          "id": "bindery",
+          "name": "Oak Bindery"
+        },
+        {
+          "id": "deck",
+          "name": "Lantern Deck"
+        }
       ],
       "clues": [
         {
@@ -248,9 +514,18 @@
         "item": "hourglass",
         "location": "dome",
         "assignments": {
-          "nora": { "item": "ledger", "location": "deck" },
-          "edwin": { "item": "bell", "location": "bindery" },
-          "bram": { "item": "hourglass", "location": "dome" }
+          "nora": {
+            "item": "ledger",
+            "location": "deck"
+          },
+          "edwin": {
+            "item": "bell",
+            "location": "bindery"
+          },
+          "bram": {
+            "item": "hourglass",
+            "location": "dome"
+          }
         }
       },
       "revealNote": "Caught buying extra tea time! Bram jammed the glass to extend his quiet break.",
@@ -258,8 +533,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 8, 2],
-        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+        "minimalClueDropCounts": [
+          4,
+          8,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -304,16 +588,40 @@
         }
       ],
       "items": [
-        { "id": "compass", "name": "Pocket Compass" },
-        { "id": "lamp", "name": "Oil Lamp" },
-        { "id": "loupe", "name": "Brass Loupe" },
-        { "id": "journal", "name": "Sea Journal" }
+        {
+          "id": "compass",
+          "name": "Pocket Compass"
+        },
+        {
+          "id": "lamp",
+          "name": "Oil Lamp"
+        },
+        {
+          "id": "loupe",
+          "name": "Brass Loupe"
+        },
+        {
+          "id": "journal",
+          "name": "Sea Journal"
+        }
       ],
       "locations": [
-        { "id": "study", "name": "Nautilus Study" },
-        { "id": "turret", "name": "Fresnel Turret" },
-        { "id": "alcove", "name": "Kelp Alcove" },
-        { "id": "cellar", "name": "Map Cellar" }
+        {
+          "id": "study",
+          "name": "Nautilus Study"
+        },
+        {
+          "id": "turret",
+          "name": "Fresnel Turret"
+        },
+        {
+          "id": "alcove",
+          "name": "Kelp Alcove"
+        },
+        {
+          "id": "cellar",
+          "name": "Map Cellar"
+        }
       ],
       "clues": [
         {
@@ -343,10 +651,22 @@
         "item": "journal",
         "location": "study",
         "assignments": {
-          "beatrix": { "item": "loupe", "location": "cellar" },
-          "owen": { "item": "compass", "location": "turret" },
-          "sylvia": { "item": "journal", "location": "study" },
-          "victor": { "item": "lamp", "location": "alcove" }
+          "beatrix": {
+            "item": "loupe",
+            "location": "cellar"
+          },
+          "owen": {
+            "item": "compass",
+            "location": "turret"
+          },
+          "sylvia": {
+            "item": "journal",
+            "location": "study"
+          },
+          "victor": {
+            "item": "lamp",
+            "location": "alcove"
+          }
         }
       },
       "revealNote": "Caught in turquoise paint! Sylvia slipped in an April-Fools mermaid for Beatrix.",
@@ -354,8 +674,22 @@
         "solutionCount": 1,
         "stateSpace": 576,
         "redundantClues": 0,
-        "minimalClueDropCounts": [7, 8, 16, 3, 2],
-        "atomicSubclauseDropCounts": [7, 6, 2, 14, 2, 3, 2]
+        "minimalClueDropCounts": [
+          7,
+          8,
+          16,
+          3,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          7,
+          6,
+          2,
+          14,
+          2,
+          3,
+          2
+        ]
       }
     }
   ],
@@ -365,16 +699,28 @@
       "type": "connections",
       "shortTitle": "Galley Brew Sort",
       "title": "Lighthouse Galley Sort",
-      "subtitle": "Sort tropical fruit, coffee classics, mythic legends, and four seaside shell compounds.",
+      "subtitle": "Separate sixteen words into four sharp sets without taking the bait.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Galley board stays sealed—recheck that seaside decoy and try again!",
       "shuffledTiles": [
-        "SEA", "MANGO", "LATTE", "KRAKEN",
-        "SPHINX", "CLAM", "MOCHA", "GUAVA",
-        "PAPAYA", "EGG", "ESPRESSO", "CYCLOPS",
-        "GRIFFIN", "NUT", "PINEAPPLE", "MACCHIATO"
+        "SEA",
+        "MANGO",
+        "LATTE",
+        "KRAKEN",
+        "SPHINX",
+        "CLAM",
+        "MOCHA",
+        "GUAVA",
+        "PAPAYA",
+        "EGG",
+        "ESPRESSO",
+        "CYCLOPS",
+        "GRIFFIN",
+        "NUT",
+        "PINEAPPLE",
+        "MACCHIATO"
       ],
       "categories": [
         {
@@ -382,7 +728,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Tropical Fruits",
-          "words": ["GUAVA", "MANGO", "PAPAYA", "PINEAPPLE"],
+          "words": [
+            "GUAVA",
+            "MANGO",
+            "PAPAYA",
+            "PINEAPPLE"
+          ],
           "celebrationLine": "Sunny cargo sorted! Four bright island fruits boxed clean."
         },
         {
@@ -390,7 +741,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Coffee Shop Drinks",
-          "words": ["ESPRESSO", "LATTE", "MACCHIATO", "MOCHA"],
+          "words": [
+            "ESPRESSO",
+            "LATTE",
+            "MACCHIATO",
+            "MOCHA"
+          ],
           "celebrationLine": "Galley kettle steaming! Four café classics brewed spotless."
         },
         {
@@ -398,7 +754,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Legendary Monsters of Myth",
-          "words": ["CYCLOPS", "GRIFFIN", "KRAKEN", "SPHINX"],
+          "words": [
+            "CYCLOPS",
+            "GRIFFIN",
+            "KRAKEN",
+            "SPHINX"
+          ],
           "celebrationLine": "Bestiary closed! Four timeless mythic titans logged safely."
         },
         {
@@ -406,7 +767,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ SHELL",
-          "words": ["CLAM", "EGG", "NUT", "SEA"],
+          "words": [
+            "CLAM",
+            "EGG",
+            "NUT",
+            "SEA"
+          ],
           "celebrationLine": "Cracked clean! CLAMSHELL, EGGSHELL, NUTSHELL, and SEASHELL."
         }
       ],
@@ -420,16 +786,28 @@
       "type": "connections",
       "shortTitle": "Abyssal Bindery",
       "title": "Abyssal Bindery Sort",
-      "subtitle": "Unscramble winter sports, camera anatomy, pantry nuts, and four bookish compounds.",
+      "subtitle": "Spot four hidden connections across sixteen slyly overlapping tiles.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Bindery rack stays shut—watch that optical decoy and try again!",
       "shuffledTiles": [
-        "CHECK", "LUGE", "LENS", "ALMOND",
-        "PECAN", "COMIC", "SHUTTER", "CURLING",
-        "SKELETON", "NOTE", "APERTURE", "WALNUT",
-        "CASHEW", "POCKET", "BIATHLON", "FLASH"
+        "CHECK",
+        "LUGE",
+        "LENS",
+        "ALMOND",
+        "PECAN",
+        "COMIC",
+        "SHUTTER",
+        "CURLING",
+        "SKELETON",
+        "NOTE",
+        "APERTURE",
+        "WALNUT",
+        "CASHEW",
+        "POCKET",
+        "BIATHLON",
+        "FLASH"
       ],
       "categories": [
         {
@@ -437,7 +815,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Winter Olympic Sports",
-          "words": ["BIATHLON", "CURLING", "LUGE", "SKELETON"],
+          "words": [
+            "BIATHLON",
+            "CURLING",
+            "LUGE",
+            "SKELETON"
+          ],
           "celebrationLine": "Gold medal form! Four chilly alpine events lined up crisp."
         },
         {
@@ -445,7 +828,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Parts of a Camera",
-          "words": ["APERTURE", "FLASH", "LENS", "SHUTTER"],
+          "words": [
+            "APERTURE",
+            "FLASH",
+            "LENS",
+            "SHUTTER"
+          ],
           "celebrationLine": "Picture perfect! Four darkroom-ready camera parts focused."
         },
         {
@@ -453,7 +841,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Types of Nuts",
-          "words": ["ALMOND", "CASHEW", "PECAN", "WALNUT"],
+          "words": [
+            "ALMOND",
+            "CASHEW",
+            "PECAN",
+            "WALNUT"
+          ],
           "celebrationLine": "Brass bowl filled! Four classic crunchy snack staples sorted."
         },
         {
@@ -461,7 +854,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ BOOK",
-          "words": ["CHECK", "COMIC", "NOTE", "POCKET"],
+          "words": [
+            "CHECK",
+            "COMIC",
+            "NOTE",
+            "POCKET"
+          ],
           "celebrationLine": "Bound in brass! CHECKBOOK, COMIC BOOK, NOTEBOOK, and POCKETBOOK."
         }
       ],
@@ -475,16 +873,28 @@
       "type": "connections",
       "shortTitle": "Fresnel Salon",
       "title": "Fresnel Cupola Salon Sort",
-      "subtitle": "Four sharp adult sets—flightless birds, pure metals, grand architecture, and ringing bells.",
+      "subtitle": "Find four linked quartets before sneaky overlaps lead you astray.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Cupola doors stay latched—rethink that ringing decoy and deal again!",
       "shuffledTiles": [
-        "DOOR", "KIWI", "COPPER", "GOTHIC",
-        "TUDOR", "DUMB", "SILVER", "OSTRICH",
-        "PENGUIN", "LIBERTY", "IRON", "BAROQUE",
-        "VICTORIAN", "SLEIGH", "EMU", "GOLD"
+        "DOOR",
+        "KIWI",
+        "COPPER",
+        "GOTHIC",
+        "TUDOR",
+        "DUMB",
+        "SILVER",
+        "OSTRICH",
+        "PENGUIN",
+        "LIBERTY",
+        "IRON",
+        "BAROQUE",
+        "VICTORIAN",
+        "SLEIGH",
+        "EMU",
+        "GOLD"
       ],
       "categories": [
         {
@@ -492,7 +902,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Large Flightless Birds",
-          "words": ["EMU", "KIWI", "OSTRICH", "PENGUIN"],
+          "words": [
+            "EMU",
+            "KIWI",
+            "OSTRICH",
+            "PENGUIN"
+          ],
           "celebrationLine": "Grounded legends! Four famous non-flying birds corralled neat."
         },
         {
@@ -500,7 +915,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Pure Metallic Elements",
-          "words": ["COPPER", "GOLD", "IRON", "SILVER"],
+          "words": [
+            "COPPER",
+            "GOLD",
+            "IRON",
+            "SILVER"
+          ],
           "celebrationLine": "Assayed spotless! Four classic periodic-table metals gleaming."
         },
         {
@@ -508,7 +928,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Classic Architectural Styles",
-          "words": ["BAROQUE", "GOTHIC", "TUDOR", "VICTORIAN"],
+          "words": [
+            "BAROQUE",
+            "GOTHIC",
+            "TUDOR",
+            "VICTORIAN"
+          ],
           "celebrationLine": "Blueprints stamped! Four unmistakable building eras framed."
         },
         {
@@ -516,7 +941,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ BELL",
-          "words": ["DOOR", "DUMB", "LIBERTY", "SLEIGH"],
+          "words": [
+            "DOOR",
+            "DUMB",
+            "LIBERTY",
+            "SLEIGH"
+          ],
           "celebrationLine": "Ringing proud! DOORBELL, DUMBBELL, LIBERTY BELL, and SLEIGH BELL."
         }
       ],
@@ -541,7 +971,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#1B6B6E"
       },
-      "acceptedAnswers": ["MAN OVERBOARD"],
+      "acceptedAnswers": [
+        "MAN OVERBOARD"
+      ],
       "hint": "Urgent nautical cry whenever a sailor slips past the ship railing.",
       "lateralNudge": "Read the top word first, then name where it rests relative to the bottom word!",
       "revealNote": "MAN perched directly OVER BOARD—toss the brass life ring!"
@@ -558,7 +990,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#8F5E1E"
       },
-      "acceptedAnswers": ["SANDBOX", "SAND BOX"],
+      "acceptedAnswers": [
+        "SANDBOX",
+        "SAND BOX"
+      ],
       "hint": "Backyard wooden play frame—or a safe testing arena for new ideas.",
       "lateralNudge": "Read the word inside, then name the exact four-sided frame holding it!",
       "revealNote": "Literally SAND tucked inside a crisp BOX!"
@@ -576,7 +1011,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#266541"
       },
-      "acceptedAnswers": ["GROWING ECONOMY", "A GROWING ECONOMY"],
+      "acceptedAnswers": [
+        "GROWING ECONOMY",
+        "A GROWING ECONOMY"
+      ],
       "hint": "Upbeat financial headline when markets expand quarter after quarter.",
       "lateralNudge": "Watch how the letters change size from left to right as you read the word!",
       "revealNote": "An ECONOMY visibly GROWING letter by letter—bullish typography!"
@@ -595,7 +1033,10 @@
         "outerHex": "#1C1B19",
         "innerHex": "#1D4E89"
       },
-      "acceptedAnswers": ["SAFETY IN NUMBERS", "THERE IS SAFETY IN NUMBERS"],
+      "acceptedAnswers": [
+        "SAFETY IN NUMBERS",
+        "THERE IS SAFETY IN NUMBERS"
+      ],
       "hint": "Reassuring proverb for traveling together in a sturdy convoy.",
       "lateralNudge": "Read the centered word first, then name what surrounds it on both sides!",
       "revealNote": "SAFETY tucked snugly IN NUMBERS—classic maritime convoy wisdom!"
@@ -613,7 +1054,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["OUT OF ORDER"],
+      "acceptedAnswers": [
+        "OUT OF ORDER"
+      ],
       "hint": "Sign taped onto a jammed elevator or temperamental brass press.",
       "lateralNudge": "Unscramble those five letters—then notice what state the word itself is in!",
       "revealNote": "The letters of ORDER literally scrambled OUT OF ORDER!"
@@ -625,7 +1068,10 @@
       "order": 1,
       "category": "Shared Fate",
       "phrase": "IN THE SAME BOAT",
-      "mobileWrapLines": ["IN THE", "SAME BOAT"],
+      "mobileWrapLines": [
+        "IN THE",
+        "SAME BOAT"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Facing the exact same twist or challenge side by side.",
@@ -636,7 +1082,10 @@
       "order": 2,
       "category": "Steady Hull",
       "phrase": "ROCK THE BOAT",
-      "mobileWrapLines": ["ROCK", "THE BOAT"],
+      "mobileWrapLines": [
+        "ROCK",
+        "THE BOAT"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Upset a calm, well-balanced arrangement just to stir drama.",
@@ -647,7 +1096,10 @@
       "order": 3,
       "category": "First Watch",
       "phrase": "LEARN THE ROPES",
-      "mobileWrapLines": ["LEARN", "THE ROPES"],
+      "mobileWrapLines": [
+        "LEARN",
+        "THE ROPES"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Master the essential knacks of a fresh craft or new desk.",
@@ -658,7 +1110,10 @@
       "order": 4,
       "category": "Wild Card",
       "phrase": "LOOSE CANNON",
-      "mobileWrapLines": ["LOOSE", "CANNON"],
+      "mobileWrapLines": [
+        "LOOSE",
+        "CANNON"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Unpredictable rogue rolling wildly off script on deck.",
@@ -669,7 +1124,10 @@
       "order": 5,
       "category": "Sudden Plunge",
       "phrase": "OFF THE DEEP END",
-      "mobileWrapLines": ["OFF THE", "DEEP END"],
+      "mobileWrapLines": [
+        "OFF THE",
+        "DEEP END"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Dive headfirst into impulsive excitement without testing water.",
@@ -680,7 +1138,10 @@
       "order": 6,
       "category": "Odd Setting",
       "phrase": "FISH OUT OF WATER",
-      "mobileWrapLines": ["FISH OUT", "OF WATER"],
+      "mobileWrapLines": [
+        "FISH OUT",
+        "OF WATER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Comically out of place—like a snorkeled angelfish in our study.",
@@ -691,7 +1152,10 @@
       "order": 7,
       "category": "Calm Balance",
       "phrase": "ON AN EVEN KEEL",
-      "mobileWrapLines": ["ON AN", "EVEN KEEL"],
+      "mobileWrapLines": [
+        "ON AN",
+        "EVEN KEEL"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Steady, level-headed, and sailing smooth with zero list.",
@@ -702,7 +1166,10 @@
       "order": 8,
       "category": "Clear Honesty",
       "phrase": "AN OPEN BOOK",
-      "mobileWrapLines": ["AN OPEN", "BOOK"],
+      "mobileWrapLines": [
+        "AN OPEN",
+        "BOOK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Candid and easy to read—never hiding sneaky Murdle secrets.",
@@ -713,7 +1180,10 @@
       "order": 9,
       "category": "Strict Craft",
       "phrase": "BY THE BOOK",
-      "mobileWrapLines": ["BY THE", "BOOK"],
+      "mobileWrapLines": [
+        "BY THE",
+        "BOOK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Follow every rule and measure strictly down to the letter.",
@@ -724,7 +1194,10 @@
       "order": 10,
       "category": "Safe Shore",
       "phrase": "HIGH AND DRY",
-      "mobileWrapLines": ["HIGH", "AND DRY"],
+      "mobileWrapLines": [
+        "HIGH",
+        "AND DRY"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
       "hint": "Stranded clear above the waterline—or safely out of damp reach.",

@@ -2,7 +2,7 @@
   "id": "v6-p05-wordle",
   "kind": "wordle",
   "title": "Lighthouse Five-Letter Press",
-  "subtitle": "Five fresh sea-and-study targets\u2014zero overlap with Issues 1 through 5.",
+  "subtitle": "Six tries to stamp five sea-and-study words on salt-weathered letterpress tiles.",
   "wordLength": 5,
   "maxGuesses": 6,
   "entries": [

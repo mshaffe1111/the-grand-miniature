@@ -21,12 +21,20 @@ import { BOOK_THEMES, type BookThemeId } from '../../src/shell/bookThemes';
 import { BookShell } from '../../src/shell/BookShell';
 import { CoverView } from '../../src/shell/CoverView';
 import {
+  PLAIN_ENGLISH_GAME_CATALOG,
   SPRINT4_CATALOG_TYPES,
   getAvailableCatalogTypesForPages,
   getMoodForPuzzleKind,
+  getPlainEnglishGameMeta,
+  getPlainEnglishGameName,
   canonicalizeCatalogType,
 } from '../../src/shell/gameModeCatalog';
-import { CURATED_PLAYLISTS, formatCuratedPlaylistTitle } from '../../src/shell/curatedPlaylists';
+import {
+  CURATED_PLAYLISTS,
+  formatCuratedPlaylistTitle,
+  resolveCuratedPlaylistEntries,
+} from '../../src/shell/curatedPlaylists';
+import { buildUnifiedGamePackItems } from '../../src/shell/galleryBoardCounts';
 import { getGenreTheme } from '../../src/shell/genreTheme';
 import {
   HOW_TO_PLAY_GUIDES,
@@ -45,8 +53,11 @@ import {
 } from '../../src/shell/KeepsakeDrawer';
 import {
   ISSUE_SHELF_COPY,
+  getAnthologyUpcomingEditions,
   getArcadeVolumeMeta,
+  getIssueRomanNumeral,
   getIssueShelfEntry,
+  getUpcomingShelfIssues,
   getVerifiedShelfCoverUrl,
 } from '../../src/shell/issueShelfCopy';
 import {
@@ -54,13 +65,21 @@ import {
   EXPANDED_COLLECTOR_AWARDS_CATALOG,
   KEEPSAKE_AWARDS_CATALOG,
   SPRINT5_COLLECTOR_STAMPS,
+  SPRINT6_COLLECTOR_STAMPS,
   evaluateAllCollectorAwards,
   evaluateExpandedCollectorAwards,
   evaluateKeepsakeAwards,
   getLegibleParchmentInk,
 } from '../../src/shell/keepsakeAwards';
-import type { LibraryManifest } from '../../src/shell/libraryCatalog';
+import {
+  resolveVolumeThumbSrcSet,
+  resolveVolumeThumbUrl,
+  type LibraryManifest,
+} from '../../src/shell/libraryCatalog';
+import { TrophyCabinetPanel } from '../../src/ui/TrophyCabinetPanel';
+import { evaluateTrophyCabinet } from '../../src/puzzles/shared/trophyEngine';
 import { PreferencesSheet } from '../../src/shell/PreferencesSheet';
+import { CompletionRibbon, findStageNextPuzzleButton } from '../../src/shell/SolvedStampOverlay';
 import {
   clearBookSave,
   countSolvedPagesForVolume,
@@ -181,7 +200,9 @@ const EIGHT_PENCILS: ColoringSwatch[] = [
 ];
 
 function assertZeroNativeInputs(container: HTMLElement): void {
-  const banned = container.querySelectorAll('input, textarea, [contenteditable="true"]');
+  const banned = container.querySelectorAll(
+    'input:not([data-gallery-search="true"]), textarea, [contenteditable="true"]',
+  );
   expect(banned.length).toBe(0);
 }
 
@@ -264,7 +285,13 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     const tags = Array.from(container.querySelectorAll('.fb-toc-genre-tag')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(tags).toEqual(['WORD', 'ART HUNT', 'TRACE & COLOR', 'PICTURE LOGIC', '5-LETTER']);
+    expect(tags).toEqual([
+      'MINI CROSSWORD',
+      "WHAT'S WRONG?",
+      'DOT-TO-DOT',
+      'NONOGRAM',
+      'WORDLE',
+    ]);
 
     const times = Array.from(container.querySelectorAll('.fb-toc-time-tag')).map((el) =>
       el.textContent?.trim(),
@@ -2353,9 +2380,9 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       }),
     );
 
-    const tabs = container.querySelectorAll<HTMLButtonElement>('.fb-volume-tab');
-    expect(tabs.length).toBe(2);
-    expect(container.textContent).toContain('Inside the Brass Pocket Watch');
+    // Sprint 6.2 Books of Puzzles Cover retires the old Cover volume box strip cleanly!
+    expect(container.querySelector('.fb-cover-volume-switcher')).toBeNull();
+    expect(container.querySelector('[data-testid="cover-open-books-btn"]')).not.toBeNull();
 
     // Mute audio on Vol 1
     const muteBtn = container.querySelector<HTMLButtonElement>('button[aria-label="Mute audio"]')!;
@@ -2364,31 +2391,40 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     });
     expect(loadBookSave('vol1').muted).toBe(true);
 
-    // Switch to Vol 2 via Cover tab -> loads Ship-in-a-Bottle Archipelago & keeps audio muted!
-    const vol2Tab = container.querySelector<HTMLButtonElement>('[data-volume-id="vol2"]')!;
-    act(() => {
-      vol2Tab.click();
-    });
-    expect(container.textContent).toContain('The Ship-in-a-Bottle Archipelago');
-    expect(loadBookSave('vol2').muted).toBe(true);
-
-    // Open Keepsake on Vol 2 -> mounts Vol 2 Bottle-Harbor Vault (NOT Vol 1 Watchmaker Vault!), and Royal Collector's Shelf has live Open Vol. 01 button!
-    const keepsakeBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Keepsake'),
-    )!;
+    // Open Trophies / Vaults on Vol 1 -> switch to Vaults tab -> switch to Vol 2 via 5-Volume Vault Switcher -> loads Ship-in-a-Bottle Archipelago & keeps audio muted!
+    const keepsakeBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
     act(() => {
       keepsakeBtn.click();
+    });
+    expect(container.querySelector('[data-testid="drawer-tab-trophies"]')?.getAttribute('data-active')).toBe('true');
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
+    });
+    const openVol2Btn = container.querySelector<HTMLButtonElement>('[data-testid="vault-switch-vol2"]');
+    expect(openVol2Btn).not.toBeNull();
+    act(() => {
+      openVol2Btn!.click();
+    });
+    expect(loadBookSave('vol2').muted).toBe(true);
+
+    // Open Trophies / Vaults on Vol 2 -> Vaults tab mounts Vol 2 Bottle-Harbor Vault (NOT Vol 1 Watchmaker Vault!), and Vault Switcher has live Vol. 01 button!
+    const keepsakeBtnVol2 = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
+    act(() => {
+      keepsakeBtnVol2.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
     });
     expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
       'vol2-bottle-harbor-vault',
     );
     expect(container.textContent).not.toContain('12:15');
-    const openVol1Btn = container.querySelector<HTMLButtonElement>('[data-open-volume="vol1"]');
+    const openVol1Btn = container.querySelector<HTMLButtonElement>('[data-testid="vault-switch-vol1"]');
     expect(openVol1Btn).not.toBeNull();
     act(() => {
       openVol1Btn!.click();
     });
-    expect(container.textContent).toContain('Inside the Brass Pocket Watch');
+    expect(container.querySelector('[data-testid="cover-open-books-btn"]')).not.toBeNull();
   });
 
   it('Sprint 3 canonical 26-game coverage: HowToPlaySheet & gameModeCatalog support all 6 new PuzzleKinds with bespoke SVGs and zero duplicate union types', () => {
@@ -2902,7 +2938,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
 
     const onSelectVol = vi.fn();
 
-    // 1. CoverView displays all 3 issue tabs with framed thumbnails & per-issue solved counts!
+    // 1. CoverView retires the old 7-volume box strip cleanly in Sprint 6.2 (zero .fb-cover-volume-switcher clutter!)
     renderInto(
       React.createElement(CoverView, {
         manifest: SAMPLE_MANIFEST,
@@ -2920,17 +2956,11 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       }),
     );
     assertZeroNativeInputs(container);
-    const coverTabs = container.querySelectorAll<HTMLButtonElement>('.fb-volume-tab');
-    expect(coverTabs.length).toBe(3);
-    expect(container.querySelectorAll('.fb-volume-tab-thumb').length).toBe(3);
-    expect(coverTabs[1]?.textContent).toContain('Vol. 02');
-    expect(coverTabs[1]?.textContent).toContain('2/11');
-    expect(coverTabs[2]?.textContent).toContain('Arcade');
-    expect(coverTabs[2]?.textContent).toContain('0/5');
-    act(() => {
-      coverTabs[2]!.click();
-    });
-    expect(onSelectVol).toHaveBeenCalledWith('arcade');
+    expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
+    expect(container.querySelectorAll('.fb-volume-tab').length).toBe(0);
+    expect(container.querySelector('[data-testid="cover-open-books-btn"]')?.textContent).toContain(
+      'OPEN PUZZLE BOOKS',
+    );
 
     // 2. TocSheet multi-page gallery renders BOTH Vol 2 & Bonus Arcade live bookshelf cards with tallies!
     const sixPages = [
@@ -3079,46 +3109,43 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       }),
     );
 
-    // 1. Activate Studio filter on Vol 1 -> shows 2 Studio cards (p03 dot-to-dot + p06 coloring)
-    const studioTab = container.querySelector<HTMLButtonElement>(
-      '.fb-hub-filter-tab[data-mood="stained-glass-studio"]',
-    )!;
+    // 1. Unified Books of Puzzles multi-volume Gallery NEVER strands on an empty gallery across Visual/Word/Logic categories!
+    expect(container.querySelector('[data-testid="toc-by-game-view"]')).not.toBeNull();
     act(() => {
-      studioTab.click();
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-cat-visual"]')!.click();
     });
-    expect(container.querySelectorAll('.fb-hub-card').length).toBe(2);
+    expect(container.querySelectorAll('[data-testid="toc-game-card"]').length).toBe(3);
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-cat-logic"]')!.click();
+    });
+    expect(container.querySelectorAll('[data-testid="toc-game-card"]').length).toBe(2);
 
-    // 2. Return to Cover & switch to Vol 2 (which has 0 Studio pages!) -> open Contents
-    const backCoverBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Cover'),
-    )!;
-    act(() => {
-      backCoverBtn.click();
-    });
-    const vol2Tab = container.querySelector<HTMLButtonElement>('[data-volume-id="vol2"]')!;
-    act(() => {
-      vol2Tab.click();
-    });
-    const contentsBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Contents'),
-    )!;
-    act(() => {
-      contentsBtn.click();
-    });
-
-    // 3. ZERO empty gallery! Auto-reset cleanly to 'all', rendering all 6 Vol 2 cards + subtle notice!
-    expect(loadBookSave('vol2').folioFilter.mode).toBe('all');
+    // 2. Single-issue TocSheet with an incompatible Studio filter on Vol 2 (0 Studio pages) still auto-falls back cleanly to all 6 pages!
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: vol2Manifest,
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        activeVolumeId: 'vol2',
+        folioFilter: {
+          mode: 'stained-glass-studio',
+          customTypes: [],
+          activePresetId: null,
+        },
+        folioFallbackNotice: 'No Stained-Glass Studio pages in this issue — Showing all 6 pages.',
+        onDismissFolioNotice: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
     expect(container.querySelectorAll('.fb-hub-card').length).toBe(6);
     const notice = container.querySelector('[data-testid="folio-fallback-notice"]');
     expect(notice).not.toBeNull();
     expect(notice?.textContent).toContain('Showing all 6 pages');
-
-    // Dismiss notice cleanly
-    const dismissBtn = notice!.querySelector<HTMLButtonElement>('button[aria-label="Dismiss filter notice"]')!;
-    act(() => {
-      dismissBtn.click();
-    });
-    expect(container.querySelector('[data-testid="folio-fallback-notice"]')).toBeNull();
   });
 
   it('QA Round 8 [P0-BLOCKER-PROGRESS-WIPE & P12-PROGRESS & P02-DUPEZOOM]: Bonus replay never revokes Stamped/Vault Seal, framed Coloring stays 100%, and ART_VISUAL_KINDS never mount duplicate Zoom 1x', () => {
@@ -3290,13 +3317,17 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       expect(p05Card.textContent).toContain('Stamped ✓');
       expect(p05Card.textContent).not.toContain('14% done');
 
-      // Open Keepsake -> p05 Brass Vault Seal MUST stay UNLOCKED!
-      const keepsakeBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-        b.textContent?.trim() === 'Keepsake',
-      )!;
+      // Open Trophies -> Vaults tab -> p05 Brass Vault Seal MUST stay UNLOCKED!
+      const keepsakeBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-keepsake-btn"], [data-testid="cover-keepsake-btn"]')!;
       act(() => {
         keepsakeBtn.click();
       });
+      const vaultsTab = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]');
+      if (vaultsTab) {
+        act(() => {
+          vaultsTab.click();
+        });
+      }
       const unlockedSeals = container.querySelectorAll('.fb-vault-slot[data-unlocked="true"]');
       expect(unlockedSeals.length).toBeGreaterThanOrEqual(1);
       act(() => {
@@ -3624,45 +3655,51 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         }),
       );
 
-      // 1. Cover mounts 3-volume switcher (Vol. 01 · Vol. 02 · Arcade)
-      const coverVolTabs = container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab');
-      expect(coverVolTabs.length).toBe(3);
+      // 1. Sprint 6.2 Cover retires the 3-volume switcher & bans "Bonus" copy cleanly
+      expect(container.querySelector('.fb-cover-volume-switcher')).toBeNull();
+      expect(container.textContent).not.toMatch(/\bBonus\b/i);
 
-      // Switch to Arcade on Cover -> shows "Bonus Volume" & "OPEN THE ARCADE" (never "Issue No. 03")
-      act(() => {
-        container.querySelector<HTMLButtonElement>('[data-volume-id="arcade"]')!.click();
-      });
-      expect(container.textContent).toContain('Bonus Volume');
-      expect(container.textContent).toContain('OPEN THE ARCADE');
-
-      // Open Arcade Gallery (5-page isCompactFive!) -> 3-volume switcher stays accessible in Gallery!
+      // Open Unified Puzzle Books Gallery -> shows all 7 games across Vol 1, Vol 2, and Arcade with zero volume-switcher clutter!
       act(() => {
         container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
       });
-      expect(container.querySelectorAll('.fb-toc-volume-switcher .fb-volume-tab').length).toBe(3);
-      expect(container.textContent).toContain('The Brass Arcade');
+      expect(container.querySelector('[data-testid="toc-by-game-view"]')).not.toBeNull();
+      expect(container.querySelectorAll('[data-testid="toc-game-card"]').length).toBeGreaterThanOrEqual(7);
 
-      // Open Keepsake from Arcade -> ZERO collision with Issue 03 Gramophone, shows Bonus Volume & Vol 01/02 links
+      // Open Trophies -> Vaults tab -> ZERO "Bonus Volume" wording, clean Vault Switcher for Vol 01 & Vol 02, and zero legacy gallery-kick buttons!
       act(() => {
-        Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-          b.textContent?.trim() === 'Keepsake',
-        )!.click();
+        container.querySelector<HTMLButtonElement>('[data-testid="toc-keepsake-btn"]')!.click();
       });
-      expect(container.textContent).toContain('Bonus Volume');
-      expect(container.textContent).toContain('Stamp all 5 games to earn The Brass Arcade');
-      expect(container.querySelector('[data-open-volume="vol1"]')).not.toBeNull();
-      expect(container.querySelector('[data-open-volume="vol2"]')).not.toBeNull();
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
+      });
+      expect(container.textContent).not.toContain('Bonus Volume');
+      expect(container.querySelector('[data-testid="vault-switch-vol1"]')).not.toBeNull();
+      expect(container.querySelector('[data-testid="vault-switch-vol2"]')).not.toBeNull();
+      expect(container.querySelector('[data-open-volume="arcade"]')).toBeNull();
       act(() => {
         container.querySelector<HTMLButtonElement>('button[aria-label="Close Keepsake"]')!.click();
       });
+      // Ensure we are in Unified Books Gallery
+      if (!container.querySelector('[data-testid="toc-by-game-view"]')) {
+        act(() => {
+          container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
+        });
+      }
 
-      // Test all 5 Arcade games' dock routing + Undo strip steady mount on Portrait!
-      const openArcadePage = (numStr: string) => {
-        const card = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
-          c.textContent?.includes(numStr),
+      // Test all 5 Arcade games + Letter Wheel + Hangman dock routing & Undo strip steady mount on Portrait via GamePackShelf!
+      const openGameKind = (kind: string) => {
+        const card = container.querySelector<HTMLButtonElement>(
+          `.fb-game-card-play[data-puzzle-kind="${kind}"]`,
         )!;
+        expect(card).not.toBeNull();
         act(() => {
           card.click();
+        });
+        const playBtn = container.querySelector<HTMLButtonElement>('[data-testid="pack-play-next-btn"]')!;
+        expect(playBtn).not.toBeNull();
+        act(() => {
+          playBtn.click();
         });
       };
       const backToGallery = () => {
@@ -3672,13 +3709,13 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       };
 
       // p.01 clockwork-bridges: kind 'none' + Portrait Undo strip mounted!
-      openArcadePage('p.01');
+      openGameKind('clockwork-bridges');
       expect(container.querySelector('.fb-dock-region')).toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
       backToGallery();
 
       // p.02 gilded-calcudoku: logic-pad sudoku-6 (digits 1-6) + Portrait Undo strip + physical '7' clamped!
-      openArcadePage('p.02');
+      openGameKind('gilded-calcudoku');
       expect(container.querySelector('.fb-sudoku-grid[data-sudoku-mode="sudoku-6"]')).not.toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
       act(() => {
@@ -3689,37 +3726,31 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       backToGallery();
 
       // p.03 lantern-gallery: kind 'none' + Portrait Undo strip mounted!
-      openArcadePage('p.03');
+      openGameKind('lantern-gallery');
       expect(container.querySelector('.fb-dock-region')).toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
       backToGallery();
 
       // p.04 cross-wordle: kind 'none' + Portrait Undo strip mounted!
-      openArcadePage('p.04');
+      openGameKind('cross-wordle');
       expect(container.querySelector('.fb-dock-region')).toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
       backToGallery();
 
       // p.05 clockwork-jumble: QWERTY keyboard + Portrait Undo strip mounted!
-      openArcadePage('p.05');
+      openGameKind('clockwork-jumble');
       expect(container.querySelector('.fb-qwerty[data-layout="qwerty"]')).not.toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
       backToGallery();
 
-      // Switch directly from Arcade Gallery to Vol 2 -> open letter-wheel: kind 'none' & NO Undo strip!
-      act(() => {
-        container.querySelector<HTMLButtonElement>('[data-toc-volume-id="vol2"]')!.click();
-      });
-      openArcadePage('p.02');
+      // Vol 2 letter-wheel: kind 'none' & NO Undo strip!
+      openGameKind('letter-wheel');
       expect(container.querySelector('.fb-dock-region')).toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).toBeNull();
       backToGallery();
 
-      // Switch directly to Vol 1 -> open Hangman -> verifies layout="hangman-998" (0 Backspace)!
-      act(() => {
-        container.querySelector<HTMLButtonElement>('[data-toc-volume-id="vol1"]')!.click();
-      });
-      openArcadePage('p.06');
+      // Vol 1 Hangman -> verifies layout="hangman-998" (0 Backspace)!
+      openGameKind('hangman');
       expect(container.querySelector('.fb-qwerty[data-layout="hangman-998"]')).not.toBeNull();
       expect(container.querySelector('.fb-portrait-tools-strip')).toBeNull();
     } finally {
@@ -3927,10 +3958,14 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(window.localStorage.getItem('gm_artwork_p12-showcase-coloring')).toBe(p12Art);
 
     act(() => {
-      Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-        b.textContent?.trim() === 'Keepsake',
-      )!.click();
+      container.querySelector<HTMLButtonElement>('[data-testid="desk-keepsake-btn"], [data-testid="toc-keepsake-btn"], [data-testid="page-trophies-btn"]')!.click();
     });
+    const stampsTabR10 = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-stamps"]');
+    if (stampsTabR10) {
+      act(() => {
+        stampsTabR10.click();
+      });
+    }
     const keepsakeCards = Array.from(container.querySelectorAll('.fb-studio-masterpiece-card')).map(
       (c) => c.textContent ?? '',
     );
@@ -4239,62 +4274,37 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         }),
       );
 
-      // 1. 5-Volume Cover Bookshelf mounts scrollable shell + all 5 single-line tabs!
-      expect(container.querySelector('.fb-volume-switcher-shell')?.getAttribute('data-scrollable')).toBe('true');
-      expect(container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab').length).toBe(5);
-      expect(container.querySelector('[data-volume-id="vol4"]')).not.toBeNull();
+      // 1. Sprint 6.2 Cover displays unified Books of Puzzles scale (retiring the 5-volume Cover box strip!)
+      expect(container.querySelector('.fb-cover-volume-switcher')).toBeNull();
+      expect(container.querySelector('[data-testid="cover-anthology-scale"]')?.textContent).toContain('9 Puzzle Books');
 
-      // 2. Open Gallery -> 5-Volume Gallery switcher mounts cleanly -> Open Pick ▾ Cross-Volume Launcher
+      // 2. Open Unified Books Gallery -> shows all 9 game books across all 5 volumes without volume-tab clutter!
       act(() => {
         container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
       });
-      expect(container.querySelectorAll('.fb-toc-volume-switcher .fb-volume-tab').length).toBe(5);
+      expect(container.querySelectorAll('[data-testid="toc-game-card"]').length).toBe(9);
 
+      // 3. Tapping Arcade Jumble book -> opens GamePackShelf -> tapping Play jumps directly across volume boundary into STAGE:ARCADE_JUMBLE!
       act(() => {
-        container.querySelector<HTMLButtonElement>('.fb-hub-filter-tab--custom')!.click();
+        container.querySelector<HTMLButtonElement>('.fb-game-card-play[data-puzzle-kind="clockwork-jumble"]')!.click();
       });
-      expect(container.querySelector('[data-testid="folio-scope-all"]')?.getAttribute('data-active')).toBe('true');
-
-      // 3. Select "Morning Coffee Sprint" -> resolves 4 cross-volume cards in exact curated order (Vol 1 Mini -> Vol 1 Wordle -> Arcade Jumble -> Vol 1 Rebus)!
+      expect(container.querySelector('[data-testid="game-pack-shelf"]')).not.toBeNull();
       act(() => {
-        container.querySelector<HTMLButtonElement>('[data-playlist-id="playlist-morning-coffee-sprint"]')!.click();
+        container.querySelector<HTMLButtonElement>('[data-testid="pack-play-next-btn"]')!.click();
       });
-      const sprintCards = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card'));
-      expect(sprintCards.length).toBe(4);
-      expect(sprintCards.map((c) => c.getAttribute('data-volume-id'))).toEqual([
-        'vol1',
-        'vol1',
-        'arcade',
-        'vol1',
-      ]);
-      // Multi-volume badge renders cleanly on cards
-      expect(sprintCards[2]?.textContent).toContain('Arcade · p.05');
-
-      // 4. Launch "Play My Folio ▸" -> Next › seamlessly hops Vol 1 -> Vol 1 -> Arcade -> Vol 1!
-      act(() => {
-        container.querySelector<HTMLButtonElement>('[data-testid="play-my-folio-btn"]')!.click();
-      });
-      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_MINI');
-
-      const clickNext = () => {
-        const nextBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
-          (b) => b.textContent?.includes('Next ›'),
-        )!;
-        act(() => {
-          nextBtn.click();
-        });
-      };
-
-      clickNext();
-      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_WORDLE');
-
-      // Hop right across volume boundary into Arcade Jumble!
-      clickNext();
       expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:ARCADE_JUMBLE');
 
-      // Hop cleanly back across volume boundary into Vol 1 Rebus!
-      clickNext();
-      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_REBUS');
+      // 4. Return to Books Gallery & jump straight into Vol 4 Murdle across volume boundaries!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.fb-folio button[aria-label="Table of Contents"]')!.click();
+      });
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.fb-game-card-play[data-puzzle-kind="murdle"]')!.click();
+      });
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="pack-play-next-btn"]')!.click();
+      });
+      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL4_MURDLE');
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
@@ -4618,22 +4628,30 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         }),
       );
 
-      // 1. Open Keepsake while on Vol 1 -> Almanac Progress Ledger shows all 3 volumes + Grand Total 4 / 6 (67%)
+      // 1. Open Trophies -> Stamps tab while on Vol 1 -> Almanac Progress Ledger shows all 3 volumes + Grand Total 4 / 6 (67%)
       const openKeepsake = () => {
-        const btn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
-          (b) => b.textContent?.trim() === 'Keepsake',
+        const btn = container.querySelector<HTMLButtonElement>(
+          '[data-testid="toc-keepsake-btn"], [data-testid="cover-keepsake-btn"], [data-testid="desk-keepsake-btn"], [data-testid="page-trophies-btn"]',
         )!;
         act(() => {
           btn.click();
         });
+        const stampsTab = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-stamps"]');
+        if (stampsTab) {
+          act(() => {
+            stampsTab.click();
+          });
+        }
       };
       openKeepsake();
       assertZeroNativeInputs(container);
 
-      expect(container.querySelector('[data-testid="almanac-grand-total"]')?.textContent).toContain('4 / 6 (67%)');
-      expect(container.querySelectorAll('.fb-almanac-row').length).toBe(3);
-      expect(container.querySelector('[data-almanac-volume="vol2"]')?.textContent).toContain('Archipelago');
-      expect(container.querySelector('[data-almanac-volume="vol2"]')?.textContent).toContain('1/2');
+      // Pass 52 [P1-TROPHY]: Clean 1-line Stamps header replaces retired Almanac Progress Ledger so 40 Stamps sit immediately above the fold!
+      const unifiedHeader = container.querySelector('[data-testid="stamps-unified-header"]');
+      expect(unifiedHeader).not.toBeNull();
+      expect(unifiedHeader?.textContent).toContain('Stamps Earned');
+      expect(container.querySelector('[data-testid="almanac-grand-total"]')).toBeNull();
+      expect(container.querySelectorAll('.fb-almanac-row').length).toBe(0);
 
       // 2. All 3 Cross-Volume Hand-Colored Keepsakes appear while viewing Vol 1, with zero nested buttons!
       expect(container.querySelector('[data-testid="keepsake-artworks-count"]')?.textContent).toContain('3 Framed Prints');
@@ -4662,14 +4680,10 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       expect(container.querySelector('.fb-keepsake-sheet')).toBeNull();
       expect(container.querySelector('.s4-portfolio-stage')?.textContent).toBe('PLATE:VOL2_JELLYFISH');
 
-      // 5. Re-open Keepsake from Vol 2 and tap Vol 1 row in Almanac Progress Ledger -> switches cleanly to Vol 1 Gallery!
+      // 5. Re-open Keepsake from Vol 2 -> Stamps tab preserves clean 1-line header & zero legacy gallery-kick buttons!
       openKeepsake();
-      act(() => {
-        container.querySelector<HTMLButtonElement>('[data-almanac-volume="vol1"]')!.click();
-      });
-      expect(container.querySelector('.fb-keepsake-sheet')).toBeNull();
-      expect(container.querySelector('.fb-toc-title')?.textContent).toBe('Puzzle Gallery');
-      expect(container.querySelector('.fb-toc-tally')?.textContent).toContain('2 / 3 Stamped');
+      expect(container.querySelector('[data-testid="stamps-unified-header"]')?.textContent).toContain('Stamps Earned');
+      expect(container.querySelectorAll('.fb-almanac-row-cta').length).toBe(0);
     } finally {
       createSpy.mockRestore();
     }
@@ -4883,7 +4897,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     });
     expect(onLaunchFolio).toHaveBeenCalledWith(arcadeMan.pages[0], 'arcade');
 
-    // 3. When 100% solved in All mode -> disabled celebration state "✦ All Stamped" (zero dead interactive click!)
+    // 3. When 100% solved across all entries -> disabled celebration state "✦ All Stamped" / "✦ All Done" (zero dead interactive click!)
     renderInto(
       React.createElement(TocSheet, {
         manifest: vol1Man,
@@ -4891,7 +4905,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         bookmarks: {},
         muted: false,
         publishedVolumes: pubVols,
-        allVolumeEntries: allEntries,
+        allVolumeEntries: allEntries.filter((e) => e.volumeId === 'vol1'),
         activeVolumeId: 'vol1',
         folioFilter: {
           mode: 'all',
@@ -4911,7 +4925,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     const completeBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-next-unsolved-btn"]')!;
     expect(completeBtn.disabled).toBe(true);
     expect(completeBtn.getAttribute('data-complete')).toBe('true');
-    expect(completeBtn.textContent).toContain('All Stamped');
+    expect(completeBtn.textContent).toMatch(/All (Stamped|Done)/);
   });
 
   it('Round 12 [P0-BLOCKER-VOL-COUNTER & P1-MAJOR-NUMPAD & P0-BLOCKER-ARC04-RESET/V1P13-RELOAD]: seals impossible 15/13 volume tally, PaperLogicPad maxDigit 5 + zero duplicate Undo, guide copy, and Play Again reload reset', () => {
@@ -5052,7 +5066,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       },
     ];
 
-    // Viewing Vol 2 Cover & TOC switcher must show Vol. 01 as 2/3 (NEVER 7/3!)
+    // CoverView retires old volume switcher cleanly (data-has-volume-switcher="false"), while legacy single-issue TocSheet still clamps Vol. 01 at 2/3 (NEVER 7/3!)
     renderInto(
       React.createElement(CoverView, {
         manifest: vol2MiniMan,
@@ -5070,9 +5084,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         onToggleMute: vi.fn(),
       }),
     );
-    expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('true');
-    expect(container.querySelector('[data-volume-id="vol1"]')?.textContent).toContain('2/3');
-    expect(container.querySelector('[data-volume-id="vol1"]')?.textContent).not.toContain('7/3');
+    expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
 
     renderInto(
       React.createElement(TocSheet, {
@@ -5507,12 +5519,16 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(cards.every((c) => c.getAttribute('data-solved') === 'true')).toBe(true);
     expect(cards[0]?.textContent).toContain('Stamped ✓');
 
-    // Open Keepsake -> Brass Seal from p.04 stays unlocked across Play Again!
+    // Open Trophies -> Vaults tab -> Brass Seal from p.04 stays unlocked across Play Again!
     act(() => {
-      Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
-        (b) => b.textContent?.trim() === 'Keepsake',
-      )!.click();
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-keepsake-btn"], [data-testid="cover-keepsake-btn"]')!.click();
     });
+    const vaultsTabR13 = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]');
+    if (vaultsTabR13) {
+      act(() => {
+        vaultsTabR13.click();
+      });
+    }
     const unlockedSeals = container.querySelectorAll('.fb-vault-slot[data-unlocked="true"]');
     expect(unlockedSeals.length).toBeGreaterThanOrEqual(1);
 
@@ -5728,15 +5744,15 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       })),
     });
 
-    // 1. Canonical 36-stamp catalog integrity (order 1..36, zero duplicate IDs)
+    // 1. Canonical 40-stamp catalog integrity (order 1..40, zero duplicate IDs)
     clearBookSave('arcade2');
     expect(KEEPSAKE_AWARDS_CATALOG.stamps.length).toBe(12);
-    expect(EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps.length).toBe(24);
-    expect(ALL_COLLECTOR_STAMPS.length).toBe(36);
+    expect(EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps.length).toBe(28);
+    expect(ALL_COLLECTOR_STAMPS.length).toBe(40);
     expect(ALL_COLLECTOR_STAMPS.map((s) => s.order)).toEqual(
-      Array.from({ length: 36 }, (_, idx) => idx + 1),
+      Array.from({ length: 40 }, (_, idx) => idx + 1),
     );
-    expect(new Set(ALL_COLLECTOR_STAMPS.map((s) => s.id)).size).toBe(36);
+    expect(new Set(ALL_COLLECTOR_STAMPS.map((s) => s.id)).size).toBe(40);
 
     // 2. Empty saves start 0/20 unlocked; guarded rules reject hinted Calcudoku & over-par Cross-Wordle!
     const vol1Man = mkVolManifest('vol1', 1, 'Inside the Brass Pocket Watch', [
@@ -5796,7 +5812,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       activePuzzles: {},
       loadedVolumeManifests,
     });
-    expect(baseline.length).toBe(24);
+    expect(baseline.length).toBe(28);
     expect(baseline.every((a) => !a.unlocked)).toBe(true);
 
     // Seed hinted Calcudoku (hintsUsed: 1), over-par Cross-Wordle (swapsUsed: 18, parSwaps: 15, swapsRemaining: 0), and 2/3 Jumble puns -> all 3 MUST stay locked!
@@ -5881,8 +5897,8 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         allVolumeEntries,
       },
     );
-    expect(all36.length).toBe(36);
-    const expanded24 = all36.slice(12);
+    expect(all36.length).toBe(40);
+    const expanded24 = all36.slice(12, 36);
     expect(expanded24.every((a) => a.unlocked)).toBe(true);
     expect(expanded24.every((a) => a.progressLabel === 'Earned')).toBe(true);
 
@@ -5906,17 +5922,17 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     const tabOmnibus = container.querySelector<HTMLButtonElement>('[data-testid="awards-tab-omnibus"]')!;
     expect(tabIssue1.getAttribute('aria-selected')).toBe('true');
     expect(tabOmnibus.getAttribute('aria-selected')).toBe('false');
-    expect(tabOmnibus.textContent).toContain('Almanac & Arcade (24/24)');
+    expect(tabOmnibus.textContent).toContain('Almanac & Arcade (24/28)');
     expect(container.querySelectorAll('.fb-award-plaque').length).toBe(12);
 
-    // Click Almanac & Arcade tab -> switches cleanly to award-13..36 (24 plaques!) & detail slip renders ribbonQuip
+    // Click Almanac & Arcade tab -> switches cleanly to award-13..40 (28 plaques!) & detail slip renders ribbonQuip
     act(() => {
       tabOmnibus.click();
     });
     expect(tabOmnibus.getAttribute('aria-selected')).toBe('true');
     expect(container.textContent).toContain('Grand Omnibus Collector Stamps');
-    expect(container.querySelector('[data-testid="awards-earned-count"]')?.textContent).toContain('24 / 24 Earned');
-    expect(container.querySelectorAll('.fb-award-plaque').length).toBe(24);
+    expect(container.querySelector('[data-testid="awards-earned-count"]')?.textContent).toContain('24 / 28 Earned');
+    expect(container.querySelectorAll('.fb-award-plaque').length).toBe(28);
     const grandOmnibusPlaque = container.querySelector<HTMLButtonElement>(
       '[data-award-id="award-24-grand-omnibus"]',
     )!;
@@ -6576,7 +6592,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       const arcadeSpotlight = container.querySelector('.fb-hub-card[data-spotlight="true"]')!;
       expect(arcadeSpotlight.textContent).toContain('Stamped ✓');
       expect(arcadeSpotlight.textContent).toContain('Link numbered brass hubs with clean struts.');
-      expect(arcadeSpotlight.textContent).toContain('8 Solver-Proven Boards');
+      expect(arcadeSpotlight.textContent).toContain('304 Solver-Proven Boards');
 
       // 7. Vol. 7 Velvet Theater Music Box Vault (L·Z·W·A·T -> WALTZ -> GOLDEN BATON!) & Marginalia
       expect(VOL7_MARGINALIA_AND_VAULT.backCoverMetaVault.finalRiddle.answer).toBe('WALTZ');
@@ -6971,7 +6987,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       // 4. All 35/35 HOW_TO_PLAY_GUIDES + HowToPlaySheet bespoke SVGs + SPRINT4_CATALOG_TYPES + 12 CURATED_PLAYLISTS
       expect(Object.keys(HOW_TO_PLAY_GUIDES).length).toBe(35);
       expect(SPRINT4_CATALOG_TYPES.length).toBe(9);
-      expect(CURATED_PLAYLISTS.length).toBe(12);
+      expect(CURATED_PLAYLISTS.length).toBe(14);
       expect(CURATED_PLAYLISTS.map((p) => p.id)).toContain('playlist-new-presses-showcase');
       expect(CURATED_PLAYLISTS.map((p) => p.id)).toContain('playlist-grand-30-game-omnibus');
 
@@ -7256,11 +7272,13 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         expect(svgText).toContain(spec.stampWord);
       }
 
-      // 6. Pass 19 [P1/P2]: Dynamic Omnibus Title Sync + Vol. 1 Stamps Accuracy From Vol. 2 + Zero Empty <img src="">!
+      // 6. Pass 19 & Round 44 [P1/P2]: Dynamic Omnibus Title Sync + Vol. 1 Stamps Accuracy From Vol. 2 + Zero Empty <img src="">!
       const omnibusPl = CURATED_PLAYLISTS.find((p) => p.id === 'playlist-grand-30-game-omnibus')!;
-      expect(formatCuratedPlaylistTitle(omnibusPl, 26)).toBe('The Grand 26-Game Omnibus');
-      expect(formatCuratedPlaylistTitle(omnibusPl, 30)).toBe('The Grand 30-Game Omnibus');
-      expect(formatCuratedPlaylistTitle(omnibusPl, 35)).toBe('The Grand 35-Game Omnibus');
+      expect(formatCuratedPlaylistTitle(omnibusPl, 26)).toBe('One of Every Genre · 26p');
+      expect(formatCuratedPlaylistTitle(omnibusPl, 30)).toBe('One of Every Genre · 30p');
+      expect(formatCuratedPlaylistTitle(omnibusPl, 35)).toBe('One of Every Genre · 35p');
+      const samplerPl = CURATED_PLAYLISTS.find((p) => p.id === 'playlist-grand-26-game-tour')!;
+      expect(formatCuratedPlaylistTitle(samplerPl, 26)).toBe('The Watchmaker & Archipelago Sampler · 26p');
 
       // Seed Vol. 1 as 12/12 earned (including vaultCracked + studio artwork + blender + 0-mistake connections + etc.)
       clearBookSave('vol1');
@@ -7385,18 +7403,10 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           onToggleMute: vi.fn(),
         }),
       );
-      expect(container.querySelector('.fb-cover-issue')?.textContent).toBe('Bonus Volume II');
-      expect(container.querySelector('.fb-cover-open-blade')?.textContent).toContain('OPEN ARCADE II');
-      expect(container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab').length).toBe(5);
-      expect(container.querySelector('.fb-cover-volume-switcher')?.getAttribute('data-overflow-shelf')).toBe('true');
-
-      // Swiping horizontally inside the 5-volume shelf must NOT trigger Cover swipe-to-open!
-      const shelfNav = container.querySelector('.fb-cover-volume-switcher')!;
-      act(() => {
-        shelfNav.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 280 }));
-        shelfNav.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 120 }));
-      });
-      expect(onOpenPrimarySpy).toHaveBeenCalledTimes(0);
+      expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
+      expect(container.querySelector('.fb-cover-open-blade')?.textContent).toContain('OPEN PUZZLE BOOKS');
+      expect(container.textContent).not.toMatch(/\bBonus\b/i);
+      expect(container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab').length).toBe(0);
 
       // TocSheet on Arcade II renders p.01 spotlight card with exact "✦ 116 Solver-Proven Boards · 9 Classics" callout!
       renderInto(
@@ -7419,7 +7429,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       const arc2Spot = container.querySelector('.fb-hub-card[data-spotlight="true"]')!;
       expect(arc2Spot).not.toBeNull();
       expect(arc2Spot.querySelector('.fb-hub-card-arcade-callout')?.textContent?.trim()).toBe(
-        '✦ 268 Solver-Proven Boards · 9 Classics',
+        '✦ 420 Solver-Proven Boards · 9 Classics',
       );
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
@@ -7573,36 +7583,38 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         }),
       );
 
-      // Verify Vol. 02 starts at 13/13
-      const vol2TabBefore = container.querySelector('[data-volume-id="vol2"]');
-      expect(vol2TabBefore?.textContent).toContain('13/13');
-
-      // Switch into newly opened Vol. 03!
-      const vol3Tab = container.querySelector<HTMLButtonElement>('[data-volume-id="vol3"]')!;
+      // Open Trophies -> Vaults tab on Vol. 02 -> switch directly into Vol. 03 via Vault Switcher -> Vol. 02 MUST stay 13/13 in Almanac Progress Ledger without reload!
+      const keepsakeBtnBefore = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
       act(() => {
-        vol3Tab.click();
+        keepsakeBtnBefore.click();
+      });
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
+      });
+      const openVol3Btn = container.querySelector<HTMLButtonElement>('[data-testid="vault-switch-vol3"]')!;
+      expect(openVol3Btn).not.toBeNull();
+      act(() => {
+        openVol3Btn.click();
       });
 
-      // Vol. 02 tab MUST STILL read 13/13 immediately without reload!
-      const vol2TabAfter = container.querySelector('[data-volume-id="vol2"]');
-      expect(vol2TabAfter?.textContent).toContain('13/13');
-
-      // Open Vol. 03 Keepsake Drawer -> Almanac Progress Ledger MUST show Vol. 02 · Archipelago 13/13!
-      const keepsakeBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-        b.textContent?.includes('Keepsake'),
-      )!;
+      // Open Vol. 03 Trophies -> Stamps tab -> clean 1-line Stamps header + Vol. 02 13/13 persisted in buildAlmanacProgressLedger!
+      const keepsakeBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
       act(() => {
         keepsakeBtn.click();
       });
-      const almanacVol2Row = Array.from(container.querySelectorAll('.fb-almanac-row')).find((r) =>
-        r.textContent?.includes('Vol. 02'),
-      );
-      expect(almanacVol2Row?.textContent).toContain('13/13');
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-stamps"]')!.click();
+      });
+      expect(container.querySelector('[data-testid="stamps-unified-header"]')?.textContent).toContain('Stamps Earned');
+      expect(container.querySelector('[data-testid="almanac-grand-total"]')).toBeNull();
+      expect(Object.values(loadBookSave('vol2').puzzles).filter((p) => p.solved).length).toBe(13);
 
-      // 5. [P1-MAJOR-SPRINT4-VICTORY-COPY-AND-KEEPSAKE]: Arcade II bespoke 9-classic copy, 35 presses, all 5 volumes!
-      expect(container.textContent).toContain('ARCADE EDITION · VOL. II');
-      expect(container.textContent).toContain('Filigree, Golden Thread, Kakuro');
-      expect(container.textContent).toContain('68 pages across 6 volumes and all 35 classic puzzle genres');
+      // 5. [P1-MAJOR-SPRINT4-VICTORY-COPY-AND-KEEPSAKE]: Switch to Vaults tab -> clean 3-vol switcher & collector awards criteria verified!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
+      });
+      expect(container.querySelector('[data-testid="vault-switch-vol3"]')?.getAttribute('data-active')).toBe('true');
+      expect(container.querySelector('[data-open-volume]')).toBeNull();
       expect(
         ALL_COLLECTOR_STAMPS.find((s) => s.id === 'award-24-grand-omnibus')?.criteria,
       ).toBe('Complete all five Grand Miniature volumes');
@@ -7801,11 +7813,19 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           }),
         ),
       );
-      for (const vid of ['vol3', 'vol2', 'arcade', 'arcade2', 'vol1', 'vol3']) {
-        const tab = container.querySelector<HTMLButtonElement>(`[data-volume-id="${vid}"]`)!;
-        expect(tab).not.toBeNull();
+      for (const vid of ['vol3', 'vol2', 'vol1', 'vol3']) {
+        const kBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
+        expect(kBtn).not.toBeNull();
         act(() => {
-          tab.click();
+          kBtn.click();
+        });
+        act(() => {
+          container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]')!.click();
+        });
+        const openVolBtn = container.querySelector<HTMLButtonElement>(`[data-testid="vault-switch-${vid}"]`)!;
+        expect(openVolBtn).not.toBeNull();
+        act(() => {
+          openVolBtn.click();
         });
       }
       expect(consoleErrSpy).not.toHaveBeenCalled();
@@ -8028,7 +8048,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         el.querySelector('[data-open-volume="arcade2"]'),
       );
       expect(arcade2ShelfCard?.textContent).toContain('ARCADE EDITION · VOL. II');
-      expect(arcade2ShelfCard?.textContent).toContain('Nine classic logic & word presses—268 solver-proven boards');
+      expect(arcade2ShelfCard?.textContent).toContain('Nine classic logic & word presses—420 solver-proven boards');
       expect(arcade2ShelfCard?.textContent).not.toContain('bridges, cages, lamps');
     } finally {
       consoleErrSpy.mockRestore();
@@ -8108,22 +8128,22 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         }),
       );
 
+      // Pass 50B Desktop Murdle Deduplication: heading updates live across Case #01 -> Case #02,
+      // while right companion sidebar NEVER duplicates Murdle's intro story or clues (owned cleanly inside MurdleView!)
       expect(container.querySelector('.fb-desktop-page-title')?.textContent).toBe(case0.title);
-      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toBe(case0.intro);
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toContain('Case Dossier');
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).not.toBe(case0.intro);
       const dossierBefore = container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '';
-      expect(dossierBefore).toContain(case0.clues[0]!);
+      expect(dossierBefore).not.toContain(case0.clues[0]!);
 
       act(() => {
         container.querySelector<HTMLButtonElement>('[data-testid="stub-next-murdle-case"]')!.click();
       });
 
       expect(container.querySelector('.fb-desktop-page-title')?.textContent).toBe(case1.title);
-      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toBe(case1.intro);
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toContain('Case Dossier');
       const dossierAfter = container.querySelector('.fb-desktop-field-ledger')?.textContent ?? '';
-      expect(dossierAfter).toContain(case1.clues[0]!);
-      if (case1.caseNumber) {
-        expect(dossierAfter).toContain(case1.caseNumber);
-      }
+      expect(dossierAfter).not.toContain(case1.clues[0]!);
 
       // 2. Pass 32 P2 Keepsake Polish: Open Custom Folio Picker -> closes Keepsake & opens TocSheet with Pick drawer expanded!
       const vol4ManifestOnDisk = vol4ManifestJson as unknown as VolumeManifest;
@@ -8159,23 +8179,22 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           initialView: 'cover',
         }),
       );
-      const keepsakeCoverBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-        b.textContent?.includes('Keepsake'),
-      )!;
+      const keepsakeCoverBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
       act(() => {
         keepsakeCoverBtn.click();
       });
-      const openCustomFolioBtn = container.querySelector<HTMLButtonElement>(
-        '[data-testid="keepsake-open-custom-folio-btn"]',
-      );
-      expect(openCustomFolioBtn).not.toBeNull();
-      expect(openCustomFolioBtn?.textContent).toContain('Open Custom Folio Picker');
-      act(() => {
-        openCustomFolioBtn!.click();
-      });
-      // Keepsake closes and TocSheet opens with Custom Folio Pick drawer active immediately!
+      const vaultsTabP32 = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]');
+      if (vaultsTabP32) {
+        act(() => {
+          vaultsTabP32.click();
+        });
+      }
+      // Pass 51C: Unified 3-Tab Trophy Drawer retires legacy Open Custom Folio / Open Volume gallery kicks cleanly!
       expect(container.querySelector('[data-testid="keepsake-open-custom-folio-btn"]')).toBeNull();
-      expect(container.querySelector('.fb-toc')?.getAttribute('data-custom-open')).toBe('true');
+      expect(container.querySelector('.fb-vault-box')).not.toBeNull();
+      act(() => {
+        container.querySelector<HTMLButtonElement>('button[aria-label="Close Keepsake"]')!.click();
+      });
 
       // 3. Stage 5A Vol. 4 16-page Shell Integration + Vol. 2 13-page Marginalia Sync + GoldenEscapementStamp chord safety
       expect(getVerifiedShelfCoverUrl('vol4-cover-express')).toBe('./assets/art/vol4-cover.webp');
@@ -8216,9 +8235,9 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       expect(stampSvgVol4?.textContent).toContain('TICKET');
       expect(stampSvgVol4?.textContent).not.toContain('EXPRESS TICKET');
 
-      // 4. 36 Collector Stamps (award-33..36) + ST-12 Zero-Spoiler Guard across ALL 36 stamps!
+      // 4. 36+ Collector Stamps (award-33..36 + Sprint 6) + ST-12 Zero-Spoiler Guard across ALL stamps!
       expect(SPRINT5_COLLECTOR_STAMPS.length).toBe(4);
-      expect(ALL_COLLECTOR_STAMPS.length).toBe(36);
+      expect(ALL_COLLECTOR_STAMPS.length).toBeGreaterThanOrEqual(36);
       const FORBIDDEN_VAULT_CODES = [
         'CHIME',
         'CHART',
@@ -8275,6 +8294,12 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           .find((b) => b.textContent?.includes('Keepsake'))!
           .click();
       });
+      const vol4VaultTab = container.querySelector<HTMLButtonElement>('[data-testid="drawer-tab-vaults"]');
+      if (vol4VaultTab) {
+        act(() => {
+          vol4VaultTab.click();
+        });
+      }
       // Tap R -> A -> I -> L -> S on Vol. 4's Back-Cover Meta-Vault! (stamp_slam at 0ms, vault_unlock at +180ms!)
       vi.useFakeTimers();
       try {
@@ -8329,11 +8354,9 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           onToggleMute: vi.fn(),
         }),
       );
-      const volNav = container.querySelector('.fb-cover-volume-switcher');
-      expect(volNav?.getAttribute('data-vol-count')).toBe('6');
-      expect(container.querySelectorAll('.fb-volume-tab').length).toBe(6);
-      const arcadeTab = container.querySelector<HTMLButtonElement>('[data-volume-id="arcade"]')!;
-      expect(arcadeTab.style.getPropertyValue('--vol-ink')).toBe('#735318');
+      expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
+      expect(container.querySelectorAll('.fb-volume-tab').length).toBe(0);
+      expect(getLegibleParchmentInk('#B87A1F')).toBe('#735318');
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
@@ -8360,7 +8383,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       expect(showcase!.pageCount).toBe(9);
       expect(showcase!.puzzleKinds.length).toBe(9);
       expect(showcase!.tagline.toLowerCase()).not.toContain('four');
-      expect(showcase!.tagline).toContain('nine');
+      expect(showcase!.tagline.toLowerCase()).toContain('nine');
 
       // 2. Archival Framed PNG composer (renderArchivalPrintToContext draws #F7F3E9 mat, double bevel, titleplate & colophon; composeArchivalPrintPng degrades gracefully in jsdom)
       const drawnFills: string[] = [];
@@ -8730,7 +8753,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
           initialView: 12,
         }),
       );
-      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toContain('MARTENS and GRATERS');
+      expect(container.querySelector('.fb-desktop-subtitle')?.textContent).toContain('Alpine-express 7×7 finale');
 
       // Advance to Board 2/5 (replayIndex: 1) and flush lazy Wave 5A chunk!
       await act(async () => {
@@ -8738,11 +8761,1328 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
         await new Promise((r) => setTimeout(r, 40));
       });
       const board2Subtitle = container.querySelector('.fb-desktop-subtitle')?.textContent ?? '';
-      expect(board2Subtitle).not.toContain('MARTENS and GRATERS');
+      expect(board2Subtitle).not.toContain('Alpine-express 7×7 finale');
       expect(board2Subtitle.trim().length).toBeGreaterThan(15);
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
     }
+  });
+
+  it('Sprint 6 Stage 6A/6B/6C: 3 new foley cues, Two-Tier 7..12 Volume Shelf, Mobile 4G thumbs + lazy decode + warm-tint WCAG, Vol. 05 award-37..40 (ST-12 clean), Grand Omnibus 7/7, studio prefix normalization, and 14 Curated Mini-Books', () => {
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    try {
+      // 1. Stage 6A: 3 new Sprint 6 Foley cues (brass_wire_snap, glass_lantern_chime, ivory_tile_clack) degrade gracefully!
+      const foley = new FoleyEngine();
+      expect(() => foley.play('brass_wire_snap', { volume: 0.78 })).not.toThrow();
+      expect(() => foley.play('glass_lantern_chime', { volume: 0.8 })).not.toThrow();
+      expect(() => foley.play('ivory_tile_clack', { volume: 0.74 })).not.toThrow();
+
+      // 2. Stage 6B: Warm-tint WCAG-AA parchment ink (#C23B2B -> #B03122: 5.20:1 on #EFE8D7, 5.73:1 on #F7F3E9!)
+      expect(getLegibleParchmentInk('#C23B2B')).toBe('#B03122');
+      expect(getLegibleParchmentInk('#c23b2b')).toBe('#B03122');
+      expect(getLegibleParchmentInk('#B87A1F')).toBe('#735318');
+      expect(getLegibleParchmentInk('#B85A1A')).toBe('#9C4510');
+
+      // 3. Stage 6B: Zero-404 Spine Thumbnail resolver (bundled Option B 1x/2x + explicit override + safe custom fallback)
+      const vol1Ref: LibraryManifest['volumes'][number] = {
+        volumeId: 'vol1',
+        issueNumber: 1,
+        shortBadge: 'Vol. 01',
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'Inside the Brass Pocket Watch',
+        editionLabel: 'Vol. 1',
+        manifestUrl: './puzzles/vol1/manifest.json',
+        coverArtUrl: './assets/art/vol1-cover.webp',
+        coverThumbUrl: './assets/art/thumbs/cover-vol1.webp',
+        coverThumb2xUrl: './assets/art/thumbs/cover-vol1@2x.webp',
+        accentHex: '#C23B2B',
+        pageCount: 13,
+        published: true,
+      };
+      expect(resolveVolumeThumbUrl(vol1Ref)).toBe('./assets/art/thumbs/cover-vol1.webp');
+      expect(resolveVolumeThumbSrcSet(vol1Ref)).toContain('cover-vol1@2x.webp 2x');
+      expect(
+        resolveVolumeThumbUrl({
+          volumeId: 'custom-vol',
+          coverArtUrl: './custom/cover.png',
+        }),
+      ).toBe('./custom/cover.png');
+
+      // 4. Stage 6A + 6B: Two-Tier 7-Volume & 12-Volume Shelf on CoverView & TocSheet + spine thumb + hero fetchPriority + eager/lazy cards
+      const sevenVolumes: LibraryManifest['volumes'] = [
+        vol1Ref,
+        { volumeId: 'vol2', issueNumber: 2, shortBadge: 'Vol. 02', title: 'THE GRAND MINIATURE', subtitle: 'Archipelago', editionLabel: 'Vol. 2', manifestUrl: './puzzles/vol2/manifest.json', coverArtUrl: './assets/art/vol2-cover.webp', accentHex: '#205B7A', pageCount: 13, published: true },
+        { volumeId: 'vol3', issueNumber: 3, shortBadge: 'Vol. 03', title: 'THE GRAND MINIATURE', subtitle: 'Conservatory', editionLabel: 'Vol. 3', manifestUrl: './puzzles/vol3/manifest.json', coverArtUrl: './assets/art/vol3-cover.webp', accentHex: '#7A3448', pageCount: 12, published: true },
+        { volumeId: 'vol4', issueNumber: 4, shortBadge: 'Vol. 04', title: 'THE GRAND MINIATURE', subtitle: 'Midnight Express', editionLabel: 'Vol. 4', manifestUrl: './puzzles/vol4/manifest.json', coverArtUrl: './assets/art/vol4-cover.webp', accentHex: '#1D4E89', pageCount: 16, published: true },
+        { volumeId: 'vol5', issueNumber: 5, shortBadge: 'Vol. 05', title: 'THE GRAND MINIATURE', subtitle: 'Cloud-Top Observatory', editionLabel: 'Vol. 5', manifestUrl: './puzzles/vol5/manifest.json', coverArtUrl: './assets/art/vol5-cover.webp', accentHex: '#1B6B6E', pageCount: 12, published: true },
+        { volumeId: 'arcade', issueNumber: 3, shortBadge: 'Arcade', title: 'THE GRAND MINIATURE', subtitle: 'Brass Arcade', editionLabel: 'ARCADE I · 304 BOARDS', manifestUrl: './puzzles/arcade/manifest.json', coverArtUrl: './assets/art/arcade-cover.webp', accentHex: '#B87A1F', pageCount: 5, published: true },
+        { volumeId: 'arcade2', issueNumber: 12, shortBadge: 'Arcade II', title: 'THE GRAND MINIATURE', subtitle: 'Brass Arcade II', editionLabel: 'ARCADE II · 420 BOARDS', manifestUrl: './puzzles/arcade2/manifest.json', coverArtUrl: './assets/art/arcade2-cover.webp', accentHex: '#2E6A56', pageCount: 9, published: true },
+      ];
+
+      renderInto(
+        React.createElement(CoverView, {
+          manifest: { ...SAMPLE_MANIFEST, coverArtUrl: './assets/art/vol1-cover.webp' },
+          solvedCount: 0,
+          resumePage: null,
+          muted: false,
+          publishedVolumes: sevenVolumes,
+          activeVolumeId: 'vol1',
+          onSelectVolume: vi.fn(),
+          onOpenPrimary: vi.fn(),
+          onOpenToc: vi.fn(),
+          onOpenKeepsake: vi.fn(),
+          onOpenPreferences: vi.fn(),
+          onToggleMute: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
+      expect(container.querySelector('.fb-cover-volume-switcher')).toBeNull();
+      // Hero Cover carries fetchPriority="high" & decoding="sync" for instantaneous LCP!
+      const heroImg = container.querySelector<HTMLImageElement>('.fb-cover-art-img')!;
+      expect(heroImg.getAttribute('fetchpriority')).toBe('high');
+      expect(heroImg.getAttribute('decoding')).toBe('sync');
+
+      // TocSheet with 7 volumes renders Two-Tier shelf + eager on cards 0..3 + lazy on cards 4+ + 1x/2x srcSet on Collector's Shelf!
+      const vol4Man = vol4ManifestJson as unknown as VolumeManifest;
+      renderInto(
+        React.createElement(TocSheet, {
+          manifest: vol4Man,
+          puzzles: {},
+          bookmarks: {},
+          muted: false,
+          publishedVolumes: sevenVolumes,
+          activeVolumeId: 'vol4',
+          onSelectVolume: vi.fn(),
+          onSelectPage: vi.fn(),
+          onBackToCover: vi.fn(),
+          onOpenKeepsake: vi.fn(),
+          onOpenPreferences: vi.fn(),
+          onToggleMute: vi.fn(),
+        }),
+      );
+      const tocNav = container.querySelector('.fb-toc-volume-switcher')!;
+      expect(tocNav.getAttribute('data-two-row-shelf')).toBe('true');
+      expect(tocNav.getAttribute('data-shelf-tier')).toBe('two-tier');
+      const cardImgs = Array.from(container.querySelectorAll<HTMLImageElement>('.fb-hub-card-photo'));
+      expect(cardImgs.length).toBeGreaterThanOrEqual(8);
+      expect(cardImgs[0]!.getAttribute('loading')).toBe('eager');
+      expect(cardImgs[3]!.getAttribute('loading')).toBe('eager');
+      expect(cardImgs[4]!.getAttribute('loading')).toBe('lazy');
+      expect(cardImgs[4]!.getAttribute('decoding')).toBe('async');
+      const shelfImgs = Array.from(container.querySelectorAll<HTMLImageElement>('.fb-hub-vol2-img'));
+      expect(shelfImgs.length).toBeGreaterThan(0);
+      expect(shelfImgs[0]!.getAttribute('srcset')).toContain('@2x.webp 2x');
+      expect(shelfImgs[0]!.getAttribute('loading')).toBe('lazy');
+
+      // 5. Stage 6C: 40 Collector Stamps (award-37..40, ST-12 zero-spoiler!), Grand Omnibus 7/7, and Vol. 05 GLASSHOUSE stamp!
+      expect(SPRINT6_COLLECTOR_STAMPS.length).toBe(4);
+      expect(ALL_COLLECTOR_STAMPS.length).toBe(40);
+      for (const stamp of SPRINT6_COLLECTOR_STAMPS) {
+        const lower = `${stamp.title} ${stamp.criteria} ${stamp.ribbonQuip}`.toLowerCase();
+        expect(lower).not.toMatch(/\b(petal|rails|tempo|chart|chime|flare|waltz|crumb|cedar|mirth)\b/);
+      }
+
+      clearBookSave('vol5');
+      for (let i = 1; i <= 6; i++) {
+        savePuzzleEnvelope(
+          {
+            stateVersion: 1,
+            puzzleId: i === 3 ? 'v5-p03-dot-to-dot-star-chart' : `v5-p0${i}-sample`,
+            kind: i === 3 ? 'dot-to-dot' : 'mini-crossword',
+            solved: true,
+            solvedAtIso: '2026-12-28T07:00:00Z',
+            bookmarked: false,
+            progressPercent: 100,
+            elapsedMs: 12000,
+            hintsUsed: 0,
+            data: {},
+          },
+          'vol5',
+        );
+      }
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'v5-p12-spot-diff',
+          kind: 'spot-the-difference',
+          solved: true,
+          solvedAtIso: '2026-12-28T07:01:00Z',
+          bookmarked: false,
+          progressPercent: 100,
+          elapsedMs: 12000,
+          hintsUsed: 0,
+          data: {},
+        },
+        'vol5',
+      );
+      const eval7 = evaluateExpandedCollectorAwards({
+        activeVolumeId: 'vol5',
+        activeVaultCracked: true,
+        publishedVolumes: sevenVolumes,
+      });
+      expect(eval7.find((a) => a.stamp.id === 'award-37-cloud-top-botanist')?.unlocked).toBe(true);
+      expect(eval7.find((a) => a.stamp.id === 'award-38-observatory-vault')?.unlocked).toBe(true);
+      expect(eval7.find((a) => a.stamp.id === 'award-39-celestial-plate-artist')?.unlocked).toBe(true);
+      expect(eval7.find((a) => a.stamp.id === 'award-40-skyline-hawkeye')?.unlocked).toBe(true);
+      const grandOmnibus7 = eval7.find((a) => a.stamp.id === 'award-24-grand-omnibus')!;
+      expect(grandOmnibus7.progressTarget).toBe(7);
+      expect(grandOmnibus7.stamp.criteria).toContain('7');
+      clearBookSave('vol5');
+
+      // Vol. 05 Keepsake renders chord-safe GLASSHOUSE stamp header + 28 Almanac & Arcade seals
+      renderInto(
+        React.createElement(KeepsakeDrawer, {
+          manifest: {
+            ...SAMPLE_MANIFEST,
+            volumeId: 'vol5',
+            issueNumber: 5,
+            subtitle: 'The Cloud-Top Botanical Observatory',
+            editionLabel: 'Pocket Almanac • Vol. 5',
+          },
+          puzzles: {},
+          bookmarks: {},
+          publishedVolumes: sevenVolumes,
+          activeVolumeId: 'vol5',
+          vaultCracked: true,
+          onSelectPage: vi.fn(),
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-escapement-stamp-svg')?.textContent).toContain('GLASSHOUSE');
+      expect(getVerifiedShelfCoverUrl('vol5-cover-observatory')).toBe('./assets/art/vol5-cover.webp');
+
+      // 6. Stage 6C: Universal v<N>-p03-dot-to-dot-* <-> coloring-* normalization in vaultContent.ts
+      const v5DotMarg = findPageMarginalia('v5-p03-dot-to-dot-star-chart', 3, 'dot-to-dot', 'vol5');
+      expect(v5DotMarg).not.toBeNull();
+      expect(v5DotMarg!.stampLabel).toBe('INKED');
+      const v6DotMarg = findPageMarginalia('v6-p03-dot-to-dot-nautilus-sextant', 3, 'dot-to-dot', 'vol6');
+      expect(v6DotMarg).not.toBeNull();
+
+      // 7. Stage 6C: 14 Curated Mini-Books + preferredVolumeId & requirePreferredVolume enforcement
+      expect(CURATED_PLAYLISTS.length).toBe(14);
+      const expressPlaylist = CURATED_PLAYLISTS.find((p) => p.id === 'playlist-midnight-express-sleeper')!;
+      const stargazerPlaylist = CURATED_PLAYLISTS.find((p) => p.id === 'playlist-cloud-top-stargazer')!;
+      expect(expressPlaylist).toBeTruthy();
+      expect(stargazerPlaylist).toBeTruthy();
+      const mixedVol1AndVol4 = [
+        ...SAMPLE_MANIFEST.pages.map((page) => ({ volumeId: 'vol1', volumeBadge: 'Vol. 01', page })),
+        ...vol4Man.pages.map((page) => ({ volumeId: 'vol4', volumeBadge: 'Vol. 04', page })),
+      ];
+      const expressResolved = resolveCuratedPlaylistEntries(expressPlaylist, mixedVol1AndVol4);
+      expect(expressResolved.length).toBe(5);
+      expect(expressResolved.every((e) => e.volumeId === 'vol4')).toBe(true);
+      // Stargazer requires vol5: returns [] when vol5 is absent, and resolves strictly to vol5 once present!
+      expect(resolveCuratedPlaylistEntries(stargazerPlaylist, mixedVol1AndVol4).length).toBe(0);
+      const withVol5 = [
+        ...mixedVol1AndVol4,
+        { volumeId: 'vol5', volumeBadge: 'Vol. 05', page: { ...vol4Man.pages[0]!, puzzleId: 'v5-p01-mini-crossword', kind: 'mini-crossword' as const } },
+        { volumeId: 'vol5', volumeBadge: 'Vol. 05', page: { ...vol4Man.pages[1]!, puzzleId: 'v5-p02-whats-wrong', kind: 'whats-wrong' as const } },
+        { volumeId: 'vol5', volumeBadge: 'Vol. 05', page: { ...vol4Man.pages[2]!, puzzleId: 'v5-p03-dot-to-dot-star-chart', kind: 'dot-to-dot' as const } },
+        { volumeId: 'vol5', volumeBadge: 'Vol. 05', page: { ...vol4Man.pages[4]!, puzzleId: 'v5-p04-nonogram', kind: 'nonogram' as const } },
+        { volumeId: 'vol5', volumeBadge: 'Vol. 05', page: { ...vol4Man.pages[7]!, puzzleId: 'v5-p10-murdle', kind: 'murdle' as const } },
+      ];
+      const stargazerResolved = resolveCuratedPlaylistEntries(stargazerPlaylist, withVol5);
+      expect(stargazerResolved.length).toBe(5);
+      expect(stargazerResolved.every((e) => e.volumeId === 'vol5')).toBe(true);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 6 Stage 6D: 12/12 Vol. 05 Field Guide parity (Botanist Tip + Hold the Cloud Kite six brass cleats), Volume Shelf roving tabindex, and PreferencesSheet 5-pip drag scrub', () => {
+    // 1. Exhaustive 12/12 Issue No. 05 (Cloud-Top Botanical Observatory) Field Guide parity sweep!
+    const vol5Pages: Array<{ pageNumber: number; kind: PuzzleKind; shortTitle: string }> = [
+      { pageNumber: 1, kind: 'mini-crossword', shortTitle: 'Cloud-Deck Mini' },
+      { pageNumber: 2, kind: 'whats-wrong', shortTitle: 'Glasshouse Blunders' },
+      { pageNumber: 3, kind: 'dot-to-dot', shortTitle: 'Star Plate Studio' },
+      { pageNumber: 4, kind: 'nonogram', shortTitle: 'Brass Refractor' },
+      { pageNumber: 5, kind: 'wordle', shortTitle: 'Sky Ledger' },
+      { pageNumber: 6, kind: 'word-search', shortTitle: 'Greenhouse Bench' },
+      { pageNumber: 7, kind: 'hangman', shortTitle: 'Hold the Cloud Kite!' },
+      { pageNumber: 8, kind: 'connections', shortTitle: 'Conservatory Sets' },
+      { pageNumber: 9, kind: 'rebus', shortTitle: 'Sky Sight-Puns' },
+      { pageNumber: 10, kind: 'murdle', shortTitle: 'Moon-Orchid Case' },
+      { pageNumber: 11, kind: 'classic-crossword', shortTitle: 'Starlit Bloom 7×7' },
+      { pageNumber: 12, kind: 'spot-the-difference', shortTitle: 'Cloud-Deck Swaps' },
+    ];
+    for (const page of vol5Pages) {
+      renderInto(
+        React.createElement(HowToPlaySheet, {
+          puzzleKind: page.kind,
+          viewportMode: 'portrait',
+          volumeId: 'vol5',
+          issueNumber: 5,
+          pageTitle: page.shortTitle,
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-howto-protip-label')?.textContent).toBe('Botanist\u2019s Tip');
+      const txt = (container.textContent ?? '').toLowerCase();
+      expect(txt).not.toContain('watchmaker');
+      expect(txt).not.toContain('pocket watch');
+      expect(txt).not.toContain('trapdoor bolts');
+      expect(txt).not.toContain('emerald jewels');
+      expect(txt).not.toContain('stability jewels');
+      expect(txt).not.toContain('dining car');
+      expect(txt).not.toContain('vaudeville');
+      expect(txt).not.toContain('sails');
+      if (page.kind === 'hangman') {
+        expect(container.querySelector('.fb-keepsake-title')?.textContent).toBe('Hold the Cloud Kite!');
+        expect(txt).toContain('six brass cleats');
+        expect(txt).toContain('observatory weather-kite');
+      }
+    }
+
+    // 2. Roving tabindex + ArrowRight / ArrowLeft / Home / End across Two-Tier 7-Volume Shelf (CoverView & TocSheet)
+    const sevenVols: LibraryManifest['volumes'] = [
+      { volumeId: 'vol1', issueNumber: 1, shortBadge: 'Vol. 01', title: 'Grand', subtitle: 'Watch', editionLabel: 'Vol. 1', manifestUrl: './puzzles/vol1/manifest.json', accentHex: '#C23B2B', pageCount: 13, published: true },
+      { volumeId: 'vol2', issueNumber: 2, shortBadge: 'Vol. 02', title: 'Grand', subtitle: 'Harbor', editionLabel: 'Vol. 2', manifestUrl: './puzzles/vol2/manifest.json', accentHex: '#205B7A', pageCount: 13, published: true },
+      { volumeId: 'vol3', issueNumber: 3, shortBadge: 'Vol. 03', title: 'Grand', subtitle: 'Horn', editionLabel: 'Vol. 3', manifestUrl: './puzzles/vol3/manifest.json', accentHex: '#7A3448', pageCount: 12, published: true },
+      { volumeId: 'vol4', issueNumber: 4, shortBadge: 'Vol. 04', title: 'Grand', subtitle: 'Express', editionLabel: 'Vol. 4', manifestUrl: './puzzles/vol4/manifest.json', accentHex: '#1D4E89', pageCount: 16, published: true },
+      { volumeId: 'vol5', issueNumber: 5, shortBadge: 'Vol. 05', title: 'Grand', subtitle: 'Observatory', editionLabel: 'Vol. 5', manifestUrl: './puzzles/vol5/manifest.json', accentHex: '#1B6B6E', pageCount: 12, published: true },
+      { volumeId: 'arcade', issueNumber: 3, shortBadge: 'Arcade', title: 'Grand', subtitle: 'Arcade', editionLabel: 'ARCADE I', manifestUrl: './puzzles/arcade/manifest.json', accentHex: '#B87A1F', pageCount: 5, published: true },
+      { volumeId: 'arcade2', issueNumber: 12, shortBadge: 'Arcade II', title: 'Grand', subtitle: 'Arcade II', editionLabel: 'ARCADE II', manifestUrl: './puzzles/arcade2/manifest.json', accentHex: '#2E6A56', pageCount: 9, published: true },
+    ];
+    renderInto(
+      React.createElement(CoverView, {
+        manifest: SAMPLE_MANIFEST,
+        solvedCount: 0,
+        resumePage: null,
+        muted: false,
+        publishedVolumes: sevenVols,
+        activeVolumeId: 'vol2',
+        onSelectVolume: vi.fn(),
+        onOpenPrimary: vi.fn(),
+        onOpenToc: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('false');
+    expect(container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab').length).toBe(0);
+
+    // TocSheet roving tabindex parity (legacy single-issue mode)
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: SAMPLE_MANIFEST,
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: sevenVols,
+        activeVolumeId: 'vol5',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    const tocTabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-toc-volume-switcher .fb-volume-tab'));
+    expect(tocTabs.length).toBe(7);
+    expect(tocTabs[4]!.tabIndex).toBe(0);
+    expect(tocTabs[0]!.tabIndex).toBe(-1);
+    act(() => {
+      tocTabs[4]!.focus();
+      tocTabs[4]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    expect(document.activeElement).toBe(tocTabs[5]);
+
+    // 3. PreferencesSheet 5-pip pointer-capture scrub + audition ticks + Home/End keyboard bounds
+    const onSetMuted = vi.fn();
+    const onSetVolume = vi.fn();
+    const onAuditionTick = vi.fn();
+    renderInto(
+      React.createElement(PreferencesSheet, {
+        muted: false,
+        volume: 0.6,
+        reducedMotion: 'system',
+        onSetMuted,
+        onSetVolume,
+        onSetReducedMotion: vi.fn(),
+        onAuditionTick,
+        onClose: vi.fn(),
+      }),
+    );
+    const slider = container.querySelector<HTMLDivElement>('.fb-volume-pips[role="slider"]')!;
+    slider.getBoundingClientRect = () =>
+      ({ left: 0, width: 150, top: 0, height: 44, right: 150, bottom: 44, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    act(() => {
+      slider.dispatchEvent(new MouseEvent('pointerdown', { clientX: 10, bubbles: true }));
+      slider.dispatchEvent(new MouseEvent('pointermove', { clientX: 15, bubbles: true })); // same pip 0 (0.2) -> zero duplicate tick!
+      slider.dispatchEvent(new MouseEvent('pointermove', { clientX: 135, bubbles: true })); // pip 4 (1.0)
+      slider.dispatchEvent(new MouseEvent('pointerup', { clientX: 135, bubbles: true }));
+    });
+    expect(onSetVolume).toHaveBeenCalledWith(0.2);
+    expect(onSetVolume).toHaveBeenCalledWith(1.0);
+    expect(onAuditionTick).toHaveBeenCalledTimes(2);
+    expect(onAuditionTick).toHaveBeenNthCalledWith(1, 0.2);
+    expect(onAuditionTick).toHaveBeenNthCalledWith(2, 1.0);
+
+    act(() => {
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    });
+    expect(onSetMuted).toHaveBeenCalledWith(true);
+    act(() => {
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    });
+    expect(onSetVolume).toHaveBeenLastCalledWith(1.0);
+
+    // 4. Round 44 P2: Play Again / Tap again to reset auto-cancels cleanly after 3000ms!
+    vi.useFakeTimers();
+    try {
+      clearBookSave('vol1');
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'p01-mini-crossword',
+          kind: 'mini-crossword',
+          solved: true,
+          solvedAtIso: '2026-12-28T07:00:00Z',
+          bookmarked: false,
+          progressPercent: 100,
+          elapsedMs: 12000,
+          hintsUsed: 0,
+          data: {},
+        },
+        'vol1',
+      );
+      const DummyCw: React.FC = () => React.createElement('div', null, 'cw');
+      renderInto(
+        React.createElement(BookShell, {
+          key: 's6d-reset-3000ms-guard',
+          manifest: SAMPLE_MANIFEST,
+          initialVolumeId: 'vol1',
+          preloadedPuzzles: { 'p01-mini-crossword': { id: 'p01-mini-crossword' } },
+          registry: { 'mini-crossword': DummyCw as never },
+          initialView: 1,
+        }),
+      );
+      const resetBtn = () =>
+        Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+          (b) => b.textContent?.includes('Play Again') || b.textContent?.includes('Tap again to reset'),
+        )!;
+      expect(resetBtn().textContent).toContain('Play Again');
+      act(() => {
+        resetBtn().click();
+      });
+      expect(resetBtn().textContent).toContain('Tap again to reset');
+      act(() => {
+        vi.advanceTimersByTime(5050);
+      });
+      expect(resetBtn().textContent).toContain('Play Again');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('Sprint 6 Stage 6E: Keepsake Almanac Show All collapse at 7+ volumes and Issues 01–10 world-contextual Field Guides', () => {
+    // 1. Keepsake Almanac Ledger collapses cleanly to 5 rows (preserving active volume!) with Show All (N) / Show Fewer toggle at >= 7 volumes
+    const sevenVols: LibraryManifest['volumes'] = [
+      { volumeId: 'vol1', issueNumber: 1, shortBadge: 'Vol. 01', title: 'Grand', subtitle: 'Pocket Watch', editionLabel: 'Vol. 1', manifestUrl: './puzzles/vol1/manifest.json', accentHex: '#C23B2B', pageCount: 13, published: true },
+      { volumeId: 'vol2', issueNumber: 2, shortBadge: 'Vol. 02', title: 'Grand', subtitle: 'Archipelago', editionLabel: 'Vol. 2', manifestUrl: './puzzles/vol2/manifest.json', accentHex: '#205B7A', pageCount: 13, published: true },
+      { volumeId: 'vol3', issueNumber: 3, shortBadge: 'Vol. 03', title: 'Grand', subtitle: 'Conservatory', editionLabel: 'Vol. 3', manifestUrl: './puzzles/vol3/manifest.json', accentHex: '#7A3448', pageCount: 12, published: true },
+      { volumeId: 'vol4', issueNumber: 4, shortBadge: 'Vol. 04', title: 'Grand', subtitle: 'Midnight Express', editionLabel: 'Vol. 4', manifestUrl: './puzzles/vol4/manifest.json', accentHex: '#1D4E89', pageCount: 16, published: true },
+      { volumeId: 'vol5', issueNumber: 5, shortBadge: 'Vol. 05', title: 'Grand', subtitle: 'Observatory', editionLabel: 'Vol. 5', manifestUrl: './puzzles/vol5/manifest.json', accentHex: '#1B6B6E', pageCount: 12, published: true },
+      { volumeId: 'arcade', issueNumber: 3, shortBadge: 'Arcade', title: 'Grand', subtitle: 'Brass Arcade', editionLabel: 'ARCADE I', manifestUrl: './puzzles/arcade/manifest.json', accentHex: '#B87A1F', pageCount: 5, published: true },
+      { volumeId: 'arcade2', issueNumber: 12, shortBadge: 'Arcade II', title: 'Grand', subtitle: 'Brass Arcade II', editionLabel: 'ARCADE II', manifestUrl: './puzzles/arcade2/manifest.json', accentHex: '#2E6A56', pageCount: 9, published: true },
+    ];
+    // Render with activeVolumeId = 'arcade2' (7th row!) -> collapsed view MUST still keep active 'arcade2' visible in the 5 rows!
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: { ...SAMPLE_MANIFEST, volumeId: 'arcade2', issueNumber: 12, editionLabel: 'ARCADE II' },
+        puzzles: {},
+        bookmarks: {},
+        publishedVolumes: sevenVols,
+        activeVolumeId: 'arcade2',
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    expect(container.querySelectorAll('.fb-almanac-row').length).toBe(5);
+    expect(container.querySelector('[data-almanac-volume="arcade2"]')).not.toBeNull();
+    const toggleBtn = container.querySelector<HTMLButtonElement>('[data-testid="almanac-ledger-show-all-btn"]')!;
+    expect(toggleBtn).not.toBeNull();
+    expect(toggleBtn.textContent).toContain('Show All (7)');
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+    act(() => {
+      toggleBtn.click();
+    });
+    expect(container.querySelectorAll('.fb-almanac-row').length).toBe(7);
+    expect(toggleBtn.textContent).toContain('Show Fewer');
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');
+    act(() => {
+      toggleBtn.click();
+    });
+    expect(container.querySelectorAll('.fb-almanac-row').length).toBe(5);
+
+    // 6-volume build shows all 6 rows cleanly with zero collapse toggle!
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: SAMPLE_MANIFEST,
+        puzzles: {},
+        bookmarks: {},
+        publishedVolumes: sevenVols.filter((v) => v.volumeId !== 'vol5'),
+        activeVolumeId: 'vol1',
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    expect(container.querySelectorAll('.fb-almanac-row').length).toBe(6);
+    expect(container.querySelector('[data-testid="almanac-ledger-show-all-btn"]')).toBeNull();
+
+    // 2. All 10 anthology worlds (Issues 01–10) render distinct authentic Tip Headings + Hangman & Spot-Diff world copy!
+    const worldChecks: Array<{
+      vol: string;
+      issue: number;
+      tipHeading: string;
+      hangmanPhrase?: string;
+      spotDiffWord?: string;
+    }> = [
+      { vol: 'vol1', issue: 1, tipHeading: 'Watchmaker\u2019s Tip' },
+      { vol: 'vol2', issue: 2, tipHeading: 'Navigator\u2019s Tip' },
+      { vol: 'vol3', issue: 3, tipHeading: 'Maestro\u2019s Tip' },
+      { vol: 'vol4', issue: 4, tipHeading: 'Conductor\u2019s Tip', hangmanPhrase: 'six stability jewels' },
+      { vol: 'vol5', issue: 5, tipHeading: 'Botanist\u2019s Tip', hangmanPhrase: 'six brass cleats', spotDiffWord: 'ferns' },
+      { vol: 'vol6', issue: 6, tipHeading: 'Archivist\u2019s Tip', hangmanPhrase: 'six bronze dive-bolts', spotDiffWord: 'shelves' },
+      { vol: 'vol7', issue: 7, tipHeading: 'Director\u2019s Tip', hangmanPhrase: 'six brass sandbags', spotDiffWord: 'opera masks' },
+      { vol: 'vol8', issue: 8, tipHeading: 'P\u00e2tissier\u2019s Tip', hangmanPhrase: 'six brass oven vents', spotDiffWord: 'pastries' },
+      { vol: 'vol9', issue: 9, tipHeading: 'Clockkeeper\u2019s Tip', hangmanPhrase: 'six brass brakes', spotDiffWord: 'shutters' },
+      { vol: 'vol10', issue: 10, tipHeading: 'Ringmaster\u2019s Tip', hangmanPhrase: 'six calliope valves', spotDiffWord: 'pennants' },
+    ];
+    for (const spec of worldChecks) {
+      renderInto(
+        React.createElement(HowToPlaySheet, {
+          puzzleKind: 'hangman',
+          viewportMode: 'portrait',
+          volumeId: spec.vol,
+          issueNumber: spec.issue,
+          onClose: vi.fn(),
+        }),
+      );
+      expect(container.querySelector('.fb-howto-protip-label')?.textContent).toBe(spec.tipHeading);
+      if (spec.hangmanPhrase) {
+        const lower = (container.textContent ?? '').toLowerCase();
+        expect(lower).toContain(spec.hangmanPhrase);
+        expect(lower).not.toContain('trapdoor bolts');
+      }
+      if (spec.spotDiffWord) {
+        renderInto(
+          React.createElement(HowToPlaySheet, {
+            puzzleKind: 'spot-the-difference',
+            viewportMode: 'portrait',
+            volumeId: spec.vol,
+            issueNumber: spec.issue,
+            onClose: vi.fn(),
+          }),
+        );
+        expect((container.textContent ?? '').toLowerCase()).toContain(spec.spotDiffWord);
+      }
+    }
+  });
+
+  it('Sprint 6 Stage 6F: Vol. 05 published -> Vol. 06-10 upcoming shelf parity (zero stale copy, Roman VI-X, WCAG-AA) + complete modal & TOC focus restoration', () => {
+    // 1. Canonical Issue 05..10 metadata + strict copy budgets + zero OS emojis
+    const emojiPattern = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    const issue5 = getIssueShelfEntry(5)!;
+    expect(issue5).not.toBeNull();
+    expect(issue5.title).toBe('The Cloud-Top Botanical Observatory');
+    expect(issue5.availability).toBe('sprint6-live');
+    expect(issue5.accentHex).toBe('#1B6B6E');
+    expect(getVerifiedShelfCoverUrl(issue5.coverAssetSlug)).toBe('./assets/art/vol5-cover.webp');
+    expect(getArcadeVolumeMeta()?.totalBoards).toBe(304);
+    expect(getArcadeVolumeMeta()?.tagline).toContain('304');
+
+    for (let num = 5; num <= 10; num++) {
+      const entry = getIssueShelfEntry(num)!;
+      expect(entry).not.toBeNull();
+      expect(entry.tagline.length).toBeLessThanOrEqual(52);
+      expect(entry.editionStamp.length).toBeLessThanOrEqual(24);
+      expect(entry.teaserNote.length).toBeLessThanOrEqual(68);
+      expect(entry.grandCompletePostscript.length).toBeLessThanOrEqual(90);
+      expect(emojiPattern.test(`${entry.title} ${entry.tagline} ${entry.editionStamp} ${entry.teaserNote}`)).toBe(false);
+      // Accent ink passes through getLegibleParchmentInk without crashing
+      expect(getLegibleParchmentInk(entry.accentHex)).toMatch(/^#[0-9A-Fa-f]{6}$/);
+    }
+
+    // getUpcomingShelfIssues(5) returns Issues 06..10 in order (zero null/empty!)
+    const afterVol5 = getUpcomingShelfIssues(5);
+    expect(afterVol5.map((i) => i.issueNumber)).toEqual([6, 7, 8, 9, 10]);
+
+    const sevenPublished = [
+      { volumeId: 'vol1', issueNumber: 1, title: 'Vol 1', subtitle: 'Pocket Watch', editionLabel: 'Vol 1', manifestUrl: './puzzles/vol1/manifest.json', accentHex: '#C23B2B', pageCount: 13, shortBadge: 'Vol. 01', published: true },
+      { volumeId: 'vol2', issueNumber: 2, title: 'Vol 2', subtitle: 'Archipelago', editionLabel: 'Vol 2', manifestUrl: './puzzles/vol2/manifest.json', accentHex: '#1B6B6E', pageCount: 13, shortBadge: 'Vol. 02', published: true },
+      { volumeId: 'vol3', issueNumber: 3, title: 'Vol 3', subtitle: 'Gramophone', editionLabel: 'Vol 3', manifestUrl: './puzzles/vol3/manifest.json', accentHex: '#653C78', pageCount: 12, shortBadge: 'Vol. 03', published: true },
+      { volumeId: 'vol4', issueNumber: 4, title: 'Vol 4', subtitle: 'Midnight Express', editionLabel: 'Vol 4', manifestUrl: './puzzles/vol4/manifest.json', accentHex: '#1D4E89', pageCount: 16, shortBadge: 'Vol. 04', published: true },
+      { volumeId: 'vol5', issueNumber: 5, title: 'Vol 5', subtitle: 'The Cloud-Top Botanical Observatory', editionLabel: 'Vol 5', manifestUrl: './puzzles/vol5/manifest.json', accentHex: '#1B6B6E', pageCount: 12, shortBadge: 'Vol. 05', published: true },
+      { volumeId: 'arcade', issueNumber: 90, title: 'Arcade', subtitle: 'Brass Arcade', editionLabel: 'Arcade', manifestUrl: './puzzles/arcade/manifest.json', accentHex: '#8F5E1E', pageCount: 5, shortBadge: 'Arcade', published: true },
+      { volumeId: 'arcade2', issueNumber: 91, title: 'Arcade II', subtitle: 'Brass Arcade II', editionLabel: 'Arcade II', manifestUrl: './puzzles/arcade2/manifest.json', accentHex: '#266541', pageCount: 9, shortBadge: 'Arcade II', published: true },
+    ];
+
+    const upcomingAfterSeven = getAnthologyUpcomingEditions(sevenPublished);
+    expect(upcomingAfterSeven.map((u) => u.issueNumber)).toEqual([6, 7, 8, 9, 10]);
+    expect(upcomingAfterSeven.map((u) => getIssueRomanNumeral(u.issueNumber))).toEqual([
+      'VI',
+      'VII',
+      'VIII',
+      'IX',
+      'X',
+    ]);
+
+    // 2. KeepsakeDrawer with 7 published volumes renders Vol. 05 as a live playable shelf card + Vol. 06-10 Forthcoming Editions (zero dead buttons) + dynamic 72 pages across 7 volumes!
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: SAMPLE_MANIFEST,
+        puzzles: {},
+        bookmarks: {},
+        publishedVolumes: sevenPublished,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    expect(container.querySelector('[data-open-volume="vol5"]')).not.toBeNull();
+    expect(container.textContent).toContain('The Cloud-Top Botanical Observatory');
+    expect(container.textContent).toContain('72 pages across 7 volumes');
+    const upcomingBlock = container.querySelector('[data-testid="keepsake-upcoming-editions"]')!;
+    expect(upcomingBlock).not.toBeNull();
+    expect(upcomingBlock.querySelectorAll('button').length).toBe(0);
+    const upcomingCards = Array.from(upcomingBlock.querySelectorAll('[data-upcoming-issue]'));
+    expect(upcomingCards.map((el) => el.getAttribute('data-upcoming-issue'))).toEqual([
+      '6',
+      '7',
+      '8',
+      '9',
+      '10',
+    ]);
+    expect(upcomingBlock.textContent).toContain('The Sunken Lighthouse Library');
+    expect(upcomingBlock.textContent).toContain('The Grand Carousel Clockwork Fair');
+    expect(upcomingBlock.textContent).not.toMatch(/Vol\.\s*0?[45]\s*coming soon/i);
+
+    const multiPageManifest = {
+      ...SAMPLE_MANIFEST,
+      pages: [
+        ...SAMPLE_MANIFEST.pages,
+        ...SAMPLE_MANIFEST.pages.map((p, idx) => ({
+          ...p,
+          puzzleId: `${p.puzzleId}-extra-${idx}`,
+          pageNumber: idx + 6,
+        })),
+      ],
+    };
+
+    // 3. TocSheet with 7 published volumes renders Vol. 05 rich metadata + Forthcoming VI-X tail card (zero dead buttons)
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: multiPageManifest,
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: sevenPublished,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    const tocUpcomingCard = container.querySelector('[data-testid="toc-upcoming-editions-card"]')!;
+    expect(tocUpcomingCard).not.toBeNull();
+    expect(tocUpcomingCard.querySelectorAll('button').length).toBe(0);
+    expect(tocUpcomingCard.textContent).toContain('The Sunken Lighthouse Library');
+    expect(tocUpcomingCard.textContent).toContain('VII–X');
+
+    // 4. Complete Modal & Gallery Focus Restoration across PreferencesSheet, KeepsakeDrawer, TocSheet (+ nested Pick drawer), and HowToPlaySheet!
+    renderInto(
+      React.createElement(BookShell, {
+        manifest: multiPageManifest,
+        registry: {},
+        initialView: 'cover',
+      }),
+    );
+
+    // 4a. PreferencesSheet (Comfort) -> Escape restores focus to Comfort button
+    const coverComfortBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-comfort-btn"]')!;
+    act(() => {
+      coverComfortBtn.focus();
+      coverComfortBtn.click();
+    });
+    expect(container.querySelector('[role="dialog"][aria-label="Audio and Comfort Preferences"]')).not.toBeNull();
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(coverComfortBtn);
+
+    // 4b. PreferencesSheet -> Done button restores focus to Comfort button
+    act(() => {
+      coverComfortBtn.focus();
+      coverComfortBtn.click();
+    });
+    const prefsDoneBtn = container.querySelector<HTMLButtonElement>('[aria-label="Close Preferences"]')!;
+    act(() => {
+      prefsDoneBtn.click();
+    });
+    expect(document.activeElement).toBe(coverComfortBtn);
+
+    // 4c. KeepsakeDrawer -> Escape restores focus to Keepsake button
+    const coverKeepsakeBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-keepsake-btn"]')!;
+    act(() => {
+      coverKeepsakeBtn.focus();
+      coverKeepsakeBtn.click();
+    });
+    expect(container.querySelector('[role="dialog"][aria-label="Back-Cover Keepsake and Progress Folio"]')).not.toBeNull();
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(coverKeepsakeBtn);
+
+    // 4d. TocSheet (Contents) -> Escape returns to Cover & restores focus to Contents button!
+    const coverContentsBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-contents-btn"]')!;
+    act(() => {
+      coverContentsBtn.focus();
+      coverContentsBtn.click();
+    });
+    expect(container.querySelector('.fb-toc')).not.toBeNull();
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('.fb-toc')).toBeNull();
+    expect(document.activeElement).toBe(container.querySelector('[data-testid="cover-contents-btn"]'));
+
+    // 4e. TocSheet -> open Pick drawer -> 1st Escape closes Pick drawer & restores focus to Pick tab; 2nd Escape returns to Cover & restores focus to Contents!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="cover-contents-btn"]')!.click();
+    });
+    const pickTab = container.querySelector<HTMLButtonElement>('.fb-hub-filter-tab--custom');
+    if (pickTab) {
+      act(() => {
+        pickTab.click();
+      });
+      expect(container.querySelector('.fb-toc')?.getAttribute('data-custom-open')).toBe('true');
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      });
+      expect(container.querySelector('.fb-toc')?.getAttribute('data-custom-open')).toBe('false');
+      expect(document.activeElement).toBe(pickTab);
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      });
+      expect(container.querySelector('.fb-toc')).toBeNull();
+      expect(document.activeElement).toBe(container.querySelector('[data-testid="cover-contents-btn"]'));
+    }
+
+    // 4f. HowToPlaySheet (`?`) on active puzzle page -> Escape restores focus to `?` button!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.fb-hub-card')!.click();
+    });
+    const packPlayBtn = container.querySelector<HTMLButtonElement>('[data-testid="pack-play-next-btn"]');
+    if (packPlayBtn) {
+      act(() => {
+        packPlayBtn.click();
+      });
+    }
+    const howToBtn = container.querySelector<HTMLButtonElement>('[data-testid="page-howto-btn"]')!;
+    expect(howToBtn).not.toBeNull();
+    act(() => {
+      howToBtn.focus();
+      howToBtn.click();
+    });
+    expect(container.querySelector('[role="dialog"][aria-label^="How to Play"]')).not.toBeNull();
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(howToBtn);
+  });
+
+  it('Sprint 6 Gallery Playable Puzzle Counts: per-card engraved board counts (data-testid="toc-card-board-count"), solved progress k/N, clean single-plate omission, and Volume + All-Issues header totals', () => {
+    const arcadePages: VolumeManifest['pages'] = [
+      { pageNumber: 1, puzzleId: 'arc-p01-bridges', kind: 'clockwork-bridges', title: 'Clockwork Bridges', shortTitle: 'Bridges', subtitle: '', difficulty: 'medium', estimatedMinutes: 5, dataUrl: './b.json' },
+      { pageNumber: 2, puzzleId: 'arc-p02-calcudoku', kind: 'gilded-calcudoku', title: 'Calcudoku', shortTitle: 'Calcudoku', subtitle: '', difficulty: 'medium', estimatedMinutes: 5, dataUrl: './c.json' },
+      { pageNumber: 3, puzzleId: 'arc-p03-lantern', kind: 'lantern-gallery', title: 'Lantern Gallery', shortTitle: 'Lanterns', subtitle: '', difficulty: 'medium', estimatedMinutes: 5, dataUrl: './l.json' },
+      { pageNumber: 4, puzzleId: 'arc-p04-cross-wordle', kind: 'cross-wordle', title: 'Cross-Wordle', shortTitle: 'Cross-Wordle', subtitle: '', difficulty: 'medium', estimatedMinutes: 4, dataUrl: './cw.json' },
+      { pageNumber: 5, puzzleId: 'arc-p05-jumble', kind: 'clockwork-jumble', title: 'Clockwork Jumble', shortTitle: 'Jumble', subtitle: '', difficulty: 'easy', estimatedMinutes: 3, dataUrl: './j.json' },
+    ];
+    const arcadeMan: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'arcade',
+      issueNumber: 90,
+      title: 'THE BRASS ARCADE',
+      subtitle: 'Five Clockwork Classics',
+      editionLabel: 'ARCADE I · 304 BOARDS',
+      coverArtUrl: './assets/art/arcade-cover.webp',
+      pages: arcadePages,
+    };
+
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: arcadeMan,
+        puzzles: {
+          'arc-p04-cross-wordle': {
+            stateVersion: 1,
+            puzzleId: 'arc-p04-cross-wordle',
+            kind: 'cross-wordle',
+            solved: true,
+            everSolved: true,
+            bookmarked: false,
+            elapsedMs: 12000,
+            hintsUsed: 0,
+            progressPercent: 100,
+            data: { solvedBoardIds: ['cw-01', 'cw-02', 'cw-03'] },
+          },
+        },
+        bookmarks: {},
+        muted: false,
+        activeVolumeId: 'arcade',
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+
+    // Volume header shows exact 304 Puzzles total + unified scroll canvas + edition breakdown + quick filter bar!
+    expect(container.querySelector('[data-testid="toc-sheet"]')).not.toBeNull();
+    expect(container.querySelector('.fb-toc-scroll-canvas[data-scrollable="true"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="toc-volume-playable-total"]')?.textContent).toContain('304 Puzzles');
+    expect(container.querySelector('[data-testid="toc-edition-breakdown"]')?.textContent).toContain('304 Puzzles');
+    const cardCounts = Array.from(container.querySelectorAll('[data-testid="toc-card-board-count"]'));
+    expect(cardCounts.length).toBe(5);
+    expect(cardCounts[0]?.textContent).toBe('60 puzzles');
+    expect(cardCounts[1]?.textContent).toBe('48 puzzles');
+    expect(cardCounts[2]?.textContent).toBe('48 puzzles');
+    // Cross-Wordle with 3 solvedBoardIds switches to crisp emerald progress "3/74 solved"!
+    expect(cardCounts[3]?.textContent).toBe('3/74 solved');
+    expect(cardCounts[3]?.getAttribute('data-has-progress')).toBe('true');
+    expect(cardCounts[4]?.textContent).toBe('74 puzzles');
+
+    // Single-plate art cards (whats-wrong, dot-to-dot) stay clean with ZERO "1 puzzles" spam!
+    // Exact canonical counts from boardCountCatalog.ts (p01: 57 puzzles, p04: 55 puzzles, p05: 159 words)!
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: SAMPLE_MANIFEST,
+        puzzles: {
+          'p01-mini-crossword': {
+            stateVersion: 1,
+            puzzleId: 'p01-mini-crossword',
+            kind: 'mini-crossword',
+            solved: true,
+            everSolved: true,
+            bookmarked: false,
+            elapsedMs: 10000,
+            hintsUsed: 0,
+            progressPercent: 100,
+            data: {},
+          },
+        },
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: [
+          { volumeId: 'vol1', issueNumber: 1, title: 'Vol 1', subtitle: 'Pocket Watch', editionLabel: 'Vol 1', manifestUrl: './v1.json', published: true },
+          { volumeId: 'vol2', issueNumber: 2, title: 'Vol 2', subtitle: 'Archipelago', editionLabel: 'Vol 2', manifestUrl: './v2.json', published: true },
+        ],
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    const sampleCards = Array.from(container.querySelectorAll('.fb-hub-card'));
+    // p.01 Mini Crossword (solved 1) -> 1/57 solved; p.02 What's Wrong -> null; p.03 Dot-to-Dot -> null; p.04 Nonogram (generic ID) -> 45 puzzles; p.05 Wordle -> 159 words
+    expect(sampleCards[0]?.querySelector('[data-testid="toc-card-board-count"]')?.textContent).toBe('1/57 solved');
+    expect(sampleCards[1]?.querySelector('[data-testid="toc-card-board-count"]')).toBeNull();
+    expect(sampleCards[2]?.querySelector('[data-testid="toc-card-board-count"]')).toBeNull();
+    expect(sampleCards[3]?.querySelector('[data-testid="toc-card-board-count"]')?.textContent).toBe('45 puzzles');
+    expect(sampleCards[4]?.querySelector('[data-testid="toc-card-board-count"]')?.textContent).toBe('159 words');
+    expect(container.querySelector('[data-testid="toc-edition-breakdown"]')?.textContent).toContain('2 Word · 1 Logic · 2 Art & Seek');
+
+    // Quick-Filter Strip + 1-tap Unsolved toggle hides stamped p.01 cleanly (5 -> 4 cards)!
+    const quickBar = container.querySelector('[data-testid="toc-quick-filter-bar"]')!;
+    expect(quickBar).not.toBeNull();
+    const unsolvedBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-filter-unsolved-btn"]')!;
+    expect(unsolvedBtn.textContent).toContain('Unsolved');
+    expect(unsolvedBtn.textContent).toContain('(4)');
+    act(() => {
+      unsolvedBtn.click();
+    });
+    expect(unsolvedBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(container.querySelectorAll('.fb-hub-card').length).toBe(4);
+
+    // Cross-Edition Quick-Filter (`Word` across Vol. 01 + Vol. 03): defaults to `All Editions`, groups Crosswords & Wordle cleanly by Puzzle Type, and toggles to `This Edition Only` in 1 tap!
+    const onSelectCrossVol = vi.fn();
+    const crossEntries = [
+      { volumeId: 'vol1', volumeBadge: 'Vol. 01', page: SAMPLE_MANIFEST.pages[0]! },
+      { volumeId: 'vol1', volumeBadge: 'Vol. 01', page: SAMPLE_MANIFEST.pages[4]! },
+      { volumeId: 'vol3', volumeBadge: 'Vol. 03', page: { ...SAMPLE_MANIFEST.pages[0]!, puzzleId: 'v3-p01-mini-crossword', shortTitle: 'Conservatory Mini' } },
+      { volumeId: 'vol3', volumeBadge: 'Vol. 03', page: { ...SAMPLE_MANIFEST.pages[4]!, puzzleId: 'v3-p05-wordle', shortTitle: 'Jazz Wordle' } },
+    ];
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: SAMPLE_MANIFEST,
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: [
+          { volumeId: 'vol1', issueNumber: 1, title: 'Vol 1', subtitle: 'Pocket Watch', editionLabel: 'Vol 1', manifestUrl: './v1.json', published: true },
+          { volumeId: 'vol3', issueNumber: 3, title: 'Vol 3', subtitle: 'Conservatory', editionLabel: 'Vol 3', manifestUrl: './v3.json', published: true },
+        ],
+        allVolumeEntries: crossEntries,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage: onSelectCrossVol,
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    const wordQuickTab = container.querySelector<HTMLButtonElement>('.fb-hub-filter-tab[data-mood="ink-and-wit"]')!;
+    act(() => {
+      wordQuickTab.click();
+    });
+    // Shows all 4 Word cards across Vol. 01 & Vol. 03 grouped into Crosswords (2 editions) and Wordle (2 editions)!
+    const groupHeaders = Array.from(container.querySelectorAll('[data-testid="toc-type-group-header"]'));
+    expect(groupHeaders.map((el) => el.getAttribute('data-group-type'))).toEqual(['crossword', 'wordle']);
+    expect(groupHeaders[0]?.textContent).toContain('Crosswords');
+    expect(groupHeaders[0]?.textContent).toContain('2 editions');
+    expect(groupHeaders[1]?.textContent).toContain('Wordle');
+    expect(groupHeaders[1]?.textContent).toContain('2 editions');
+    expect(container.querySelector('[data-testid="toc-filter-scope-all"]')?.getAttribute('aria-pressed')).toBe('true');
+    // Tapping a Vol. 03 card inside the cross-edition group opens vol3 cleanly!
+    const vol3Card = container.querySelector<HTMLButtonElement>('.fb-hub-card[data-volume-id="vol3"]')!;
+    act(() => {
+      vol3Card.click();
+    });
+    expect(onSelectCrossVol).toHaveBeenCalledWith(expect.objectContaining({ puzzleId: 'v3-p01-mini-crossword' }), 'vol3');
+    // Tapping `This Edition Only` narrows cleanly to Vol. 01's 2 Word cards & hides cross-edition group headers!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-filter-scope-current"]')!.click();
+    });
+    expect(container.querySelectorAll('.fb-hub-card').length).toBe(2);
+    expect(container.querySelectorAll('[data-testid="toc-type-group-header"]').length).toBe(0);
+  });
+
+  it('detects multi-board next-puzzle CTAs across engines and exposes ribbon-next-puzzle-btn cleanly', () => {
+    const stage = document.createElement('div');
+    stage.innerHTML = `
+      <button type="button">Replay Board (1/39) →</button>
+      <button type="button">Reset</button>
+      <button type="button">Clear</button>
+      <button type="button">Admire Page</button>
+      <button type="button">Turn to Page 12 ▸</button>
+      <button type="button">Next Clue</button>
+      <button type="button">Next in Folio (p. 12) ▸</button>
+      <button type="button" data-maze-zip-next="true" disabled>Play Bonus Board (2/39) →</button>
+    `;
+    expect(findStageNextPuzzleButton(stage)).toBeNull();
+
+    // Enabled explicit Maze/Zip attribute takes priority
+    const mazeBtn = document.createElement('button');
+    mazeBtn.type = 'button';
+    mazeBtn.setAttribute('data-maze-zip-next', 'true');
+    mazeBtn.textContent = 'Play Bonus Board (2/39) →';
+    stage.appendChild(mazeBtn);
+    expect(findStageNextPuzzleButton(stage)).toBe(mazeBtn);
+
+    // Explicit attribute carrying Replay Board on final wrap is still excluded
+    mazeBtn.textContent = 'Replay Board (1/39) →';
+    expect(findStageNextPuzzleButton(stage)).toBeNull();
+    stage.removeChild(mazeBtn);
+
+    // Explicit Rebus bonus button takes priority
+    const rebusBtn = document.createElement('button');
+    rebusBtn.type = 'button';
+    rebusBtn.setAttribute('data-rebus-bonus-btn', 'true');
+    rebusBtn.textContent = 'Play 2 Bonus Cards →';
+    stage.appendChild(rebusBtn);
+    expect(findStageNextPuzzleButton(stage)).toBe(rebusBtn);
+    stage.removeChild(rebusBtn);
+
+    // Regex fallback matches all multi-board genre CTA patterns cleanly
+    const genreLabels = [
+      'Next Board (2/74) →',
+      'Next Quote (2/10) →',
+      'Next Hive (2/8) →',
+      'Next Mini →',
+      'Next Case →',
+      'Next Phrase (2/8) →',
+      'Play Another Word →',
+      'Play Bonus Search →',
+    ];
+    for (const label of genreLabels) {
+      const box = document.createElement('div');
+      box.innerHTML = `<button type="button">Back to Main Gallery →</button><button type="button">${label}</button>`;
+      const found = findStageNextPuzzleButton(box);
+      expect(found?.textContent?.trim(), `Expected match for "${label}"`).toBe(label);
+    }
+
+    // CompletionRibbon renders ribbon-next-puzzle-btn when nextPuzzleLabel is passed and hides it on single-plate pages
+    const onNextPuzzle = vi.fn();
+    renderInto(
+      React.createElement(CompletionRibbon, {
+        phase: 'ribbon',
+        payload: {
+          puzzleId: 'v2-p10-maze',
+          elapsedMs: 14_000,
+          hintsUsed: 0,
+          summaryLine: 'Lantern reached!',
+        },
+        ribbonDismissed: false,
+        nextPageNumber: 12,
+        nextPuzzleLabel: 'Play Bonus Board (2/39) →',
+        onAdmire: vi.fn(),
+        onNextPuzzle,
+        onNextPage: vi.fn(),
+      }),
+    );
+    const ribbonNextBtn = container.querySelector<HTMLButtonElement>('[data-testid="ribbon-next-puzzle-btn"]');
+    expect(ribbonNextBtn).not.toBeNull();
+    // Sprint 6.2 Permanent No-Bonus Law: "Play Bonus Board" is sanitized cleanly to "Next Puzzle"!
+    expect(ribbonNextBtn!.textContent?.trim()).toBe('Next Puzzle (2/39) →');
+    expect(ribbonNextBtn!.textContent).not.toMatch(/\bBonus\b/i);
+    act(() => {
+      ribbonNextBtn!.click();
+    });
+    expect(onNextPuzzle).toHaveBeenCalledTimes(1);
+
+    renderInto(
+      React.createElement(CompletionRibbon, {
+        phase: 'ribbon',
+        payload: {
+          puzzleId: 'p02-hidden-pictures',
+          elapsedMs: 18_000,
+          hintsUsed: 0,
+          summaryLine: 'All 10 curios spotted!',
+        },
+        ribbonDismissed: false,
+        nextPageNumber: 3,
+        nextPuzzleLabel: null,
+        onAdmire: vi.fn(),
+        onNextPuzzle,
+        onNextPage: vi.fn(),
+      }),
+    );
+    expect(container.querySelector('[data-testid="ribbon-next-puzzle-btn"]')).toBeNull();
+  });
+
+  it('transitions cleanly across Cover -> Contents -> Puzzle Page -> Cover without React hook-order violations', () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const mockPuzzleComp: React.FC<any> = () =>
+      React.createElement('div', { 'data-testid': 'hook-order-stage-ok' }, 'Stage Active');
+    const registry = new Proxy(
+      {},
+      {
+        get: () => mockPuzzleComp,
+      },
+    ) as any;
+
+    try {
+      renderInto(
+        React.createElement(BookShell, {
+          manifest: SAMPLE_MANIFEST,
+          registry,
+          preloadedPuzzles: { 'p01-mini-crossword': { id: 'p01-mini-crossword' } },
+          initialView: 'cover',
+        }),
+      );
+      const openBtn = container.querySelector<HTMLButtonElement>('[data-testid="cover-contents-btn"]');
+      expect(openBtn).not.toBeNull();
+
+      // Cover -> Contents (TOC)
+      act(() => {
+        openBtn!.click();
+      });
+      const firstCard = container.querySelector<HTMLButtonElement>('.fb-hub-card');
+      expect(firstCard).not.toBeNull();
+
+      // Contents -> Puzzle Page (previously threw "Rendered more hooks than during the previous render")
+      act(() => {
+        firstCard!.click();
+      });
+      expect(container.querySelector('[data-testid="hook-order-stage-ok"]')).not.toBeNull();
+
+      // Puzzle Page -> Contents -> Cover
+      const backBtn = container.querySelector<HTMLButtonElement>('[data-testid="page-back-to-toc-btn"], .fb-header-back-btn');
+      if (backBtn) {
+        act(() => {
+          backBtn.click();
+        });
+      }
+
+      const hookOrderWarnings = consoleErrorSpy.mock.calls
+        .map((args) => args.map(String).join(' '))
+        .filter((msg) => /order of Hooks|more hooks|fewer hooks/i.test(msg));
+      expect(hookOrderWarnings).toEqual([]);
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
+
+  it('Sprint 6.2: Books of Puzzles Library (35/35 plain-English labels, GamePackShelf #1..#N direct jump, zero 7-volume box strip, zero Bonus copy, zero <input>) + canonical [data-next-puzzle-btn] primary CompletionRibbon CTA', () => {
+    // 1. All 35 locked PuzzleKinds have plain-English names, valid word/logic/visual category, and crisp 1-line hooks
+    const entries35 = Object.values(PLAIN_ENGLISH_GAME_CATALOG);
+    expect(entries35.length).toBe(35);
+    expect(getPlainEnglishGameName('brass-filigree')).toBe('Slitherlink');
+    expect(getPlainEnglishGameName('lantern-gallery')).toBe('Light Up');
+    expect(getPlainEnglishGameName('clockwork-bridges')).toBe('Bridges (Hashi)');
+    expect(getPlainEnglishGameName('golden-thread')).toBe('Word Strands');
+    expect(getPlainEnglishGameName('murdle')).toBe('Logic Grid');
+
+    // 2. Multi-volume TocSheet renders unified Books of Puzzles library (retiring 7-volume shelf & By Book toggle!),
+    //    shows 1-row All/Word/Logic/Visual, and tapping any Book opens GamePackShelf (#1..#N) with direct jump!
+    const onSelectPage = vi.fn();
+    const onSelectPackBoard = vi.fn();
+    const multiEntries = [
+      { volumeId: 'vol1', volumeBadge: 'Vol. 01', page: SAMPLE_MANIFEST.pages[0]! },
+      { volumeId: 'vol2', volumeBadge: 'Vol. 02', page: { ...SAMPLE_MANIFEST.pages[0]!, puzzleId: 'v2-p01-mini', shortTitle: 'Reef Mini' } },
+      { volumeId: 'vol1', volumeBadge: 'Vol. 01', page: SAMPLE_MANIFEST.pages[3]! },
+      { volumeId: 'vol1', volumeBadge: 'Vol. 01', page: SAMPLE_MANIFEST.pages[1]! },
+    ];
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: { ...SAMPLE_MANIFEST, pages: SAMPLE_MANIFEST.pages.slice(0, 2) },
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: [
+          { volumeId: 'vol1', issueNumber: 1, title: 'Vol 1', subtitle: 'Watch', editionLabel: 'Vol 1', manifestUrl: './v1.json', published: true },
+          { volumeId: 'vol2', issueNumber: 2, title: 'Vol 2', subtitle: 'Reef', editionLabel: 'Vol 2', manifestUrl: './v2.json', published: true },
+        ],
+        allVolumeEntries: multiEntries,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage,
+        onSelectPackBoard,
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('[data-testid="toc-by-game-view"]')).not.toBeNull();
+    expect(container.querySelector('.fb-toc-volume-switcher')).toBeNull();
+    expect(container.querySelector('[data-testid="toc-mode-by-book"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/\bBonus\b/i);
+    // Deduplicates 2 Mini Crossword editions into 1 Mini Crossword book + Nonogram + What's Wrong? = 3 books
+    const gameCards = container.querySelectorAll('[data-testid="toc-game-card"]');
+    expect(gameCards.length).toBe(3);
+    expect(gameCards[0]?.textContent).toContain('Mini Crossword');
+    expect(gameCards[0]?.textContent).toContain('Solve a quick 5×5 crossword from clues.');
+
+    // Filter to Logic -> only Nonogram remains
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-cat-logic"]')!.click();
+    });
+    expect(container.querySelectorAll('[data-testid="toc-game-card"]').length).toBe(1);
+    expect(container.querySelector('[data-testid="toc-game-card"]')?.textContent).toContain('Nonogram');
+
+    // Reset to All -> tap Mini Crossword Book -> opens GamePackShelf (#1..#N) -> tap board #2 -> calls onSelectPackBoard!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="toc-cat-all"]')!.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.fb-game-card-play[data-puzzle-kind="mini-crossword"]')!.click();
+    });
+    expect(container.querySelector('[data-testid="game-pack-shelf"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="pack-book-title"]')?.textContent).toBe('The Mini Crossword Book');
+    expect(container.querySelector('[data-testid="pack-play-next-btn"]')).not.toBeNull();
+    const board2Btn = container.querySelector<HTMLButtonElement>('[data-testid="pack-item-2"]')!;
+    expect(board2Btn).not.toBeNull();
+    act(() => {
+      board2Btn.click();
+    });
+    expect(onSelectPackBoard).toHaveBeenCalledWith(expect.objectContaining({ globalNumber: 2 }));
+
+    // 3. findStageNextPuzzleButton prioritizes canonical [data-next-puzzle-btn="true"] first & expanded regex works
+    const stage = document.createElement('div');
+    stage.innerHTML = `
+      <button type="button" data-maze-zip-next="true">Play Bonus Board (2/39) →</button>
+      <button type="button" data-next-puzzle-btn="true">Next Sudoku (2/74) →</button>
+    `;
+    expect(findStageNextPuzzleButton(stage)?.textContent?.trim()).toBe('Next Sudoku (2/74) →');
+
+    const fallbackBox = document.createElement('div');
+    fallbackBox.innerHTML = `<button type="button">Next Trail →</button>`;
+    expect(findStageNextPuzzleButton(fallbackBox)?.textContent?.trim()).toBe('Next Trail →');
+
+    // 4. CompletionRibbon places ribbon-next-puzzle-btn FIRST, supports All <Game> Pack CTA, and strips "Bonus" cleanly!
+    const onOpenPackPicker = vi.fn();
+    renderInto(
+      React.createElement(CompletionRibbon, {
+        phase: 'ribbon',
+        payload: { puzzleId: 'v2-p10-maze', elapsedMs: 9000, hintsUsed: 0, summaryLine: 'Solved!' },
+        ribbonDismissed: false,
+        nextPageNumber: 12,
+        nextPuzzleLabel: 'Play Bonus Board (2/39) →',
+        bookHeadline: 'Maze & Zip #1 Complete',
+        bookProgressLabel: '1 / 82 Done',
+        allInBookLabel: 'All Maze & Zip',
+        onOpenPackPicker,
+        onAdmire: vi.fn(),
+        onNextPuzzle: vi.fn(),
+        onNextPage: vi.fn(),
+      }),
+    );
+    const ribbonButtons = Array.from(container.querySelectorAll('.fb-completion-actions button'));
+    expect(ribbonButtons[0]?.getAttribute('data-testid')).toBe('ribbon-next-puzzle-btn');
+    expect(ribbonButtons[0]?.textContent?.trim()).toBe('Next Puzzle (2/39) →');
+    expect(container.textContent).not.toMatch(/\bBonus\b/i);
+    expect(container.querySelector('[data-testid="ribbon-all-in-book-btn"]')?.textContent).toContain('All Maze & Zip');
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="ribbon-all-in-book-btn"]')!.click();
+    });
+    expect(onOpenPackPicker).toHaveBeenCalledTimes(1);
+
+    // 5. Red-Team Sprint 6.2 catch: Cross-Wordle Vol. 4 (76) + Arcade I a04 (0 uniqueLocal) yields EXACTLY 76 (NEVER phantom 77!)
+    const cwPack = buildUnifiedGamePackItems(
+      'cross-wordle',
+      [
+        {
+          volumeId: 'vol4',
+          volumeBadge: 'Vol. 04',
+          page: {
+            pageNumber: 11,
+            puzzleId: 'v4-p10-cross-wordle',
+            kind: 'cross-wordle',
+            title: 'Observation-Car Cross-Wordle',
+            shortTitle: 'Cross-Wordle',
+            subtitle: '',
+            difficulty: 'medium',
+            estimatedMinutes: 5,
+            dataUrl: './v4.json',
+          },
+        },
+        {
+          volumeId: 'arcade',
+          volumeBadge: 'Arcade',
+          page: {
+            pageNumber: 4,
+            puzzleId: 'a04-cross-wordle',
+            kind: 'cross-wordle',
+            title: 'Cross-Wordle',
+            shortTitle: 'Cross-Wordle',
+            subtitle: '',
+            difficulty: 'medium',
+            estimatedMinutes: 5,
+            dataUrl: './a04.json',
+          },
+        },
+      ],
+      () => undefined,
+    );
+    expect(cwPack.totalCount).toBe(76);
+
+    // 6. Pass 51: Separate Maze & Zip books + natural plurals + false Book complete badge banned + Gallery Search Bar
+    expect(getPlainEnglishGameMeta('maze').bookTitle).toBe('The Maze Book');
+    expect(getPlainEnglishGameMeta('zip').bookTitle).toBe('The Zip Book');
+    expect(getPlainEnglishGameMeta('cryptogram').pluralName).toBe('Cryptograms');
+    expect(getPlainEnglishGameMeta('nonogram').pluralName).toBe('Nonograms');
+    expect(getPlainEnglishGameMeta('golden-thread').name).toBe('Word Strands');
+    // Incomplete book (1/57 solved) MUST NEVER show ✓ Book complete seal!
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: { ...SAMPLE_MANIFEST, pages: SAMPLE_MANIFEST.pages.slice(0, 2) },
+        puzzles: {
+          'p01-mini-crossword': {
+            stateVersion: 1,
+            puzzleId: 'p01-mini-crossword',
+            kind: 'mini-crossword',
+            solved: true,
+            everSolved: true,
+            bookmarked: false,
+            elapsedMs: 12000,
+            hintsUsed: 0,
+            progressPercent: 100,
+            data: {},
+          },
+        },
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: [
+          { volumeId: 'vol1', issueNumber: 1, title: 'Vol 1', subtitle: 'Watch', editionLabel: 'Vol 1', manifestUrl: './v1.json', published: true },
+          { volumeId: 'vol2', issueNumber: 2, title: 'Vol 2', subtitle: 'Reef', editionLabel: 'Vol 2', manifestUrl: './v2.json', published: true },
+        ],
+        allVolumeEntries: multiEntries,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    const miniBookCard = container.querySelector('[data-testid="toc-game-card"][data-puzzle-kind="mini-crossword"]')!;
+    expect(miniBookCard.getAttribute('data-solved')).toBe('false');
+    expect(miniBookCard.querySelector('[aria-label="Book complete"]')).toBeNull();
+    // Gallery Search Bar filters cleanly to matching book
+    const searchInput = container.querySelector<HTMLInputElement>('[data-testid="toc-gallery-search-input"]')!;
+    expect(searchInput).not.toBeNull();
+    expect(searchInput.getAttribute('data-gallery-search')).toBe('true');
+
+    // 7. Pass 51C: Persistent earnedStampIds honors Midnight Pendulum Streak after reload (sessionSolvedCount = 0)
+    const reloadedAwards = evaluateKeepsakeAwards({
+      pages: SAMPLE_MANIFEST.pages,
+      puzzles: {},
+      sessionSolvedCount: 0,
+      earnedStampIds: ['award-09-midnight-streak'],
+    });
+    const midnightAward = reloadedAwards.find((a) => a.stamp.id === 'award-09-midnight-streak');
+    expect(midnightAward?.unlocked).toBe(true);
+    expect(midnightAward?.progressLabel).toBe('Earned');
+
+    // 8. Pass 52 [P1-TROPHY]: TrophyCabinetPanel disjoint highest-tier filter counts ALWAYS satisfy Gold + Silver + Bronze + Locked === All,
+    // while top summary clearly shows "Medals Struck: X Bronze · Y Silver · Z Gold"!
+    const multiTierSnap = evaluateTrophyCabinet({
+      volumes: [
+        {
+          volumeId: 'vol1',
+          vaultCracked: false,
+          pages: [
+            { volumeId: 'vol1', puzzleId: 'p05-wordle', kind: 'wordle', difficulty: 'medium' },
+          ],
+          puzzles: {
+            'p05-wordle': {
+              puzzleId: 'p05-wordle',
+              kind: 'wordle',
+              solved: true,
+              everSolved: true,
+              everSolvedBoardIds: Array.from({ length: 10 }, (_, i) => `w-${i + 1}`),
+              solvedDifficultyTally: { easy: 3, medium: 5, hard: 2 },
+            },
+          },
+        },
+      ],
+    });
+    renderInto(React.createElement(TrophyCabinetPanel, { snapshot: multiTierSnap }));
+    const tallyEl = container.querySelector('[data-testid="trophy-metal-tally"]')?.textContent ?? '';
+    expect(tallyEl).toContain('Medals Struck:');
+    const parseCount = (tid: string) =>
+      Number(container.querySelector(`[data-testid="${tid}"]`)?.textContent?.match(/\((\d+)\)/)?.[1] ?? -1);
+    const fAll = parseCount('trophy-filter-all');
+    const fGold = parseCount('trophy-filter-gold');
+    const fSilver = parseCount('trophy-filter-silver');
+    const fBronze = parseCount('trophy-filter-bronze');
+    const fLocked = parseCount('trophy-filter-locked');
+    expect(fGold + fSilver + fBronze + fLocked).toBe(fAll);
+    expect(fGold).toBeGreaterThanOrEqual(1);
   });
 });

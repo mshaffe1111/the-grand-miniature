@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import { notifyBoardSolved, useBoardSessionBridge } from '../shared/boardSessionBridge';
+import {
+  getCachedLazyLanternTents,
+  isCampaignPuzzleId,
+  loadLazyLanternTents,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -132,7 +139,18 @@ export const LanternTentsView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getLanternTentsSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getLanternTentsSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyLanternTents(),
+    () => loadLazyLanternTents(),
+    `lt-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<LanternTentsState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateLanternTentsState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -171,9 +189,25 @@ export const LanternTentsView: React.FC<
     getProgressPercent: () =>
       computeLanternTentsProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const hydrated = hydrateLanternTentsState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    solvedFiredRef.current = evaluateLanternTents(hydrated, nextBoard).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<LanternTentsState | null | undefined>(savedState);
@@ -249,7 +283,10 @@ export const LanternTentsView: React.FC<
   }, []);
 
   // Re-hydrate on puzzle.id change
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -286,10 +323,11 @@ export const LanternTentsView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialLanternTentsState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialLanternTentsState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -327,8 +365,10 @@ export const LanternTentsView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: targetBoard.revealToast ?? LANTERN_TENTS_WIT.winQuip,
@@ -369,7 +409,7 @@ export const LanternTentsView: React.FC<
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     const hasOvershoot =
       evaluation.rowStatus.includes('over') || evaluation.colStatus.includes('over');
     if (isSolvedNow) {
@@ -410,20 +450,50 @@ export const LanternTentsView: React.FC<
     seedPool.length,
   ]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setFocusedCell(null);
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      persistState(createInitialLanternTentsState(nextBoard, clampedIdx), nextBoard);
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setFocusedCell(null);
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialLanternTentsState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const tentsSummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Tents #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: tentsSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   const handleSelectTool = useCallback(
     (tool: TentsTool) => {
@@ -524,7 +594,12 @@ export const LanternTentsView: React.FC<
       ) {
         onPlayFoley('error_thud', { volume: 0.65 });
       } else if (nextVal === 1) {
-        onPlayFoley('dot_snap', { pitchRate: 1.06 });
+        const lineSatisfied =
+          evAfter.rowStatus.includes('satisfied') || evAfter.colStatus.includes('satisfied');
+        onPlayFoley(
+          'glass_lantern_chime',
+          lineSatisfied ? { volume: 0.88, pitchRate: 1.08 } : { volume: 0.8, pitchRate: 1.04 },
+        );
       } else if (nextVal === 2) {
         onPlayFoley('pencil_tap');
       } else {
@@ -1208,6 +1283,7 @@ export const LanternTentsView: React.FC<
           <button
             type="button"
             data-tents-next="true"
+            data-next-puzzle-btn="true"
             onClick={handlePlayNextBoard}
             style={{
               minHeight: '44px',

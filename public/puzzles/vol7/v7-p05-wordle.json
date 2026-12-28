@@ -2,7 +2,7 @@
   "id": "v7-p05-wordle",
   "kind": "wordle",
   "title": "Velvet Box Five-Letter Press",
-  "subtitle": "Five fresh opera-and-music-box targets\u2014zero overlap with Issues 1 through 6.",
+  "subtitle": "Six tries to stamp five opera-and-music-box words on gilded letterpress tiles.",
   "wordLength": 5,
   "maxGuesses": 6,
   "entries": [

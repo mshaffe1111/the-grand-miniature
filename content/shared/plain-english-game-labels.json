@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "2.1.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint7-ux-clarity-36-books",
+  "designContract": {
+    "totalBooks": 36,
+    "totalByKindEntries": 37,
+    "legacyCombinedKinds": ["maze-zip"],
+    "categories": ["word", "logic", "visual"],
+    "minHookWords": 5,
+    "maxHookWords": 8,
+    "maxPlainNameChars": 22,
+    "maxPluralNameChars": 28,
+    "maxBookTitleChars": 30,
+    "zeroCrypticTitles": true,
+    "zeroVaultSubstrings": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "filterBar": [
+    { "id": "all", "label": "All" },
+    { "id": "word", "label": "Word" },
+    { "id": "logic", "label": "Logic" },
+    { "id": "visual", "label": "Visual" }
+  ],
+  "aliases": {
+    "crossword": "mini-crossword",
+    "dot-to-dot-coloring": "dot-to-dot",
+    "logic-grid": "murdle",
+    "sudoku-6x6": "sudoku",
+    "sudoku-9x9": "sudoku",
+    "beehive": "letter-wheel",
+    "spelling-bee": "letter-wheel"
+  },
+  "games": [
+    {
+      "kind": "mini-crossword",
+      "plainName": "Mini Crossword",
+      "pluralName": "Mini Crosswords",
+      "bookTitle": "The Mini Crossword Book",
+      "category": "word",
+      "oneLineHook": "Solve a quick 5×5 crossword from clues."
+    },
+    {
+      "kind": "classic-crossword",
+      "plainName": "Classic Crossword",
+      "pluralName": "Classic Crosswords",
+      "bookTitle": "The Classic Crossword Book",
+      "category": "word",
+      "oneLineHook": "Solve a larger classic crossword from clues."
+    },
+    {
+      "kind": "wordle",
+      "plainName": "Wordle",
+      "pluralName": "Wordles",
+      "bookTitle": "The Wordle Book",
+      "category": "word",
+      "oneLineHook": "Guess the 5-letter word in 6 tries."
+    },
+    {
+      "kind": "word-search",
+      "plainName": "Word Search",
+      "pluralName": "Word Searches",
+      "bookTitle": "The Word Search Book",
+      "category": "word",
+      "oneLineHook": "Find hidden words in a letter grid."
+    },
+    {
+      "kind": "connections",
+      "plainName": "Connections",
+      "pluralName": "Connections",
+      "bookTitle": "The Connections Book",
+      "category": "word",
+      "oneLineHook": "Sort sixteen words into four linked groups."
+    },
+    {
+      "kind": "hangman",
+      "plainName": "Hangman",
+      "pluralName": "Hangmans",
+      "bookTitle": "The Hangman Book",
+      "category": "word",
+      "oneLineHook": "Guess the hidden phrase letter by letter."
+    },
+    {
+      "kind": "rebus",
+      "plainName": "Rebus",
+      "pluralName": "Rebuses",
+      "bookTitle": "The Rebus Book",
+      "category": "word",
+      "oneLineHook": "Decode visual word puzzles into familiar phrases."
+    },
+    {
+      "kind": "word-ladder",
+      "plainName": "Word Ladder",
+      "pluralName": "Word Ladders",
+      "bookTitle": "The Word Ladder Book",
+      "category": "word",
+      "oneLineHook": "Change one letter per step between words."
+    },
+    {
+      "kind": "letter-wheel",
+      "plainName": "Letter Wheel",
+      "pluralName": "Letter Wheels",
+      "bookTitle": "The Letter Wheel Book",
+      "category": "word",
+      "oneLineHook": "Spell words using the seven wheel letters."
+    },
+    {
+      "kind": "cryptogram",
+      "plainName": "Cryptogram",
+      "pluralName": "Cryptograms",
+      "bookTitle": "The Cryptogram Book",
+      "category": "word",
+      "oneLineHook": "Decode a secret quote with swapped letters."
+    },
+    {
+      "kind": "codeword",
+      "plainName": "Codeword",
+      "pluralName": "Codewords",
+      "bookTitle": "The Codeword Book",
+      "category": "word",
+      "oneLineHook": "Crack a numbered crossword with no clues."
+    },
+    {
+      "kind": "cross-wordle",
+      "plainName": "Cross-Wordle",
+      "pluralName": "Cross-Wordles",
+      "bookTitle": "The Cross-Wordle Book",
+      "category": "word",
+      "oneLineHook": "Swap colored letters to solve intersecting words."
+    },
+    {
+      "kind": "clockwork-jumble",
+      "plainName": "Jumble",
+      "pluralName": "Jumbles",
+      "bookTitle": "The Jumble Book",
+      "category": "word",
+      "oneLineHook": "Unscramble four words to solve a pun."
+    },
+    {
+      "kind": "golden-thread",
+      "plainName": "Word Strands",
+      "pluralName": "Word Strands",
+      "bookTitle": "The Word Strands Book",
+      "category": "word",
+      "oneLineHook": "Trace themed words across a letter grid."
+    },
+    {
+      "kind": "sudoku",
+      "plainName": "Sudoku",
+      "pluralName": "Sudokus",
+      "bookTitle": "The Sudoku Book",
+      "category": "logic",
+      "oneLineHook": "Fill rows, columns, and boxes without repeats."
+    },
+    {
+      "kind": "murdle",
+      "plainName": "Logic Grid",
+      "pluralName": "Logic Grids",
+      "bookTitle": "The Logic Grid Book",
+      "category": "logic",
+      "oneLineHook": "Match suspects, items, and places using clues."
+    },
+    {
+      "kind": "nonogram",
+      "plainName": "Nonogram",
+      "pluralName": "Nonograms",
+      "bookTitle": "The Nonogram Book",
+      "category": "logic",
+      "oneLineHook": "Use number clues to shade hidden pictures."
+    },
+    {
+      "kind": "queens",
+      "plainName": "Queens",
+      "pluralName": "Queens",
+      "bookTitle": "The Queens Book",
+      "category": "logic",
+      "oneLineHook": "Place one queen per color without touching."
+    },
+    {
+      "kind": "zip",
+      "plainName": "Zip",
+      "pluralName": "Zips",
+      "bookTitle": "The Zip Book",
+      "category": "logic",
+      "oneLineHook": "Connect numbered pins in order across every square."
+    },
+    {
+      "kind": "clockwork-bridges",
+      "plainName": "Bridges (Hashi)",
+      "pluralName": "Bridges",
+      "bookTitle": "The Bridges Book",
+      "category": "logic",
+      "oneLineHook": "Connect numbered islands with matching bridge counts."
+    },
+    {
+      "kind": "gilded-calcudoku",
+      "plainName": "Calcudoku",
+      "pluralName": "Calcudokus",
+      "bookTitle": "The Calcudoku Book",
+      "category": "logic",
+      "oneLineHook": "Solve Sudoku cages using simple math clues."
+    },
+    {
+      "kind": "lantern-gallery",
+      "plainName": "Light Up",
+      "pluralName": "Light Up Boards",
+      "bookTitle": "The Light Up Book",
+      "category": "logic",
+      "oneLineHook": "Place bulbs to light every empty square."
+    },
+    {
+      "kind": "brass-filigree",
+      "plainName": "Slitherlink",
+      "pluralName": "Slitherlinks",
+      "bookTitle": "The Slitherlink Book",
+      "category": "logic",
+      "oneLineHook": "Draw one unbroken loop matching every number."
+    },
+    {
+      "kind": "brass-kakuro",
+      "plainName": "Kakuro",
+      "pluralName": "Kakuros",
+      "bookTitle": "The Kakuro Book",
+      "category": "logic",
+      "oneLineHook": "Fill unique digits matching every sum clue."
+    },
+    {
+      "kind": "lantern-tents",
+      "plainName": "Tents & Trees",
+      "pluralName": "Tents & Trees",
+      "bookTitle": "The Tents & Trees Book",
+      "category": "logic",
+      "oneLineHook": "Pitch one untouched tent beside every tree."
+    },
+    {
+      "kind": "clockwork-skyscrapers",
+      "plainName": "Skyscrapers",
+      "pluralName": "Skyscrapers",
+      "bookTitle": "The Skyscrapers Book",
+      "category": "logic",
+      "oneLineHook": "Place building heights matching every edge view."
+    },
+    {
+      "kind": "starlight-battle",
+      "plainName": "Star Battle",
+      "pluralName": "Star Battles",
+      "bookTitle": "The Star Battle Book",
+      "category": "logic",
+      "oneLineHook": "Place untouched stars in every shaped region."
+    },
+    {
+      "kind": "clockwork-tectonic",
+      "plainName": "Tectonic",
+      "pluralName": "Tectonics",
+      "bookTitle": "The Tectonic Book",
+      "category": "logic",
+      "oneLineHook": "Fill regions so equal numbers never touch."
+    },
+    {
+      "kind": "brass-hitori",
+      "plainName": "Hitori",
+      "pluralName": "Hitoris",
+      "bookTitle": "The Hitori Book",
+      "category": "logic",
+      "oneLineHook": "Shade duplicate numbers without cutting the board."
+    },
+    {
+      "kind": "brass-nurikabe",
+      "plainName": "Nurikabe",
+      "pluralName": "Nurikabes",
+      "bookTitle": "The Nurikabe Book",
+      "category": "logic",
+      "oneLineHook": "Build numbered islands separated by one stream."
+    },
+    {
+      "kind": "spot-the-difference",
+      "plainName": "Spot the Difference",
+      "pluralName": "Spot the Difference Scenes",
+      "bookTitle": "The Spot the Difference Book",
+      "category": "visual",
+      "oneLineHook": "Find subtle differences between two twin scenes."
+    },
+    {
+      "kind": "whats-wrong",
+      "plainName": "What's Wrong?",
+      "pluralName": "What's Wrong? Scenes",
+      "bookTitle": "The What's Wrong? Book",
+      "category": "visual",
+      "oneLineHook": "Spot absurd mistakes hidden inside one picture."
+    },
+    {
+      "kind": "hidden-pictures",
+      "plainName": "Hidden Pictures",
+      "pluralName": "Hidden Pictures",
+      "bookTitle": "The Hidden Pictures Book",
+      "category": "visual",
+      "oneLineHook": "Find hidden objects tucked inside detailed scenes."
+    },
+    {
+      "kind": "coloring",
+      "plainName": "Coloring",
+      "pluralName": "Coloring Plates",
+      "bookTitle": "The Coloring Book",
+      "category": "visual",
+      "oneLineHook": "Tap regions to color detailed picture pages."
+    },
+    {
+      "kind": "dot-to-dot",
+      "plainName": "Dot-to-Dot",
+      "pluralName": "Dot-to-Dots",
+      "bookTitle": "The Dot-to-Dot Book",
+      "category": "visual",
+      "oneLineHook": "Connect numbered dots to reveal hidden art."
+    },
+    {
+      "kind": "maze",
+      "plainName": "Maze",
+      "pluralName": "Mazes",
+      "bookTitle": "The Maze Book",
+      "category": "visual",
+      "oneLineHook": "Trace an unbroken path from start to exit."
+    }
+  ],
+  "byKind": {
+    "mini-crossword": {
+      "plainName": "Mini Crossword",
+      "pluralName": "Mini Crosswords",
+      "bookTitle": "The Mini Crossword Book",
+      "category": "word",
+      "oneLineHook": "Solve a quick 5×5 crossword from clues."
+    },
+    "classic-crossword": {
+      "plainName": "Classic Crossword",
+      "pluralName": "Classic Crosswords",
+      "bookTitle": "The Classic Crossword Book",
+      "category": "word",
+      "oneLineHook": "Solve a larger classic crossword from clues."
+    },
+    "wordle": {
+      "plainName": "Wordle",
+      "pluralName": "Wordles",
+      "bookTitle": "The Wordle Book",
+      "category": "word",
+      "oneLineHook": "Guess the 5-letter word in 6 tries."
+    },
+    "word-search": {
+      "plainName": "Word Search",
+      "pluralName": "Word Searches",
+      "bookTitle": "The Word Search Book",
+      "category": "word",
+      "oneLineHook": "Find hidden words in a letter grid."
+    },
+    "connections": {
+      "plainName": "Connections",
+      "pluralName": "Connections",
+      "bookTitle": "The Connections Book",
+      "category": "word",
+      "oneLineHook": "Sort sixteen words into four linked groups."
+    },
+    "hangman": {
+      "plainName": "Hangman",
+      "pluralName": "Hangmans",
+      "bookTitle": "The Hangman Book",
+      "category": "word",
+      "oneLineHook": "Guess the hidden phrase letter by letter."
+    },
+    "rebus": {
+      "plainName": "Rebus",
+      "pluralName": "Rebuses",
+      "bookTitle": "The Rebus Book",
+      "category": "word",
+      "oneLineHook": "Decode visual word puzzles into familiar phrases."
+    },
+    "word-ladder": {
+      "plainName": "Word Ladder",
+      "pluralName": "Word Ladders",
+      "bookTitle": "The Word Ladder Book",
+      "category": "word",
+      "oneLineHook": "Change one letter per step between words."
+    },
+    "letter-wheel": {
+      "plainName": "Letter Wheel",
+      "pluralName": "Letter Wheels",
+      "bookTitle": "The Letter Wheel Book",
+      "category": "word",
+      "oneLineHook": "Spell words using the seven wheel letters."
+    },
+    "cryptogram": {
+      "plainName": "Cryptogram",
+      "pluralName": "Cryptograms",
+      "bookTitle": "The Cryptogram Book",
+      "category": "word",
+      "oneLineHook": "Decode a secret quote with swapped letters."
+    },
+    "codeword": {
+      "plainName": "Codeword",
+      "pluralName": "Codewords",
+      "bookTitle": "The Codeword Book",
+      "category": "word",
+      "oneLineHook": "Crack a numbered crossword with no clues."
+    },
+    "cross-wordle": {
+      "plainName": "Cross-Wordle",
+      "pluralName": "Cross-Wordles",
+      "bookTitle": "The Cross-Wordle Book",
+      "category": "word",
+      "oneLineHook": "Swap colored letters to solve intersecting words."
+    },
+    "clockwork-jumble": {
+      "plainName": "Jumble",
+      "pluralName": "Jumbles",
+      "bookTitle": "The Jumble Book",
+      "category": "word",
+      "oneLineHook": "Unscramble four words to solve a pun."
+    },
+    "golden-thread": {
+      "plainName": "Word Strands",
+      "pluralName": "Word Strands",
+      "bookTitle": "The Word Strands Book",
+      "category": "word",
+      "oneLineHook": "Trace themed words across a letter grid."
+    },
+    "sudoku": {
+      "plainName": "Sudoku",
+      "pluralName": "Sudokus",
+      "bookTitle": "The Sudoku Book",
+      "category": "logic",
+      "oneLineHook": "Fill rows, columns, and boxes without repeats."
+    },
+    "murdle": {
+      "plainName": "Logic Grid",
+      "pluralName": "Logic Grids",
+      "bookTitle": "The Logic Grid Book",
+      "category": "logic",
+      "oneLineHook": "Match suspects, items, and places using clues."
+    },
+    "nonogram": {
+      "plainName": "Nonogram",
+      "pluralName": "Nonograms",
+      "bookTitle": "The Nonogram Book",
+      "category": "logic",
+      "oneLineHook": "Use number clues to shade hidden pictures."
+    },
+    "queens": {
+      "plainName": "Queens",
+      "pluralName": "Queens",
+      "bookTitle": "The Queens Book",
+      "category": "logic",
+      "oneLineHook": "Place one queen per color without touching."
+    },
+    "zip": {
+      "plainName": "Zip",
+      "pluralName": "Zips",
+      "bookTitle": "The Zip Book",
+      "category": "logic",
+      "oneLineHook": "Connect numbered pins in order across every square."
+    },
+    "clockwork-bridges": {
+      "plainName": "Bridges (Hashi)",
+      "pluralName": "Bridges",
+      "bookTitle": "The Bridges Book",
+      "category": "logic",
+      "oneLineHook": "Connect numbered islands with matching bridge counts."
+    },
+    "gilded-calcudoku": {
+      "plainName": "Calcudoku",
+      "pluralName": "Calcudokus",
+      "bookTitle": "The Calcudoku Book",
+      "category": "logic",
+      "oneLineHook": "Solve Sudoku cages using simple math clues."
+    },
+    "lantern-gallery": {
+      "plainName": "Light Up",
+      "pluralName": "Light Up Boards",
+      "bookTitle": "The Light Up Book",
+      "category": "logic",
+      "oneLineHook": "Place bulbs to light every empty square."
+    },
+    "brass-filigree": {
+      "plainName": "Slitherlink",
+      "pluralName": "Slitherlinks",
+      "bookTitle": "The Slitherlink Book",
+      "category": "logic",
+      "oneLineHook": "Draw one unbroken loop matching every number."
+    },
+    "brass-kakuro": {
+      "plainName": "Kakuro",
+      "pluralName": "Kakuros",
+      "bookTitle": "The Kakuro Book",
+      "category": "logic",
+      "oneLineHook": "Fill unique digits matching every sum clue."
+    },
+    "lantern-tents": {
+      "plainName": "Tents & Trees",
+      "pluralName": "Tents & Trees",
+      "bookTitle": "The Tents & Trees Book",
+      "category": "logic",
+      "oneLineHook": "Pitch one untouched tent beside every tree."
+    },
+    "clockwork-skyscrapers": {
+      "plainName": "Skyscrapers",
+      "pluralName": "Skyscrapers",
+      "bookTitle": "The Skyscrapers Book",
+      "category": "logic",
+      "oneLineHook": "Place building heights matching every edge view."
+    },
+    "starlight-battle": {
+      "plainName": "Star Battle",
+      "pluralName": "Star Battles",
+      "bookTitle": "The Star Battle Book",
+      "category": "logic",
+      "oneLineHook": "Place untouched stars in every shaped region."
+    },
+    "clockwork-tectonic": {
+      "plainName": "Tectonic",
+      "pluralName": "Tectonics",
+      "bookTitle": "The Tectonic Book",
+      "category": "logic",
+      "oneLineHook": "Fill regions so equal numbers never touch."
+    },
+    "brass-hitori": {
+      "plainName": "Hitori",
+      "pluralName": "Hitoris",
+      "bookTitle": "The Hitori Book",
+      "category": "logic",
+      "oneLineHook": "Shade duplicate numbers without cutting the board."
+    },
+    "brass-nurikabe": {
+      "plainName": "Nurikabe",
+      "pluralName": "Nurikabes",
+      "bookTitle": "The Nurikabe Book",
+      "category": "logic",
+      "oneLineHook": "Build numbered islands separated by one stream."
+    },
+    "spot-the-difference": {
+      "plainName": "Spot the Difference",
+      "pluralName": "Spot the Difference Scenes",
+      "bookTitle": "The Spot the Difference Book",
+      "category": "visual",
+      "oneLineHook": "Find subtle differences between two twin scenes."
+    },
+    "whats-wrong": {
+      "plainName": "What's Wrong?",
+      "pluralName": "What's Wrong? Scenes",
+      "bookTitle": "The What's Wrong? Book",
+      "category": "visual",
+      "oneLineHook": "Spot absurd mistakes hidden inside one picture."
+    },
+    "hidden-pictures": {
+      "plainName": "Hidden Pictures",
+      "pluralName": "Hidden Pictures",
+      "bookTitle": "The Hidden Pictures Book",
+      "category": "visual",
+      "oneLineHook": "Find hidden objects tucked inside detailed scenes."
+    },
+    "coloring": {
+      "plainName": "Coloring",
+      "pluralName": "Coloring Plates",
+      "bookTitle": "The Coloring Book",
+      "category": "visual",
+      "oneLineHook": "Tap regions to color detailed picture pages."
+    },
+    "dot-to-dot": {
+      "plainName": "Dot-to-Dot",
+      "pluralName": "Dot-to-Dots",
+      "bookTitle": "The Dot-to-Dot Book",
+      "category": "visual",
+      "oneLineHook": "Connect numbered dots to reveal hidden art."
+    },
+    "maze": {
+      "plainName": "Maze",
+      "pluralName": "Mazes",
+      "bookTitle": "The Maze Book",
+      "category": "visual",
+      "oneLineHook": "Trace an unbroken path from start to exit."
+    },
+    "maze-zip": {
+      "plainName": "Maze & Zip",
+      "pluralName": "Mazes & Zips",
+      "bookTitle": "The Maze & Zip Book",
+      "category": "visual",
+      "oneLineHook": "Trace paths through mazes and numbered grids."
+    }
+  }
+}

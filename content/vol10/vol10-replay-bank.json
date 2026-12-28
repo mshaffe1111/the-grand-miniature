@@ -9,8 +9,8 @@
       "id": "v10-mini02-sally-gully",
       "type": "mini-crossword",
       "shortTitle": "Midway Tuba 5×5",
-      "title": "Carousel Bonus 5×5: Midway Tuba",
-      "authorNote": "180° symmetrical brass-band sprint crossing SALLY and GULLY—ten crisp everyday words.",
+      "title": "Midway Tuba",
+      "authorNote": "Fast-paced mini crossings crafted for smart casual solvers.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -23,18 +23,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "GAP", "row": 0, "col": 2, "length": 3, "clue": "Opening between striped midway booths—or mountain pass" },
-          { "number": 4, "answer": "TUBA", "row": 1, "col": 1, "length": 4, "clue": "Deep coiled brass horn anchoring every fairground parade" },
-          { "number": 5, "answer": "SALLY", "row": 2, "col": 0, "length": 5, "clue": "Witty playful remark—or brisk excursion out onto the plaza" },
-          { "number": 6, "answer": "AXLE", "row": 3, "col": 0, "length": 4, "clue": "Sturdy greased rod turning gilded carousel wheels smooth" },
-          { "number": 7, "answer": "WAY", "row": 4, "col": 0, "length": 3, "clue": "Fairground path—as in 'right this ___ to the calliope!'" }
+          {
+            "number": 1,
+            "answer": "GAP",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Opening between striped midway booths—or mountain pass"
+          },
+          {
+            "number": 4,
+            "answer": "TUBA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Deep coiled brass horn anchoring every fairground parade"
+          },
+          {
+            "number": 5,
+            "answer": "SALLY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Witty playful remark—or brisk excursion out onto the plaza"
+          },
+          {
+            "number": 6,
+            "answer": "AXLE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Sturdy greased rod turning gilded carousel wheels smooth"
+          },
+          {
+            "number": 7,
+            "answer": "WAY",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Fairground path—as in 'right this ___ to the calliope!'"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "GULLY", "row": 0, "col": 2, "length": 5, "clue": "Narrow rain-carved ravine winding down a wooded hill" },
-          { "number": 2, "answer": "ABLE", "row": 0, "col": 3, "length": 4, "clue": "Capable and ready—like a sharp detective on a spicy grid" },
-          { "number": 3, "answer": "PAY", "row": 0, "col": 4, "length": 3, "clue": "Hand over a brass token at the crimson ticket counter" },
-          { "number": 4, "answer": "TAXA", "row": 1, "col": 1, "length": 4, "clue": "Scientific classification groups—from butterflies to orchids" },
-          { "number": 5, "answer": "SAW", "row": 2, "col": 0, "length": 3, "clue": "Toothed woodcarver's blade—or spotted every sly joke" }
+          {
+            "number": 1,
+            "answer": "GULLY",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Narrow rain-carved ravine winding down a wooded hill"
+          },
+          {
+            "number": 2,
+            "answer": "ABLE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Capable and ready—like a sharp detective on a spicy grid"
+          },
+          {
+            "number": 3,
+            "answer": "PAY",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Hand over a brass token at the crimson ticket counter"
+          },
+          {
+            "number": 4,
+            "answer": "TAXA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Scientific classification groups—from butterflies to orchids"
+          },
+          {
+            "number": 5,
+            "answer": "SAW",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Toothed woodcarver's blade—or spotted every sly joke"
+          }
         ]
       }
     },
@@ -42,8 +112,8 @@
       "id": "v10-mini03-plied-brief",
       "type": "mini-crossword",
       "shortTitle": "Brief Spin 5×5",
-      "title": "Carousel Bonus 5×5: Brief Spin",
-      "authorNote": "Mirror 180° symmetrical grid crossing PLIED and BRIEF—zero repeats vs Vols 1–10.",
+      "title": "Brief Spin",
+      "authorNote": "Crisp everyday entries tuned for an effortless two-minute solve.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -56,18 +126,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "MOB", "row": 0, "col": 0, "length": 3, "clue": "Excited carnival crowd rushing the freshly spun candy cart" },
-          { "number": 4, "answer": "AWRY", "row": 1, "col": 0, "length": 4, "clue": "Slightly askew—like a tilted striped pavilion pennant" },
-          { "number": 6, "answer": "PLIED", "row": 2, "col": 0, "length": 5, "clue": "Practiced one's craft diligently—or offered extra snacks" },
-          { "number": 8, "answer": "SEAR", "row": 3, "col": 1, "length": 4, "clue": "Brown crisp edges swiftly over a hot cast-iron griddle" },
-          { "number": 9, "answer": "FRY", "row": 4, "col": 2, "length": 3, "clue": "Crisp golden funnel cake right inside a carnival kettle" }
+          {
+            "number": 1,
+            "answer": "MOB",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Excited carnival crowd rushing the freshly spun candy cart"
+          },
+          {
+            "number": 4,
+            "answer": "AWRY",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Slightly askew—like a tilted striped pavilion pennant"
+          },
+          {
+            "number": 6,
+            "answer": "PLIED",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Practiced one's craft diligently—or offered extra snacks"
+          },
+          {
+            "number": 8,
+            "answer": "SEAR",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Brown crisp edges swiftly over a hot cast-iron griddle"
+          },
+          {
+            "number": 9,
+            "answer": "FRY",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Crisp golden funnel cake right inside a carnival kettle"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "MAP", "row": 0, "col": 0, "length": 3, "clue": "Folded fairground chart marking every ride and booth" },
-          { "number": 2, "answer": "OWLS", "row": 0, "col": 1, "length": 4, "clue": "Wise wide-eyed night birds perched atop tall tent poles" },
-          { "number": 3, "answer": "BRIEF", "row": 0, "col": 2, "length": 5, "clue": "Short and punchy—like a brisk five-minute morning sprint" },
-          { "number": 5, "answer": "YEAR", "row": 1, "col": 3, "length": 4, "clue": "Twelve calendar months turning smoothly round the dial" },
-          { "number": 7, "answer": "DRY", "row": 2, "col": 4, "length": 3, "clue": "Wryly deadpan—our favorite flavor of adult humor" }
+          {
+            "number": 1,
+            "answer": "MAP",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Folded fairground chart marking every ride and booth"
+          },
+          {
+            "number": 2,
+            "answer": "OWLS",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Wise wide-eyed night birds perched atop tall tent poles"
+          },
+          {
+            "number": 3,
+            "answer": "BRIEF",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Short and punchy—like a brisk five-minute morning sprint"
+          },
+          {
+            "number": 5,
+            "answer": "YEAR",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Twelve calendar months turning smoothly round the dial"
+          },
+          {
+            "number": 7,
+            "answer": "DRY",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Wryly deadpan—our favorite flavor of adult humor"
+          }
         ]
       }
     },
@@ -75,8 +215,8 @@
       "id": "v10-mini04-woken-taken",
       "type": "mini-crossword",
       "shortTitle": "Fair Taxi 5×5",
-      "title": "Carousel Bonus 5×5: Fair Taxi",
-      "authorNote": "180° symmetrical midway sprint crossing WOKEN and TAKEN—pushing repo to 558 unique CW words!",
+      "title": "Fair Taxi",
+      "authorNote": "Breezy parlor wordplay that rewards a quick double-take.",
       "rotationalSymmetry": true,
       "rows": 5,
       "cols": 5,
@@ -89,18 +229,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "TOG", "row": 0, "col": 2, "length": 3, "clue": "Dress up smartly in gala finery—as in '___ out in velvet'" },
-          { "number": 4, "answer": "TAXI", "row": 1, "col": 1, "length": 4, "clue": "Checkered cab rolling right up to the glowing fair gate" },
-          { "number": 5, "answer": "WOKEN", "row": 2, "col": 0, "length": 5, "clue": "Roused briskly by cheerful morning brass calliope notes" },
-          { "number": 6, "answer": "OPEN", "row": 3, "col": 0, "length": 4, "clue": "Welcoming sign hanging bright on every midway ticket booth" },
-          { "number": 7, "answer": "KEN", "row": 4, "col": 0, "length": 3, "clue": "Range of knowledge and keen perception—as in 'beyond one's ___'" }
+          {
+            "number": 1,
+            "answer": "TOG",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Dress up smartly in gala finery—as in '___ out in velvet'"
+          },
+          {
+            "number": 4,
+            "answer": "TAXI",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Checkered cab rolling right up to the glowing fair gate"
+          },
+          {
+            "number": 5,
+            "answer": "WOKEN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Roused briskly by cheerful morning brass calliope notes"
+          },
+          {
+            "number": 6,
+            "answer": "OPEN",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Welcoming sign hanging bright on every midway ticket booth"
+          },
+          {
+            "number": 7,
+            "answer": "KEN",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Range of knowledge and keen perception—as in 'beyond one's ___'"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "TAKEN", "row": 0, "col": 2, "length": 5, "clue": "Already claimed—like the lead painted steed on opening spin" },
-          { "number": 2, "answer": "OXEN", "row": 0, "col": 3, "length": 4, "clue": "Sturdy yoked draft pair hauling vintage fairground wagons" },
-          { "number": 3, "answer": "GIN", "row": 0, "col": 4, "length": 3, "clue": "Classic parlor rummy card game—or botanical juniper spirit" },
-          { "number": 4, "answer": "TOPE", "row": 1, "col": 1, "length": 4, "clue": "Domed classic shrine—or graceful slender coastal shark" },
-          { "number": 5, "answer": "WOK", "row": 2, "col": 0, "length": 3, "clue": "Round-bottomed pan sizzling hot along the night market" }
+          {
+            "number": 1,
+            "answer": "TAKEN",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Already claimed—like the lead painted steed on opening spin"
+          },
+          {
+            "number": 2,
+            "answer": "OXEN",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Sturdy yoked draft pair hauling vintage fairground wagons"
+          },
+          {
+            "number": 3,
+            "answer": "GIN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Classic parlor rummy card game—or botanical juniper spirit"
+          },
+          {
+            "number": 4,
+            "answer": "TOPE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Domed classic shrine—or graceful slender coastal shark"
+          },
+          {
+            "number": 5,
+            "answer": "WOK",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Round-bottomed pan sizzling hot along the night market"
+          }
         ]
       }
     }
@@ -141,14 +351,32 @@
         }
       ],
       "items": [
-        { "id": "hoop", "name": "Wooden Hoop" },
-        { "id": "ribbon", "name": "Gold Ribbon" },
-        { "id": "mallet", "name": "Brass Mallet" }
+        {
+          "id": "hoop",
+          "name": "Wooden Hoop"
+        },
+        {
+          "id": "ribbon",
+          "name": "Gold Ribbon"
+        },
+        {
+          "id": "mallet",
+          "name": "Brass Mallet"
+        }
       ],
       "locations": [
-        { "id": "ringtoss", "name": "Ring-Toss Stall" },
-        { "id": "ferris", "name": "Ferris Gondola" },
-        { "id": "midway", "name": "Midway Plaza" }
+        {
+          "id": "ringtoss",
+          "name": "Ring-Toss Stall"
+        },
+        {
+          "id": "ferris",
+          "name": "Ferris Gondola"
+        },
+        {
+          "id": "midway",
+          "name": "Midway Plaza"
+        }
       ],
       "clues": [
         {
@@ -170,9 +398,18 @@
         "item": "ribbon",
         "location": "ferris",
         "assignments": {
-          "hugo": { "item": "hoop", "location": "ringtoss" },
-          "celia": { "item": "ribbon", "location": "ferris" },
-          "felix": { "item": "mallet", "location": "midway" }
+          "hugo": {
+            "item": "hoop",
+            "location": "ringtoss"
+          },
+          "celia": {
+            "item": "ribbon",
+            "location": "ferris"
+          },
+          "felix": {
+            "item": "mallet",
+            "location": "midway"
+          }
         }
       },
       "revealNote": "Celia tied the Gold Ribbon right onto the Ferris Gondola for a starry photo!",
@@ -180,8 +417,19 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [5, 4, 4],
-        "atomicSubclauseDropCounts": [3, 3, 2, 3, 2, 2]
+        "minimalClueDropCounts": [
+          5,
+          4,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          3,
+          3,
+          2,
+          3,
+          2,
+          2
+        ]
       }
     },
     {
@@ -219,14 +467,32 @@
         }
       ],
       "items": [
-        { "id": "ticket", "name": "Ticket Spool" },
-        { "id": "bell", "name": "Brass Handbell" },
-        { "id": "brush", "name": "Gilding Brush" }
+        {
+          "id": "ticket",
+          "name": "Ticket Spool"
+        },
+        {
+          "id": "bell",
+          "name": "Brass Handbell"
+        },
+        {
+          "id": "brush",
+          "name": "Gilding Brush"
+        }
       ],
       "locations": [
-        { "id": "canopy", "name": "Striped Canopy" },
-        { "id": "wagon", "name": "Popcorn Wagon" },
-        { "id": "booth", "name": "Carver's Booth" }
+        {
+          "id": "canopy",
+          "name": "Striped Canopy"
+        },
+        {
+          "id": "wagon",
+          "name": "Popcorn Wagon"
+        },
+        {
+          "id": "booth",
+          "name": "Carver's Booth"
+        }
       ],
       "clues": [
         {
@@ -248,9 +514,18 @@
         "item": "bell",
         "location": "wagon",
         "assignments": {
-          "iris": { "item": "ticket", "location": "canopy" },
-          "leo": { "item": "bell", "location": "wagon" },
-          "nina": { "item": "brush", "location": "booth" }
+          "iris": {
+            "item": "ticket",
+            "location": "canopy"
+          },
+          "leo": {
+            "item": "bell",
+            "location": "wagon"
+          },
+          "nina": {
+            "item": "brush",
+            "location": "booth"
+          }
         }
       },
       "revealNote": "Leo borrowed the Brass Handbell off the Popcorn Wagon to lead the encore march!",
@@ -258,8 +533,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [6, 6, 2],
-        "atomicSubclauseDropCounts": [6, 4, 2, 2]
+        "minimalClueDropCounts": [
+          6,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          6,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -304,16 +588,40 @@
         }
       ],
       "items": [
-        { "id": "pennant", "name": "Silk Pennant" },
-        { "id": "megaphone", "name": "Brass Megaphone" },
-        { "id": "lantern", "name": "Amber Lantern" },
-        { "id": "wrench", "name": "Tuning Wrench" }
+        {
+          "id": "pennant",
+          "name": "Silk Pennant"
+        },
+        {
+          "id": "megaphone",
+          "name": "Brass Megaphone"
+        },
+        {
+          "id": "lantern",
+          "name": "Amber Lantern"
+        },
+        {
+          "id": "wrench",
+          "name": "Tuning Wrench"
+        }
       ],
       "locations": [
-        { "id": "carousel", "name": "Carousel Deck" },
-        { "id": "ferris", "name": "Ferris Wheel" },
-        { "id": "organ", "name": "Calliope Organ" },
-        { "id": "tent", "name": "Fortune Tent" }
+        {
+          "id": "carousel",
+          "name": "Carousel Deck"
+        },
+        {
+          "id": "ferris",
+          "name": "Ferris Wheel"
+        },
+        {
+          "id": "organ",
+          "name": "Calliope Organ"
+        },
+        {
+          "id": "tent",
+          "name": "Fortune Tent"
+        }
       ],
       "clues": [
         {
@@ -335,10 +643,22 @@
         "item": "wrench",
         "location": "carousel",
         "assignments": {
-          "flora": { "item": "lantern", "location": "tent" },
-          "arthur": { "item": "wrench", "location": "carousel" },
-          "daisy": { "item": "megaphone", "location": "organ" },
-          "milo": { "item": "pennant", "location": "ferris" }
+          "flora": {
+            "item": "lantern",
+            "location": "tent"
+          },
+          "arthur": {
+            "item": "wrench",
+            "location": "carousel"
+          },
+          "daisy": {
+            "item": "megaphone",
+            "location": "organ"
+          },
+          "milo": {
+            "item": "pennant",
+            "location": "ferris"
+          }
         }
       },
       "revealNote": "Arthur flipped the Carousel Deck gears with his Tuning Wrench for a playful encore!",
@@ -346,8 +666,19 @@
         "solutionCount": 1,
         "stateSpace": 576,
         "redundantClues": 0,
-        "minimalClueDropCounts": [16, 16, 4],
-        "atomicSubclauseDropCounts": [4, 3, 5, 4, 2, 2]
+        "minimalClueDropCounts": [
+          16,
+          16,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          3,
+          5,
+          4,
+          2,
+          2
+        ]
       }
     }
   ],
@@ -357,16 +688,28 @@
       "type": "connections",
       "shortTitle": "Pavilion Sort",
       "title": "Midway Pavilion Four-Way Sort",
-      "subtitle": "Separate lawn games, warm glow sources, pedaled classics, and four crisp ring phrases.",
+      "subtitle": "Trace four subtle themes across sixteen deceptively familiar words.",
       "difficulty": "breezy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Pavilion board stays locked—watch that musical decoy and try again!",
       "shuffledTiles": [
-        "CROQUET", "LANTERN", "PIANO", "BELL",
-        "ORGAN", "LEADER", "BOCCE", "CANDLE",
-        "EMBER", "MASTER", "CORNHOLE", "BICYCLE",
-        "HARP", "TONE", "HORSESHOES", "HEARTH"
+        "CROQUET",
+        "LANTERN",
+        "PIANO",
+        "BELL",
+        "ORGAN",
+        "LEADER",
+        "BOCCE",
+        "CANDLE",
+        "EMBER",
+        "MASTER",
+        "CORNHOLE",
+        "BICYCLE",
+        "HARP",
+        "TONE",
+        "HORSESHOES",
+        "HEARTH"
       ],
       "categories": [
         {
@@ -374,7 +717,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Classic Lawn & Yard Games",
-          "words": ["BOCCE", "CORNHOLE", "CROQUET", "HORSESHOES"],
+          "words": [
+            "BOCCE",
+            "CORNHOLE",
+            "CROQUET",
+            "HORSESHOES"
+          ],
           "celebrationLine": "Fairground lawn cleared! Four sunny backyard classics paired."
         },
         {
@@ -382,7 +730,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Sources of Warm Glow",
-          "words": ["CANDLE", "EMBER", "HEARTH", "LANTERN"],
+          "words": [
+            "CANDLE",
+            "EMBER",
+            "HEARTH",
+            "LANTERN"
+          ],
           "celebrationLine": "Twilight lamps lit bright! Four golden light sources grouped."
         },
         {
@@ -390,7 +743,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Things With Pedals",
-          "words": ["BICYCLE", "HARP", "ORGAN", "PIANO"],
+          "words": [
+            "BICYCLE",
+            "HARP",
+            "ORGAN",
+            "PIANO"
+          ],
           "celebrationLine": "Footwork spotless! Four classic pedaled instruments and rides."
         },
         {
@@ -398,7 +756,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "RING ___",
-          "words": ["BELL", "LEADER", "MASTER", "TONE"],
+          "words": [
+            "BELL",
+            "LEADER",
+            "MASTER",
+            "TONE"
+          ],
           "celebrationLine": "Midway chime! RINGBELL, RINGLEADER, RINGMASTER, and RINGTONE!"
         }
       ],
@@ -412,16 +775,28 @@
       "type": "connections",
       "shortTitle": "Charger Sort",
       "title": "Painted Steed Four-Way Sort",
-      "subtitle": "Divide rich reds, bustling crowds, equine anatomy, and four gleaming gold compounds.",
+      "subtitle": "Sort sixteen everyday words into four secret sets with crisp misdirection.",
       "difficulty": "medium",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Midway board stays sealed—spot the wildlife decoy and try again!",
       "shuffledTiles": [
-        "RUBY", "THRONG", "MANE", "RUSH",
-        "HOOF", "LEAF", "CRIMSON", "FLOCK",
-        "SWARM", "MEDAL", "SCARLET", "MUZZLE",
-        "WITHERS", "FISH", "VERMILION", "HORDE"
+        "RUBY",
+        "THRONG",
+        "MANE",
+        "RUSH",
+        "HOOF",
+        "LEAF",
+        "CRIMSON",
+        "FLOCK",
+        "SWARM",
+        "MEDAL",
+        "SCARLET",
+        "MUZZLE",
+        "WITHERS",
+        "FISH",
+        "VERMILION",
+        "HORDE"
       ],
       "categories": [
         {
@@ -429,7 +804,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Shades of Bright Red",
-          "words": ["CRIMSON", "RUBY", "SCARLET", "VERMILION"],
+          "words": [
+            "CRIMSON",
+            "RUBY",
+            "SCARLET",
+            "VERMILION"
+          ],
           "celebrationLine": "Canopy palette mixed! Four brilliant heirloom crimson tones."
         },
         {
@@ -437,7 +817,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Words for a Crowd or Gathering",
-          "words": ["FLOCK", "HORDE", "SWARM", "THRONG"],
+          "words": [
+            "FLOCK",
+            "HORDE",
+            "SWARM",
+            "THRONG"
+          ],
           "celebrationLine": "Opening-night turnout! Four bustling collective crowd nouns."
         },
         {
@@ -445,7 +830,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Parts of a Horse",
-          "words": ["HOOF", "MANE", "MUZZLE", "WITHERS"],
+          "words": [
+            "HOOF",
+            "MANE",
+            "MUZZLE",
+            "WITHERS"
+          ],
           "celebrationLine": "Carver's anatomy checked! Four classic carousel steed details."
         },
         {
@@ -453,7 +843,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "GOLD ___",
-          "words": ["FISH", "LEAF", "MEDAL", "RUSH"],
+          "words": [
+            "FISH",
+            "LEAF",
+            "MEDAL",
+            "RUSH"
+          ],
           "celebrationLine": "Pure karat charm! GOLDFISH, GOLD LEAF, GOLD MEDAL, and GOLD RUSH!"
         }
       ],
@@ -467,16 +862,28 @@
       "type": "connections",
       "shortTitle": "Jubilee Sort",
       "title": "Tenth-Issue Jubilee Four-Way Sort",
-      "subtitle": "Sort festive galas, concert percussion, flat polygons, and four turning wheels.",
+      "subtitle": "Sixteen crisp tiles, four hidden threads—pause before locking a hunch.",
       "difficulty": "spicy",
       "maxMistakes": 4,
       "noSpoilerOnLoss": true,
       "retryPrompt": "Jubilee board stays locked—check that geometric decoy and try again!",
       "shuffledTiles": [
-        "GALA", "TIMPANI", "OCTAGON", "PIN",
-        "HEXAGON", "FERRIS", "FESTIVAL", "CYMBAL",
-        "GONG", "COLOR", "JUBILEE", "PENTAGON",
-        "TRAPEZOID", "STEERING", "PAGEANT", "MARIMBA"
+        "GALA",
+        "TIMPANI",
+        "OCTAGON",
+        "PIN",
+        "HEXAGON",
+        "FERRIS",
+        "FESTIVAL",
+        "CYMBAL",
+        "GONG",
+        "COLOR",
+        "JUBILEE",
+        "PENTAGON",
+        "TRAPEZOID",
+        "STEERING",
+        "PAGEANT",
+        "MARIMBA"
       ],
       "categories": [
         {
@@ -484,7 +891,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Words for Celebration",
-          "words": ["FESTIVAL", "GALA", "JUBILEE", "PAGEANT"],
+          "words": [
+            "FESTIVAL",
+            "GALA",
+            "JUBILEE",
+            "PAGEANT"
+          ],
           "celebrationLine": "Ten-issue jubilee toasted! Four grand festive occasions paired."
         },
         {
@@ -492,7 +904,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Classic Percussion Instruments",
-          "words": ["CYMBAL", "GONG", "MARIMBA", "TIMPANI"],
+          "words": [
+            "CYMBAL",
+            "GONG",
+            "MARIMBA",
+            "TIMPANI"
+          ],
           "celebrationLine": "Orchestra pit roaring! Four resonant struck concert instruments."
         },
         {
@@ -500,7 +917,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "2D Geometric Shapes",
-          "words": ["HEXAGON", "OCTAGON", "PENTAGON", "TRAPEZOID"],
+          "words": [
+            "HEXAGON",
+            "OCTAGON",
+            "PENTAGON",
+            "TRAPEZOID"
+          ],
           "celebrationLine": "Drafting compass spotless! Four crisp flat-plane polygons."
         },
         {
@@ -508,7 +930,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ WHEEL",
-          "words": ["COLOR", "FERRIS", "PIN", "STEERING"],
+          "words": [
+            "COLOR",
+            "FERRIS",
+            "PIN",
+            "STEERING"
+          ],
           "celebrationLine": "Category #148! COLOR, FERRIS, PIN, and STEERING WHEEL!"
         }
       ],
@@ -531,7 +958,9 @@
         "inkHex": "#1C1B19",
         "accentHex": "#1D4E89"
       },
-      "acceptedAnswers": ["SMALL TALK"],
+      "acceptedAnswers": [
+        "SMALL TALK"
+      ],
       "hint": "Breezy polite chatter over tea while waiting for the next ride.",
       "lateralNudge": "Read the four-letter word first, then describe its noticeably tiny print size!",
       "revealNote": "Tiny miniature print spelling talk—classic polite SMALL TALK!"
@@ -548,7 +977,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#C23B2B"
       },
-      "acceptedAnswers": ["TALL ORDER", "A TALL ORDER"],
+      "acceptedAnswers": [
+        "TALL ORDER",
+        "A TALL ORDER"
+      ],
       "hint": "Ambitious big challenge—like building ten handcrafted puzzle books!",
       "lateralNudge": "Read the five-letter word, then notice how remarkably stretched high it stands!",
       "revealNote": "Stretched high from edge to edge—undeniably a TALL ORDER!"
@@ -566,7 +998,11 @@
         "inkHex": "#1C1B19",
         "accentHex": "#8F5E1E"
       },
-      "acceptedAnswers": ["CROSSWORD", "CROSS WORD", "A CROSSWORD"],
+      "acceptedAnswers": [
+        "CROSSWORD",
+        "CROSS WORD",
+        "A CROSSWORD"
+      ],
       "hint": "Everyone's beloved black-and-white daily interlocking grid pastime!",
       "lateralNudge": "Notice the exact four-letter noun crossing right over itself in a plus shape!",
       "revealNote": "Literally WORD crossing straight across WORD—our beloved CROSSWORD!"
@@ -585,7 +1021,10 @@
         "inkHex": "#1C1B19",
         "accentHex": "#1B6B6E"
       },
-      "acceptedAnswers": ["THREE DEGREES BELOW ZERO", "3 DEGREES BELOW ZERO"],
+      "acceptedAnswers": [
+        "THREE DEGREES BELOW ZERO",
+        "3 DEGREES BELOW ZERO"
+      ],
       "hint": "Bitterly brisk winter thermometer reading—bundle up tight!",
       "lateralNudge": "Count the three university diplomas sitting literally underneath the numeral zero!",
       "revealNote": "B.A., M.A., and Ph.D. sitting below 0—THREE DEGREES BELOW ZERO!"
@@ -602,7 +1041,11 @@
         "inkHex": "#1C1B19",
         "accentHex": "#266541"
       },
-      "acceptedAnswers": ["TOUCHDOWN", "TOUCH DOWN", "A TOUCHDOWN"],
+      "acceptedAnswers": [
+        "TOUCHDOWN",
+        "TOUCH DOWN",
+        "A TOUCHDOWN"
+      ],
       "hint": "Six-point stadium cheer—or smooth landing right onto the midway!",
       "lateralNudge": "Read the five-letter verb and name the vertical direction it travels!",
       "revealNote": "Literally TOUCH reading straight down—Rebus #80 scores a TOUCHDOWN!"
@@ -614,7 +1057,10 @@
       "order": 4,
       "category": "Showbiz Flair",
       "phrase": "ALL THAT JAZZ",
-      "mobileWrapLines": ["ALL THAT", "JAZZ"],
+      "mobileWrapLines": [
+        "ALL THAT",
+        "JAZZ"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "All the extra sparkle, rhythm, and lively showbiz trimmings.",
@@ -625,7 +1071,10 @@
       "order": 5,
       "category": "Full Trimmings",
       "phrase": "BELLS AND WHISTLES",
-      "mobileWrapLines": ["BELLS AND", "WHISTLES"],
+      "mobileWrapLines": [
+        "BELLS AND",
+        "WHISTLES"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Every gleaming brass chime and playful extra detail included.",
@@ -636,7 +1085,10 @@
       "order": 6,
       "category": "Midway Call",
       "phrase": "STEP RIGHT UP",
-      "mobileWrapLines": ["STEP", "RIGHT UP"],
+      "mobileWrapLines": [
+        "STEP",
+        "RIGHT UP"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Classic smiling carnival barker's invitation to try your luck.",
@@ -647,7 +1099,10 @@
       "order": 7,
       "category": "Parade Craze",
       "phrase": "ON THE BANDWAGON",
-      "mobileWrapLines": ["ON THE", "BANDWAGON"],
+      "mobileWrapLines": [
+        "ON THE",
+        "BANDWAGON"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Hopping aboard the most talked-about parade wagon in town!",
@@ -658,7 +1113,10 @@
       "order": 8,
       "category": "Nonstop Spin",
       "phrase": "ROUND THE CLOCK",
-      "mobileWrapLines": ["ROUND THE", "CLOCK"],
+      "mobileWrapLines": [
+        "ROUND THE",
+        "CLOCK"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Spinning steady day and night across all twelve brass numerals.",
@@ -669,7 +1127,10 @@
       "order": 9,
       "category": "Photo Finish",
       "phrase": "WIN BY A NOSE",
-      "mobileWrapLines": ["WIN BY A", "NOSE"],
+      "mobileWrapLines": [
+        "WIN BY A",
+        "NOSE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Pull ahead right at the finish wire by the slimmest margin.",
@@ -680,7 +1141,10 @@
       "order": 10,
       "category": "Surprise Star",
       "phrase": "DARK HORSE",
-      "mobileWrapLines": ["DARK", "HORSE"],
+      "mobileWrapLines": [
+        "DARK",
+        "HORSE"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Unexpected underdog competitor who stuns the entire crowd.",
@@ -691,7 +1155,10 @@
       "order": 11,
       "category": "Pace Setter",
       "phrase": "FRONT RUNNER",
-      "mobileWrapLines": ["FRONT", "RUNNER"],
+      "mobileWrapLines": [
+        "FRONT",
+        "RUNNER"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Clear leader setting the brisk pace right out of the gate.",
@@ -702,7 +1169,10 @@
       "order": 12,
       "category": "All Out Craft",
       "phrase": "THE WHOLE NINE YARDS",
-      "mobileWrapLines": ["THE WHOLE", "NINE YARDS"],
+      "mobileWrapLines": [
+        "THE WHOLE",
+        "NINE YARDS"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Going completely all-in with zero corners cut anywhere.",
@@ -713,7 +1183,10 @@
       "order": 13,
       "category": "Headline Flash",
       "phrase": "STOP THE PRESSES",
-      "mobileWrapLines": ["STOP THE", "PRESSES"],
+      "mobileWrapLines": [
+        "STOP THE",
+        "PRESSES"
+      ],
       "noSpoilerOnLoss": true,
       "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
       "hint": "Urgent newsroom shout when a milestone front-page story breaks!",

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "sprint": 5,
+  "sprint": 6,
   "targetLufs": -16.0,
   "maxTruePeakDbtp": -1.66,
   "maxVariantSwingDb": 1.74,
   "crossCueRmsSpreadDb": 3.93,
-  "totalClips": 62,
-  "totalOggBytes": 115664,
-  "totalMp3Bytes": 178687,
+  "totalClips": 74,
+  "totalOggBytes": 127371,
+  "totalMp3Bytes": 202754,
   "cues": [
     {
       "id": "page_flip",
@@ -250,6 +250,54 @@
       "mp3Variants": [
         "./assets/audio/vault_unlock_01.mp3",
         "./assets/audio/vault_unlock_02.mp3"
+      ],
+      "targetLufs": -16.0
+    },
+    {
+      "id": "brass_wire_snap",
+      "variants": [
+        "./assets/audio/brass_wire_snap_01.ogg",
+        "./assets/audio/brass_wire_snap_02.ogg",
+        "./assets/audio/brass_wire_snap_03.ogg",
+        "./assets/audio/brass_wire_snap_04.ogg"
+      ],
+      "mp3Variants": [
+        "./assets/audio/brass_wire_snap_01.mp3",
+        "./assets/audio/brass_wire_snap_02.mp3",
+        "./assets/audio/brass_wire_snap_03.mp3",
+        "./assets/audio/brass_wire_snap_04.mp3"
+      ],
+      "targetLufs": -16.0
+    },
+    {
+      "id": "glass_lantern_chime",
+      "variants": [
+        "./assets/audio/glass_lantern_chime_01.ogg",
+        "./assets/audio/glass_lantern_chime_02.ogg",
+        "./assets/audio/glass_lantern_chime_03.ogg",
+        "./assets/audio/glass_lantern_chime_04.ogg"
+      ],
+      "mp3Variants": [
+        "./assets/audio/glass_lantern_chime_01.mp3",
+        "./assets/audio/glass_lantern_chime_02.mp3",
+        "./assets/audio/glass_lantern_chime_03.mp3",
+        "./assets/audio/glass_lantern_chime_04.mp3"
+      ],
+      "targetLufs": -16.0
+    },
+    {
+      "id": "ivory_tile_clack",
+      "variants": [
+        "./assets/audio/ivory_tile_clack_01.ogg",
+        "./assets/audio/ivory_tile_clack_02.ogg",
+        "./assets/audio/ivory_tile_clack_03.ogg",
+        "./assets/audio/ivory_tile_clack_04.ogg"
+      ],
+      "mp3Variants": [
+        "./assets/audio/ivory_tile_clack_01.mp3",
+        "./assets/audio/ivory_tile_clack_02.mp3",
+        "./assets/audio/ivory_tile_clack_03.mp3",
+        "./assets/audio/ivory_tile_clack_04.mp3"
       ],
       "targetLufs": -16.0
     }

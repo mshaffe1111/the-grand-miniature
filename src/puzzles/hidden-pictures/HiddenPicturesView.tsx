@@ -251,7 +251,8 @@ export const HiddenPicturesView: React.FC<
           onPlayFoley('hint_rustle');
           persistState(next);
           const curScale = viewportRef.current?.getCurrentScale() ?? 1;
-          viewportRef.current?.focusNormalizedPoint(obj.x, obj.y, Math.max(curScale, 1.8));
+          const minHintScale = viewportMode === 'portrait-tight' ? 2.1 : 1.8;
+          viewportRef.current?.focusNormalizedPoint(obj.x, obj.y, Math.max(curScale, minHintScale));
         }
       },
       undo() {
@@ -275,7 +276,7 @@ export const HiddenPicturesView: React.FC<
       },
     });
     return () => registerHandle(null);
-  }, [onPlayFoley, persistState, puzzle, registerHandle]);
+  }, [onPlayFoley, persistState, puzzle, registerHandle, viewportMode]);
 
   const spawnMissPuff = useCallback((nx: number, ny: number) => {
     const id = puffIdRef.current++;

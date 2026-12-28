@@ -1,8 +1,8 @@
 {
   "id": "v7-p01-mini-crossword",
   "kind": "mini-crossword",
-  "title": "Overture Warm-Up 5\u00d75",
-  "authorNote": "180\u00b0 symmetrical opening-night sprint crossing ACTOR, ALTER, and MOOD\u2014100% fresh vs Vols 1\u20136.",
+  "title": "Overture Warm-Up 5×5",
+  "authorNote": "A brisk opening-night warm-up with ten lively everyday entries.",
   "rows": 5,
   "cols": 5,
   "solutionGrid": [
@@ -19,7 +19,7 @@
       "row": 0,
       "col": 2,
       "answer": "AMP",
-      "clue": "Backstage sound booster\u2014or electrical current unit"
+      "clue": "Backstage sound booster—or electrical current unit"
     },
     {
       "number": 4,
@@ -43,7 +43,7 @@
       "row": 3,
       "col": 0,
       "answer": "SHED",
-      "clue": "Backyard tool shelter\u2014or cast off heavy winter coats"
+      "clue": "Backyard tool shelter—or cast off heavy winter coats"
     },
     {
       "number": 7,
@@ -75,7 +75,7 @@
       "row": 0,
       "col": 4,
       "answer": "PER",
-      "clue": "For each\u2014as in 'two complimentary tickets ___ guest'"
+      "clue": "For each—as in 'two complimentary tickets ___ guest'"
     },
     {
       "number": 4,

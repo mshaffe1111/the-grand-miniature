@@ -5,6 +5,7 @@
  */
 
 import type { PuzzleKind, SavedPuzzleEnvelope } from '../contracts/puzzle';
+import type { PersistedTrophyMeta, SolvedDifficultyTally } from '../puzzles/shared/trophyEngine';
 import {
   DEFAULT_FOLIO_FILTER,
   type FolioFilterPreference,
@@ -13,6 +14,8 @@ import {
 
 export const BOOK_STORAGE_KEY = 'folded_back_save_v1';
 export const ACTIVE_VOLUME_STORAGE_KEY = 'gm_active_volume_v1';
+export const TROPHY_META_STORAGE_KEY = 'gm_trophy_meta_v1';
+export const BOARD_SOLVED_INDICES_STORAGE_KEY = 'gm_board_solved_indices_v1';
 export const DEFAULT_VOLUME_ID = 'vol1';
 export const BOOK_SAVE_SCHEMA_VERSION = 1;
 
@@ -57,7 +60,29 @@ export type MotionPreference = 'system' | 'reduce';
 export type PageSaveRecord<TState = unknown> = SavedPuzzleEnvelope<TState> & {
   /** Sticky collector achievement: stays true across Play Again fresh-board resets so Gallery keeps Stamped ✓ & Vault Seals stay unlocked! */
   everSolved?: boolean;
+  /** Sprint 7 additive: deduplicated sub-board IDs ever solved on this page (capped at 250) */
+  everSolvedBoardIds?: string[];
+  /** Sprint 7 additive: per-difficulty clear counts recorded across multi-board / Arcade pools */
+  solvedDifficultyTally?: SolvedDifficultyTally;
+  /** Sprint 7 additive: sticky pristine-solve proof (0 hints or 100%/framed coloring) */
+  everPristineSolved?: boolean;
 };
+
+/** Helper extracting sticky Trophy Cabinet ledger fields so Play Again / replay transitions never wipe earned medals. */
+export function pickStickyTrophyFields(
+  existing?: PageSaveRecord<unknown> | null,
+): Pick<PageSaveRecord<unknown>, 'everSolvedBoardIds' | 'solvedDifficultyTally' | 'everPristineSolved'> {
+  if (!existing) return {};
+  return {
+    ...(Array.isArray(existing.everSolvedBoardIds) && existing.everSolvedBoardIds.length > 0
+      ? { everSolvedBoardIds: existing.everSolvedBoardIds }
+      : {}),
+    ...(existing.solvedDifficultyTally
+      ? { solvedDifficultyTally: existing.solvedDifficultyTally }
+      : {}),
+    ...(existing.everPristineSolved === true ? { everPristineSolved: true } : {}),
+  };
+}
 
 export function isPageStamped(env?: PageSaveRecord<unknown> | null): boolean {
   return Boolean(env?.solved || env?.everSolved);
@@ -102,9 +127,29 @@ export interface BookSaveState {
   highContrast: boolean;
   activePageNumber: number | null;
   vaultCracked: boolean;
+  /** Permanently latched Collector Stamp IDs so session-earned stamps (e.g. Midnight Pendulum Streak) never revert on reload */
+  earnedStampIds?: string[];
   folioFilter: FolioFilterPreference;
   bookmarks: Record<string, boolean>;
   puzzles: Record<string, PageSaveRecord<unknown>>;
+}
+
+export function mergeEarnedStampIds(
+  existing?: readonly string[] | null,
+  newlyEarned?: readonly string[] | null,
+): string[] {
+  const set = new Set<string>();
+  if (Array.isArray(existing)) {
+    for (const id of existing) {
+      if (typeof id === 'string' && id.trim().length > 0) set.add(id.trim());
+    }
+  }
+  if (Array.isArray(newlyEarned)) {
+    for (const id of newlyEarned) {
+      if (typeof id === 'string' && id.trim().length > 0) set.add(id.trim());
+    }
+  }
+  return Array.from(set).sort();
 }
 
 export function createDefaultBookSave(): BookSaveState {
@@ -116,6 +161,7 @@ export function createDefaultBookSave(): BookSaveState {
     highContrast: false,
     activePageNumber: null,
     vaultCracked: false,
+    earnedStampIds: [],
     folioFilter: { ...DEFAULT_FOLIO_FILTER, customTypes: [] },
     bookmarks: {},
     puzzles: {},
@@ -175,6 +221,11 @@ function sanitizeBookSave(raw: unknown): { state: BookSaveState; healedDirtySolv
       : null;
   const vaultCracked = typeof obj.vaultCracked === 'boolean' ? obj.vaultCracked : false;
   const highContrast = typeof obj.highContrast === 'boolean' ? obj.highContrast : false;
+  const earnedStampIds = Array.isArray(obj.earnedStampIds)
+    ? mergeEarnedStampIds(
+        obj.earnedStampIds.filter((id): id is string => typeof id === 'string'),
+      )
+    : [];
 
   const validModes: GalleryFilterMode[] = [
     'all',
@@ -220,7 +271,41 @@ function sanitizeBookSave(raw: unknown): { state: BookSaveState; healedDirtySolv
     for (const [puzzleId, env] of Object.entries(obj.puzzles as Record<string, unknown>)) {
       if (isValidEnvelope(env)) {
         const clampedProgress = Math.max(0, Math.min(100, env.progressPercent));
-        const rawEver = (env as unknown as Record<string, unknown>).everSolved;
+        const rawRec = env as unknown as Record<string, unknown>;
+        const rawEver = rawRec.everSolved;
+        const rawBoardIds = Array.isArray(rawRec.everSolvedBoardIds)
+          ? Array.from(
+              new Set(
+                rawRec.everSolvedBoardIds
+                  .filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+                  .map((id) => id.trim()),
+              ),
+            ).slice(-250)
+          : undefined;
+        const rawTallyObj =
+          rawRec.solvedDifficultyTally &&
+          typeof rawRec.solvedDifficultyTally === 'object' &&
+          !Array.isArray(rawRec.solvedDifficultyTally)
+            ? (rawRec.solvedDifficultyTally as Record<string, unknown>)
+            : null;
+        const sanitizedTally: SolvedDifficultyTally | undefined = rawTallyObj
+          ? {
+              easy:
+                typeof rawTallyObj.easy === 'number' && Number.isFinite(rawTallyObj.easy)
+                  ? Math.max(0, Math.floor(rawTallyObj.easy))
+                  : 0,
+              medium:
+                typeof rawTallyObj.medium === 'number' && Number.isFinite(rawTallyObj.medium)
+                  ? Math.max(0, Math.floor(rawTallyObj.medium))
+                  : 0,
+              hard:
+                typeof rawTallyObj.hard === 'number' && Number.isFinite(rawTallyObj.hard)
+                  ? Math.max(0, Math.floor(rawTallyObj.hard))
+                  : 0,
+            }
+          : undefined;
+        const rawPristine =
+          typeof rawRec.everPristineSolved === 'boolean' ? rawRec.everPristineSolved : undefined;
         const framedFreeColor = isFramedFreeColorRecord(env.kind, env.data, clampedProgress);
         // Pass 20 Dirty-Save Auto-Healer: pre-fix localStorage records left solved=true on
         // unsolved 0% / 12% / 18% active boards -> auto-heal to solved=false while preserving everSolved=true!
@@ -242,6 +327,9 @@ function sanitizeBookSave(raw: unknown): { state: BookSaveState; healedDirtySolv
           kind: env.kind as PuzzleKind,
           solved: activeSolved,
           ...(everSolved !== undefined ? { everSolved } : {}),
+          ...(rawBoardIds && rawBoardIds.length > 0 ? { everSolvedBoardIds: rawBoardIds } : {}),
+          ...(sanitizedTally ? { solvedDifficultyTally: sanitizedTally } : {}),
+          ...(rawPristine !== undefined ? { everPristineSolved: rawPristine } : {}),
           solvedAtIso: typeof env.solvedAtIso === 'string' ? env.solvedAtIso : undefined,
           bookmarked: env.bookmarked,
           elapsedMs: Math.max(0, env.elapsedMs),
@@ -262,6 +350,7 @@ function sanitizeBookSave(raw: unknown): { state: BookSaveState; healedDirtySolv
       highContrast,
       activePageNumber,
       vaultCracked,
+      earnedStampIds,
       folioFilter,
       bookmarks,
       puzzles,
@@ -440,6 +529,118 @@ export function clearBookSave(volumeId?: string): void {
   } catch {
     // Ignore storage removal errors
   }
+}
+
+export function loadTrophyMeta(): PersistedTrophyMeta {
+  const storage = getStorageSafe();
+  if (!storage) return { schemaVersion: 1, acknowledgedTrophyIds: [] };
+  try {
+    const raw = storage.getItem(TROPHY_META_STORAGE_KEY);
+    if (!raw) return { schemaVersion: 1, acknowledgedTrophyIds: [] };
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { schemaVersion: 1, acknowledgedTrophyIds: [] };
+    }
+    const ids = Array.isArray(parsed.acknowledgedTrophyIds)
+      ? Array.from(
+          new Set(
+            parsed.acknowledgedTrophyIds.filter(
+              (v): v is string => typeof v === 'string' && v.trim().length > 0,
+            ),
+          ),
+        )
+      : [];
+    const synced =
+      typeof parsed.retroactiveSyncedAtIso === 'string' && parsed.retroactiveSyncedAtIso.length > 0
+        ? parsed.retroactiveSyncedAtIso
+        : undefined;
+    return {
+      schemaVersion: 1,
+      acknowledgedTrophyIds: ids,
+      ...(synced ? { retroactiveSyncedAtIso: synced } : {}),
+    };
+  } catch {
+    return { schemaVersion: 1, acknowledgedTrophyIds: [] };
+  }
+}
+
+export function saveTrophyMeta(meta: PersistedTrophyMeta): void {
+  const storage = getStorageSafe();
+  if (!storage) return;
+  try {
+    storage.setItem(
+      TROPHY_META_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        acknowledgedTrophyIds: Array.from(new Set(meta.acknowledgedTrophyIds)),
+        ...(meta.retroactiveSyncedAtIso
+          ? { retroactiveSyncedAtIso: meta.retroactiveSyncedAtIso }
+          : {}),
+      }),
+    );
+  } catch {
+    // Ignore private-mode / quota errors
+  }
+}
+
+export function clearTrophyMeta(): void {
+  const storage = getStorageSafe();
+  if (!storage) return;
+  try {
+    storage.removeItem(TROPHY_META_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+function loadSolvedIndicesMap(): Record<string, number[]> {
+  const storage = getStorageSafe();
+  if (!storage) return {};
+  try {
+    const raw = storage.getItem(BOARD_SOLVED_INDICES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out: Record<string, number[]> = {};
+    for (const [pid, arr] of Object.entries(parsed)) {
+      if (Array.isArray(arr)) {
+        const clean = Array.from(
+          new Set(
+            arr
+              .filter((n): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0)
+              .map((n) => Math.floor(n)),
+          ),
+        );
+        if (clean.length > 0) out[pid] = clean;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Persist exact local board index solved for `puzzleId` so `#K` checkmarks stay exact across reloads! */
+export function recordSolvedBoardIndex(puzzleId: string, localIndex: number): void {
+  if (!puzzleId || !Number.isFinite(localIndex) || localIndex < 0) return;
+  const storage = getStorageSafe();
+  if (!storage) return;
+  const idx = Math.floor(localIndex);
+  try {
+    const map = loadSolvedIndicesMap();
+    const cur = map[puzzleId] ?? [];
+    if (cur.includes(idx)) return;
+    map[puzzleId] = [...cur, idx].slice(-250);
+    storage.setItem(BOARD_SOLVED_INDICES_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+export function getSolvedBoardIndicesForPuzzle(puzzleId: string): ReadonlySet<number> {
+  if (!puzzleId) return new Set();
+  const map = loadSolvedIndicesMap();
+  return new Set(map[puzzleId] ?? []);
 }
 
 /**

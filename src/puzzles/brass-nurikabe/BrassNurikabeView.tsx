@@ -1,7 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PUZZLE_CSS_TOKENS } from '../shared/puzzleThemeVars';
 import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
-import { resolveSavedBoardIndex, withBoardSaveStamp } from '../shared/saveHygiene';
+import { resolveSavedBoardIndex, sanitizeBoardTitle, withBoardSaveStamp } from '../shared/saveHygiene';
+import {
+  notifyBoardSolved,
+  publishBoardPoolSummary,
+  useBoardSessionBridge,
+} from '../shared/boardSessionBridge';
+import {
+  getCachedLazyBrassNurikabe,
+  isCampaignPuzzleId,
+  loadLazyBrassNurikabe,
+  useLazyReplayExtras,
+} from '../content/lazyReplayLoader';
 import {
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
@@ -103,7 +114,18 @@ export const BrassNurikabeView: React.FC<
   onSolved,
   registerHandle,
 }) => {
-  const seedPool = useMemo(() => getBrassNurikabeSeedPool(puzzle), [puzzle]);
+  const baseSeedPool = useMemo(() => getBrassNurikabeSeedPool(puzzle), [puzzle]);
+  const { extras: lazyBoards, loading: lazyLoading } = useLazyReplayExtras(
+    isCampaignPuzzleId(puzzle.id),
+    () => getCachedLazyBrassNurikabe(),
+    () => loadLazyBrassNurikabe(),
+    `bn-lazy:${puzzle.id}`,
+  );
+  const seedPool = useMemo(() => {
+    if (lazyBoards.length === 0) return baseSeedPool;
+    const seen = new Set(baseSeedPool.map((b) => b.id));
+    return [...baseSeedPool, ...lazyBoards.filter((b) => !seen.has(b.id))];
+  }, [baseSeedPool, lazyBoards]);
   const [state, setState] = useState<BrassNurikabeState>(() => {
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     return hydrateNurikabeState(seedPool[idx] ?? puzzle, savedState, idx);
@@ -142,9 +164,25 @@ export const BrassNurikabeView: React.FC<
     getProgressPercent: () =>
       computeNurikabeProgressPercent(stateRef.current, activePuzzleRef.current),
     onStateChange,
+    paused: lazyLoading && (savedState?.replayIndex ?? 0) >= baseSeedPool.length,
   });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
+  const deepHydratedForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lazyLoading || deepHydratedForRef.current === puzzle.id) return;
+    deepHydratedForRef.current = puzzle.id;
+    if (lazyBoards.length === 0 || !savedState) return;
+    const savedIdx = resolveSavedBoardIndex(seedPool, savedState);
+    if (savedIdx < baseSeedPool.length) return;
+    const nextBoard = seedPool[savedIdx];
+    if (!nextBoard || stateRef.current.boardId === nextBoard.id) return;
+    const hydrated = hydrateNurikabeState(nextBoard, savedState, savedIdx);
+    stateRef.current = hydrated;
+    activePuzzleRef.current = nextBoard;
+    solvedFiredRef.current = evaluateBrassNurikabe(hydrated, nextBoard).isSolved;
+    setState(hydrated);
+  }, [baseSeedPool.length, lazyBoards.length, lazyLoading, puzzle.id, savedState, seedPool]);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<BrassNurikabeState | null | undefined>(savedState);
@@ -198,7 +236,10 @@ export const BrassNurikabeView: React.FC<
   }, []);
 
   // Rehydrate when primary puzzle ID changes
+  const hydratedPuzzleIdRef = useRef<string>(puzzle.id);
   useEffect(() => {
+    if (hydratedPuzzleIdRef.current === puzzle.id) return;
+    hydratedPuzzleIdRef.current = puzzle.id;
     clearTimers();
     const idx = resolveSavedBoardIndex(seedPool, savedState);
     const targetBoard = seedPool[idx] ?? puzzle;
@@ -237,10 +278,11 @@ export const BrassNurikabeView: React.FC<
       setHintPulseKey(null);
       setNoticeText('');
       startedAtRef.current = Date.now();
-      const firstBoard = seedPool[0] ?? puzzle;
-      const fresh = createInitialNurikabeState(firstBoard, 0);
+      const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
+      const curBoard = seedPool[curIdx] ?? activePuzzleRef.current ?? puzzle;
+      const fresh = createInitialNurikabeState(curBoard, curIdx);
       stateRef.current = fresh;
-      activePuzzleRef.current = firstBoard;
+      activePuzzleRef.current = curBoard;
       setState(fresh);
     }
   }, [clearTimers, puzzle, savedState, seedPool]);
@@ -263,12 +305,13 @@ export const BrassNurikabeView: React.FC<
   const persistState = useCallback(
     (next: BrassNurikabeState, boardOverride?: BrassNurikabeBoard) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
-      stateRef.current = next;
+      const liveState: BrassNurikabeState = { ...next, boardId: targetBoard.id };
+      stateRef.current = liveState;
       activePuzzleRef.current = targetBoard;
-      setState(next);
+      setState(liveState);
       onStateChange(
-        withBoardSaveStamp(next, targetBoard.id),
-        computeNurikabeProgressPercent(next, targetBoard),
+        withBoardSaveStamp(liveState, targetBoard.id),
+        computeNurikabeProgressPercent(liveState, targetBoard),
       );
 
       const ev = evaluateBrassNurikabe(next, targetBoard);
@@ -278,8 +321,10 @@ export const BrassNurikabeView: React.FC<
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           onPlayFoley('success_chime');
-          onSolved({
+          notifyBoardSolved(onSolved, {
             puzzleId: puzzle.id,
+            boardId: targetBoard.id,
+            difficulty: targetBoard.difficulty,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
             summaryLine: targetBoard.revealToast ?? BRASS_NURIKABE_WIT.winQuip,
@@ -322,7 +367,7 @@ export const BrassNurikabeView: React.FC<
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
   useEffect(() => {
-    const boardTag = seedPool.length > 1 ? ` · #${replayIndex + 1}/${seedPool.length}` : '';
+    const boardTag = '';
     const counter = `${evaluation.satisfiedClueCount}/${evaluation.totalClueCount} ISLES`;
     if (isSolvedNow) {
       onContextStripChange({
@@ -390,30 +435,78 @@ export const BrassNurikabeView: React.FC<
     seedPool.length,
   ]);
 
+  const handleJumpToBoard = useCallback(
+    (targetIdx: number) => {
+      if (seedPool.length === 0) return;
+      const clampedIdx = Math.min(Math.max(0, targetIdx), seedPool.length - 1);
+      const nextBoard = seedPool[clampedIdx] ?? puzzle;
+      clearTimers();
+      dragRef.current.active = false;
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setFocusedCell(null);
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      onPlayFoley('page_flip');
+      const fresh = createInitialNurikabeState(nextBoard, clampedIdx);
+      persistState(fresh, nextBoard);
+      publishBoardPoolSummary(puzzle.id, {
+        currentIndex: clampedIdx,
+        total: seedPool.length,
+        items: seedPool.map((b, idx) => ({
+          index: idx,
+          id: b.id,
+          title: sanitizeBoardTitle(b.title) || `Nurikabe #${idx + 1}`,
+          difficulty: b.difficulty,
+          solved: false,
+        })),
+      });
+    },
+    [clearTimers, onPlayFoley, persistState, puzzle, seedPool],
+  );
+
   const handlePlayNextBoard = useCallback(() => {
     if (seedPool.length <= 1) return;
-    const nextIdx = (replayIndex + 1) % seedPool.length;
-    const nextBoard = seedPool[nextIdx] ?? puzzle;
-    clearTimers();
-    dragRef.current.active = false;
-    solvedFiredRef.current = false;
-    halfwayFiredRef.current = false;
-    setFocusedCell(null);
-    setHintPulseKey(null);
-    setNoticeText('');
-    startedAtRef.current = Date.now();
-    onPlayFoley('page_flip');
-    persistState(createInitialNurikabeState(nextBoard, nextIdx), nextBoard);
-  }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
+    const curIdx = Math.min(Math.max(0, stateRef.current.replayIndex ?? 0), seedPool.length - 1);
+    handleJumpToBoard((curIdx + 1) % seedPool.length);
+  }, [handleJumpToBoard, seedPool.length]);
+
+  const nurikabeSummaryItems = useMemo(
+    () =>
+      seedPool.map((b, idx) => ({
+        index: idx,
+        id: b.id,
+        title: sanitizeBoardTitle(b.title) || `Nurikabe #${idx + 1}`,
+        difficulty: b.difficulty,
+        solved: idx === replayIndex && isSolvedNow,
+      })),
+    [isSolvedNow, replayIndex, seedPool],
+  );
+
+  useBoardSessionBridge({
+    puzzleId: puzzle.id,
+    currentIndex: replayIndex,
+    items: nurikabeSummaryItems,
+    isCurrentSolved: isSolvedNow,
+    lazyLoading,
+    onJumpToBoard: handleJumpToBoard,
+  });
 
   const handleSelectTool = useCallback(
     (tool: NurikabeTool) => {
       if (stateRef.current.tool === tool) return;
       onPlayFoley('ui_click');
-      const next = setNurikabeTool(stateRef.current, tool);
-      stateRef.current = next;
-      setState(next);
-      onStateChange(next, computeNurikabeProgressPercent(next, activePuzzleRef.current));
+      const liveNext: BrassNurikabeState = {
+        ...setNurikabeTool(stateRef.current, tool),
+        boardId: activePuzzleRef.current.id,
+      };
+      stateRef.current = liveNext;
+      setState(liveNext);
+      onStateChange(
+        withBoardSaveStamp(liveNext, activePuzzleRef.current.id),
+        computeNurikabeProgressPercent(liveNext, activePuzzleRef.current),
+      );
     },
     [onPlayFoley, onStateChange],
   );
@@ -709,6 +802,7 @@ export const BrassNurikabeView: React.FC<
     <div
       ref={containerRef}
       data-testid="brass-nurikabe-stage"
+      data-board-id={activePuzzle.id}
       style={{
         width: '100%',
         height: '100%',
@@ -790,7 +884,7 @@ export const BrassNurikabeView: React.FC<
               const key = nurikabeKey(r, c);
               const clueVal = clueMap.get(key);
               const isClue = clueVal !== undefined;
-              const mark: NurikabeCellMark = isClue ? 0 : state.marks[r][c];
+              const mark: NurikabeCellMark = isClue ? 0 : (state.marks[r]?.[c] ?? 0);
               const isWater = !isClue && mark === 1;
               const isDot = !isClue && mark === 2;
 
@@ -1119,6 +1213,7 @@ export const BrassNurikabeView: React.FC<
               <button
                 type="button"
                 data-testid="nurikabe-next-board"
+                data-next-puzzle-btn="true"
                 onClick={handlePlayNextBoard}
                 style={{
                   minWidth: '176px',

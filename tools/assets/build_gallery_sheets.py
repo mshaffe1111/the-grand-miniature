@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -77,15 +78,24 @@ def lock_assets(rel_paths: list[str], prot_path: Path = Path("assets-raw/PROTECT
         if p.exists():
             prot["assets"][norm] = hashlib.sha256(p.read_bytes()).hexdigest()
             count += 1
-    prot_path.write_text(json.dumps(prot, indent=2) + "\n", encoding="utf-8")
+    tmp = prot_path.with_suffix(".json.tmp")
+    tmp.write_bytes((json.dumps(prot, indent=2) + "\n").encode("utf-8"))
+    os.replace(tmp, prot_path)
     return count
 
 
-def install_thumb(src: Path, dest_webp: Path, *, lock: bool = False) -> dict[str, object]:
+def install_thumb(
+    src: Path,
+    dest_webp: Path,
+    *,
+    lock: bool = False,
+    size: tuple[int, int] = (512, 384),
+    quality: int = 82,
+) -> dict[str, object]:
     im = Image.open(src).convert("RGB")
-    out = center_crop_resize(im, 640, 480)
+    out = center_crop_resize(im, size[0], size[1])
     dest_webp.parent.mkdir(parents=True, exist_ok=True)
-    out.save(dest_webp, format="WEBP", quality=88, method=6)
+    out.save(dest_webp, format="WEBP", quality=quality, method=6)
     if lock:
         lock_assets([str(dest_webp).replace("\\", "/")])
     return {"dest": str(dest_webp), "size": out.size, "kb": round(dest_webp.stat().st_size / 1024.0, 1)}
@@ -159,17 +169,19 @@ def render_volume_gallery_sheet(
         draw.rectangle([(x, y), (x + min(tw, 240), y + 24)], fill=(28, 27, 25))
         draw.text((x + 8, y + 6), label_txt, fill=(247, 243, 233))
 
-    # Bottom collector shelf cover parity strip
+    # Bottom collector shelf cover parity strip (auto-fit width cleanly for 8..12 volumes!)
     if parity_covers:
+        existing_parity = [(cl, cp) for cl, cp in parity_covers if cp.exists()]
         py_title = header_h + pad + top_section_h + pad * 2
         draw.text((pad, py_title + 8), "COLLECTOR SHELF COVER PARITY STRIP (ALL LIVE VOLUMES)", fill=(240, 184, 65))
         py0 = py_title + parity_label_h
-        pw = int(round(parity_h * 0.75))
-        for i, (clabel, cp) in enumerate(parity_covers):
-            if not cp.exists():
-                continue
+        n_cov = max(1, len(existing_parity))
+        avail_w = total_w - pad * 2 - pad * (n_cov - 1)
+        pw = min(int(round(parity_h * 0.75)), avail_w // n_cov)
+        ph = int(round(pw * 4 / 3))
+        for i, (clabel, cp) in enumerate(existing_parity):
             cx = pad + i * (pw + pad)
-            cim = Image.open(cp).convert("RGB").resize((pw, parity_h), Image.Resampling.LANCZOS)
+            cim = Image.open(cp).convert("RGB").resize((pw, ph), Image.Resampling.LANCZOS)
             sheet.paste(cim, (cx, py0))
             draw.rectangle([(cx, py0), (cx + pw, py0 + 24)], fill=(28, 27, 25))
             draw.text((cx + 8, py0 + 6), clabel, fill=(247, 243, 233))

@@ -417,8 +417,13 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
             ),
           { timeout: 8000, message: '--paper-grain-url must resolve via resolveAssetUrl' },
         )
-        .toMatch(/^url\(["']https?:\/\/.+\/assets\/textures\/paper-grain\.png["']\)$/);
-      await assertImageAssetLive(page, './assets/textures/paper-grain.png', 'paper-grain.png');
+        .toMatch(/^url\(["']https?:\/\/.+\/assets\/textures\/paper-grain\.(webp|png)["']\)$/);
+      const livePaperGrainUrl = await page.evaluate(() => {
+        const raw = document.documentElement.style.getPropertyValue('--paper-grain-url').trim();
+        const m = raw.match(/url\(["']?([^"')]+)["']?\)/i);
+        return m?.[1] ?? '';
+      });
+      await assertImageAssetLive(page, livePaperGrainUrl, 'paper-grain texture');
 
       // 3. Verify cover plates for ALL 5 volumes, specifically locking vol3-cover.webp & arcade2-cover.webp
       const vol3Entry = publishedVols.find((v) => v.volumeId === 'vol3')!;
@@ -463,8 +468,17 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
       if (await vol3AllTab.isVisible().catch(() => false)) {
         await vol3AllTab.click();
       }
+      const vol3Cards = page.locator('.fb-toc button.fb-hub-card');
+      expect(
+        await vol3Cards.count(),
+        'Vol 3 TOC must display all 12 puzzle cards',
+      ).toBe(12);
+      for (let i = 0; i < 12; i += 1) {
+        await vol3Cards.nth(i).scrollIntoViewIfNeeded();
+      }
+      await page.waitForTimeout(250);
       const vol3TocBroken = await page.evaluate(() =>
-        Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc img'))
+        Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc button.fb-hub-card img'))
           .filter((img) => {
             const s = window.getComputedStyle(img);
             return s.display !== 'none' && s.visibility !== 'hidden' && (!img.complete || img.naturalWidth === 0);
@@ -472,11 +486,6 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
           .map((img) => img.getAttribute('src') ?? '(empty)'),
       );
       expect(vol3TocBroken, 'Vol 3 TOC must have 0 broken thumbnail images').toEqual([]);
-      const vol3Cards = page.locator('.fb-toc button.fb-hub-card');
-      expect(
-        await vol3Cards.count(),
-        'Vol 3 TOC must display all 12 puzzle cards',
-      ).toBe(12);
       const vol3RenderedThumbs = await page.evaluate(() =>
         Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc button.fb-hub-card img'))
           .filter((img) => img.complete && img.naturalWidth > 0)
@@ -510,8 +519,17 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
       if (await arcade2AllTab.isVisible().catch(() => false)) {
         await arcade2AllTab.click();
       }
+      const arcade2Cards = page.locator('.fb-toc button.fb-hub-card');
+      expect(
+        await arcade2Cards.count(),
+        'Arcade 2 TOC must display all 9 classic cards',
+      ).toBe(9);
+      for (let i = 0; i < 9; i += 1) {
+        await arcade2Cards.nth(i).scrollIntoViewIfNeeded();
+      }
+      await page.waitForTimeout(250);
       const arcade2TocBroken = await page.evaluate(() =>
-        Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc img'))
+        Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc button.fb-hub-card img'))
           .filter((img) => {
             const s = window.getComputedStyle(img);
             return s.display !== 'none' && s.visibility !== 'hidden' && (!img.complete || img.naturalWidth === 0);
@@ -519,11 +537,6 @@ test.describe('Sprint 4 Unmocked Launch Certification [S4-VOL3-ARCADE2-LIVE]', (
           .map((img) => img.getAttribute('src') ?? '(empty)'),
       );
       expect(arcade2TocBroken, 'Arcade 2 TOC must have 0 broken thumbnail images').toEqual([]);
-      const arcade2Cards = page.locator('.fb-toc button.fb-hub-card');
-      expect(
-        await arcade2Cards.count(),
-        'Arcade 2 TOC must display all 9 classic cards',
-      ).toBe(9);
       const arcade2RenderedThumbs = await page.evaluate(() =>
         Array.from(document.querySelectorAll<HTMLImageElement>('.fb-toc button.fb-hub-card img'))
           .filter((img) => img.complete && img.naturalWidth > 0)

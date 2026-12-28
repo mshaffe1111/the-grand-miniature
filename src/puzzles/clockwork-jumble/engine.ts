@@ -47,6 +47,7 @@ export interface ClockworkJumbleState {
   hintsUsed: number;
   replayIndex: number;
   boardId?: string;
+  solvedBoardIds?: string[];
 }
 
 export type JumbleSubmitOutcome =
@@ -280,6 +281,7 @@ export function createInitialJumbleState(
     redoStack: [],
     hintsUsed: 0,
     replayIndex,
+    boardId: puzzle.id,
   };
 }
 
@@ -288,13 +290,20 @@ export function hydrateJumbleState(
   saved: ClockworkJumbleState | null | undefined,
   fallbackReplayIndex = 0,
 ): ClockworkJumbleState {
+  const preservedSolvedIds = Array.isArray(saved?.solvedBoardIds)
+    ? saved.solvedBoardIds.filter((id): id is string => typeof id === 'string')
+    : undefined;
   if (
     !saved ||
     typeof saved !== 'object' ||
     !Array.isArray(saved.wordInputs) ||
     (saved.boardId && saved.boardId !== puzzle.id)
   ) {
-    return { ...createInitialJumbleState(puzzle, fallbackReplayIndex), boardId: puzzle.id };
+    return {
+      ...createInitialJumbleState(puzzle, fallbackReplayIndex),
+      boardId: puzzle.id,
+      ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
+    };
   }
   const totalCircled = puzzle.words.reduce((acc, w) => acc + w.circledIndices.length, 0);
   const wordInputs = puzzle.words.map((w, i) =>
@@ -384,6 +393,8 @@ export function hydrateJumbleState(
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
         ? saved.replayIndex
         : fallbackReplayIndex,
+    boardId: puzzle.id,
+    ...(preservedSolvedIds?.length ? { solvedBoardIds: preservedSolvedIds } : {}),
   };
 }
 

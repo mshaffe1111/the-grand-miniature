@@ -1,3 +1,4 @@
+import { sanitizeBoardTitle, sanitizeCrosswordAuthorNote } from './saveHygiene';
 /**
  * Typed Issue No. 10 Replay Bank Adapter (`content/vol10/vol10-replay-bank.json`).
  * Powers zero-clutter post-round replay pools across Vol. 10 (*The Grand Carousel Clockwork Fair*):
@@ -153,8 +154,8 @@ function mapVol10MiniCrossword(raw: RawVol10Crossword): MiniCrosswordData {
   return {
     id: raw.id,
     kind: 'mini-crossword',
-    title: raw.title,
-    authorNote: raw.authorNote,
+    title: sanitizeBoardTitle(raw.title),
+    authorNote: sanitizeCrosswordAuthorNote(raw.authorNote, raw.rows >= 7 ? 'classic-crossword' : 'mini-crossword'),
     rows: raw.rows,
     cols: raw.cols,
     solutionGrid: [...raw.grid],
@@ -191,7 +192,7 @@ function mapVol10Murdle(raw: RawVol10Murdle): MurdleData {
   return {
     id: raw.id,
     kind: 'murdle',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     caseNumber,
     intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
@@ -226,7 +227,7 @@ function mapVol10Connections(raw: RawVol10Connections): ConnectionsData {
   return {
     id: raw.id,
     kind: 'connections',
-    title: raw.title,
+    title: sanitizeBoardTitle(raw.title),
     subtitle: raw.subtitle,
     maxMistakes: raw.maxMistakes || 4,
     groups: groups as [ConnectionsGroup, ConnectionsGroup, ConnectionsGroup, ConnectionsGroup],
@@ -374,7 +375,7 @@ export function getVol10RebusReplayPool(primary: RebusData): RebusData[] {
   const bonusGallery: RebusData = {
     id: 'v10-rebus-carousel-encore',
     kind: 'rebus',
-    title: 'Grand Carousel Bonus Sight-Puns',
+    title: 'Grand Carousel Sight-Puns',
     subtitle: 'Five grayscale-crisp visual idioms from Issue No. 10.',
     items,
   };

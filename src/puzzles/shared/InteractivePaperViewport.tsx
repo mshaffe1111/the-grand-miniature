@@ -44,6 +44,8 @@ export interface InteractivePaperViewportHandle {
   };
 }
 
+export type LoupeSourceElement = HTMLCanvasElement | HTMLImageElement;
+
 export interface InteractivePaperViewportProps {
   contentWidth: number;
   contentHeight: number;
@@ -51,8 +53,8 @@ export interface InteractivePaperViewportProps {
   maxZoom?: number;
   /** Enable press-hold or drag Finger-Offset Magnifying Loupe on touch pointers */
   enableLoupe?: boolean;
-  /** Source canvas element to sample for the 2.2x magnifying loupe */
-  loupeSourceRef?: React.RefObject<HTMLCanvasElement | null>;
+  /** Source canvas or image element to sample for the 2.2x magnifying loupe */
+  loupeSourceRef?: React.RefObject<LoupeSourceElement | null>;
   /** Optional explicit override to force loupe active during drag gestures */
   forceLoupeDuringDrag?: boolean;
   /** Called whenever zoomed state (scale > 1.03) or exact scale changes */
@@ -133,7 +135,7 @@ export const PaperMagnifyingLoupe: React.FC<{
   ny: number;
   containerWidth: number;
   containerHeight: number;
-  sourceCanvas: HTMLCanvasElement | null;
+  sourceCanvas: LoupeSourceElement | null;
 }> = ({
   visible,
   sx,
@@ -165,7 +167,12 @@ export const PaperMagnifyingLoupe: React.FC<{
   useEffect(() => {
     if (!visible) return;
     const lens = lensRef.current;
-    if (!lens || !sourceCanvas || sourceCanvas.width === 0 || sourceCanvas.height === 0) return;
+    if (!lens || !sourceCanvas) return;
+    const isImg = typeof HTMLImageElement !== 'undefined' && sourceCanvas instanceof HTMLImageElement;
+    if (isImg && !sourceCanvas.complete) return;
+    const srcW = isImg ? sourceCanvas.naturalWidth : sourceCanvas.width;
+    const srcH = isImg ? sourceCanvas.naturalHeight : sourceCanvas.height;
+    if (srcW === 0 || srcH === 0) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const targetPx = Math.round(diameter * dpr);
@@ -188,13 +195,11 @@ export const PaperMagnifyingLoupe: React.FC<{
     ctx.fill();
     ctx.clip();
 
-    // Sample 2.2x patch centered on (nx, ny) from source canvas
-    const srcW = sourceCanvas.width;
-    const srcH = sourceCanvas.height;
+    // Sample 2.2x patch centered on (nx, ny) from source canvas or image
     const srcCenterX = nx * srcW;
     const srcCenterY = ny * srcH;
 
-    // Sample span proportional to source canvas CSS size so visual magnification is 2.2x
+    // Sample span proportional to source element CSS size so visual magnification is 2.2x
     const srcCssW = sourceCanvas.clientWidth || srcW;
     const srcScale = srcW / Math.max(1, srcCssW);
     const sampleCssSpan = diameter / zoom;
@@ -330,6 +335,7 @@ export const InteractivePaperViewport = forwardRef<
     lastTapTime: number;
     lastTapSx: number;
     lastTapSy: number;
+    lastPinchEndMs: number;
   }>({
     mode: 'idle',
     startTime: 0,
@@ -349,6 +355,7 @@ export const InteractivePaperViewport = forwardRef<
     lastTapTime: 0,
     lastTapSx: 0,
     lastTapSy: 0,
+    lastPinchEndMs: 0,
   });
 
   const lastZoomNotifyRef = useRef<{ isZoomed: boolean; scale: number }>({
@@ -818,6 +825,7 @@ export const InteractivePaperViewport = forwardRef<
     const g = gestureRef.current;
 
     if (g.mode === 'pinch') {
+      g.lastPinchEndMs = performance.now();
       if (pointersRef.current.size === 1) {
         // Seamlessly transition remaining finger to pan
         const rem = Array.from(pointersRef.current.values())[0];
@@ -857,16 +865,20 @@ export const InteractivePaperViewport = forwardRef<
     }
 
     clearLoupeTimer();
-    const duration = performance.now() - g.startTime;
+    const now = performance.now();
+    if (g.mode === 'pan' && g.maxPointers >= 2 && pointersRef.current.size === 0) {
+      g.lastPinchEndMs = now;
+    }
+    const duration = now - g.startTime;
     const isCleanTap =
       !cancelled &&
       g.mode === 'single-pending' &&
       g.maxPointers === 1 &&
       g.maxTravel < TAP_MAX_TRAVEL_PX &&
-      duration <= TAP_MAX_DURATION_MS;
+      duration <= TAP_MAX_DURATION_MS &&
+      now - g.lastPinchEndMs >= 140;
 
     if (isCleanTap) {
-      const now = performance.now();
       const isDoubleTap =
         enableDoubleTapZoom &&
         now - g.lastTapTime <= DOUBLE_TAP_WINDOW_MS &&

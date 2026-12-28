@@ -2,7 +2,7 @@
   "id": "a08-brass-kakuro",
   "difficulty": "easy",
   "title": "The Pocket Ledger",
-  "subtitle": "Warm-up 4\u00d74 cross-sum\u2014spot the forced high and low pairs first.",
+  "subtitle": "Warm-up 4×4 cross-sum—spot the forced high and low pairs first.",
   "rows": 4,
   "cols": 4,
   "cells": [
@@ -77,14 +77,14 @@
       }
     ]
   ],
-  "revealToast": "Balanced to the brass penny\u2014zero stray digits!",
+  "revealToast": "Balanced to the brass penny—zero stray digits!",
   "kind": "brass-kakuro",
   "boards": [
     {
       "id": "bk-01-brass-ledger",
       "difficulty": "easy",
       "title": "The Pocket Ledger",
-      "subtitle": "Warm-up 4\u00d74 cross-sum\u2014spot the forced high and low pairs first.",
+      "subtitle": "Warm-up 4×4 cross-sum—spot the forced high and low pairs first.",
       "rows": 4,
       "cols": 4,
       "cells": [
@@ -159,14 +159,14 @@
           }
         ]
       ],
-      "revealToast": "Balanced to the brass penny\u2014zero stray digits!",
+      "revealToast": "Balanced to the brass penny—zero stray digits!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-02-counterweight-square",
       "difficulty": "easy",
       "title": "Counterweight Square",
-      "subtitle": "A crisp 3\u00d73 open vault\u2014every lane sums clean with digits 1\u20139.",
+      "subtitle": "A crisp 3×3 open vault—every lane sums clean with digits 1–9.",
       "rows": 4,
       "cols": 4,
       "cells": [
@@ -242,14 +242,14 @@
           }
         ]
       ],
-      "revealToast": "Counterweights level\u2014every column clicks home!",
+      "revealToast": "Counterweights level—every column clicks home!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-03-watchmakers-tally",
       "difficulty": "easy",
       "title": "Watchmaker's Tally",
-      "subtitle": "Stepped brass columns\u2014cross-check the short pairs to unlock the corner.",
+      "subtitle": "Stepped brass columns—cross-check the short pairs to unlock the corner.",
       "rows": 4,
       "cols": 4,
       "cells": [
@@ -324,14 +324,14 @@
           }
         ]
       ],
-      "revealToast": "Every notch tallied\u2014clean bench arithmetic!",
+      "revealToast": "Every notch tallied—clean bench arithmetic!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-09-teller-slip",
       "difficulty": "easy",
       "title": "The Teller's Slip",
-      "subtitle": "Breezy 4\u00d74 cross-sum\u2014lock the two-digit corner runs first!",
+      "subtitle": "Breezy 4×4 cross-sum—lock the two-digit corner runs first!",
       "rows": 4,
       "cols": 4,
       "cells": [
@@ -413,7 +413,7 @@
       "id": "bk-04-chronometer-ledger",
       "difficulty": "medium",
       "title": "Chronometer Ledger",
-      "subtitle": "Twin corner bronze blocks split the 5\u00d75 frame into crisp intersecting sums.",
+      "subtitle": "Twin corner bronze blocks split the 5×5 frame into crisp intersecting sums.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -525,14 +525,14 @@
           }
         ]
       ],
-      "revealToast": "Chronometer balanced\u2014not a single repeated digit in sight!",
+      "revealToast": "Chronometer balanced—not a single repeated digit in sight!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-05-foundry-step",
       "difficulty": "medium",
       "title": "Foundry Step-Vault",
-      "subtitle": "Sculpted stair-step runs\u2014pair each 2-cell corner sum against its crossing lane.",
+      "subtitle": "Sculpted stair-step runs—pair each 2-cell corner sum against its crossing lane.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -649,7 +649,7 @@
       "id": "bk-06-gilded-crossbeam",
       "difficulty": "medium",
       "title": "Gilded Crossbeam",
-      "subtitle": "Watch the stepped bronze corners\u2014two linked vaults sharing one spine.",
+      "subtitle": "Watch the stepped bronze corners—two linked vaults sharing one spine.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -759,14 +759,14 @@
           }
         ]
       ],
-      "revealToast": "Crossbeam true\u2014all twelve digits seated cleanly!",
+      "revealToast": "Crossbeam true—all twelve digits seated cleanly!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-10-stepped-vault",
       "difficulty": "medium",
       "title": "Stepped Vault Ledger",
-      "subtitle": "Cascading 5\u00d75 diagonal chambers\u2014bridge each shared corner cleanly.",
+      "subtitle": "Cascading 5×5 diagonal chambers—bridge each shared corner cleanly.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -875,14 +875,14 @@
           }
         ]
       ],
-      "revealToast": "Stepped Vault reconciled\u2014zero repeated numerals!",
+      "revealToast": "Stepped Vault reconciled—zero repeated numerals!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-07-horologists-balance",
       "difficulty": "spicy",
       "title": "Horologist's Balance",
-      "subtitle": "A spicy 6\u00d76 twin-chamber vault for sharp cross-sum deduction.",
+      "subtitle": "A spicy 6×6 twin-chamber vault for sharp cross-sum deduction.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -1034,14 +1034,14 @@
           }
         ]
       ],
-      "revealToast": "Masterwork balance\u2014all seventeen brass tumblers aligned!",
+      "revealToast": "Masterwork balance—all seventeen brass tumblers aligned!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-08-grand-treasury",
       "difficulty": "spicy",
       "title": "The Grand Treasury",
-      "subtitle": "Signature 180\u00b0-symmetric 6\u00d76 twin-chamber vault linked by a central brass spine.",
+      "subtitle": "Signature twin-chamber 6×6 vault linked by a central brass spine.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -1199,7 +1199,7 @@
       "id": "bk-11-butterfly-ledger",
       "difficulty": "spicy",
       "title": "Butterfly Ledger",
-      "subtitle": "Spicy 6\u00d76 twin-wing cross-sum joined through a narrow brass waist.",
+      "subtitle": "Spicy 6×6 twin-wing cross-sum joined through a narrow brass waist.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -1359,14 +1359,14 @@
           }
         ]
       ],
-      "revealToast": "Butterfly Ledger tallied\u2014both wings in flawless equilibrium!",
+      "revealToast": "Butterfly Ledger tallied—both wings in flawless equilibrium!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-12-sovereign-sums",
       "difficulty": "spicy",
       "title": "The Sovereign Sums",
-      "subtitle": "Collector's 6\u00d76 diagonal stair finale\u2014pure cross-sum deduction.",
+      "subtitle": "Collector's 6×6 diagonal stair finale—pure cross-sum deduction.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -1517,14 +1517,14 @@
           }
         ]
       ],
-      "revealToast": "Twelve Brass Kakuro ledgers balanced\u2014master accountant's seal!",
+      "revealToast": "Twelve Brass Kakuro ledgers balanced—master accountant's seal!",
       "kind": "brass-kakuro"
     },
     {
       "id": "bk-13-teller-brass",
       "difficulty": "easy",
-      "title": "Brass Teller Slip 5\u00d75",
-      "subtitle": "Crisp 5\u00d75 cross-sum\u2014spot forced 1+2 pairs first to unlock the grid.",
+      "title": "Brass Teller Slip 5×5",
+      "subtitle": "Crisp 5×5 cross-sum—spot forced 1+2 pairs first to unlock the grid.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -1639,8 +1639,8 @@
     {
       "id": "bk-14-mint-tally",
       "difficulty": "easy",
-      "title": "Mint Tally 5\u00d75",
-      "subtitle": "Warm 5\u00d75 Kakuro\u2014distinct 1\u20139 digits across every run.",
+      "title": "Mint Tally 5×5",
+      "subtitle": "Warm 5×5 Kakuro—distinct 1–9 digits across every run.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -1748,15 +1748,15 @@
           }
         ]
       ],
-      "revealToast": "Mint Tally squared spotless\u2014zero colliding digits!",
+      "revealToast": "Mint Tally squared spotless—zero colliding digits!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-15-watchbench-sum",
       "difficulty": "medium",
-      "title": "Watchbench Sums 5\u00d75",
-      "subtitle": "Sleek 5\u00d75 cross-sum\u2014pair corners with four-cell runs.",
+      "title": "Watchbench Sums 5×5",
+      "subtitle": "Sleek 5×5 cross-sum—pair corners with four-cell runs.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -1863,15 +1863,15 @@
           }
         ]
       ],
-      "revealToast": "Every brass spring counted\u2014spotless horology math!",
+      "revealToast": "Every brass spring counted—spotless horology math!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-16-vault-balance",
       "difficulty": "medium",
-      "title": "Vault Balance 5\u00d75",
-      "subtitle": "Clever 5\u00d75 Kakuro\u2014interlocking sums lock without guessing.",
+      "title": "Vault Balance 5×5",
+      "subtitle": "Clever 5×5 Kakuro—interlocking sums lock without guessing.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -1978,15 +1978,15 @@
           }
         ]
       ],
-      "revealToast": "Vault Balance closed tight\u2014every sum verified!",
+      "revealToast": "Vault Balance closed tight—every sum verified!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-17-foundry-ledger",
       "difficulty": "medium",
-      "title": "Foundry Ledger 6\u00d76",
-      "subtitle": "Rich 6\u00d76 cross-sum\u2014start from tight two-cell corners!",
+      "title": "Foundry Ledger 6×6",
+      "subtitle": "Rich 6×6 cross-sum—start from tight two-cell corners!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -2134,15 +2134,15 @@
           }
         ]
       ],
-      "revealToast": "Foundry Ledger gleaming\u2014every column balanced!",
+      "revealToast": "Foundry Ledger gleaming—every column balanced!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-18-treasury-cross",
       "difficulty": "spicy",
-      "title": "Treasury Crossbeam 6\u00d76",
-      "subtitle": "Deep 6\u00d76 Kakuro\u2014chain unique digit intersections cleanly.",
+      "title": "Treasury Crossbeam 6×6",
+      "subtitle": "Deep 6×6 Kakuro—chain unique digit intersections cleanly.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -2290,15 +2290,15 @@
           }
         ]
       ],
-      "revealToast": "Treasury Crossbeam locked true\u2014pure arithmetic mastery!",
+      "revealToast": "Treasury Crossbeam locked true—pure arithmetic mastery!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-19-gilded-abacus",
       "difficulty": "spicy",
-      "title": "Gilded Abacus 6\u00d76",
-      "subtitle": "Crisp 6\u00d76 cross-sum\u2014pair forced 3s with interlocking four-cell runs!",
+      "title": "Gilded Abacus 6×6",
+      "subtitle": "Crisp 6×6 cross-sum—pair forced 3s with interlocking four-cell runs!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -2445,15 +2445,15 @@
           }
         ]
       ],
-      "revealToast": "Gilded Abacus tallied spotless\u2014not one slip!",
+      "revealToast": "Gilded Abacus tallied spotless—not one slip!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-20-grand-exchequer",
       "difficulty": "spicy",
-      "title": "The Grand Exchequer 6\u00d76",
-      "subtitle": "Our finest 6\u00d76 Kakuro finale\u2014uniquely determined to the cent!",
+      "title": "The Grand Exchequer 6×6",
+      "subtitle": "Our finest 6×6 Kakuro finale—uniquely determined to the cent!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -2600,15 +2600,15 @@
           }
         ]
       ],
-      "revealToast": "Twenty Kakuro ledgers balanced\u2014master accountant!",
+      "revealToast": "Twenty Kakuro ledgers balanced—master accountant!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-21-ledger-stub",
       "difficulty": "easy",
-      "title": "Brass Ledger Stub 5\u00d75",
-      "subtitle": "Crisp 5\u00d75 cross-sum\u2014start from tight two-cell corners first.",
+      "title": "Brass Ledger Stub 5×5",
+      "subtitle": "Crisp 5×5 cross-sum—start from tight two-cell corners first.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -2723,8 +2723,8 @@
     {
       "id": "bk-22-bullion-scale",
       "difficulty": "easy",
-      "title": "Bullion Scale 5\u00d75",
-      "subtitle": "Clean 5\u00d75 Kakuro\u2014distinct 1\u20139 digits across every sum run.",
+      "title": "Bullion Scale 5×5",
+      "subtitle": "Clean 5×5 Kakuro—distinct 1–9 digits across every sum run.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -2832,15 +2832,15 @@
           }
         ]
       ],
-      "revealToast": "Bullion Scale squared spotless\u2014zero colliding digits!",
+      "revealToast": "Bullion Scale squared spotless—zero colliding digits!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-23-cashbox-grid",
       "difficulty": "medium",
-      "title": "Cashbox Tally 5\u00d75",
-      "subtitle": "Sleek 5\u00d75 cross-sum\u2014pair small corner sums with center runs.",
+      "title": "Cashbox Tally 5×5",
+      "subtitle": "Sleek 5×5 cross-sum—pair small corner sums with center runs.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -2947,15 +2947,15 @@
           }
         ]
       ],
-      "revealToast": "Cashbox tallied clean\u2014spotless parlor arithmetic!",
+      "revealToast": "Cashbox tallied clean—spotless parlor arithmetic!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-24-assay-slip",
       "difficulty": "medium",
-      "title": "Assay Balance 5\u00d75",
-      "subtitle": "Clever 5\u00d75 Kakuro\u2014interlocking sums lock with zero guessing.",
+      "title": "Assay Balance 5×5",
+      "subtitle": "Clever 5×5 Kakuro—interlocking sums lock with zero guessing.",
       "rows": 5,
       "cols": 5,
       "cells": [
@@ -3062,15 +3062,15 @@
           }
         ]
       ],
-      "revealToast": "Assay Balance closed tight\u2014every sum verified!",
+      "revealToast": "Assay Balance closed tight—every sum verified!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-25-customs-folio",
       "difficulty": "medium",
-      "title": "Customs Folio 6\u00d76",
-      "subtitle": "Rich 6\u00d76 cross-sum\u2014crack tight two-cell intersections early!",
+      "title": "Customs Folio 6×6",
+      "subtitle": "Rich 6×6 cross-sum—crack tight two-cell intersections early!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -3218,15 +3218,15 @@
           }
         ]
       ],
-      "revealToast": "Customs Folio gleaming\u2014every column balanced!",
+      "revealToast": "Customs Folio gleaming—every column balanced!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-26-mint-register",
       "difficulty": "spicy",
-      "title": "Mint Register 6\u00d76",
-      "subtitle": "Deep 6\u00d76 Kakuro\u2014chain unique digit intersections cleanly.",
+      "title": "Mint Register 6×6",
+      "subtitle": "Deep 6×6 Kakuro—chain unique digit intersections cleanly.",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -3374,15 +3374,15 @@
           }
         ]
       ],
-      "revealToast": "Mint Register locked true\u2014pure arithmetic mastery!",
+      "revealToast": "Mint Register locked true—pure arithmetic mastery!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-27-broker-slate",
       "difficulty": "spicy",
-      "title": "Broker's Slate 6\u00d76",
-      "subtitle": "Crisp 6\u00d76 cross-sum\u2014deduce every crossing run with pure logic!",
+      "title": "Broker's Slate 6×6",
+      "subtitle": "Crisp 6×6 cross-sum—deduce every crossing run with pure logic!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -3529,15 +3529,15 @@
           }
         ]
       ],
-      "revealToast": "Broker's Slate tallied spotless\u2014not one slip!",
+      "revealToast": "Broker's Slate tallied spotless—not one slip!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     },
     {
       "id": "bk-28-sovereign-audit",
       "difficulty": "spicy",
-      "title": "Sovereign Audit 6\u00d76",
-      "subtitle": "Our finest 6\u00d76 Kakuro finale\u2014uniquely determined to the cent!",
+      "title": "Sovereign Audit 6×6",
+      "subtitle": "Our finest 6×6 Kakuro finale—uniquely determined to the cent!",
       "rows": 6,
       "cols": 6,
       "cells": [
@@ -3684,7 +3684,7 @@
           }
         ]
       ],
-      "revealToast": "Twenty-eight Kakuro ledgers balanced\u2014master auditor!",
+      "revealToast": "Twenty-eight Kakuro ledgers balanced—master auditor!",
       "kind": "brass-kakuro",
       "noSpoilerOnLoss": true
     }
