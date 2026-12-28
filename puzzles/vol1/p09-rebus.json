@@ -1,0 +1,71 @@
+{
+  "id": "p09-rebus",
+  "kind": "rebus",
+  "title": "Brass-Type Sight-Puns",
+  "subtitle": "Read the letterpress, the spacing, and the jewel ink\u2014five familiar phrases hiding in plain type.",
+  "items": [
+    {
+      "id": "rb01-dawn",
+      "layoutType": "split",
+      "primaryText": "DA",
+      "secondaryText": "WN",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "THE CRACK OF DAWN",
+        "CRACK OF DAWN"
+      ],
+      "hint": "Early enough to beat the Pocket-Watch rooster.",
+      "revealNote": "A literal crack straight down DAWN\u2014hopefully you didn't solve this before breakfast."
+    },
+    {
+      "id": "rb02-chase",
+      "layoutType": "crossed",
+      "primaryText": "THE CHASE",
+      "secondaryText": "\u2014 \u2014 \u2014",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "CUT TO THE CHASE"
+      ],
+      "hint": "Skip the small talk and jump straight to the action.",
+      "revealNote": "Coined in the silent-film era when editors trimmed slow scenes straight to the action."
+    },
+    {
+      "id": "rb03-hairs",
+      "layoutType": "split",
+      "primaryText": "HAI",
+      "secondaryText": "RS",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "SPLITTING HAIRS",
+        "SPLIT HAIRS"
+      ],
+      "hint": "Arguing over a difference way too tiny to matter.",
+      "revealNote": "We accept 'split hairs' too\u2014no sense arguing over three extra letters."
+    },
+    {
+      "id": "rb04-thumb",
+      "layoutType": "color-word",
+      "primaryText": "THUMB",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "GREEN THUMB",
+        "A GREEN THUMB"
+      ],
+      "hint": "What every thriving windowsill basil plant wishes its owner had.",
+      "revealNote": "Pure Emerald Wing press ink\u2014zero watering can required."
+    },
+    {
+      "id": "rb05-time",
+      "layoutType": "inside",
+      "primaryText": "TIME",
+      "secondaryText": "NICK",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "IN THE NICK OF TIME",
+        "NICK OF TIME"
+      ],
+      "hint": "Barely making the deadline with one second left on the watch dial.",
+      "revealNote": "Originally meant an actual tally-stick notch carved right on the exact mark."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "p11-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Royal Press 7\u00d77 Centerpiece",
+  "authorNote": "Four seven-letter marquee entries on chunky 48px squares\u2014zero obscure fill.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "PEP#COD",
+    "ORE#RAY",
+    "PANCAKE",
+    "##DAY##",
+    "TEAPOTS",
+    "OWN#NIT",
+    "WET#SPY"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "PEP",
+      "clue": "Lively bounce in your morning step"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "COD",
+      "clue": "Flaky white catch inside classic British fish and chips"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "ORE",
+      "clue": "Unrefined metal-rich rock hauled out of a hillside mine"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "RAY",
+      "clue": "Single golden beam of late-afternoon sunshine"
+    },
+    {
+      "number": 9,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "PANCAKE",
+      "clue": "Griddle-flipped Sunday breakfast stack staple"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "DAY",
+      "clue": "Twenty-four hours\u2014or what you \"call it\" at quitting time"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "TEAPOTS",
+      "clue": "Spouted porcelain brewers parked beside the biscuit tin"
+    },
+    {
+      "number": 16,
+      "direction": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "OWN",
+      "clue": "Possess outright, or thoroughly dominate a karaoke song"
+    },
+    {
+      "number": 17,
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "NIT",
+      "clue": "Tiny detail a fussy critic just loves to \"pick\""
+    },
+    {
+      "number": 18,
+      "direction": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "WET",
+      "clue": "Freshly painted\u2014and strictly off-limits to curious thumbs"
+    },
+    {
+      "number": 19,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "SPY",
+      "clue": "Trench-coated sleuth peeking over a folded newspaper"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "POP",
+      "clue": "Fizzy soda, or the cheerful snap of bubble wrap"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "ERA",
+      "clue": "Named stretch of history, like the Roaring Twenties"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "PENDANT",
+      "clue": "Hanging charm dangling from a silver chain or ceiling cord"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "CRAYONS",
+      "clue": "Paper-wrapped wax sticks that lose their sharp tips first"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "OAK",
+      "clue": "Sturdy timber tree that starts life as a humble acorn"
+    },
+    {
+      "number": 6,
+      "direction": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "DYE",
+      "clue": "Pigment bath for Easter eggs or brightly swirled cotton shirts"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "CAP",
+      "clue": "Brim-fronted baseball lid, or a strict upper budget limit"
+    },
+    {
+      "number": 12,
+      "direction": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "TOW",
+      "clue": "Haul a stalled hatchback off the highway shoulder"
+    },
+    {
+      "number": 13,
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "EWE",
+      "clue": "Fluffy female sheep sporting a cozy wool fleece"
+    },
+    {
+      "number": 14,
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "TIP",
+      "clue": "Helpful nudge\u2014or polite bonus left beside the diner check"
+    },
+    {
+      "number": 15,
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "STY",
+      "clue": "Muddy barnyard pen, or a famously messy bedroom"
+    }
+  ]
+}

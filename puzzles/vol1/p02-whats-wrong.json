@@ -1,0 +1,91 @@
+{
+  "id": "p02-whats-wrong",
+  "kind": "whats-wrong",
+  "title": "Rush Hour Inside the Grand Piano",
+  "prompt": "Pinch to zoom into the Victorian piano opera house and spot all 10 subtle, wry impossibilities.",
+  "imageUrl": "./assets/art/grand-piano-whats-wrong.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "targets": [
+    {
+      "id": "piano-baguette",
+      "x": 0.145,
+      "y": 0.835,
+      "radius": 0.072,
+      "label": "Baguette Soloist",
+      "caption": "Concertmaster swears sourdough gives the second movement a crisper crust."
+    },
+    {
+      "id": "piano-noodles",
+      "x": 0.462,
+      "y": 0.8,
+      "radius": 0.066,
+      "label": "Conductor's Takeout",
+      "caption": "Forgot the Beethoven score\u2014conducting straight from the lunch special instead."
+    },
+    {
+      "id": "piano-mallet",
+      "x": 0.352,
+      "y": 0.472,
+      "radius": 0.062,
+      "label": "Croquet Hammer",
+      "caption": "One felt hammer retired early; a vintage lawn croquet mallet plays middle C now."
+    },
+    {
+      "id": "piano-teapot",
+      "x": 0.578,
+      "y": 0.252,
+      "radius": 0.068,
+      "label": "Chandelier Teapot",
+      "caption": "Polished to match the brass sconces\u2014strictly steeping Earl Grey for intermission."
+    },
+    {
+      "id": "piano-flippers",
+      "x": 0.865,
+      "y": 0.495,
+      "radius": 0.068,
+      "label": "Balcony Swim Flippers",
+      "caption": "Black-tie attire upstairs, deep-sea readiness underneath the velvet box."
+    },
+    {
+      "id": "piano-penguins",
+      "x": 0.438,
+      "y": 0.298,
+      "radius": 0.076,
+      "label": "Choir Loft Penguins",
+      "caption": "Showed up in flawless evening wear, so nobody dared check their audition cards."
+    },
+    {
+      "id": "piano-plunger",
+      "x": 0.885,
+      "y": 0.692,
+      "radius": 0.054,
+      "label": "Ceremonial Plunger",
+      "caption": "House usher stands at formal attention\u2014ready for VIP seating or sudden clogs."
+    },
+    {
+      "id": "piano-tuba-cat",
+      "x": 0.908,
+      "y": 0.785,
+      "radius": 0.054,
+      "label": "Tuba Tabby",
+      "caption": "Dressed in a crisp bow tie and fiercely defending the warmest acoustic seat."
+    },
+    {
+      "id": "piano-cello-broom",
+      "x": 0.742,
+      "y": 0.275,
+      "radius": 0.078,
+      "label": "Cello-Bow Sweeper",
+      "caption": "Backstage crew ran short on brooms\u2014the catwalk has never sounded more resonant."
+    },
+    {
+      "id": "piano-book-leg",
+      "x": 0.078,
+      "y": 0.448,
+      "radius": 0.086,
+      "label": "Load-Bearing Library",
+      "caption": "Fourteen heavy reference volumes holding up the entire left gallery wing."
+    }
+  ]
+}

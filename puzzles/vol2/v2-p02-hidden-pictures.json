@@ -1,0 +1,91 @@
+{
+  "id": "v2-p02-hidden-pictures",
+  "kind": "hidden-pictures",
+  "title": "The Clockwork Coral Reef Bazaar",
+  "prompt": "Ten everyday objects hide organically inside the underwater brass bazaar\u2014pinch-zoom to spot them all!",
+  "imageUrl": "./assets/art/vol2-coral-reef.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "objects": [
+    {
+      "id": "crb01-banana",
+      "name": "Banana",
+      "x": 0.142,
+      "y": 0.185,
+      "radius": 0.068,
+      "clue": "Curved golden crest arching cleanly atop the upper-left seashell stall awning."
+    },
+    {
+      "id": "crb02-skeleton-key",
+      "name": "Skeleton Key",
+      "x": 0.516,
+      "y": 0.175,
+      "radius": 0.068,
+      "clue": "Wrought-brass ornament suspended right beneath the upper-center kelp-lantern crossbeam."
+    },
+    {
+      "id": "crb03-teacup",
+      "name": "Teacup",
+      "x": 0.85,
+      "y": 0.088,
+      "radius": 0.068,
+      "clue": "Turned upside-down as the brass finial dome atop the upper-right diving-bell tea kiosk."
+    },
+    {
+      "id": "crb04-eyeglasses",
+      "name": "Eyeglasses",
+      "x": 0.14,
+      "y": 0.402,
+      "radius": 0.072,
+      "clue": "Twin round brass rings joined by an arched bridge along the mid-left coral walkway rail."
+    },
+    {
+      "id": "crb05-pizza-slice",
+      "name": "Slice of Pizza",
+      "x": 0.318,
+      "y": 0.452,
+      "radius": 0.065,
+      "clue": "Triangular crust-rimmed pennant disguised among the center-left bazaar bunting flags."
+    },
+    {
+      "id": "crb06-paintbrush",
+      "name": "Paintbrush",
+      "x": 0.435,
+      "y": 0.562,
+      "radius": 0.072,
+      "clue": "Slanted diagonally right beside the emerald sea-fern fronds next to the brass waterwheel."
+    },
+    {
+      "id": "crb07-crown",
+      "name": "Crown",
+      "x": 0.896,
+      "y": 0.545,
+      "radius": 0.068,
+      "clue": "Jagged golden crown ridge crowning the mid-right pearl merchant's canopy."
+    },
+    {
+      "id": "crb08-umbrella",
+      "name": "Umbrella",
+      "x": 0.31,
+      "y": 0.742,
+      "radius": 0.072,
+      "clue": "Translucent jellyfish parasol dangling a crisp curved J-handle near the lower-left divers."
+    },
+    {
+      "id": "crb09-safety-pin",
+      "name": "Safety Pin",
+      "x": 0.498,
+      "y": 0.825,
+      "radius": 0.068,
+      "clue": "Coiled brass fastener looping around the wooden pier post to moor the sunken barge."
+    },
+    {
+      "id": "crb10-feather",
+      "name": "Quill Feather",
+      "x": 0.858,
+      "y": 0.842,
+      "radius": 0.078,
+      "clue": "Ivory-and-amber calligraphic quill plume sweeping upward off the lower-right clockwork seahorse's back."
+    }
+  ]
+}

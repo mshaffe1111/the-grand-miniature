@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "defaultVolumeId": "vol1",
+  "volumes": [
+    {
+      "volumeId": "vol1",
+      "issueNumber": 1,
+      "title": "THE GRAND MINIATURE",
+      "subtitle": "Inside the Brass Pocket Watch",
+      "editionLabel": "Pocket Almanac • Vol. 1",
+      "manifestUrl": "./puzzles/vol1/manifest.json",
+      "coverArtUrl": "./assets/art/vol1-cover.webp",
+      "accentHex": "#C23B2B",
+      "pageCount": 13,
+      "shortBadge": "Vol. 01",
+      "published": true
+    }
+  ]
+}

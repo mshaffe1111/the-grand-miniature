@@ -1,0 +1,95 @@
+{
+  "id": "p07-hangman",
+  "kind": "hangman",
+  "title": "Don't Drop the Ringmaster!",
+  "subtitle": "Crack the phrase before six snapping brass bolts drop our showman into the ticklish octopus tub!",
+  "maxWrongGuesses": 6,
+  "stageImageUrls": [
+    "./assets/art/hangman-ringmaster-0.webp",
+    "./assets/art/hangman-ringmaster-1.webp",
+    "./assets/art/hangman-ringmaster-2.webp",
+    "./assets/art/hangman-ringmaster-3.webp",
+    "./assets/art/hangman-ringmaster-4.webp",
+    "./assets/art/hangman-ringmaster-5.webp",
+    "./assets/art/hangman-ringmaster-6.webp"
+  ],
+  "entries": [
+    {
+      "id": "hm10-hat",
+      "phrase": "AT THE DROP OF A HAT",
+      "category": "Instant Encore",
+      "hint": "Spring into action immediately\u2014zero warning or rehearsal needed.",
+      "flavorNote": "Nineteenth-century race starters literally dropped a tilted hat as the signal."
+    },
+    {
+      "id": "hm04-show",
+      "phrase": "STEAL THE SHOW",
+      "category": "Vaudeville Spotlight",
+      "hint": "Upstage the headliner and win the loudest applause of the night.",
+      "flavorNote": "Every supporting comic dreams of walking off with the curtain call."
+    },
+    {
+      "id": "hm11-handed",
+      "phrase": "CAUGHT RED HANDED",
+      "category": "Detective Nab",
+      "hint": "Busted right in the middle of mischief with clear proof on your fingers.",
+      "flavorNote": "First recorded in fifteenth-century Scotland\u2014and Inspector Bramwell's worst fear."
+    },
+    {
+      "id": "hm06-shark",
+      "phrase": "JUMP THE SHARK",
+      "category": "Showbiz Spectacle",
+      "hint": "Pull a stunt so wildly over-the-top that a hit show peaks for good.",
+      "flavorNote": "Born when Fonzie actually water-skied over a penned shark on TV."
+    },
+    {
+      "id": "hm09-ice",
+      "phrase": "SKATE ON THIN ICE",
+      "category": "Trapdoor Peril",
+      "hint": "Tiptoe dangerously close to a cold, sudden splash\u2014just like our Ringmaster.",
+      "flavorNote": "Ralph Waldo Emerson popularized the phrase in an 1841 essay on prudence."
+    },
+    {
+      "id": "hm08-bullet",
+      "phrase": "BITE THE BULLET",
+      "category": "High-Stakes Dare",
+      "hint": "Brace yourself and tackle a tough chore without flinching.",
+      "flavorNote": "Old battlefield folklore about clenching a soft lead musket ball."
+    },
+    {
+      "id": "hm05-sleeve",
+      "phrase": "UP YOUR SLEEVE",
+      "category": "Stage Magic",
+      "hint": "Where a sly illusionist hides one final surprise trick.",
+      "flavorNote": "Tailors sewed hidden silk pockets into cuffs back in the 1800s."
+    },
+    {
+      "id": "hm02-moon",
+      "phrase": "ONCE IN A BLUE MOON",
+      "category": "Rare Spectacle",
+      "hint": "Happens so rarely you practically ring the pocket-watch bells.",
+      "flavorNote": "A calendar quirk giving one month two full moons\u2014sadly, never sapphire blue."
+    },
+    {
+      "id": "hm07-horses",
+      "phrase": "HOLD YOUR HORSES",
+      "category": "Curtain Control",
+      "hint": "Slow down and wait a beat before charging straight onto stage.",
+      "flavorNote": "Started as literal advice for impatient nineteenth-century wagon drivers."
+    },
+    {
+      "id": "hm03-bush",
+      "phrase": "BEAT AROUND THE BUSH",
+      "category": "Polite Dodging",
+      "hint": "Talk in polite circles instead of getting straight to the point.",
+      "flavorNote": "Medieval bird-hunters whacked hedgerows to flush cautious game into the open."
+    },
+    {
+      "id": "hm01-beans",
+      "phrase": "SPILL THE BEANS",
+      "category": "Backstage Slip-Up",
+      "hint": "Accidentally let a surprise slip right before the grand reveal.",
+      "flavorNote": "Ancient Greeks voted with colored beans\u2014tipping the jar ruined the whole tally."
+    }
+  ]
+}

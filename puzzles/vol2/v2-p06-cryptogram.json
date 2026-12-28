@@ -1,0 +1,63 @@
+{
+  "id": "v2-p06-cryptogram",
+  "kind": "cryptogram",
+  "title": "Message-in-a-Bottle Ciphers",
+  "subtitle": "Every letter stands consistently for one other letter (never itself)\u2014decode five pocket-press dispatches.",
+  "entries": [
+    {
+      "id": "cr01-pencil",
+      "author": "Margin Note, The Grand Miniature Issue No. 1",
+      "plaintext": "A GOOD PENCIL FORGIVES EVERY BAD GUESS; A GREAT ERASER FORGETS YOU EVER MADE ONE.",
+      "ciphertext": "W TXXC VKPYLE NXATLJKM KJKAO IWC TQKMM; W TAKWZ KAWMKA NXATKZM OXQ KJKA GWCK XPK.",
+      "starterLetters": [
+        "E",
+        "T"
+      ],
+      "hint": "Start with the two single-letter words, then spot a four-letter word hiding inside a five-letter word."
+    },
+    {
+      "id": "cr02-map",
+      "author": "Ship-in-a-Bottle Chartroom, Issue No. 2",
+      "plaintext": "A PAPER MAP NEVER LOSES SIGNAL, NEVER NEEDS A CHARGER, AND ALWAYS REFUSES TO FOLD BACK PROPERLY.",
+      "ciphertext": "N HNHCD JNH WCUCD ISZCZ ZBFWNI, WCUCD WCCXZ N YVNDFCD, NWX NIRNQZ DCKEZCZ AS KSIX LNYO HDSHCDIQ.",
+      "starterLetters": [
+        "E",
+        "T"
+      ],
+      "hint": "Look for the repeated five-letter word with matching 2nd and 4th letters."
+    },
+    {
+      "id": "cr03-detour",
+      "author": "Origami Glider Logbook, Issue No. 2",
+      "plaintext": "THE BEST SCENIC DETOURS BEGIN WITH SOMEONE INSISTING THEY KNOW A MUCH FASTER BACK ROAD.",
+      "ciphertext": "WSV ZVQW QRVLHR PVWMBOQ ZVUHL KHWS QMEVMLV HLQHQWHLU WSVF ILMK G EBRS AGQWVO ZGRI OMGP.",
+      "starterLetters": [
+        "E",
+        "T"
+      ],
+      "hint": "Notice how the very first three-letter word also opens a four-letter word later in the sentence."
+    },
+    {
+      "id": "cr04-clues",
+      "author": "Royal Pocket Press Desk, Issue No. 2",
+      "plaintext": "EVERY HARD PUZZLE IS JUST AN EASY PUZZLE WEARING A CLEVER DISGUISE AND BORROWED SUNGLASSES.",
+      "ciphertext": "DADTR SWTX NVMMUD QK FVKG WZ DWKR NVMMUD ODWTQZB W LUDADT XQKBVQKD WZX CHTTHODX KVZBUWKKDK.",
+      "starterLetters": [
+        "E",
+        "T"
+      ],
+      "hint": "Notice the repeated six-letter double-letter word\u2014it's literally what you're cracking right now."
+    },
+    {
+      "id": "cr05-tide",
+      "author": "Cork-Dock Dispatches, Issue No. 2",
+      "plaintext": "PACK TWO PAPERBACKS, ONE STUBBY PENCIL, AND ZERO PLANS WHENEVER THE COASTAL FERRY RUNS LATE.",
+      "ciphertext": "BUWH NVI BUBZGDUWHK, ILZ KNSDDJ BZLWAE, ULY MZGI BEULK VQZLZXZG NQZ WIUKNUE OZGGJ GSLK EUNZ.",
+      "starterLetters": [
+        "E",
+        "T"
+      ],
+      "hint": "The third word borrows the first word's opening two letters\u2014and hides its last three near the end."
+    }
+  ]
+}

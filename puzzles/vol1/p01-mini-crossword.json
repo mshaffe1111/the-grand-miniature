@@ -1,0 +1,97 @@
+{
+  "id": "p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Pocket-Press 5\u00d75 Warm-Up",
+  "authorNote": "Fresh off the Pocket-Watch Press\u2014five crisp rows to warm up your thumb.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##CAT",
+    "#BRIE",
+    "DRAMA",
+    "OATS#",
+    "EYE##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "CAT",
+      "clue": "Furry roommate who shoves your pencil off the desk to test gravity"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "BRIE",
+      "clue": "Soft French wheel that mysteriously empties a sleeve of crackers"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "DRAMA",
+      "clue": "Theatrical flair\u2014or what follows \"I hate to cause a scene, but...\""
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "OATS",
+      "clue": "Breakfast grains you can roll, steel-cut, or soak overnight in a jar"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "EYE",
+      "clue": "Calm center of a hurricane, or the tiny target on a sewing needle"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CRATE",
+      "clue": "Slatted wooden box for hauling vinyl records or orchard apples"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "AIMS",
+      "clue": "Lines up the dartboard right before letting fly"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "TEA",
+      "clue": "Hot brew steeped in a pot, or fresh neighborhood gossip you \"spill\""
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "BRAY",
+      "clue": "A donkey's loud, unmistakable vocal protest"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "DOE",
+      "clue": "Female deer who opens Maria's singing lesson in \"The Sound of Music\""
+    }
+  ]
+}

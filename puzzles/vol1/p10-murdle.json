@@ -1,0 +1,89 @@
+{
+  "id": "p10-murdle",
+  "kind": "murdle",
+  "title": "The Missing Golden Gear",
+  "caseNumber": "CASE #01",
+  "intro": "At 12:15 sharp, the master Golden Gear vanished from the Pocket-Watch Belltower, leaving three specks of brass oil and three polite suspects.",
+  "suspects": [
+    {
+      "id": "bellini",
+      "name": "Madame Bellini",
+      "shortLabel": "Bellini",
+      "blurb": "Grand Piano Prima Donna \u2014 Engraved treble-clef brooch."
+    },
+    {
+      "id": "bramwell",
+      "name": "Inspector Bramwell",
+      "shortLabel": "Bramwell",
+      "blurb": "Monocled Watchmaker \u2014 Gleaming brass monocle."
+    },
+    {
+      "id": "pippa",
+      "name": "Pippa Vance",
+      "shortLabel": "Pippa",
+      "blurb": "Origami Glider Pilot \u2014 Folded paper-wing pin."
+    }
+  ],
+  "items": [
+    {
+      "id": "spyglass",
+      "name": "Brass Spyglass",
+      "shortLabel": "Spyglass",
+      "blurb": "Engraved miniature brass telescope with faceted crystal lens."
+    },
+    {
+      "id": "glove",
+      "name": "Velvet Glove",
+      "shortLabel": "Glove",
+      "blurb": "Crimson velvet opera glove dusted with rosin."
+    },
+    {
+      "id": "wrench",
+      "name": "Miniature Wrench",
+      "shortLabel": "Wrench",
+      "blurb": "Tiny polished clockmaker's brass spanner glistening with gear oil."
+    }
+  ],
+  "locations": [
+    {
+      "id": "tower",
+      "name": "Ruby Tower",
+      "shortLabel": "Ruby Tower",
+      "blurb": "Faceted crimson ruby escapement lookout overlooking the gears."
+    },
+    {
+      "id": "bakery",
+      "name": "Gear Bakery",
+      "shortLabel": "Gear Bakery",
+      "blurb": "Warm clockwork oven balcony scented with golden pretzels."
+    },
+    {
+      "id": "coatroom",
+      "name": "Coatroom",
+      "shortLabel": "Coatroom",
+      "blurb": "Brass-hooked foyer closet spotted with fresh drops of brass oil."
+    }
+  ],
+  "clues": [
+    "The Miniature Wrench was in the Coatroom\u2014and Madame Bellini refuses to touch grease.",
+    "Whoever perched inside the Ruby Tower was clutching the Brass Spyglass.",
+    "Pippa Vance was spotted darting out of the Gear Bakery.",
+    "Fresh brass oil in the Coatroom points straight to the culprit."
+  ],
+  "solution": {
+    "bellini": {
+      "itemId": "spyglass",
+      "locationId": "tower"
+    },
+    "bramwell": {
+      "itemId": "wrench",
+      "locationId": "coatroom"
+    },
+    "pippa": {
+      "itemId": "glove",
+      "locationId": "bakery"
+    }
+  },
+  "culpritSuspectId": "bramwell",
+  "epilogue": "Caught oil-handed! Inspector Bramwell tried smuggling the gear inside his spare pocket watch."
+}

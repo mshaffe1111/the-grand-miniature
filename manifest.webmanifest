@@ -1,0 +1,25 @@
+{
+  "name": "THE GRAND MINIATURE",
+  "short_name": "Grand Miniature",
+  "description": "A tactile collector's puzzle & activity almanac — Issue No. 01: Inside the Brass Pocket Watch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F3E9",
+  "theme_color": "#2C1E16",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/art/vol1-cover.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
