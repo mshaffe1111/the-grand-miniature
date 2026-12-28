@@ -884,6 +884,1206 @@
       ],
       "revealToast": "Twelve Clockwork Skylines raised\u2014master surveyor's seal!",
       "kind": "clockwork-skyscrapers"
+    },
+    {
+      "id": "cs-13-brass-belfries",
+      "difficulty": "easy",
+      "title": "Brass Belfry Row",
+      "subtitle": "Breezy 5\u00d75 skyline\u2014anchor every tallest 5-spire behind a '1' clue.",
+      "size": 5,
+      "top": [
+        4,
+        2,
+        1,
+        null,
+        null
+      ],
+      "bottom": [
+        null,
+        null,
+        3,
+        2,
+        2
+      ],
+      "left": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "right": [
+        3,
+        4,
+        null,
+        1,
+        null
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          5,
+          4,
+          3
+        ],
+        [
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Five gilded belfries aligned spotless along the horizon!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-14-harbor-spires",
+      "difficulty": "easy",
+      "title": "Harbor Spire Quay",
+      "subtitle": "Clean 5\u00d75 waterfront skyline\u2014anchor tall 5-spires from '1' clues, then narrow '4' lanes.",
+      "size": 5,
+      "top": [
+        3,
+        1,
+        null,
+        null,
+        3
+      ],
+      "bottom": [
+        2,
+        null,
+        1,
+        null,
+        null
+      ],
+      "left": [
+        2,
+        3,
+        null,
+        1,
+        2
+      ],
+      "right": [
+        4,
+        2,
+        null,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          4,
+          2,
+          3,
+          1,
+          5
+        ],
+        [
+          5,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          1,
+          5,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Harbor skyline standing tall\u2014every view count verified!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-15-lantern-terrace",
+      "difficulty": "medium",
+      "title": "Lantern Terrace",
+      "subtitle": "Balanced 5\u00d75 skyline\u2014cross-check top and side sightlines.",
+      "size": 5,
+      "top": [
+        null,
+        2,
+        3,
+        1,
+        2
+      ],
+      "bottom": [
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "left": [
+        3,
+        5,
+        2,
+        2,
+        null
+      ],
+      "right": [
+        2,
+        null,
+        null,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        [
+          4,
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          3,
+          4,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Lantern towers lit clean\u2014zero blocked sightlines!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-16-clockmaker-ridge",
+      "difficulty": "medium",
+      "title": "Clockmaker's Ridge",
+      "subtitle": "Crisp 5\u00d75 horology skyline\u2014pair '2' clues with 5-tower placement.",
+      "size": 5,
+      "top": [
+        3,
+        null,
+        null,
+        3,
+        1
+      ],
+      "bottom": [
+        null,
+        null,
+        2,
+        1,
+        3
+      ],
+      "left": [
+        null,
+        2,
+        2,
+        null,
+        2
+      ],
+      "right": [
+        null,
+        3,
+        2,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        [
+          5,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Clockmaker's Ridge rising true\u2014every brass spire exact!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-17-observatory-peaks",
+      "difficulty": "medium",
+      "title": "Observatory Peaks",
+      "subtitle": "Sharp 5\u00d75 elevation puzzle\u2014lean on hidden 4s and 5s.",
+      "size": 5,
+      "top": [
+        null,
+        3,
+        null,
+        3,
+        3
+      ],
+      "bottom": [
+        4,
+        2,
+        null,
+        null,
+        null
+      ],
+      "left": [
+        2,
+        null,
+        2,
+        2,
+        3
+      ],
+      "right": [
+        2,
+        null,
+        null,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          5
+        ]
+      ],
+      "revealToast": "All twenty-five domes and spires calibrated to perfection!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-18-velvet-skyline",
+      "difficulty": "spicy",
+      "title": "Velvet Theater Skyline",
+      "subtitle": "Lean-clue 5\u00d75 challenge\u2014deduce unseen rows with pure logic!",
+      "size": 5,
+      "top": [
+        null,
+        null,
+        2,
+        null,
+        null
+      ],
+      "bottom": [
+        3,
+        null,
+        1,
+        3,
+        null
+      ],
+      "left": [
+        null,
+        5,
+        2,
+        null,
+        3
+      ],
+      "right": [
+        3,
+        null,
+        null,
+        null,
+        2
+      ],
+      "solution": [
+        [
+          5,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Curtain up\u2014every theater roof standing at exact height!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-19-alpine-towers",
+      "difficulty": "spicy",
+      "title": "Alpine Bell Towers",
+      "subtitle": "Minimal-clue 5\u00d75 summit\u2014zero guessing across twenty-five tiles.",
+      "size": 5,
+      "top": [
+        3,
+        null,
+        3,
+        null,
+        null
+      ],
+      "bottom": [
+        3,
+        1,
+        null,
+        3,
+        null
+      ],
+      "left": [
+        4,
+        null,
+        null,
+        2,
+        null
+      ],
+      "right": [
+        null,
+        null,
+        null,
+        2,
+        2
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        [
+          3,
+          1,
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          1,
+          5,
+          3,
+          2,
+          4
+        ]
+      ],
+      "revealToast": "Alpine ridge charted cold\u2014unmistakable skyline mastery!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-20-grand-horizon",
+      "difficulty": "spicy",
+      "title": "The Grand Horizon",
+      "subtitle": "Our leanest 5\u00d75 Skyscrapers finale\u2014pure sightline precision!",
+      "size": 5,
+      "top": [
+        null,
+        null,
+        4,
+        1,
+        null
+      ],
+      "bottom": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "left": [
+        3,
+        2,
+        null,
+        null,
+        2
+      ],
+      "right": [
+        null,
+        null,
+        3,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          1,
+          5,
+          3,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Twenty Skyscrapers conquered\u2014master skyline architect!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-21-copper-spires",
+      "difficulty": "easy",
+      "title": "Copper Spire Alley",
+      "subtitle": "Breezy 5\u00d75 skyline\u2014anchor tallest 5-towers from edge clues first.",
+      "size": 5,
+      "top": [
+        null,
+        1,
+        2,
+        null,
+        2
+      ],
+      "bottom": [
+        null,
+        3,
+        2,
+        1,
+        null
+      ],
+      "left": [
+        2,
+        4,
+        3,
+        1,
+        2
+      ],
+      "right": [
+        4,
+        1,
+        null,
+        3,
+        null
+      ],
+      "solution": [
+        [
+          3,
+          5,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          5,
+          3,
+          4
+        ],
+        [
+          5,
+          4,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Copper spires aligned crisp along the horizon!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-22-maritime-watch",
+      "difficulty": "easy",
+      "title": "Maritime Watchtowers",
+      "subtitle": "Clean 5\u00d75 waterfront grid\u2014cross-check row and column sightlines.",
+      "size": 5,
+      "top": [
+        2,
+        null,
+        2,
+        null,
+        null
+      ],
+      "bottom": [
+        1,
+        3,
+        null,
+        null,
+        null
+      ],
+      "left": [
+        null,
+        3,
+        2,
+        4,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        3,
+        2,
+        4
+      ],
+      "solution": [
+        [
+          4,
+          5,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          4,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        [
+          5,
+          3,
+          4,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Harbor towers standing true\u2014every view verified!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-23-foundry-stacks",
+      "difficulty": "medium",
+      "title": "Foundry Smokestacks",
+      "subtitle": "Balanced 5\u00d75 skyline\u2014use tall 5-blockers to narrow flanking lanes.",
+      "size": 5,
+      "top": [
+        null,
+        null,
+        1,
+        null,
+        3
+      ],
+      "bottom": [
+        null,
+        null,
+        null,
+        3,
+        2
+      ],
+      "left": [
+        2,
+        2,
+        null,
+        3,
+        null
+      ],
+      "right": [
+        2,
+        3,
+        2,
+        1,
+        5
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          3,
+          5,
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          1,
+          4,
+          3,
+          5
+        ],
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Foundry skyline balanced clean\u2014zero blocked views!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-24-belltower-row",
+      "difficulty": "medium",
+      "title": "Belltower Promenade",
+      "subtitle": "Crisp 5\u00d75 elevation grid\u2014combine opposite edge clues for quick locks.",
+      "size": 5,
+      "top": [
+        1,
+        3,
+        4,
+        2,
+        2
+      ],
+      "bottom": [
+        3,
+        null,
+        null,
+        3,
+        null
+      ],
+      "left": [
+        null,
+        null,
+        2,
+        4,
+        2
+      ],
+      "right": [
+        null,
+        2,
+        null,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          4,
+          3,
+          5,
+          2
+        ],
+        [
+          4,
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      ],
+      "revealToast": "Belltower Promenade rising true\u2014every chime clear!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-25-cathedral-roofs",
+      "difficulty": "medium",
+      "title": "Cathedral Rooflines",
+      "subtitle": "Sharp 5\u00d75 skyline\u2014lean on Latin-square elimination across 4s and 5s.",
+      "size": 5,
+      "top": [
+        2,
+        2,
+        2,
+        3,
+        null
+      ],
+      "bottom": [
+        null,
+        null,
+        null,
+        null,
+        5
+      ],
+      "left": [
+        null,
+        null,
+        2,
+        1,
+        null
+      ],
+      "right": [
+        null,
+        null,
+        3,
+        3,
+        2
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          1,
+          3,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        [
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        [
+          5,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "All twenty-five cathedral spires calibrated spotless!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-26-gilded-parapet",
+      "difficulty": "spicy",
+      "title": "Gilded Parapet",
+      "subtitle": "Lean-clue 5\u00d75 skyline\u2014deduce hidden middle rows with pure logic!",
+      "size": 5,
+      "top": [
+        null,
+        2,
+        null,
+        2,
+        3
+      ],
+      "bottom": [
+        null,
+        null,
+        5,
+        null,
+        null
+      ],
+      "left": [
+        3,
+        2,
+        null,
+        2,
+        null
+      ],
+      "right": [
+        null,
+        3,
+        null,
+        null,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          2,
+          3,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Gilded Parapet standing tall\u2014zero guesses needed!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-27-viaduct-arches",
+      "difficulty": "spicy",
+      "title": "Viaduct Watchtowers",
+      "subtitle": "Minimal-clue 5\u00d75 challenge\u2014every sightline count uniquely locked!",
+      "size": 5,
+      "top": [
+        2,
+        4,
+        null,
+        null,
+        null
+      ],
+      "bottom": [
+        3,
+        null,
+        null,
+        3,
+        null
+      ],
+      "left": [
+        2,
+        4,
+        null,
+        2,
+        null
+      ],
+      "right": [
+        1,
+        null,
+        null,
+        2,
+        null
+      ],
+      "solution": [
+        [
+          4,
+          1,
+          3,
+          2,
+          5
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          3,
+          5,
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Viaduct Watchtowers charted cold\u2014master architect!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-28-sovereign-skyline",
+      "difficulty": "spicy",
+      "title": "Sovereign Skyline",
+      "subtitle": "Our leanest 5\u00d75 Skyscrapers finale\u2014pure sightline precision!",
+      "size": 5,
+      "top": [
+        null,
+        3,
+        null,
+        null,
+        null
+      ],
+      "bottom": [
+        null,
+        3,
+        null,
+        1,
+        null
+      ],
+      "left": [
+        3,
+        null,
+        null,
+        3,
+        null
+      ],
+      "right": [
+        3,
+        2,
+        3,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          5,
+          4,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        [
+          4,
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          5
+        ],
+        [
+          3,
+          1,
+          4,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Twenty-eight Skyscrapers conquered\u2014grand horizon!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
     }
   ]
 }

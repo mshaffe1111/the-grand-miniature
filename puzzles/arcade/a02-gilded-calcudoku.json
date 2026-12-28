@@ -2357,6 +2357,6579 @@
       ],
       "revealToast": "Mint Master reconciled cold\u2014all eight Calcudoku vaults cleared!",
       "kind": "gilded-calcudoku"
+    },
+    {
+      "id": "gc-pack-09-brass-tally",
+      "order": 9,
+      "difficulty": "breezy",
+      "title": "Brass Tally 5\u00d75",
+      "subtitle": "Warm 5\u00d75 cage arithmetic\u2014fill every row and column 1\u20135.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          3,
+          5,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          4,
+          1,
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          5
+        ]
+      ],
+      "revealToast": "Brass Tally squared crisp\u2014every cage balanced!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-10-coin-tray",
+      "order": 10,
+      "difficulty": "breezy",
+      "title": "Coin Tray 5\u00d75",
+      "subtitle": "Breezy 5\u00d75 Calcudoku\u2014pair anchors with division cages first.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "=",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          3,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          5
+        ]
+      ],
+      "revealToast": "Coin Tray counted clean\u2014zero stray digits!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-21-copper-slip",
+      "order": 11,
+      "difficulty": "breezy",
+      "title": "Copper Slip 5\u00d75",
+      "subtitle": "Warm 5\u00d75 cage arithmetic\u2014fill every row and column 1\u20135.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00f7",
+          "target": 4,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "=",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ]
+      ],
+      "revealToast": "Copper Slip squared crisp\u2014every cage balanced!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-22-weight-tray",
+      "order": 12,
+      "difficulty": "breezy",
+      "title": "Weight Tray 5\u00d75",
+      "subtitle": "Breezy 5\u00d75 Calcudoku\u2014spot tight products and differences first.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 60,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Weight Tray counted clean\u2014zero stray digits!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-11-assay-sheet",
+      "order": 13,
+      "difficulty": "medium",
+      "title": "Assay Sheet 5\u00d75",
+      "subtitle": "Crisp 5\u00d75 arithmetic\u2014products and differences lock corners fast.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          2
+        ],
+        [
+          3,
+          5,
+          1,
+          2,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          3,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Assay Sheet verified spotless\u2014pure gold math!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-12-teller-cage",
+      "order": 14,
+      "difficulty": "medium",
+      "title": "Teller's Cage 5\u00d75",
+      "subtitle": "Balanced 5\u00d75 Calcudoku\u2014use row sums (15) to uncover hidden cells!",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00d7",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        [
+          1,
+          4,
+          3,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          5,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Teller's Cage closed tight\u2014every row sums to fifteen!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-15-foundry-six",
+      "order": 15,
+      "difficulty": "medium",
+      "title": "Foundry Ledger 6\u00d76",
+      "subtitle": "Welcoming 6\u00d76 arithmetic\u2014every row and column runs 1\u20136 (sum 21).",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 4,
+          "cells": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "=",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00d7",
+          "target": 18,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u00d7",
+          "target": 120,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c17",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          6,
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          1,
+          2,
+          3,
+          6,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          6,
+          4,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          1,
+          2,
+          3,
+          6
+        ]
+      ],
+      "revealToast": "Foundry Ledger gleaming across thirty-six brass cells!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-16-bullion-vault",
+      "order": 16,
+      "difficulty": "medium",
+      "title": "Bullion Vault 6\u00d76",
+      "subtitle": "Rich 6\u00d76 Calcudoku\u2014spot high products and clean quotients early.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 16,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00f7",
+          "target": 4,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00d7",
+          "target": 15,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          1,
+          4,
+          6,
+          3
+        ],
+        [
+          6,
+          3,
+          2,
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          6,
+          5,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1,
+          6
+        ],
+        [
+          3,
+          1,
+          4,
+          6,
+          5,
+          2
+        ],
+        [
+          2,
+          4,
+          6,
+          5,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Bullion Vault sealed shut\u2014every cage verified!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-23-ledger-leaf",
+      "order": 17,
+      "difficulty": "medium",
+      "title": "Ledger Leaf 5\u00d75",
+      "subtitle": "Crisp 5\u00d75 arithmetic\u2014products and differences lock corners fast.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00d7",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        [
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          4,
+          1,
+          5,
+          2,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Ledger Leaf verified spotless\u2014pure gold math!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-24-cashier-box",
+      "order": 18,
+      "difficulty": "medium",
+      "title": "Cashier Box 5\u00d75",
+      "subtitle": "Balanced 5\u00d75 Calcudoku\u2014use row sums (15) to uncover hidden cells!",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 4,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "=",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          1,
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          5
+        ]
+      ],
+      "revealToast": "Cashier Box closed tight\u2014every row sums to fifteen!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-27-smelter-six",
+      "order": 19,
+      "difficulty": "medium",
+      "title": "Smelter Folio 6\u00d76",
+      "subtitle": "Welcoming 6\u00d76 arithmetic\u2014every row and column runs 1\u20136 (sum 21).",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "=",
+          "target": 3,
+          "cells": [
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "=",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c17",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c18",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          6,
+          4,
+          5,
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          6,
+          4,
+          1,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          5,
+          4
+        ],
+        [
+          4,
+          5,
+          1,
+          2,
+          6,
+          3
+        ],
+        [
+          3,
+          6,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          5,
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      ],
+      "revealToast": "Smelter Folio gleaming across thirty-six brass cells!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-28-ingot-vault",
+      "order": 20,
+      "difficulty": "medium",
+      "title": "Ingot Vault 6\u00d76",
+      "subtitle": "Rich 6\u00d76 Calcudoku\u2014spot high products and crisp quotients early.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 60,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00d7",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00d7",
+          "target": 60,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          3,
+          4,
+          1,
+          6
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          6,
+          4
+        ],
+        [
+          4,
+          3,
+          5,
+          6,
+          2,
+          1
+        ],
+        [
+          2,
+          6,
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          5,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          4,
+          6,
+          2,
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Ingot Vault sealed shut\u2014every cage verified!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-13-gilded-scale",
+      "order": 21,
+      "difficulty": "sharp",
+      "title": "Gilded Scale 5\u00d75",
+      "subtitle": "Anchor-lean 5\u00d75 puzzle\u2014chain prime factors and ratios cleanly.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          5,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Gilded Scale balanced dead-level\u2014sharp deduction!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-17-exchequer-six",
+      "order": 22,
+      "difficulty": "sharp",
+      "title": "Exchequer Folio 6\u00d76",
+      "subtitle": "Sharp 6\u00d76 cross-cages\u2014pair crisp quotients and 5-differences cleanly.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "=",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u00d7",
+          "target": 8,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          2,
+          5,
+          4,
+          3,
+          6
+        ],
+        [
+          6,
+          5,
+          3,
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          6,
+          3,
+          4,
+          5
+        ],
+        [
+          5,
+          6,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          3,
+          1,
+          5,
+          6,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          6,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Exchequer Folio balanced to the very last coin!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-25-carat-scale",
+      "order": 23,
+      "difficulty": "sharp",
+      "title": "Carat Scale 5\u00d75",
+      "subtitle": "Zero-freebie 5\u00d75 puzzle\u2014chain prime factors and ratios cleanly.",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00d7",
+          "target": 15,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        [
+          1,
+          4,
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          2,
+          5,
+          4,
+          1
+        ],
+        [
+          5,
+          3,
+          4,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Carat Scale balanced dead-level\u2014sharp deduction!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-29-bursar-six",
+      "order": 24,
+      "difficulty": "sharp",
+      "title": "Bursar Ledger 6\u00d76",
+      "subtitle": "Sharp 6\u00d76 cross-cages\u2014pair crisp factors and differences cleanly.",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00d7",
+          "target": 40,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 14,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 14,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00d7",
+          "target": 36,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "=",
+          "target": 6,
+          "cells": [
+            [
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          6,
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        [
+          3,
+          1,
+          5,
+          6,
+          4,
+          2
+        ],
+        [
+          4,
+          2,
+          3,
+          1,
+          5,
+          6
+        ],
+        [
+          2,
+          5,
+          1,
+          4,
+          6,
+          3
+        ],
+        [
+          1,
+          4,
+          6,
+          3,
+          2,
+          5
+        ],
+        [
+          5,
+          6,
+          4,
+          2,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Bursar Ledger balanced to the very last coin!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-14-mint-press",
+      "order": 25,
+      "difficulty": "spicy",
+      "title": "Mint Press 5\u00d75",
+      "subtitle": "Spicy 5\u00d75 Calcudoku\u2014pure interlocking cages with zero freebies!",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 8,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          3,
+          5,
+          1,
+          4,
+          2
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Mint Press struck spotless\u2014zero guesses needed!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-18-treasury-dial",
+      "order": 26,
+      "difficulty": "spicy",
+      "title": "Treasury Dial 6\u00d76",
+      "subtitle": "Deep 6\u00d76 Calcudoku\u2014use 21-sum parity to crack tight corners!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 120,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u2212",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          6,
+          5,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4,
+          6
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          6,
+          1
+        ],
+        [
+          6,
+          2,
+          4,
+          3,
+          1,
+          5
+        ],
+        [
+          5,
+          4,
+          1,
+          6,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          6,
+          4,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Treasury Dial unlocked cold\u2014master arithmetic!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-19-sovereign-mint",
+      "order": 27,
+      "difficulty": "spicy",
+      "title": "Sovereign Mint 6\u00d76",
+      "subtitle": "Spicy 6\u00d76 cage web\u2014every product and ratio uniquely forced!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 12,
+          "cells": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00f7",
+          "target": 5,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 7,
+          "cells": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00d7",
+          "target": 60,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00d7",
+          "target": 30,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          5,
+          2,
+          6,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          6,
+          5,
+          4
+        ],
+        [
+          2,
+          6,
+          4,
+          5,
+          1,
+          3
+        ],
+        [
+          5,
+          1,
+          2,
+          4,
+          3,
+          6
+        ],
+        [
+          6,
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          6,
+          3,
+          2,
+          5
+        ]
+      ],
+      "revealToast": "Sovereign Mint minted pure\u2014zero trial and error!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-26-die-stamp",
+      "order": 28,
+      "difficulty": "spicy",
+      "title": "Die Stamp 5\u00d75",
+      "subtitle": "Spicy 5\u00d75 Calcudoku\u2014pure interlocking cages with zero freebies!",
+      "size": 5,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00d7",
+          "target": 15,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          5
+        ],
+        [
+          5,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          3,
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          3,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Die Stamp struck spotless\u2014zero guesses needed!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-30-customs-dial",
+      "order": 29,
+      "difficulty": "spicy",
+      "title": "Customs Dial 6\u00d76",
+      "subtitle": "Deep 6\u00d76 Calcudoku\u2014use 21-sum parity to crack tight corners!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 8,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 12,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u00d7",
+          "target": 24,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 15,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 14,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          5,
+          4,
+          6
+        ],
+        [
+          4,
+          6,
+          3,
+          1,
+          5,
+          2
+        ],
+        [
+          6,
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          2,
+          6,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          6,
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          5,
+          4,
+          2,
+          6,
+          1
+        ]
+      ],
+      "revealToast": "Customs Dial unlocked cold\u2014master arithmetic!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-31-crown-mint",
+      "order": 30,
+      "difficulty": "spicy",
+      "title": "Crown Mint 6\u00d76",
+      "subtitle": "Spicy 6\u00d76 cage web\u2014every product and ratio uniquely forced!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00d7",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00f7",
+          "target": 4,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "\u00d7",
+          "target": 10,
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c17",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          4,
+          6,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          5,
+          2,
+          4,
+          6,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          5,
+          2,
+          6
+        ],
+        [
+          2,
+          6,
+          1,
+          3,
+          5,
+          4
+        ],
+        [
+          3,
+          2,
+          4,
+          6,
+          1,
+          5
+        ],
+        [
+          6,
+          3,
+          5,
+          2,
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Crown Mint minted pure\u2014zero trial and error!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-20-grand-bullion",
+      "order": 31,
+      "difficulty": "master",
+      "title": "The Grand Bullion 6\u00d76",
+      "subtitle": "Our grandest 6\u00d76 Calcudoku finale\u2014twenty gilded ledgers strong!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u00d7",
+          "target": 60,
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "+",
+          "target": 6,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "\u00d7",
+          "target": 18,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 20,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "+",
+          "target": 13,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 15,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "\u00f7",
+          "target": 6,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 4,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          4,
+          3,
+          1,
+          6
+        ],
+        [
+          4,
+          5,
+          1,
+          6,
+          3,
+          2
+        ],
+        [
+          6,
+          3,
+          2,
+          4,
+          5,
+          1
+        ],
+        [
+          3,
+          1,
+          6,
+          5,
+          2,
+          4
+        ],
+        [
+          2,
+          6,
+          5,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Twenty Calcudoku vaults mastered\u2014grand treasurer!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gc-pack-32-sovereign-vault",
+      "order": 32,
+      "difficulty": "master",
+      "title": "Sovereign Vault 6\u00d76",
+      "subtitle": "Our grandest 6\u00d76 Calcudoku finale\u2014thirty-two gilded vaults strong!",
+      "size": 6,
+      "cages": [
+        {
+          "id": "c1",
+          "op": "\u00f7",
+          "target": 2,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "op": "+",
+          "target": 15,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "op": "\u00d7",
+          "target": 90,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c4",
+          "op": "\u2212",
+          "target": 3,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c5",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c6",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "op": "+",
+          "target": 9,
+          "cells": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c8",
+          "op": "+",
+          "target": 11,
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c9",
+          "op": "\u00d7",
+          "target": 18,
+          "cells": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c10",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "c11",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c12",
+          "op": "+",
+          "target": 5,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c13",
+          "op": "\u2212",
+          "target": 1,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "c14",
+          "op": "+",
+          "target": 10,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "c15",
+          "op": "\u2212",
+          "target": 2,
+          "cells": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "c16",
+          "op": "\u00f7",
+          "target": 3,
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        }
+      ],
+      "solution": [
+        [
+          6,
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          5,
+          6,
+          4,
+          1,
+          2
+        ],
+        [
+          2,
+          6,
+          3,
+          5,
+          4,
+          1
+        ],
+        [
+          1,
+          3,
+          2,
+          6,
+          5,
+          4
+        ],
+        [
+          4,
+          2,
+          1,
+          3,
+          6,
+          5
+        ],
+        [
+          5,
+          1,
+          4,
+          2,
+          3,
+          6
+        ]
+      ],
+      "revealToast": "Thirty-two Calcudoku vaults mastered\u2014grand treasurer!",
+      "kind": "gilded-calcudoku",
+      "noSpoilerOnLoss": true
     }
   ]
 }

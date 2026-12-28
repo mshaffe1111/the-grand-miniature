@@ -987,6 +987,4686 @@
       },
       "revealToast": "Retro Coastal Trail conquered\u2014all eight galleries complete!",
       "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-20-scarf-slant",
+      "order": 9,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Alpine Drift Galley",
+      "subtitle": "Weave SCARF, SLANT, and ANGLE smoothly in just ten clean swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "SEONF",
+        "N#R#A",
+        "TAGLE",
+        "L#E#R",
+        "TNTCH"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#X#X",
+        "XYGXY",
+        "Y#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SCARF",
+        "L#N#O",
+        "ANGER",
+        "N#L#T",
+        "TEETH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCARF",
+            "clue": "Knitted winter wrap trailing behind joyful skaters"
+          },
+          {
+            "row": 2,
+            "word": "ANGER",
+            "clue": "Stormy temper swiftly cooled by warm hearth cocoa"
+          },
+          {
+            "row": 4,
+            "word": "TEETH",
+            "clue": "Precision notched cogs driving a Swiss cuckoo gear"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SLANT",
+            "clue": "Diagonal printing tilt\u2014or fresh playful perspective"
+          },
+          {
+            "col": 2,
+            "word": "ANGLE",
+            "clue": "Sharp geometric corner measured with brass dividers"
+          },
+          {
+            "col": 4,
+            "word": "FORTH",
+            "clue": "Onward and outward\u2014as in 'back and ___ on a swing'"
+          }
+        ]
+      },
+      "revealToast": "Alpine Drift mastered in ten swift brass swaps!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-26-lilac-lunch",
+      "order": 10,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Garden Noon Galley",
+      "subtitle": "Align LILAC, LIGHT, and CATCH smoothly in just ten brisk swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "LATCC",
+        "I#C#H",
+        "IHGAN",
+        "A#I#L",
+        "HTCUH"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#X",
+        "YYGXY",
+        "X#Y#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "LILAC",
+        "U#I#A",
+        "NIGHT",
+        "C#H#C",
+        "HATCH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LILAC",
+            "clue": "Fragrant pale violet blossom heralding warm spring air"
+          },
+          {
+            "row": 2,
+            "word": "NIGHT",
+            "clue": "Velvet starry canvas crowning every grand issue cover"
+          },
+          {
+            "row": 4,
+            "word": "HATCH",
+            "clue": "Cleverly dream up a plan\u2014or hinged wooden deck door"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LUNCH",
+            "clue": "Midday cafe break paired ideally with a brisk Mini grid"
+          },
+          {
+            "col": 2,
+            "word": "LIGHT",
+            "clue": "Warm amber lantern beam\u2014or effortless breezy touch"
+          },
+          {
+            "col": 4,
+            "word": "CATCH",
+            "clue": "Snag the gilded carousel ring\u2014or spot a sly detail"
+          }
+        ]
+      },
+      "revealToast": "Garden Noon solved in ten smooth swaps\u2014LILAC and LIGHT shine!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-30-qualm-quote",
+      "order": 11,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Country Manor Galley",
+      "subtitle": "Link QUALM, QUOTE, and MANOR smoothly in just ten clean swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "QARUM",
+        "T#E#O",
+        "NATLO",
+        "E#U#R",
+        "EFOLR"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "Y#Y#Y",
+        "YXGXY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "QUALM",
+        "U#L#A",
+        "OFTEN",
+        "T#E#O",
+        "ERROR"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "QUALM",
+            "clue": "Tiny uneasy second thought before locking a guess"
+          },
+          {
+            "row": 2,
+            "word": "OFTEN",
+            "clue": "Time and again\u2014like reaching for one more Mini grid"
+          },
+          {
+            "row": 4,
+            "word": "ERROR",
+            "clue": "Sneaky grid slip caught immediately by zero-trust proof"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "QUOTE",
+            "clue": "Witty aphorism hidden crisp inside a Cryptogram cipher"
+          },
+          {
+            "col": 2,
+            "word": "ALTER",
+            "clue": "Adjust a tailored velvet jacket\u2014or tweak a clue neatly"
+          },
+          {
+            "col": 4,
+            "word": "MANOR",
+            "clue": "Ivy-draped grand estate hosting classic parlor mysteries"
+          }
+        ]
+      },
+      "revealToast": "Country Manor cracked in ten crisp swaps\u2014not one QUALM left!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-33-marsh-weaver",
+      "order": 12,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Marsh Weaver Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "FEIYR",
+        "G#R#I",
+        "RTRRE",
+        "E#E#L",
+        "DELBY"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#Y#X",
+        "XYGXY",
+        "Y#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "FIBER",
+        "I#E#E",
+        "EGRET",
+        "L#R#R",
+        "DRYLY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "FIBER",
+            "clue": "Woven linen thread\u2014or healthy oat-bran staple"
+          },
+          {
+            "row": 2,
+            "word": "EGRET",
+            "clue": "Tall snow-white marsh wader stalking quiet shallows"
+          },
+          {
+            "row": 4,
+            "word": "DRYLY",
+            "clue": "How a deadpan British wit delivers a crisp pun"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "FIELD",
+            "clue": "Sunlit summer meadow\u2014or compass testing ground"
+          },
+          {
+            "col": 2,
+            "word": "BERRY",
+            "clue": "Plump blackberry or blueberry crowning a tart"
+          },
+          {
+            "col": 4,
+            "word": "RETRY",
+            "clue": "Take a second clean run at a tricky puzzle"
+          }
+        ]
+      },
+      "revealToast": "Marsh Weaver locked emerald\u2014every woven tile gleams!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-34-azure-belfry",
+      "order": 13,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Azure Belfry Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "ARRZE",
+        "E#U#E",
+        "GLPEM",
+        "L#R#A",
+        "MRLPY"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "X#Y#Y",
+        "XYGYY",
+        "Y#X#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "AZURE",
+        "L#P#L",
+        "AMPLE",
+        "R#E#G",
+        "MERRY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "AZURE",
+            "clue": "Clear Mediterranean sky-blue pigment on a palette"
+          },
+          {
+            "row": 2,
+            "word": "AMPLE",
+            "clue": "More than enough\u2014generous room to spare"
+          },
+          {
+            "row": 4,
+            "word": "MERRY",
+            "clue": "Lighthearted and festive, like a winter fairground"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ALARM",
+            "clue": "Brass bell ticker rousing sleepy watchmakers"
+          },
+          {
+            "col": 2,
+            "word": "UPPER",
+            "clue": "Top sleeper berth\u2014or leather crown of a dress shoe"
+          },
+          {
+            "col": 4,
+            "word": "ELEGY",
+            "clue": "Graceful lyrical poem honoring cherished memories"
+          }
+        ]
+      },
+      "revealToast": "Azure Belfry aligned spotless\u2014pure brass precision!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-41-highway-folio",
+      "order": 14,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Highway Folio Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "MEOTL",
+        "T#L#E",
+        "RVWAE",
+        "O#O#E",
+        "HGANE"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "Y#Y#X",
+        "YXGXY",
+        "Y#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "MOTEL",
+        "O#O#A",
+        "NEWER",
+        "T#E#G",
+        "HALVE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "MOTEL",
+            "clue": "Roadside motor inn glowing beneath a vintage neon arrow"
+          },
+          {
+            "row": 2,
+            "word": "NEWER",
+            "clue": "Fresher off the press than last autumn's edition"
+          },
+          {
+            "row": 4,
+            "word": "HALVE",
+            "clue": "Slice a warm almond tart straight into two equal shares"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "MONTH",
+            "clue": "Single flipped page on a brass wall calendar"
+          },
+          {
+            "col": 2,
+            "word": "TOWEL",
+            "clue": "Thick folded cotton terry cloth beside the washbasin"
+          },
+          {
+            "col": 4,
+            "word": "LARGE",
+            "clue": "Generous size\u2014never skimpy on a bakery pastry plate"
+          }
+        ]
+      },
+      "revealToast": "Highway Folio locked emerald\u2014every roadside tile gleams!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-42-polar-station",
+      "order": 15,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Polar Station Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "DOEAT",
+        "O#K#T",
+        "GFLCR",
+        "I#O#E",
+        "TOPOH"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#Y#Y",
+        "YXGXX",
+        "Y#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "DEPOT",
+        "R#O#O",
+        "IGLOO",
+        "F#K#T",
+        "TEACH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "DEPOT",
+            "clue": "Vaulted brick railway station echoing with departure bells"
+          },
+          {
+            "row": 2,
+            "word": "IGLOO",
+            "clue": "Domed Arctic shelter sculpted from interlocking snow blocks"
+          },
+          {
+            "row": 4,
+            "word": "TEACH",
+            "clue": "Coach an eager apprentice through tricky watchmaking steps"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "DRIFT",
+            "clue": "Float lazily downstream\u2014or catch the gist of a remark"
+          },
+          {
+            "col": 2,
+            "word": "POLKA",
+            "clue": "Bouncy accordion dance\u2014or playful dotted fabric pattern"
+          },
+          {
+            "col": 4,
+            "word": "TOOTH",
+            "clue": "Single milled brass cog along a pocket-watch gear rim"
+          }
+        ]
+      },
+      "revealToast": "Polar Station aligned spotless\u2014brass gears spinning smooth!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-43-bistro-brook",
+      "order": 16,
+      "type": "cross-wordle",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Bistro Brook Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "CEPDE",
+        "E#X#E",
+        "LRUEN",
+        "P#E#Q",
+        "KEIRL"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#Y",
+        "XXGYX",
+        "X#Y#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "CREPE",
+        "R#L#X",
+        "EQUIP",
+        "E#D#E",
+        "KNEEL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CREPE",
+            "clue": "Paper-thin Parisian pancake folded warm with lemon sugar"
+          },
+          {
+            "row": 2,
+            "word": "EQUIP",
+            "clue": "Outfit an explorer's satchel with compass, pen, and map"
+          },
+          {
+            "row": 4,
+            "word": "KNEEL",
+            "clue": "Drop to one knee to inspect a tiny floorboard mosaic"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CREEK",
+            "clue": "Pebbled woodland brook babbling under a stone footbridge"
+          },
+          {
+            "col": 2,
+            "word": "ELUDE",
+            "clue": "Slip playfully past a detective's net without a trace"
+          },
+          {
+            "col": 4,
+            "word": "EXPEL",
+            "clue": "Send a mischievous prankster politely out the schoolhouse door"
+          }
+        ]
+      },
+      "revealToast": "Bistro Brook snapped clean\u2014six savory tiles locked!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-09-atlas-acorn",
+      "order": 17,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Cartographer's Galley",
+      "subtitle": "Six crisp everyday words\u2014pair off those seven gold tiles cleanly.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "AEOVS",
+        "R#E#C",
+        "REDAT",
+        "C#A#L",
+        "NLILE"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#X",
+        "YYGXX",
+        "Y#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "ATLAS",
+        "C#A#E",
+        "OLDER",
+        "R#L#V",
+        "NIECE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ATLAS",
+            "clue": "Bound book of world charts and railway maps"
+          },
+          {
+            "row": 2,
+            "word": "OLDER",
+            "clue": "More seasoned\u2014like vintage brass or fine cheese"
+          },
+          {
+            "row": 4,
+            "word": "NIECE",
+            "clue": "Sibling's daughter visiting for Sunday puzzles"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ACORN",
+            "clue": "Capped oak-tree nut hoarded by autumn squirrels"
+          },
+          {
+            "col": 2,
+            "word": "LADLE",
+            "clue": "Deep long-handled spoon dipping into soup tureens"
+          },
+          {
+            "col": 4,
+            "word": "SERVE",
+            "clue": "Present warm scones\u2014or open a tennis rally"
+          }
+        ]
+      },
+      "revealToast": "Cartographer's Galley aligned in eleven-swap form\u2014atlas closed!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-10-brave-north",
+      "order": 18,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Compass Bearing Galley",
+      "subtitle": "Nine glowing gold tiles guide you straight from BRAVE to NORTH.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "BETAE",
+        "O#O#R",
+        "AOTTA",
+        "V#R#C",
+        "NACRH"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "Y#Y#Y",
+        "YXGXY",
+        "X#Y#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "BRAVE",
+        "A#C#A",
+        "CATER",
+        "O#O#T",
+        "NORTH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BRAVE",
+            "clue": "Courageous\u2014facing a spicy puzzle without flinching"
+          },
+          {
+            "row": 2,
+            "word": "CATER",
+            "clue": "Supply fine linen trays for a grand banquet"
+          },
+          {
+            "row": 4,
+            "word": "NORTH",
+            "clue": "Direction where every brass compass needle points"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BACON",
+            "clue": "Crisp smoky breakfast strip sizzling on the griddle"
+          },
+          {
+            "col": 2,
+            "word": "ACTOR",
+            "clue": "Stage performer stepping smartly into the spotlight"
+          },
+          {
+            "col": 4,
+            "word": "EARTH",
+            "clue": "Third planet from the sun\u2014or rich garden soil"
+          }
+        ]
+      },
+      "revealToast": "True NORTH locked in ten clean swaps\u2014compass approved!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-13-score-slice",
+      "order": 19,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Baker's Measure Galley",
+      "subtitle": "Six crisp everyday words crossing SCORE and SLICE in eleven smooth swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SRCOE",
+        "A#R#R",
+        "LVNUE",
+        "L#N#C",
+        "ECIEY"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "X#X#Y",
+        "YXGXY",
+        "X#X#X",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "SCORE",
+        "L#U#A",
+        "INNER",
+        "C#C#L",
+        "EVERY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCORE",
+            "clue": "Slash bread dough lightly\u2014or twenty on a tally sheet"
+          },
+          {
+            "row": 2,
+            "word": "INNER",
+            "clue": "Tucked inside\u2014like a calm watchmaker's core"
+          },
+          {
+            "row": 4,
+            "word": "EVERY",
+            "clue": "Each and all\u2014as in '___ tile snaps home'"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SLICE",
+            "clue": "Generous cut of warm torte or artisan sourdough"
+          },
+          {
+            "col": 2,
+            "word": "OUNCE",
+            "clue": "Sixteenth of a pound measured on brass scales"
+          },
+          {
+            "col": 4,
+            "word": "EARLY",
+            "clue": "Ahead of the morning rush\u2014when croissants emerge hot"
+          }
+        ]
+      },
+      "revealToast": "Baker's Measure aligned clean\u2014every OUNCE and SLICE squared!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-14-broil-bring",
+      "order": 20,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Bistro Hearth Galley",
+      "subtitle": "Seven gold cues weave BROIL, OLIVE, and GUEST across twenty-one tiles.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BILOL",
+        "E#S#U",
+        "DOIIN",
+        "V#I#M",
+        "GRRIT"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "X#X#X",
+        "YYGYX",
+        "X#X#Y",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "BROIL",
+        "R#L#I",
+        "IDIOM",
+        "N#V#I",
+        "GUEST"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BROIL",
+            "clue": "Crisp a custard crust quickly under top oven heat"
+          },
+          {
+            "row": 2,
+            "word": "IDIOM",
+            "clue": "Witty everyday phrase powering our Hangman pages"
+          },
+          {
+            "row": 4,
+            "word": "GUEST",
+            "clue": "Welcome visitor arriving right on cue for tea"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BRING",
+            "clue": "Carry freshly baked scones straight to the parlor"
+          },
+          {
+            "col": 2,
+            "word": "OLIVE",
+            "clue": "Savory Mediterranean fruit pressed into golden oil"
+          },
+          {
+            "col": 4,
+            "word": "LIMIT",
+            "clue": "Upper boundary\u2014never exceeded by clean craft"
+          }
+        ]
+      },
+      "revealToast": "Bistro Hearth locked emerald\u2014serve our GUEST in style!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-17-latch-larva",
+      "order": 21,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Garden Gate Galley",
+      "subtitle": "Six crisp words weaving LATCH, ROBIN, and ABOVE in twelve smooth swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "LCIOH",
+        "R#T#A",
+        "OVBNC",
+        "B#E#A",
+        "AAVOE"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "Y#Y#X",
+        "YXGYY",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "LATCH",
+        "A#A#E",
+        "ROBIN",
+        "V#O#C",
+        "ABOVE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LATCH",
+            "clue": "Brass spring clasp locking a wooden garden gate shut"
+          },
+          {
+            "row": 2,
+            "word": "ROBIN",
+            "clue": "Red-breasted morning songbird eyeing a sunny lawn"
+          },
+          {
+            "row": 4,
+            "word": "ABOVE",
+            "clue": "Floating overhead\u2014like twilight stars crowning the tent"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LARVA",
+            "clue": "Early stage before a painted butterfly spreads wings"
+          },
+          {
+            "col": 2,
+            "word": "TABOO",
+            "clue": "Strictly off-limits\u2014like peeking early at an answer"
+          },
+          {
+            "col": 4,
+            "word": "HENCE",
+            "clue": "Classic logician's crisp 'therefore' on a grid"
+          }
+        ]
+      },
+      "revealToast": "Garden Gate aligned clean\u2014ROBIN and LATCH locked emerald!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-18-envoy-erase",
+      "order": 22,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Salon Bouquet Galley",
+      "subtitle": "Cross ENVOY, AROMA, and VIOLA across twenty-one gleaming brass tiles.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "EENRY",
+        "S#V#O",
+        "NLOAR",
+        "I#S#M",
+        "EACAT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#X",
+        "XXGYY",
+        "X#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "ENVOY",
+        "R#I#E",
+        "AROMA",
+        "S#L#S",
+        "ENACT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ENVOY",
+            "clue": "Diplomatic traveler bearing wax-sealed royal letters"
+          },
+          {
+            "row": 2,
+            "word": "AROMA",
+            "clue": "Warm inviting scent of fresh brioche and spiced tea"
+          },
+          {
+            "row": 4,
+            "word": "ENACT",
+            "clue": "Stage a lively play\u2014or pass a formal studio rule"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ERASE",
+            "clue": "Lift a stray pencil mark spotless off cotton paper"
+          },
+          {
+            "col": 2,
+            "word": "VIOLA",
+            "clue": "Mellow orchestral string pitched right below a violin"
+          },
+          {
+            "col": 4,
+            "word": "YEAST",
+            "clue": "Living bakery leavening puffing warm loaves tall"
+          }
+        ]
+      },
+      "revealToast": "Salon Bouquet squared\u2014AROMA and VIOLA chime emerald!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-19-poker-putty",
+      "order": 23,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Parlor Hearth Galley",
+      "subtitle": "Sort POKER, KOALA, and RAYON cleanly in twelve crisp press swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "PEYOR",
+        "E#K#E",
+        "ROATT",
+        "A#R#A",
+        "YOLUN"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#Y#X",
+        "YXGYX",
+        "X#X#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "POKER",
+        "U#O#A",
+        "TEARY",
+        "T#L#O",
+        "YEARN"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "POKER",
+            "clue": "Iron fireplace rod\u2014or classic five-card bluffing game"
+          },
+          {
+            "row": 2,
+            "word": "TEARY",
+            "clue": "Misty-eyed during an encore ballad at curtain call"
+          },
+          {
+            "row": 4,
+            "word": "YEARN",
+            "clue": "Long deeply for another crisp Sunday puzzle omnibus"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "PUTTY",
+            "clue": "Pliable glazier's compound sealing brass window frames"
+          },
+          {
+            "col": 2,
+            "word": "KOALA",
+            "clue": "Eucalyptus-munching treetop marsupial from Australia"
+          },
+          {
+            "col": 4,
+            "word": "RAYON",
+            "clue": "Silky vintage theater curtain fiber woven lustrous"
+          }
+        ]
+      },
+      "revealToast": "Parlor Hearth settled clean\u2014not one stray tile left!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-21-delta-drawn",
+      "order": 24,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Cartographer's Galley",
+      "subtitle": "Link DELTA, DRAWN, and ARENA cleanly across six intersecting words.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "DTEAA",
+        "W#E#U",
+        "RIGRR",
+        "O#L#J",
+        "NNINA"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "YXGXY",
+        "X#Y#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "DELTA",
+        "R#O#R",
+        "ARGUE",
+        "W#I#N",
+        "NINJA"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "DELTA",
+            "clue": "Triangular river mouth\u2014or fourth crisp Greek letter"
+          },
+          {
+            "row": 2,
+            "word": "ARGUE",
+            "clue": "Debate a tricky crossword clue amicably over tea"
+          },
+          {
+            "row": 4,
+            "word": "NINJA",
+            "clue": "Silent agile shadow sneaking swiftly across rooftops"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "DRAWN",
+            "clue": "Hand-inked in charcoal\u2014or tied even at full time"
+          },
+          {
+            "col": 2,
+            "word": "LOGIN",
+            "clue": "Enter your credentials at a digital guild desk"
+          },
+          {
+            "col": 4,
+            "word": "ARENA",
+            "clue": "Circular grand performance ring lit warm by lamps"
+          }
+        ]
+      },
+      "revealToast": "Cartographer's Galley locked\u2014DELTA and ARENA shine!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-22-equal-embed",
+      "order": 25,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Typesetter's Balance",
+      "subtitle": "Balance EQUAL, BELOW, and LOWER cleanly in eleven brisk swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "EUEEL",
+        "E#A#E",
+        "IOLWB",
+        "N#Q#O",
+        "DTEMR"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "Y#X#Y",
+        "XYGYY",
+        "X#X#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "EQUAL",
+        "M#N#O",
+        "BELOW",
+        "E#I#E",
+        "DETER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "EQUAL",
+            "clue": "Balanced perfectly\u2014like twin brass clock weights"
+          },
+          {
+            "row": 2,
+            "word": "BELOW",
+            "clue": "Underneath the waterline\u2014or down in the press room"
+          },
+          {
+            "row": 4,
+            "word": "DETER",
+            "clue": "Gently discourage mischief around the pastry case"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "EMBED",
+            "clue": "Set a gleaming jewel deep inside burnished brass"
+          },
+          {
+            "col": 2,
+            "word": "UNLIT",
+            "clue": "Waiting quietly for a twilight lamplighter's spark"
+          },
+          {
+            "col": 4,
+            "word": "LOWER",
+            "clue": "Drop gently downward\u2014like a velvet theater curtain"
+          }
+        ]
+      },
+      "revealToast": "Typesetter's Balance achieved\u2014every word reads crisp!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-25-scold-sheet",
+      "order": 26,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Matinee Stage Galley",
+      "subtitle": "Weave SCOLD, EXTRA, and DRAMA across twenty-one tiles in eleven swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SEHUD",
+        "E#E#M",
+        "XATLR",
+        "R#C#R",
+        "TROEA"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#Y",
+        "YYGXY",
+        "X#X#X",
+        "GYYYG"
+      ],
+      "solutionGrid": [
+        "SCOLD",
+        "H#U#R",
+        "EXTRA",
+        "E#E#M",
+        "TERRA"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCOLD",
+            "clue": "Wag an admonishing finger at a cheeky backstage cat"
+          },
+          {
+            "row": 2,
+            "word": "EXTRA",
+            "clue": "Welcome bonus encores\u2014or silent crowd actor on set"
+          },
+          {
+            "row": 4,
+            "word": "TERRA",
+            "clue": "Latin earth\u2014paired cleanly with 'firma' underfoot"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SHEET",
+            "clue": "Crisp archival folio pressed fresh from cotton pulp"
+          },
+          {
+            "col": 2,
+            "word": "OUTER",
+            "clue": "Perimeter rim surrounding a Letter Wheel centerpiece"
+          },
+          {
+            "col": 4,
+            "word": "DRAMA",
+            "clue": "High theatrical stakes glowing warm under footlights"
+          }
+        ]
+      },
+      "revealToast": "Matinee Stage aligned emerald\u2014DRAMA and SHEET glow crisp!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-27-motif-moody",
+      "order": 27,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Regatta Galley",
+      "subtitle": "Cross MOTIF, YACHT, and TONIC cleanly in eleven press-room swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "MIITF",
+        "S#R#O",
+        "ACNDO",
+        "O#O#E",
+        "YHIWT"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "X#X#X",
+        "XXGXY",
+        "Y#Y#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "MOTIF",
+        "O#O#I",
+        "OWNER",
+        "D#I#S",
+        "YACHT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "MOTIF",
+            "clue": "Recurring ornamental design thread across ten volumes"
+          },
+          {
+            "row": 2,
+            "word": "OWNER",
+            "clue": "Proud keeper of a well-thumbed omnibus collection"
+          },
+          {
+            "row": 4,
+            "word": "YACHT",
+            "clue": "Sleek varnished pleasure cruiser moored near bright sails"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "MOODY",
+            "clue": "Broodingly atmospheric\u2014like twilight fog on a pier"
+          },
+          {
+            "col": 2,
+            "word": "TONIC",
+            "clue": "Crisp fizzy quinine mixer\u2014or lively invigorating boost"
+          },
+          {
+            "col": 4,
+            "word": "FIRST",
+            "clue": "Opening edition\u2014as in prized collector's ___ printing"
+          }
+        ]
+      },
+      "revealToast": "Harbor Regatta locked clean\u2014YACHT and TONIC gleam emerald!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-28-dealt-drove",
+      "order": 28,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Express Card Galley",
+      "subtitle": "Pair DEALT, AGENT, and TRAIN smoothly across twenty-one brass tiles.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "DIEET",
+        "G#O#V",
+        "LAENR",
+        "R#T#A",
+        "EMAGN"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "XYGXY",
+        "Y#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "DEALT",
+        "R#G#R",
+        "OMEGA",
+        "V#N#I",
+        "EATEN"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "DEALT",
+            "clue": "Distributed crisp playing cards around the parlor table"
+          },
+          {
+            "row": 2,
+            "word": "OMEGA",
+            "clue": "Final Greek alphabet letter closing the full sequence"
+          },
+          {
+            "row": 4,
+            "word": "EATEN",
+            "clue": "Polished off completely\u2014like warm morning almond tarts"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "DROVE",
+            "clue": "Piloted a vintage touring car along alpine switchbacks"
+          },
+          {
+            "col": 2,
+            "word": "AGENT",
+            "clue": "Undercover spy\u2014or theatrical talent representative"
+          },
+          {
+            "col": 4,
+            "word": "TRAIN",
+            "clue": "Gleaming steam express curving smoothly across viaducts"
+          }
+        ]
+      },
+      "revealToast": "Express Card Galley aligned\u2014all aboard the brass TRAIN!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-29-bench-blast",
+      "order": 29,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Artisan Suite Galley",
+      "subtitle": "Interlock BENCH, NOMAD, and HOTEL cleanly in eleven brisk swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BADEH",
+        "D#E#S",
+        "CNMAL",
+        "T#O#O",
+        "TAIIL"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#X#X",
+        "XXGYX",
+        "X#Y#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "BENCH",
+        "L#O#O",
+        "ADMIT",
+        "S#A#E",
+        "TIDAL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BENCH",
+            "clue": "Seasoned timber carving table holding chisels and gears"
+          },
+          {
+            "row": 2,
+            "word": "ADMIT",
+            "clue": "Confess sheepishly\u2014or punch a crimson fairground pass"
+          },
+          {
+            "row": 4,
+            "word": "TIDAL",
+            "clue": "Rising and ebbing rhythmically along coastal harbors"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BLAST",
+            "clue": "Joyful lively evening\u2014or crisp brass trumpet fanfare"
+          },
+          {
+            "col": 2,
+            "word": "NOMAD",
+            "clue": "Restless traveler roaming freely across ten worlds"
+          },
+          {
+            "col": 4,
+            "word": "HOTEL",
+            "clue": "Grand gilt-lobby inn welcoming evening puzzle guests"
+          }
+        ]
+      },
+      "revealToast": "Artisan Suite checked in spotless\u2014BENCH and HOTEL gleam!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-35-starlight-dispatch",
+      "order": 30,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Starlight Dispatch Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "EHDXE",
+        "O#I#T",
+        "VLPNU",
+        "M#A#X",
+        "ELIAL"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#Y",
+        "XXGYY",
+        "X#Y#Y",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "EVADE",
+        "X#L#X",
+        "INPUT",
+        "L#H#O",
+        "EMAIL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "EVADE",
+            "clue": "Sidestep a tough question with nimble charm"
+          },
+          {
+            "row": 2,
+            "word": "INPUT",
+            "clue": "Helpful tip or keystroke fed into a plan"
+          },
+          {
+            "row": 4,
+            "word": "EMAIL",
+            "clue": "Digital postcard zipping straight to an inbox"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "EXILE",
+            "clue": "Long stay far from one's homeland shores"
+          },
+          {
+            "col": 2,
+            "word": "ALPHA",
+            "clue": "First Greek letter\u2014and the top star in a constellation"
+          },
+          {
+            "col": 4,
+            "word": "EXTOL",
+            "clue": "Praise warmly to the skies in glowing prose"
+          }
+        ]
+      },
+      "revealToast": "Starlight Dispatch locked emerald\u2014six crisp entries!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-36-regatta-vitrine",
+      "order": 31,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Regatta Vitrine Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "RERAR",
+        "W#O#L",
+        "ILGON",
+        "E#A#A",
+        "CLEEY"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#Y",
+        "YYGXX",
+        "Y#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "ROWER",
+        "E#A#A",
+        "LEGAL",
+        "I#E#L",
+        "CORNY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ROWER",
+            "clue": "Oarsman pulling in rhythm across a calm regatta"
+          },
+          {
+            "row": 2,
+            "word": "LEGAL",
+            "clue": "Fair and square under courtroom statute books"
+          },
+          {
+            "row": 4,
+            "word": "CORNY",
+            "clue": "Delightfully cheesy, like a classic dad pun"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "RELIC",
+            "clue": "Treasured antique curiosity in a velvet vitrine"
+          },
+          {
+            "col": 2,
+            "word": "WAGER",
+            "clue": "Friendly stake placed on the final trivia round"
+          },
+          {
+            "col": 4,
+            "word": "RALLY",
+            "clue": "Lively tennis exchange\u2014or spirited comeback push"
+          }
+        ]
+      },
+      "revealToast": "Regatta Vitrine aligned clean\u2014oars and relics set!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-37-prospect-glint",
+      "order": 32,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Prospect Glint Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "GTAIM",
+        "C#E#Z",
+        "ENIRE",
+        "A#E#L",
+        "EDLAR"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#Y#X",
+        "YYGXY",
+        "Y#X#X",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "GLEAM",
+        "R#D#I",
+        "ALIEN",
+        "Z#C#E",
+        "EATER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "GLEAM",
+            "clue": "Soft golden glint off freshly buffed brass"
+          },
+          {
+            "row": 2,
+            "word": "ALIEN",
+            "clue": "Sci-fi saucer visitor waving from Mars"
+          },
+          {
+            "row": 4,
+            "word": "EATER",
+            "clue": "Enthusiastic diner polishing off warm brioche"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "GRAZE",
+            "clue": "Nibble clover calmly across a green hillside"
+          },
+          {
+            "col": 2,
+            "word": "EDICT",
+            "clue": "Official royal decree sealed in red wax"
+          },
+          {
+            "col": 4,
+            "word": "MINER",
+            "clue": "Lantern-helmeted prospector panning bright ore"
+          }
+        ]
+      },
+      "revealToast": "Prospect Glint struck pure emerald across twenty-one tiles!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-38-parlor-underdog",
+      "order": 33,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Parlor Underdog Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "PACIE",
+        "T#T#T",
+        "NTSPL",
+        "L#S#E",
+        "KEURY"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "X#Y#Y",
+        "XYGYX",
+        "Y#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "PLATE",
+        "L#S#N",
+        "UPSET",
+        "C#E#R",
+        "KITTY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "PLATE",
+            "clue": "Gilded porcelain dish set for afternoon scones"
+          },
+          {
+            "row": 2,
+            "word": "UPSET",
+            "clue": "Surprise underdog victory stunning the crowd"
+          },
+          {
+            "row": 4,
+            "word": "KITTY",
+            "clue": "Playful parlor pet\u2014or shared poker chip pot"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "PLUCK",
+            "clue": "Spirited courage\u2014or a nimble harp-string twang"
+          },
+          {
+            "col": 2,
+            "word": "ASSET",
+            "clue": "Valuable plus column item on any smart ledger"
+          },
+          {
+            "col": 4,
+            "word": "ENTRY",
+            "clue": "Contest submission\u2014or arched foyer doorway"
+          }
+        ]
+      },
+      "revealToast": "Parlor Underdog locked spotless\u2014plucky finish!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-44-marquee-pavilion",
+      "order": 34,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Marquee Pavilion Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SROAD",
+        "L#I#A",
+        "LUOGN",
+        "T#T#D",
+        "TTUBE"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "X#X#X",
+        "YYGXX",
+        "Y#Y#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "STAND",
+        "T#B#O",
+        "ALOUD",
+        "R#U#G",
+        "TITLE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "STAND",
+            "clue": "Brass sheet-music rack\u2014or classic sidewalk lemonade booth"
+          },
+          {
+            "row": 2,
+            "word": "ALOUD",
+            "clue": "Spoken right out in clear voice rather than whispered"
+          },
+          {
+            "row": 4,
+            "word": "TITLE",
+            "clue": "Gold-foil book cover banner\u2014or championship trophy crown"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "START",
+            "clue": "Flag-drop beginning of every crisp morning sprint"
+          },
+          {
+            "col": 2,
+            "word": "ABOUT",
+            "clue": "Roughly speaking\u2014or turning a tall schooner onto fresh wind"
+          },
+          {
+            "col": 4,
+            "word": "DODGE",
+            "clue": "Sidestep a rolling raindrop or tricky trivia trap"
+          }
+        ]
+      },
+      "revealToast": "Marquee Pavilion solved emerald\u2014curtain call applause!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-45-spiced-academy",
+      "order": 35,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Spiced Academy Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "CEHNT",
+        "N#D#E",
+        "SAIES",
+        "G#O#R",
+        "EAAIT"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "X#Y#Y",
+        "YYGYX",
+        "X#Y#Y",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "CADET",
+        "E#O#R",
+        "ANISE",
+        "S#N#A",
+        "EIGHT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CADET",
+            "clue": "Fresh uniformed officer-in-training polishing brass buttons"
+          },
+          {
+            "row": 2,
+            "word": "ANISE",
+            "clue": "Sweet licorice-scented star spice steeped in winter cider"
+          },
+          {
+            "row": 4,
+            "word": "EIGHT",
+            "clue": "Octopus arm tally\u2014or smooth figure skated on crisp ice"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CEASE",
+            "clue": "Come cleanly to a halt the instant the velvet curtain drops"
+          },
+          {
+            "col": 2,
+            "word": "DOING",
+            "clue": "Active verb\u2014as in 'how are you ___ this bright afternoon?'"
+          },
+          {
+            "col": 4,
+            "word": "TREAT",
+            "clue": "Unexpected bakery bonbon tucked beside a saucer of tea"
+          }
+        ]
+      },
+      "revealToast": "Spiced Academy locked clean\u2014sweet precision start to end!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-46-harbor-echo",
+      "order": 36,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Echo Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SSEOR",
+        "A#A#S",
+        "ESIMN",
+        "A#Y#I",
+        "LMLOR"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "Y#X#Y",
+        "XYGYX",
+        "X#Y#Y",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "SONAR",
+        "M#O#I",
+        "AMISS",
+        "L#S#E",
+        "LAYER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SONAR",
+            "clue": "Submarine echo-pinging instrument charting deep ocean ridges"
+          },
+          {
+            "row": 2,
+            "word": "AMISS",
+            "clue": "Slightly out of place\u2014enough to alert a sharp-eyed sleuth"
+          },
+          {
+            "row": 4,
+            "word": "LAYER",
+            "clue": "Single frosted sponge tier inside a celebratory grand torte"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SMALL",
+            "clue": "Pocket-sized and charming\u2014the soul of every diorama"
+          },
+          {
+            "col": 2,
+            "word": "NOISY",
+            "clue": "Clattering loudly like a bustling copper printing floor"
+          },
+          {
+            "col": 4,
+            "word": "RISER",
+            "clue": "Vertical step face on a spiral staircase\u2014or early morning bird"
+          }
+        ]
+      },
+      "revealToast": "Harbor Echo struck pure emerald across twenty-one tiles!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-47-conservatory-box",
+      "order": 37,
+      "type": "cross-wordle",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Conservatory Box Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "SERHE",
+        "F#A#U",
+        "CESEL",
+        "S#I#L",
+        "TIWHT"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "Y#X#X",
+        "XYGXY",
+        "X#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SHIRE",
+        "H#S#L",
+        "AISLE",
+        "F#U#C",
+        "TWEET"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SHIRE",
+            "clue": "Rolling green English county dotted with stone cottages"
+          },
+          {
+            "row": 2,
+            "word": "AISLE",
+            "clue": "Carpeted walkway between plush crimson theater rows"
+          },
+          {
+            "row": 4,
+            "word": "TWEET",
+            "clue": "Bright high canary chirp welcoming dawn at the window"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SHAFT",
+            "clue": "Slender wooden arrow body\u2014or sunlit beam piercing a dome"
+          },
+          {
+            "col": 2,
+            "word": "ISSUE",
+            "clue": "Numbered glossy collector's volume fresh off the press"
+          },
+          {
+            "col": 4,
+            "word": "ELECT",
+            "clue": "Choose by crisp ballot vote at the guild's annual meeting"
+          }
+        ]
+      },
+      "revealToast": "Conservatory Box solved spotless\u2014front-row finish!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-11-craft-cabin",
+      "order": 38,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Typesetter's Bookplate",
+      "subtitle": "Eleven gold tiles cross CRAFT and CABIN\u2014mind the doubled B's!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "CEERT",
+        "B#A#B",
+        "ARULC",
+        "B#I#A",
+        "NDTFY"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "Y#Y#Y",
+        "YYGYX",
+        "X#X#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "CRAFT",
+        "A#C#A",
+        "BLURB",
+        "I#T#B",
+        "NEEDY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CRAFT",
+            "clue": "Skilled handiwork\u2014or a stout sailing vessel"
+          },
+          {
+            "row": 2,
+            "word": "BLURB",
+            "clue": "Punchy praise printed on a hardcover book jacket"
+          },
+          {
+            "row": 4,
+            "word": "NEEDY",
+            "clue": "Clingy\u2014constantly asking for one more hint"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CABIN",
+            "clue": "Timber mountain lodge\u2014or a ship's sleeping berth"
+          },
+          {
+            "col": 2,
+            "word": "ACUTE",
+            "clue": "Sharp-angled\u2014under ninety crisp geometric degrees"
+          },
+          {
+            "col": 4,
+            "word": "TABBY",
+            "clue": "Striped parlor housecat curling near warm pipes"
+          }
+        ]
+      },
+      "revealToast": "Typesetter's Bookplate locked in emerald\u2014zero smudged ink!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-12-spark-drive",
+      "order": 39,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Foundry Spark Galley",
+      "subtitle": "Six crisp action words crossing SPARK and DRIVE in ten sharp swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "SDLVK",
+        "E#L#A",
+        "AEIRN",
+        "I#G#L",
+        "YPRAD"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#Y",
+        "YYGYY",
+        "X#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "SPARK",
+        "A#G#N",
+        "DRIVE",
+        "L#L#A",
+        "YIELD"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SPARK",
+            "clue": "Bright flint flash igniting a fresh puzzle idea"
+          },
+          {
+            "row": 2,
+            "word": "DRIVE",
+            "clue": "Steer along a scenic road\u2014or tee off far"
+          },
+          {
+            "row": 4,
+            "word": "YIELD",
+            "clue": "Give right of way at a triangular brass sign"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SADLY",
+            "clue": "Regrettably\u2014how you sigh when the pastry tray empties"
+          },
+          {
+            "col": 2,
+            "word": "AGILE",
+            "clue": "Nimble on your feet\u2014like a clockwork acrobat"
+          },
+          {
+            "col": 4,
+            "word": "KNEAD",
+            "clue": "Press and fold warm bakery dough into loaves"
+          }
+        ]
+      },
+      "revealToast": "Foundry Spark aligned clean\u2014all six press-room words glow!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-15-heart-hello",
+      "order": 40,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Salon Greeting Galley",
+      "subtitle": "Cross HEART, HELLO, and THEME in eleven crisp press-room swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "HAGMT",
+        "I#E#E",
+        "EZDLR",
+        "N#U#H",
+        "OELOE"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "X#X#Y",
+        "YXGYX",
+        "X#Y#Y",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "HEART",
+        "E#U#H",
+        "LEDGE",
+        "L#I#M",
+        "OZONE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "HEART",
+            "clue": "Crimson card suit\u2014or affectionate patisserie cookie shape"
+          },
+          {
+            "row": 2,
+            "word": "LEDGE",
+            "clue": "Narrow marble window sill cooling fresh brioche tins"
+          },
+          {
+            "row": 4,
+            "word": "OZONE",
+            "clue": "High protective sky layer above our cloud observatory"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "HELLO",
+            "clue": "Warm salon greeting offered when the brass bell rings"
+          },
+          {
+            "col": 2,
+            "word": "AUDIO",
+            "clue": "Crisp recorded foley\u2014paper turns and porcelain clinks"
+          },
+          {
+            "col": 4,
+            "word": "THEME",
+            "clue": "Central creative thread tying an entire issue together"
+          }
+        ]
+      },
+      "revealToast": "Salon Greeting squared clean\u2014HEART and THEME glow emerald!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-16-blond-donut",
+      "order": 41,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Copper Glaze Galley",
+      "subtitle": "Board #16 finale\u2014link BLOND, UNION, and DONUT in eleven sharp swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BDEXD",
+        "U#O#N",
+        "LUIRO",
+        "C#N#O",
+        "ENRTT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#Y",
+        "XYGXY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "BLOND",
+        "R#X#O",
+        "UNION",
+        "T#D#U",
+        "ERECT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BLOND",
+            "clue": "Pale golden roast\u2014like lightly toasted almond flour"
+          },
+          {
+            "row": 2,
+            "word": "UNION",
+            "clue": "Harmonious pairing of flaky pastry and dark espresso"
+          },
+          {
+            "row": 4,
+            "word": "ERECT",
+            "clue": "Build upright\u2014like a tall brass macaron tower"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BRUTE",
+            "clue": "Sheer force\u2014never needed when clean deduction wins"
+          },
+          {
+            "col": 2,
+            "word": "OXIDE",
+            "clue": "Aged patina toning vintage copper kettles and brass"
+          },
+          {
+            "col": 4,
+            "word": "DONUT",
+            "clue": "Glazed ring-shaped morning favorite beside hot tea"
+          }
+        ]
+      },
+      "revealToast": "Sixteen Brass Cross-Wordles mastered\u2014the press bell rings proud!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-23-valid-vigil",
+      "order": 42,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Lantern Watch Galley",
+      "subtitle": "Interlock VALID, LOYAL, and DWELL cleanly in eleven thoughtful swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "VIILD",
+        "W#R#L",
+        "EYAGL",
+        "F#E#A",
+        "LAIOL"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#X#Y",
+        "YXGYY",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "VALID",
+        "I#E#W",
+        "GLARE",
+        "I#F#L",
+        "LOYAL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "VALID",
+            "clue": "Mathematically sound\u2014passing every solver check"
+          },
+          {
+            "row": 2,
+            "word": "GLARE",
+            "clue": "Bright sunlight off snow softened by tinted glass"
+          },
+          {
+            "row": 4,
+            "word": "LOYAL",
+            "clue": "Steadfast and true\u2014like an everyday puzzle regular"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "VIGIL",
+            "clue": "Quiet candlelit watch atop a coastal lighthouse"
+          },
+          {
+            "col": 2,
+            "word": "LEAFY",
+            "clue": "Shaded lush green beneath tall conservatory ferns"
+          },
+          {
+            "col": 4,
+            "word": "DWELL",
+            "clue": "Linger warmly inside a favorite miniature world"
+          }
+        ]
+      },
+      "revealToast": "Lantern Watch squared\u2014VALID, LOYAL, and DWELL gleam!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-24-froth-finch",
+      "order": 43,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Grand Finale #24 Galley",
+      "subtitle": "Crown Board #24 weaving FROTH, FINCH, and HARDY in eleven crisp swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "FUREH",
+        "C#U#T",
+        "CRCRI",
+        "D#R#A",
+        "HIONY"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#X",
+        "XYGXY",
+        "X#X#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "FROTH",
+        "I#C#A",
+        "NICER",
+        "C#U#D",
+        "HURRY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "FROTH",
+            "clue": "Velvety steamed milk foam crowning warm espresso"
+          },
+          {
+            "row": 2,
+            "word": "NICER",
+            "clue": "Kinder and smoother\u2014like a well-edited Tuesday clue"
+          },
+          {
+            "row": 4,
+            "word": "HURRY",
+            "clue": "Scramble briskly before the final carousel bell rings"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "FINCH",
+            "clue": "Cheerful musical songbird perched near garden eaves"
+          },
+          {
+            "col": 2,
+            "word": "OCCUR",
+            "clue": "Pop up suddenly\u2014like a sparkling 'Aha!' realization"
+          },
+          {
+            "col": 4,
+            "word": "HARDY",
+            "clue": "Sturdy and resilient against frosty alpine winds"
+          }
+        ]
+      },
+      "revealToast": "Twenty-four Brass Cross-Wordles mastered\u2014grand press encore!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-31-stuff-shape",
+      "order": 44,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Fleet Galley",
+      "subtitle": "Weave STUFF, UNITE, and FLEET cleanly in twelve thoughtful swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "SETCF",
+        "P#L#N",
+        "HUITF",
+        "K#E#L",
+        "EEAJT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#X#X",
+        "YXGXX",
+        "X#Y#Y",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "STUFF",
+        "H#N#L",
+        "ALIKE",
+        "P#T#E",
+        "EJECT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "STUFF",
+            "clue": "Treasured curiosities filling a watchmaker's cabinet"
+          },
+          {
+            "row": 2,
+            "word": "ALIKE",
+            "clue": "Cut from the very same cloth\u2014like two peas in a pod"
+          },
+          {
+            "row": 4,
+            "word": "EJECT",
+            "clue": "Pop a vintage cassette cleanly out of the deck"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SHAPE",
+            "clue": "Crisp unmistakable silhouette of a carved wooden horse"
+          },
+          {
+            "col": 2,
+            "word": "UNITE",
+            "clue": "Bring ten distinct worlds together into one grand book"
+          },
+          {
+            "col": 4,
+            "word": "FLEET",
+            "clue": "Armada of tall wooden schooners\u2014or swift on one's feet"
+          }
+        ]
+      },
+      "revealToast": "Harbor Fleet aligned emerald\u2014UNITE and SHAPE lock home!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-32-squat-saint",
+      "order": 45,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Board #32 Trend Galley",
+      "subtitle": "Crown Board #32 crossing IMAGE, USAGE, and TREND in twelve crisp swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "SGRRT",
+        "I#E#N",
+        "GQAES",
+        "A#N#A",
+        "TAUMD"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#Y",
+        "YXGYX",
+        "Y#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "SQUAT",
+        "A#S#R",
+        "IMAGE",
+        "N#G#N",
+        "TREAD"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SQUAT",
+            "clue": "Low and sturdy\u2014like a stout cast-iron cocoa kettle"
+          },
+          {
+            "row": 2,
+            "word": "IMAGE",
+            "clue": "Sharp museum-grade illustration framing a hero cover"
+          },
+          {
+            "row": 4,
+            "word": "TREAD",
+            "clue": "Patterned wooden stair step\u2014or walk softly on thin ice"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SAINT",
+            "clue": "Remarkably patient figure\u2014or alpine rescue Bernard"
+          },
+          {
+            "col": 2,
+            "word": "USAGE",
+            "clue": "Proper editorial diction kept sharp and natural"
+          },
+          {
+            "col": 4,
+            "word": "TREND",
+            "clue": "Rising wave of classic print craft over noisy clutter"
+          }
+        ]
+      },
+      "revealToast": "Thirty-two Brass Cross-Wordles mastered\u2014grand studio salute!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-39-express-academy",
+      "order": 46,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Express Academy Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "AAWKT",
+        "L#N#H",
+        "LDENA",
+        "I#O#T",
+        "EEULR"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "YXGYX",
+        "X#X#Y",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "AWAIT",
+        "N#H#U",
+        "KNELT",
+        "L#A#O",
+        "ELDER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "AWAIT",
+            "clue": "Stand by patiently for the next express chime"
+          },
+          {
+            "row": 2,
+            "word": "KNELT",
+            "clue": "Dropped to one knee before a velvet proposal box"
+          },
+          {
+            "row": 4,
+            "word": "ELDER",
+            "clue": "Wise senior\u2014or purple-berried hedgerow shrub"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ANKLE",
+            "clue": "Slim joint above the boot\u2014twisted on cobblestones"
+          },
+          {
+            "col": 2,
+            "word": "AHEAD",
+            "clue": "Out in front, leading the miniature race cleanly"
+          },
+          {
+            "col": 4,
+            "word": "TUTOR",
+            "clue": "Patient private coach guiding tough music scales"
+          }
+        ]
+      },
+      "revealToast": "Express Academy solved emerald\u2014head of the class!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-40-viaduct-trattoria",
+      "order": 47,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Viaduct Trattoria Galley",
+      "subtitle": "Slide sixteen loose brass tiles to lock all six intersecting words in 11 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "CMYNP",
+        "A#V#F",
+        "SNILU",
+        "A#N#H",
+        "MBEAE"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "YYGXX",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "CLUMP",
+        "H#N#E",
+        "AVIAN",
+        "S#F#N",
+        "MAYBE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "CLUMP",
+            "clue": "Tight cluster of daffodils blooming by the gate"
+          },
+          {
+            "row": 2,
+            "word": "AVIAN",
+            "clue": "Relating to robins, hawks, and feathered choirs"
+          },
+          {
+            "row": 4,
+            "word": "MAYBE",
+            "clue": "Noncommittal 'perhaps' leaving every door open"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CHASM",
+            "clue": "Dramatic deep gorge spanned by a stone viaduct"
+          },
+          {
+            "col": 2,
+            "word": "UNIFY",
+            "clue": "Bring scattered chapters cleanly under one roof"
+          },
+          {
+            "col": 4,
+            "word": "PENNE",
+            "clue": "Quill-cut Italian pasta tubes cradling rich sauce"
+          }
+        ]
+      },
+      "revealToast": "Viaduct Trattoria aligned clean\u2014forty Cross-Wordles deep!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-48-brass-chronicle",
+      "order": 48,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Brass Chronicle Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "SRCIE",
+        "Y#L#P",
+        "NEOHE",
+        "P#E#N",
+        "DDRTR"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "X#X#X",
+        "YYGYY",
+        "Y#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SLIDE",
+        "P#R#T",
+        "EPOCH",
+        "N#N#E",
+        "DRYER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SLIDE",
+            "clue": "Smooth brass trombone tube\u2014or glass plate under a lens"
+          },
+          {
+            "row": 2,
+            "word": "EPOCH",
+            "clue": "Memorable golden era stamped clearly across history books"
+          },
+          {
+            "row": 4,
+            "word": "DRYER",
+            "clue": "Warm tumbling laundry drum\u2014or hairstylist's handheld blower"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SPEND",
+            "clue": "Pass a crisp Sunday hour happily solving ink puzzles"
+          },
+          {
+            "col": 2,
+            "word": "IRONY",
+            "clue": "Wry twist of fate worthy of a classic New Yorker caption"
+          },
+          {
+            "col": 4,
+            "word": "ETHER",
+            "clue": "Clear upper sky of old astronomy\u2014or airy broadcast waves"
+          }
+        ]
+      },
+      "revealToast": "Brass Chronicle locked clean\u2014wry precision in every swap!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-49-carousel-stanza",
+      "order": 49,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Carousel Stanza Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 10 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 14,
+      "minSwaps": 10,
+      "startGrid": [
+        "VSOCE",
+        "U#S#O",
+        "ORTLE",
+        "O#T#R",
+        "HLARE"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "YYGYX",
+        "X#X#X",
+        "GXXYG"
+      ],
+      "solutionGrid": [
+        "VERSE",
+        "O#O#L",
+        "ULTRA",
+        "C#O#T",
+        "HORSE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "VERSE",
+            "clue": "Rhyming stanza inked neatly inside a velvet album"
+          },
+          {
+            "row": 2,
+            "word": "ULTRA",
+            "clue": "Prefix meaning over-the-top deluxe and extra crisp"
+          },
+          {
+            "row": 4,
+            "word": "HORSE",
+            "clue": "Carved wooden carousel charger\u2014or chess knight's silhouette"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "VOUCH",
+            "clue": "Stand up as a trusted witness confirming a friend's alibi"
+          },
+          {
+            "col": 2,
+            "word": "ROTOR",
+            "clue": "Spinning brass fan blade whirring inside a cooling vent"
+          },
+          {
+            "col": 4,
+            "word": "ELATE",
+            "clue": "Lift someone's spirits sky-high with a brilliant surprise"
+          }
+        ]
+      },
+      "revealToast": "Carousel Stanza aligned emerald\u2014pure lyrical craft!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-50-flax-herbarium",
+      "order": 50,
+      "type": "cross-wordle",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Flax Herbarium Galley",
+      "subtitle": "Swap sixteen loose brass tiles to lock all six intersecting words in 12 swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 16,
+      "minSwaps": 12,
+      "startGrid": [
+        "SIIRT",
+        "N#W#O",
+        "MPNYA",
+        "I#H#E",
+        "MCLNE"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#X",
+        "XXGYY",
+        "X#X#X",
+        "GYYYG"
+      ],
+      "solutionGrid": [
+        "SPLIT",
+        "W#I#H",
+        "ANNOY",
+        "R#E#M",
+        "MINCE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SPLIT",
+            "clue": "Divide the last warm scone\u2014or leave two bowling pins wide apart"
+          },
+          {
+            "row": 2,
+            "word": "ANNOY",
+            "clue": "Gently ruffle a perfectionist's feathers with one crooked frame"
+          },
+          {
+            "row": 4,
+            "word": "MINCE",
+            "clue": "Chop fragrant garlic fine\u2014or never ___ words in plain speech"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SWARM",
+            "clue": "Busy golden cloud of honeybees orbiting a clover meadow"
+          },
+          {
+            "col": 2,
+            "word": "LINEN",
+            "clue": "Crisp woven flax cloth binding fine collector folios"
+          },
+          {
+            "col": 4,
+            "word": "THYME",
+            "clue": "Savory tiny-leafed herb paired with rosemary in roast soup"
+          }
+        ]
+      },
+      "revealToast": "Fifty Cross-Wordles deep\u2014Flax Herbarium locked spotless!",
+      "kind": "cross-wordle"
     }
   ]
 }

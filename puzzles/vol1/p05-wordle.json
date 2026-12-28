@@ -35,14 +35,6 @@
       "definition": "Juicy golden fruit guaranteed to demand three extra napkins every time."
     },
     {
-      "word": "WALTZ",
-      "definition": "Sweeping three-quarter ballroom whirl\u2014one-two-three, dodge the chandelier."
-    },
-    {
-      "word": "CRUMB",
-      "definition": "Tiny pastry clue that immediately ruins any midnight biscuit alibi."
-    },
-    {
       "word": "TULIP",
       "definition": "Cup-shaped spring bulb that once cost more than a whole Dutch townhouse."
     },
@@ -125,6 +117,14 @@
     {
       "word": "FABLE",
       "definition": "Tall moral tale\u2014ours always star tiny clockwork heroes."
+    },
+    {
+      "word": "TANGO",
+      "definition": "Sweeping Buenos Aires ballroom dance\u2014sharp pauses, zero chandelier collisions."
+    },
+    {
+      "word": "FROTH",
+      "definition": "Velvety steamed milk foam crowning a quiet parlor cappuccino."
     }
   ],
   "allowedGuesses": [

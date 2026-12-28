@@ -50,11 +50,11 @@
       "flavorNote": "Originally named for stout harbor ships clearing frozen winter lanes."
     },
     {
-      "id": "v4-hm06-cut-corners",
-      "phrase": "CUT CORNERS",
-      "category": "Sneaky Shortcuts",
-      "hint": "Skip careful craft to finish quickly\u2014strictly banned at our press!",
-      "flavorNote": "Coined when reckless horse-drawn carriages clipped tight village turns."
+      "id": "v4-hm06-first-class-fare",
+      "phrase": "FIRST CLASS FARE",
+      "category": "Dining Car",
+      "hint": "Top-tier culinary standard\u2014and a deluxe midnight railway ticket.",
+      "flavorNote": "Both the gourmet menu beneath our silver cloches and a velvet sleeper berth!"
     },
     {
       "id": "v4-hm07-call-it-a-day",

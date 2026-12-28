@@ -2,7 +2,7 @@
   "id": "v4-p02-whats-wrong",
   "kind": "whats-wrong",
   "title": "Midnight Rush in the Express Dining Car",
-  "prompt": "Pinch to zoom through the four-deck Pullman dining car and spot all 8 camouflaged impossibilities!",
+  "prompt": "Pinch to zoom through the four-deck Pullman dining car and spot all 7 camouflaged impossibilities!",
   "imageUrl": "./assets/art/vol4-dining-whats-wrong.webp",
   "imageWidth": 1536,
   "imageHeight": 2048,
@@ -22,14 +22,6 @@
       "radius": 0.068,
       "label": "Pineapple Wall Sconce",
       "caption": "Gilded Art Deco pineapple glowing politely as a first-class mahogany sconce."
-    },
-    {
-      "id": "dc-alpine-balloon",
-      "x": 0.06,
-      "y": 0.365,
-      "radius": 0.065,
-      "label": "Twilight Alpine Balloon",
-      "caption": "Vintage striped hot-air balloon drifting quietly past the snowy mountain pass."
     },
     {
       "id": "dc-violin-chandelier",

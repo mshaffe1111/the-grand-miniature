@@ -1519,6 +1519,2174 @@
       ],
       "revealToast": "Twelve Brass Kakuro ledgers balanced\u2014master accountant's seal!",
       "kind": "brass-kakuro"
+    },
+    {
+      "id": "bk-13-teller-brass",
+      "difficulty": "easy",
+      "title": "Brass Teller Slip 5\u00d75",
+      "subtitle": "Crisp 5\u00d75 cross-sum\u2014spot forced 1+2 pairs first to unlock the grid.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "clue",
+            "down": 7
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 13
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "clue",
+            "down": 7
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ]
+      ],
+      "revealToast": "Ledger balanced cleanly to the very last brass digit!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-14-mint-tally",
+      "difficulty": "easy",
+      "title": "Mint Tally 5\u00d75",
+      "subtitle": "Warm 5\u00d75 Kakuro\u2014distinct 1\u20139 digits across every run.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 24
+          },
+          {
+            "type": "clue",
+            "down": 4
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9,
+            "down": 18
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 20,
+            "down": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 3
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Mint Tally squared spotless\u2014zero colliding digits!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-15-watchbench-sum",
+      "difficulty": "medium",
+      "title": "Watchbench Sums 5\u00d75",
+      "subtitle": "Sleek 5\u00d75 cross-sum\u2014pair corners with four-cell runs.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 20
+          },
+          {
+            "type": "clue",
+            "down": 20
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 5
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 19
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 15
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Every brass spring counted\u2014spotless horology math!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-16-vault-balance",
+      "difficulty": "medium",
+      "title": "Vault Balance 5\u00d75",
+      "subtitle": "Clever 5\u00d75 Kakuro\u2014interlocking sums lock without guessing.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 21
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 16,
+            "down": 7
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 15
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Vault Balance closed tight\u2014every sum verified!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-17-foundry-ledger",
+      "difficulty": "medium",
+      "title": "Foundry Ledger 6\u00d76",
+      "subtitle": "Rich 6\u00d76 cross-sum\u2014start from tight two-cell corners!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "clue",
+            "down": 13
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 14
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 17
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 21
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 8
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          }
+        ]
+      ],
+      "revealToast": "Foundry Ledger gleaming\u2014every column balanced!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-18-treasury-cross",
+      "difficulty": "spicy",
+      "title": "Treasury Crossbeam 6\u00d76",
+      "subtitle": "Deep 6\u00d76 Kakuro\u2014chain unique digit intersections cleanly.",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "clue",
+            "down": 3
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 11,
+            "down": 24
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 18,
+            "down": 13
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 22,
+            "down": 3
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Treasury Crossbeam locked true\u2014pure arithmetic mastery!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-19-gilded-abacus",
+      "difficulty": "spicy",
+      "title": "Gilded Abacus 6\u00d76",
+      "subtitle": "Crisp 6\u00d76 cross-sum\u2014pair forced 3s with interlocking four-cell runs!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "clue",
+            "down": 26
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "clue",
+            "down": 13
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 20
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 12
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Gilded Abacus tallied spotless\u2014not one slip!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-20-grand-exchequer",
+      "difficulty": "spicy",
+      "title": "The Grand Exchequer 6\u00d76",
+      "subtitle": "Our finest 6\u00d76 Kakuro finale\u2014uniquely determined to the cent!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 22
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 13,
+            "down": 26
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9,
+            "down": 16
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Twenty Kakuro ledgers balanced\u2014master accountant!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-21-ledger-stub",
+      "difficulty": "easy",
+      "title": "Brass Ledger Stub 5\u00d75",
+      "subtitle": "Crisp 5\u00d75 cross-sum\u2014start from tight two-cell corners first.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "clue",
+            "down": 16
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 7
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 19
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "clue",
+            "down": 11
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 19
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          }
+        ]
+      ],
+      "revealToast": "Ledger stub balanced cleanly to the last brass digit!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-22-bullion-scale",
+      "difficulty": "easy",
+      "title": "Bullion Scale 5\u00d75",
+      "subtitle": "Clean 5\u00d75 Kakuro\u2014distinct 1\u20139 digits across every sum run.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "clue",
+            "down": 4
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3,
+            "down": 20
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 18,
+            "down": 13
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "open",
+            "solution": 3
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 7
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Bullion Scale squared spotless\u2014zero colliding digits!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-23-cashbox-grid",
+      "difficulty": "medium",
+      "title": "Cashbox Tally 5\u00d75",
+      "subtitle": "Sleek 5\u00d75 cross-sum\u2014pair small corner sums with center runs.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 16
+          },
+          {
+            "type": "clue",
+            "down": 16
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 12
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "clue",
+            "down": 14
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 7
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Cashbox tallied clean\u2014spotless parlor arithmetic!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-24-assay-slip",
+      "difficulty": "medium",
+      "title": "Assay Balance 5\u00d75",
+      "subtitle": "Clever 5\u00d75 Kakuro\u2014interlocking sums lock with zero guessing.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 17,
+            "down": 23
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 7
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Assay Balance closed tight\u2014every sum verified!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-25-customs-folio",
+      "difficulty": "medium",
+      "title": "Customs Folio 6\u00d76",
+      "subtitle": "Rich 6\u00d76 cross-sum\u2014crack tight two-cell intersections early!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 8
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "clue",
+            "down": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 18
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 8
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 13
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "open",
+            "solution": 7
+          }
+        ]
+      ],
+      "revealToast": "Customs Folio gleaming\u2014every column balanced!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-26-mint-register",
+      "difficulty": "spicy",
+      "title": "Mint Register 6\u00d76",
+      "subtitle": "Deep 6\u00d76 Kakuro\u2014chain unique digit intersections cleanly.",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 11
+          },
+          {
+            "type": "clue",
+            "down": 9
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3,
+            "down": 21
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 24,
+            "down": 9
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 7
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9,
+            "down": 10
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 21
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Mint Register locked true\u2014pure arithmetic mastery!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-27-broker-slate",
+      "difficulty": "spicy",
+      "title": "Broker's Slate 6\u00d76",
+      "subtitle": "Crisp 6\u00d76 cross-sum\u2014deduce every crossing run with pure logic!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 10
+          },
+          {
+            "type": "clue",
+            "down": 16
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 5
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "clue",
+            "down": 14
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 6
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Broker's Slate tallied spotless\u2014not one slip!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-28-sovereign-audit",
+      "difficulty": "spicy",
+      "title": "Sovereign Audit 6\u00d76",
+      "subtitle": "Our finest 6\u00d76 Kakuro finale\u2014uniquely determined to the cent!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "clue",
+            "down": 17
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 16,
+            "down": 21
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 17,
+            "down": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 14
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Twenty-eight Kakuro ledgers balanced\u2014master auditor!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
     }
   ]
 }

@@ -12,7 +12,7 @@
       "id": "cab-cloche-open",
       "x": 0.455,
       "y": 0.626,
-      "radius": 0.115,
+      "radius": 0.13,
       "label": "Uncovered Meringue Tart",
       "caption": "Someone lifted the mirror-silver cloche\u2014revealing a swirled Alpine meringue tart!"
     },
@@ -20,7 +20,7 @@
       "id": "cab-quill-angle",
       "x": 0.754,
       "y": 0.548,
-      "radius": 0.095,
+      "radius": 0.11,
       "label": "Flipped Feather Quill",
       "caption": "The conductor signed the midnight log\u2014now the feather quill leans right instead of left."
     },
@@ -85,8 +85,8 @@
       "x": 0.41,
       "y": 0.293,
       "radius": 0.075,
-      "label": "Eight-O'Clock Shift",
-      "caption": "Time flies on the Midnight Express\u2014the brass pantry clock hands jumped from 3:00 to 8:00."
+      "label": "Nine-O'Clock Shift",
+      "caption": "Time flies on the Midnight Express\u2014the brass pantry clock hands jumped from 3:00 to 9:00."
     }
   ]
 }
