@@ -1,0 +1,439 @@
+{
+  "id": "a05-clockwork-jumble",
+  "order": 1,
+  "difficulty": "breezy",
+  "title": "The Pocket-Watch Buffet",
+  "riddleSetup": "Why did the pocket-watch baker keep returning to the pastry tray?",
+  "punchlinePrompt": "He always went back for \u2014",
+  "punchlineAnswer": "SECONDS",
+  "punchlinePattern": [
+    7
+  ],
+  "words": [
+    {
+      "word": "CAMEL",
+      "scrambled": "EMALC",
+      "circledIndices": [
+        3
+      ]
+    },
+    {
+      "word": "SCENE",
+      "scrambled": "EENSC",
+      "circledIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "word": "SPLINT",
+      "scrambled": "PINTSL",
+      "circledIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "word": "MELODY",
+      "scrambled": "OYELMD",
+      "circledIndices": [
+        3,
+        4
+      ]
+    }
+  ],
+  "circledLetterBank": "ESCSNOD",
+  "revealToast": "Back for SECONDS\u2014the horologist's pastry pun lands clean!",
+  "kind": "clockwork-jumble",
+  "boards": [
+    {
+      "id": "cj-01-seconds",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "The Pocket-Watch Buffet",
+      "riddleSetup": "Why did the pocket-watch baker keep returning to the pastry tray?",
+      "punchlinePrompt": "He always went back for \u2014",
+      "punchlineAnswer": "SECONDS",
+      "punchlinePattern": [
+        7
+      ],
+      "words": [
+        {
+          "word": "CAMEL",
+          "scrambled": "EMALC",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "SCENE",
+          "scrambled": "EENSC",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "SPLINT",
+          "scrambled": "PINTSL",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "MELODY",
+          "scrambled": "OYELMD",
+          "circledIndices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "ESCSNOD",
+      "revealToast": "Back for SECONDS\u2014the horologist's pastry pun lands clean!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-02-unwind",
+      "order": 2,
+      "difficulty": "medium",
+      "title": "Mainspring Holiday",
+      "riddleSetup": "Why did the over-wound horologist finally book a beach hammock?",
+      "punchlinePrompt": "He badly needed to \u2014",
+      "punchlineAnswer": "UNWIND",
+      "punchlinePattern": [
+        6
+      ],
+      "words": [
+        {
+          "word": "MACAW",
+          "scrambled": "ACMWA",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "CABIN",
+          "scrambled": "NCIAB",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "STRAND",
+          "scrambled": "TDNRAS",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "PUFFIN",
+          "scrambled": "NFIPUF",
+          "circledIndices": [
+            1,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "WNNDUI",
+      "revealToast": "Time to UNWIND\u2014every brass gear relaxes on the coast.",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-03-take-five",
+      "order": 3,
+      "difficulty": "sharp",
+      "title": "The Brass Quartet Bakery",
+      "riddleSetup": "Why did the tiny jazz apprentice leave the bakery holding five scones?",
+      "punchlinePrompt": "The bandleader told him to \u2014",
+      "punchlineAnswer": "TAKE FIVE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "VODKA",
+          "scrambled": "DKOAV",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "PAPER",
+          "scrambled": "EPARP",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "REFINE",
+          "scrambled": "EFINER",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "OCTAVE",
+          "scrambled": "CVAOET",
+          "circledIndices": [
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "VKAEFITE",
+      "revealToast": "TAKE FIVE\u2014both a jazz standard and a very generous scone order.",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-04-high-note",
+      "order": 4,
+      "difficulty": "spicy",
+      "title": "Encore on a Stepladder",
+      "riddleSetup": "Why did the miniature opera singer carry a stepladder onto the stage?",
+      "punchlinePrompt": "She wanted to end on a \u2014",
+      "punchlineAnswer": "HIGH NOTE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SIGHT",
+          "scrambled": "TGHSI",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "SIEGE",
+          "scrambled": "ESIEG",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "SOOTHE",
+          "scrambled": "OHTOES",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "STANZA",
+          "scrambled": "ASNZAT",
+          "circledIndices": [
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "GHIEOHTN",
+      "revealToast": "Ended on a HIGH NOTE\u2014standing ovation from the brass balcony!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-05-overtime",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Late Shift at the Bench",
+      "riddleSetup": "Why did the tiny watchmaker stay past midnight fixing the brass pendulum?",
+      "punchlinePrompt": "He was working \u2014",
+      "punchlineAnswer": "OVERTIME",
+      "punchlinePattern": [
+        8
+      ],
+      "words": [
+        {
+          "word": "VOWEL",
+          "scrambled": "LEOWV",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "ORBIT",
+          "scrambled": "BTROI",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "MEMORY",
+          "scrambled": "EMOMYR",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "FATHOM",
+          "scrambled": "ATFOMH",
+          "circledIndices": [
+            2,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "VERIMETO",
+      "revealToast": "Working OVERTIME\u2014the pocket-watch union approves that pun!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-06-in-tune",
+      "order": 6,
+      "difficulty": "breezy",
+      "title": "Backstage Harmony",
+      "riddleSetup": "Why did the miniature piano fixer get along so well with the symphony brass?",
+      "punchlinePrompt": "He was always \u2014",
+      "punchlineAnswer": "IN TUNE",
+      "punchlinePattern": [
+        2,
+        4
+      ],
+      "words": [
+        {
+          "word": "SCOUT",
+          "scrambled": "OUSTC",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "TIDAL",
+          "scrambled": "LTAID",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "RAVINE",
+          "scrambled": "VEINRA",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "MOTION",
+          "scrambled": "TNMOIO",
+          "circledIndices": [
+            3,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "UTNEIN",
+      "revealToast": "Always IN TUNE\u2014not a single flat key anywhere on the bench.",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-07-big-deal",
+      "order": 7,
+      "difficulty": "sharp",
+      "title": "Parlor Card Trick",
+      "riddleSetup": "Why did the tiny magician bring oversized playing cards to the parlor table?",
+      "punchlinePrompt": "He wanted to make a \u2014",
+      "punchlineAnswer": "BIG DEAL",
+      "punchlinePattern": [
+        3,
+        4
+      ],
+      "words": [
+        {
+          "word": "SPEED",
+          "scrambled": "DEPSE",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "STAGE",
+          "scrambled": "TEGSA",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "PUDDLE",
+          "scrambled": "DLPEUD",
+          "circledIndices": [
+            4,
+            5
+          ]
+        },
+        {
+          "word": "BRIDGE",
+          "scrambled": "DBGIER",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "DAGLEBI",
+      "revealToast": "A BIG DEAL\u2014the parlor audience groans and applauds at once!",
+      "kind": "clockwork-jumble"
+    },
+    {
+      "id": "cj-08-spot-on",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Archery Champion",
+      "riddleSetup": "Why did the miniature Dalmatian walk away with the brass archery trophy?",
+      "punchlinePrompt": "His aim was \u2014",
+      "punchlineAnswer": "SPOT ON",
+      "punchlinePattern": [
+        4,
+        2
+      ],
+      "words": [
+        {
+          "word": "PINCH",
+          "scrambled": "INPHC",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "SHOAL",
+          "scrambled": "AOLHS",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "POETRY",
+          "scrambled": "RYTEOP",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "SIGNAL",
+          "scrambled": "GAISLN",
+          "circledIndices": [
+            0,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "POOTSN",
+      "revealToast": "SPOT ON\u2014all eight Clockwork Jumbles unscrambled clean!",
+      "kind": "clockwork-jumble"
+    }
+  ]
+}

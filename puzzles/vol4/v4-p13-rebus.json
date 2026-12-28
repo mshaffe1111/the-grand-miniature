@@ -1,0 +1,84 @@
+{
+  "id": "v4-p13-rebus",
+  "kind": "rebus",
+  "title": "Dining-Car Sight-Puns",
+  "subtitle": "Six grayscale-solvable typographic riddles off the Midnight Express letterpress.",
+  "items": [
+    {
+      "id": "v4-rb01-head-over-heels",
+      "layoutType": "stack",
+      "primaryText": "HEAD",
+      "secondaryText": "HEELS",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "HEAD OVER HEELS"
+      ],
+      "hint": "Utterly smitten\u2014or tumbling wildly off balance.",
+      "revealNote": "Literally HEAD directly OVER HEELS\u2014classic romantic tumble!"
+    },
+    {
+      "id": "v4-rb02-sleep-on-it",
+      "layoutType": "stack",
+      "primaryText": "SLEEP",
+      "secondaryText": "IT",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "SLEEP ON IT"
+      ],
+      "hint": "Take a quiet sleeper-berth night before making a big call.",
+      "revealNote": "SLEEP stacked right ON top of IT\u2014wiser answers come at breakfast!"
+    },
+    {
+      "id": "v4-rb03-cut-corners",
+      "layoutType": "crossed",
+      "primaryText": "CORNERS",
+      "secondaryText": "\u2014 \u2014 \u2014",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "CUT CORNERS",
+        "CUTTING CORNERS"
+      ],
+      "hint": "Take a hasty shortcut that skips fine clockwork craftsmanship.",
+      "revealNote": "Brass tailor shears slicing straight toward CORNERS\u2014zero shortcuts allowed!"
+    },
+    {
+      "id": "v4-rb04-long-overdue",
+      "layoutType": "stack",
+      "primaryText": "L O N G",
+      "secondaryText": "DUE",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "LONG OVERDUE",
+        "LONG OVER DUE"
+      ],
+      "hint": "What a late library book\u2014or a well-earned vacation\u2014becomes.",
+      "revealNote": "LONG perched OVER DUE\u2014better late than never!"
+    },
+    {
+      "id": "v4-rb05-forgive-forget",
+      "layoutType": "repeat",
+      "primaryText": "GIVE GIVE GIVE GIVE",
+      "secondaryText": "GET GET GET GET",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "FORGIVE AND FORGET"
+      ],
+      "hint": "Gracious motto for letting bygones finally be bygones.",
+      "revealNote": "Four GIVEs and four GETs\u2014clean slate, zero grudges!"
+    },
+    {
+      "id": "v4-rb06-storm-in-a-teacup",
+      "layoutType": "inside",
+      "primaryText": "A TEACUP",
+      "secondaryText": "STORM",
+      "accentHex": "#1B6B6E",
+      "acceptedAnswers": [
+        "STORM IN A TEACUP",
+        "A STORM IN A TEACUP",
+        "TEMPEST IN A TEACUP"
+      ],
+      "hint": "Huge dining-car fuss brewed over a tiny teapot trifle.",
+      "revealNote": "STORM tucked straight inside A TEACUP\u2014drama at afternoon tea!"
+    }
+  ]
+}

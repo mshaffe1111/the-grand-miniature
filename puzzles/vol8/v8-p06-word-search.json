@@ -1,0 +1,95 @@
+{
+  "id": "v8-p06-word-search",
+  "kind": "word-search",
+  "title": "Copper Pastry Bench",
+  "theme": "Copper Pastry Bench",
+  "editorialIntro": "Eight Parisian bakery classics tucked once in every compass bearing\u2014flip to Clues for adult mode!",
+  "revealToast": "Pastry case inventoried spotless! Every macaron, brioche, and \u00e9clair tallied.",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "PYVVDDGNW",
+    "ACOAQBOMT",
+    "SRPKNRCBA",
+    "TECLAIRKL",
+    "RPGCEOLOW",
+    "YEATNCHLX",
+    "AMRHNHMFA",
+    "CARAMELNG",
+    "TYSHEMFVT"
+  ],
+  "words": [
+    {
+      "word": "MACARON",
+      "startRow": 6,
+      "startCol": 1,
+      "endRow": 0,
+      "endCol": 7,
+      "highlightHex": "#E5BE67",
+      "clue": "Pastel almond-meringue sandwich"
+    },
+    {
+      "word": "BRIOCHE",
+      "startRow": 1,
+      "startCol": 5,
+      "endRow": 7,
+      "endCol": 5,
+      "highlightHex": "#E39684",
+      "clue": "Rich golden braided butter loaf"
+    },
+    {
+      "word": "CARAMEL",
+      "startRow": 7,
+      "startCol": 0,
+      "endRow": 7,
+      "endCol": 6,
+      "highlightHex": "#9AC29D",
+      "clue": "Amber melted confection glaze"
+    },
+    {
+      "word": "VANILLA",
+      "startRow": 0,
+      "startCol": 2,
+      "endRow": 6,
+      "endCol": 8,
+      "highlightHex": "#8BB7D4",
+      "clue": "Fragrant orchid-pod custard bean"
+    },
+    {
+      "word": "ECLAIR",
+      "startRow": 3,
+      "startCol": 1,
+      "endRow": 3,
+      "endCol": 6,
+      "highlightHex": "#D9A875",
+      "clue": "Cream-filled choux baton"
+    },
+    {
+      "word": "PASTRY",
+      "startRow": 0,
+      "startCol": 0,
+      "endRow": 5,
+      "endCol": 0,
+      "highlightHex": "#B5A6CE",
+      "clue": "Flaky art of the French baker"
+    },
+    {
+      "word": "CREPE",
+      "startRow": 1,
+      "startCol": 1,
+      "endRow": 5,
+      "endCol": 1,
+      "highlightHex": "#8CC2B4",
+      "clue": "Paper-thin folded Paris pancake"
+    },
+    {
+      "word": "TARTE",
+      "startRow": 8,
+      "startCol": 0,
+      "endRow": 4,
+      "endCol": 4,
+      "highlightHex": "#DF94A2",
+      "clue": "Open-faced French fruit pie"
+    }
+  ]
+}

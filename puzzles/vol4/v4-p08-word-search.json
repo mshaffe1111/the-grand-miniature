@@ -1,0 +1,95 @@
+{
+  "id": "v4-p08-word-search",
+  "kind": "word-search",
+  "title": "Inside the Sleeper Train",
+  "theme": "Inside the Sleeper Train",
+  "editorialIntro": "Find eight railway words across all eight directions\u2014toggle Clues for crisp adult mode.",
+  "revealToast": "All eight express cars inspected cleanly\u2014green lantern ahead!",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "CSTUNNELS",
+    "RTHPRZPSL",
+    "CABOOSEZE",
+    "MTIAAREGE",
+    "LIYLPGTTP",
+    "VOKXWXVEE",
+    "XNEKTACNR",
+    "KDCPRBYVF",
+    "VIADUCTRE"
+  ],
+  "words": [
+    {
+      "word": "SLEEPER",
+      "startRow": 0,
+      "startCol": 8,
+      "endRow": 6,
+      "endCol": 8,
+      "highlightHex": "#E5BE67",
+      "clue": "Overnight coach lined with tidy bunks"
+    },
+    {
+      "word": "VIADUCT",
+      "startRow": 8,
+      "startCol": 0,
+      "endRow": 8,
+      "endCol": 6,
+      "highlightHex": "#E39684",
+      "clue": "Tall arched bridge crossing a valley"
+    },
+    {
+      "word": "CABOOSE",
+      "startRow": 2,
+      "startCol": 0,
+      "endRow": 2,
+      "endCol": 6,
+      "highlightHex": "#9AC29D",
+      "clue": "Red crew car bringing up the rear"
+    },
+    {
+      "word": "EXPRESS",
+      "startRow": 6,
+      "startCol": 2,
+      "endRow": 0,
+      "endCol": 8,
+      "highlightHex": "#8BB7D4",
+      "clue": "Nonstop flyer skipping local towns"
+    },
+    {
+      "word": "RAILWAY",
+      "startRow": 1,
+      "startCol": 0,
+      "endRow": 7,
+      "endCol": 6,
+      "highlightHex": "#D9A875",
+      "clue": "Twin steel iron road for locomotives"
+    },
+    {
+      "word": "STATION",
+      "startRow": 0,
+      "startCol": 1,
+      "endRow": 6,
+      "endCol": 1,
+      "highlightHex": "#B5A6CE",
+      "clue": "Roofed boarding hall with clocks"
+    },
+    {
+      "word": "PORTER",
+      "startRow": 1,
+      "startCol": 3,
+      "endRow": 6,
+      "endCol": 8,
+      "highlightHex": "#8CC2B4",
+      "clue": "Uniformed attendant hauling valises"
+    },
+    {
+      "word": "TUNNEL",
+      "startRow": 0,
+      "startCol": 2,
+      "endRow": 0,
+      "endCol": 7,
+      "highlightHex": "#DF94A2",
+      "clue": "Dark bore carved straight through rock"
+    }
+  ]
+}

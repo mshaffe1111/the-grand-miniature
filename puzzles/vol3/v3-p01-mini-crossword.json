@@ -1,0 +1,97 @@
+{
+  "id": "v3-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Conservatory 5\u00d75 Warm-Up",
+  "authorNote": "Five brisk rows built around a musical center\u2014tune up your thumb pencil.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##SPA",
+    "#STAG",
+    "PIANO",
+    "EDGE#",
+    "TEE##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "SPA",
+      "clue": "Mineral-spring retreat\u2014or a Belgian Grand Prix circuit"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "STAG",
+      "clue": "Antlered monarch of the glen, or attending a gala solo"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "PIANO",
+      "clue": "Softly on sheet music, or Issue One's 88-key opera hall"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "EDGE",
+      "clue": "Hair's-breadth advantage, or the bevel of a chisel"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "TEE",
+      "clue": "Plumber's three-way joint, or a fairway peg"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "STAGE",
+      "clue": "Phase of a rocket launch, or boards beneath the footlights"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "PANE",
+      "clue": "Single leaded diamond inside a conservatory skylight"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "AGO",
+      "clue": "Back from the present, as in \"four score and seven years ___\""
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "SIDE",
+      "clue": "B-track on vintage vinyl, or a brisk steakhouse accompaniment"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "PET",
+      "clue": "Favorite peeve, or a terrier claiming the leather ottoman"
+    }
+  ]
+}

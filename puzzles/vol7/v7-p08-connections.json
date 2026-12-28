@@ -1,0 +1,83 @@
+{
+  "id": "v7-p08-connections",
+  "kind": "connections",
+  "title": "Velvet Theater Box Sort",
+  "subtitle": "Group opera voices, bakery pies, theater anatomy, and four brass-age box compounds.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v7-g1",
+      "difficulty": 1,
+      "category": "Opera Voice Types",
+      "explanation": "Four-part harmony! Every classic vocal register pitched clean.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "ALTO",
+        "BASS",
+        "SOPRANO",
+        "TENOR"
+      ]
+    },
+    {
+      "id": "v7-g2",
+      "difficulty": 2,
+      "category": "Classic Dessert Pies",
+      "explanation": "Intermission pastry cart cleared\u2014four golden crusts plated!",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "APPLE",
+        "CHERRY",
+        "PECAN",
+        "PUMPKIN"
+      ]
+    },
+    {
+      "id": "v7-g3",
+      "difficulty": 3,
+      "category": "Parts of a Theater",
+      "explanation": "Usher's floorplan spotless\u2014every velvet seat accounted for.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "AISLE",
+        "BALCONY",
+        "LOBBY",
+        "STAGE"
+      ]
+    },
+    {
+      "id": "v7-g4",
+      "difficulty": 4,
+      "category": "___ BOX",
+      "explanation": "Key wound crisp! CHATTER, JEWELRY, MUSIC, and SHADOW BOX.",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CHATTER",
+        "JEWELRY",
+        "MUSIC",
+        "SHADOW"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "ALTO",
+    "CHERRY",
+    "LOBBY",
+    "SHADOW",
+    "PECAN",
+    "TENOR",
+    "CHATTER",
+    "BALCONY",
+    "STAGE",
+    "MUSIC",
+    "BASS",
+    "APPLE",
+    "JEWELRY",
+    "AISLE",
+    "PUMPKIN",
+    "SOPRANO"
+  ]
+}

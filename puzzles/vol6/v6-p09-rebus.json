@@ -1,0 +1,69 @@
+{
+  "id": "v6-p09-rebus",
+  "kind": "rebus",
+  "title": "Lighthouse Brass Sight-Puns",
+  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "items": [
+    {
+      "id": "v6-rb01-water-under-the-bridge",
+      "layoutType": "stack",
+      "primaryText": "BRIDGE",
+      "secondaryText": "WATER",
+      "accentHex": "#1B6B6E",
+      "acceptedAnswers": [
+        "WATER UNDER THE BRIDGE"
+      ],
+      "hint": "Past slip-ups gracefully forgiven and floated downstream.",
+      "revealNote": "WATER sitting cleanly UNDER the BRIDGE\u2014all forgiven!"
+    },
+    {
+      "id": "v6-rb02-up-in-the-air",
+      "layoutType": "inside",
+      "primaryText": "THE AIR",
+      "secondaryText": "UP",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "UP IN THE AIR"
+      ],
+      "hint": "Undecided\u2014waiting cleanly until the wind settles on a plan.",
+      "revealNote": "UP tucked squarely inside THE AIR\u2014still open to debate!"
+    },
+    {
+      "id": "v6-rb03-once-upon-a-time",
+      "layoutType": "stack",
+      "primaryText": "ONCE",
+      "secondaryText": "A TIME",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "ONCE UPON A TIME"
+      ],
+      "hint": "Classic fairy-tale opener stamped on the first page of a folio.",
+      "revealNote": "ONCE perched squarely UPON A TIME\u2014let the story begin!"
+    },
+    {
+      "id": "v6-rb04-split-second",
+      "layoutType": "split",
+      "primaryText": "SEC",
+      "secondaryText": "OND",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "SPLIT SECOND",
+        "A SPLIT SECOND"
+      ],
+      "hint": "One lightning-fast blink on the watchmaker's brass chronograph.",
+      "revealNote": "SECOND cracked clean in half\u2014decided in a SPLIT SECOND!"
+    },
+    {
+      "id": "v6-rb05-once-in-a-lifetime",
+      "layoutType": "inside",
+      "primaryText": "A LIFETIME",
+      "secondaryText": "ONCE",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "ONCE IN A LIFETIME"
+      ],
+      "hint": "An unforgettable rare chance that arrives only once.",
+      "revealNote": "ONCE tucked snugly inside A LIFETIME\u2014treasure the moment!"
+    }
+  ]
+}

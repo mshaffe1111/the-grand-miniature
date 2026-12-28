@@ -1,0 +1,97 @@
+{
+  "id": "v6-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Nautilus Study Warm-Up 5\u00d75",
+  "authorNote": "180\u00b0 symmetrical deep-sea sprint crossing CORAL, WORLD, and EEL\u2014100% fresh vs Vols 1\u20135.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##WOE",
+    "#POKE",
+    "CORAL",
+    "ONLY#",
+    "ODD##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "WOE",
+      "clue": "Deep sorrow\u2014paired famously with '___ is me'"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "POKE",
+      "clue": "Nudge playfully\u2014or Hawaiian cubed raw-fish bowl"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "CORAL",
+      "clue": "Warm pink reef builder cradling our sunken study"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "ONLY",
+      "clue": "Sole and exclusive\u2014as in 'standing room ___'"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "ODD",
+      "clue": "Quirky as a snorkeled fish\u2014or indivisible by two"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "WORLD",
+      "clue": "Whole globe charted on a brass library sphere"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "OKAY",
+      "clue": "All clear\u2014thumbs-up nod from the watch captain"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "EEL",
+      "clue": "Ribbon-like reef swimmer peeking from kelp caves"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "POND",
+      "clue": "Calm freshwater home for koi and lily pads"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "COO",
+      "clue": "Soft murmuring call of a harbor dove"
+    }
+  ]
+}

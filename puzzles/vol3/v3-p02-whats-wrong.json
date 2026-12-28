@@ -1,0 +1,75 @@
+{
+  "id": "v3-p02-whats-wrong",
+  "kind": "whats-wrong",
+  "title": "Deadline Panic Inside the Vintage Typewriter",
+  "prompt": "Pinch to zoom inside the vintage typewriter newsroom and tap all 8 newsroom absurdities!",
+  "imageUrl": "./assets/art/vol3-typewriter-whats-wrong.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1200,
+  "targets": [
+    {
+      "id": "tw-tablecloth",
+      "x": 0.43,
+      "y": 0.205,
+      "radius": 0.115,
+      "label": "Picnic Tablecloth Feed",
+      "caption": "Paper jam? Worse\u2014someone fed in the gingham picnic cloth."
+    },
+    {
+      "id": "tw-penguin",
+      "x": 0.08,
+      "y": 0.565,
+      "radius": 0.08,
+      "label": "Trapeze Penguin",
+      "caption": "Our Antarctic correspondent insists on arriving by ribbon."
+    },
+    {
+      "id": "tw-duck",
+      "x": 0.755,
+      "y": 0.295,
+      "radius": 0.082,
+      "label": "Rubber Duck Bell",
+      "caption": "Margins now end with a bath-toy squeak\u2014editors are tense."
+    },
+    {
+      "id": "tw-marshmallow",
+      "x": 0.558,
+      "y": 0.335,
+      "radius": 0.075,
+      "label": "Marshmallow Type-Bar",
+      "caption": "Hot off the press\u2014and sticky before paragraph two dries."
+    },
+    {
+      "id": "tw-watermelon",
+      "x": 0.305,
+      "y": 0.425,
+      "radius": 0.085,
+      "label": "Watermelon Ribbon Spool",
+      "caption": "Leaves the morning edition faintly pink and full of seeds."
+    },
+    {
+      "id": "tw-cherry",
+      "x": 0.425,
+      "y": 0.875,
+      "radius": 0.082,
+      "label": "Cherry Rodeo",
+      "caption": "Shift-key rodeo: capital letters now require stirrups."
+    },
+    {
+      "id": "tw-gnome",
+      "x": 0.678,
+      "y": 0.765,
+      "radius": 0.085,
+      "label": "Keyboard Garden Gnome",
+      "caption": "Refusing to clear the home row without his own byline."
+    },
+    {
+      "id": "tw-icecream",
+      "x": 0.895,
+      "y": 0.47,
+      "radius": 0.085,
+      "label": "Waffle-Cone Crank",
+      "caption": "Carriage return runs cold\u2014file your copy before it melts."
+    }
+  ]
+}

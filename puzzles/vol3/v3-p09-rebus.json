@@ -1,0 +1,71 @@
+{
+  "id": "v3-p09-rebus",
+  "kind": "rebus",
+  "title": "Conservatory Sight-Puns",
+  "subtitle": "Read the crack, stacking, boxing, and jewel ink\u2014five Conservatory sight-puns in plain type.",
+  "items": [
+    {
+      "id": "v3-rb01-broken-record",
+      "layoutType": "split",
+      "primaryText": "REC",
+      "secondaryText": "ORD",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "BROKEN RECORD",
+        "A BROKEN RECORD"
+      ],
+      "hint": "Repeating the same complaint endlessly\u2014like a scratched 78 RPM disc.",
+      "revealNote": "Split cleanly in two\u2014just don't play this pun over and over."
+    },
+    {
+      "id": "v3-rb02-goldensilence",
+      "layoutType": "color-word",
+      "primaryText": "SILENCE",
+      "accentHex": "#F0B841",
+      "acceptedAnswers": [
+        "SILENCE IS GOLDEN",
+        "GOLDEN SILENCE"
+      ],
+      "hint": "Proverbial luxury when the brass quartet finally takes five.",
+      "revealNote": "Set in solid Sunburst Gold\u2014speech is silver, quiet wins."
+    },
+    {
+      "id": "v3-rb03-understand",
+      "layoutType": "stack",
+      "primaryText": "STAND",
+      "secondaryText": "I",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "I UNDERSTAND",
+        "UNDERSTAND"
+      ],
+      "hint": "Two simple words saying the lightbulb just flicked on.",
+      "revealNote": "I sitting squarely under STAND\u2014crystal clear!"
+    },
+    {
+      "id": "v3-rb04-shot-in-dark",
+      "layoutType": "inside",
+      "primaryText": "THE DARK",
+      "secondaryText": "SHOT",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "SHOT IN THE DARK",
+        "A SHOT IN THE DARK"
+      ],
+      "hint": "A wild, hopeful guess with zero rehearsal or flashlight.",
+      "revealNote": "SHOT tucked straight inside THE DARK\u2014bold aim!"
+    },
+    {
+      "id": "v3-rb05-mind-over-matter",
+      "layoutType": "stack",
+      "primaryText": "MIND",
+      "secondaryText": "MATTER",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "MIND OVER MATTER"
+      ],
+      "hint": "Sheer willpower triumphing over heavy brass springs.",
+      "revealNote": "MIND poised right over MATTER\u2014the watchmaker's motto."
+    }
+  ]
+}

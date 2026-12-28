@@ -1,0 +1,76 @@
+{
+  "id": "v7-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #17: The Vanished Conductor's Baton",
+  "caseNumber": "CASE #17",
+  "intro": "Five minutes before the overture, the maestro's prized ivory baton disappeared\u2014leaving rosin smudges up in the Fly Loft and three dramatic alibis.",
+  "suspects": [
+    {
+      "id": "bianca",
+      "name": "Bianca Trill",
+      "bio": "Warms up octaves beside velvet mirrors.",
+      "quote": "High notes only\u2014no dusty loft stairs!"
+    },
+    {
+      "id": "lorenzo",
+      "name": "Lorenzo Bow",
+      "bio": "Applies pine rosin before every encore.",
+      "quote": "Checking acoustics high above stage!"
+    },
+    {
+      "id": "margo",
+      "name": "Margo Plush",
+      "bio": "Cues every crescent moon right on beat.",
+      "quote": "No masks for me\u2014strictly pit keys!"
+    }
+  ],
+  "items": [
+    {
+      "id": "baton",
+      "name": "Ivory Baton"
+    },
+    {
+      "id": "mask",
+      "name": "Gold Mask"
+    },
+    {
+      "id": "key",
+      "name": "Brass Key"
+    }
+  ],
+  "locations": [
+    {
+      "id": "flyloft",
+      "name": "Fly Loft"
+    },
+    {
+      "id": "pit",
+      "name": "Orchestra Pit"
+    },
+    {
+      "id": "box",
+      "name": "Royal Box"
+    }
+  ],
+  "clues": [
+    "The Brass Key stayed tucked inside the Orchestra Pit throughout rehearsal.",
+    "Lorenzo Bow stayed in the Fly Loft, while Bianca Trill never touched the Brass Key.",
+    "No sign of the Gold Mask ever reached the wooden Fly Loft."
+  ],
+  "solution": {
+    "bianca": {
+      "itemId": "mask",
+      "locationId": "box"
+    },
+    "lorenzo": {
+      "itemId": "baton",
+      "locationId": "flyloft"
+    },
+    "margo": {
+      "itemId": "key",
+      "locationId": "pit"
+    }
+  },
+  "culpritSuspectId": "lorenzo",
+  "epilogue": "Caught in pine rosin! Lorenzo borrowed the baton to practice conducting from the rafters."
+}

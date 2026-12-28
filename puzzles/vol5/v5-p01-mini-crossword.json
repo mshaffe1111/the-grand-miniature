@@ -1,0 +1,97 @@
+{
+  "id": "v5-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Cloud-Deck Warm-Up 5\u00d75",
+  "authorNote": "180\u00b0 symmetrical observatory warm-up crossing SOLAR, NOVA, and COLON\u2014100% fresh vs Vols 1\u20134.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##COP",
+    "#NOVA",
+    "SOLAR",
+    "IDOL#",
+    "PEN##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "COP",
+      "clue": "Beat officer on patrol\u2014or '___ out' of a chore"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "NOVA",
+      "clue": "Suddenly blazing star spotted through a brass dome"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "SOLAR",
+      "clue": "Sun-powered\u2014like our cloud-deck glasshouse panels"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "IDOL",
+      "clue": "Revered pop icon\u2014or a golden temple statue"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "PEN",
+      "clue": "Gold-nibbed desk tool\u2014or a fenced sheep enclosure"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "COLON",
+      "clue": "Twin-dot mark introducing a crisp checklist"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "OVAL",
+      "clue": "Egg-shaped dome outline\u2014or a famous West Wing office"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "PAR",
+      "clue": "Standard golf score\u2014or 'up to ___' in craft"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "NODE",
+      "clue": "Stem joint sprouting fresh orchid leaves"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "SIP",
+      "clue": "Sample hot chamomile tea cautiously at dusk"
+    }
+  ]
+}

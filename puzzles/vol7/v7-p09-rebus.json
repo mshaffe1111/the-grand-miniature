@@ -1,0 +1,71 @@
+{
+  "id": "v7-p09-rebus",
+  "kind": "rebus",
+  "title": "Backstage Brass Sight-Puns",
+  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "items": [
+    {
+      "id": "v7-rb01-undercover-agent",
+      "layoutType": "stack",
+      "primaryText": "COVER",
+      "secondaryText": "AGENT",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "UNDERCOVER AGENT",
+        "AN UNDERCOVER AGENT"
+      ],
+      "hint": "Disguised sleuth slipping incognito past the velvet box seats.",
+      "revealNote": "An AGENT literally tucked UNDER COVER\u2014classic espionage wit!"
+    },
+    {
+      "id": "v7-rb02-just-in-case",
+      "layoutType": "inside",
+      "primaryText": "CASE",
+      "secondaryText": "JUST",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "JUST IN CASE"
+      ],
+      "hint": "Why every stage manager packs an extra violin string and brass key.",
+      "revealNote": "JUST tucked neatly inside CASE\u2014always prepared backstage!"
+    },
+    {
+      "id": "v7-rb03-double-trouble",
+      "layoutType": "repeat",
+      "primaryText": "TROUBLE",
+      "secondaryText": "2",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "DOUBLE TROUBLE"
+      ],
+      "hint": "Playful theatrical warning coined famously by Shakespeare's witches.",
+      "revealNote": "Two TROUBLEs stacked bold\u2014classic Macbeth backstage charm!"
+    },
+    {
+      "id": "v7-rb04-time-on-my-hands",
+      "layoutType": "stack",
+      "primaryText": "TIME",
+      "secondaryText": "MY HANDS",
+      "accentHex": "#1B6B6E",
+      "acceptedAnswers": [
+        "TIME ON MY HANDS",
+        "TOO MUCH TIME ON MY HANDS"
+      ],
+      "hint": "Leisurely intermission surplus with zero errands pressing.",
+      "revealNote": "TIME perched cleanly ON MY HANDS\u2014perfect moment for a puzzle!"
+    },
+    {
+      "id": "v7-rb05-travel-overseas",
+      "layoutType": "stack",
+      "primaryText": "TRAVEL",
+      "secondaryText": "C  C  C  C",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "TRAVEL OVERSEAS",
+        "TRAVELING OVERSEAS"
+      ],
+      "hint": "Pack a steamer trunk and cross the ocean for an international tour.",
+      "revealNote": "TRAVEL perched cleanly OVER C's\u2014bon voyage!"
+    }
+  ]
+}

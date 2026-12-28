@@ -1,0 +1,95 @@
+{
+  "id": "v6-p06-word-search",
+  "kind": "word-search",
+  "title": "Sunken Lighthouse Reading Bench",
+  "theme": "Sunken Lighthouse Reading Bench",
+  "editorialIntro": "Eight maritime-study treasures hidden once in every compass direction\u2014flip to Clues for adult mode!",
+  "revealToast": "Reading bench logged spotless! All eight deep-sea curios cataloged.",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "MDLPDTSZS",
+    "HNAUTILUS",
+    "VVNSCORAL",
+    "NNTAFOLIO",
+    "QBEHHQDZP",
+    "CDRCWILSE",
+    "QMNIUSYDA",
+    "RAPQNKKUR",
+    "ETSHSEVLL"
+  ],
+  "words": [
+    {
+      "word": "NAUTILUS",
+      "startRow": 1,
+      "startCol": 1,
+      "endRow": 1,
+      "endCol": 8,
+      "highlightHex": "#E5BE67",
+      "clue": "Spiral chambered deep-sea shell"
+    },
+    {
+      "word": "LANTERN",
+      "startRow": 0,
+      "startCol": 2,
+      "endRow": 6,
+      "endCol": 2,
+      "highlightHex": "#E39684",
+      "clue": "Brass lighthouse reading lamp"
+    },
+    {
+      "word": "ANCHOR",
+      "startRow": 7,
+      "startCol": 1,
+      "endRow": 2,
+      "endCol": 6,
+      "highlightHex": "#9AC29D",
+      "clue": "Heavy iron hook holding a hull steady"
+    },
+    {
+      "word": "CORAL",
+      "startRow": 2,
+      "startCol": 4,
+      "endRow": 2,
+      "endCol": 8,
+      "highlightHex": "#8BB7D4",
+      "clue": "Branching rose-pink reef skeleton"
+    },
+    {
+      "word": "FOLIO",
+      "startRow": 3,
+      "startCol": 4,
+      "endRow": 3,
+      "endCol": 8,
+      "highlightHex": "#D9A875",
+      "clue": "Large collector's bound edition"
+    },
+    {
+      "word": "PEARL",
+      "startRow": 4,
+      "startCol": 8,
+      "endRow": 8,
+      "endCol": 8,
+      "highlightHex": "#B5A6CE",
+      "clue": "Lustrous gem formed inside an oyster"
+    },
+    {
+      "word": "SQUID",
+      "startRow": 8,
+      "startCol": 2,
+      "endRow": 4,
+      "endCol": 6,
+      "highlightHex": "#8CC2B4",
+      "clue": "Ten-armed ink-squirting swimmer"
+    },
+    {
+      "word": "BRINE",
+      "startRow": 4,
+      "startCol": 1,
+      "endRow": 8,
+      "endCol": 5,
+      "highlightHex": "#DF94A2",
+      "clue": "Salty sea water\u2014or pickle bath"
+    }
+  ]
+}

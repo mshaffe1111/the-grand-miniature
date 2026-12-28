@@ -1,0 +1,992 @@
+{
+  "id": "a04-cross-wordle",
+  "order": 1,
+  "difficulty": "medium",
+  "title": "Comet Press Galley",
+  "subtitle": "Six crisp everyday words\u2014spot the nine gold tiles to spark a chain.",
+  "rows": 5,
+  "cols": 5,
+  "screwCells": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "lockedAnchorCells": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "parSwaps": 15,
+  "minSwaps": 10,
+  "startGrid": [
+    "CMGRT",
+    "E#R#E",
+    "NETAE",
+    "O#E#R",
+    "MOOHE"
+  ],
+  "initialFeedback": [
+    "GYXXG",
+    "Y#Y#Y",
+    "YYGXY",
+    "X#X#Y",
+    "GXYXG"
+  ],
+  "solutionGrid": [
+    "COMET",
+    "R#O#H",
+    "ENTER",
+    "A#O#E",
+    "MERGE"
+  ],
+  "words": {
+    "across": [
+      {
+        "row": 0,
+        "word": "COMET",
+        "clue": "Icy traveler trailing a bright tail across the sky"
+      },
+      {
+        "row": 2,
+        "word": "ENTER",
+        "clue": "Step through the doorway\u2014or tap to submit"
+      },
+      {
+        "row": 4,
+        "word": "MERGE",
+        "clue": "Blend smoothly into highway traffic"
+      }
+    ],
+    "down": [
+      {
+        "col": 0,
+        "word": "CREAM",
+        "clue": "Rich swirl stirred into morning espresso"
+      },
+      {
+        "col": 2,
+        "word": "MOTOR",
+        "clue": "Humming engine under a vintage hood"
+      },
+      {
+        "col": 4,
+        "word": "THREE",
+        "clue": "Bronze-medal finish\u2014or a crowd, proverbially"
+      }
+    ]
+  },
+  "revealToast": "Six words aligned in ten-swap form\u2014the press bell rings clean.",
+  "kind": "cross-wordle",
+  "boards": [
+    {
+      "id": "cw24-01-comet-press",
+      "order": 1,
+      "difficulty": "medium",
+      "title": "Comet Press Galley",
+      "subtitle": "Six crisp everyday words\u2014spot the nine gold tiles to spark a chain.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "CMGRT",
+        "E#R#E",
+        "NETAE",
+        "O#E#R",
+        "MOOHE"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "Y#Y#Y",
+        "YYGXY",
+        "X#X#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "COMET",
+        "R#O#H",
+        "ENTER",
+        "A#O#E",
+        "MERGE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "COMET",
+            "clue": "Icy traveler trailing a bright tail across the sky"
+          },
+          {
+            "row": 2,
+            "word": "ENTER",
+            "clue": "Step through the doorway\u2014or tap to submit"
+          },
+          {
+            "row": 4,
+            "word": "MERGE",
+            "clue": "Blend smoothly into highway traffic"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "CREAM",
+            "clue": "Rich swirl stirred into morning espresso"
+          },
+          {
+            "col": 2,
+            "word": "MOTOR",
+            "clue": "Humming engine under a vintage hood"
+          },
+          {
+            "col": 4,
+            "word": "THREE",
+            "clue": "Bronze-medal finish\u2014or a crowd, proverbially"
+          }
+        ]
+      },
+      "revealToast": "Six words aligned in ten-swap form\u2014the press bell rings clean.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-02-ridge-lodge",
+      "order": 2,
+      "difficulty": "medium",
+      "title": "Alpine Ridge Lodge",
+      "subtitle": "Lock the center chord first, then pair up outer mountain corners.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "VTERR",
+        "D#P#A",
+        "RIIOA",
+        "I#G#D",
+        "LGIEE"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#Y#X",
+        "YXGXY",
+        "Y#X#Y",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "VIPER",
+        "I#R#I",
+        "TRIAD",
+        "A#E#G",
+        "LODGE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "VIPER",
+            "clue": "Fanged pit snake with a quick strike"
+          },
+          {
+            "row": 2,
+            "word": "TRIAD",
+            "clue": "Classic three-note musical chord"
+          },
+          {
+            "row": 4,
+            "word": "LODGE",
+            "clue": "Timber ski chalet tucked by the slopes"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "VITAL",
+            "clue": "Absolutely essential\u2014like a steady pulse"
+          },
+          {
+            "col": 2,
+            "word": "PRIED",
+            "clue": "Levered open a stuck lid, or got nosy"
+          },
+          {
+            "col": 4,
+            "word": "RIDGE",
+            "clue": "High scenic crest running along a mountain range"
+          }
+        ]
+      },
+      "revealToast": "Ridge Lodge squared away\u2014every brass tile clicked home.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-03-rhino-prose",
+      "order": 3,
+      "difficulty": "sharp",
+      "title": "Savanna Pressroom",
+      "subtitle": "Eleven-swap precision tray\u2014eight gold hints guide your first trades.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SEICW",
+        "C#I#R",
+        "NGIRE",
+        "H#S#R",
+        "PONTE"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#X#X",
+        "YYGYY",
+        "X#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "SCREW",
+        "T#H#I",
+        "REIGN",
+        "I#N#C",
+        "PROSE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCREW",
+            "clue": "Threaded brass fastener turned with a driver"
+          },
+          {
+            "row": 2,
+            "word": "REIGN",
+            "clue": "Monarch's span sitting on the throne"
+          },
+          {
+            "row": 4,
+            "word": "PROSE",
+            "clue": "Everyday writing without poetic rhyme"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "STRIP",
+            "clue": "Narrow ribbon of comic panels\u2014or peel away paint"
+          },
+          {
+            "col": 2,
+            "word": "RHINO",
+            "clue": "Armored savanna heavyweight sporting a horn"
+          },
+          {
+            "col": 4,
+            "word": "WINCE",
+            "clue": "Involuntary flinch at a terrible pun"
+          }
+        ]
+      },
+      "revealToast": "Savanna Pressroom cleared with swaps to spare\u2014sharp eye!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-04-latte-logic",
+      "order": 4,
+      "difficulty": "spicy",
+      "title": "Morning Caf\u00e9 Logic",
+      "subtitle": "Twelve-swap finale\u2014six gold sparks unlock a rich treasure trove.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "LIEGE",
+        "V#T#R",
+        "LAOEO",
+        "S#N#T",
+        "CVVRT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#Y#X",
+        "YXGYX",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "LATTE",
+        "O#R#V",
+        "GLOVE",
+        "I#V#N",
+        "CREST"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LATTE",
+            "clue": "Steamed-milk caf\u00e9 favorite topped with foam art"
+          },
+          {
+            "row": 2,
+            "word": "GLOVE",
+            "clue": "Five-fingered winter warmer\u2014or baseball mitt"
+          },
+          {
+            "row": 4,
+            "word": "CREST",
+            "clue": "Foaming peak of an ocean wave, or family emblem"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LOGIC",
+            "clue": "Clean step-by-step reasoning behind every puzzle"
+          },
+          {
+            "col": 2,
+            "word": "TROVE",
+            "clue": "Hidden stash of antique coins and curios"
+          },
+          {
+            "col": 4,
+            "word": "EVENT",
+            "clue": "Date circled in red on your calendar"
+          }
+        ]
+      },
+      "revealToast": "Morning Caf\u00e9 Logic conquered\u2014six fresh words brewed right.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-05-sunday-roast",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Sunday Kitchen Galley",
+      "subtitle": "Ten-swap dinner table puzzle\u2014pair the six gold tiles early.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "VCOST",
+        "A#I#S",
+        "BHUEC",
+        "F#S#I",
+        "RAIOT"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "X#X#X",
+        "XXGYY",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "VISIT",
+        "I#C#H",
+        "SAUCE",
+        "O#B#F",
+        "ROAST"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "VISIT",
+            "clue": "Drop by an old friend's porch for tea"
+          },
+          {
+            "row": 2,
+            "word": "SAUCE",
+            "clue": "Simmered tomato or hollandaise topper"
+          },
+          {
+            "row": 4,
+            "word": "ROAST",
+            "clue": "Slow-cooked Sunday centerpiece, or playful ribbing"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "VISOR",
+            "clue": "Sun-blocking brim worn on a tennis court"
+          },
+          {
+            "col": 2,
+            "word": "SCUBA",
+            "clue": "Deep-reef diving gear with an air tank"
+          },
+          {
+            "col": 4,
+            "word": "THEFT",
+            "clue": "Museum heist investigated by detectives"
+          }
+        ]
+      },
+      "revealToast": "Dinner bell rings\u2014six household words locked cleanly in place.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-06-lucky-seven",
+      "order": 6,
+      "difficulty": "sharp",
+      "title": "Lucky Seven Press",
+      "subtitle": "Eleven swaps with seven gold sparks guiding your crossings.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SREON",
+        "O#E#C",
+        "UOGCH",
+        "I#R#T",
+        "TVITH"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#Y",
+        "YXGXY",
+        "X#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SEVEN",
+        "T#I#O",
+        "RIGHT",
+        "U#O#C",
+        "TORCH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SEVEN",
+            "clue": "Classic lucky roll on a pair of dice"
+          },
+          {
+            "row": 2,
+            "word": "RIGHT",
+            "clue": "Correct answer\u2014or opposite of port side"
+          },
+          {
+            "row": 4,
+            "word": "TORCH",
+            "clue": "Olympic flame carrier, or British flashlight"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "STRUT",
+            "clue": "Proud peacock walk, or a brass support bar"
+          },
+          {
+            "col": 2,
+            "word": "VIGOR",
+            "clue": "Lively pep and healthy bounce in your step"
+          },
+          {
+            "col": 4,
+            "word": "NOTCH",
+            "clue": "Tiny V-shaped groove cut into a belt strap"
+          }
+        ]
+      },
+      "revealToast": "Lucky Seven cleared with style\u2014not a tile out of column.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-07-royal-orbit",
+      "order": 7,
+      "difficulty": "sharp",
+      "title": "Royal Orbit Tray",
+      "subtitle": "Six crisp everyday words\u2014follow the seven gold hints around.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "OPNCT",
+        "A#I#T",
+        "BAAII",
+        "R#R#R",
+        "CIORE"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#Y#X",
+        "XYGYX",
+        "X#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "ORBIT",
+        "P#R#R",
+        "TIARA",
+        "I#I#C",
+        "CANOE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ORBIT",
+            "clue": "Curved path a planet follows around the sun"
+          },
+          {
+            "row": 2,
+            "word": "TIARA",
+            "clue": "Jeweled half-crown worn at a palace ball"
+          },
+          {
+            "row": 4,
+            "word": "CANOE",
+            "clue": "Slim wooden boat propelled by a single paddle"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "OPTIC",
+            "clue": "Related to lenses, glass prisms, and eyesight"
+          },
+          {
+            "col": 2,
+            "word": "BRAIN",
+            "clue": "Puzzle-solving command center behind your eyes"
+          },
+          {
+            "col": 4,
+            "word": "TRACE",
+            "clue": "Copy an outline lightly on thin drafting paper"
+          }
+        ]
+      },
+      "revealToast": "Royal Orbit locked in emerald\u2014smooth gliding start to finish.",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "cw24-08-retro-trail",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Retro Coastal Trail",
+      "subtitle": "Twelve-swap spicy finale\u2014five gold sparks reward sharp trades.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "ROEEO",
+        "P#Y#A",
+        "LEAIR",
+        "T#S#R",
+        "NIRCN"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#Y",
+        "XYGXY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "RETRO",
+        "E#R#C",
+        "SPARE",
+        "I#I#A",
+        "NYLON"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "RETRO",
+            "clue": "Throwback style inspired by vintage decades"
+          },
+          {
+            "row": 2,
+            "word": "SPARE",
+            "clue": "Extra bowling strike\u2014or trunk tire for emergencies"
+          },
+          {
+            "row": 4,
+            "word": "NYLON",
+            "clue": "Tough woven fabric used in kites and windbreakers"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "RESIN",
+            "clue": "Golden pine sap hardened into clear amber"
+          },
+          {
+            "col": 2,
+            "word": "TRAIL",
+            "clue": "Winding dirt footpath climbing through mountain woods"
+          },
+          {
+            "col": 4,
+            "word": "OCEAN",
+            "clue": "Vast salty expanse crossed by tall clippers"
+          }
+        ]
+      },
+      "revealToast": "Retro Coastal Trail conquered\u2014all eight galleries complete!",
+      "kind": "cross-wordle"
+    }
+  ]
+}

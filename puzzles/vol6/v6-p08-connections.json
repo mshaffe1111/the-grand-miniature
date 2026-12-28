@@ -1,0 +1,83 @@
+{
+  "id": "v6-p08-connections",
+  "kind": "connections",
+  "title": "Sunken Lighthouse Archive Sort",
+  "subtitle": "Group shelled sea life, classic book genres, sailing timber, and four liquid phrases.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v6-g1",
+      "difficulty": 1,
+      "category": "Ocean Creatures with Shells",
+      "explanation": "Reef cataloged! Four armored coastal neighbors sorted neat.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "CLAM",
+        "CRAB",
+        "MUSSEL",
+        "OYSTER"
+      ]
+    },
+    {
+      "id": "v6-g2",
+      "difficulty": 2,
+      "category": "Classic Literary Genres",
+      "explanation": "Mahogany shelves indexed! Four sharp book categories shelved.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "DRAMA",
+        "FABLE",
+        "MEMOIR",
+        "SATIRE"
+      ]
+    },
+    {
+      "id": "v6-g3",
+      "difficulty": 3,
+      "category": "Parts of a Sailing Ship",
+      "explanation": "Shipshape timber! Every classic vessel section accounted for.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BOW",
+        "HULL",
+        "KEEL",
+        "MAST"
+      ]
+    },
+    {
+      "id": "v6-g4",
+      "difficulty": 4,
+      "category": "___ WATER",
+      "explanation": "Crystal clear! DEEP, FRESH, SALT, and STILL WATER unlocked.",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "DEEP",
+        "FRESH",
+        "SALT",
+        "STILL"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "CLAM",
+    "FABLE",
+    "KEEL",
+    "STILL",
+    "MEMOIR",
+    "OYSTER",
+    "DEEP",
+    "HULL",
+    "MAST",
+    "SALT",
+    "CRAB",
+    "DRAMA",
+    "FRESH",
+    "BOW",
+    "SATIRE",
+    "MUSSEL"
+  ]
+}

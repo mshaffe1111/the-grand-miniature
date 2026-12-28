@@ -2,7 +2,7 @@
   "id": "v2-p07-codeword",
   "kind": "codeword",
   "title": "Bottle-Chart Cipher 7\u00d77",
-  "subtitle": "No written clues\u2014just numbers 1 to 18 replacing letters across a 48px-friendly 7\u00d77 grid.",
+  "subtitle": "Zero written clues\u2014deduce all 18 numbered letters across an interlocking 7\u00d77 cipher grid.",
   "rows": 7,
   "cols": 7,
   "solutionGrid": [

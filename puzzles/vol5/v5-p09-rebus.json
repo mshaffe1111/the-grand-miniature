@@ -1,0 +1,73 @@
+{
+  "id": "v5-p09-rebus",
+  "kind": "rebus",
+  "title": "Observatory Brass Sight-Puns",
+  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "items": [
+    {
+      "id": "v5-rb01-walk-in-the-park",
+      "layoutType": "inside",
+      "primaryText": "THE PARK",
+      "secondaryText": "WALK",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "WALK IN THE PARK",
+        "A WALK IN THE PARK"
+      ],
+      "hint": "Effortless Sunday stroll\u2014easier than weeding one orchid pot.",
+      "revealNote": "WALK tucked cleanly inside THE PARK\u2014breezy afternoon work!"
+    },
+    {
+      "id": "v5-rb02-three-blind-mice",
+      "layoutType": "repeat",
+      "primaryText": "MCE",
+      "secondaryText": "3",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "THREE BLIND MICE"
+      ],
+      "hint": "Classic nursery-rhyme trio famous for having zero eyes.",
+      "revealNote": "Three stacked MCE rows missing every 'I'\u2014classic typographic sight-pun!"
+    },
+    {
+      "id": "v5-rb03-misunderstanding",
+      "layoutType": "stack",
+      "primaryText": "STANDING",
+      "secondaryText": "MISS",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "MISUNDERSTANDING",
+        "A MISUNDERSTANDING"
+      ],
+      "hint": "A polite little mix-up caused by crossed signals or misread notes.",
+      "revealNote": "MISS sitting directly UNDER STANDING\u2014one word, zero confusion now!"
+    },
+    {
+      "id": "v5-rb04-forecast",
+      "layoutType": "repeat",
+      "primaryText": "CAST",
+      "secondaryText": "4",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "FORECAST",
+        "WEATHER FORECAST",
+        "A FORECAST"
+      ],
+      "hint": "Tomorrow's rain-or-shine prediction posted on the observatory barometer.",
+      "revealNote": "Four CASTs stacked in a row\u2014clear skies in tonight's FORECAST!"
+    },
+    {
+      "id": "v5-rb05-big-fish-small-pond",
+      "layoutType": "inside",
+      "primaryText": "SMALL POND",
+      "secondaryText": "FISH",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "BIG FISH IN A SMALL POND",
+        "A BIG FISH IN A SMALL POND"
+      ],
+      "hint": "Local celebrity reigning effortlessly over a tiny neighborhood.",
+      "revealNote": "Oversized FISH framed inside a tiny SMALL POND\u2014local legend!"
+    }
+  ]
+}

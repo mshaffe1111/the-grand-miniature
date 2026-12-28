@@ -1,0 +1,77 @@
+{
+  "id": "v3-p07-murdle",
+  "kind": "murdle",
+  "title": "Case #02: The Sabotaged Vinyl Record",
+  "caseNumber": "CASE #02",
+  "intro": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl went missing\u2014leaving three orchid petals and three suspects.",
+  "suspects": [
+    {
+      "id": "finnegan",
+      "name": "Maestro Finnegan",
+      "bio": "Jazz Trumpeter.",
+      "quote": "Check the program \u2014 Maestro Finnegan never missed a cue."
+    },
+    {
+      "id": "ivy",
+      "name": "Duchess Ivy",
+      "bio": "Head Botanist.",
+      "quote": "Check the program \u2014 Duchess Ivy never missed a cue."
+    },
+    {
+      "id": "barnaby",
+      "name": "Barnaby Brass",
+      "bio": "Sound Engineer.",
+      "quote": "Check the program \u2014 Barnaby Brass never missed a cue."
+    }
+  ],
+  "items": [
+    {
+      "id": "needle",
+      "name": "Brass Needle"
+    },
+    {
+      "id": "shears",
+      "name": "Orchid Shears"
+    },
+    {
+      "id": "duster",
+      "name": "Velvet Duster"
+    }
+  ],
+  "locations": [
+    {
+      "id": "gallery",
+      "name": "Horn Gallery"
+    },
+    {
+      "id": "pit",
+      "name": "Turntable Pit"
+    },
+    {
+      "id": "dome",
+      "name": "Glasshouse Dome"
+    }
+  ],
+  "clues": [
+    "The Orchid Shears were in the Turntable Pit\u2014and Barnaby Brass never touches garden tools.",
+    "Whoever stood inside the Glasshouse Dome was clutching the Brass Needle.",
+    "Maestro Finnegan was spotted tuning up inside the Horn Gallery.",
+    "Fresh clipped orchid petals were found inside the Turntable Pit."
+  ],
+  "solution": {
+    "finnegan": {
+      "itemId": "duster",
+      "locationId": "gallery"
+    },
+    "ivy": {
+      "itemId": "shears",
+      "locationId": "pit"
+    },
+    "barnaby": {
+      "itemId": "needle",
+      "locationId": "dome"
+    }
+  },
+  "culpritSuspectId": "ivy",
+  "epilogue": "Caught petal-handed\u2014Duchess Ivy swore the trumpet solos were bruising her begonias."
+}

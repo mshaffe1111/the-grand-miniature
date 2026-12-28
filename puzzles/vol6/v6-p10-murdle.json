@@ -1,0 +1,76 @@
+{
+  "id": "v6-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #13: The Waterlogged First Folio",
+  "caseNumber": "CASE #13",
+  "intro": "At midnight tide, someone left a porthole cracked inside the Fresnel Cupola\u2014splashing salt spray onto the prized First Folio past three poised suspects.",
+  "suspects": [
+    {
+      "id": "marina",
+      "name": "Marina Shell",
+      "bio": "Catalogs damp sea-charts by lantern light.",
+      "quote": "My shelves stayed bone-dry all watch!"
+    },
+    {
+      "id": "captain",
+      "name": "Captain Verne",
+      "bio": "Polishes cut-glass prisms to diamond shine.",
+      "quote": "Salt mist? Mere reef breeze, surely!"
+    },
+    {
+      "id": "theo",
+      "name": "Theo Ink",
+      "bio": "Stitches gold spines tighter than sailcloth.",
+      "quote": "Too many stairs up to that cupola!"
+    }
+  ],
+  "items": [
+    {
+      "id": "astrolabe",
+      "name": "Brass Astrolabe"
+    },
+    {
+      "id": "nib",
+      "name": "Gold Fountain Nib"
+    },
+    {
+      "id": "lens",
+      "name": "Prism Lens"
+    }
+  ],
+  "locations": [
+    {
+      "id": "cupola",
+      "name": "Fresnel Cupola"
+    },
+    {
+      "id": "stacks",
+      "name": "Spiral Stacks"
+    },
+    {
+      "id": "quay",
+      "name": "Tidal Quay"
+    }
+  ],
+  "clues": [
+    "Marina Shell spent the twilight watch cataloging volumes inside the Spiral Stacks.",
+    "Theo Ink carried only the Brass Astrolabe throughout the evening.",
+    "Neither Theo Ink nor the Gold Fountain Nib ever climbed up into the Fresnel Cupola."
+  ],
+  "solution": {
+    "marina": {
+      "itemId": "nib",
+      "locationId": "stacks"
+    },
+    "captain": {
+      "itemId": "lens",
+      "locationId": "cupola"
+    },
+    "theo": {
+      "itemId": "astrolabe",
+      "locationId": "quay"
+    }
+  },
+  "culpritSuspectId": "captain",
+  "epilogue": "Sea-salt on his sleeve! Captain Verne aired out the prism lamp to clear lens fog."
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "volumeId": "arcade",
+  "issueNumber": 3,
+  "title": "THE GRAND MINIATURE",
+  "subtitle": "The Watchmaker's Brass Arcade",
+  "editionLabel": "Bonus Arcade \u2022 5 Classics",
+  "coverArtUrl": "./assets/art/arcade-cover.webp",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "puzzleId": "a01-clockwork-bridges",
+      "kind": "clockwork-bridges",
+      "title": "Clockwork Bridges",
+      "shortTitle": "Clockwork Bridges",
+      "subtitle": "Span straight single and double brass struts to link every watch gear into one unified network.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade/a01-clockwork-bridges.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade-p01.webp"
+    },
+    {
+      "pageNumber": 2,
+      "puzzleId": "a02-gilded-calcudoku",
+      "kind": "gilded-calcudoku",
+      "title": "Gilded Calcudoku",
+      "shortTitle": "Gilded Calcudoku",
+      "subtitle": "Fill 1 through N across every row and column while satisfying every etched bronze arithmetic cage.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade/a02-gilded-calcudoku.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade-p02.webp"
+    },
+    {
+      "pageNumber": 3,
+      "puzzleId": "a03-lantern-gallery",
+      "kind": "lantern-gallery",
+      "title": "Lantern Gallery",
+      "shortTitle": "Lantern Gallery",
+      "subtitle": "Place glowing Tiffany lanterns to illuminate every dark cloister tile without letting two lamps glare.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade/a03-lantern-gallery.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade-p03.webp"
+    },
+    {
+      "pageNumber": 4,
+      "puzzleId": "a04-cross-wordle",
+      "kind": "cross-wordle",
+      "title": "Brass Cross-Wordle",
+      "shortTitle": "Cross-Wordle",
+      "subtitle": "Swap beveled enamel press tiles inside the 5\u00d75 interlocking cross to unlock six crisp words under par.",
+      "estimatedMinutes": 4,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade/a04-cross-wordle.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade-p04.webp"
+    },
+    {
+      "pageNumber": 5,
+      "puzzleId": "a05-clockwork-jumble",
+      "kind": "clockwork-jumble",
+      "title": "Clockwork Jumble",
+      "shortTitle": "Clockwork Jumble",
+      "subtitle": "Unscramble four brass gear tumblers, gather the circled letters, and crack the watchmaker's final punchline.",
+      "estimatedMinutes": 4,
+      "difficulty": "easy",
+      "dataUrl": "./puzzles/arcade/a05-clockwork-jumble.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade-p05.webp"
+    }
+  ]
+}

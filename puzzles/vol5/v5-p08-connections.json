@@ -1,0 +1,83 @@
+{
+  "id": "v5-p08-connections",
+  "kind": "connections",
+  "title": "Starlight Conservatory Sort",
+  "subtitle": "Sort blooms, planets, cloud layers, and four gleaming brass-age glass phrases.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v5-g1",
+      "difficulty": 1,
+      "category": "Garden Flowers",
+      "explanation": "Fresh bouquet tied! Four classic blooms sorted clean.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "DAISY",
+        "IRIS",
+        "LILY",
+        "PEONY"
+      ]
+    },
+    {
+      "id": "v5-g2",
+      "difficulty": 2,
+      "category": "Planets in Our Solar System",
+      "explanation": "Orrery aligned! Four wandering worlds locked into orbit.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "JUPITER",
+        "MARS",
+        "SATURN",
+        "VENUS"
+      ]
+    },
+    {
+      "id": "v5-g3",
+      "difficulty": 3,
+      "category": "Types of Cloud",
+      "explanation": "Forecast logged! All four sky-deck cloud formations named.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CIRRUS",
+        "CUMULUS",
+        "NIMBUS",
+        "STRATUS"
+      ]
+    },
+    {
+      "id": "v5-g4",
+      "difficulty": 4,
+      "category": "___ GLASS",
+      "explanation": "Crystal clear! HOUR, LOOKING, SHOT, and SPY GLASS cracked.",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "HOUR",
+        "LOOKING",
+        "SHOT",
+        "SPY"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "DAISY",
+    "MARS",
+    "NIMBUS",
+    "SPY",
+    "SATURN",
+    "PEONY",
+    "HOUR",
+    "CUMULUS",
+    "STRATUS",
+    "SHOT",
+    "IRIS",
+    "JUPITER",
+    "LOOKING",
+    "CIRRUS",
+    "VENUS",
+    "LILY"
+  ]
+}

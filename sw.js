@@ -9,7 +9,7 @@
  */
 
 const CACHE_PREFIX = 'grand-miniature-offline-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
