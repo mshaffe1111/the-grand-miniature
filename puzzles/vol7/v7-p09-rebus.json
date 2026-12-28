@@ -2,7 +2,7 @@
   "id": "v7-p09-rebus",
   "kind": "rebus",
   "title": "Backstage Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v7-rb01-undercover-agent",
@@ -15,7 +15,7 @@
         "AN UNDERCOVER AGENT"
       ],
       "hint": "Disguised sleuth slipping incognito past the velvet box seats.",
-      "revealNote": "An AGENT literally tucked UNDER COVER\u2014classic espionage wit!"
+      "revealNote": "An AGENT literally tucked UNDER COVER—classic espionage wit!"
     },
     {
       "id": "v7-rb02-just-in-case",
@@ -27,7 +27,7 @@
         "JUST IN CASE"
       ],
       "hint": "Why every stage manager packs an extra violin string and brass key.",
-      "revealNote": "JUST tucked neatly inside CASE\u2014always prepared backstage!"
+      "revealNote": "JUST tucked neatly inside CASE—always prepared backstage!"
     },
     {
       "id": "v7-rb03-double-trouble",
@@ -39,7 +39,7 @@
         "DOUBLE TROUBLE"
       ],
       "hint": "Playful theatrical warning coined famously by Shakespeare's witches.",
-      "revealNote": "Two TROUBLEs stacked bold\u2014classic Macbeth backstage charm!"
+      "revealNote": "Two TROUBLEs stacked bold—classic Macbeth backstage charm!"
     },
     {
       "id": "v7-rb04-time-on-my-hands",
@@ -52,7 +52,7 @@
         "TOO MUCH TIME ON MY HANDS"
       ],
       "hint": "Leisurely intermission surplus with zero errands pressing.",
-      "revealNote": "TIME perched cleanly ON MY HANDS\u2014perfect moment for a puzzle!"
+      "revealNote": "TIME perched cleanly ON MY HANDS—perfect moment for a puzzle!"
     },
     {
       "id": "v7-rb05-travel-overseas",
@@ -65,7 +65,7 @@
         "TRAVELING OVERSEAS"
       ],
       "hint": "Pack a steamer trunk and cross the ocean for an international tour.",
-      "revealNote": "TRAVEL perched cleanly OVER C's\u2014bon voyage!"
+      "revealNote": "TRAVEL perched cleanly OVER C's—bon voyage!"
     }
   ]
 }

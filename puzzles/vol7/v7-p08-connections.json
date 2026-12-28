@@ -2,7 +2,7 @@
   "id": "v7-p08-connections",
   "kind": "connections",
   "title": "Velvet Theater Box Sort",
-  "subtitle": "Group opera voices, bakery pies, theater anatomy, and four brass-age box compounds.",
+  "subtitle": "Sort 16 velvet opera-box tiles into four hidden sets—watch out for backstage decoys.",
   "maxMistakes": 4,
   "groups": [
     {
@@ -23,7 +23,7 @@
       "id": "v7-g2",
       "difficulty": 2,
       "category": "Classic Dessert Pies",
-      "explanation": "Intermission pastry cart cleared\u2014four golden crusts plated!",
+      "explanation": "Intermission pastry cart cleared—four golden crusts plated!",
       "bandHex": "#266541",
       "textHex": "#F7F3E9",
       "words": [
@@ -37,7 +37,7 @@
       "id": "v7-g3",
       "difficulty": 3,
       "category": "Parts of a Theater",
-      "explanation": "Usher's floorplan spotless\u2014every velvet seat accounted for.",
+      "explanation": "Usher's floorplan spotless—every velvet seat accounted for.",
       "bandHex": "#1D4E89",
       "textHex": "#F7F3E9",
       "words": [

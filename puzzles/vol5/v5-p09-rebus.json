@@ -2,7 +2,7 @@
   "id": "v5-p09-rebus",
   "kind": "rebus",
   "title": "Observatory Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v5-rb01-walk-in-the-park",
@@ -14,8 +14,8 @@
         "WALK IN THE PARK",
         "A WALK IN THE PARK"
       ],
-      "hint": "Effortless Sunday stroll\u2014easier than weeding one orchid pot.",
-      "revealNote": "WALK tucked cleanly inside THE PARK\u2014breezy afternoon work!"
+      "hint": "Effortless Sunday stroll—easier than weeding one orchid pot.",
+      "revealNote": "WALK tucked cleanly inside THE PARK—breezy afternoon work!"
     },
     {
       "id": "v5-rb02-three-blind-mice",
@@ -27,7 +27,7 @@
         "THREE BLIND MICE"
       ],
       "hint": "Classic nursery-rhyme trio famous for having zero eyes.",
-      "revealNote": "Three stacked MCE rows missing every 'I'\u2014classic typographic sight-pun!"
+      "revealNote": "Three stacked MCE rows missing every 'I'—classic typographic sight-pun!"
     },
     {
       "id": "v5-rb03-misunderstanding",
@@ -40,7 +40,7 @@
         "A MISUNDERSTANDING"
       ],
       "hint": "A polite little mix-up caused by crossed signals or misread notes.",
-      "revealNote": "MISS sitting directly UNDER STANDING\u2014one word, zero confusion now!"
+      "revealNote": "MISS sitting directly UNDER STANDING—one word, zero confusion now!"
     },
     {
       "id": "v5-rb04-forecast",
@@ -54,7 +54,7 @@
         "A FORECAST"
       ],
       "hint": "Tomorrow's rain-or-shine prediction posted on the observatory barometer.",
-      "revealNote": "Four CASTs stacked in a row\u2014clear skies in tonight's FORECAST!"
+      "revealNote": "Four CASTs stacked in a row—clear skies in tonight's FORECAST!"
     },
     {
       "id": "v5-rb05-big-fish-small-pond",
@@ -67,7 +67,7 @@
         "A BIG FISH IN A SMALL POND"
       ],
       "hint": "Local celebrity reigning effortlessly over a tiny neighborhood.",
-      "revealNote": "Oversized FISH framed inside a tiny SMALL POND\u2014local legend!"
+      "revealNote": "Oversized FISH framed inside a tiny SMALL POND—local legend!"
     }
   ]
 }

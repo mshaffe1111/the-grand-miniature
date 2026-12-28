@@ -2,7 +2,7 @@
   "id": "v6-p09-rebus",
   "kind": "rebus",
   "title": "Lighthouse Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v6-rb01-water-under-the-bridge",
@@ -14,7 +14,7 @@
         "WATER UNDER THE BRIDGE"
       ],
       "hint": "Past slip-ups gracefully forgiven and floated downstream.",
-      "revealNote": "WATER sitting cleanly UNDER the BRIDGE\u2014all forgiven!"
+      "revealNote": "WATER sitting cleanly UNDER the BRIDGE—all forgiven!"
     },
     {
       "id": "v6-rb02-up-in-the-air",
@@ -25,8 +25,8 @@
       "acceptedAnswers": [
         "UP IN THE AIR"
       ],
-      "hint": "Undecided\u2014waiting cleanly until the wind settles on a plan.",
-      "revealNote": "UP tucked squarely inside THE AIR\u2014still open to debate!"
+      "hint": "Undecided—waiting cleanly until the wind settles on a plan.",
+      "revealNote": "UP tucked squarely inside THE AIR—still open to debate!"
     },
     {
       "id": "v6-rb03-once-upon-a-time",
@@ -38,7 +38,7 @@
         "ONCE UPON A TIME"
       ],
       "hint": "Classic fairy-tale opener stamped on the first page of a folio.",
-      "revealNote": "ONCE perched squarely UPON A TIME\u2014let the story begin!"
+      "revealNote": "ONCE perched squarely UPON A TIME—let the story begin!"
     },
     {
       "id": "v6-rb04-split-second",
@@ -51,7 +51,7 @@
         "A SPLIT SECOND"
       ],
       "hint": "One lightning-fast blink on the lighthouse keeper's brass marine chronometer.",
-      "revealNote": "SECOND cracked clean in half\u2014decided in a SPLIT SECOND!"
+      "revealNote": "SECOND cracked clean in half—decided in a SPLIT SECOND!"
     },
     {
       "id": "v6-rb05-once-in-a-lifetime",
@@ -63,7 +63,7 @@
         "ONCE IN A LIFETIME"
       ],
       "hint": "An unforgettable rare chance that arrives only once.",
-      "revealNote": "ONCE tucked snugly inside A LIFETIME\u2014treasure the moment!"
+      "revealNote": "ONCE tucked snugly inside A LIFETIME—treasure the moment!"
     }
   ]
 }

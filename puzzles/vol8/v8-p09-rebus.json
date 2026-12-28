@@ -2,7 +2,7 @@
   "id": "v8-p09-rebus",
   "kind": "rebus",
   "title": "Patisserie Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v8-rb01-coffee-break",
@@ -26,8 +26,8 @@
       "acceptedAnswers": [
         "ONE IN A MILLION"
       ],
-      "hint": "Extraordinarily rare treasure\u2014like an uncracked macaron dome.",
-      "revealNote": "A single 1 tucked neatly inside A MILLION\u2014truly rare!"
+      "hint": "Extraordinarily rare treasure—like an uncracked macaron dome.",
+      "revealNote": "A single 1 tucked neatly inside A MILLION—truly rare!"
     },
     {
       "id": "v8-rb03-history-repeats-itself",
@@ -50,8 +50,8 @@
       "acceptedAnswers": [
         "RIGHT ON TIME"
       ],
-      "hint": "Punctual to the exact second\u2014when the brass oven bell chimes.",
-      "revealNote": "RIGHT perched squarely ON TIME\u2014never late for tea!"
+      "hint": "Punctual to the exact second—when the brass oven bell chimes.",
+      "revealNote": "RIGHT perched squarely ON TIME—never late for tea!"
     },
     {
       "id": "v8-rb05-a-cut-above-the-rest",

@@ -2,7 +2,7 @@
   "id": "v8-p05-wordle",
   "kind": "wordle",
   "title": "Montmartre Five-Letter Press",
-  "subtitle": "Five fresh bakery-and-cafe targets\u2014zero overlap with Issues 1 through 7.",
+  "subtitle": "Six tries to stamp five bakery-and-cafe words on warm brass letterpress tiles.",
   "wordLength": 5,
   "maxGuesses": 6,
   "entries": [

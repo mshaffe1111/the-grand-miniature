@@ -1,8 +1,8 @@
 {
   "id": "v6-p01-mini-crossword",
   "kind": "mini-crossword",
-  "title": "Nautilus Study Warm-Up 5\u00d75",
-  "authorNote": "180\u00b0 symmetrical deep-sea sprint crossing CORAL, WORLD, and EEL\u2014100% fresh vs Vols 1\u20135.",
+  "title": "Nautilus Study Warm-Up 5×5",
+  "authorNote": "A brisk deep-sea reading-room warm-up with ten lively everyday entries.",
   "rows": 5,
   "cols": 5,
   "solutionGrid": [
@@ -19,7 +19,7 @@
       "row": 0,
       "col": 2,
       "answer": "WOE",
-      "clue": "Deep sorrow\u2014paired famously with '___ is me'"
+      "clue": "Deep sorrow—paired famously with '___ is me'"
     },
     {
       "number": 4,
@@ -27,7 +27,7 @@
       "row": 1,
       "col": 1,
       "answer": "POKE",
-      "clue": "Nudge playfully\u2014or Hawaiian cubed raw-fish bowl"
+      "clue": "Nudge playfully—or Hawaiian cubed raw-fish bowl"
     },
     {
       "number": 5,
@@ -43,7 +43,7 @@
       "row": 3,
       "col": 0,
       "answer": "ONLY",
-      "clue": "Sole and exclusive\u2014as in 'standing room ___'"
+      "clue": "Sole and exclusive—as in 'standing room ___'"
     },
     {
       "number": 7,
@@ -51,7 +51,7 @@
       "row": 4,
       "col": 0,
       "answer": "ODD",
-      "clue": "Quirky as a snorkeled fish\u2014or indivisible by two"
+      "clue": "Quirky as a snorkeled fish—or indivisible by two"
     },
     {
       "number": 1,
@@ -67,7 +67,7 @@
       "row": 0,
       "col": 3,
       "answer": "OKAY",
-      "clue": "All clear\u2014thumbs-up nod from the watch captain"
+      "clue": "All clear—thumbs-up nod from the watch captain"
     },
     {
       "number": 3,

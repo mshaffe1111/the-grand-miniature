@@ -1,8 +1,8 @@
 {
   "id": "v9-p11-classic-crossword",
   "kind": "classic-crossword",
-  "title": "Alpine Finale 7\u00d77: Emerald Pines",
-  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing EMERALD and RADII\u2014fourteen fresh everyday words, zero repeats vs Vols 1\u20138.",
+  "title": "Alpine Finale 7×7: Emerald Pines",
+  "authorNote": "Fourteen crisp everyday words crowning our alpine winter chalet.",
   "rows": 7,
   "cols": 7,
   "solutionGrid": [
@@ -21,7 +21,7 @@
       "row": 0,
       "col": 0,
       "answer": "OPT",
-      "clue": "Choose freely\u2014as in '___ for hot cocoa over ice'"
+      "clue": "Choose freely—as in '___ for hot cocoa over ice'"
     },
     {
       "number": 4,
@@ -29,7 +29,7 @@
       "row": 1,
       "col": 0,
       "answer": "BLOB",
-      "clue": "Unshaped drop of paint\u2014strictly banned in our studio!"
+      "clue": "Unshaped drop of paint—strictly banned in our studio!"
     },
     {
       "number": 6,
@@ -53,7 +53,7 @@
       "row": 4,
       "col": 2,
       "answer": "MEDIA",
-      "clue": "Gouache, ink, and watercolor\u2014or news press channels"
+      "clue": "Gouache, ink, and watercolor—or news press channels"
     },
     {
       "number": 12,
@@ -85,7 +85,7 @@
       "row": 0,
       "col": 1,
       "answer": "PLUM",
-      "clue": "Deep royal purple stone fruit\u2014or a prized choice role"
+      "clue": "Deep royal purple stone fruit—or a prized choice role"
     },
     {
       "number": 3,
@@ -125,7 +125,7 @@
       "row": 3,
       "col": 6,
       "answer": "DARK",
-      "clue": "Velvet midnight shade\u2014or bittersweet alpine chocolate"
+      "clue": "Velvet midnight shade—or bittersweet alpine chocolate"
     }
   ]
 }

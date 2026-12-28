@@ -2,7 +2,7 @@
   "id": "v8-p08-connections",
   "kind": "connections",
   "title": "Montmartre Salon Sort",
-  "subtitle": "Group French pastries, baking staples, European capitals, and four bakery cake phrases.",
+  "subtitle": "Sort 16 patisserie-counter tiles into four hidden sets—watch out for sweet decoys.",
   "maxMistakes": 4,
   "groups": [
     {
@@ -23,7 +23,7 @@
       "id": "v8-g2",
       "difficulty": 2,
       "category": "Baking Ingredients",
-      "explanation": "Pantry measured to the gram\u2014four foundational staples boxed.",
+      "explanation": "Pantry measured to the gram—four foundational staples boxed.",
       "bandHex": "#266541",
       "textHex": "#F7F3E9",
       "words": [

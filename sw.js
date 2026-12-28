@@ -9,7 +9,8 @@
  */
 
 const CACHE_PREFIX = 'grand-miniature-offline-';
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
+const MAX_CACHED_ASSETS = 220;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -81,6 +82,39 @@ async function networkFirstWithCache(request, bypassHttpCache) {
   }
 }
 
+function isProtectedShellEntry(url) {
+  const path = url.pathname;
+  const base = getBasename(path);
+  return (
+    path.endsWith('/') ||
+    base === 'index.html' ||
+    path.endsWith('.webmanifest') ||
+    /(?:^|\/)assets\/index-[^/]+\.(?:js|css)$/i.test(path)
+  );
+}
+
+/** Non-blocking LRU cache trim so 7–12 volume play sessions never bloat mobile CacheStorage beyond 220 entries */
+async function trimCacheLru(cache, maxEntries) {
+  try {
+    const keys = await cache.keys();
+    if (keys.length <= maxEntries) return;
+    let excess = keys.length - maxEntries;
+    for (const req of keys) {
+      if (excess <= 0) break;
+      try {
+        const u = new URL(req.url);
+        if (isProtectedShellEntry(u)) continue;
+      } catch {
+        // Proceed with evicting malformed entry
+      }
+      await cache.delete(req);
+      excess -= 1;
+    }
+  } catch {
+    // Non-blocking best-effort cleanup
+  }
+}
+
 async function cacheFirstWithNetwork(request) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
@@ -89,7 +123,10 @@ async function cacheFirstWithNetwork(request) {
   }
   const response = await fetch(request);
   if (response && response.ok && response.type === 'basic') {
-    cache.put(request, response.clone()).catch(() => {});
+    cache
+      .put(request, response.clone())
+      .then(() => trimCacheLru(cache, MAX_CACHED_ASSETS))
+      .catch(() => {});
   }
   return response;
 }

@@ -1,0 +1,76 @@
+{
+  "id": "v5-p12-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "The Botanist's Cloud-Deck Bench",
+  "prompt": "Spot all 8 subtle brass-optics and conservatory changes across both sunlit bench plates!",
+  "imageAUrl": "./assets/art/vol5-cloudbench-a.webp",
+  "imageBUrl": "./assets/art/vol5-cloudbench-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "v5sd-astrolabe-pointer",
+      "x": 0.3691,
+      "y": 0.2771,
+      "radius": 0.092,
+      "label": "Rotated Astrolabe",
+      "caption": "Astrolabe pointer drifted ten degrees\u2014check the meridian!"
+    },
+    {
+      "id": "v5sd-lantern-hook",
+      "x": 0.1072,
+      "y": 0.3266,
+      "radius": 0.125,
+      "label": "Extended Lantern Chain",
+      "caption": "Extra brass chain link dropped the bench lamp lower."
+    },
+    {
+      "id": "v5sd-kite-bows",
+      "x": 0.8465,
+      "y": 0.4885,
+      "radius": 0.082,
+      "label": "Missing Kite Bow",
+      "caption": "One silk ribbon bow vanished off the weather-kite tail."
+    },
+    {
+      "id": "v5sd-terrarium-bud",
+      "x": 0.5242,
+      "y": 0.5652,
+      "radius": 0.08,
+      "label": "Third Fiddlehead",
+      "caption": "Surprise third fiddlehead unfurled inside the glass bell."
+    },
+    {
+      "id": "v5sd-watering-rose",
+      "x": 0.3524,
+      "y": 0.5283,
+      "radius": 0.078,
+      "label": "Bare Spout",
+      "caption": "Someone unscrewed the copper rose off the watering spout!"
+    },
+    {
+      "id": "v5sd-shears-open",
+      "x": 0.7406,
+      "y": 0.6865,
+      "radius": 0.098,
+      "label": "Open Brass Shears",
+      "caption": "Pruning shears sprung wide open between exposures."
+    },
+    {
+      "id": "v5sd-pot-bands",
+      "x": 0.353,
+      "y": 0.8855,
+      "radius": 0.082,
+      "label": "Single Pot Rim",
+      "caption": "Terracotta pot lost its second decorative brass band."
+    },
+    {
+      "id": "v5sd-moth-perch",
+      "x": 0.676,
+      "y": 0.846,
+      "radius": 0.105,
+      "label": "Hopped Moon-Moth",
+      "caption": "Pale moon-moth hopped straight across the potting tray!"
+    }
+  ]
+}

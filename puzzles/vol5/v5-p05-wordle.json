@@ -2,21 +2,21 @@
   "id": "v5-p05-wordle",
   "kind": "wordle",
   "title": "Observatory Five-Letter Press",
-  "subtitle": "Five fresh sky-and-garden targets\u2014zero overlap with Issues 1 through 4.",
+  "subtitle": "Six tries to stamp five luminous sky-and-garden words on brass letterpress tiles.",
   "wordLength": 5,
   "maxGuesses": 6,
   "entries": [
     {
       "word": "CLOUD",
-      "definition": "Golden-hour cumulus\u2014our favorite soft balcony neighbor."
+      "definition": "Golden-hour cumulus—our favorite soft balcony neighbor."
     },
     {
       "word": "COMET",
-      "definition": "Spotted cleanly through the dome\u2014mark the ledger!"
+      "definition": "Spotted cleanly through the dome—mark the ledger!"
     },
     {
       "word": "BLOOM",
-      "definition": "Full moon-orchid petal spread right on midnight cue."
+      "definition": "Full moon-orchid blossom spread right on midnight cue."
     },
     {
       "word": "ASTER",

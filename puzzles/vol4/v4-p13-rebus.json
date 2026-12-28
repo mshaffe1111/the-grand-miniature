@@ -2,7 +2,7 @@
   "id": "v4-p13-rebus",
   "kind": "rebus",
   "title": "Dining-Car Sight-Puns",
-  "subtitle": "Six grayscale-solvable typographic riddles off the Midnight Express letterpress.",
+  "subtitle": "Six crisp ink-and-paper typographic riddles fresh off the Midnight Express press.",
   "items": [
     {
       "id": "v4-rb01-head-over-heels",
@@ -13,8 +13,8 @@
       "acceptedAnswers": [
         "HEAD OVER HEELS"
       ],
-      "hint": "Utterly smitten\u2014or tumbling wildly off balance.",
-      "revealNote": "Literally HEAD directly OVER HEELS\u2014classic romantic tumble!"
+      "hint": "Utterly smitten—or tumbling wildly off balance.",
+      "revealNote": "Literally HEAD directly OVER HEELS—classic romantic tumble!"
     },
     {
       "id": "v4-rb02-sleep-on-it",
@@ -26,20 +26,20 @@
         "SLEEP ON IT"
       ],
       "hint": "Take a quiet sleeper-berth night before making a big call.",
-      "revealNote": "SLEEP stacked right ON top of IT\u2014wiser answers come at breakfast!"
+      "revealNote": "SLEEP stacked right ON top of IT—wiser answers come at breakfast!"
     },
     {
       "id": "v4-rb03-cut-corners",
       "layoutType": "crossed",
       "primaryText": "CORNERS",
-      "secondaryText": "\u2014 \u2014 \u2014",
+      "secondaryText": "— — —",
       "accentHex": "#8F5E1E",
       "acceptedAnswers": [
         "CUT CORNERS",
         "CUTTING CORNERS"
       ],
       "hint": "Take a hasty shortcut that skips fine clockwork craftsmanship.",
-      "revealNote": "Brass tailor shears slicing straight toward CORNERS\u2014zero shortcuts allowed!"
+      "revealNote": "Brass tailor shears slicing straight toward CORNERS—zero shortcuts allowed!"
     },
     {
       "id": "v4-rb04-long-overdue",
@@ -51,8 +51,8 @@
         "LONG OVERDUE",
         "LONG OVER DUE"
       ],
-      "hint": "What a late library book\u2014or a well-earned vacation\u2014becomes.",
-      "revealNote": "LONG perched OVER DUE\u2014better late than never!"
+      "hint": "What a late library book—or a well-earned vacation—becomes.",
+      "revealNote": "LONG perched OVER DUE—better late than never!"
     },
     {
       "id": "v4-rb05-forgive-forget",
@@ -64,7 +64,7 @@
         "FORGIVE AND FORGET"
       ],
       "hint": "Gracious motto for letting bygones finally be bygones.",
-      "revealNote": "Four GIVEs and four GETs\u2014clean slate, zero grudges!"
+      "revealNote": "Four GIVEs and four GETs—clean slate, zero grudges!"
     },
     {
       "id": "v4-rb06-storm-in-a-teacup",
@@ -78,7 +78,7 @@
         "TEMPEST IN A TEACUP"
       ],
       "hint": "Huge dining-car fuss brewed over a tiny teapot trifle.",
-      "revealNote": "STORM tucked straight inside A TEACUP\u2014drama at afternoon tea!"
+      "revealNote": "STORM tucked straight inside A TEACUP—drama at afternoon tea!"
     }
   ]
 }

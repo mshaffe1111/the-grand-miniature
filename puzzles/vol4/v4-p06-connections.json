@@ -2,7 +2,7 @@
   "id": "v4-p06-connections",
   "kind": "connections",
   "title": "First-Class Four-Way Sort",
-  "subtitle": "Sort 16 express tiles into four crisp sets\u2014watch where CABLE and POLES truly ride.",
+  "subtitle": "Sort 16 express tiles into four crisp sets—watch closely for clever sleeper-car decoys.",
   "maxMistakes": 4,
   "groups": [
     {
@@ -51,7 +51,7 @@
       "id": "v4-g4",
       "difficulty": 4,
       "category": "___ CAR",
-      "explanation": "Bumper car, cable car, clown car, and sidecar\u2014with CABLE tempting rail fans!",
+      "explanation": "Bumper car, cable car, clown car, and sidecar—with CABLE tempting rail fans!",
       "bandHex": "#653C78",
       "textHex": "#F7F3E9",
       "words": [

@@ -1,8 +1,8 @@
 {
   "id": "v7-p11-classic-crossword",
   "kind": "classic-crossword",
-  "title": "Overture Finale 7\u00d77: Golden Prelude",
-  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing PRELUDE and TULIP\u2014fourteen fresh everyday words, zero repeats vs Vols 1\u20136.",
+  "title": "Overture Finale 7×7: Golden Prelude",
+  "authorNote": "Fourteen crisp everyday words crowning our clockwork opera finale.",
   "rows": 7,
   "cols": 7,
   "solutionGrid": [
@@ -37,7 +37,7 @@
       "row": 2,
       "col": 0,
       "answer": "AUDIT",
-      "clue": "Careful box-office ledger inspection\u2014or sit in on class"
+      "clue": "Careful box-office ledger inspection—or sit in on class"
     },
     {
       "number": 8,
@@ -53,7 +53,7 @@
       "row": 4,
       "col": 2,
       "answer": "RELAY",
-      "clue": "Baton-passing footrace\u2014or pass backstage cues along"
+      "clue": "Baton-passing footrace—or pass backstage cues along"
     },
     {
       "number": 12,
@@ -61,7 +61,7 @@
       "row": 5,
       "col": 3,
       "answer": "RITE",
-      "clue": "Solemn tradition\u2014as in Stravinsky's '___ of Spring'"
+      "clue": "Solemn tradition—as in Stravinsky's '___ of Spring'"
     },
     {
       "number": 13,
@@ -69,7 +69,7 @@
       "row": 6,
       "col": 4,
       "answer": "PAD",
-      "clue": "Paper note block\u2014or velvet cushion under a brass key"
+      "clue": "Paper note block—or velvet cushion under a brass key"
     },
     {
       "number": 1,
@@ -77,7 +77,7 @@
       "row": 0,
       "col": 0,
       "answer": "SWAP",
-      "clue": "Trade seats\u2014or exchange costumes between acts"
+      "clue": "Trade seats—or exchange costumes between acts"
     },
     {
       "number": 2,
@@ -93,7 +93,7 @@
       "row": 0,
       "col": 2,
       "answer": "ELDER",
-      "clue": "Senior guild master\u2014or fragrant summer berry bush"
+      "clue": "Senior guild master—or fragrant summer berry bush"
     },
     {
       "number": 5,
@@ -101,7 +101,7 @@
       "row": 1,
       "col": 3,
       "answer": "FILER",
-      "clue": "Punctual April taxpayer\u2014or tidy archive clerk"
+      "clue": "Punctual April taxpayer—or tidy archive clerk"
     },
     {
       "number": 7,

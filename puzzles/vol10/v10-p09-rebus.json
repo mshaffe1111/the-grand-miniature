@@ -2,7 +2,7 @@
   "id": "v10-p09-rebus",
   "kind": "rebus",
   "title": "Midway Brass Sight-Puns",
-  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "subtitle": "Five crisp ink-and-paper typographic riddles—say what you literally see!",
   "items": [
     {
       "id": "v10-rb01-broken-heart",
@@ -14,8 +14,8 @@
         "BROKEN HEART",
         "A BROKEN HEART"
       ],
-      "hint": "Classic operatic romance woe\u2014or a cracked ceramic keepsake.",
-      "revealNote": "Literally HEART cracked clean in two\u2014a classic BROKEN HEART!"
+      "hint": "Classic operatic romance woe—or a cracked ceramic keepsake.",
+      "revealNote": "Literally HEART cracked clean in two—a classic BROKEN HEART!"
     },
     {
       "id": "v10-rb02-double-check",
@@ -28,7 +28,7 @@
         "DOUBLE-CHECK"
       ],
       "hint": "Careful detective habit before stamping your final accusation!",
-      "revealNote": "Two crisp copies of CHECK\u2014always smart to DOUBLE CHECK!"
+      "revealNote": "Two crisp copies of CHECK—always smart to DOUBLE CHECK!"
     },
     {
       "id": "v10-rb03-diamond-in-the-rough",
@@ -41,7 +41,7 @@
         "A DIAMOND IN THE ROUGH"
       ],
       "hint": "Unpolished hidden treasure waiting for a sharp craftsman's eye.",
-      "revealNote": "DIAMOND nestled snugly inside THE ROUGH\u2014ready to shine!"
+      "revealNote": "DIAMOND nestled snugly inside THE ROUGH—ready to shine!"
     },
     {
       "id": "v10-rb04-under-arrest",
@@ -54,7 +54,7 @@
         "UNDER ARREST"
       ],
       "hint": "What the inspector announces right after solving Murdle Case #29!",
-      "revealNote": "YOU sitting directly UNDER ARREST\u2014case closed on the midway!"
+      "revealNote": "YOU sitting directly UNDER ARREST—case closed on the midway!"
     },
     {
       "id": "v10-rb05-triple-threat",
@@ -67,7 +67,7 @@
         "A TRIPLE THREAT"
       ],
       "hint": "Star performer who sings, dances, and solves every puzzle cold!",
-      "revealNote": "Three stacked THREATs\u2014unstoppable fairground showstopper!"
+      "revealNote": "Three stacked THREATs—unstoppable fairground showstopper!"
     }
   ]
 }

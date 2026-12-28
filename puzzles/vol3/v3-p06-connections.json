@@ -2,7 +2,7 @@
   "id": "v3-p06-connections",
   "kind": "connections",
   "title": "Conservatory Four-Way Sort",
-  "subtitle": "Sort 16 letterpress tiles into four hidden sets\u2014watch closely where DASH and DART truly belong.",
+  "subtitle": "Sort 16 letterpress tiles into four hidden sets—watch closely for clever overlap decoys.",
   "maxMistakes": 4,
   "initialOrder": [
     "BOLT",
@@ -35,7 +35,7 @@
         "SPRINT",
         "ZIP"
       ],
-      "explanation": "Four brisk verbs for clearing out\u2014DASH belongs down in Punctuation."
+      "explanation": "Four brisk verbs for clearing out—DASH belongs down in Punctuation."
     },
     {
       "id": "v3c-tier2",
@@ -77,7 +77,7 @@
         "KEY",
         "STORY"
       ],
-      "explanation": "Billboard, cardboard, keyboard, and storyboard\u2014with DART and DASH trying to crash the set."
+      "explanation": "Billboard, cardboard, keyboard, and storyboard—with DART and DASH trying to crash the set."
     }
   ]
 }
