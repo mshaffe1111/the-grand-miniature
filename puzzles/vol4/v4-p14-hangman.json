@@ -1,0 +1,102 @@
+{
+  "id": "v4-p14-hangman",
+  "kind": "hangman",
+  "title": "Hold the Silver Cloche!",
+  "subtitle": "Crack the railway idiom before six popped stability jewels send the Ma\u00eetre d' tumbling into the velvet booth!",
+  "maxWrongGuesses": 6,
+  "stageImageUrls": [
+    "./assets/art/hangman-maitred-0.webp",
+    "./assets/art/hangman-maitred-1.webp",
+    "./assets/art/hangman-maitred-2.webp",
+    "./assets/art/hangman-maitred-3.webp",
+    "./assets/art/hangman-maitred-4.webp",
+    "./assets/art/hangman-maitred-5.webp",
+    "./assets/art/hangman-maitred-6.webp"
+  ],
+  "entries": [
+    {
+      "id": "v4-hm01-off-the-rails",
+      "phrase": "OFF THE RAILS",
+      "category": "Express Mishap",
+      "hint": "Spin wildly out of control\u2014just like an unscheduled dining-car prank.",
+      "flavorNote": "Nineteenth-century railway slang for any plan jumping straight off track."
+    },
+    {
+      "id": "v4-hm02-full-steam-ahead",
+      "phrase": "FULL STEAM AHEAD",
+      "category": "Locomotive Grit",
+      "hint": "Charge forward at maximum energy with zero hesitation.",
+      "flavorNote": "Born in the age of brass boiler gauges and transcontinental expresses."
+    },
+    {
+      "id": "v4-hm03-miss-the-boat",
+      "phrase": "MISS THE BOAT",
+      "category": "Travel Timing",
+      "hint": "Arrive one beat too late and watch a golden chance sail away.",
+      "flavorNote": "Steamboat commuters learned quickly that gangplanks never wait twice."
+    },
+    {
+      "id": "v4-hm04-right-on-track",
+      "phrase": "RIGHT ON TRACK",
+      "category": "Smooth Sailing",
+      "hint": "Progressing smoothly and arriving squarely on schedule.",
+      "flavorNote": "Conductor Felix's highest compliment for a crisp morning departure."
+    },
+    {
+      "id": "v4-hm05-break-the-ice",
+      "phrase": "BREAK THE ICE",
+      "category": "Parlor Charm",
+      "hint": "Spark friendly conversation among stiff, polite dining-car strangers.",
+      "flavorNote": "Originally named for stout harbor ships clearing frozen winter lanes."
+    },
+    {
+      "id": "v4-hm06-cut-corners",
+      "phrase": "CUT CORNERS",
+      "category": "Sneaky Shortcuts",
+      "hint": "Skip careful craft to finish quickly\u2014strictly banned at our press!",
+      "flavorNote": "Coined when reckless horse-drawn carriages clipped tight village turns."
+    },
+    {
+      "id": "v4-hm07-call-it-a-day",
+      "phrase": "CALL IT A DAY",
+      "category": "Evening Bell",
+      "hint": "Pack up your brass tools and declare the shift honorably finished.",
+      "flavorNote": "First printed in 1838 as 'call it half a day' before growing full-sized."
+    },
+    {
+      "id": "v4-hm08-under-the-weather",
+      "phrase": "UNDER THE WEATHER",
+      "category": "Alpine Draft",
+      "hint": "Feeling a bit peaky and craving warm lemon tea and a wool throw.",
+      "flavorNote": "Old maritime phrase for heading below deck when heavy squalls hit."
+    },
+    {
+      "id": "v4-hm09-hit-the-sack",
+      "phrase": "HIT THE SACK",
+      "category": "Sleeper Berth",
+      "hint": "Draw the velvet berth curtain and turn in for a well-earned sleep.",
+      "flavorNote": "Dates back to straw-stuffed mattresses\u2014luckily our sleeper uses down."
+    },
+    {
+      "id": "v4-hm10-piece-of-cake",
+      "phrase": "PIECE OF CAKE",
+      "category": "Dessert Course",
+      "hint": "Effortlessly simple\u2014disappearing as quickly as a dining-car pastry.",
+      "flavorNote": "Popularized by 1930s pilots describing smooth, turbulence-free runs."
+    },
+    {
+      "id": "v4-hm11-burn-the-midnight-oil",
+      "phrase": "BURN THE MIDNIGHT OIL",
+      "category": "Night Owl",
+      "hint": "Stay up well past twelve polishing clues by warm brass lamplight.",
+      "flavorNote": "First coined in 1635 by English poet Francis Quarles by tallow lamp."
+    },
+    {
+      "id": "v4-hm12-bark-up-the-wrong-tree",
+      "phrase": "BARK UP THE WRONG TREE",
+      "category": "Sleuth Detour",
+      "hint": "Chase a flashy decoy clue while the real suspect strolls past.",
+      "flavorNote": "Early 1800s frontier hunting idiom\u2014still every Murdle sleuth's warning."
+    }
+  ]
+}

@@ -3,60 +3,72 @@
   "kind": "murdle",
   "title": "Case #02: The Sabotaged Vinyl Record",
   "caseNumber": "CASE #02",
-  "intro": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl went missing\u2014leaving three orchid petals and three suspects.",
+  "intro": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl vanished from the Turntable Pit\u2014leaving three orchid petals and three suspects. Who swiped the golden vinyl inside the Turntable Pit?",
   "suspects": [
     {
       "id": "finnegan",
       "name": "Maestro Finnegan",
-      "bio": "Jazz Trumpeter.",
-      "quote": "Check the program \u2014 Maestro Finnegan never missed a cue."
+      "shortLabel": "Finnegan",
+      "blurb": "Jazz Trumpeter \u2014 Brass valve key tucked in his velvet lapel."
     },
     {
       "id": "ivy",
       "name": "Duchess Ivy",
-      "bio": "Head Botanist.",
-      "quote": "Check the program \u2014 Duchess Ivy never missed a cue."
+      "shortLabel": "Duchess Ivy",
+      "blurb": "Head Botanist \u2014 Rare crimson orchid pinned to her sunhat."
     },
     {
       "id": "barnaby",
       "name": "Barnaby Brass",
-      "bio": "Sound Engineer.",
-      "quote": "Check the program \u2014 Barnaby Brass never missed a cue."
+      "shortLabel": "Barnaby",
+      "blurb": "Sound Engineer \u2014 Pocket pitch-pipe dangling from his waistcoat."
     }
   ],
   "items": [
     {
       "id": "needle",
-      "name": "Brass Needle"
+      "name": "Brass Needle",
+      "shortLabel": "Needle",
+      "blurb": "Diamond-tipped brass gramophone stylus gleaming with rosin."
     },
     {
       "id": "shears",
-      "name": "Orchid Shears"
+      "name": "Orchid Shears",
+      "shortLabel": "Shears",
+      "blurb": "Miniature silver conservatory pruning snips dusted with pollen."
     },
     {
       "id": "duster",
-      "name": "Velvet Duster"
+      "name": "Velvet Duster",
+      "shortLabel": "Duster",
+      "blurb": "Crimson velvet vinyl-polishing brush smelling of cedar oil."
     }
   ],
   "locations": [
     {
       "id": "gallery",
-      "name": "Horn Gallery"
+      "name": "Horn Gallery",
+      "shortLabel": "Gallery",
+      "blurb": "Curved mahogany balcony lined with polished brass acoustic horns."
     },
     {
       "id": "pit",
-      "name": "Turntable Pit"
+      "name": "Turntable Pit",
+      "shortLabel": "Turntable",
+      "blurb": "Spinning mahogany turntable dais where fresh orchid petals fell."
     },
     {
       "id": "dome",
-      "name": "Glasshouse Dome"
+      "name": "Glasshouse Dome",
+      "shortLabel": "Glasshouse",
+      "blurb": "Humid stained-glass conservatory rotunda full of rare blooms."
     }
   ],
   "clues": [
     "The Orchid Shears were in the Turntable Pit\u2014and Barnaby Brass never touches garden tools.",
     "Whoever stood inside the Glasshouse Dome was clutching the Brass Needle.",
     "Maestro Finnegan was spotted tuning up inside the Horn Gallery.",
-    "Fresh clipped orchid petals were found inside the Turntable Pit."
+    "Fresh clipped orchid petals inside the Turntable Pit point straight to the culprit."
   ],
   "solution": {
     "finnegan": {

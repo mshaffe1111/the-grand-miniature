@@ -3,53 +3,65 @@
   "kind": "murdle",
   "title": "Case #13: The Waterlogged First Folio",
   "caseNumber": "CASE #13",
-  "intro": "At midnight tide, someone left a porthole cracked inside the Fresnel Cupola\u2014splashing salt spray onto the prized First Folio past three poised suspects.",
+  "intro": "At midnight tide, someone left a porthole cracked inside the Fresnel Cupola\u2014splashing salt spray onto the prized First Folio. Who cracked the porthole inside the Fresnel Cupola?",
   "suspects": [
     {
       "id": "marina",
       "name": "Marina Shell",
-      "bio": "Catalogs damp sea-charts by lantern light.",
-      "quote": "My shelves stayed bone-dry all watch!"
+      "shortLabel": "Marina",
+      "blurb": "Catalogs sea-charts by warm lantern light."
     },
     {
       "id": "captain",
       "name": "Captain Verne",
-      "bio": "Polishes cut-glass prisms to diamond shine.",
-      "quote": "Salt mist? Mere reef breeze, surely!"
+      "shortLabel": "Verne",
+      "blurb": "Polishes cut-glass prisms to diamond shine."
     },
     {
       "id": "theo",
       "name": "Theo Ink",
-      "bio": "Stitches gold spines tighter than sailcloth.",
-      "quote": "Too many stairs up to that cupola!"
+      "shortLabel": "Theo",
+      "blurb": "Stitches gold spines tighter than sailcloth."
     }
   ],
   "items": [
     {
       "id": "astrolabe",
-      "name": "Brass Astrolabe"
+      "name": "Brass Astrolabe",
+      "shortLabel": "Astrolabe",
+      "blurb": "Engraved brass star disc hung on a cord."
     },
     {
       "id": "nib",
-      "name": "Gold Fountain Nib"
+      "name": "Gold Fountain Nib",
+      "shortLabel": "Gold Nib",
+      "blurb": "Fine calligraphic tip dipped in indigo ink."
     },
     {
       "id": "lens",
-      "name": "Prism Lens"
+      "name": "Prism Lens",
+      "shortLabel": "Prism Lens",
+      "blurb": "Stepped crystal wedge focusing harbor light."
     }
   ],
   "locations": [
     {
       "id": "cupola",
-      "name": "Fresnel Cupola"
+      "name": "Fresnel Cupola",
+      "shortLabel": "Cupola",
+      "blurb": "Glass-walled lamp dome high above the waves."
     },
     {
       "id": "stacks",
-      "name": "Spiral Stacks"
+      "name": "Spiral Stacks",
+      "shortLabel": "Stacks",
+      "blurb": "Spiral oak bookcases dry beneath the tide."
     },
     {
       "id": "quay",
-      "name": "Tidal Quay"
+      "name": "Tidal Quay",
+      "shortLabel": "Tidal Quay",
+      "blurb": "Barnacle-rimmed stone pier below the tower."
     }
   ],
   "clues": [

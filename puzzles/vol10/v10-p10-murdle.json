@@ -1,0 +1,88 @@
+{
+  "id": "v10-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #29: The Missing Brass Calliope Pipe",
+  "caseNumber": "CASE #29",
+  "intro": "Right before the grand finale, the high-C pipe vanished off the Calliope Stage\u2014leaving warm brass steam puffs behind. Who unbolted the high-C pipe off the Calliope Stage?",
+  "suspects": [
+    {
+      "id": "marcel",
+      "name": "Marcel Finch",
+      "shortLabel": "Marcel",
+      "blurb": "Keeps every wooden charger gliding smooth."
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby Velvet",
+      "shortLabel": "Ruby",
+      "blurb": "Plays every fairground melody straight by ear."
+    },
+    {
+      "id": "victor",
+      "name": "Victor Brass",
+      "shortLabel": "Victor",
+      "blurb": "Greets evening guests with crimson passes."
+    }
+  ],
+  "items": [
+    {
+      "id": "pipe",
+      "name": "Calliope Pipe",
+      "shortLabel": "Organ Pipe",
+      "blurb": "Polished brass whistle tuned to crisp high C."
+    },
+    {
+      "id": "oilcan",
+      "name": "Brass Oilcan",
+      "shortLabel": "Oilcan",
+      "blurb": "Long-spouted copper oiler for carousel gears."
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket Punch",
+      "shortLabel": "Punch",
+      "blurb": "Nickel gate clipper clicking out brass stars."
+    }
+  ],
+  "locations": [
+    {
+      "id": "booth",
+      "name": "Ticket Booth",
+      "shortLabel": "Booth",
+      "blurb": "Gilded entry kiosk stacked with striped passes."
+    },
+    {
+      "id": "organ",
+      "name": "Calliope Stage",
+      "shortLabel": "Calliope",
+      "blurb": "Steaming brass bandstand driving carnival tunes."
+    },
+    {
+      "id": "ring",
+      "name": "Carousel Ring",
+      "shortLabel": "Ring Deck",
+      "blurb": "Revolving oak floor carrying painted steeds."
+    }
+  ],
+  "clues": [
+    "The Ticket Punch stayed behind the Ticket Booth counter throughout the midnight opening.",
+    "Marcel Finch stayed on the Carousel Ring, while Ruby Velvet skipped the Ticket Punch.",
+    "No trace of the Brass Oilcan ever appeared up on the Calliope Stage."
+  ],
+  "solution": {
+    "marcel": {
+      "itemId": "oilcan",
+      "locationId": "ring"
+    },
+    "ruby": {
+      "itemId": "pipe",
+      "locationId": "organ"
+    },
+    "victor": {
+      "itemId": "ticket",
+      "locationId": "booth"
+    }
+  },
+  "culpritSuspectId": "ruby",
+  "epilogue": "Caught tuning mid-show! Ruby borrowed the Calliope Pipe right off the Calliope Stage."
+}

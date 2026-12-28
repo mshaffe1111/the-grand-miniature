@@ -1,0 +1,95 @@
+{
+  "id": "v10-p06-word-search",
+  "kind": "word-search",
+  "title": "Grand Carousel Midway Bench",
+  "theme": "Grand Carousel Midway Bench",
+  "editorialIntro": "Eight golden-age fairground wonders hidden once across the plaza\u2014flip to Clues for adult mode!",
+  "revealToast": "Midway ledger complete! Every carousel, calliope, and pennant charted.",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "CAXTICKET",
+    "FCALLIOPE",
+    "EAAZDUYLI",
+    "RRHRBGGBY",
+    "ROQUNGGPR",
+    "IUOMUIOBD",
+    "SSPJQNVYE",
+    "PENNANTAS",
+    "FLPCLMPIL"
+  ],
+  "words": [
+    {
+      "word": "CAROUSEL",
+      "startRow": 1,
+      "startCol": 1,
+      "endRow": 8,
+      "endCol": 1,
+      "highlightHex": "#E5BE67",
+      "clue": "Spinning pavilion of carved steeds"
+    },
+    {
+      "word": "CALLIOPE",
+      "startRow": 1,
+      "startCol": 1,
+      "endRow": 1,
+      "endCol": 8,
+      "highlightHex": "#E39684",
+      "clue": "Brass steam organ playing waltzes"
+    },
+    {
+      "word": "CARNIVAL",
+      "startRow": 1,
+      "startCol": 1,
+      "endRow": 8,
+      "endCol": 8,
+      "highlightHex": "#9AC29D",
+      "clue": "Lantern-lit traveling fairground"
+    },
+    {
+      "word": "PENNANT",
+      "startRow": 7,
+      "startCol": 0,
+      "endRow": 7,
+      "endCol": 6,
+      "highlightHex": "#8BB7D4",
+      "clue": "Pointed striped tent-top flag"
+    },
+    {
+      "word": "TICKET",
+      "startRow": 0,
+      "startCol": 3,
+      "endRow": 0,
+      "endCol": 8,
+      "highlightHex": "#D9A875",
+      "clue": "Punched paper pass for one ride"
+    },
+    {
+      "word": "FERRIS",
+      "startRow": 1,
+      "startCol": 0,
+      "endRow": 6,
+      "endCol": 0,
+      "highlightHex": "#B5A6CE",
+      "clue": "Towering starlit observation wheel"
+    },
+    {
+      "word": "CANOPY",
+      "startRow": 8,
+      "startCol": 3,
+      "endRow": 3,
+      "endCol": 8,
+      "highlightHex": "#8CC2B4",
+      "clue": "Scalloped striped overhead awning"
+    },
+    {
+      "word": "JUGGLE",
+      "startRow": 6,
+      "startCol": 3,
+      "endRow": 1,
+      "endCol": 8,
+      "highlightHex": "#DF94A2",
+      "clue": "Toss gilded rings smoothly aloft"
+    }
+  ]
+}

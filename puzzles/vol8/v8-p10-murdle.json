@@ -3,53 +3,65 @@
   "kind": "murdle",
   "title": "Case #21: The Vanished Gold-Leaf \u00c9clair",
   "caseNumber": "CASE #21",
-  "intro": "Minutes before four o'clock tea, the salon's showpiece gold-leaf \u00e9clair vanished\u2014leaving warm caramel fingerprints by the Copper Oven and three velvety alibis.",
+  "intro": "Minutes before four o'clock tea, the salon's gold-leaf \u00e9clair vanished\u2014leaving warm caramel fingerprints by the Copper Oven. Who sampled the \u00e9clair by the Copper Oven?",
   "suspects": [
     {
       "id": "colette",
       "name": "Colette Glaze",
-      "bio": "Tempers dark couverture to mirror perfection.",
-      "quote": "I sorted vanilla pods in the pantry!"
+      "shortLabel": "Colette",
+      "blurb": "Tempers dark couverture to mirror perfection."
     },
     {
       "id": "marcel",
       "name": "Marcel Whisk",
-      "bio": "Pipes rosette peaks faster than clockwork.",
-      "quote": "Zero flour on my apron\u2014check ovens!"
+      "shortLabel": "Marcel",
+      "blurb": "Pipes meringue rosettes faster than clockwork."
     },
     {
       "id": "amelia",
       "name": "Amelia Mint",
-      "bio": "Times silver infusions down to half a tick.",
-      "quote": "Silver tongs only touch dainty scones!"
+      "shortLabel": "Amelia",
+      "blurb": "Times silver tea infusions down to half a tick."
     }
   ],
   "items": [
     {
       "id": "piping",
-      "name": "Brass Piping Cone"
+      "name": "Brass Piping Cone",
+      "shortLabel": "Pipe Cone",
+      "blurb": "Spun brass pastry nozzle gleaming with glaze."
     },
     {
       "id": "sifter",
-      "name": "Flour Sifter"
+      "name": "Flour Sifter",
+      "shortLabel": "Sifter",
+      "blurb": "Fine mesh shaker dusting powdered vanilla."
     },
     {
       "id": "tongs",
-      "name": "Silver Tongs"
+      "name": "Silver Tongs",
+      "shortLabel": "Tongs",
+      "blurb": "Delicate silver pincers for tartlet shells."
     }
   ],
   "locations": [
     {
       "id": "counter",
-      "name": "Marble Counter"
+      "name": "Marble Counter",
+      "shortLabel": "Counter",
+      "blurb": "Chilled marble slab built for rolling pastry."
     },
     {
       "id": "oven",
-      "name": "Copper Oven"
+      "name": "Copper Oven",
+      "shortLabel": "Oven",
+      "blurb": "Radiant copper hearth baking golden choux."
     },
     {
       "id": "pantry",
-      "name": "Spice Pantry"
+      "name": "Spice Pantry",
+      "shortLabel": "Pantry",
+      "blurb": "Tall oak cabinet lined with vanilla jars."
     }
   ],
   "clues": [

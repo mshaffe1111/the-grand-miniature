@@ -133,7 +133,7 @@
       "kind": "maze-zip",
       "title": "The Coral-Arch Bottle Maze",
       "shortTitle": "Bottle Maze",
-      "subtitle": "Drag one unbroken press-ink passage from the bottle-neck gate to the sunken brass diving bell.",
+      "subtitle": "Drag one unbroken press-ink passage from Anchor Harbor to the Lighthouse Lantern.",
       "estimatedMinutes": 3,
       "difficulty": "easy",
       "dataUrl": "./puzzles/vol2/v2-p10-maze.json",

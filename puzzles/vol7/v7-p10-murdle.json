@@ -3,53 +3,65 @@
   "kind": "murdle",
   "title": "Case #17: The Vanished Conductor's Baton",
   "caseNumber": "CASE #17",
-  "intro": "Five minutes before the overture, the maestro's prized ivory baton disappeared\u2014leaving rosin smudges up in the Fly Loft and three dramatic alibis.",
+  "intro": "Five minutes before the overture, the maestro's ivory baton disappeared\u2014leaving rosin smudges up in the Fly Loft. Who swiped the baton up in the Fly Loft?",
   "suspects": [
     {
       "id": "bianca",
       "name": "Bianca Trill",
-      "bio": "Warms up octaves beside velvet mirrors.",
-      "quote": "High notes only\u2014no dusty loft stairs!"
+      "shortLabel": "Bianca",
+      "blurb": "Warms up octaves beside velvet dressing lamps."
     },
     {
       "id": "lorenzo",
       "name": "Lorenzo Bow",
-      "bio": "Applies pine rosin before every encore.",
-      "quote": "Checking acoustics high above stage!"
+      "shortLabel": "Lorenzo",
+      "blurb": "Applies pine rosin before every grand encore."
     },
     {
       "id": "margo",
       "name": "Margo Plush",
-      "bio": "Cues every crescent moon right on beat.",
-      "quote": "No masks for me\u2014strictly pit keys!"
+      "shortLabel": "Margo",
+      "blurb": "Cues every crescent moon drop right on beat."
     }
   ],
   "items": [
     {
       "id": "baton",
-      "name": "Ivory Baton"
+      "name": "Ivory Baton",
+      "shortLabel": "Baton",
+      "blurb": "Balanced ivory wand prized by the maestro."
     },
     {
       "id": "mask",
-      "name": "Gold Mask"
+      "name": "Gold Mask",
+      "shortLabel": "Gold Mask",
+      "blurb": "Gilded masquerade visor laced with ribbon."
     },
     {
       "id": "key",
-      "name": "Brass Key"
+      "name": "Brass Key",
+      "shortLabel": "Brass Key",
+      "blurb": "Heavy backstage master unlocking prop trunks."
     }
   ],
   "locations": [
     {
       "id": "flyloft",
-      "name": "Fly Loft"
+      "name": "Fly Loft",
+      "shortLabel": "Fly Loft",
+      "blurb": "High timber catwalk rigged with curtain ropes."
     },
     {
       "id": "pit",
-      "name": "Orchestra Pit"
+      "name": "Orchestra Pit",
+      "shortLabel": "Stage Pit",
+      "blurb": "Sunken velvet well lined with music stands."
     },
     {
       "id": "box",
-      "name": "Royal Box"
+      "name": "Royal Box",
+      "shortLabel": "Royal Box",
+      "blurb": "Gilded crimson balcony overlooking center stage."
     }
   ],
   "clues": [

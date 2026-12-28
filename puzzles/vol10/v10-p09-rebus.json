@@ -1,0 +1,73 @@
+{
+  "id": "v10-p09-rebus",
+  "kind": "rebus",
+  "title": "Midway Brass Sight-Puns",
+  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "items": [
+    {
+      "id": "v10-rb01-broken-heart",
+      "layoutType": "split",
+      "primaryText": "HE",
+      "secondaryText": "ART",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "BROKEN HEART",
+        "A BROKEN HEART"
+      ],
+      "hint": "Classic operatic romance woe\u2014or a cracked ceramic keepsake.",
+      "revealNote": "Literally HEART cracked clean in two\u2014a classic BROKEN HEART!"
+    },
+    {
+      "id": "v10-rb02-double-check",
+      "layoutType": "repeat",
+      "primaryText": "CHECK",
+      "secondaryText": "2",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "DOUBLE CHECK",
+        "DOUBLE-CHECK"
+      ],
+      "hint": "Careful detective habit before stamping your final accusation!",
+      "revealNote": "Two crisp copies of CHECK\u2014always smart to DOUBLE CHECK!"
+    },
+    {
+      "id": "v10-rb03-diamond-in-the-rough",
+      "layoutType": "inside",
+      "primaryText": "THE ROUGH",
+      "secondaryText": "DIAMOND",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "DIAMOND IN THE ROUGH",
+        "A DIAMOND IN THE ROUGH"
+      ],
+      "hint": "Unpolished hidden treasure waiting for a sharp craftsman's eye.",
+      "revealNote": "DIAMOND nestled snugly inside THE ROUGH\u2014ready to shine!"
+    },
+    {
+      "id": "v10-rb04-under-arrest",
+      "layoutType": "stack",
+      "primaryText": "ARREST",
+      "secondaryText": "YOU",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "YOU ARE UNDER ARREST",
+        "UNDER ARREST"
+      ],
+      "hint": "What the inspector announces right after solving Murdle Case #29!",
+      "revealNote": "YOU sitting directly UNDER ARREST\u2014case closed on the midway!"
+    },
+    {
+      "id": "v10-rb05-triple-threat",
+      "layoutType": "repeat",
+      "primaryText": "THREAT",
+      "secondaryText": "3",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "TRIPLE THREAT",
+        "A TRIPLE THREAT"
+      ],
+      "hint": "Star performer who sings, dances, and solves every puzzle cold!",
+      "revealNote": "Three stacked THREATs\u2014unstoppable fairground showstopper!"
+    }
+  ]
+}

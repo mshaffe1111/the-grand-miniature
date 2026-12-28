@@ -1,0 +1,88 @@
+{
+  "id": "v9-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #25: The Silenced Midnight Cuckoo",
+  "caseNumber": "CASE #25",
+  "intro": "At midnight sharp, someone wedged a tiny cork inside the cuckoo shutter up in the Clock Belfry\u2014leaving snowy boot prints behind. Who muted the cuckoo up in the Clock Belfry?",
+  "suspects": [
+    {
+      "id": "greta",
+      "name": "Greta Pine",
+      "shortLabel": "Greta",
+      "blurb": "Keeps copper cocoa kettles steaming till dawn."
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas Bell",
+      "shortLabel": "Lukas",
+      "blurb": "Values dead quiet after ten o'clock sharp."
+    },
+    {
+      "id": "heidi",
+      "name": "Heidi Frost",
+      "shortLabel": "Heidi",
+      "blurb": "Pilots crimson cog-cars through alpine snow."
+    }
+  ],
+  "items": [
+    {
+      "id": "pendulum",
+      "name": "Pinecone Weight",
+      "shortLabel": "Weight",
+      "blurb": "Cast-iron pinecone driving the chime gear."
+    },
+    {
+      "id": "chisel",
+      "name": "Carving Chisel",
+      "shortLabel": "Chisel",
+      "blurb": "Razor-keen gouge for carved spruce scrollwork."
+    },
+    {
+      "id": "thermos",
+      "name": "Cocoa Thermos",
+      "shortLabel": "Thermos",
+      "blurb": "Tall insulated flask brimming with hot cocoa."
+    }
+  ],
+  "locations": [
+    {
+      "id": "belfry",
+      "name": "Clock Belfry",
+      "shortLabel": "Belfry",
+      "blurb": "Carved timber tower housing the midnight bird."
+    },
+    {
+      "id": "hearth",
+      "name": "Chalet Hearth",
+      "shortLabel": "Hearth",
+      "blurb": "Crackling stone fireplace warming wool mittens."
+    },
+    {
+      "id": "cablecar",
+      "name": "Brass Funicular",
+      "shortLabel": "Funicular",
+      "blurb": "Polished brass cog-car perched on snowy tracks."
+    }
+  ],
+  "clues": [
+    "The Carving Chisel rode aboard the Brass Funicular throughout the midnight run.",
+    "Greta Pine stayed by the Chalet Hearth, while Lukas Bell skipped the Carving Chisel.",
+    "No trace of the Cocoa Thermos ever climbed up into the Clock Belfry."
+  ],
+  "solution": {
+    "greta": {
+      "itemId": "thermos",
+      "locationId": "hearth"
+    },
+    "lukas": {
+      "itemId": "pendulum",
+      "locationId": "belfry"
+    },
+    "heidi": {
+      "itemId": "chisel",
+      "locationId": "cablecar"
+    }
+  },
+  "culpritSuspectId": "lukas",
+  "epilogue": "Caught craving extra shut-eye! Lukas corked the cuckoo right before twelve."
+}

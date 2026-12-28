@@ -1,0 +1,91 @@
+{
+  "id": "v5-p02-whats-wrong",
+  "kind": "whats-wrong",
+  "title": "Chaos Inside the Starlight Glasshouse",
+  "prompt": "Pinch to zoom through the vaulted glasshouse observatory and spot all 10 camouflaged absurdities!",
+  "imageUrl": "./assets/art/vol5-glasshouse-whats-wrong.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "targets": [
+    {
+      "id": "v5ww-welder-owl",
+      "x": 0.214,
+      "y": 0.145,
+      "radius": 0.066,
+      "label": "Goggled Night Owl",
+      "caption": "Safety-first night owl perched on the upper dome arch\u2014ready for solar flare season."
+    },
+    {
+      "id": "v5ww-ceiling-sundial",
+      "x": 0.628,
+      "y": 0.165,
+      "radius": 0.07,
+      "label": "Ceiling Sundial",
+      "caption": "Inverted bronze garden sundial bolted overhead\u2014accurate twice a lunar eclipse."
+    },
+    {
+      "id": "v5ww-french-horn",
+      "x": 0.308,
+      "y": 0.342,
+      "radius": 0.078,
+      "label": "French-Horn Optics",
+      "caption": "Coiled brass French horn mounted on the observatory tripod\u2014great acoustics, terrible focal length."
+    },
+    {
+      "id": "v5ww-star-can",
+      "x": 0.818,
+      "y": 0.415,
+      "radius": 0.086,
+      "label": "Starlight Spout",
+      "caption": "High-altitude irrigation\u2014tarnished verdigris watering can pouring pure five-pointed starlight."
+    },
+    {
+      "id": "v5ww-pinking-shears",
+      "x": 0.195,
+      "y": 0.608,
+      "radius": 0.07,
+      "label": "Zigzag Fern Trim",
+      "caption": "Tailor-cut conservatory fronds\u2014trimming the prize fern with oversized iron tailor shears."
+    },
+    {
+      "id": "v5ww-leashed-cloud",
+      "x": 0.84,
+      "y": 0.61,
+      "radius": 0.092,
+      "label": "Leashed Cumulus",
+      "caption": "House-trained cumulus cloud tethered to the iron balcony rail\u2014only drizzles when excited."
+    },
+    {
+      "id": "v5ww-baguette-compass",
+      "x": 0.445,
+      "y": 0.715,
+      "radius": 0.084,
+      "label": "Baguette Compass",
+      "caption": "Crusty golden French baguette balanced as the compass needle\u2014always points straight toward brunch."
+    },
+    {
+      "id": "v5ww-gravy-boat",
+      "x": 0.268,
+      "y": 0.822,
+      "radius": 0.074,
+      "label": "Gravy-Boat Watering",
+      "caption": "Rich demi-glace feeding from an antique pewter gravy boat\u2014prize orchids demand fine dining."
+    },
+    {
+      "id": "v5ww-billiard-cactus",
+      "x": 0.545,
+      "y": 0.862,
+      "radius": 0.09,
+      "label": "Billiard Cactus",
+      "caption": "Rare corner-pocket barrel cactus bristling with wooden cues and billiard balls\u2014handle with cue chalk."
+    },
+    {
+      "id": "v5ww-jetpack-snail",
+      "x": 0.812,
+      "y": 0.866,
+      "radius": 0.09,
+      "label": "Jetpack Snail",
+      "caption": "Rocket-assisted gastropod with twin brass thrusters\u2014breaking conservatory bench speed limits."
+    }
+  ]
+}

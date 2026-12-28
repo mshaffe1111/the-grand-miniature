@@ -9,7 +9,7 @@
  */
 
 const CACHE_PREFIX = 'grand-miniature-offline-';
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -60,7 +60,9 @@ function isImmutableAsset(pathname) {
 async function networkFirstWithCache(request, bypassHttpCache) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const fetchInit = bypassHttpCache ? { cache: 'no-store' } : undefined;
+    const fetchInit = bypassHttpCache
+      ? { cache: 'no-store' }
+      : { cache: 'no-cache' };
     const fresh = await fetch(request, fetchInit);
     if (fresh && fresh.ok && fresh.type === 'basic' && !bypassHttpCache) {
       cache.put(request, fresh.clone()).catch(() => {});

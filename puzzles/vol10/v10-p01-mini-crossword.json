@@ -1,0 +1,97 @@
+{
+  "id": "v10-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Midway Ticket Warm-Up 5\u00d75",
+  "authorNote": "180\u00b0 symmetrical carnival opener crossing NOMAD and TIMER\u2014100% fresh vs Vols 1\u20139.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "HOT##",
+    "EDIT#",
+    "NOMAD",
+    "#REPO",
+    "##RAN"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "HOT",
+      "clue": "Freshly buttered from the fairground popcorn kettle"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "EDIT",
+      "clue": "Polish a crisp clue until every extra syllable vanishes"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "NOMAD",
+      "clue": "Traveling wanderer\u2014like a classic touring fairground troupe"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "REPO",
+      "clue": "Short word for a digital archive storing clean studio builds"
+    },
+    {
+      "number": 9,
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "RAN",
+      "clue": "Sprinted briskly to catch the final carousel spin"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "HEN",
+      "clue": "Barnyard layer\u2014or painted wooden fairground ring-toss bird"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "ODOR",
+      "clue": "Distinctive scent wafting from warm roasted midway almonds"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "TIMER",
+      "clue": "Brass pocket stopwatch clocking every swift mini solve"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "TAPA",
+      "clue": "Savory Spanish small plate shared over evening sherry"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "DON",
+      "clue": "Slip on a crimson ringmaster coat\u2014or Oxford college fellow"
+    }
+  ]
+}

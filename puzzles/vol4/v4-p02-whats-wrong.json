@@ -1,0 +1,75 @@
+{
+  "id": "v4-p02-whats-wrong",
+  "kind": "whats-wrong",
+  "title": "Midnight Rush in the Express Dining Car",
+  "prompt": "Pinch to zoom through the four-deck Pullman dining car and spot all 8 camouflaged impossibilities!",
+  "imageUrl": "./assets/art/vol4-dining-whats-wrong.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "targets": [
+    {
+      "id": "dc-french-horn",
+      "x": 0.35,
+      "y": 0.095,
+      "radius": 0.088,
+      "label": "Luggage-Rack French Horn",
+      "caption": "Coiled brass French horn masquerading smoothly among the top-deck luggage rails."
+    },
+    {
+      "id": "dc-pineapple-sconce",
+      "x": 0.675,
+      "y": 0.155,
+      "radius": 0.068,
+      "label": "Pineapple Wall Sconce",
+      "caption": "Gilded Art Deco pineapple glowing politely as a first-class mahogany sconce."
+    },
+    {
+      "id": "dc-alpine-balloon",
+      "x": 0.06,
+      "y": 0.365,
+      "radius": 0.065,
+      "label": "Twilight Alpine Balloon",
+      "caption": "Vintage striped hot-air balloon drifting quietly past the snowy mountain pass."
+    },
+    {
+      "id": "dc-violin-chandelier",
+      "x": 0.68,
+      "y": 0.338,
+      "radius": 0.092,
+      "label": "Chandelier Mahogany Violin",
+      "caption": "Antique dark-wood violin and bow doubling as the dining chandelier crossbeam."
+    },
+    {
+      "id": "dc-sextant-cloche",
+      "x": 0.225,
+      "y": 0.635,
+      "radius": 0.075,
+      "label": "Silver-Cloche Sextant",
+      "caption": "Lifted the mirror-silver dome to reveal a polished brass nautical sextant."
+    },
+    {
+      "id": "dc-aladdin-tea",
+      "x": 0.77,
+      "y": 0.642,
+      "radius": 0.068,
+      "label": "Brass Oil-Lamp Tea",
+      "caption": "Pouring steaming midnight Earl Grey straight from a tarnished brass genie lamp."
+    },
+    {
+      "id": "dc-chess-knight",
+      "x": 0.245,
+      "y": 0.915,
+      "radius": 0.072,
+      "label": "Chess-Knight Pedestal",
+      "caption": "Carved dark-walnut chess knight secretly holding up the lower-deck booth table."
+    },
+    {
+      "id": "dc-spyglass-bucket",
+      "x": 0.83,
+      "y": 0.875,
+      "radius": 0.075,
+      "label": "Chilled Brass Spyglass",
+      "caption": "Collapsible antique brass telescope chilling quietly inside the silver ice bucket."
+    }
+  ]
+}
