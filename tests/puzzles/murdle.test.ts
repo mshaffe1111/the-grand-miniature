@@ -11,6 +11,8 @@ import {
   computeMurdleProgressPercent,
   createInitialMurdleState,
   cycleMurdleCell,
+  getEntityShortLabel,
+  getMurdleHeaderLabel,
   redoMurdle,
   setMurdleAccusationField,
   submitMurdleAccusation,
@@ -194,6 +196,153 @@ describe('Mini Murdle Deduction Engine', () => {
     if (voiceEl) {
       expect(voiceEl.style.textOverflow).not.toBe('ellipsis');
       expect(voiceEl.style.whiteSpace).toBe('normal');
+    }
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('DEFENSE-IN-DEPTH: falls back cleanly when shortLabel is omitted or blank (zero undefined / blank headers or hints)', () => {
+    expect(getEntityShortLabel({ shortLabel: 'Coral', name: 'Lady Coral' }, 's1')).toBe('Coral');
+    expect(getEntityShortLabel({ shortLabel: '   ', name: 'Countess Vera' }, 'vera')).toBe('Countess Vera');
+    expect(getEntityShortLabel({ name: 'Silver Cloche' }, 'cloche')).toBe('Silver Cloche');
+    expect(getEntityShortLabel({}, 'fallback-id')).toBe('fallback-id');
+    expect(getEntityShortLabel(undefined, 'fallback-id')).toBe('fallback-id');
+
+    // Compact header falls back to full name whenever two sibling nouns would collide
+    const collidingItems = [
+      { id: 'i1', name: 'Brass Key', shortLabel: '', blurb: 'b' },
+      { id: 'i2', name: 'Silver Key', shortLabel: '', blurb: 's' },
+    ];
+    expect(getMurdleHeaderLabel(collidingItems[0], collidingItems, 'item')).toBe('Brass Key');
+    expect(getMurdleHeaderLabel(collidingItems[1], collidingItems, 'item')).toBe('Silver Key');
+
+    // Omitted shortLabel puzzle mimicking anthology Issues 04–10 JSON shape
+    const omittedShortLabelPuzzle = {
+      ...SAMPLE_MURDLE,
+      id: 'v4-p07-murdle-omitted-shortlabel',
+      suspects: [
+        { id: 'vera', name: 'Countess Vera', blurb: 'Wore velvet gloves.' },
+        { id: 'henri', name: 'Chef Henri', blurb: 'Smelled of nutmeg.' },
+        { id: 'miles', name: 'Porter Miles', blurb: 'Checked every berth.' },
+      ],
+      items: [
+        { id: 'punch', name: 'Brass Punch', blurb: 'Ticket hole punch.' },
+        { id: 'cloche', name: 'Silver Cloche', blurb: 'Polished dome.' },
+        { id: 'scarf', name: 'Silk Scarf', blurb: 'Crimson silk.' },
+      ],
+      locations: [
+        { id: 'dining', name: 'Dining Car', blurb: 'White tablecloths.' },
+        { id: 'berth', name: 'Sleeper Berth', blurb: 'Lower bunk.' },
+        { id: 'deck', name: 'Observation Deck', blurb: 'Breezy railing.' },
+      ],
+      solution: {
+        vera: { itemId: 'punch', locationId: 'dining' },
+        henri: { itemId: 'cloche', locationId: 'berth' },
+        miles: { itemId: 'scarf', locationId: 'deck' },
+      },
+      culpritSuspectId: 'vera',
+    } as unknown as MurdleData;
+
+    const hint1 = applyMurdleHint(createInitialMurdleState(omittedShortLabelPuzzle), omittedShortLabelPuzzle);
+    expect(hint1.message).toBe('Deduction: Countess Vera had Brass Punch.');
+    expect(hint1.message).not.toContain('undefined');
+
+    const hint2 = applyMurdleHint(hint1.state, omittedShortLabelPuzzle);
+    expect(hint2.message).toBe('Deduction: Countess Vera was in Dining Car.');
+    expect(hint2.message).not.toContain('undefined');
+
+    // Render live DOM in portrait and verify matrix headers + accusation buttons have real text & zero "undefined"
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(MurdleView, {
+          puzzle: omittedShortLabelPuzzle,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    expect(container.textContent).not.toContain('undefined');
+    for (const expectedHeader of ['Vera', 'Henri', 'Miles', 'Punch', 'Cloche', 'Scarf', 'Car', 'Berth', 'Deck']) {
+      expect(container.textContent).toContain(expectedHeader);
+    }
+
+    // Switch to Accusation tab and confirm every option button renders full non-empty entity name
+    const accuseTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent?.includes('Make Accusation'),
+    );
+    expect(accuseTab).toBeDefined();
+    act(() => {
+      accuseTab!.click();
+    });
+
+    expect(container.textContent).not.toContain('undefined');
+    for (const fullName of [
+      'Countess Vera',
+      'Chef Henri',
+      'Porter Miles',
+      'Brass Punch',
+      'Silver Cloche',
+      'Silk Scarf',
+      'Dining Car',
+      'Sleeper Berth',
+      'Observation Deck',
+    ]) {
+      expect(container.textContent).toContain(fullName);
+    }
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('[P0-VETO4-MURDLE-CLUES-MASHUP-844]: Clues intro & clue buttons lock flexShrink=0 and height=auto in 844x390 Landscape so text NEVER overlaps', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(MurdleView, {
+          puzzle: SAMPLE_MURDLE,
+          savedState: null,
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const intro = container.querySelector<HTMLElement>('[data-murdle-intro="true"]');
+    expect(intro).not.toBeNull();
+    expect(intro!.style.flexShrink).toBe('0');
+    expect(intro!.style.height).toBe('auto');
+
+    const clueButtons = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-murdle-clue-item="true"]'));
+    expect(clueButtons.length).toBe(SAMPLE_MURDLE.clues.length);
+    for (const btn of clueButtons) {
+      expect(btn.style.flexShrink).toBe('0');
+      expect(btn.style.height).toBe('auto');
     }
 
     act(() => root.unmount());

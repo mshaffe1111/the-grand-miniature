@@ -13,6 +13,8 @@
  */
 
 import replayBankRaw from '../../../content/vol1/vol1-replay-bank.json';
+import megaPack3Raw from '../../../content/arcade/mega-puzzle-pack3.json';
+import { isAnthologyVaultCode, stripAnthologyVaultTargets } from './vaultWordGuard';
 import { getVol2ClassicCrosswordReplayPool } from './vol2ReplayBank';
 import {
   getVol3ConnectionsReplayPool,
@@ -20,18 +22,79 @@ import {
   getVol3MurdleReplayPool,
   getVol3NonogramReplayPool,
   getVol3RebusReplayPool,
+  getVol3WordleData,
   getVol3WordSearchReplayPool,
 } from './vol3ReplayBank';
+import {
+  getVol4ConnectionsReplayPool,
+  getVol4HangmanReplayData,
+  getVol4MiniCrosswordReplayPool,
+  getVol4MurdleReplayPool,
+  getVol4RebusReplayPool,
+} from './vol4ReplayBank';
+import {
+  getVol5ConnectionsReplayPool,
+  getVol5HangmanReplayData,
+  getVol5MiniCrosswordReplayPool,
+  getVol5MurdleReplayPool,
+  getVol5RebusReplayPool,
+} from './vol5ReplayBank';
+import {
+  getVol6ConnectionsReplayPool,
+  getVol6HangmanReplayData,
+  getVol6MiniCrosswordReplayPool,
+  getVol6MurdleReplayPool,
+  getVol6RebusReplayPool,
+} from './vol6ReplayBank';
+import {
+  getVol7ConnectionsReplayPool,
+  getVol7HangmanReplayData,
+  getVol7MiniCrosswordReplayPool,
+  getVol7MurdleReplayPool,
+  getVol7RebusReplayPool,
+} from './vol7ReplayBank';
+import {
+  getVol8ConnectionsReplayPool,
+  getVol8HangmanReplayData,
+  getVol8MiniCrosswordReplayPool,
+  getVol8MurdleReplayPool,
+  getVol8RebusReplayPool,
+} from './vol8ReplayBank';
+import {
+  getVol9ConnectionsReplayPool,
+  getVol9HangmanReplayData,
+  getVol9MiniCrosswordReplayPool,
+  getVol9MurdleReplayPool,
+  getVol9RebusReplayPool,
+} from './vol9ReplayBank';
+import {
+  getVol10ConnectionsReplayPool,
+  getVol10HangmanReplayData,
+  getVol10MiniCrosswordReplayPool,
+  getVol10MurdleReplayPool,
+  getVol10RebusReplayPool,
+} from './vol10ReplayBank';
+import {
+  getMegaPackConnectionsBoards,
+  getMegaPackHangmanEntries,
+  getMegaPackMiniCrosswords,
+  getMegaPackMurdleCases,
+  getMegaPackNonogramBoards,
+  getMegaPackRebusGalleries,
+  getMegaPackWordSearchBoards,
+} from '../content/megaReplayBank';
 import type {
   ConnectionsData,
   ConnectionsGroup,
   CrosswordClue,
+  HangmanData,
   MiniCrosswordData,
   MurdleData,
   MurdleEntity,
   NonogramData,
   RebusData,
   RebusItem,
+  WordleData,
   WordSearchData,
   WordSearchWord,
 } from '../../contracts';
@@ -404,6 +467,13 @@ function mapBonusWordSearch(raw: RawWordSearchBoard): WordSearchData {
  * or `[primary]` cleanly for custom test fixtures.
  */
 export function getMiniCrosswordReplayPool(primary: MiniCrosswordData): MiniCrosswordData[] {
+  if (primary.id.startsWith('v10-')) return getVol10MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v9-')) return getVol9MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v8-')) return getVol8MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v7-')) return getVol7MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v6-')) return getVol6MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v5-')) return getVol5MiniCrosswordReplayPool(primary);
+  if (primary.id.startsWith('v4-')) return getVol4MiniCrosswordReplayPool(primary);
   if (primary.id.startsWith('v3-')) {
     return getVol3MiniCrosswordReplayPool(primary);
   }
@@ -412,20 +482,42 @@ export function getMiniCrosswordReplayPool(primary: MiniCrosswordData): MiniCros
   }
   if (primary.kind === 'mini-crossword' && primary.id.startsWith('p01-mini-crossword')) {
     const rawList = (replayBankRaw.bonusMiniCrosswords ?? []) as RawBonusMini[];
-    return [primary, ...rawList.map((raw) => mapBonusCrossword(raw, 'mini-crossword'))];
+    const seen = new Set<string>([primary.id]);
+    const extras = [
+      ...rawList.map((raw) => mapBonusCrossword(raw, 'mini-crossword')),
+      ...getMegaPackMiniCrosswords(),
+    ].filter((b) => !seen.has(b.id) && Boolean(seen.add(b.id)));
+    return [primary, ...extras];
   }
   if (primary.kind === 'classic-crossword' && primary.id.startsWith('p11-classic-crossword')) {
-    const rawList = (replayBankRaw.bonusClassicCrosswords ?? []) as RawBonusMini[];
-    return [primary, ...rawList.map((raw) => mapBonusCrossword(raw, 'classic-crossword'))];
+    const vol1List = (replayBankRaw.bonusClassicCrosswords ?? []) as RawBonusMini[];
+    const pack3List = (
+      (megaPack3Raw as unknown as { classicCrosswordReplayBoards?: RawBonusMini[] })
+        .classicCrosswordReplayBoards ?? []
+    );
+    const seen = new Set<string>([primary.id]);
+    const extras = [...vol1List, ...pack3List]
+      .filter((raw) => raw?.id && !seen.has(raw.id) && Boolean(seen.add(raw.id)))
+      .map((raw) => mapBonusCrossword(raw, 'classic-crossword'));
+    return [primary, ...extras];
   }
   return [primary];
 }
 
+export const getClassicCrosswordReplayPool = getMiniCrosswordReplayPool;
+
 /**
  * Returns `[primary, ...vol1BonusConnections]` for Vol. 1 Page 8 (`p08-connections`),
- * Vol. 3 Conservatory boards for `v3-`, or `[primary]` cleanly for other fixtures.
+ * Vols 3–10 replay boards for `v3-`..`v10-`, or `[primary]` cleanly for other fixtures.
  */
 export function getConnectionsReplayPool(primary: ConnectionsData): ConnectionsData[] {
+  if (primary.id.startsWith('v10-')) return getVol10ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v9-')) return getVol9ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v8-')) return getVol8ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v7-')) return getVol7ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v6-')) return getVol6ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v5-')) return getVol5ConnectionsReplayPool(primary);
+  if (primary.id.startsWith('v4-')) return getVol4ConnectionsReplayPool(primary);
   if (primary.id.startsWith('v3-')) {
     return getVol3ConnectionsReplayPool(primary);
   }
@@ -433,14 +525,25 @@ export function getConnectionsReplayPool(primary: ConnectionsData): ConnectionsD
     return [primary];
   }
   const rawList = (replayBankRaw.connectionsReplayBoards ?? []) as RawConnectionsBoard[];
-  return [primary, ...rawList.map(mapBonusConnections)];
+  const seen = new Set<string>([primary.id]);
+  const extras = [...rawList.map(mapBonusConnections), ...getMegaPackConnectionsBoards()].filter(
+    (b) => !seen.has(b.id) && Boolean(seen.add(b.id)),
+  );
+  return [primary, ...extras];
 }
 
 /**
  * Returns `[primary, ...vol1BonusMurdleCases]` for Vol. 1 Page 10 (`p10-murdle`),
- * Vol. 3 Conservatory cases for `v3-`, or `[primary]` cleanly for other fixtures.
+ * Vols 3–10 replay cases for `v3-`..`v10-`, or `[primary]` cleanly for other fixtures.
  */
 export function getMurdleReplayPool(primary: MurdleData): MurdleData[] {
+  if (primary.id.startsWith('v10-')) return getVol10MurdleReplayPool(primary);
+  if (primary.id.startsWith('v9-')) return getVol9MurdleReplayPool(primary);
+  if (primary.id.startsWith('v8-')) return getVol8MurdleReplayPool(primary);
+  if (primary.id.startsWith('v7-')) return getVol7MurdleReplayPool(primary);
+  if (primary.id.startsWith('v6-')) return getVol6MurdleReplayPool(primary);
+  if (primary.id.startsWith('v5-')) return getVol5MurdleReplayPool(primary);
+  if (primary.id.startsWith('v4-')) return getVol4MurdleReplayPool(primary);
   if (primary.id.startsWith('v3-')) {
     return getVol3MurdleReplayPool(primary);
   }
@@ -448,14 +551,25 @@ export function getMurdleReplayPool(primary: MurdleData): MurdleData[] {
     return [primary];
   }
   const rawList = (replayBankRaw.murdleReplayCases ?? []) as unknown as RawMurdleCase[];
-  return [primary, ...rawList.map(mapBonusMurdle)];
+  const seen = new Set<string>([primary.id]);
+  const extras = [...rawList.map(mapBonusMurdle), ...getMegaPackMurdleCases()].filter(
+    (c) => !seen.has(c.id) && Boolean(seen.add(c.id)),
+  );
+  return [primary, ...extras];
 }
 
 /**
  * Returns `[primary (5 main cards), bonusEncore (+2 curio sight-puns)]` for Vol. 1 Page 9 (`p09-rebus`),
- * Vol. 3 Conservatory bonus cards for `v3-`, or `[primary]` cleanly for other fixtures.
+ * Vols 3–10 bonus galleries for `v3-`..`v10-`, or `[primary]` cleanly for other fixtures.
  */
 export function getRebusReplayPool(primary: RebusData): RebusData[] {
+  if (primary.id.startsWith('v10-')) return getVol10RebusReplayPool(primary);
+  if (primary.id.startsWith('v9-')) return getVol9RebusReplayPool(primary);
+  if (primary.id.startsWith('v8-')) return getVol8RebusReplayPool(primary);
+  if (primary.id.startsWith('v7-')) return getVol7RebusReplayPool(primary);
+  if (primary.id.startsWith('v6-')) return getVol6RebusReplayPool(primary);
+  if (primary.id.startsWith('v5-')) return getVol5RebusReplayPool(primary);
+  if (primary.id.startsWith('v4-')) return getVol4RebusReplayPool(primary);
   if (primary.id.startsWith('v3-')) {
     return getVol3RebusReplayPool(primary);
   }
@@ -463,15 +577,99 @@ export function getRebusReplayPool(primary: RebusData): RebusData[] {
     return [primary];
   }
   const rawList = (replayBankRaw.rebusReplayPuzzles ?? []) as unknown as RawRebusItem[];
-  if (rawList.length === 0) return [primary];
-  const bonusGallery: RebusData = {
-    id: 'p09b-rebus-curio-encore',
-    kind: 'rebus',
-    title: 'Curio Cabinet Bonus Sight-Puns',
-    subtitle: 'Two extra brass-framed visual idioms from the Royal Pocket Press.',
-    items: rawList.map(mapBonusRebusItem),
+  const megaGalleries = getMegaPackRebusGalleries();
+  const pools: RebusData[] = [primary];
+  if (rawList.length > 0) {
+    pools.push({
+      id: 'p09b-rebus-curio-encore',
+      kind: 'rebus',
+      title: 'Curio Cabinet Bonus Sight-Puns',
+      subtitle: 'Two extra brass-framed visual idioms from the Royal Pocket Press.',
+      items: rawList.map(mapBonusRebusItem),
+    });
+  }
+  const seen = new Set<string>(pools.map((g) => g.id));
+  for (const gal of megaGalleries) {
+    if (!seen.has(gal.id)) {
+      seen.add(gal.id);
+      pools.push(gal);
+    }
+  }
+  return pools;
+}
+
+/**
+ * Unified Multi-Volume Hangman Replay Bank delegator (Vols 4–10 -> `vol4..vol10ReplayBank.ts`;
+ * Vol. 1 (`p07-hangman`) & Vol. 3 (`v3-`) append curated Mega Pack #4 idioms deduped by id/phrase;
+ * isolated unit fixtures return `primary` untouched).
+ */
+export function getHangmanReplayData(primary: HangmanData): HangmanData {
+  if (primary.id.startsWith('v10-')) return getVol10HangmanReplayData(primary);
+  if (primary.id.startsWith('v9-')) return getVol9HangmanReplayData(primary);
+  if (primary.id.startsWith('v8-')) return getVol8HangmanReplayData(primary);
+  if (primary.id.startsWith('v7-')) return getVol7HangmanReplayData(primary);
+  if (primary.id.startsWith('v6-')) return getVol6HangmanReplayData(primary);
+  if (primary.id.startsWith('v5-')) return getVol5HangmanReplayData(primary);
+  if (primary.id.startsWith('v4-')) return getVol4HangmanReplayData(primary);
+  if (primary.id.startsWith('v3-') || primary.id.startsWith('p07-hangman')) {
+    const existingIds = new Set(primary.entries.map((e) => e.id));
+    const existingPhrases = new Set(primary.entries.map((e) => e.phrase.toUpperCase()));
+    const extras = getMegaPackHangmanEntries().filter(
+      (e) => !existingIds.has(e.id) && !existingPhrases.has(e.phrase.toUpperCase()),
+    );
+    if (extras.length === 0) return primary;
+    return { ...primary, entries: [...primary.entries, ...extras] };
+  }
+  return primary;
+}
+
+interface RawPack3WordleTarget {
+  id?: string;
+  word: string;
+  flavorNote?: string;
+  revealNote?: string;
+}
+
+/**
+ * Unified Multi-Volume Wordle Replay Bank delegator + 10-Word Anthology Vault-Code Guard:
+ *  - Strips ALL 10 anthology Back-Cover Vault codes from secret `entries` across every live
+ *    volume while preserving them inside `allowedGuesses`.
+ *  - Vol. 1 (`p05-wordle`): appends `+40` curated targets from `mega-puzzle-pack3.json` (vault-filtered).
+ *  - Vol. 3 (`v3-`): delegates cleanly to `getVol3WordleData` (vault-filtered).
+ */
+export function getWordleReplayData(primary: WordleData): WordleData {
+  if (primary.id.startsWith('v3-')) return getVol3WordleData(primary);
+  const guardedPrimary = stripAnthologyVaultTargets(primary);
+  if (!guardedPrimary.id.startsWith('p05-wordle')) return guardedPrimary;
+
+  const rawList = (
+    (megaPack3Raw as unknown as { wordleReplayTargets?: RawPack3WordleTarget[] })
+      .wordleReplayTargets ?? []
+  );
+  if (rawList.length === 0) return guardedPrimary;
+
+  const existingWords = new Set(guardedPrimary.entries.map((e) => e.word.trim().toUpperCase()));
+  const allowedSet = new Set(guardedPrimary.allowedGuesses.map((w) => w.trim().toUpperCase()));
+  const extraEntries: Array<{ word: string; definition: string }> = [];
+
+  for (const t of rawList) {
+    if (typeof t?.word !== 'string') continue;
+    const up = t.word.trim().toUpperCase();
+    if (up.length !== guardedPrimary.wordLength) continue;
+    allowedSet.add(up);
+    if (isAnthologyVaultCode(up) || existingWords.has(up)) continue;
+    existingWords.add(up);
+    extraEntries.push({
+      word: up,
+      definition: t.flavorNote ?? t.revealNote ?? 'Hand-picked Royal Pocket Press five-letter target.',
+    });
+  }
+
+  return {
+    ...guardedPrimary,
+    entries: [...guardedPrimary.entries, ...extraEntries],
+    allowedGuesses: Array.from(allowedSet),
   };
-  return [primary, bonusGallery];
 }
 
 /**
@@ -486,7 +684,11 @@ export function getNonogramReplayPool(primary: NonogramData): NonogramData[] {
     return [primary];
   }
   const rawList = (replayBankRaw.nonogramReplayBoards ?? []) as unknown as RawNonogramBoard[];
-  return [primary, ...rawList.map(mapBonusNonogram)];
+  const seen = new Set<string>([primary.id]);
+  const extras = [...rawList.map(mapBonusNonogram), ...getMegaPackNonogramBoards()].filter(
+    (b) => !seen.has(b.id) && Boolean(seen.add(b.id)),
+  );
+  return [primary, ...extras];
 }
 
 /**
@@ -501,5 +703,9 @@ export function getWordSearchReplayPool(primary: WordSearchData): WordSearchData
     return [primary];
   }
   const rawList = (replayBankRaw.wordSearchReplayBoards ?? []) as unknown as RawWordSearchBoard[];
-  return [primary, ...rawList.map(mapBonusWordSearch)];
+  const seen = new Set<string>([primary.id]);
+  const extras = [...rawList.map(mapBonusWordSearch), ...getMegaPackWordSearchBoards()].filter(
+    (b) => !seen.has(b.id) && Boolean(seen.add(b.id)),
+  );
+  return [primary, ...extras];
 }

@@ -2,7 +2,7 @@
   "id": "v2-p10-maze",
   "kind": "maze-zip",
   "title": "The Coral-Arch Bottle Maze",
-  "subtitle": "Wind through blown-glass arches and branching coral bridges to reach the sunken brass diving bell.",
+  "subtitle": "Wind through blown-glass arches and branching coral bridges from Anchor Harbor to the Lighthouse Lantern.",
   "mode": "maze",
   "rows": 8,
   "cols": 8,
@@ -210,5 +210,5 @@
       7
     ]
   ],
-  "flavorNote": "Reached the diving bell with dry boots and zero false turns."
+  "flavorNote": "Reached the Lighthouse Lantern with dry boots and zero false turns."
 }

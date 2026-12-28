@@ -317,4 +317,65 @@ describe('Wordle Engine (2-Pass Duplicate Fairness & Keyboard Sync)', () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it('[P0-VETO4-V3P05-WORDLE-STAMP-360-844]: Solved state pins top toast safely with zero top clip on 360x660 and 844x390', () => {
+    let wonState = createInitialWordleState(0);
+    for (const ch of 'CREEP') wonState = appendWordleChar(wonState, SAMPLE_WORDLE, ch);
+    wonState = submitWordleGuess(wonState, SAMPLE_WORDLE).state;
+    expect(wonState.status).toBe('won');
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    // 1. portrait-tight (360x660) solved -> flex-start pinning + compact 20px toast lane
+    act(() => {
+      root.render(
+        React.createElement(WordleView, {
+          puzzle: SAMPLE_WORDLE,
+          savedState: wonState,
+          solved: true,
+          viewportMode: 'portrait-tight',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    const stageTight = container.querySelector('[data-wordle-stage="true"]') as HTMLElement;
+    const toastLaneTight = container.querySelector('[data-wordle-toast-lane="true"]') as HTMLElement;
+    expect(stageTight.style.justifyContent).toBe('flex-start');
+    expect(toastLaneTight.style.height).toBe('20px');
+
+    // 2. landscape (844x390) solved -> row layout with safe flex-start + auto vertical margins
+    act(() => {
+      root.render(
+        React.createElement(WordleView, {
+          puzzle: SAMPLE_WORDLE,
+          savedState: wonState,
+          solved: true,
+          viewportMode: 'landscape',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    const stageLand = container.querySelector('[data-wordle-stage="true"]') as HTMLElement;
+    expect(stageLand.style.flexDirection).toBe('row');
+    expect(stageLand.style.alignItems).toBe('flex-start');
+
+    act(() => root.unmount());
+    container.remove();
+  });
 });

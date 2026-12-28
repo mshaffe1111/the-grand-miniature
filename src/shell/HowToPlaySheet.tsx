@@ -9,6 +9,7 @@ import React, { useEffect, useRef } from 'react';
 import type { PuzzleKind, ViewportMode } from '../contracts/puzzle';
 import { getGenreTheme } from './genreTheme';
 import { getHowToPlayGuide } from './howToPlayGuides';
+import { Sprint4HowToPlayDiagram, isSprint4PrestageKind } from './sprint4GuidesPrestage';
 
 export interface HowToPlaySheetProps {
   puzzleKind: PuzzleKind;
@@ -20,6 +21,9 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
   kind,
   primaryHex,
 }) => {
+  if (isSprint4PrestageKind(kind)) {
+    return <Sprint4HowToPlayDiagram kind={kind} primaryHex={primaryHex} />;
+  }
   switch (kind) {
     case 'nonogram':
       return (
@@ -172,8 +176,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
               </text>
             </g>
           ))}
-          <text x="140" y="83" textAnchor="middle" fill="#4A4E54" fontSize="10.8" fontWeight="700">
-            By Number or Free Color · 5 Studio Brushes · Stay-Inside-Lines
+          <text x="140" y="83" textAnchor="middle" fill="#4A4E54" fontSize="10" fontWeight="700">
+            By Number or Free Color · 5 Brushes · Ink Guard
           </text>
         </svg>
       );
@@ -313,8 +317,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
         <svg viewBox="0 0 280 86" className="fb-howto-diagram-svg" aria-hidden="true">
           {/* Solved top category band */}
           <rect x="24" y="8" width="232" height="24" rx="4" fill="#F0B841" stroke="#1C1B19" strokeWidth="1.4" />
-          <text x="140" y="24" textAnchor="middle" fill="#1C1B19" fontSize="11.5" fontWeight="800">
-            POCKET-WATCH PARTS · GEAR · SPRING · DIAL · HAND
+          <text x="140" y="24" textAnchor="middle" fill="#1C1B19" fontSize="9.8" fontWeight="800">
+            WATCH PARTS · GEAR · SPRING · DIAL · HAND
           </text>
           {/* 4 selected matching tiles below */}
           {['CROWN', 'JEWEL', 'CHAIN', 'CHIME'].map((w, i) => (
@@ -402,16 +406,45 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
     case 'maze-zip':
       return (
         <svg viewBox="0 0 280 86" className="fb-howto-diagram-svg" aria-hidden="true">
-          {/* 4x2 tile grid with unbroken continuous path hitting 1 -> 2 -> 3 */}
+          {/* Left Panel: Classic Maze (Anchor -> Lighthouse through brass walls) */}
+          <text x="68" y="10" textAnchor="middle" fill="#735318" fontSize="8.8" fontWeight="800" letterSpacing="0.06em">
+            MAZE
+          </text>
+          <rect x="16" y="14" width="104" height="50" rx="3" fill="#FFFDF8" stroke="#1C1B19" strokeWidth="1.5" />
+          {/* Internal brass maze walls */}
+          <path d="M50 14 V44 M84 34 V64 M50 30 H72" fill="none" stroke="#1C1B19" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Continuous inked path from Start Anchor (S) to Lighthouse Goal (G) */}
+          <path
+            d="M32 28 V52 H67 V24 H103 V48"
+            fill="none"
+            stroke="#1D4E89"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="32" cy="28" r="8" fill="#1D4E89" stroke="#1C1B19" strokeWidth="1.3" />
+          <text x="32" y="31.5" textAnchor="middle" fill="#FFFDF8" fontSize="9.5" fontWeight="800">
+            A
+          </text>
+          <polygon points="103,40 110,54 96,54" fill="#F0B841" stroke="#1C1B19" strokeWidth="1.3" />
+          <circle cx="103" cy="40" r="2.6" fill="#C23B2B" />
+
+          {/* Vertical brass divider */}
+          <line x1="136" y1="8" x2="136" y2="66" stroke="#CBB78E" strokeWidth="1" strokeDasharray="3 2" />
+
+          {/* Right Panel: Zip Path (continuous unbroken path through 1 -> 2 -> 3) */}
+          <text x="208" y="10" textAnchor="middle" fill="#735318" fontSize="8.8" fontWeight="800" letterSpacing="0.06em">
+            ZIP PATH
+          </text>
           {[0, 1].map((r) =>
-            [0, 1, 2, 3].map((c) => (
+            [0, 1, 2].map((c) => (
               <rect
                 key={`${r}-${c}`}
-                x={64 + c * 38}
-                y={10 + r * 28}
-                width="36"
-                height="26"
-                rx="3"
+                x={152 + c * 37}
+                y={14 + r * 25}
+                width="35"
+                height="24"
+                rx="2.5"
                 fill="#FFFDF8"
                 stroke="#9A7228"
                 strokeWidth="1.2"
@@ -419,27 +452,28 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
             )),
           )}
           <path
-            d="M82 23 H158 V51 H196 V23"
+            d="M170 26 H207 V51 H244 V26"
             fill="none"
             stroke="#266541"
-            strokeWidth="6"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           {[
-            { x: 82, y: 23, n: '1' },
-            { x: 158, y: 51, n: '2' },
-            { x: 196, y: 23, n: '3' },
+            { x: 170, y: 26, n: '1' },
+            { x: 207, y: 51, n: '2' },
+            { x: 244, y: 26, n: '3' },
           ].map((wp) => (
             <g key={wp.n}>
-              <circle cx={wp.x} cy={wp.y} r="9" fill="#F0B841" stroke="#1C1B19" strokeWidth="1.6" />
-              <text x={wp.x} y={wp.y + 3.5} textAnchor="middle" fill="#1C1B19" fontSize="10.5" fontWeight="800">
+              <circle cx={wp.x} cy={wp.y} r="8" fill="#F0B841" stroke="#1C1B19" strokeWidth="1.4" />
+              <text x={wp.x} y={wp.y + 3.2} textAnchor="middle" fill="#1C1B19" fontSize="9.8" fontWeight="800">
                 {wp.n}
               </text>
             </g>
           ))}
-          <text x="140" y="81" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Draw one unbroken path through 1 → 2 → 3
+
+          <text x="140" y="81" textAnchor="middle" fill="#4A4E54" fontSize="10" fontWeight="700">
+            Maze: Anchor → Lighthouse · Zip: link 1 → 2 → 3
           </text>
         </svg>
       );
@@ -516,8 +550,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
               </text>
             </g>
           ))}
-          <text x="140" y="80" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Every cipher letter maps to one true letter everywhere
+          <text x="140" y="80" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Each cipher letter maps to one true letter
           </text>
         </svg>
       );
@@ -525,11 +559,11 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
     case 'codeword':
       return (
         <svg viewBox="0 0 280 86" className="fb-howto-diagram-svg" aria-hidden="true">
-          {/* Codeword squares showing shared code number 14 filling both tiles with E */}
+          {/* Codeword squares showing shared code number 14 filling both tiles with E (E-A-S-E) */}
           {[
             { num: '14', ch: 'E', hi: true },
             { num: '7', ch: 'A', hi: false },
-            { num: '19', ch: 'R', hi: false },
+            { num: '19', ch: 'S', hi: false },
             { num: '14', ch: 'E', hi: true },
           ].map((cell, i) => (
             <g key={i} transform={`translate(${38 + i * 52}, 14)`}>
@@ -549,8 +583,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
               </text>
             </g>
           ))}
-          <text x="140" y="76" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Crack code 14 once — every 14 fills automatically!
+          <text x="140" y="76" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Crack 14 once — every 14 fills automatically
           </text>
         </svg>
       );
@@ -766,8 +800,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
               );
             }),
           )}
-          <text x="140" y="80" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Light every tile · Match wall count · No glare clash
+          <text x="140" y="80" textAnchor="middle" fill="#4A4E54" fontSize="10.2" fontWeight="700">
+            Light every tile · Match walls · No glare
           </text>
         </svg>
       );
@@ -807,8 +841,8 @@ const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
           <text x="214" y="47" textAnchor="middle" fill="#1C1B19" fontSize="11" fontWeight="700">
             6 Crossing Words
           </text>
-          <text x="140" y="81" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Swap tiles to lock every crossing word in emerald!
+          <text x="140" y="81" textAnchor="middle" fill="#4A4E54" fontSize="10.2" fontWeight="700">
+            Swap tiles to lock every crossing word green!
           </text>
         </svg>
       );

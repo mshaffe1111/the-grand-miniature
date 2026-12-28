@@ -1,0 +1,3963 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-5",
+  "packTitle": "Sprint 4/5 Mega Puzzle Pack #5",
+  "packSubtitle": "Thirty-two freshly verified adult boards scaling Word Searches (+8), Pure Line-Logic 8x8 Nonograms (+8), Brass Cross-Wordle (+8 -> 32), and Clockwork Jumble (+8 -> 32)!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "wordSearchesAdded": 8,
+    "nonogramsAdded": 8,
+    "crossWordleAdded": 8,
+    "crossWordleTotalAfterPack": 32,
+    "clockworkJumbleAdded": 8,
+    "clockworkJumbleTotalAfterPack": 32
+  },
+  "wordSearchReplayBoards": [
+    {
+      "id": "ws-pack-01-coffee-roaster",
+      "order": 1,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Coffee Roaster",
+      "title": "Morning Roastery Bench",
+      "editorialIntro": "Eight aromatic cafe treasures tucked once across the roastery—flip to Clues for adult mode!",
+      "revealToast": "Roastery tray spotless! Every bean, roast, and steaming cup logged.",
+      "recommendedGridSize": 9,
+      "words": [
+        "ESPRESSO",
+        "ROASTER",
+        "ARABICA",
+        "GRINDER",
+        "BARISTA",
+        "CORTADO",
+        "CARAFE",
+        "FILTER"
+      ],
+      "adultClues": [
+        {
+          "word": "ESPRESSO",
+          "clue": "Rich pressurized Italian coffee shot"
+        },
+        {
+          "word": "ROASTER",
+          "clue": "Copper drum toasting green beans"
+        },
+        {
+          "word": "ARABICA",
+          "clue": "Fragrant highland coffee bean variety"
+        },
+        {
+          "word": "GRINDER",
+          "clue": "Burr mill crushing roasted beans"
+        },
+        {
+          "word": "BARISTA",
+          "clue": "Skilled artist behind the steam wand"
+        },
+        {
+          "word": "CORTADO",
+          "clue": "Equal parts espresso and warm milk"
+        },
+        {
+          "word": "CARAFE",
+          "clue": "Glass server pouring fresh drip brew"
+        },
+        {
+          "word": "FILTER",
+          "clue": "Paper cone catching fine grounds"
+        }
+      ],
+      "grid": [
+        "CORTADOFE",
+        "DFILTERQR",
+        "AMHJSAOLE",
+        "ARABICAID",
+        "OSSERPSEN",
+        "EFARACTII",
+        "EDODBPEBR",
+        "FJVEJSRRG",
+        "FHTKGSDKC"
+      ],
+      "placements": [
+        {
+          "word": "ESPRESSO",
+          "start": [
+            4,
+            7
+          ],
+          "end": [
+            4,
+            0
+          ]
+        },
+        {
+          "word": "ROASTER",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            7,
+            6
+          ]
+        },
+        {
+          "word": "ARABICA",
+          "start": [
+            3,
+            0
+          ],
+          "end": [
+            3,
+            6
+          ]
+        },
+        {
+          "word": "GRINDER",
+          "start": [
+            7,
+            8
+          ],
+          "end": [
+            1,
+            8
+          ]
+        },
+        {
+          "word": "BARISTA",
+          "start": [
+            6,
+            4
+          ],
+          "end": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "CORTADO",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            6
+          ]
+        },
+        {
+          "word": "CARAFE",
+          "start": [
+            5,
+            5
+          ],
+          "end": [
+            5,
+            0
+          ]
+        },
+        {
+          "word": "FILTER",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-02-vinyl-record-shop",
+      "order": 2,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Vinyl Record Shop",
+      "title": "Midnight Vinyl Crates",
+      "editorialIntro": "Eight golden-era record-shop finds hidden once across the stacks—flip to Clues for adult mode!",
+      "revealToast": "Crate digging complete! Every stylus, sleeve, and rare LP found.",
+      "recommendedGridSize": 9,
+      "words": [
+        "TURNTABLE",
+        "VINYL",
+        "STYLUS",
+        "RECORD",
+        "SLEEVE",
+        "SPEAKER",
+        "JAZZ",
+        "GROOVE"
+      ],
+      "adultClues": [
+        {
+          "word": "TURNTABLE",
+          "clue": "Spinning platter playing classic LPs"
+        },
+        {
+          "word": "VINYL",
+          "clue": "Grooved black analog music disc"
+        },
+        {
+          "word": "STYLUS",
+          "clue": "Diamond tip reading tiny wax grooves"
+        },
+        {
+          "word": "RECORD",
+          "clue": "Full twelve-inch musical LP pressing"
+        },
+        {
+          "word": "SLEEVE",
+          "clue": "Illustrated cardboard LP jacket"
+        },
+        {
+          "word": "SPEAKER",
+          "clue": "Warm wooden cabinet projecting sound"
+        },
+        {
+          "word": "JAZZ",
+          "clue": "Syncopated late-night brass genre"
+        },
+        {
+          "word": "GROOVE",
+          "clue": "Spiral acoustic track on a record"
+        }
+      ],
+      "grid": [
+        "SFJSLEEVE",
+        "NPRNFULKJ",
+        "ENEHMIBJQ",
+        "OVCAQAAGL",
+        "NNOYKZTYY",
+        "KWROZENYO",
+        "BWDORIRAE",
+        "VQDCVGUCL",
+        "GQSULYTSS"
+      ],
+      "placements": [
+        {
+          "word": "TURNTABLE",
+          "start": [
+            8,
+            6
+          ],
+          "end": [
+            0,
+            6
+          ]
+        },
+        {
+          "word": "VINYL",
+          "start": [
+            7,
+            4
+          ],
+          "end": [
+            3,
+            8
+          ]
+        },
+        {
+          "word": "STYLUS",
+          "start": [
+            8,
+            7
+          ],
+          "end": [
+            8,
+            2
+          ]
+        },
+        {
+          "word": "RECORD",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            6,
+            2
+          ]
+        },
+        {
+          "word": "SLEEVE",
+          "start": [
+            0,
+            3
+          ],
+          "end": [
+            0,
+            8
+          ]
+        },
+        {
+          "word": "SPEAKER",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            6,
+            6
+          ]
+        },
+        {
+          "word": "JAZZ",
+          "start": [
+            2,
+            7
+          ],
+          "end": [
+            5,
+            4
+          ]
+        },
+        {
+          "word": "GROOVE",
+          "start": [
+            7,
+            5
+          ],
+          "end": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-03-botanical-press",
+      "order": 3,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Botanical Press",
+      "title": "Herbarium Folio Bench",
+      "editorialIntro": "Eight pressed garden specimens tucked once among cotton pages—flip to Clues for adult mode!",
+      "revealToast": "Herbarium binder closed! Every petal, fern, and pressed frond cataloged.",
+      "recommendedGridSize": 9,
+      "words": [
+        "HERBARIUM",
+        "ORCHID",
+        "BLOSSOM",
+        "STAMEN",
+        "PETAL",
+        "FROND",
+        "POLLEN",
+        "FERN"
+      ],
+      "adultClues": [
+        {
+          "word": "HERBARIUM",
+          "clue": "Cataloged cabinet of dried flora"
+        },
+        {
+          "word": "ORCHID",
+          "clue": "Exotic conservatory bloom on a stem"
+        },
+        {
+          "word": "BLOSSOM",
+          "clue": "Delicate spring tree flower cluster"
+        },
+        {
+          "word": "STAMEN",
+          "clue": "Pollen-bearing floral center part"
+        },
+        {
+          "word": "PETAL",
+          "clue": "Velvety colorful ring of a flower"
+        },
+        {
+          "word": "FROND",
+          "clue": "Graceful divided leaf of a fern"
+        },
+        {
+          "word": "POLLEN",
+          "clue": "Golden floral dust carried by bees"
+        },
+        {
+          "word": "FERN",
+          "clue": "Feathery shade-loving woodland plant"
+        }
+      ],
+      "grid": [
+        "NFDGJOBAY",
+        "INENSLWQM",
+        "NAEROGQDS",
+        "SFCSNRILH",
+        "TESQIHFAE",
+        "AOIYCJATI",
+        "MUIRABREH",
+        "EPOLLENPM",
+        "NNAQEGOGJ"
+      ],
+      "placements": [
+        {
+          "word": "HERBARIUM",
+          "start": [
+            6,
+            8
+          ],
+          "end": [
+            6,
+            0
+          ]
+        },
+        {
+          "word": "ORCHID",
+          "start": [
+            7,
+            2
+          ],
+          "end": [
+            2,
+            7
+          ]
+        },
+        {
+          "word": "BLOSSOM",
+          "start": [
+            0,
+            6
+          ],
+          "end": [
+            6,
+            0
+          ]
+        },
+        {
+          "word": "STAMEN",
+          "start": [
+            3,
+            0
+          ],
+          "end": [
+            8,
+            0
+          ]
+        },
+        {
+          "word": "PETAL",
+          "start": [
+            7,
+            7
+          ],
+          "end": [
+            3,
+            7
+          ]
+        },
+        {
+          "word": "FROND",
+          "start": [
+            4,
+            6
+          ],
+          "end": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "POLLEN",
+          "start": [
+            7,
+            1
+          ],
+          "end": [
+            7,
+            6
+          ]
+        },
+        {
+          "word": "FERN",
+          "start": [
+            0,
+            1
+          ],
+          "end": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-04-vintage-aviation",
+      "order": 4,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Vintage Aviation",
+      "title": "Cloud Aviator's Hangar",
+      "editorialIntro": "Eight golden-age flight instruments tucked once across the hangar—flip to Clues for adult mode!",
+      "revealToast": "Flight log stamped clear! Every biplane, rudder, and hangar checked.",
+      "recommendedGridSize": 9,
+      "words": [
+        "BIPLANE",
+        "AIRSHIP",
+        "ALTIMETER",
+        "HANGAR",
+        "RUDDER",
+        "RUNWAY",
+        "GOGGLES",
+        "GLIDER"
+      ],
+      "adultClues": [
+        {
+          "word": "BIPLANE",
+          "clue": "Twin-winged vintage wooden aircraft"
+        },
+        {
+          "word": "AIRSHIP",
+          "clue": "Brass-framed dirigible cruising clouds"
+        },
+        {
+          "word": "ALTIMETER",
+          "clue": "Pilot dial measuring height aloft"
+        },
+        {
+          "word": "HANGAR",
+          "clue": "Arched timber shed housing aircraft"
+        },
+        {
+          "word": "RUDDER",
+          "clue": "Tail fin steering left and right"
+        },
+        {
+          "word": "RUNWAY",
+          "clue": "Striped flat landing strip ahead"
+        },
+        {
+          "word": "GOGGLES",
+          "clue": "Leather-trimmed aviator eye gear"
+        },
+        {
+          "word": "GLIDER",
+          "clue": "Silent soaring motorless flyer"
+        }
+      ],
+      "grid": [
+        "RAGNAHCAQ",
+        "EYYOYMILU",
+        "DSAKGRGTG",
+        "DBUWSGYIL",
+        "UCNHNDLMO",
+        "RPICPUSEK",
+        "HPVHYNRTS",
+        "HBIPLANEE",
+        "TVGLIDERA"
+      ],
+      "placements": [
+        {
+          "word": "BIPLANE",
+          "start": [
+            7,
+            1
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "AIRSHIP",
+          "start": [
+            0,
+            7
+          ],
+          "end": [
+            6,
+            1
+          ]
+        },
+        {
+          "word": "ALTIMETER",
+          "start": [
+            0,
+            7
+          ],
+          "end": [
+            8,
+            7
+          ]
+        },
+        {
+          "word": "HANGAR",
+          "start": [
+            0,
+            5
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "RUDDER",
+          "start": [
+            5,
+            0
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "RUNWAY",
+          "start": [
+            6,
+            6
+          ],
+          "end": [
+            1,
+            1
+          ]
+        },
+        {
+          "word": "GOGGLES",
+          "start": [
+            0,
+            2
+          ],
+          "end": [
+            6,
+            8
+          ]
+        },
+        {
+          "word": "GLIDER",
+          "start": [
+            8,
+            2
+          ],
+          "end": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-05-artisan-bakery",
+      "order": 5,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Artisan Bakery",
+      "title": "Sourdough Bakehouse Bench",
+      "editorialIntro": "Eight crusty hearth bakery favorites tucked once across the bench—flip to Clues for adult mode!",
+      "revealToast": "Oven racks cleared warm! Every brioche, glaze, and baguette tallied.",
+      "recommendedGridSize": 9,
+      "words": [
+        "FOCACCIA",
+        "BAGUETTE",
+        "BRIOCHE",
+        "SCONE",
+        "PRETZEL",
+        "PASTRY",
+        "YEAST",
+        "CRUST"
+      ],
+      "adultClues": [
+        {
+          "word": "FOCACCIA",
+          "clue": "Dimpled olive-oil Italian hearth bread"
+        },
+        {
+          "word": "BAGUETTE",
+          "clue": "Long crusty golden Parisian loaf"
+        },
+        {
+          "word": "BRIOCHE",
+          "clue": "Rich tender egg-and-butter bread"
+        },
+        {
+          "word": "SCONE",
+          "clue": "Flaky British tea-time butter biscuit"
+        },
+        {
+          "word": "PRETZEL",
+          "clue": "Twisted glossy salt-dusted knot"
+        },
+        {
+          "word": "PASTRY",
+          "clue": "Delicate layered oven confection"
+        },
+        {
+          "word": "YEAST",
+          "clue": "Living leavening raising warm dough"
+        },
+        {
+          "word": "CRUST",
+          "clue": "Crisp caramelized outer bread shell"
+        }
+      ],
+      "grid": [
+        "TRREEYUCV",
+        "PSBTRNOMH",
+        "AYATCBOLI",
+        "FBSEYRSCH",
+        "AATUYIUGS",
+        "PKMGQOASO",
+        "FOCACCIAT",
+        "ESTBMHHID",
+        "SLEZTERPK"
+      ],
+      "placements": [
+        {
+          "word": "FOCACCIA",
+          "start": [
+            6,
+            0
+          ],
+          "end": [
+            6,
+            7
+          ]
+        },
+        {
+          "word": "BAGUETTE",
+          "start": [
+            7,
+            3
+          ],
+          "end": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "BRIOCHE",
+          "start": [
+            2,
+            5
+          ],
+          "end": [
+            8,
+            5
+          ]
+        },
+        {
+          "word": "SCONE",
+          "start": [
+            4,
+            8
+          ],
+          "end": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PRETZEL",
+          "start": [
+            8,
+            7
+          ],
+          "end": [
+            8,
+            1
+          ]
+        },
+        {
+          "word": "PASTRY",
+          "start": [
+            5,
+            0
+          ],
+          "end": [
+            0,
+            5
+          ]
+        },
+        {
+          "word": "YEAST",
+          "start": [
+            4,
+            4
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "CRUST",
+          "start": [
+            2,
+            4
+          ],
+          "end": [
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-06-world-architecture",
+      "order": 6,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "World Architecture",
+      "title": "Draftsman's Blueprint Table",
+      "editorialIntro": "Eight timeless building features tucked once across the plan—flip to Clues for adult mode!",
+      "revealToast": "Elevation blueprint approved! Every cupola, frieze, and arcade logged.",
+      "recommendedGridSize": 9,
+      "words": [
+        "COLONNADE",
+        "PAVILION",
+        "PORTICO",
+        "CUPOLA",
+        "FRIEZE",
+        "ARCADE",
+        "PILLAR",
+        "VAULT"
+      ],
+      "adultClues": [
+        {
+          "word": "COLONNADE",
+          "clue": "Stately row of classical columns"
+        },
+        {
+          "word": "PAVILION",
+          "clue": "Open pillared garden or fair hall"
+        },
+        {
+          "word": "PORTICO",
+          "clue": "Columned porch sheltering an entry"
+        },
+        {
+          "word": "CUPOLA",
+          "clue": "Small decorative rooftop lantern dome"
+        },
+        {
+          "word": "FRIEZE",
+          "clue": "Sculpted horizontal band below eaves"
+        },
+        {
+          "word": "ARCADE",
+          "clue": "Covered walk lined with stone arches"
+        },
+        {
+          "word": "PILLAR",
+          "clue": "Tall carved vertical roof support"
+        },
+        {
+          "word": "VAULT",
+          "clue": "Curved arched stone ceiling span"
+        }
+      ],
+      "grid": [
+        "EDANNOLOC",
+        "JCUPOLAVT",
+        "TEFGICOAA",
+        "PEIRLCLRC",
+        "RALLIPGCH",
+        "BPETVEFAJ",
+        "CLRVATZDW",
+        "ROMTPMKED",
+        "PHVAULTIU"
+      ],
+      "placements": [
+        {
+          "word": "COLONNADE",
+          "start": [
+            0,
+            8
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "PAVILION",
+          "start": [
+            7,
+            4
+          ],
+          "end": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PORTICO",
+          "start": [
+            8,
+            0
+          ],
+          "end": [
+            2,
+            6
+          ]
+        },
+        {
+          "word": "CUPOLA",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            6
+          ]
+        },
+        {
+          "word": "FRIEZE",
+          "start": [
+            2,
+            2
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "ARCADE",
+          "start": [
+            2,
+            7
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "PILLAR",
+          "start": [
+            4,
+            5
+          ],
+          "end": [
+            4,
+            0
+          ]
+        },
+        {
+          "word": "VAULT",
+          "start": [
+            8,
+            2
+          ],
+          "end": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-07-astronomers-desk",
+      "order": 7,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Astronomer's Desk",
+      "title": "Midnight Observatory Chart",
+      "editorialIntro": "Eight starlit observatory wonders tucked once across the chart—flip to Clues for adult mode!",
+      "revealToast": "Star atlas complete! Every comet, nebula, and crisp eclipse charted.",
+      "recommendedGridSize": 9,
+      "words": [
+        "TELESCOPE",
+        "ECLIPSE",
+        "NEBULA",
+        "SOLSTICE",
+        "EQUINOX",
+        "QUASAR",
+        "GALAXY",
+        "COMET"
+      ],
+      "adultClues": [
+        {
+          "word": "TELESCOPE",
+          "clue": "Brass optical tube magnifying stars"
+        },
+        {
+          "word": "ECLIPSE",
+          "clue": "Celestial alignment casting shadow"
+        },
+        {
+          "word": "NEBULA",
+          "clue": "Glowing interstellar cloud of dust"
+        },
+        {
+          "word": "SOLSTICE",
+          "clue": "Longest or shortest sunlit day"
+        },
+        {
+          "word": "EQUINOX",
+          "clue": "Balanced day of equal light and dark"
+        },
+        {
+          "word": "QUASAR",
+          "clue": "Distant brilliant cosmic radio star"
+        },
+        {
+          "word": "GALAXY",
+          "clue": "Swirling spiral island of far stars"
+        },
+        {
+          "word": "COMET",
+          "clue": "Icy traveler trailing a bright tail"
+        }
+      ],
+      "grid": [
+        "COMETFKAT",
+        "SOLSTICEA",
+        "PTHPSGLQB",
+        "UYAIAEJUP",
+        "WFFLSMSIR",
+        "LVACUHONL",
+        "HXOENBEOT",
+        "YPVPVPEXF",
+        "ERASAUQNV"
+      ],
+      "placements": [
+        {
+          "word": "TELESCOPE",
+          "start": [
+            0,
+            8
+          ],
+          "end": [
+            8,
+            0
+          ]
+        },
+        {
+          "word": "ECLIPSE",
+          "start": [
+            6,
+            3
+          ],
+          "end": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "NEBULA",
+          "start": [
+            8,
+            7
+          ],
+          "end": [
+            3,
+            2
+          ]
+        },
+        {
+          "word": "SOLSTICE",
+          "start": [
+            1,
+            0
+          ],
+          "end": [
+            1,
+            7
+          ]
+        },
+        {
+          "word": "EQUINOX",
+          "start": [
+            1,
+            7
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "QUASAR",
+          "start": [
+            8,
+            6
+          ],
+          "end": [
+            8,
+            1
+          ]
+        },
+        {
+          "word": "GALAXY",
+          "start": [
+            2,
+            5
+          ],
+          "end": [
+            7,
+            0
+          ]
+        },
+        {
+          "word": "COMET",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws-pack-08-grand-cinema",
+      "order": 8,
+      "type": "word-search",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Grand Cinema",
+      "title": "Silver-Screen Projection Booth",
+      "editorialIntro": "Eight classic movie-palace staples tucked once across the booth—flip to Clues for adult mode!",
+      "revealToast": "Reel wound spotless! Every marquee, matinee, and classic cue found.",
+      "recommendedGridSize": 9,
+      "words": [
+        "PROJECTOR",
+        "MARQUEE",
+        "MATINEE",
+        "PREMIERE",
+        "CREDITS",
+        "TRAILER",
+        "SCRIPT",
+        "REEL"
+      ],
+      "adultClues": [
+        {
+          "word": "PROJECTOR",
+          "clue": "Beam machine lighting silver screens"
+        },
+        {
+          "word": "MARQUEE",
+          "clue": "Lit canopy announcing tonight's film"
+        },
+        {
+          "word": "MATINEE",
+          "clue": "Relaxed afternoon theater showing"
+        },
+        {
+          "word": "PREMIERE",
+          "clue": "Glamorous opening-night screening"
+        },
+        {
+          "word": "CREDITS",
+          "clue": "Scrolling cast and crew finale roll"
+        },
+        {
+          "word": "TRAILER",
+          "clue": "Short preview teasing coming films"
+        },
+        {
+          "word": "SCRIPT",
+          "clue": "Bound dialogue pages on a film set"
+        },
+        {
+          "word": "REEL",
+          "clue": "Spool holding wound celluloid film"
+        }
+      ],
+      "grid": [
+        "HSGNRDOEC",
+        "RFCCIRPER",
+        "GEMREWRNE",
+        "LVLEIEMID",
+        "YDLIIPHTI",
+        "UPYMAKTAT",
+        "KEEUQRAMS",
+        "PROJECTOR",
+        "PKABKUQEK"
+      ],
+      "placements": [
+        {
+          "word": "PROJECTOR",
+          "start": [
+            7,
+            0
+          ],
+          "end": [
+            7,
+            8
+          ]
+        },
+        {
+          "word": "MARQUEE",
+          "start": [
+            6,
+            7
+          ],
+          "end": [
+            6,
+            1
+          ]
+        },
+        {
+          "word": "MATINEE",
+          "start": [
+            6,
+            7
+          ],
+          "end": [
+            0,
+            7
+          ]
+        },
+        {
+          "word": "PREMIERE",
+          "start": [
+            8,
+            0
+          ],
+          "end": [
+            1,
+            7
+          ]
+        },
+        {
+          "word": "CREDITS",
+          "start": [
+            0,
+            8
+          ],
+          "end": [
+            6,
+            8
+          ]
+        },
+        {
+          "word": "TRAILER",
+          "start": [
+            7,
+            6
+          ],
+          "end": [
+            1,
+            0
+          ]
+        },
+        {
+          "word": "SCRIPT",
+          "start": [
+            0,
+            1
+          ],
+          "end": [
+            5,
+            6
+          ]
+        },
+        {
+          "word": "REEL",
+          "start": [
+            1,
+            5
+          ],
+          "end": [
+            4,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "nonogramReplayBoards": [
+    {
+      "id": "nono-pack-01-espresso-cup",
+      "order": 1,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Espresso Cup 8×8",
+      "title": "Porcelain Espresso Cup",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Steaming Espresso Cup",
+      "revealToast": "Rich dark crema poured piping hot—pure line-logic brew!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          1,
+          1
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "colClues": [
+        [
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 3,
+        "filledCells": 42
+      }
+    },
+    {
+      "id": "nono-pack-02-vintage-camera",
+      "order": 2,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Vintage Camera 8×8",
+      "title": "Brass Rangefinder Camera",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Vintage Rangefinder Camera",
+      "revealToast": "Aperture clicked sharp—capture ten miniature worlds in focus!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
+      ],
+      "colClues": [
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 47
+      }
+    },
+    {
+      "id": "nono-pack-03-compass-rose",
+      "order": 3,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Compass Rose 8×8",
+      "title": "Mariner's Compass Rose",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Mariner's Compass Rose",
+      "revealToast": "True North locked steady—not a single wild guess taken!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ]
+      ],
+      "colClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 32
+      }
+    },
+    {
+      "id": "nono-pack-04-sailing-schooner",
+      "order": 4,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Schooner 8×8",
+      "title": "Tall-Mast Sailing Schooner",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Sailing Schooner",
+      "revealToast": "Canvas billowing crisp—smooth sailing on pure deduction!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ]
+      ],
+      "colClues": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 35
+      }
+    },
+    {
+      "id": "nono-pack-05-grand-key",
+      "order": 5,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Grand Key 8×8",
+      "title": "Back-Cover Brass Key",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Ornate Brass Vault Key",
+      "revealToast": "Every brass ward notched clean—vault clasp clicks wide open!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "colClues": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 3,
+        "filledCells": 27
+      }
+    },
+    {
+      "id": "nono-pack-06-pocket-lantern",
+      "order": 6,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Pocket Lantern 8×8",
+      "title": "Twilight Brass Lantern",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Glowing Brass Lantern",
+      "revealToast": "Warm amber wick lit spotless—zero guessing along the trail!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "colClues": [
+        [
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 36
+      }
+    },
+    {
+      "id": "nono-pack-07-hourglass",
+      "order": 7,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Hourglass 8×8",
+      "title": "Brass Studio Hourglass",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Turned Brass Hourglass",
+      "revealToast": "Golden sand flowing smooth—every single grain accounted for!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rowClues": [
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "colClues": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 1,
+        "filledCells": 40
+      }
+    },
+    {
+      "id": "nono-pack-08-fountain-pen",
+      "order": 8,
+      "type": "nonogram",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Fountain Pen 8×8",
+      "title": "Press-Charcoal Fountain Nib",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink this miniature icon.",
+      "revealTitle": "Gold-Nib Fountain Pen",
+      "revealToast": "Dip-pen nib inked sharp—ready to sign our grand omnibus!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ]
+      ],
+      "colClues": [
+        [
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 36
+      }
+    }
+  ],
+  "bonusCrossWordleBoards": [
+    {
+      "id": "cw24-25-scold-sheet",
+      "order": 25,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Matinee Stage Galley",
+      "subtitle": "Weave SCOLD, EXTRA, and DRAMA across twenty-one tiles in eleven swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "SEHUD",
+        "E#E#M",
+        "XATLR",
+        "R#C#R",
+        "TROEA"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#Y",
+        "YYGXY",
+        "X#X#X",
+        "GYYYG"
+      ],
+      "solutionGrid": [
+        "SCOLD",
+        "H#U#R",
+        "EXTRA",
+        "E#E#M",
+        "TERRA"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCOLD",
+            "clue": "Wag an admonishing finger at a cheeky backstage cat"
+          },
+          {
+            "row": 2,
+            "word": "EXTRA",
+            "clue": "Welcome bonus encores—or silent crowd actor on set"
+          },
+          {
+            "row": 4,
+            "word": "TERRA",
+            "clue": "Latin earth—paired cleanly with 'firma' underfoot"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SHEET",
+            "clue": "Crisp archival folio pressed fresh from cotton pulp"
+          },
+          {
+            "col": 2,
+            "word": "OUTER",
+            "clue": "Perimeter rim surrounding a Letter Wheel centerpiece"
+          },
+          {
+            "col": 4,
+            "word": "DRAMA",
+            "clue": "High theatrical stakes glowing warm under footlights"
+          }
+        ]
+      },
+      "revealToast": "Matinee Stage aligned emerald—DRAMA and SHEET glow crisp!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-26-lilac-lunch",
+      "order": 26,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Garden Noon Galley",
+      "subtitle": "Align LILAC, LIGHT, and CATCH smoothly in just ten brisk swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "LATCC",
+        "I#C#H",
+        "IHGAN",
+        "A#I#L",
+        "HTCUH"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "X#X#X",
+        "YYGXY",
+        "X#Y#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "LILAC",
+        "U#I#A",
+        "NIGHT",
+        "C#H#C",
+        "HATCH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LILAC",
+            "clue": "Fragrant pale violet blossom heralding warm spring air"
+          },
+          {
+            "row": 2,
+            "word": "NIGHT",
+            "clue": "Velvet starry canvas crowning every grand issue cover"
+          },
+          {
+            "row": 4,
+            "word": "HATCH",
+            "clue": "Cleverly dream up a plan—or hinged wooden deck door"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LUNCH",
+            "clue": "Midday cafe break paired ideally with a brisk Mini grid"
+          },
+          {
+            "col": 2,
+            "word": "LIGHT",
+            "clue": "Warm amber lantern beam—or effortless breezy touch"
+          },
+          {
+            "col": 4,
+            "word": "CATCH",
+            "clue": "Snag the gilded carousel ring—or spot a sly detail"
+          }
+        ]
+      },
+      "revealToast": "Garden Noon solved in ten smooth swaps—LILAC and LIGHT shine!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-27-motif-moody",
+      "order": 27,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Regatta Galley",
+      "subtitle": "Cross MOTIF, YACHT, and TONIC cleanly in eleven press-room swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "MIITF",
+        "S#R#O",
+        "ACNDO",
+        "O#O#E",
+        "YHIWT"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "X#X#X",
+        "XXGXY",
+        "Y#Y#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "MOTIF",
+        "O#O#I",
+        "OWNER",
+        "D#I#S",
+        "YACHT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "MOTIF",
+            "clue": "Recurring ornamental design thread across ten volumes"
+          },
+          {
+            "row": 2,
+            "word": "OWNER",
+            "clue": "Proud keeper of a well-thumbed omnibus collection"
+          },
+          {
+            "row": 4,
+            "word": "YACHT",
+            "clue": "Sleek varnished pleasure cruiser moored near bright sails"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "MOODY",
+            "clue": "Broodingly atmospheric—like twilight fog on a pier"
+          },
+          {
+            "col": 2,
+            "word": "TONIC",
+            "clue": "Crisp fizzy quinine mixer—or lively invigorating boost"
+          },
+          {
+            "col": 4,
+            "word": "FIRST",
+            "clue": "Opening edition—as in prized collector's ___ printing"
+          }
+        ]
+      },
+      "revealToast": "Harbor Regatta locked clean—YACHT and TONIC gleam emerald!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-28-dealt-drove",
+      "order": 28,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Express Card Galley",
+      "subtitle": "Pair DEALT, AGENT, and TRAIN smoothly across twenty-one brass tiles.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "DIEET",
+        "G#O#V",
+        "LAENR",
+        "R#T#A",
+        "EMAGN"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#X",
+        "XYGXY",
+        "Y#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "DEALT",
+        "R#G#R",
+        "OMEGA",
+        "V#N#I",
+        "EATEN"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "DEALT",
+            "clue": "Distributed crisp playing cards around the parlor table"
+          },
+          {
+            "row": 2,
+            "word": "OMEGA",
+            "clue": "Final Greek alphabet letter closing the full sequence"
+          },
+          {
+            "row": 4,
+            "word": "EATEN",
+            "clue": "Polished off completely—like warm morning almond tarts"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "DROVE",
+            "clue": "Piloted a vintage touring car along alpine switchbacks"
+          },
+          {
+            "col": 2,
+            "word": "AGENT",
+            "clue": "Undercover spy—or theatrical talent representative"
+          },
+          {
+            "col": 4,
+            "word": "TRAIN",
+            "clue": "Gleaming steam express curving smoothly across viaducts"
+          }
+        ]
+      },
+      "revealToast": "Express Card Galley aligned—all aboard the brass TRAIN!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-29-bench-blast",
+      "order": 29,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Artisan Suite Galley",
+      "subtitle": "Interlock BENCH, NOMAD, and HOTEL cleanly in eleven brisk swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "BADEH",
+        "D#E#S",
+        "CNMAL",
+        "T#O#O",
+        "TAIIL"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "X#X#X",
+        "XXGYX",
+        "X#Y#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "BENCH",
+        "L#O#O",
+        "ADMIT",
+        "S#A#E",
+        "TIDAL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "BENCH",
+            "clue": "Seasoned timber carving table holding chisels and gears"
+          },
+          {
+            "row": 2,
+            "word": "ADMIT",
+            "clue": "Confess sheepishly—or punch a crimson fairground pass"
+          },
+          {
+            "row": 4,
+            "word": "TIDAL",
+            "clue": "Rising and ebbing rhythmically along coastal harbors"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "BLAST",
+            "clue": "Joyful lively evening—or crisp brass trumpet fanfare"
+          },
+          {
+            "col": 2,
+            "word": "NOMAD",
+            "clue": "Restless traveler roaming freely across ten worlds"
+          },
+          {
+            "col": 4,
+            "word": "HOTEL",
+            "clue": "Grand gilt-lobby inn welcoming evening puzzle guests"
+          }
+        ]
+      },
+      "revealToast": "Artisan Suite checked in spotless—BENCH and HOTEL gleam!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-30-qualm-quote",
+      "order": 30,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Country Manor Galley",
+      "subtitle": "Link QUALM, QUOTE, and MANOR smoothly in just ten clean swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "QARUM",
+        "T#E#O",
+        "NATLO",
+        "E#U#R",
+        "EFOLR"
+      ],
+      "initialFeedback": [
+        "GYYYG",
+        "Y#Y#Y",
+        "YXGXY",
+        "X#X#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "QUALM",
+        "U#L#A",
+        "OFTEN",
+        "T#E#O",
+        "ERROR"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "QUALM",
+            "clue": "Tiny uneasy second thought before locking a guess"
+          },
+          {
+            "row": 2,
+            "word": "OFTEN",
+            "clue": "Time and again—like reaching for one more Mini grid"
+          },
+          {
+            "row": 4,
+            "word": "ERROR",
+            "clue": "Sneaky grid slip caught immediately by zero-trust proof"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "QUOTE",
+            "clue": "Witty aphorism hidden crisp inside a Cryptogram cipher"
+          },
+          {
+            "col": 2,
+            "word": "ALTER",
+            "clue": "Adjust a tailored velvet jacket—or tweak a clue neatly"
+          },
+          {
+            "col": 4,
+            "word": "MANOR",
+            "clue": "Ivy-draped grand estate hosting classic parlor mysteries"
+          }
+        ]
+      },
+      "revealToast": "Country Manor cracked in ten crisp swaps—not one QUALM left!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-31-stuff-shape",
+      "order": 31,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Harbor Fleet Galley",
+      "subtitle": "Weave STUFF, UNITE, and FLEET cleanly in twelve thoughtful swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "SETCF",
+        "P#L#N",
+        "HUITF",
+        "K#E#L",
+        "EEAJT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#X#X",
+        "YXGXX",
+        "X#Y#Y",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "STUFF",
+        "H#N#L",
+        "ALIKE",
+        "P#T#E",
+        "EJECT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "STUFF",
+            "clue": "Treasured curiosities filling a watchmaker's cabinet"
+          },
+          {
+            "row": 2,
+            "word": "ALIKE",
+            "clue": "Cut from the very same cloth—like two peas in a pod"
+          },
+          {
+            "row": 4,
+            "word": "EJECT",
+            "clue": "Pop a vintage cassette cleanly out of the deck"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SHAPE",
+            "clue": "Crisp unmistakable silhouette of a carved wooden horse"
+          },
+          {
+            "col": 2,
+            "word": "UNITE",
+            "clue": "Bring ten distinct worlds together into one grand book"
+          },
+          {
+            "col": 4,
+            "word": "FLEET",
+            "clue": "Armada of tall wooden schooners—or swift on one's feet"
+          }
+        ]
+      },
+      "revealToast": "Harbor Fleet aligned emerald—UNITE and SHAPE lock home!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-32-squat-saint",
+      "order": 32,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Board #32 Trend Galley",
+      "subtitle": "Crown Board #32 crossing IMAGE, USAGE, and TREND in twelve crisp swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "SGRRT",
+        "I#E#N",
+        "GQAES",
+        "A#N#A",
+        "TAUMD"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#Y",
+        "YXGYX",
+        "Y#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "SQUAT",
+        "A#S#R",
+        "IMAGE",
+        "N#G#N",
+        "TREAD"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SQUAT",
+            "clue": "Low and sturdy—like a stout cast-iron cocoa kettle"
+          },
+          {
+            "row": 2,
+            "word": "IMAGE",
+            "clue": "Sharp museum-grade illustration framing a hero cover"
+          },
+          {
+            "row": 4,
+            "word": "TREAD",
+            "clue": "Patterned wooden stair step—or walk softly on thin ice"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SAINT",
+            "clue": "Remarkably patient figure—or alpine rescue Bernard"
+          },
+          {
+            "col": 2,
+            "word": "USAGE",
+            "clue": "Proper editorial diction kept sharp and natural"
+          },
+          {
+            "col": 4,
+            "word": "TREND",
+            "clue": "Rising wave of classic print craft over noisy clutter"
+          }
+        ]
+      },
+      "revealToast": "Thirty-two Brass Cross-Wordles mastered—grand studio salute!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "bonusClockworkJumbleBoards": [
+    {
+      "id": "cj-25-game-plan",
+      "order": 25,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Parlor Chess Blueprint",
+      "riddleSetup": "Why did the chess club president sketch every rook opening onto crisp archival linen before Friday night?",
+      "punchlinePrompt": "She loved arriving with a spotless —",
+      "punchlineAnswer": "GAME PLAN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CHURN",
+          "scrambled": "UCHNR",
+          "circledIndices": [
+            4
+          ]
+        },
+        {
+          "word": "PUDGY",
+          "scrambled": "DPUYG",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "ANIMAL",
+          "scrambled": "LMAINA",
+          "circledIndices": [
+            0,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "NATIVE",
+          "scrambled": "VIETNA",
+          "circledIndices": [
+            1,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "NPGAMLAE",
+      "revealToast": "Checkmate in three—every rook aligned to the GAME PLAN!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-26-fast-lane",
+      "order": 26,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Express Dining Car",
+      "riddleSetup": "Where did the hurried gourmet insist on sitting aboard the gleaming brass express to Paris?",
+      "punchlinePrompt": "Strictly in the —",
+      "punchlineAnswer": "FAST LANE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SWOON",
+          "scrambled": "WOSNO",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "PANSY",
+          "scrambled": "NSPYA",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "FAMILY",
+          "scrambled": "LMIAYF",
+          "circledIndices": [
+            0,
+            4
+          ]
+        },
+        {
+          "word": "TALENT",
+          "scrambled": "LTANTE",
+          "circledIndices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "SNAFLTAE",
+      "revealToast": "Full steam past every stop—cruising down the FAST LANE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-27-wide-open",
+      "order": 27,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Conservatory Skylight",
+      "riddleSetup": "When the greenhouse keeper cranked all twelve brass glass panels back for starry spring air, how did the dome feel?",
+      "punchlinePrompt": "Gloriously —",
+      "punchlineAnswer": "WIDE OPEN",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CHIRP",
+          "scrambled": "IPHCR",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "DELAY",
+          "scrambled": "EAYLD",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "PROVEN",
+          "scrambled": "NPEROV",
+          "circledIndices": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "word": "FELLOW",
+          "scrambled": "ELFWLO",
+          "circledIndices": [
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "IPDEOENW",
+      "revealToast": "Starlight pouring straight through—the roof stands WIDE OPEN!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-28-true-blue",
+      "order": 28,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Limoges Cobalt Glaze",
+      "riddleSetup": "How did the porcelain master describe the rare sapphire pigment that never once faded in the kiln?",
+      "punchlinePrompt": "Unmistakably —",
+      "punchlineAnswer": "TRUE BLUE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "DECAL",
+          "scrambled": "EADLC",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "FOYER",
+          "scrambled": "YEORF",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "YOGURT",
+          "scrambled": "RUOGTY",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "NUMBER",
+          "scrambled": "EBRUNM",
+          "circledIndices": [
+            1,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "ELERUTUB",
+      "revealToast": "Fired spotless at midnight—pure archival TRUE BLUE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-29-first-rate",
+      "order": 29,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Rare Stamp Auction",
+      "riddleSetup": "What did the philatelist exclaim after spotting a mint 1860 alpine postage engraving under her loupe?",
+      "punchlinePrompt": "That engraving is —",
+      "punchlineAnswer": "FIRST RATE",
+      "punchlinePattern": [
+        5,
+        4
+      ],
+      "words": [
+        {
+          "word": "WHARF",
+          "scrambled": "HFRAW",
+          "circledIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "IMPLY",
+          "scrambled": "YPIML",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "PATENT",
+          "scrambled": "ETPNTA",
+          "circledIndices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word": "SPRING",
+          "scrambled": "RGPNSI",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "ARFITETSR",
+      "revealToast": "Gavel struck sharp—undeniably FIRST RATE craft!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-30-good-form",
+      "order": 30,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Alpine Ski Judges",
+      "riddleSetup": "Why did all five Swiss chalet judges raise brass ten-point paddles after the skier's flawless landing?",
+      "punchlinePrompt": "She displayed impeccable —",
+      "punchlineAnswer": "GOOD FORM",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "POUND",
+          "scrambled": "DNOUP",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "TEMPO",
+          "scrambled": "PMEOT",
+          "circledIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word": "ORANGE",
+          "scrambled": "EOGRNA",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "FORGET",
+          "scrambled": "GTEOFR",
+          "circledIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "circledLetterBank": "ODMORGFO",
+      "revealToast": "Crisp powder landing—all five judges applaud GOOD FORM!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-31-clean-cut",
+      "order": 31,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Scherenschnitte Master",
+      "riddleSetup": "How did the gallery critic praise the Swiss paper artist's razor-sharp silhouetted ibex broadsheet?",
+      "punchlinePrompt": "Every edge looked remarkably —",
+      "punchlineAnswer": "CLEAN CUT",
+      "punchlinePattern": [
+        5,
+        3
+      ],
+      "words": [
+        {
+          "word": "PIANO",
+          "scrambled": "AONPI",
+          "circledIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word": "AUDIT",
+          "scrambled": "IAUTD",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "OBJECT",
+          "scrambled": "CTEJOB",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "SOCIAL",
+          "scrambled": "CAOSLI",
+          "circledIndices": [
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "ANUTECCL",
+      "revealToast": "Zero stray paper snips—impeccably CLEAN CUT!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-32-grand-slam",
+      "order": 32,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Milestone Bridge Finale",
+      "riddleSetup": "When the Sunday bridge quartet bid all thirteen tricks on Board #32 without dropping one card, what had they won?",
+      "punchlinePrompt": "An unforgettable —",
+      "punchlineAnswer": "GRAND SLAM",
+      "punchlinePattern": [
+        5,
+        4
+      ],
+      "words": [
+        {
+          "word": "MIGHT",
+          "scrambled": "HMTIG",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "WOMAN",
+          "scrambled": "OMWNA",
+          "circledIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "word": "VENDOR",
+          "scrambled": "RNDOEV",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "CASUAL",
+          "scrambled": "LSAACU",
+          "circledIndices": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "MGANDRASL",
+      "revealToast": "Thirty-two Clockwork Jumbles cracked—a sweeping GRAND SLAM!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ]
+}

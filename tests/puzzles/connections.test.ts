@@ -159,6 +159,10 @@ describe('Connections Engine', () => {
     }
     expect(loser.status).toBe('lost');
     expect(loser.mistakesMade).toBe(4);
+    expect(computeConnectionsProgressPercent(loser, SAMPLE_CONN)).toBe(0);
+    expect(
+      computeConnectionsProgressPercent({ ...loser, solvedGroupIds: ['g1', 'g2'] }, SAMPLE_CONN),
+    ).toBe(50);
   });
 
   it('ZERO-SPOILER LAW: ConnectionsView NEVER auto-reveals unsolved category names or answers on loss', () => {

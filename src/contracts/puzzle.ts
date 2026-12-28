@@ -31,7 +31,16 @@ export type PuzzleKind =
   | 'gilded-calcudoku'
   | 'lantern-gallery'
   | 'cross-wordle'
-  | 'clockwork-jumble';
+  | 'clockwork-jumble'
+  | 'brass-filigree'
+  | 'golden-thread'
+  | 'brass-kakuro'
+  | 'lantern-tents'
+  | 'clockwork-skyscrapers'
+  | 'starlight-battle'
+  | 'clockwork-tectonic'
+  | 'brass-hitori'
+  | 'brass-nurikabe';
 
 export type ViewportMode = 'portrait-tight' | 'portrait' | 'landscape' | 'desktop';
 

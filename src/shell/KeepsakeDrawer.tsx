@@ -148,7 +148,7 @@ const WatchmakerGearGlyph: React.FC<{ inkHex: string; glyph: string; engaged?: b
   </svg>
 );
 
-/** Engraved Golden Collector Keepsake Stamp SVG unlocked when an issue's 5-letter Back-Cover Vault chimes (Vol 1..7: CHIME / CHART / TEMPO / RAILS / PETAL / FLARE / WALTZ) */
+/** Engraved Golden Collector Keepsake Stamp SVG unlocked when an issue's 5-letter Back-Cover Vault chimes (Vol 1..10: CHIME..MIRTH) */
 const GoldenEscapementStamp: React.FC<{
   label: string;
   answerWord?: string;
@@ -167,7 +167,13 @@ const GoldenEscapementStamp: React.FC<{
               ? 'PRISM'
               : issueNumber === 7
                 ? '3 / 4'
-                : '12:15';
+                : issueNumber === 8
+                  ? 'NO. 08'
+                  : issueNumber === 9
+                    ? 'NO. 09'
+                    : issueNumber === 10
+                      ? 'NO. 10'
+                      : '12:15';
   const shortHeader =
     label.length > 13
       ? issueNumber === 2
@@ -182,7 +188,13 @@ const GoldenEscapementStamp: React.FC<{
                 ? 'FRESNEL'
                 : issueNumber === 7
                   ? 'GOLDEN BATON'
-                  : 'ESCAPEMENT'
+                  : issueNumber === 8
+                    ? 'CROISSANT'
+                    : issueNumber === 9
+                      ? 'SNOWGLOBE'
+                      : issueNumber === 10
+                        ? 'CAROUSEL'
+                        : 'ESCAPEMENT'
       : label;
   return (
     <svg
@@ -489,6 +501,84 @@ const CollectorStampMedallion: React.FC<{
           <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M16 36 L19 23 M22 37 L23.5 22 M28 37 V21 M34 37 L32.5 22 M40 36 L37 23" />
             <path d="M28 13 L29.4 16.2 L32.6 17.5 L29.4 18.8 L28 21.6 L26.6 18.8 L23.4 17.5 L26.6 16.2 Z" />
+          </g>
+        );
+      case 'award-25-conservatory-virtuoso':
+        // Engraved brass morning-glory gramophone horn + turntable box
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="18" y="32" width="16" height="6" rx="1" />
+            <path d="M22 32 V26 Q22 20 30 18 L38 15 Q39 22 34 27 L25 28" />
+            <ellipse cx="36.5" cy="20.5" rx="2.8" ry="5.5" transform="rotate(-18 36.5 20.5)" />
+          </g>
+        );
+      case 'award-26-conservatory-vault':
+        // Antique pyramid brass metronome with swinging pendulum
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="28,15 37,38 19,38" />
+            <line x1="21" y1="32" x2="35" y2="32" />
+            <line x1="28" y1="35" x2="35" y2="19" strokeWidth="1.7" />
+            <circle cx="33.5" cy="22.5" r="2" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-27-glass-dragonfly-painter':
+        // Symmetrical clockwork stained-glass dragonfly
+        return (
+          <g stroke={motifStroke} strokeWidth="1.45" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="28" y1="16" x2="28" y2="39" strokeWidth="1.8" />
+            <circle cx="28" cy="18" r="2.2" />
+            <path d="M28 22 C22 17, 15 19, 16 24 C17 27, 23 26, 28 24" />
+            <path d="M28 22 C34 17, 41 19, 40 24 C39 27, 33 26, 28 24" />
+            <path d="M28 26 C23 26, 17 29, 19 32 C21 34, 25 31, 28 28" />
+            <path d="M28 26 C33 26, 39 29, 37 32 C35 34, 31 31, 28 28" />
+          </g>
+        );
+      case 'award-28-apothecary-hawkeye':
+        // Engraved apothecary bottle & jeweler loupe
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="20" y="16" width="6" height="3.5" rx="0.8" />
+            <path d="M21 19.5 V23 L17.5 27.5 V37 H28.5 V27.5 L25 23 V19.5" />
+            <circle cx="34" cy="27" r="5" />
+            <line x1="37.5" y1="30.5" x2="40.5" y2="35" strokeWidth="1.8" />
+          </g>
+        );
+      case 'award-29-jazz-maestra-encore':
+        // Concentric vinyl record & brass tonearm
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round">
+            <circle cx="26.5" cy="27.5" r="10.5" />
+            <circle cx="26.5" cy="27.5" r="6.2" strokeDasharray="5 3" />
+            <circle cx="26.5" cy="27.5" r="2.2" fill={motifStroke} stroke="none" />
+            <path d="M39 18 L38 29 L33.5 32.5" strokeWidth="1.7" />
+          </g>
+        );
+      case 'award-30-arcade2-trailblazer':
+        // Eight-point brass compass gear star
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinejoin="round">
+            <polygon points="28,15 30.8,23.5 39.5,20.5 33,27.5 40,31 31.5,32 33.5,39.5 28,33.5 22.5,39.5 24.5,32 16,31 23,27.5 16.5,20.5 25.2,23.5" />
+            <circle cx="28" cy="27.5" r="2.6" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-31-logic-architect':
+        // Architectural drafting set-square & brass dividers
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="17,37 17,17 38,37" />
+            <polygon points="20.5,33.5 20.5,24.5 29.5,33.5" />
+            <path d="M29 16 L36 30 M29 16 L24 27" />
+            <circle cx="29" cy="16" r="1.8" fill={motifStroke} stroke="none" />
+          </g>
+        );
+      case 'award-32-grand-anthology-polymath':
+        // Grand Anthology Polymath Crest Crown with 3 facets
+        return (
+          <g stroke={motifStroke} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 33 L15.5 21 L22.5 26 L28 16.5 L33.5 26 L40.5 21 L39 33 Z" />
+            <line x1="17" y1="36.5" x2="39" y2="36.5" strokeWidth="1.8" />
+            <circle cx="28" cy="27.5" r="2" fill={motifStroke} stroke="none" />
           </g>
         );
       case 'award-12-connections-master':
@@ -818,12 +908,13 @@ export function formatAlmanacShortSubtitle(
   loadedManifest?: VolumeManifest | null,
 ): string {
   if (isArcadeVolume(vol.volumeId, vol.editionLabel)) {
-    return 'Brass Arcade';
+    return vol.volumeId === 'arcade2' ? 'Brass Arcade II' : 'Brass Arcade';
   }
   const raw = (vol.subtitle || loadedManifest?.subtitle || vol.title || '').trim();
   if (!raw) return `Issue ${String(vol.issueNumber).padStart(2, '0')}`;
   if (/pocket watch/i.test(raw)) return 'Pocket Watch';
   if (/archipelago/i.test(raw)) return 'Archipelago';
+  if (/conservatory|gramophone/i.test(raw)) return 'Conservatory';
   return raw.replace(/^(Inside the|The)\s+/i, '').trim() || raw;
 }
 
@@ -1023,6 +1114,17 @@ function inspectStudioProgress(
   };
 }
 
+const ARCADE2_KEEPSAKE_META = {
+  editionStamp: 'ARCADE EDITION · VOL. II',
+  title: 'THE BRASS ARCADE II',
+  tagline: 'Nine classic logic & word presses—over 115 solver-proven boards.',
+  teaserNote:
+    'Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.',
+  grandCompletePostscript:
+    'All nine Brass Arcade Vol. 2 classics mastered—the Watchmaker awards you the Master Folio Seal!',
+  totalGames: 9,
+} as const;
+
 export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   manifest,
   puzzles,
@@ -1074,12 +1176,6 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const [inspectedAwardId, setInspectedAwardId] = useState<string | null>(null);
   const awardDetailRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (inspectedAwardId && typeof awardDetailRef.current?.scrollIntoView === 'function') {
-      awardDetailRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
-  }, [inspectedAwardId]);
   const [fetchedStudioMedia, setFetchedStudioMedia] = useState<{
     puzzleId: string;
     inkUrl: string | null;
@@ -1144,10 +1240,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
   const isIssueComplete = totalPages > 0 && solvedCount >= totalPages;
   const issueNumPadded = String(manifest.issueNumber).padStart(2, '0');
   const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
+  const isArcade2 = currentVolId === 'arcade2';
   const arcadeMeta = getArcadeVolumeMeta();
   const currentIssueShelf = isArcade ? null : getIssueShelfEntry(manifest.issueNumber);
   const currentPostscript = isArcade
-    ? arcadeMeta?.grandCompletePostscript
+    ? isArcade2
+      ? ARCADE2_KEEPSAKE_META.grandCompletePostscript
+      : arcadeMeta?.grandCompletePostscript
     : currentIssueShelf?.grandCompletePostscript;
   const shelfIssues = useMemo(
     () =>
@@ -1241,17 +1340,57 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
     setInspectedAwardId(null);
   }, [currentVolId, manifest.issueNumber]);
 
-  const issue1Awards = useMemo(
-    () =>
-      evaluateKeepsakeAwards({
+  // Pass 19 [P1]: Always evaluate Issue No. 01 collector stamps against Vol. 1's own save & manifest
+  // (never the active sibling volume's save!), so opening Keepsake from Vol. 02 or Arcade still shows true 12/12!
+  const issue1Awards = useMemo(() => {
+    const isOnVol1 = currentVolId === 'vol1' && manifest.issueNumber === 1;
+    if (isOnVol1) {
+      return evaluateKeepsakeAwards({
         pages,
         puzzles,
         vaultCracked: isVaultCracked,
         blenderToolUsed,
         sessionSolvedCount,
-      }),
-    [pages, puzzles, isVaultCracked, blenderToolUsed, sessionSolvedCount],
-  );
+      });
+    }
+    const vol1Save = loadBookSave('vol1');
+    const vol1Manifest = loadedVolumeManifests?.vol1;
+    const vol1PagesFromEntries =
+      allVolumeEntries?.filter((e) => e.volumeId === 'vol1').map((e) => e.page) ?? [];
+    const vol1Pages: VolumePageRef[] =
+      vol1Manifest?.pages && vol1Manifest.pages.length > 0
+        ? vol1Manifest.pages
+        : vol1PagesFromEntries.length > 0
+          ? vol1PagesFromEntries
+          : Object.values(vol1Save.puzzles).map((env, idx) => ({
+              pageNumber: idx + 1,
+              puzzleId: env.puzzleId,
+              kind: env.kind,
+              title: env.puzzleId,
+              shortTitle: env.puzzleId,
+              subtitle: '',
+              estimatedMinutes: 3,
+              difficulty: 'easy',
+              dataUrl: '',
+            }));
+    return evaluateKeepsakeAwards({
+      pages: vol1Pages,
+      puzzles: vol1Save.puzzles,
+      vaultCracked: Boolean(vol1Save.vaultCracked),
+      blenderToolUsed,
+      sessionSolvedCount,
+    });
+  }, [
+    currentVolId,
+    manifest,
+    loadedVolumeManifests,
+    allVolumeEntries,
+    pages,
+    puzzles,
+    isVaultCracked,
+    blenderToolUsed,
+    sessionSolvedCount,
+  ]);
   const omnibusAwards = useMemo(
     () =>
       evaluateExpandedCollectorAwards({
@@ -1956,7 +2095,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
           </div>
           )}
 
-          {/* Watchmaker's & Grand Omnibus Collector Brass Stamps (24 bespoke seals across 2 frameless folio tabs — zero bubbles/boxes!) */}
+          {/* Watchmaker's & Grand Omnibus Collector Brass Stamps (32 bespoke seals across 2 frameless folio tabs — zero bubbles/boxes!) */}
           <div
             className="fb-keepsake-section"
             role="region"
@@ -2007,15 +2146,54 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   setInspectedAwardId(null);
                 }}
               >
-                Almanac &amp; Arcade ({earnedOmnibusCount}/12)
+                Almanac &amp; Arcade ({earnedOmnibusCount}/{omnibusAwards.length})
               </button>
             </div>
 
             <p className="fb-awards-subtitle">
               {awardsTab === 'omnibus'
-                ? 'Twelve cross-volume and Brass Arcade folio seals honoring sharp logic, curated mini-books, and every volume in the anthology.'
-                : activeAwardsCatalog.gallerySubtitle}
+                ? 'Twenty brass folio seals across every volume in the anthology—Issue No. 03 Conservatory, Brass Arcade, and all 35 classics. Tap any seal to inspect unlock criteria.'
+                : `${activeAwardsCatalog.gallerySubtitle} Tap any seal to inspect unlock criteria.`}
             </p>
+
+            {inspectedAward && (
+              <div
+                ref={awardDetailRef}
+                data-testid="award-detail-caption"
+                className="fb-award-detail-slip"
+                data-unlocked={inspectedAward.unlocked ? 'true' : 'false'}
+                style={
+                  {
+                    '--award-accent': inspectedAward.parchmentInkHex,
+                  } as React.CSSProperties
+                }
+                role="status"
+                aria-live="polite"
+              >
+                <div className="fb-award-detail-head">
+                  <span className="fb-award-detail-title">{inspectedAward.stamp.title}</span>
+                  <span className="fb-award-detail-badge fb-tabular">
+                    {inspectedAward.unlocked
+                      ? '✦ Stamped'
+                      : `${inspectedAward.progressCurrent} / ${inspectedAward.progressTarget}`}
+                  </span>
+                  <button
+                    type="button"
+                    className="fb-btn fb-award-detail-dismiss"
+                    aria-label="Close stamp criteria"
+                    onClick={() => setInspectedAwardId(null)}
+                  >
+                    ×
+                  </button>
+                </div>
+                <p className="fb-award-detail-criteria">{inspectedAward.stamp.criteria}</p>
+                {inspectedAward.unlocked && (
+                  <p className="fb-award-detail-quip">
+                    &ldquo;{inspectedAward.stamp.ribbonQuip}&rdquo;
+                  </p>
+                )}
+              </div>
+            )}
 
             <div className="fb-awards-grid">
               {collectorAwards.map((award) => {
@@ -2053,36 +2231,6 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 );
               })}
             </div>
-
-            {inspectedAward && (
-              <div
-                ref={awardDetailRef}
-                className="fb-award-detail-slip"
-                data-unlocked={inspectedAward.unlocked ? 'true' : 'false'}
-                style={
-                  {
-                    '--award-accent': inspectedAward.parchmentInkHex,
-                  } as React.CSSProperties
-                }
-                role="status"
-                aria-live="polite"
-              >
-                <div className="fb-award-detail-head">
-                  <span className="fb-award-detail-title">{inspectedAward.stamp.title}</span>
-                  <span className="fb-award-detail-badge fb-tabular">
-                    {inspectedAward.unlocked
-                      ? '✦ Stamped'
-                      : `${inspectedAward.progressCurrent} / ${inspectedAward.progressTarget}`}
-                  </span>
-                </div>
-                <p className="fb-award-detail-criteria">{inspectedAward.stamp.criteria}</p>
-                {inspectedAward.unlocked && (
-                  <p className="fb-award-detail-quip">
-                    &ldquo;{inspectedAward.stamp.ribbonQuip}&rdquo;
-                  </p>
-                )}
-              </div>
-            )}
           </div>
 
           {/* Cross-Volume Hand-Colored Studio Keepsake Masterpiece Gallery (aggregates gm_artwork_* across ALL published volumes!) */}
@@ -2126,11 +2274,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                         onClick={() => onSelectPage(item.page, item.volumeId)}
                       >
                         <span className="fb-studio-masterpiece-frame">
-                          <img
-                            src={item.artworkDataUrl}
-                            alt={`Hand-colored ${item.page.shortTitle}`}
-                            className="fb-studio-masterpiece-img"
-                          />
+                          {item.artworkDataUrl.trim().length > 0 && (
+                            <img
+                              src={item.artworkDataUrl}
+                              alt={`Hand-colored ${item.page.shortTitle}`}
+                              className="fb-studio-masterpiece-img"
+                            />
+                          )}
                         </span>
                         <span className="fb-studio-masterpiece-caption">
                           <span
@@ -2215,13 +2365,13 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 onClick={() => onSelectPage(studio.page)}
               >
                 <span className="fb-studio-thumb-frame" aria-hidden="true">
-                  {studio.artworkDataUrl ? (
+                  {studio.artworkDataUrl && studio.artworkDataUrl.trim().length > 0 ? (
                     <img
                       src={studio.artworkDataUrl}
                       alt=""
                       className="fb-studio-thumb-img fb-studio-thumb-img--colored"
                     />
-                  ) : studioThumbSrc && !thumbFailed ? (
+                  ) : studioThumbSrc && studioThumbSrc.trim().length > 0 && !thumbFailed ? (
                     <img
                       src={studioThumbSrc}
                       alt=""
@@ -2460,7 +2610,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                       style={{ backgroundColor: issue.accentHex }}
                       aria-hidden="true"
                     >
-                      {showCover && coverPath ? (
+                      {showCover && coverPath && resolveAssetUrl(coverPath).trim().length > 0 ? (
                         <img
                           src={resolveAssetUrl(coverPath)}
                           alt=""
@@ -2515,6 +2665,7 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                 .map((extraVol) => {
                   const slugKey = `extra-${extraVol.volumeId}`;
                   const isExtraArcade = isArcadeVolume(extraVol.volumeId, extraVol.editionLabel);
+                  const isExtraArcade2 = extraVol.volumeId === 'arcade2';
                   const showCover = Boolean(extraVol.coverArtUrl && !failedShelfSlugs[slugKey]);
                   const accent =
                     extraVol.accentHex ?? (isExtraArcade ? arcadeMeta?.accentHex : undefined) ?? '#653C78';
@@ -2522,7 +2673,11 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                   const totalNum =
                     extraManifest?.pages.length ??
                     extraVol.pageCount ??
-                    (isExtraArcade ? arcadeMeta?.totalGames : undefined) ??
+                    (isExtraArcade2
+                      ? ARCADE2_KEEPSAKE_META.totalGames
+                      : isExtraArcade
+                        ? arcadeMeta?.totalGames
+                        : undefined) ??
                     0;
                   const solvedNum = countSolvedPagesForVolume({
                     volumeId: extraVol.volumeId,
@@ -2544,7 +2699,9 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                         style={{ backgroundColor: accent }}
                         aria-hidden="true"
                       >
-                        {showCover && extraVol.coverArtUrl ? (
+                        {showCover &&
+                        extraVol.coverArtUrl &&
+                        resolveAssetUrl(extraVol.coverArtUrl).trim().length > 0 ? (
                           <img
                             src={resolveAssetUrl(extraVol.coverArtUrl)}
                             alt=""
@@ -2561,18 +2718,33 @@ export const KeepsakeDrawer: React.FC<KeepsakeDrawerProps> = ({
                       </div>
                       <div className="fb-vol2-copy">
                         <p className="fb-vol2-issue-tag fb-tabular" style={{ color: accent }}>
-                          {(isExtraArcade ? arcadeMeta?.editionStamp : null) ?? extraVol.editionLabel} · {tally}
+                          {(isExtraArcade2
+                            ? ARCADE2_KEEPSAKE_META.editionStamp
+                            : isExtraArcade
+                              ? arcadeMeta?.editionStamp
+                              : null) ?? extraVol.editionLabel}{' '}
+                          · {tally}
                         </p>
                         <h4 className="fb-vol2-title">
-                          {isExtraArcade
-                            ? extraVol.subtitle || arcadeMeta?.title || extraVol.title
-                            : extraVol.subtitle || extraVol.title}
+                          {isExtraArcade2
+                            ? extraVol.subtitle || ARCADE2_KEEPSAKE_META.title
+                            : isExtraArcade
+                              ? extraVol.subtitle || arcadeMeta?.title || extraVol.title
+                              : extraVol.subtitle || extraVol.title}
                         </h4>
-                        {isExtraArcade && arcadeMeta && (
+                        {isExtraArcade2 ? (
                           <>
-                            <p className="fb-vol2-tagline">{arcadeMeta.tagline}</p>
-                            <p className="fb-vol2-desc">{arcadeMeta.teaserNote}</p>
+                            <p className="fb-vol2-tagline">{ARCADE2_KEEPSAKE_META.tagline}</p>
+                            <p className="fb-vol2-desc">{ARCADE2_KEEPSAKE_META.teaserNote}</p>
                           </>
+                        ) : (
+                          isExtraArcade &&
+                          arcadeMeta && (
+                            <>
+                              <p className="fb-vol2-tagline">{arcadeMeta.tagline}</p>
+                              <p className="fb-vol2-desc">{arcadeMeta.teaserNote}</p>
+                            </>
+                          )
                         )}
                         {onSelectVolume && (
                           <button

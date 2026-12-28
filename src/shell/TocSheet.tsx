@@ -12,7 +12,7 @@
  *       1280x800+ Desktop: Symmetrical 3-col gallery (5 pages) or spacious 3-4 col gallery (11-12 pages)
  */
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   resolveAssetUrl,
   type VolumeManifest,
@@ -21,6 +21,7 @@ import {
 import {
   CURATED_PLAYLISTS,
   filterCrossVolumeEntriesByFolio,
+  formatCuratedPlaylistTitle,
   getCuratedPlaylistById,
   resolveCuratedPlaylistEntries,
   type CrossVolumePageEntry,
@@ -126,6 +127,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     () => (folioFilter?.mode ?? 'all') === 'custom',
   );
   const shelfRef = useRef<HTMLOListElement | null>(null);
+  const volNavRef = useRef<HTMLElement | null>(null);
   const [vol2ImgFailed, setVol2ImgFailed] = useState(false);
   const [failedVolThumbs, setFailedVolThumbs] = useState<Record<string, boolean>>({});
 
@@ -133,6 +135,15 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   const pages = manifest.pages;
   const currentVolId = activeVolumeId ?? manifest.volumeId;
   const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
+  const isArcade2 = currentVolId === 'arcade2';
+
+  // Auto-reveal active volume tab inside scrollable 4-5+ volume shelves on mobile Portrait
+  useEffect(() => {
+    const activeBtn = volNavRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [currentVolId, publishedVolumes?.length]);
   const arcadeMeta = getArcadeVolumeMeta();
   const hasMultipleVolumes = Boolean(publishedVolumes && publishedVolumes.length > 1);
   const showVolumeSwitcher = Boolean(onSelectVolume) && hasMultipleVolumes;
@@ -334,11 +345,14 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     activeFilter.activePresetId
       ? (GAME_MODE_CATALOG.folioPresets.find((p) => p.id === activeFilter.activePresetId) ?? null)
       : null;
+  const activeCuratedPlaylistDisplayTitle = activeCuratedPlaylist
+    ? formatCuratedPlaylistTitle(activeCuratedPlaylist, visibleEntries.length)
+    : null;
   const activeFolioTitle =
     !showFilterBar || activeFilter.mode === 'all'
       ? null
-      : activeCuratedPlaylist
-        ? activeCuratedPlaylist.title
+      : activeCuratedPlaylistDisplayTitle
+        ? activeCuratedPlaylistDisplayTitle
         : activeLegacyPreset
           ? activeLegacyPreset.title
           : activeMoodMeta
@@ -426,7 +440,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
           <div className="fb-hub-landscape-title">
             <span className="fb-hub-landscape-kicker fb-tabular">
-              {isArcade ? 'Arcade' : `Issue ${issuePadded}`}
+              {isArcade ? (isArcade2 ? 'Arcade II' : 'Arcade') : `Issue ${issuePadded}`}
             </span>
             <span className="fb-hub-landscape-tally fb-tabular">
               {solvedCount}/{pages.length} Stamped
@@ -475,7 +489,9 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
         <div className="fb-toc-heading-block">
           <div className="fb-hub-title-group">
-            <h1 className="fb-toc-title">{isArcade ? 'The Brass Arcade' : 'Puzzle Gallery'}</h1>
+            <h1 className="fb-toc-title">
+              {isArcade ? (isArcade2 ? 'The Brass Arcade II' : 'The Brass Arcade') : 'Puzzle Gallery'}
+            </h1>
             <div className="fb-hub-heading-meta">
               <span className="fb-toc-tally fb-tabular">
                 {solvedCount} / {pages.length} Stamped
@@ -484,7 +500,9 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                 {activeMoodMeta
                   ? ` · ${activeMoodMeta.tagline}`
                   : isArcade
-                    ? ` · Bonus Volume · ${manifest.subtitle || (arcadeMeta?.subtitle ?? 'Five Clockwork Games · 40 Boards')}`
+                    ? isArcade2
+                      ? ' · Bonus Volume II · Nine Classic Logic & Word Presses · 116 Boards'
+                      : ` · Bonus Volume · ${manifest.subtitle || (arcadeMeta?.subtitle ?? 'Five Clockwork Classics · Multi-Board Sets')}`
                     : ` · Issue No. ${issuePadded} · ${manifest.subtitle}`}
               </span>
             </div>
@@ -511,6 +529,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
             data-scrollable={publishedVolumes.length >= 4 ? 'true' : 'false'}
           >
             <nav
+              ref={volNavRef}
               className="fb-toc-volume-switcher"
               data-vol-count={publishedVolumes.length}
               data-overflow-shelf={publishedVolumes.length >= 4 ? 'true' : 'false'}
@@ -731,7 +750,9 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                     style={{ '--preset-accent': playlist.accentHex } as React.CSSProperties}
                     onClick={() => handleApplyCuratedPlaylist(playlist)}
                   >
-                    <span className="fb-custom-preset-title">{playlist.title}</span>
+                    <span className="fb-custom-preset-title">
+                      {formatCuratedPlaylistTitle(playlist, matchedCount)}
+                    </span>
                     <span className="fb-custom-preset-time fb-tabular">
                       ~{playlist.estimatedMinutes}m · {matchedCount}p
                     </span>
@@ -742,7 +763,8 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
             {activeCuratedPlaylist && (
               <p className="fb-curated-playlist-note" role="status">
-                ✦ <strong>{activeCuratedPlaylist.title}:</strong> {activeCuratedPlaylist.tagline}
+                ✦ <strong>{activeCuratedPlaylistDisplayTitle ?? activeCuratedPlaylist.title}:</strong>{' '}
+                {activeCuratedPlaylist.tagline}
               </p>
             )}
 
@@ -870,11 +892,14 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                   : Math.min(99, Math.max(0, Math.round(rawPct)));
               const pageLabel = String(page.pageNumber).padStart(2, '0');
               const theme = getGenreTheme(page.kind);
-              const isSpotlight = isCompactFive && idx === 0;
               const isEntryArcade = isArcadeVolume(
                 entry.volumeId,
                 entry.volumeId === currentVolId ? manifest.editionLabel : undefined,
               );
+              const isArcade2 = entry.volumeId === 'arcade2';
+              const isSpotlight =
+                idx === 0 &&
+                (isCompactFive || (isArcade && isEntryArcade && activeFilter.mode === 'all'));
               const menuHook =
                 findMenuSubtitle(page.puzzleId, page.pageNumber, entry.volumeId) ??
                 (page.subtitle && page.subtitle.trim().length > 0 ? page.subtitle.trim() : null);
@@ -947,7 +972,9 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
                       {isSpotlight && isEntryArcade && (
                         <span className="fb-hub-card-arcade-callout">
-                          ✦ 8 Solver-Proven Boards · Breezy → Spicy
+                          {isArcade2
+                            ? '✦ 116 Solver-Proven Boards · 9 Classics'
+                            : '✦ 8 Solver-Proven Boards · Breezy → Spicy'}
                         </span>
                       )}
 
@@ -980,6 +1007,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
               onSelectVolume &&
               otherPublishedVolumes.map((pubVol) => {
                 const isPubArcade = isArcadeVolume(pubVol.volumeId, pubVol.editionLabel);
+                const isPubArcade2 = pubVol.volumeId === 'arcade2';
                 const matchedCopy = isPubArcade
                   ? null
                   : ISSUE_SHELF_COPY.issues.find((i) => i.issueNumber === pubVol.issueNumber);
@@ -990,19 +1018,25 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                 const shelfTextOnAccent =
                   (isPubArcade ? arcadeMeta?.textOnAccentHex : matchedCopy?.textOnAccentHex) ??
                   '#FAF7F0';
-                const shelfTitle = isPubArcade
-                  ? pubVol.subtitle || arcadeMeta?.title || pubVol.title
-                  : pubVol.subtitle || matchedCopy?.title || pubVol.title;
-                const shelfEdition = isPubArcade
-                  ? arcadeMeta?.editionStamp ?? pubVol.editionLabel
-                  : matchedCopy?.editionStamp ?? pubVol.editionLabel;
-                const shelfDesc = isPubArcade
-                  ? arcadeMeta
-                    ? `${arcadeMeta.tagline} ${arcadeMeta.teaserNote}`
-                    : pubVol.subtitle || pubVol.editionLabel
-                  : matchedCopy
-                    ? `${matchedCopy.tagline} ${matchedCopy.teaserNote}`
-                    : pubVol.editionLabel;
+                const shelfTitle = isPubArcade2
+                  ? pubVol.subtitle || 'The Grand Brass Arcade — Vol. 2'
+                  : isPubArcade
+                    ? pubVol.subtitle || arcadeMeta?.title || pubVol.title
+                    : pubVol.subtitle || matchedCopy?.title || pubVol.title;
+                const shelfEdition = isPubArcade2
+                  ? 'ARCADE EDITION · VOL. II'
+                  : isPubArcade
+                    ? arcadeMeta?.editionStamp ?? pubVol.editionLabel
+                    : matchedCopy?.editionStamp ?? pubVol.editionLabel;
+                const shelfDesc = isPubArcade2
+                  ? 'Nine classic logic & word presses—over 115 solver-proven boards across Filigree, Golden Thread, Kakuro, Tents, Skyscrapers, Starlight, Tectonic, Hitori & Nurikabe.'
+                  : isPubArcade
+                    ? arcadeMeta
+                      ? `${arcadeMeta.tagline} ${arcadeMeta.teaserNote}`
+                      : pubVol.subtitle || pubVol.editionLabel
+                    : matchedCopy
+                      ? `${matchedCopy.tagline} ${matchedCopy.teaserNote}`
+                      : pubVol.editionLabel;
                 const coverUrl =
                   pubVol.coverArtUrl ??
                   (matchedCopy ? getVerifiedShelfCoverUrl(matchedCopy.coverAssetSlug) : null);

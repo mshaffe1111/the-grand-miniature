@@ -206,10 +206,11 @@ describe('Sprint 4 Brass Arcade Living-Wit & Extra Bank Adapter (arcadeExtraBank
     }
   });
 
-  it('converts +8 extra Cross-Wordle boards (cw24-09..16) and +8 extra Clockwork Jumble boards (cj-09..16) with valid math', () => {
+  it('converts +24 extra Cross-Wordle boards (cw24-09..32) and +24 extra Clockwork Jumble boards (cj-09..32) with valid math', () => {
     const cwBoards = getArcadeBonusCrossWordleBoards();
-    expect(cwBoards).toHaveLength(8);
-    expect(cwBoards.map((b) => b.id)).toEqual([
+    expect(cwBoards).toHaveLength(24);
+    expect(new Set(cwBoards.map((b) => b.id)).size).toBe(24);
+    expect(cwBoards.slice(0, 8).map((b) => b.id)).toEqual([
       'cw24-09-atlas-acorn',
       'cw24-10-brave-north',
       'cw24-11-craft-cabin',
@@ -219,6 +220,10 @@ describe('Sprint 4 Brass Arcade Living-Wit & Extra Bank Adapter (arcadeExtraBank
       'cw24-15-heart-hello',
       'cw24-16-blond-donut',
     ]);
+    expect(cwBoards[8].id).toBe('cw24-17-latch-larva');
+    expect(cwBoards[15].id).toBe('cw24-24-froth-finch');
+    expect(cwBoards[16].id).toBe('cw24-25-scold-sheet');
+    expect(cwBoards[23].id).toBe('cw24-32-squat-saint');
 
     for (const b of cwBoards) {
       expect(b.kind).toBe('cross-wordle');
@@ -244,11 +249,12 @@ describe('Sprint 4 Brass Arcade Living-Wit & Extra Bank Adapter (arcadeExtraBank
     }
 
     const cwPool = getArcadeExtraCrossWordlePool({ ...cwBoards[0], id: 'cw24-01-primary' } as CrossWordleData);
-    expect(cwPool).toHaveLength(9);
+    expect(cwPool).toHaveLength(25);
 
     const cjBoards = getArcadeBonusClockworkJumbleBoards();
-    expect(cjBoards).toHaveLength(8);
-    expect(cjBoards.map((b) => b.id)).toEqual([
+    expect(cjBoards).toHaveLength(24);
+    expect(new Set(cjBoards.map((b) => b.id)).size).toBe(24);
+    expect(cjBoards.slice(0, 8).map((b) => b.id)).toEqual([
       'cj-09-wind-up',
       'cj-10-all-set',
       'cj-11-on-a-roll',
@@ -258,6 +264,10 @@ describe('Sprint 4 Brass Arcade Living-Wit & Extra Bank Adapter (arcadeExtraBank
       'cj-15-well-bred',
       'cj-16-high-time',
     ]);
+    expect(cjBoards[8].id).toBe('cj-17-fair-play');
+    expect(cjBoards[15].id).toBe('cj-24-last-laugh');
+    expect(cjBoards[16].id).toBe('cj-25-game-plan');
+    expect(cjBoards[23].id).toBe('cj-32-grand-slam');
 
     for (const b of cjBoards) {
       expect(b.kind).toBe('clockwork-jumble');
@@ -280,6 +290,6 @@ describe('Sprint 4 Brass Arcade Living-Wit & Extra Bank Adapter (arcadeExtraBank
     }
 
     const cjPool = getArcadeExtraClockworkJumblePool({ ...cjBoards[0], id: 'cj-01-primary' } as ClockworkJumbleData);
-    expect(cjPool).toHaveLength(9);
+    expect(cjPool).toHaveLength(25);
   });
 });

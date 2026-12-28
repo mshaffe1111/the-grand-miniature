@@ -39,18 +39,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "WHO", "row": 0, "col": 2, "length": 3, "clue": "Classic whodunit pronoun opening every Murdle inquiry" },
-          { "number": 4, "answer": "SHOW", "row": 1, "col": 1, "length": 4, "clue": "Present proudly in a glass pastry case—or stage hit" },
-          { "number": 5, "answer": "SCONE", "row": 2, "col": 0, "length": 5, "clue": "Tender tea-time biscuit split warm for clotted cream" },
-          { "number": 6, "answer": "KALE", "row": 3, "col": 0, "length": 4, "clue": "Curly dark leafy green massaged into crisp bistro salads" },
-          { "number": 7, "answer": "IRE", "row": 4, "col": 0, "length": 3, "clue": "Spark of indignation when someone takes the last éclair" }
+          {
+            "number": 1,
+            "answer": "WHO",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Classic whodunit pronoun opening every Murdle inquiry"
+          },
+          {
+            "number": 4,
+            "answer": "SHOW",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Present proudly in a glass pastry case—or stage hit"
+          },
+          {
+            "number": 5,
+            "answer": "SCONE",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Tender tea-time biscuit split warm for clotted cream"
+          },
+          {
+            "number": 6,
+            "answer": "KALE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Curly dark leafy green massaged into crisp bistro salads"
+          },
+          {
+            "number": 7,
+            "answer": "IRE",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Spark of indignation when someone takes the last éclair"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "WHOLE", "row": 0, "col": 2, "length": 5, "clue": "Undivided—like rich full-fat milk steamed for lattes" },
-          { "number": 2, "answer": "HONE", "row": 0, "col": 3, "length": 4, "clue": "Sharpen a pastry knife—or polish deductive instincts" },
-          { "number": 3, "answer": "OWE", "row": 0, "col": 4, "length": 3, "clue": "Still carry a cafe tab to settle after dessert" },
-          { "number": 4, "answer": "SCAR", "row": 1, "col": 1, "length": 4, "clue": "Faint baker's badge earned brushing a hot copper rim" },
-          { "number": 5, "answer": "SKI", "row": 2, "col": 0, "length": 3, "clue": "Glide cleanly down snowy Alpine pistes before hot cocoa" }
+          {
+            "number": 1,
+            "answer": "WHOLE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Undivided—like rich full-fat milk steamed for lattes"
+          },
+          {
+            "number": 2,
+            "answer": "HONE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Sharpen a pastry knife—or polish deductive instincts"
+          },
+          {
+            "number": 3,
+            "answer": "OWE",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Still carry a cafe tab to settle after dessert"
+          },
+          {
+            "number": 4,
+            "answer": "SCAR",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Faint baker's badge earned brushing a hot copper rim"
+          },
+          {
+            "number": 5,
+            "answer": "SKI",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Glide cleanly down snowy Alpine pistes before hot cocoa"
+          }
         ]
       }
     },
@@ -64,16 +134,56 @@
       "assetSlug": "vol8-p02-whats-wrong-patisserie",
       "targetCount": 10,
       "items": [
-        { "id": "v8ww-trombone-piping", "shortLabel": "Trombone Piping", "punchline": "Brass-band frosting—pipes éclairs strictly in B-flat." },
-        { "id": "v8ww-poodle-toque", "shortLabel": "Chef Poodle", "punchline": "Discerning pastry critic—insists on almond-flour pedigree." },
-        { "id": "v8ww-chess-tart", "shortLabel": "Chess-Piece Tart", "punchline": "Grandmaster tartlet—strictly checkmate on the first forkful." },
-        { "id": "v8ww-umbrella-oven", "shortLabel": "Oven Umbrella", "punchline": "Weatherproof baking—ready for sudden oven caramel showers." },
-        { "id": "v8ww-hourglass-espresso", "shortLabel": "Hourglass Espresso", "punchline": "Timed to the second—strictly a three-minute espresso pull." },
-        { "id": "v8ww-roller-skates", "shortLabel": "Skating Waiter", "punchline": "Express salon service—zero spilled saucers around sharp turns." },
-        { "id": "v8ww-typewriter-scale", "shortLabel": "Typewriter Scales", "punchline": "Weighed by keystroke—each macaron taps out a crisp sonnet." },
-        { "id": "v8ww-goldfish-teapot", "shortLabel": "Goldfish Teapot", "punchline": "Extra-lively herbal steep—mind the splash when pouring." },
-        { "id": "v8ww-violin-peel", "shortLabel": "Violin Rolling Pin", "punchline": "Stradivarius rolling pin—gives every croissant fine resonance." },
-        { "id": "v8ww-bicycle-whisk", "shortLabel": "Bicycle Whisk", "punchline": "Pedal-powered meringue—ten uphill miles for stiff peaks." }
+        {
+          "id": "v8ww-trombone-piping",
+          "shortLabel": "Trombone Piping",
+          "punchline": "Brass-band frosting—pipes éclairs strictly in B-flat."
+        },
+        {
+          "id": "v8ww-poodle-toque",
+          "shortLabel": "Chef Poodle",
+          "punchline": "Discerning pastry critic—insists on almond-flour pedigree."
+        },
+        {
+          "id": "v8ww-chess-tart",
+          "shortLabel": "Chess-Piece Tart",
+          "punchline": "Grandmaster tartlet—strictly checkmate on the first forkful."
+        },
+        {
+          "id": "v8ww-umbrella-oven",
+          "shortLabel": "Oven Umbrella",
+          "punchline": "Weatherproof baking—ready for sudden oven caramel showers."
+        },
+        {
+          "id": "v8ww-hourglass-espresso",
+          "shortLabel": "Hourglass Espresso",
+          "punchline": "Timed to the second—strictly a three-minute espresso pull."
+        },
+        {
+          "id": "v8ww-roller-skates",
+          "shortLabel": "Skating Waiter",
+          "punchline": "Express salon service—zero spilled saucers around sharp turns."
+        },
+        {
+          "id": "v8ww-typewriter-scale",
+          "shortLabel": "Typewriter Scales",
+          "punchline": "Weighed by keystroke—each macaron taps out a crisp sonnet."
+        },
+        {
+          "id": "v8ww-goldfish-teapot",
+          "shortLabel": "Goldfish Teapot",
+          "punchline": "Extra-lively herbal steep—mind the splash when pouring."
+        },
+        {
+          "id": "v8ww-violin-peel",
+          "shortLabel": "Violin Rolling Pin",
+          "punchline": "Stradivarius rolling pin—gives every croissant fine resonance."
+        },
+        {
+          "id": "v8ww-bicycle-whisk",
+          "shortLabel": "Bicycle Whisk",
+          "punchline": "Pedal-powered meringue—ten uphill miles for stiff peaks."
+        }
       ],
       "allFoundToast": "Ten for ten! Every mischievous Montmartre baker caught red-handed!"
     },
@@ -87,7 +197,10 @@
       "artisticTradition": "Belle Epoque Limoges Porcelain x Fluted Copper Pastry-Mold, Macaron Tower & Botanical Tea-Tasting Print",
       "nonWindowPlate": true,
       "assetSlug": "vol8-p03-coloring-patisserie-porcelain",
-      "regionBudget": [58, 66],
+      "regionBudget": [
+        58,
+        66
+      ],
       "recommendedPairingTip": "Blend Coral Blush into Champagne Ivory on the macarons and glaze the copper mold with Apricot Lantern.",
       "collectorPlaque": "Belle Époque Patisserie & Porcelain Tea Print."
     },
@@ -103,17 +216,144 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 0, 1, 1, 0, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [1, 0, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 0, 1],
-        [0, 1, 1, 1, 1, 1, 1, 1],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 1, 1, 1, 1, 1, 1, 0]
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       ],
-      "rowClues": [[2], [4], [1, 6], [6, 1], [7], [4], [4], [6]],
-      "colClues": [[2], [2, 1], [7], [8], [8], [7], [1, 1, 1], [3]],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "colClues": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -177,16 +417,49 @@
       "editorialIntro": "Eight Parisian bakery classics tucked once in every compass bearing—flip to Clues for adult mode!",
       "revealToast": "Pastry case inventoried spotless! Every macaron, brioche, and éclair tallied.",
       "recommendedGridSize": 9,
-      "words": ["MACARON", "BRIOCHE", "CARAMEL", "VANILLA", "ECLAIR", "PASTRY", "CREPE", "TARTE"],
+      "words": [
+        "MACARON",
+        "BRIOCHE",
+        "CARAMEL",
+        "VANILLA",
+        "ECLAIR",
+        "PASTRY",
+        "CREPE",
+        "TARTE"
+      ],
       "adultClues": [
-        { "word": "MACARON", "clue": "Pastel almond-meringue sandwich" },
-        { "word": "BRIOCHE", "clue": "Rich golden braided butter loaf" },
-        { "word": "CARAMEL", "clue": "Amber melted confection glaze" },
-        { "word": "VANILLA", "clue": "Fragrant orchid-pod custard bean" },
-        { "word": "ECLAIR", "clue": "Cream-filled choux baton" },
-        { "word": "PASTRY", "clue": "Flaky art of the French baker" },
-        { "word": "CREPE", "clue": "Paper-thin folded Paris pancake" },
-        { "word": "TARTE", "clue": "Open-faced French fruit pie" }
+        {
+          "word": "MACARON",
+          "clue": "Pastel almond-meringue sandwich"
+        },
+        {
+          "word": "BRIOCHE",
+          "clue": "Rich golden braided butter loaf"
+        },
+        {
+          "word": "CARAMEL",
+          "clue": "Amber melted confection glaze"
+        },
+        {
+          "word": "VANILLA",
+          "clue": "Fragrant orchid-pod custard bean"
+        },
+        {
+          "word": "ECLAIR",
+          "clue": "Cream-filled choux baton"
+        },
+        {
+          "word": "PASTRY",
+          "clue": "Flaky art of the French baker"
+        },
+        {
+          "word": "CREPE",
+          "clue": "Paper-thin folded Paris pancake"
+        },
+        {
+          "word": "TARTE",
+          "clue": "Open-faced French fruit pie"
+        }
       ],
       "grid": [
         "BALLINAVW",
@@ -200,14 +473,94 @@
         "MYJMYOELA"
       ],
       "placements": [
-        { "word": "MACARON", "start": [8, 0], "end": [2, 0] },
-        { "word": "BRIOCHE", "start": [0, 0], "end": [6, 6] },
-        { "word": "CARAMEL", "start": [2, 7], "end": [8, 7] },
-        { "word": "VANILLA", "start": [0, 7], "end": [0, 1] },
-        { "word": "ECLAIR", "start": [8, 6], "end": [3, 1] },
-        { "word": "PASTRY", "start": [3, 6], "end": [8, 1] },
-        { "word": "CREPE", "start": [1, 2], "end": [1, 6] },
-        { "word": "TARTE", "start": [5, 2], "end": [1, 6] }
+        {
+          "word": "MACARON",
+          "start": [
+            8,
+            0
+          ],
+          "end": [
+            2,
+            0
+          ]
+        },
+        {
+          "word": "BRIOCHE",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            6,
+            6
+          ]
+        },
+        {
+          "word": "CARAMEL",
+          "start": [
+            2,
+            7
+          ],
+          "end": [
+            8,
+            7
+          ]
+        },
+        {
+          "word": "VANILLA",
+          "start": [
+            0,
+            7
+          ],
+          "end": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "ECLAIR",
+          "start": [
+            8,
+            6
+          ],
+          "end": [
+            3,
+            1
+          ]
+        },
+        {
+          "word": "PASTRY",
+          "start": [
+            3,
+            6
+          ],
+          "end": [
+            8,
+            1
+          ]
+        },
+        {
+          "word": "CREPE",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            1,
+            6
+          ]
+        },
+        {
+          "word": "TARTE",
+          "start": [
+            5,
+            2
+          ],
+          "end": [
+            1,
+            6
+          ]
+        }
       ]
     },
     {
@@ -224,7 +577,10 @@
           "order": 1,
           "category": "Salon Society",
           "phrase": "THE UPPER CRUST",
-          "mobileWrapLines": ["THE UPPER", "CRUST"],
+          "mobileWrapLines": [
+            "THE UPPER",
+            "CRUST"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
           "hint": "Refined high-society crowd sipping tea from Limoges porcelain.",
@@ -235,7 +591,10 @@
           "order": 2,
           "category": "Morning Rush",
           "phrase": "SELL LIKE HOTCAKES",
-          "mobileWrapLines": ["SELL LIKE", "HOTCAKES"],
+          "mobileWrapLines": [
+            "SELL LIKE",
+            "HOTCAKES"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
           "hint": "Vanish off the marble counter within minutes of opening doors.",
@@ -246,7 +605,10 @@
           "order": 3,
           "category": "Pastry Craving",
           "phrase": "A SWEET TOOTH",
-          "mobileWrapLines": ["A SWEET", "TOOTH"],
+          "mobileWrapLines": [
+            "A SWEET",
+            "TOOTH"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
           "hint": "Unmistakable fondness for éclairs, truffles, and warm tarts.",
@@ -266,10 +628,22 @@
       "noSpoilerOnLoss": true,
       "retryPrompt": "Pastry tray stays covered—watch that kitchen decoy and try again!",
       "shuffledTiles": [
-        "CUP", "ECLAIR", "FLOUR", "PARIS",
-        "VIENNA", "CHEESE", "BUTTER", "MACARON",
-        "CROISSANT", "PAN", "ATHENS", "YEAST",
-        "SUGAR", "POUND", "SOUFFLE", "LISBON"
+        "CUP",
+        "ECLAIR",
+        "FLOUR",
+        "PARIS",
+        "VIENNA",
+        "CHEESE",
+        "BUTTER",
+        "MACARON",
+        "CROISSANT",
+        "PAN",
+        "ATHENS",
+        "YEAST",
+        "SUGAR",
+        "POUND",
+        "SOUFFLE",
+        "LISBON"
       ],
       "categories": [
         {
@@ -277,7 +651,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "French Pastries & Desserts",
-          "words": ["CROISSANT", "ECLAIR", "MACARON", "SOUFFLE"],
+          "words": [
+            "CROISSANT",
+            "ECLAIR",
+            "MACARON",
+            "SOUFFLE"
+          ],
           "celebrationLine": "Magnifique! Four prized patisserie classics plated spotless."
         },
         {
@@ -285,7 +664,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Baking Ingredients",
-          "words": ["BUTTER", "FLOUR", "SUGAR", "YEAST"],
+          "words": [
+            "BUTTER",
+            "FLOUR",
+            "SUGAR",
+            "YEAST"
+          ],
           "celebrationLine": "Pantry measured to the gram—four foundational staples boxed."
         },
         {
@@ -293,7 +677,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "World Capital Cities",
-          "words": ["ATHENS", "LISBON", "PARIS", "VIENNA"],
+          "words": [
+            "ATHENS",
+            "LISBON",
+            "PARIS",
+            "VIENNA"
+          ],
           "celebrationLine": "Grand Continental tour! Four iconic European capitals stamped."
         },
         {
@@ -301,7 +690,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ CAKE",
-          "words": ["CHEESE", "CUP", "PAN", "POUND"],
+          "words": [
+            "CHEESE",
+            "CUP",
+            "PAN",
+            "POUND"
+          ],
           "celebrationLine": "Fresh from the tin! CHEESE, CUP, PAN, and POUND CAKE nailed."
         }
       ],
@@ -332,7 +726,10 @@
             "inkHex": "#1C1B19",
             "accentHex": "#8F5E1E"
           },
-          "acceptedAnswers": ["COFFEE BREAK", "A COFFEE BREAK"],
+          "acceptedAnswers": [
+            "COFFEE BREAK",
+            "A COFFEE BREAK"
+          ],
           "hint": "Welcome mid-morning pause for espresso and a warm pastry.",
           "lateralNudge": "Read the six-letter beverage—and notice what visibly splits it right down the center!",
           "revealNote": "Literally a clean BREAK straight through COFFEE!"
@@ -351,7 +748,9 @@
             "outerHex": "#1C1B19",
             "innerHex": "#C23B2B"
           },
-          "acceptedAnswers": ["ONE IN A MILLION"],
+          "acceptedAnswers": [
+            "ONE IN A MILLION"
+          ],
           "hint": "Extraordinarily rare treasure—like an uncracked macaron dome.",
           "lateralNudge": "Read the single digit inside first, then join the two word halves wrapping around it!",
           "revealNote": "A single 1 tucked neatly inside MILLION—truly rare!"
@@ -369,7 +768,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#1D4E89"
           },
-          "acceptedAnswers": ["HISTORY REPEATS ITSELF"],
+          "acceptedAnswers": [
+            "HISTORY REPEATS ITSELF"
+          ],
           "hint": "Famous proverb whenever old cycles return right on schedule.",
           "lateralNudge": "Say the seven-letter subject, then notice the exact action it is performing!",
           "revealNote": "HISTORY literally repeating itself right before our eyes!"
@@ -386,7 +787,11 @@
             "inkHex": "#1C1B19",
             "accentHex": "#266541"
           },
-          "acceptedAnswers": ["WINDFALL", "A WINDFALL", "WIND FALL"],
+          "acceptedAnswers": [
+            "WINDFALL",
+            "A WINDFALL",
+            "WIND FALL"
+          ],
           "hint": "Unexpected lucky stroke of fortune—or apples blown from a bough.",
           "lateralNudge": "Read the four-letter noun and notice which direction it is dropping!",
           "revealNote": "WIND plunging straight down—a crisp one-word WINDFALL!"
@@ -405,7 +810,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#653C78"
           },
-          "acceptedAnswers": ["RIGHT ON TIME"],
+          "acceptedAnswers": [
+            "RIGHT ON TIME"
+          ],
           "hint": "Punctual to the exact second—when the brass oven bell chimes.",
           "lateralNudge": "Read the top word first, then describe where it sits directly atop the bottom word!",
           "revealNote": "RIGHT perched squarely ON TIME—never late for tea!"
@@ -423,39 +830,75 @@
       "deductionStyle": "double-anchor-plus-item-pin",
       "noSpoilerOnLoss": true,
       "retryPrompt": "Patisserie ledger stays sealed—recheck your marks and accuse again!",
-      "setupBlurb": "Minutes before four o'clock tea, the salon's showpiece gold-leaf éclair vanished—leaving warm caramel fingerprints by the Copper Oven and three velvety alibis.",
+      "setupBlurb": "Minutes before four o'clock tea, the salon's gold-leaf éclair vanished—leaving warm caramel fingerprints by the Copper Oven. Who sampled the éclair by the Copper Oven?",
       "suspects": [
         {
           "id": "colette",
           "name": "Colette Glaze",
           "role": "Head Confectioner",
           "bio": "Tempers dark couverture to mirror perfection.",
-          "quote": "I sorted vanilla pods in the pantry!"
+          "quote": "I sorted vanilla pods in the pantry!",
+          "shortLabel": "Colette",
+          "blurb": "Tempers dark couverture to mirror perfection."
         },
         {
           "id": "marcel",
           "name": "Marcel Whisk",
           "role": "Meringue Specialist",
           "bio": "Pipes rosette peaks faster than clockwork.",
-          "quote": "Zero flour on my apron—check ovens!"
+          "quote": "Zero flour on my apron—check ovens!",
+          "shortLabel": "Marcel",
+          "blurb": "Pipes meringue rosettes faster than clockwork."
         },
         {
           "id": "amelia",
           "name": "Amelia Mint",
           "role": "Tea Sommelier",
           "bio": "Times silver infusions down to half a tick.",
-          "quote": "Silver tongs only touch dainty scones!"
+          "quote": "Silver tongs only touch dainty scones!",
+          "shortLabel": "Amelia",
+          "blurb": "Times silver tea infusions down to half a tick."
         }
       ],
       "items": [
-        { "id": "piping", "name": "Brass Piping Cone" },
-        { "id": "sifter", "name": "Flour Sifter" },
-        { "id": "tongs", "name": "Silver Tongs" }
+        {
+          "id": "piping",
+          "name": "Brass Piping Cone",
+          "shortLabel": "Pipe Cone",
+          "blurb": "Spun brass pastry nozzle gleaming with glaze."
+        },
+        {
+          "id": "sifter",
+          "name": "Flour Sifter",
+          "shortLabel": "Sifter",
+          "blurb": "Fine mesh shaker dusting powdered vanilla."
+        },
+        {
+          "id": "tongs",
+          "name": "Silver Tongs",
+          "shortLabel": "Tongs",
+          "blurb": "Delicate silver pincers for tartlet shells."
+        }
       ],
       "locations": [
-        { "id": "counter", "name": "Marble Counter" },
-        { "id": "oven", "name": "Copper Oven" },
-        { "id": "pantry", "name": "Spice Pantry" }
+        {
+          "id": "counter",
+          "name": "Marble Counter",
+          "shortLabel": "Counter",
+          "blurb": "Chilled marble slab built for rolling pastry."
+        },
+        {
+          "id": "oven",
+          "name": "Copper Oven",
+          "shortLabel": "Oven",
+          "blurb": "Radiant copper hearth baking golden choux."
+        },
+        {
+          "id": "pantry",
+          "name": "Spice Pantry",
+          "shortLabel": "Pantry",
+          "blurb": "Tall oak cabinet lined with vanilla jars."
+        }
       ],
       "clues": [
         {
@@ -477,9 +920,18 @@
         "item": "piping",
         "location": "oven",
         "assignments": {
-          "colette": { "item": "sifter", "location": "pantry" },
-          "marcel": { "item": "piping", "location": "oven" },
-          "amelia": { "item": "tongs", "location": "counter" }
+          "colette": {
+            "item": "sifter",
+            "location": "pantry"
+          },
+          "marcel": {
+            "item": "piping",
+            "location": "oven"
+          },
+          "amelia": {
+            "item": "tongs",
+            "location": "counter"
+          }
         }
       },
       "revealNote": "Caught gold-leaf handed! Marcel taste-tested the warm custard right off the oven tray.",
@@ -487,8 +939,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [2, 4, 3],
-        "atomicSubclauseDropCounts": [2, 2, 2, 3]
+        "minimalClueDropCounts": [
+          2,
+          4,
+          3
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          2,
+          2,
+          3
+        ]
       }
     },
     {
@@ -512,22 +973,120 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "ARC", "row": 0, "col": 0, "length": 3, "clue": "Graceful curved ribbon of caramel spun from a fork" },
-          { "number": 4, "answer": "MORE", "row": 1, "col": 0, "length": 4, "clue": "Polite salon request when a second brioche passes by" },
-          { "number": 6, "answer": "IDEAL", "row": 2, "col": 0, "length": 5, "clue": "Spotless and perfectly suited—like a 375°F pastry hearth" },
-          { "number": 8, "answer": "DESSERT", "row": 3, "col": 0, "length": 7, "clue": "Sweet final course crowned by macarons and custard tarts" },
-          { "number": 11, "answer": "SEGUE", "row": 4, "col": 2, "length": 5, "clue": "Smooth unhurried shift from dinner straight to espresso" },
-          { "number": 12, "answer": "LASS", "row": 5, "col": 3, "length": 4, "clue": "Poetic Scottish word for a young woman" },
-          { "number": 13, "answer": "LET", "row": 6, "col": 4, "length": 3, "clue": "Permit graciously—or a replayed tennis net serve" }
+          {
+            "number": 1,
+            "answer": "ARC",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Graceful curved ribbon of caramel spun from a fork"
+          },
+          {
+            "number": 4,
+            "answer": "MORE",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Polite salon request when a second brioche passes by"
+          },
+          {
+            "number": 6,
+            "answer": "IDEAL",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Spotless and perfectly suited—like a 375°F pastry hearth"
+          },
+          {
+            "number": 8,
+            "answer": "DESSERT",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Sweet final course crowned by macarons and custard tarts"
+          },
+          {
+            "number": 11,
+            "answer": "SEGUE",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Smooth unhurried shift from dinner straight to espresso"
+          },
+          {
+            "number": 12,
+            "answer": "LASS",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Poetic Scottish word for a young woman"
+          },
+          {
+            "number": 13,
+            "answer": "LET",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Permit graciously—or a replayed tennis net serve"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "AMID", "row": 0, "col": 0, "length": 4, "clue": "Surrounded warmly by—as in '___ copper pots and steam'" },
-          { "number": 2, "answer": "RODE", "row": 0, "col": 1, "length": 4, "clue": "Bicycled down Montmartre cobbles for dawn croissants" },
-          { "number": 3, "answer": "CRESS", "row": 0, "col": 2, "length": 5, "clue": "Peppery water-___ tucked into crisp afternoon tea sandwiches" },
-          { "number": 5, "answer": "EASEL", "row": 1, "col": 3, "length": 5, "clue": "Wooden tripod frame favored by Parisian street painters" },
-          { "number": 7, "answer": "LEGAL", "row": 2, "col": 4, "length": 5, "clue": "Authorized by the rulebook—or classic yellow writing pad" },
-          { "number": 9, "answer": "RUSE", "row": 3, "col": 5, "length": 4, "clue": "Clever decoy trick planted inside a Connections board" },
-          { "number": 10, "answer": "TEST", "row": 3, "col": 6, "length": 4, "clue": "Taste-___ a fresh custard batch before afternoon service" }
+          {
+            "number": 1,
+            "answer": "AMID",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Surrounded warmly by—as in '___ copper pots and steam'"
+          },
+          {
+            "number": 2,
+            "answer": "RODE",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Bicycled down Montmartre cobbles for dawn croissants"
+          },
+          {
+            "number": 3,
+            "answer": "CRESS",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Peppery water-___ tucked into crisp afternoon tea sandwiches"
+          },
+          {
+            "number": 5,
+            "answer": "EASEL",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Wooden tripod frame favored by Parisian street painters"
+          },
+          {
+            "number": 7,
+            "answer": "LEGAL",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Authorized by the rulebook—or classic yellow writing pad"
+          },
+          {
+            "number": 9,
+            "answer": "RUSE",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Clever decoy trick planted inside a Connections board"
+          },
+          {
+            "number": 10,
+            "answer": "TEST",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Taste-___ a fresh custard batch before afternoon service"
+          }
         ]
       }
     },
@@ -542,14 +1101,46 @@
       "plateBSlug": "vol8-p12-spot-diff-b",
       "targetCount": 8,
       "differences": [
-        { "id": "v8sd-gauge-needle", "shortLabel": "Swung Pressure Dial", "punchline": "Boiler pressure climbed—next espresso pull runs bold!" },
-        { "id": "v8sd-pendant-flutes", "shortLabel": "Double Lamp Band", "punchline": "Double brass collar on the globe lamp—Belle Époque polish." },
-        { "id": "v8sd-macaron-top", "shortLabel": "Two Top Macarons", "punchline": "Someone sneaked a raspberry macaron off the top tier!" },
-        { "id": "v8sd-cloche-handle", "shortLabel": "Silver Dome Ring", "punchline": "Swapped the glass dome's brass knob for a silver ring." },
-        { "id": "v8sd-tongs-sugar", "shortLabel": "Three Sugar Cubes", "punchline": "Extra sugar cube slipped in—somebody has a sweet tooth!" },
-        { "id": "v8sd-spoon-saucer", "shortLabel": "Shifted Gold Spoon", "punchline": "Moved the porcelain demitasse spoon for a left-handed guest." },
-        { "id": "v8sd-mold-ribs", "shortLabel": "Flipped Copper Mold", "punchline": "Flipped the copper brioche mold—fresh loaf just unmolded!" },
-        { "id": "v8sd-apron-ribbon", "shortLabel": "Single Apron Stripe", "punchline": "Swapped twin chef stripes for a single apprentice linen hem." }
+        {
+          "id": "v8sd-gauge-needle",
+          "shortLabel": "Swung Pressure Dial",
+          "punchline": "Boiler pressure climbed—next espresso pull runs bold!"
+        },
+        {
+          "id": "v8sd-pendant-flutes",
+          "shortLabel": "Double Lamp Band",
+          "punchline": "Double brass collar on the globe lamp—Belle Époque polish."
+        },
+        {
+          "id": "v8sd-macaron-top",
+          "shortLabel": "Two Top Macarons",
+          "punchline": "Someone sneaked a raspberry macaron off the top tier!"
+        },
+        {
+          "id": "v8sd-cloche-handle",
+          "shortLabel": "Silver Dome Ring",
+          "punchline": "Swapped the glass dome's brass knob for a silver ring."
+        },
+        {
+          "id": "v8sd-tongs-sugar",
+          "shortLabel": "Three Sugar Cubes",
+          "punchline": "Extra sugar cube slipped in—somebody has a sweet tooth!"
+        },
+        {
+          "id": "v8sd-spoon-saucer",
+          "shortLabel": "Shifted Gold Spoon",
+          "punchline": "Moved the porcelain demitasse spoon for a left-handed guest."
+        },
+        {
+          "id": "v8sd-mold-ribs",
+          "shortLabel": "Flipped Copper Mold",
+          "punchline": "Flipped the copper brioche mold—fresh loaf just unmolded!"
+        },
+        {
+          "id": "v8sd-apron-ribbon",
+          "shortLabel": "Single Apron Stripe",
+          "punchline": "Swapped twin chef stripes for a single apprentice linen hem."
+        }
       ],
       "allFoundToast": "Eight for eight! Not one stolen macaron or flipped mold slipped past."
     }

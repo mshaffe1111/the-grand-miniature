@@ -547,23 +547,25 @@
       "revealNote": "Literally PAIN tucked right inside NECK!"
     },
     {
-      "id": "v7-rb07-travel-overseas",
+      "id": "v7-rb07-man-in-the-moon",
       "order": 2,
+      "layout": "inside",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'TRAVEL' centered directly above a crisp hairline rule over spaced letters 'C  C  C  C'",
+      "layoutCue": "NESTED_WORD: Bold Press Charcoal (#1C1B19) 'MO' and 'ON' cleanly bracketing centered bold 'MAN' (MO [MAN] ON)",
       "displaySpec": {
-        "primitive": "STACKED_OVER",
-        "topText": "TRAVEL",
-        "bottomText": "C  C  C  C",
-        "dividerRule": true,
-        "inkHex": "#1C1B19",
-        "accentHex": "#1D4E89"
+        "primitive": "NESTED_WORD",
+        "layout": "inside",
+        "outerLeft": "MO",
+        "inner": "MAN",
+        "outerRight": "ON",
+        "outerHex": "#1C1B19",
+        "innerHex": "#1D4E89"
       },
-      "acceptedAnswers": ["TRAVEL OVERSEAS", "TRAVELING OVERSEAS"],
-      "hint": "Pack a steamer trunk and cross the ocean for an international tour.",
-      "lateralNudge": "Read the top word, then say aloud what row of identical letters sits underneath!",
-      "revealNote": "TRAVEL perched cleanly OVER C's—bon voyage!"
+      "acceptedAnswers": ["MAN IN THE MOON", "THE MAN IN THE MOON"],
+      "hint": "Famous smiling face spotted gazing down from a painted lunar backdrop.",
+      "lateralNudge": "Read the centered three-letter word first, then see what four-letter sphere wraps around it!",
+      "revealNote": "Literally MAN tucked right inside MOON—classic stage-set lore!"
     },
     {
       "id": "v7-rb08-heart-to-heart",

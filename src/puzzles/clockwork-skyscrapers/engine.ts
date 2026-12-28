@@ -110,11 +110,12 @@ export function getClockworkSkyscrapersSeedPool(
     });
   };
   if (primary) {
-    add(primary);
-    if (Array.isArray(primary.boards)) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
       for (const extra of primary.boards) {
         add(extra);
       }
+    } else {
+      add(primary);
     }
   }
   for (const seed of CLOCKWORK_SKYSCRAPERS_SEED_BOARDS) {

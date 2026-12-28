@@ -55,6 +55,25 @@ from validate_crossword import validate_crossword_data
 from validate_cryptogram import validate_cryptogram_data
 
 
+BACK_COVER_VAULT_CODES = frozenset({
+    "CHIME", "CHART", "TEMPO", "RAILS", "PETAL",
+    "FLARE", "WALTZ", "CRUMB", "CEDAR", "MIRTH",
+})
+REBUS_PAPER_HEX = "#FAF7F0"
+
+
+def _wcag_contrast(hex_a: str, hex_b: str) -> float:
+    """Compute WCAG 2.1 contrast ratio between two #RRGGBB hex colors."""
+    def _lum(hx: str) -> float:
+        h = hx.lstrip("#")
+        vals = [int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in vals]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    la, lb = _lum(hex_a), _lum(hex_b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -341,15 +360,28 @@ def validate_pack(
             bad_words = [w for w in allowed if not (isinstance(w, str) and len(w) == 5 and w.isalpha() and w.isupper())]
             if bad_words:
                 errors.append(f"[{puzzle_path.name}] Invalid words in allowedGuesses: {bad_words[:10]}")
+            is_grandfathered_vol1 = pdata.get("id") == "p05-wordle"
+            vault_hits: list[str] = []
             for ent in entries:
                 w = ent["word"]
                 if w not in allowed_set:
                     errors.append(f"[{puzzle_path.name}] Answer word {w!r} missing from allowedGuesses!")
                 if len(ent["definition"]) > 95:
                     errors.append(f"[{puzzle_path.name}] Entry {w} definition > 95 chars ({len(ent['definition'])})")
+                if w.upper() in BACK_COVER_VAULT_CODES:
+                    vault_hits.append(w.upper())
+            if vault_hits and not is_grandfathered_vol1:
+                errors.append(
+                    f"[{puzzle_path.name}] Wordle entries collide with Back-Cover Vault codes: {sorted(set(vault_hits))}"
+                )
+            vault_note = (
+                f" [grandfathered Vol1 vault overlap: {sorted(set(vault_hits))}]"
+                if (vault_hits and is_grandfathered_vol1)
+                else ", 0 vault-code collisions"
+            )
             notes.append(
                 f"[PASS] {puzzle_path.name} (wordle): entries={len(entries)}, "
-                f"allowedGuesses={len(allowed_set)} verified 5-letter uppercase words"
+                f"allowedGuesses={len(allowed_set)} verified 5-letter uppercase words{vault_note}"
             )
 
         elif kind == "word-search":
@@ -419,12 +451,23 @@ def validate_pack(
 
         elif kind == "rebus":
             items = pdata.get("items", [])
+            min_rebus_cr = 99.0
             for it in items:
                 if not it.get("acceptedAnswers"):
                     errors.append(f"[{puzzle_path.name}] Rebus item {it.get('id')} has empty acceptedAnswers")
                 if "✂" in str(it.get("primaryText", "")) or "✂" in str(it.get("secondaryText", "")):
                     errors.append(f"[{puzzle_path.name}] Rebus item {it.get('id')} uses banned OS emoji '✂'")
-            notes.append(f"[PASS] {puzzle_path.name} (rebus): {len(items)} zero-emoji typographic sight-puns verified")
+                accent = it.get("accentHex")
+                if accent:
+                    cr = _wcag_contrast(accent, REBUS_PAPER_HEX)
+                    min_rebus_cr = min(min_rebus_cr, cr)
+                    if cr < 4.5:
+                        errors.append(
+                            f"[{puzzle_path.name}] Rebus item {it.get('id')} accentHex {accent} contrast "
+                            f"{cr:.2f}:1 < 4.5:1 on {REBUS_PAPER_HEX} paper"
+                        )
+            cr_txt = f", minAccentWCAG={min_rebus_cr:.2f}:1 on {REBUS_PAPER_HEX}" if min_rebus_cr < 99.0 else ""
+            notes.append(f"[PASS] {puzzle_path.name} (rebus): {len(items)} zero-emoji typographic sight-puns verified{cr_txt}")
 
         elif kind == "murdle":
             ok, m_errs, m_stats = verify_murdle_case01(pdata)

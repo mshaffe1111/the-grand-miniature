@@ -283,6 +283,9 @@ export function computeConnectionsProgressPercent(
   state: ConnectionsState,
   puzzle: ConnectionsData,
 ): number {
-  if (state.status === 'won' || state.status === 'lost') return 100;
-  return Math.round((state.solvedGroupIds.length / Math.max(1, puzzle.groups.length)) * 100);
+  if (state.status === 'won') return 100;
+  return Math.min(
+    99,
+    Math.round((state.solvedGroupIds.length / Math.max(1, puzzle.groups.length)) * 100),
+  );
 }

@@ -159,8 +159,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="195" y="44" textAnchor="middle" fill="#C23B2B" fontSize="11" fontWeight="700">
             Mark × gaps around every 0
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            One unbroken brass loop · Zero forks or loose ends
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            One unbroken brass loop · Zero loose ends
           </text>
         </svg>
       );
@@ -251,8 +251,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="214" y="49" textAnchor="middle" fill="#1B6B6E" fontSize="11.5" fontWeight="800">
             Teal Theme Words
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Trace 8-way words · Span opposite edges for the Golden Thread
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Trace 8-way words · Span edges for gold
           </text>
         </svg>
       );
@@ -326,8 +326,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="200" y="44" textAnchor="middle" fill="#1D4E89" fontSize="11.5" fontWeight="800">
             Bottom-left = Down (1+3=4)
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Use digits 1–9 · Match angled sums · Never repeat in a run
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Digits 1–9 · Match sums · Zero repeats
           </text>
         </svg>
       );
@@ -425,8 +425,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="205" y="49" textAnchor="middle" fill="#266541" fontSize="11" fontWeight="700">
             Zero Side or Corner Touch
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Match row &amp; column counts · Tents never touch even diagonally
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Match edge counts · Tents never touch
           </text>
         </svg>
       );
@@ -494,8 +494,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
             1
           </text>
 
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Taller spires block shorter ones · Left sees 2, 3, 4 · Right sees 4
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="9.8" fontWeight="700">
+            Taller spires block shorter · Left 3, Right 1
           </text>
         </svg>
       );
@@ -504,7 +504,7 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
     case 'starlight-battle': {
       // 4x3 constellation grid with 3 bold chambers and 3 non-touching 8-point brass astrolabe stars:
       // Star 1 at (0,0), Star 2 at (1,3), Star 3 at (2,1) -> zero orthogonal or diagonal touches!
-      const ox = 24;
+      const ox = 16;
       const oy = 7;
       const cw = 26;
       const ch = 19;
@@ -589,8 +589,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="204" y="45" textAnchor="middle" fill="#8F5E1E" fontSize="11" fontWeight="700">
             8-Way Halo Stays Clear
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Set stars per row, column &amp; region · Zero touching corners
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Match row, col &amp; region · Zero touching
           </text>
         </svg>
       );
@@ -676,8 +676,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="204" y="46" textAnchor="middle" fill="#1B6B6E" fontSize="11" fontWeight="700">
             Same Digits Never Touch
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Fill every N-cell chamber 1–N · No equal 8-way neighbors
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            Fill N-cell cages 1–N · No equal neighbors
           </text>
         </svg>
       );
@@ -751,8 +751,8 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
           <text x="204" y="46" textAnchor="middle" fill="#C23B2B" fontSize="11" fontWeight="700">
             Keep White Cells Linked
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            No repeats left · Shaded never touch sideways · White stays linked
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            No repeats · Shaded split · White linked
           </text>
         </svg>
       );
@@ -765,7 +765,7 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
       // Row 1: [SEA,        SEA,          SEA, SEA       ] -> 1 unbroken sea stream winding between all islands!
       // Row 2: [3 (island), dot (island), dot (island), SEA] -> Island 3 (size 3)
       // Zero 2x2 sea pools anywhere! Zero orthogonal touches between islands! All 6 sea cells connected!
-      const ox = 24;
+      const ox = 16;
       const oy = 7;
       const cw = 26;
       const ch = 19;
@@ -834,14 +834,14 @@ export const Sprint4HowToPlayDiagram: React.FC<Sprint4HowToPlayDiagramProps> = (
             )),
           )}
           <rect x={ox} y={oy} width={4 * cw} height={3 * ch} fill="none" stroke="#1C1B19" strokeWidth="2" />
-          <text x="204" y="25" textAnchor="middle" fill="#8F5E1E" fontSize="11.5" fontWeight="800">
-            Islands Match Number Size
+          <text x="200" y="25" textAnchor="middle" fill="#8F5E1E" fontSize="10.8" fontWeight="800">
+            Islands Match Their Number
           </text>
-          <text x="204" y="45" textAnchor="middle" fill="#1B6B6E" fontSize="11" fontWeight="700">
+          <text x="200" y="45" textAnchor="middle" fill="#1B6B6E" fontSize="10.6" fontWeight="700">
             One Sea · Zero 2×2 Pools
           </text>
-          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="11" fontWeight="700">
-            Shade one connected sea around numbered islands · Zero 2×2 pools
+          <text x="140" y="79" textAnchor="middle" fill="#4A4E54" fontSize="10.4" fontWeight="700">
+            One connected sea · Exact numbered islands
           </text>
         </svg>
       );

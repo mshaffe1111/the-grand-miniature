@@ -39,18 +39,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "AMP", "row": 0, "col": 2, "length": 3, "clue": "Backstage sound booster—or electrical current unit" },
-          { "number": 4, "answer": "ALOE", "row": 1, "col": 1, "length": 4, "clue": "Soothing potted succulent kept on dressing-room sills" },
-          { "number": 5, "answer": "ACTOR", "row": 2, "col": 0, "length": 5, "clue": "Costumed performer stepping smoothly into the limelight" },
-          { "number": 6, "answer": "SHED", "row": 3, "col": 0, "length": 4, "clue": "Backyard tool shelter—or cast off heavy winter coats" },
-          { "number": 7, "answer": "HER", "row": 4, "col": 0, "length": 3, "clue": "Possessive pronoun for our star soprano's tiara" }
+          {
+            "number": 1,
+            "answer": "AMP",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Backstage sound booster—or electrical current unit"
+          },
+          {
+            "number": 4,
+            "answer": "ALOE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Soothing potted succulent kept on dressing-room sills"
+          },
+          {
+            "number": 5,
+            "answer": "ACTOR",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Costumed performer stepping smoothly into the limelight"
+          },
+          {
+            "number": 6,
+            "answer": "SHED",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Backyard tool shelter—or cast off heavy winter coats"
+          },
+          {
+            "number": 7,
+            "answer": "HER",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Possessive pronoun for our star soprano's tiara"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "ALTER", "row": 0, "col": 2, "length": 5, "clue": "Tailor a velvet cape hem before opening night" },
-          { "number": 2, "answer": "MOOD", "row": 0, "col": 3, "length": 4, "clue": "Emotional tone set softly by warm amber footlights" },
-          { "number": 3, "answer": "PER", "row": 0, "col": 4, "length": 3, "clue": "For each—as in 'two complimentary tickets ___ guest'" },
-          { "number": 4, "answer": "ACHE", "row": 1, "col": 1, "length": 4, "clue": "Dull post-rehearsal soreness cured by warm tea" },
-          { "number": 5, "answer": "ASH", "row": 2, "col": 0, "length": 3, "clue": "Pale grey residue left in a cooled hearth grate" }
+          {
+            "number": 1,
+            "answer": "ALTER",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Tailor a velvet cape hem before opening night"
+          },
+          {
+            "number": 2,
+            "answer": "MOOD",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Emotional tone set softly by warm amber footlights"
+          },
+          {
+            "number": 3,
+            "answer": "PER",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "For each—as in 'two complimentary tickets ___ guest'"
+          },
+          {
+            "number": 4,
+            "answer": "ACHE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Dull post-rehearsal soreness cured by warm tea"
+          },
+          {
+            "number": 5,
+            "answer": "ASH",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Pale grey residue left in a cooled hearth grate"
+          }
         ]
       }
     },
@@ -64,16 +134,56 @@
       "assetSlug": "vol7-p02-whats-wrong-theater",
       "targetCount": 10,
       "items": [
-        { "id": "v7ww-whisk-baton", "shortLabel": "Kitchen-Whisk Baton", "punchline": "Whipped-cream tempo—maestro beats strictly in soft peaks." },
-        { "id": "v7ww-flamingo-balcony", "shortLabel": "Opera Flamingo", "punchline": "Pink-plumed critic—stands on one leg for every ovation." },
-        { "id": "v7ww-anchor-flyloft", "shortLabel": "Fly-Loft Anchor", "punchline": "Heavy set change—dropping anchor right on Act Two's cue." },
-        { "id": "v7ww-celery-bouquet", "shortLabel": "Celery Bouquet", "punchline": "Crunchy standing ovation—hold the roses, bring ranch dip." },
-        { "id": "v7ww-lawnmower-wing", "shortLabel": "Stage Lawnmower", "punchline": "Velvet turf maintenance—trims the carpet pile before Act One." },
-        { "id": "v7ww-snorkel-tuba", "shortLabel": "Flippered Tubaist", "punchline": "Deep-register brass—equipped strictly for low-tide solos." },
-        { "id": "v7ww-cheese-spotlight", "shortLabel": "Swiss-Cheese Gel", "punchline": "Gourmet lighting gel—casts a distinctly holey spotlight." },
-        { "id": "v7ww-toaster-prompter", "shortLabel": "Buttered Cue Toast", "punchline": "Hot off the script—prompter serves crisp cue lines warm." },
-        { "id": "v7ww-giraffe-dressing", "shortLabel": "Wigged Giraffe", "punchline": "High-collar tenor—needs two extra mirrors for the wig." },
-        { "id": "v7ww-vacuum-cylinder", "shortLabel": "Barber-Pole Cylinder", "punchline": "Striped barber-pole cylinder—plays strictly sharp trims." }
+        {
+          "id": "v7ww-whisk-baton",
+          "shortLabel": "Kitchen-Whisk Baton",
+          "punchline": "Whipped-cream tempo—maestro beats strictly in soft peaks."
+        },
+        {
+          "id": "v7ww-flamingo-balcony",
+          "shortLabel": "Opera Flamingo",
+          "punchline": "Pink-plumed critic—stands on one leg for every ovation."
+        },
+        {
+          "id": "v7ww-anchor-flyloft",
+          "shortLabel": "Fly-Loft Anchor",
+          "punchline": "Heavy set change—dropping anchor right on Act Two's cue."
+        },
+        {
+          "id": "v7ww-celery-bouquet",
+          "shortLabel": "Celery Bouquet",
+          "punchline": "Crunchy standing ovation—hold the roses, bring ranch dip."
+        },
+        {
+          "id": "v7ww-lawnmower-wing",
+          "shortLabel": "Stage Lawnmower",
+          "punchline": "Velvet turf maintenance—trims the carpet pile before Act One."
+        },
+        {
+          "id": "v7ww-snorkel-tuba",
+          "shortLabel": "Flippered Tubaist",
+          "punchline": "Deep-register brass—equipped strictly for low-tide solos."
+        },
+        {
+          "id": "v7ww-cheese-spotlight",
+          "shortLabel": "Swiss-Cheese Gel",
+          "punchline": "Gourmet lighting gel—casts a distinctly holey spotlight."
+        },
+        {
+          "id": "v7ww-toaster-prompter",
+          "shortLabel": "Buttered Cue Toast",
+          "punchline": "Hot off the script—prompter serves crisp cue lines warm."
+        },
+        {
+          "id": "v7ww-giraffe-dressing",
+          "shortLabel": "Wigged Giraffe",
+          "punchline": "High-collar tenor—needs two extra mirrors for the wig."
+        },
+        {
+          "id": "v7ww-vacuum-cylinder",
+          "shortLabel": "Barber-Pole Cylinder",
+          "punchline": "Striped barber-pole cylinder—plays strictly sharp trims."
+        }
       ],
       "allFoundToast": "Ten for ten! Every opening-night prankster caught backstage!"
     },
@@ -87,7 +197,10 @@
       "artisticTradition": "18th-Century Venetian Marbled-Paper x Baroque Masquerade Mask, Violin & Brass Music-Box Comb Folio",
       "nonWindowPlate": true,
       "assetSlug": "vol7-p03-coloring-masquerade-box",
-      "regionBudget": [58, 66],
+      "regionBudget": [
+        58,
+        66
+      ],
       "recommendedPairingTip": "Swirl Ruby Escapement into Royal Amethyst and Sunburst Gold along the marbled ribbons with Colored Pencil and Paper Smudger.",
       "collectorPlaque": "Venetian Masquerade & Music Comb—Baroque Folio."
     },
@@ -103,17 +216,141 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 0, 0, 0, 0, 1, 1],
-        [0, 0, 0, 0, 0, 1, 1, 0],
-        [0, 0, 0, 1, 1, 1, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 1, 1, 0, 1, 1, 0, 0],
-        [1, 1, 1, 1, 1, 0, 0, 0],
-        [1, 1, 1, 1, 0, 0, 0, 0],
-        [0, 1, 1, 0, 0, 0, 0, 0]
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       ],
-      "rowClues": [[2], [2], [3], [4], [2, 2], [5], [4], [2]],
-      "colClues": [[2], [4], [5], [2, 2], [4], [4], [2], [1]],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ]
+      ],
+      "colClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -177,16 +414,49 @@
       "editorialIntro": "Eight opening-night essentials tucked once in every compass bearing—flip to Clues for adult mode!",
       "revealToast": "Backstage prop table verified! Every baton, violin, and velvet drape logged.",
       "recommendedGridSize": 9,
-      "words": ["OVERTURE", "CURTAIN", "VIOLIN", "ENCORE", "VELVET", "BALLET", "BATON", "ARIA"],
+      "words": [
+        "OVERTURE",
+        "CURTAIN",
+        "VIOLIN",
+        "ENCORE",
+        "VELVET",
+        "BALLET",
+        "BATON",
+        "ARIA"
+      ],
       "adultClues": [
-        { "word": "OVERTURE", "clue": "Orchestral curtain-raiser piece" },
-        { "word": "CURTAIN", "clue": "Crimson plush drape framing the act" },
-        { "word": "VIOLIN", "clue": "Four-stringed wooden pit lead" },
-        { "word": "ENCORE", "clue": "Earned bonus piece after applause" },
-        { "word": "VELVET", "clue": "Plush crimson opera-box fabric" },
-        { "word": "BALLET", "clue": "Classical dance on satin slippers" },
-        { "word": "BATON", "clue": "Slender wand guiding the pit beat" },
-        { "word": "ARIA", "clue": "Showstopping solo vocal showcase" }
+        {
+          "word": "OVERTURE",
+          "clue": "Orchestral curtain-raiser piece"
+        },
+        {
+          "word": "CURTAIN",
+          "clue": "Crimson plush drape framing the act"
+        },
+        {
+          "word": "VIOLIN",
+          "clue": "Four-stringed wooden pit lead"
+        },
+        {
+          "word": "ENCORE",
+          "clue": "Earned bonus piece after applause"
+        },
+        {
+          "word": "VELVET",
+          "clue": "Plush crimson opera-box fabric"
+        },
+        {
+          "word": "BALLET",
+          "clue": "Classical dance on satin slippers"
+        },
+        {
+          "word": "BATON",
+          "clue": "Slender wand guiding the pit beat"
+        },
+        {
+          "word": "ARIA",
+          "clue": "Showstopping solo vocal showcase"
+        }
       ],
       "grid": [
         "OBALLETYO",
@@ -200,14 +470,94 @@
         "NILOIVTVA"
       ],
       "placements": [
-        { "word": "OVERTURE", "start": [0, 0], "end": [7, 7] },
-        { "word": "CURTAIN", "start": [7, 6], "end": [1, 0] },
-        { "word": "VIOLIN", "start": [8, 5], "end": [8, 0] },
-        { "word": "ENCORE", "start": [1, 8], "end": [6, 3] },
-        { "word": "VELVET", "start": [8, 7], "end": [3, 7] },
-        { "word": "BALLET", "start": [0, 1], "end": [0, 6] },
-        { "word": "BATON", "start": [6, 2], "end": [2, 6] },
-        { "word": "ARIA", "start": [5, 8], "end": [8, 8] }
+        {
+          "word": "OVERTURE",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "word": "CURTAIN",
+          "start": [
+            7,
+            6
+          ],
+          "end": [
+            1,
+            0
+          ]
+        },
+        {
+          "word": "VIOLIN",
+          "start": [
+            8,
+            5
+          ],
+          "end": [
+            8,
+            0
+          ]
+        },
+        {
+          "word": "ENCORE",
+          "start": [
+            1,
+            8
+          ],
+          "end": [
+            6,
+            3
+          ]
+        },
+        {
+          "word": "VELVET",
+          "start": [
+            8,
+            7
+          ],
+          "end": [
+            3,
+            7
+          ]
+        },
+        {
+          "word": "BALLET",
+          "start": [
+            0,
+            1
+          ],
+          "end": [
+            0,
+            6
+          ]
+        },
+        {
+          "word": "BATON",
+          "start": [
+            6,
+            2
+          ],
+          "end": [
+            2,
+            6
+          ]
+        },
+        {
+          "word": "ARIA",
+          "start": [
+            5,
+            8
+          ],
+          "end": [
+            8,
+            8
+          ]
+        }
       ]
     },
     {
@@ -224,7 +574,10 @@
           "order": 1,
           "category": "Opening Luck",
           "phrase": "BREAK A LEG",
-          "mobileWrapLines": ["BREAK", "A LEG"],
+          "mobileWrapLines": [
+            "BREAK",
+            "A LEG"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
           "hint": "Playful superstitious wish for dazzling opening-night success.",
@@ -235,7 +588,10 @@
           "order": 2,
           "category": "Final Bow",
           "phrase": "CURTAIN CALL",
-          "mobileWrapLines": ["CURTAIN", "CALL"],
+          "mobileWrapLines": [
+            "CURTAIN",
+            "CALL"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
           "hint": "Warm post-finale return to greet cheering velvet loge boxes.",
@@ -246,7 +602,10 @@
           "order": 3,
           "category": "Center Glow",
           "phrase": "IN THE SPOTLIGHT",
-          "mobileWrapLines": ["IN THE", "SPOTLIGHT"],
+          "mobileWrapLines": [
+            "IN THE",
+            "SPOTLIGHT"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
           "hint": "Commanding every pair of eyes in the theater at once.",
@@ -266,10 +625,22 @@
       "noSpoilerOnLoss": true,
       "retryPrompt": "Playbill stays sealed—watch that theatrical decoy and try again!",
       "shuffledTiles": [
-        "MUSIC", "ALTO", "APPLE", "BALCONY",
-        "LOBBY", "SHADOW", "PECAN", "TENOR",
-        "SOPRANO", "CHATTER", "STAGE", "CHERRY",
-        "PUMPKIN", "JEWELRY", "AISLE", "BASS"
+        "MUSIC",
+        "ALTO",
+        "APPLE",
+        "BALCONY",
+        "LOBBY",
+        "SHADOW",
+        "PECAN",
+        "TENOR",
+        "SOPRANO",
+        "CHATTER",
+        "STAGE",
+        "CHERRY",
+        "PUMPKIN",
+        "JEWELRY",
+        "AISLE",
+        "BASS"
       ],
       "categories": [
         {
@@ -277,7 +648,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Opera Voice Types",
-          "words": ["ALTO", "BASS", "SOPRANO", "TENOR"],
+          "words": [
+            "ALTO",
+            "BASS",
+            "SOPRANO",
+            "TENOR"
+          ],
           "celebrationLine": "Four-part harmony! Every classic vocal register pitched clean."
         },
         {
@@ -285,7 +661,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Classic Dessert Pies",
-          "words": ["APPLE", "CHERRY", "PECAN", "PUMPKIN"],
+          "words": [
+            "APPLE",
+            "CHERRY",
+            "PECAN",
+            "PUMPKIN"
+          ],
           "celebrationLine": "Intermission pastry cart cleared—four golden crusts plated!"
         },
         {
@@ -293,7 +674,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Parts of a Theater",
-          "words": ["AISLE", "BALCONY", "LOBBY", "STAGE"],
+          "words": [
+            "AISLE",
+            "BALCONY",
+            "LOBBY",
+            "STAGE"
+          ],
           "celebrationLine": "Usher's floorplan spotless—every velvet seat accounted for."
         },
         {
@@ -301,7 +687,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ BOX",
-          "words": ["CHATTER", "JEWELRY", "MUSIC", "SHADOW"],
+          "words": [
+            "CHATTER",
+            "JEWELRY",
+            "MUSIC",
+            "SHADOW"
+          ],
           "celebrationLine": "Key wound crisp! CHATTER, JEWELRY, MUSIC, and SHADOW BOX."
         }
       ],
@@ -333,7 +724,10 @@
             "inkHex": "#1C1B19",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["UNDERCOVER AGENT", "AN UNDERCOVER AGENT"],
+          "acceptedAnswers": [
+            "UNDERCOVER AGENT",
+            "AN UNDERCOVER AGENT"
+          ],
           "hint": "Disguised sleuth slipping incognito past the velvet box seats.",
           "lateralNudge": "Notice where the bottom word rests relative to the top word—say both aloud!",
           "revealNote": "An AGENT literally tucked UNDER COVER—classic espionage wit!"
@@ -352,7 +746,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#1D4E89"
           },
-          "acceptedAnswers": ["MIDDLE OF NOWHERE", "IN THE MIDDLE OF NOWHERE"],
+          "acceptedAnswers": [
+            "MIDDLE OF NOWHERE",
+            "IN THE MIDDLE OF NOWHERE"
+          ],
           "hint": "Remote crossroads miles past the final train stop.",
           "lateralNudge": "Read the centered word first, then join the two flanking halves together!",
           "revealNote": "Literally MIDDLE nestled straight inside NOWHERE!"
@@ -371,7 +768,9 @@
             "outerHex": "#1C1B19",
             "innerHex": "#8F5E1E"
           },
-          "acceptedAnswers": ["JUST IN CASE"],
+          "acceptedAnswers": [
+            "JUST IN CASE"
+          ],
           "hint": "Why every stage manager packs an extra violin string and brass key.",
           "lateralNudge": "Read the inner word first, then see what four-letter word wraps around it!",
           "revealNote": "JUST tucked neatly IN CASE—always prepared backstage!"
@@ -391,7 +790,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#653C78"
           },
-          "acceptedAnswers": ["DOUBLE TROUBLE"],
+          "acceptedAnswers": [
+            "DOUBLE TROUBLE"
+          ],
           "hint": "Playful theatrical warning coined famously by Shakespeare's witches.",
           "lateralNudge": "Count how many identical copies of that seven-letter noun appear!",
           "revealNote": "Two TROUBLEs stacked bold—classic Macbeth backstage charm!"
@@ -410,7 +811,10 @@
             "inkHex": "#1C1B19",
             "accentHex": "#1B6B6E"
           },
-          "acceptedAnswers": ["TIME ON MY HANDS", "TOO MUCH TIME ON MY HANDS"],
+          "acceptedAnswers": [
+            "TIME ON MY HANDS",
+            "TOO MUCH TIME ON MY HANDS"
+          ],
           "hint": "Leisurely intermission surplus with zero errands pressing.",
           "lateralNudge": "Read the top word first, then name where it rests atop the bottom phrase!",
           "revealNote": "TIME perched cleanly ON MY HANDS—perfect moment for a puzzle!"
@@ -428,39 +832,75 @@
       "deductionStyle": "item-anchor-plus-suspect-pin",
       "noSpoilerOnLoss": true,
       "retryPrompt": "Backstage call-sheet stays sealed—recheck your marks and accuse again!",
-      "setupBlurb": "Five minutes before the overture, the maestro's prized ivory baton disappeared—leaving rosin smudges up in the Fly Loft and three dramatic alibis.",
+      "setupBlurb": "Five minutes before the overture, the maestro's ivory baton disappeared—leaving rosin smudges up in the Fly Loft. Who swiped the baton up in the Fly Loft?",
       "suspects": [
         {
           "id": "bianca",
           "name": "Bianca Trill",
           "role": "Lead Soprano",
           "bio": "Warms up octaves beside velvet mirrors.",
-          "quote": "High notes only—no dusty loft stairs!"
+          "quote": "High notes only—no dusty loft stairs!",
+          "shortLabel": "Bianca",
+          "blurb": "Warms up octaves beside velvet dressing lamps."
         },
         {
           "id": "lorenzo",
           "name": "Lorenzo Bow",
           "role": "First Violinist",
           "bio": "Applies pine rosin before every encore.",
-          "quote": "Checking acoustics high above stage!"
+          "quote": "Checking acoustics high above stage!",
+          "shortLabel": "Lorenzo",
+          "blurb": "Applies pine rosin before every grand encore."
         },
         {
           "id": "margo",
           "name": "Margo Plush",
           "role": "Stage Manager",
           "bio": "Cues every crescent moon right on beat.",
-          "quote": "No masks for me—strictly pit keys!"
+          "quote": "No masks for me—strictly pit keys!",
+          "shortLabel": "Margo",
+          "blurb": "Cues every crescent moon drop right on beat."
         }
       ],
       "items": [
-        { "id": "baton", "name": "Ivory Baton" },
-        { "id": "mask", "name": "Gold Mask" },
-        { "id": "key", "name": "Brass Key" }
+        {
+          "id": "baton",
+          "name": "Ivory Baton",
+          "shortLabel": "Baton",
+          "blurb": "Balanced ivory wand prized by the maestro."
+        },
+        {
+          "id": "mask",
+          "name": "Gold Mask",
+          "shortLabel": "Gold Mask",
+          "blurb": "Gilded masquerade visor laced with ribbon."
+        },
+        {
+          "id": "key",
+          "name": "Brass Key",
+          "shortLabel": "Brass Key",
+          "blurb": "Heavy backstage master unlocking prop trunks."
+        }
       ],
       "locations": [
-        { "id": "flyloft", "name": "Fly Loft" },
-        { "id": "pit", "name": "Orchestra Pit" },
-        { "id": "box", "name": "Royal Box" }
+        {
+          "id": "flyloft",
+          "name": "Fly Loft",
+          "shortLabel": "Fly Loft",
+          "blurb": "High timber catwalk rigged with curtain ropes."
+        },
+        {
+          "id": "pit",
+          "name": "Orchestra Pit",
+          "shortLabel": "Stage Pit",
+          "blurb": "Sunken velvet well lined with music stands."
+        },
+        {
+          "id": "box",
+          "name": "Royal Box",
+          "shortLabel": "Royal Box",
+          "blurb": "Gilded crimson balcony overlooking center stage."
+        }
       ],
       "clues": [
         {
@@ -482,9 +922,18 @@
         "item": "baton",
         "location": "flyloft",
         "assignments": {
-          "bianca": { "item": "mask", "location": "box" },
-          "lorenzo": { "item": "baton", "location": "flyloft" },
-          "margo": { "item": "key", "location": "pit" }
+          "bianca": {
+            "item": "mask",
+            "location": "box"
+          },
+          "lorenzo": {
+            "item": "baton",
+            "location": "flyloft"
+          },
+          "margo": {
+            "item": "key",
+            "location": "pit"
+          }
         }
       },
       "revealNote": "Caught in pine rosin! Lorenzo borrowed the baton to practice conducting from the rafters.",
@@ -492,8 +941,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [6, 6, 2],
-        "atomicSubclauseDropCounts": [6, 4, 2, 2]
+        "minimalClueDropCounts": [
+          6,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          6,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -517,22 +975,120 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "SHE", "row": 0, "col": 0, "length": 3, "clue": "Pronoun for our prima donna taking center bow" },
-          { "number": 4, "answer": "WOLF", "row": 1, "col": 0, "length": 4, "clue": "Fairy-tale villain huffing at three little houses" },
-          { "number": 6, "answer": "AUDIT", "row": 2, "col": 0, "length": 5, "clue": "Careful box-office ledger inspection—or sit in on class" },
-          { "number": 8, "answer": "PRELUDE", "row": 3, "col": 0, "length": 7, "clue": "Short musical introduction opening a grand Baroque suite" },
-          { "number": 11, "answer": "RELAY", "row": 4, "col": 2, "length": 5, "clue": "Baton-passing footrace—or pass backstage cues along" },
-          { "number": 12, "answer": "RITE", "row": 5, "col": 3, "length": 4, "clue": "Solemn tradition—as in Stravinsky's '___ of Spring'" },
-          { "number": 13, "answer": "PAD", "row": 6, "col": 4, "length": 3, "clue": "Paper note block—or velvet cushion under a brass key" }
+          {
+            "number": 1,
+            "answer": "SHE",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Pronoun for our prima donna taking center bow"
+          },
+          {
+            "number": 4,
+            "answer": "WOLF",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Fairy-tale villain huffing at three little houses"
+          },
+          {
+            "number": 6,
+            "answer": "AUDIT",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Careful box-office ledger inspection—or sit in on class"
+          },
+          {
+            "number": 8,
+            "answer": "PRELUDE",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Short musical introduction opening a grand Baroque suite"
+          },
+          {
+            "number": 11,
+            "answer": "RELAY",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Baton-passing footrace—or pass backstage cues along"
+          },
+          {
+            "number": 12,
+            "answer": "RITE",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Solemn tradition—as in Stravinsky's '___ of Spring'"
+          },
+          {
+            "number": 13,
+            "answer": "PAD",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Paper note block—or velvet cushion under a brass key"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "SWAP", "row": 0, "col": 0, "length": 4, "clue": "Trade seats—or exchange costumes between acts" },
-          { "number": 2, "answer": "HOUR", "row": 0, "col": 1, "length": 4, "clue": "Sixty ticks of the gilded foyer clock" },
-          { "number": 3, "answer": "ELDER", "row": 0, "col": 2, "length": 5, "clue": "Senior guild master—or fragrant summer berry bush" },
-          { "number": 5, "answer": "FILER", "row": 1, "col": 3, "length": 5, "clue": "Punctual April taxpayer—or tidy archive clerk" },
-          { "number": 7, "answer": "TULIP", "row": 2, "col": 4, "length": 5, "clue": "Cup-shaped Dutch spring bulb famed in painted flats" },
-          { "number": 9, "answer": "DATA", "row": 3, "col": 5, "length": 4, "clue": "Measured figures logged cleanly in a ledger" },
-          { "number": 10, "answer": "EYED", "row": 3, "col": 6, "length": 4, "clue": "Inspected closely through mother-of-pearl opera glasses" }
+          {
+            "number": 1,
+            "answer": "SWAP",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Trade seats—or exchange costumes between acts"
+          },
+          {
+            "number": 2,
+            "answer": "HOUR",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Sixty ticks of the gilded foyer clock"
+          },
+          {
+            "number": 3,
+            "answer": "ELDER",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Senior guild master—or fragrant summer berry bush"
+          },
+          {
+            "number": 5,
+            "answer": "FILER",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Punctual April taxpayer—or tidy archive clerk"
+          },
+          {
+            "number": 7,
+            "answer": "TULIP",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Cup-shaped Dutch spring bulb famed in painted flats"
+          },
+          {
+            "number": 9,
+            "answer": "DATA",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Measured figures logged cleanly in a ledger"
+          },
+          {
+            "number": 10,
+            "answer": "EYED",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Inspected closely through mother-of-pearl opera glasses"
+          }
         ]
       }
     },
@@ -547,14 +1103,46 @@
       "plateBSlug": "vol7-p12-spot-diff-b",
       "targetCount": 8,
       "differences": [
-        { "id": "v7sd-mirror-bulbs", "shortLabel": "Three Mirror Bulbs", "punchline": "One vanity bulb burnt out right before opening curtain!" },
-        { "id": "v7sd-mask-plumes", "shortLabel": "Two Mask Plumes", "punchline": "Borrowed a peacock plume for the tenor's velvet hat." },
-        { "id": "v7sd-drape-tassel", "shortLabel": "Twin Gold Tassels", "punchline": "Double gold curtain tassels—first-night opera luxury." },
-        { "id": "v7sd-vase-roses", "shortLabel": "Third Crimson Rose", "punchline": "Secret admirer slipped a third rose into the dressing vase!" },
-        { "id": "v7sd-key-handle", "shortLabel": "Turned Brass Key", "punchline": "Someone gave the theater music box an extra midnight wind!" },
-        { "id": "v7sd-atomizer-tassel", "shortLabel": "Tipped Atomizer", "punchline": "Tipped the backstage jasmine atomizer in a costume rush." },
-        { "id": "v7sd-opera-glasses", "shortLabel": "Folded Opera Glasses", "punchline": "Folded the pearl opera glasses—intermission is over!" },
-        { "id": "v7sd-glove-buttons", "shortLabel": "Two Pearl Buttons", "punchline": "Popped a pearl cuff button during that dramatic encore!" }
+        {
+          "id": "v7sd-mirror-bulbs",
+          "shortLabel": "Three Mirror Bulbs",
+          "punchline": "One vanity bulb burnt out right before opening curtain!"
+        },
+        {
+          "id": "v7sd-mask-plumes",
+          "shortLabel": "Two Mask Plumes",
+          "punchline": "Borrowed a peacock plume for the tenor's velvet hat."
+        },
+        {
+          "id": "v7sd-drape-tassel",
+          "shortLabel": "Twin Gold Tassels",
+          "punchline": "Double gold curtain tassels—first-night opera luxury."
+        },
+        {
+          "id": "v7sd-vase-roses",
+          "shortLabel": "Third Crimson Rose",
+          "punchline": "Secret admirer slipped a third rose into the dressing vase!"
+        },
+        {
+          "id": "v7sd-key-handle",
+          "shortLabel": "Turned Brass Key",
+          "punchline": "Someone gave the theater music box an extra midnight wind!"
+        },
+        {
+          "id": "v7sd-atomizer-tassel",
+          "shortLabel": "Tipped Atomizer",
+          "punchline": "Tipped the backstage jasmine atomizer in a costume rush."
+        },
+        {
+          "id": "v7sd-opera-glasses",
+          "shortLabel": "Folded Opera Glasses",
+          "punchline": "Folded the pearl opera glasses—intermission is over!"
+        },
+        {
+          "id": "v7sd-glove-buttons",
+          "shortLabel": "Two Pearl Buttons",
+          "punchline": "Popped a pearl cuff button during that dramatic encore!"
+        }
       ],
       "allFoundToast": "Eight for eight! Not one missing plume or mirror bulb escaped your eye."
     }

@@ -604,8 +604,8 @@ export const HiddenPicturesView: React.FC<
         style={{
           flexShrink: 0,
           width: isLandscape ? '194px' : '100%',
-          height: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '152px' : '234px',
-          maxHeight: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '152px' : '234px',
+          height: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '196px' : '238px',
+          maxHeight: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '196px' : '238px',
           display: 'flex',
           flexDirection: 'column',
           borderTopWidth: isLandscape ? '0px' : '1.5px',
@@ -623,9 +623,9 @@ export const HiddenPicturesView: React.FC<
         <div
           style={{
             flexShrink: 0,
-            minHeight: '46px',
-            paddingTop: '2px',
-            paddingBottom: '2px',
+            minHeight: isTight ? '44px' : '46px',
+            paddingTop: isTight ? '0px' : '2px',
+            paddingBottom: isTight ? '0px' : '2px',
             paddingLeft: '8px',
             paddingRight: '8px',
             display: 'flex',
@@ -753,15 +753,15 @@ export const HiddenPicturesView: React.FC<
           style={{
             flex: '1 1 0',
             minHeight: isLandscape ? 0 : '96px',
-            overflowY: 'auto',
-            paddingTop: '4px',
-            paddingBottom: '6px',
-            paddingLeft: '8px',
-            paddingRight: '8px',
+            overflowY: isLandscape ? 'auto' : puzzle.objects.length <= 12 ? 'hidden' : 'auto',
+            paddingTop: isTight ? '2px' : '4px',
+            paddingBottom: isTight ? '2px' : '4px',
+            paddingLeft: isTight ? '6px' : '8px',
+            paddingRight: isTight ? '6px' : '8px',
             boxSizing: 'border-box',
             display: 'grid',
             gridTemplateColumns: isLandscape ? '1fr' : 'repeat(3, minmax(0, 1fr))',
-            gap: '2px 8px',
+            gap: isTight ? '1px 4px' : '2px 8px',
           }}
         >
         {puzzle.objects.map((obj) => {
@@ -778,8 +778,8 @@ export const HiddenPicturesView: React.FC<
                 persistState(focusHiddenObjectClue(stateRef.current, obj.id));
               }}
               style={{
-                minHeight: '44px',
-                padding: '2px 4px',
+                minHeight: isTight ? '34px' : '44px',
+                padding: isTight ? '1px 3px' : '2px 4px',
                 border: 'none',
                 backgroundColor: isFocused ? '#E4EDF5' : 'transparent',
                 color: isFound
@@ -788,14 +788,14 @@ export const HiddenPicturesView: React.FC<
                     ? PRINT_PALETTE.cobalt
                     : PRINT_PALETTE.ink,
                 fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-                fontSize: '12.5px',
+                fontSize: isTight ? '12px' : '12.5px',
                 fontWeight: isFound ? 500 : 700,
                 textAlign: 'left',
                 textDecoration: isFound ? 'line-through' : 'none',
                 opacity: isFound ? 0.62 : 1,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '5px',
+                gap: isTight ? '3px' : '5px',
                 cursor: isFound ? 'default' : 'pointer',
               }}
             >
@@ -809,7 +809,7 @@ export const HiddenPicturesView: React.FC<
               >
                 {isFound ? '✦' : '◇'}
               </span>
-              <span style={{ overflowWrap: 'break-word', lineHeight: 1.15 }}>{obj.name}</span>
+              <span style={{ overflowWrap: 'break-word', lineHeight: isTight ? 1.08 : 1.15 }}>{obj.name}</span>
             </button>
           );
         })}

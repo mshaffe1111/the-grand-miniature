@@ -118,13 +118,37 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         {
             "id": s["id"],
             "name": s["name"],
-            "bio": s.get("bio") or f"{s.get('role', 'Lighthouse Archivist')}.",
-            "quote": s.get("quote") or f"Check the tide ledger — {s['name']} stayed dry.",
+            "shortLabel": s.get("shortLabel") or s["name"].split()[-1],
+            "blurb": s.get("blurb") or s.get("bio") or f"{s.get('role', 'Lighthouse Archivist')}.",
         }
         for s in src["suspects"]
     ]
-    items = [{"id": it["id"], "name": it["name"]} for it in src["items"]]
-    locations = [{"id": loc["id"], "name": loc["name"]} for loc in src["locations"]]
+    items = [
+        {
+            "id": it["id"],
+            "name": it["name"],
+            "shortLabel": it.get("shortLabel") or it["name"].split()[-1],
+            "blurb": it.get("blurb") or f"Lighthouse archive artifact: {it['name']}.",
+        }
+        for it in src["items"]
+    ]
+    locations = [
+        {
+            "id": loc["id"],
+            "name": loc["name"],
+            "shortLabel": loc.get("shortLabel") or loc["name"],
+            "blurb": loc.get("blurb") or f"Sunken lighthouse chamber: {loc['name']}.",
+        }
+        for loc in src["locations"]
+    ]
+    intro_txt = str(src["setupBlurb"]).strip()
+    if "?" not in intro_txt:
+        fq = str(src.get("finalQuestion", "")).strip()
+        if "?" in fq:
+            intro_txt = f"{intro_txt} {fq}"
+        else:
+            cl_name = next((l["name"] for l in locations if l["id"] == src["solution"]["location"]), "the archive")
+            intro_txt = f"{intro_txt} Who was inside the {cl_name}?"
 
     raw_clues = [c["text"] if isinstance(c, dict) else str(c) for c in src["clues"]]
     clues_clean: list[str] = []
@@ -149,7 +173,7 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         "kind": "murdle",
         "title": src["title"],
         "caseNumber": case_num,
-        "intro": src["setupBlurb"],
+        "intro": intro_txt,
         "suspects": suspects,
         "items": items,
         "locations": locations,

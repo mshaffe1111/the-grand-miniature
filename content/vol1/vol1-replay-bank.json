@@ -19,18 +19,18 @@
       "revealNote": "Juicy golden fruit guaranteed to demand three extra napkins every time."
     },
     {
-      "id": "w08-waltz",
+      "id": "w08-tango",
       "order": 8,
       "role": "replay",
-      "word": "WALTZ",
-      "revealNote": "Sweeping three-quarter ballroom whirl—one-two-three, dodge the chandelier."
+      "word": "TANGO",
+      "revealNote": "Sweeping Buenos Aires ballroom dance—sharp pauses, zero chandelier collisions."
     },
     {
-      "id": "w09-crumb",
+      "id": "w09-froth",
       "order": 9,
       "role": "replay",
-      "word": "CRUMB",
-      "revealNote": "Tiny pastry clue that immediately ruins any midnight biscuit alibi."
+      "word": "FROTH",
+      "revealNote": "Velvety steamed milk foam crowning a quiet parlor cappuccino."
     },
     {
       "id": "w10-tulip",

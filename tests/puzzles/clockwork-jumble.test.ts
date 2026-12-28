@@ -32,9 +32,9 @@ function sortChars(s: string): string {
 }
 
 describe('Game #25: Clockwork Jumble (Brass Gear Anagrams + Pun Riddle)', () => {
-  it('verifies all 16 live sets (cj-01..cj-16) have exact anagram parity, circled-letter punchline parity, and solve to 100%', () => {
+  it('verifies all 32 live sets (cj-01..cj-32) have exact anagram parity, circled-letter punchline parity, and solve to 100%', () => {
     const pool = getClockworkJumbleSeedPool();
-    expect(pool).toHaveLength(16);
+    expect(pool).toHaveLength(32);
     expect(pool.slice(0, 4).map((p) => p.id)).toEqual([
       'cj-01-seconds',
       'cj-02-unwind',
@@ -325,9 +325,15 @@ describe('Game #25: Clockwork Jumble (Brass Gear Anagrams + Pun Riddle)', () => 
     expect(parseInt(tile20.style.width, 10)).toBeGreaterThanOrEqual(40);
     expect(parseInt(tile20.style.height, 10)).toBeGreaterThanOrEqual(40);
 
-    // Check portrait-tight & landscape also use column layout with >=40px tiles (zero 22px micro-tiles, zero landscape collision!)
+    // Check portrait-tight & landscape also use column layout with >=40px tile width; portrait-tight compacts vertical tile/slot height cleanly so Row 4 & pun setup + blanks fit above the fold!
     renderView('portrait-tight', null);
-    expect(parseInt(container.querySelector<HTMLButtonElement>('[data-jumble-tile="3:0"]')!.style.width, 10)).toBeGreaterThanOrEqual(40);
+    const tightTile = container.querySelector<HTMLButtonElement>('[data-jumble-tile="3:0"]')!;
+    expect(parseInt(tightTile.style.width, 10)).toBeGreaterThanOrEqual(40);
+    expect(parseInt(tightTile.style.height, 10)).toBeLessThanOrEqual(30);
+    const tightSlot = container.querySelector<HTMLElement>('[data-jumble-slot="3:0"]')!;
+    expect(parseInt(tightSlot.style.height, 10)).toBeLessThanOrEqual(26);
+    const tightPunSlot = container.querySelector<HTMLElement>('[data-jumble-punchline-slots="true"] span')!;
+    expect(parseInt(tightPunSlot.style.height, 10)).toBeLessThanOrEqual(24);
     renderView('landscape', null);
     expect(container.querySelector<HTMLElement>('[data-jumble-stage="true"]')!.style.flexDirection).toBe('column');
 
@@ -463,5 +469,45 @@ describe('Game #25: Clockwork Jumble (Brass Gear Anagrams + Pun Riddle)', () => 
       sPunch = appendJumbleChar(sPunch, setSeconds, ch).state;
     }
     expect(sPunch.solved).toBe(true);
+  });
+
+  it('[P0-VETO4-360-JUMBLE] hides locked ? circled-gear bank tray on portrait-tight while unscrambling words and expands it on punchline focus', () => {
+    const [set] = getClockworkJumbleSeedPool();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(ClockworkJumbleView, {
+          puzzle: set,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait-tight',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    // While unscrambling words on 360x660 portrait-tight, the locked '?' bank coins stay hidden (zero bottom clip!)
+    expect(container.querySelector('[data-jumble-punchline-card="true"]')).not.toBeNull();
+    expect(container.querySelectorAll('[data-bank-gear]')).toHaveLength(0);
+
+    // Tapping the punchline slots focuses the punchline and immediately expands the circled-gear tray!
+    const punchSlots = container.querySelector<HTMLDivElement>('[data-jumble-punchline-slots="true"]')!;
+    act(() => {
+      punchSlots.click();
+    });
+    expect(container.querySelectorAll('[data-bank-gear]').length).toBeGreaterThan(0);
+
+    act(() => root.unmount());
+    container.remove();
   });
 });

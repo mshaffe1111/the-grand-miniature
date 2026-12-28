@@ -1627,71 +1627,130 @@ test.describe('Pass 4 External Playtester Regression Locks', () => {
     await context.close();
   });
 
-  test('[P4-03] SOLVED! Stamp vs Dog-Ear zero pixel intersection on 390x844 Portrait', async ({ browser }) => {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
-      isMobile: true,
-      hasTouch: true,
-    });
-    const page = await context.newPage();
-    const errors = attachErrorListeners(page);
+  test('[P4-03] SOLVED! Stamp vs Dog-Ear zero pixel intersection (Pass 27A: Mobile 390x844 Admire Seal & Desktop 1280x800 Margin Stamp)', async ({ browser }) => {
+    // Helper to deterministically solve Page 1 Mini Crossword
+    const solvePage1Mini = async (page: Page) => {
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await openIssueOrToc(page);
+      await navigateToPage(page, { testId: 'toc-page-1', text: /mini crossword|crossword/i });
+      await page.waitForTimeout(250);
 
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await openIssueOrToc(page);
-    await navigateToPage(page, { testId: 'toc-page-1', text: /mini crossword|crossword/i });
-    await page.waitForTimeout(250);
-
-    // Deterministically solve Page 1 Mini Crossword
-    const cells = await page.evaluate(async () => {
-      const res = await fetch('./puzzles/vol1/p01-mini-crossword.json');
-      const data = (await res.json()) as { solutionGrid: string[] };
-      const out: Array<{ r: number; c: number; ch: string }> = [];
-      for (let r = 0; r < data.solutionGrid.length; r++) {
-        for (let c = 0; c < data.solutionGrid[r].length; c++) {
-          if (data.solutionGrid[r][c] !== '#') out.push({ r, c, ch: data.solutionGrid[r][c] });
+      const cells = await page.evaluate(async () => {
+        const res = await fetch('./puzzles/vol1/p01-mini-crossword.json');
+        const data = (await res.json()) as { solutionGrid: string[] };
+        const out: Array<{ r: number; c: number; ch: string }> = [];
+        for (let r = 0; r < data.solutionGrid.length; r++) {
+          for (let c = 0; c < data.solutionGrid[r].length; c++) {
+            if (data.solutionGrid[r][c] !== '#') out.push({ r, c, ch: data.solutionGrid[r][c] });
+          }
         }
+        return out;
+      });
+
+      for (const cell of cells) {
+        const cellBtn = page.locator(`button[role="gridcell"][aria-label^="Row ${cell.r + 1} Column ${cell.c + 1}"]`).first();
+        await cellBtn.click();
+        const keyBtn = await firstVisible([
+          page.locator(`[data-qwerty-key="${cell.ch}"], [data-key="${cell.ch}"]`),
+          page.getByRole('button', { name: new RegExp(`^${cell.ch}$`) }),
+        ]);
+        if (keyBtn) await keyBtn.click();
       }
-      return out;
-    });
+      await page.waitForTimeout(1050);
+    };
 
-    for (const cell of cells) {
-      const cellBtn = page.locator(`button[role="gridcell"][aria-label^="Row ${cell.r + 1} Column ${cell.c + 1}"]`).first();
-      await cellBtn.click();
-      const keyBtn = await firstVisible([
-        page.locator(`[data-qwerty-key="${cell.ch}"], [data-key="${cell.ch}"]`),
-        page.getByRole('button', { name: new RegExp(`^${cell.ch}$`) }),
-      ]);
-      if (keyBtn) await keyBtn.click();
+    // 1. Mobile Portrait 390x844 (Pass 27A universal law): floating .fb-solved-stamp is suppressed (0px^2 dog-ear
+    //    collision by construction) while Admire Bar renders the gleaming solved seal cleanly with 0px^2 dog-ear overlap!
+    {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      });
+      const page = await context.newPage();
+      const errors = attachErrorListeners(page);
+      try {
+        await solvePage1Mini(page);
+        const ribbon = page.locator('.fb-completion-ribbon');
+        if ((await ribbon.count()) > 0 && (await ribbon.first().isVisible())) {
+          await ribbon.locator('button', { hasText: /Admire Page/i }).click();
+          await expect(ribbon).toHaveCount(0, { timeout: 5000 });
+        }
+
+        const mobileCheck = await page.evaluate(() => {
+          const floatingStamp = document.querySelector('.fb-solved-stamp');
+          const admireBar = document.querySelector('.fb-admire-bar');
+          const dogEar = document.querySelector('.fb-dogear-btn, .fb-dog-ear');
+          let admireOverlap = 0;
+          if (admireBar && dogEar) {
+            const a = admireBar.getBoundingClientRect();
+            const d = dogEar.getBoundingClientRect();
+            const ow = Math.max(0, Math.min(a.right, d.right) - Math.max(a.left, d.left));
+            const oh = Math.max(0, Math.min(a.bottom, d.bottom) - Math.max(a.top, d.top));
+            admireOverlap = ow * oh;
+          }
+          return {
+            hasFloatingStamp: Boolean(floatingStamp),
+            hasAdmireBar: Boolean(admireBar),
+            admireText: (admireBar?.textContent ?? '').trim(),
+            admireOverlap,
+          };
+        });
+
+        expect(
+          mobileCheck.hasFloatingStamp,
+          '[P4-03 Mobile 390x844] Pass 27A universal law suppresses floating .fb-solved-stamp on mobile',
+        ).toBe(false);
+        expect(mobileCheck.hasAdmireBar, '[P4-03 Mobile 390x844] .fb-admire-bar solved seal visible').toBe(true);
+        expect(mobileCheck.admireText.length, '[P4-03 Mobile 390x844] .fb-admire-bar renders solved seal copy').toBeGreaterThan(0);
+        expect(mobileCheck.admireOverlap, '[P4-03 Mobile 390x844] .fb-admire-bar has 0px^2 overlap with .fb-dogear-btn').toBe(0);
+        assertZeroErrors(errors, '[P4-03] Mobile 390x844 solved seal vs Dog-Ear');
+      } finally {
+        await context.close();
+      }
     }
-    // Wait for stamp slam animation (scale 1.8 -> 1) to settle to its resting geometry before measuring overlap
-    await page.waitForTimeout(1050);
 
-    const overlap = await page.evaluate(() => {
-      const stamp = document.querySelector('.fb-solved-stamp');
-      const dogEar = document.querySelector('.fb-dogear-btn, .fb-dog-ear');
-      if (!stamp) return { hasStamp: false, hasDogEar: Boolean(dogEar), area: -1, stampRect: null, earRect: null };
-      const s = stamp.getBoundingClientRect();
-      if (!dogEar) return { hasStamp: true, hasDogEar: false, area: 0, stampRect: s, earRect: null };
-      const d = dogEar.getBoundingClientRect();
-      const ow = Math.max(0, Math.min(s.right, d.right) - Math.max(s.left, d.left));
-      const oh = Math.max(0, Math.min(s.bottom, d.bottom) - Math.max(s.top, d.top));
-      return {
-        hasStamp: true,
-        hasDogEar: true,
-        area: ow * oh,
-        stampRect: { l: s.left, t: s.top, r: s.right, b: s.bottom },
-        earRect: { l: d.left, t: d.top, r: d.right, b: d.bottom },
-      };
-    });
+    // 2. Desktop 1280x800: floating .fb-solved-stamp MUST appear upon solving Page 1 and have 0px^2 overlap with .fb-dogear-btn
+    {
+      const context = await browser.newContext({
+        viewport: { width: 1280, height: 800 },
+        deviceScaleFactor: 1,
+        isMobile: false,
+        hasTouch: false,
+      });
+      const page = await context.newPage();
+      const errors = attachErrorListeners(page);
+      try {
+        await solvePage1Mini(page);
+        const overlap = await page.evaluate(() => {
+          const stamp = document.querySelector('.fb-solved-stamp');
+          const dogEar = document.querySelector('.fb-dogear-btn, .fb-dog-ear');
+          if (!stamp) return { hasStamp: false, hasDogEar: Boolean(dogEar), area: -1, stampRect: null, earRect: null };
+          const s = stamp.getBoundingClientRect();
+          if (!dogEar) return { hasStamp: true, hasDogEar: false, area: 0, stampRect: s, earRect: null };
+          const d = dogEar.getBoundingClientRect();
+          const ow = Math.max(0, Math.min(s.right, d.right) - Math.max(s.left, d.left));
+          const oh = Math.max(0, Math.min(s.bottom, d.bottom) - Math.max(s.top, d.top));
+          return {
+            hasStamp: true,
+            hasDogEar: true,
+            area: ow * oh,
+            stampRect: { l: s.left, t: s.top, r: s.right, b: s.bottom },
+            earRect: { l: d.left, t: d.top, r: d.right, b: d.bottom },
+          };
+        });
 
-    expect(overlap.hasStamp, '[P4-03] .fb-solved-stamp must appear upon solving Page 1').toBe(true);
-    expect(
-      overlap.area,
-      `[P4-03] .fb-solved-stamp must have 0px overlap with .fb-dogear-btn (stamp=${JSON.stringify(overlap.stampRect)} dogEar=${JSON.stringify(overlap.earRect)})`,
-    ).toBe(0);
-    assertZeroErrors(errors, '[P4-03] SOLVED stamp vs Dog-Ear');
-    await context.close();
+        expect(overlap.hasStamp, '[P4-03 Desktop 1280x800] .fb-solved-stamp must appear upon solving Page 1').toBe(true);
+        expect(
+          overlap.area,
+          `[P4-03 Desktop 1280x800] .fb-solved-stamp must have 0px overlap with .fb-dogear-btn (stamp=${JSON.stringify(overlap.stampRect)} dogEar=${JSON.stringify(overlap.earRect)})`,
+        ).toBe(0);
+        assertZeroErrors(errors, '[P4-03] Desktop 1280x800 SOLVED stamp vs Dog-Ear');
+      } finally {
+        await context.close();
+      }
+    }
   });
 
   test('[P4-04] "?" How-to-Play button (>=44x44px) opens non-empty visual guide & closes cleanly on puzzle pages', async ({

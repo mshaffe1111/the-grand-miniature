@@ -1,7 +1,7 @@
 /**
  * Game #34: Brass Hitori (Classic Nikoli Hitori) — Mathematically Proven Unique Seed Bank
  *
- * All 8 boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy) are solver-certified
+ * All 12 boards (4x 5x5 Breezy, 4x 6x6 Medium, 4x 7x7 Spicy) are solver-certified
  * to have EXACTLY ONE valid Hitori solution (solutionCount === 1) under strict
  * Nikoli rules (no unshaded row/col duplicates, no orthogonally adjacent shaded
  * cells, and 1 single orthogonally connected unshaded region).
@@ -252,6 +252,81 @@ export const BRASS_HITORI_SEED_BOARDS: readonly BrassHitoriBoard[] = [
       ]
     ],
     "revealToast": "Walnut press inked sharp—zero isolated pockets!"
+  },
+  {
+    "id": "bh-09-proof-tray",
+    "difficulty": "easy",
+    "title": "Proof Tray",
+    "subtitle": "Breezy 5×5 ledger—circle forced neighbors around every dark walnut stamp.",
+    "size": 5,
+    "numbers": [
+      [
+        4,
+        5,
+        5,
+        2,
+        4
+      ],
+      [
+        5,
+        4,
+        1,
+        5,
+        2
+      ],
+      [
+        1,
+        2,
+        5,
+        1,
+        3
+      ],
+      [
+        5,
+        3,
+        4,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        4,
+        1,
+        5
+      ]
+    ],
+    "solutionShaded": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "revealToast": "Proof Tray balanced—not a stray duplicate left!"
   },
   {
     "id": "bh-04-chronicle-sheet",
@@ -554,6 +629,102 @@ export const BRASS_HITORI_SEED_BOARDS: readonly BrassHitoriBoard[] = [
     "revealToast": "Inkwell Grid stamped—one seamless white labyrinth!"
   },
   {
+    "id": "bh-10-linotype-sheet",
+    "difficulty": "medium",
+    "title": "Linotype Sheet",
+    "subtitle": "Medium 6×6 Hitori—use corner connectivity to keep every white pocket linked.",
+    "size": 6,
+    "numbers": [
+      [
+        4,
+        2,
+        5,
+        6,
+        5,
+        6
+      ],
+      [
+        1,
+        6,
+        1,
+        5,
+        4,
+        5
+      ],
+      [
+        1,
+        5,
+        5,
+        4,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        5,
+        1,
+        6,
+        6
+      ],
+      [
+        5,
+        4,
+        4,
+        3,
+        3,
+        6
+      ],
+      [
+        6,
+        3,
+        2,
+        5,
+        1,
+        4
+      ]
+    ],
+    "solutionShaded": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "revealToast": "Linotype Sheet cleared—six rows and columns crisp!"
+  },
+  {
     "id": "bh-07-folio-proof",
     "difficulty": "spicy",
     "title": "Folio Proof",
@@ -814,5 +985,263 @@ export const BRASS_HITORI_SEED_BOARDS: readonly BrassHitoriBoard[] = [
       ]
     ],
     "revealToast": "The Grand Hitori stands spotless—master pressman's seal!"
+  },
+  {
+    "id": "bh-11-broadsheet-block",
+    "difficulty": "spicy",
+    "title": "Broadsheet Block",
+    "subtitle": "Spicy 7×7 press proof—chain circled numerals and diagonal stamp corridors.",
+    "size": 7,
+    "numbers": [
+      [
+        5,
+        3,
+        4,
+        2,
+        7,
+        1,
+        6
+      ],
+      [
+        4,
+        6,
+        4,
+        5,
+        6,
+        4,
+        7
+      ],
+      [
+        4,
+        1,
+        1,
+        6,
+        6,
+        5,
+        7
+      ],
+      [
+        1,
+        5,
+        2,
+        7,
+        1,
+        6,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      [
+        3,
+        7,
+        5,
+        6,
+        7,
+        2,
+        5
+      ],
+      [
+        6,
+        6,
+        3,
+        7,
+        5,
+        7,
+        2
+      ]
+    ],
+    "solutionShaded": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "revealToast": "Broadsheet Block certified—forty-nine brass tiles reconciled!"
+  },
+  {
+    "id": "bh-12-sovereign-hitori",
+    "difficulty": "spicy",
+    "title": "The Sovereign Hitori",
+    "subtitle": "Collector's 7×7 grand finale—pure Nikoli deduction from margin to core.",
+    "size": 7,
+    "numbers": [
+      [
+        3,
+        1,
+        3,
+        4,
+        1,
+        5,
+        5
+      ],
+      [
+        4,
+        6,
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      [
+        2,
+        3,
+        1,
+        1,
+        7,
+        4,
+        4
+      ],
+      [
+        6,
+        4,
+        3,
+        2,
+        7,
+        7,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        7,
+        5,
+        6,
+        1
+      ],
+      [
+        4,
+        7,
+        5,
+        6,
+        1,
+        6,
+        2
+      ],
+      [
+        6,
+        2,
+        1,
+        2,
+        4,
+        2,
+        7
+      ]
+    ],
+    "solutionShaded": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "revealToast": "Twelve Brass Hitori sheets stamped—master pressman's seal!"
   }
 ];

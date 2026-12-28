@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -31,7 +32,7 @@ import {
 export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -114,14 +115,33 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     }
   }, [puzzle, savedState]);
 
-  const isSolvedNow = isSudokuSolved(state, activePuzzle);
+  // Guard against transient dimension mismatch if puzzle.size switches (e.g. 6x6 -> 9x9) before useEffect rehydrates
+  const renderState = useMemo(
+    () =>
+      state.values.length === activePuzzle.size &&
+      state.notes.length === activePuzzle.size
+        ? state
+        : hydrateSudokuState(activePuzzle, savedState),
+    [activePuzzle, savedState, state],
+  );
+
+  const isSolvedNow = isSudokuSolved(renderState, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeSudokuProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   const conflicts = useMemo(
-    () => findSudokuConflicts(state.values, activePuzzle),
-    [activePuzzle, state.values],
+    () => findSudokuConflicts(renderState.values, activePuzzle),
+    [activePuzzle, renderState.values],
   );
   const remainingCounts = useMemo(
-    () => computeRemainingDigitCounts(state.values, activePuzzle),
-    [activePuzzle, state.values],
+    () => computeRemainingDigitCounts(renderState.values, activePuzzle),
+    [activePuzzle, renderState.values],
   );
 
   const persistState = useCallback(
@@ -207,9 +227,27 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     });
   }, [isSolvedNow, onCapabilitiesChange, state.redoStack.length, state.undoStack.length]);
 
+  const isTight = viewportMode === 'portrait-tight';
+  const isLandscape = viewportMode === 'landscape';
+  const isDesktop = viewportMode === 'desktop';
+  const hidePinStrip = isLandscape || (isTight && activePuzzle.size === 9);
+
+  // Never trap the player in pinned-digit mode if viewport hides the Pin strip (e.g., 390×844 -> 360×660 or landscape)
+  useEffect(() => {
+    if (hidePinStrip && stateRef.current.lockedDigit !== null) {
+      persistState(
+        toggleSudokuLockedDigit(
+          stateRef.current,
+          activePuzzleRef.current,
+          stateRef.current.lockedDigit,
+        ),
+      );
+    }
+  }, [hidePinStrip, persistState]);
+
   // Crisp <= 65 char Context Strip (wired with Vol. 2 nautical wit + clean fallback!)
   useEffect(() => {
-    const pct = computeSudokuProgressPercent(state, activePuzzle);
+    const pct = computeSudokuProgressPercent(renderState, activePuzzle);
     const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
     if (isSolvedNow) {
       const solvedWit = getSudokuWitLine(
@@ -241,10 +279,10 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         text: witToast,
         counter: `${pct}%`,
       });
-    } else if (state.lockedDigit !== null) {
+    } else if (!hidePinStrip && renderState.lockedDigit !== null) {
       onContextStripChange({
-        label: `PINNED #${state.lockedDigit}`,
-        text: `Tap empty cells to stamp ${state.lockedDigit} (${state.tool === 'pencil' ? 'notes' : 'ink'}).`,
+        label: `PINNED #${renderState.lockedDigit}`,
+        text: `Tap empty cells to stamp ${renderState.lockedDigit} (${renderState.tool === 'pencil' ? 'notes' : 'ink'}).`,
         counter: `${pct}%`,
       });
     } else {
@@ -254,7 +292,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         counter: `${pct}%`,
       });
     }
-  }, [activePuzzle, conflicts.size, hintBanner, isSolvedNow, onContextStripChange, replayIndex, replayPool.length, state, witToast]);
+  }, [activePuzzle, conflicts.size, hidePinStrip, hintBanner, isSolvedNow, onContextStripChange, renderState, replayIndex, replayPool.length, witToast]);
 
   // Subscribe cleanly to PaperLogicPad events (zero <input> tags!)
   useEffect(() => {
@@ -386,11 +424,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     return () => registerHandle(null);
   }, [onPlayFoley, persistState, registerHandle]);
 
-  const isTight = viewportMode === 'portrait-tight';
-  const isLandscape = viewportMode === 'landscape';
-  const isDesktop = viewportMode === 'desktop';
-
-  const bezelPadPx = isDesktop ? 7 : isLandscape || isTight ? 2 : 4;
+  const isLandscape9 = isLandscape && activePuzzle.size === 9;
+  const bezelPadPx = isDesktop ? 7 : isLandscape9 ? 0 : isLandscape || isTight ? 2 : 4;
   const cellPx =
     activePuzzle.size === 6
       ? isDesktop
@@ -398,20 +433,24 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         : isLandscape
           ? 44
           : isTight
-            ? 48
+            ? 45
             : 54
       : isDesktop
         ? 44
         : isLandscape
-          ? 33
+          ? 32
           : isTight
-            ? 36
+            ? 34
             : 40;
+  // [S3-ROUND13A-LOCK] & [P1][S4-GOLD-SUDOKU-844-30PX]: On 844x390 Landscape 9x9, zero outer padding/bezel border
+  // (brass frame via box-shadow = 0px layout chrome) + 1px grid border keeps 9x32 + 2 = 290px <= 292px so Shell
+  // auto-fit stays at scale=1.0 and BOTH rendered width & height stay >= 32.0px with 0px clip!
+  const cellHeightPx = cellPx;
 
-  const selectedValue = state.values[state.selectedRow]?.[state.selectedCol] ?? 0;
-  const highlightDigit = state.lockedDigit ?? (selectedValue > 0 ? selectedValue : null);
-  const selBoxR = Math.floor(state.selectedRow / activePuzzle.boxRows);
-  const selBoxC = Math.floor(state.selectedCol / activePuzzle.boxCols);
+  const selectedValue = renderState.values[renderState.selectedRow]?.[renderState.selectedCol] ?? 0;
+  const highlightDigit = renderState.lockedDigit ?? (selectedValue > 0 ? selectedValue : null);
+  const selBoxR = Math.floor(renderState.selectedRow / activePuzzle.boxRows);
+  const selBoxC = Math.floor(renderState.selectedCol / activePuzzle.boxCols);
   const noteCols = activePuzzle.boxCols;
 
   return (
@@ -421,10 +460,10 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isLandscape ? '10px' : isTight ? '6px' : '8px',
+        gap: isLandscape ? '10px' : isTight ? '4px' : '8px',
         width: '100%',
         height: '100%',
-        padding: isLandscape ? '2px 6px' : isTight ? '2px' : '6px',
+        padding: isLandscape9 ? '0px' : isLandscape ? '2px 6px' : isTight ? '2px' : '6px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -433,8 +472,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         overflow: 'hidden',
       }}
     >
-      {/* Digit-First Pin Strip (compact >= 44px touch chips showing remaining counts!) */}
-      {!isSolvedNow && !isLandscape && (
+      {/* Digit-First Pin Strip (compact >= 44px touch chips; hidden on landscape & tight 9x9 so all 9 rows fit unclipped!) */}
+      {!isSolvedNow && !hidePinStrip && (
         <div
           role="group"
           aria-label="Pin digit for fast entry"
@@ -506,11 +545,12 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         style={{
           padding: `${bezelPadPx}px`,
           background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
-          borderWidth: isDesktop ? '2px' : '1.5px',
+          borderWidth: isDesktop ? '2px' : isLandscape9 ? '0px' : '1.5px',
           borderStyle: 'solid',
           borderColor: '#C9A045',
-          boxShadow:
-            'inset 0 1px 0 rgba(255, 240, 198, 0.28), 0 0 0 1.5px #735318, 0 8px 20px rgba(28, 27, 25, 0.22)',
+          boxShadow: isLandscape9
+            ? '0 0 0 1.5px #C9A045, 0 0 0 3px #735318, 0 6px 16px rgba(28, 27, 25, 0.22)'
+            : 'inset 0 1px 0 rgba(255, 240, 198, 0.28), 0 0 0 1.5px #735318, 0 8px 20px rgba(28, 27, 25, 0.22)',
         }}
       >
       <div
@@ -519,28 +559,28 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${activePuzzle.size}, ${cellPx}px)`,
-          gridTemplateRows: `repeat(${activePuzzle.size}, ${cellPx}px)`,
+          gridTemplateRows: `repeat(${activePuzzle.size}, ${cellHeightPx}px)`,
           width: 'fit-content',
-          borderWidth: '2px',
+          borderWidth: isLandscape9 ? '1px' : '2px',
           borderStyle: 'solid',
           borderColor: PRINT_PALETTE.ink,
           backgroundColor: PRINT_PALETTE.paper,
         }}
       >
-        {state.values.map((rowArr, r) =>
+        {renderState.values.map((rowArr, r) =>
           rowArr.map((val, c) => {
             const given = isGivenCell(activePuzzle, r, c);
-            const isSel = !isSolvedNow && r === state.selectedRow && c === state.selectedCol;
+            const isSel = !isSolvedNow && r === renderState.selectedRow && c === renderState.selectedCol;
             const inSameBox =
               Math.floor(r / activePuzzle.boxRows) === selBoxR &&
               Math.floor(c / activePuzzle.boxCols) === selBoxC;
             const isPeer =
               !isSolvedNow &&
               !isSel &&
-              (r === state.selectedRow || c === state.selectedCol || inSameBox);
+              (r === renderState.selectedRow || c === renderState.selectedCol || inSameBox);
             const isSameDigit = !isSolvedNow && !isSel && highlightDigit !== null && val === highlightDigit;
             const hasConflict = conflicts.has(`${r},${c}`);
-            const cellNotes = state.notes[r][c];
+            const cellNotes = renderState.notes[r]?.[c] ?? [];
             const thickRight = (c + 1) % activePuzzle.boxCols === 0 && c !== activePuzzle.size - 1;
             const thickBottom = (r + 1) % activePuzzle.boxRows === 0 && r !== activePuzzle.size - 1;
             const delayMs = celebrating ? (r + c) * 28 : 0;
@@ -574,7 +614,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                 style={{
                   position: 'relative',
                   width: `${cellPx}px`,
-                  height: `${cellPx}px`,
+                  height: `${cellHeightPx}px`,
                   boxSizing: 'border-box',
                   padding: 0,
                   margin: 0,
@@ -593,6 +633,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  overflow: 'hidden',
                   cursor: isSolvedNow ? 'default' : 'pointer',
                   transition: `background-color ${CELEBRATION_TIMING.rippleMs / 2}ms ease ${delayMs}ms`,
                 }}
@@ -616,13 +657,18 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   </span>
                 ) : cellNotes.length > 0 ? (
                   <div
+                    data-sudoku-notes="true"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: `repeat(${noteCols}, 1fr)`,
-                      width: '92%',
-                      height: '92%',
+                      width: cellPx <= 35 && activePuzzle.size === 9 ? '116%' : '92%',
+                      height: cellPx <= 35 && activePuzzle.size === 9 ? '116%' : '92%',
                       alignItems: 'center',
                       justifyItems: 'center',
+                      transform:
+                        cellPx <= 35 && activePuzzle.size === 9 ? 'scale(0.76)' : 'none',
+                      transformOrigin: 'center center',
+                      flexShrink: 0,
                     }}
                   >
                     {Array.from({ length: activePuzzle.size }, (_, idx) => {

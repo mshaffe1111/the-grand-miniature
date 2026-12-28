@@ -29,6 +29,19 @@
       "published": true
     },
     {
+      "volumeId": "vol3",
+      "issueNumber": 3,
+      "title": "THE GRAND MINIATURE",
+      "subtitle": "The Brass Gramophone Conservatory",
+      "editionLabel": "Pocket Almanac • Vol. 3",
+      "manifestUrl": "./puzzles/vol3/manifest.json",
+      "coverArtUrl": "./assets/art/vol3-cover.webp",
+      "accentHex": "#7A3448",
+      "pageCount": 12,
+      "shortBadge": "Vol. 03",
+      "published": true
+    },
+    {
       "volumeId": "arcade",
       "issueNumber": 3,
       "title": "THE GRAND MINIATURE",
@@ -39,6 +52,19 @@
       "accentHex": "#B87A1F",
       "pageCount": 5,
       "shortBadge": "Arcade",
+      "published": true
+    },
+    {
+      "volumeId": "arcade2",
+      "issueNumber": 12,
+      "title": "THE GRAND MINIATURE",
+      "subtitle": "The Grand Brass Arcade — Vol. 2",
+      "editionLabel": "ARCADE II · 116 BOARDS",
+      "manifestUrl": "./puzzles/arcade2/manifest.json",
+      "coverArtUrl": "./assets/art/arcade2-cover.webp",
+      "accentHex": "#2E6A56",
+      "pageCount": 9,
+      "shortBadge": "Arcade II",
       "published": true
     }
   ]

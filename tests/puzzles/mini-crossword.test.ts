@@ -332,4 +332,97 @@ describe('Mini Crossword Engine', () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it('[PASS19-P11-TIGHT] trims vertical spacing on 7x7 Classic Crossword at portrait-tight (360x660) so 44px Clues button clears Undo/Redo cleanly', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const noopChannel: KeyboardInputChannel = {
+      subscribe: () => () => undefined,
+      emit: () => undefined,
+    };
+    const CLASSIC_7X7: MiniCrosswordData = {
+      id: 'test-classic-7x7',
+      kind: 'classic-crossword',
+      title: 'Classic 7x7',
+      authorNote: 'Tight fit test.',
+      rows: 7,
+      cols: 7,
+      solutionGrid: [
+        'ABCDEFG',
+        'HIJKLMN',
+        'OPQRSTU',
+        'VWXYZAB',
+        'CDEFGHI',
+        'JKLMNOP',
+        'QRSTUVW',
+      ],
+      clues: [
+        { number: 1, direction: 'across', row: 0, col: 0, answer: 'ABCDEFG', clue: 'Row 1' },
+        { number: 1, direction: 'down', row: 0, col: 0, answer: 'AHOVCJQ', clue: 'Col 1' },
+      ],
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(MiniCrosswordView, {
+          puzzle: CLASSIC_7X7,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait-tight',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const outer = container.firstElementChild as HTMLDivElement;
+    expect(outer.style.padding).toBe('0px 6px');
+    const firstCell = container.querySelector<HTMLButtonElement>('[role="gridcell"]')!;
+    expect(parseInt(firstCell.style.height, 10)).toBeLessThanOrEqual(43);
+    const cluesBtn = container.querySelector<HTMLButtonElement>('[data-crossword-clues-toggle="true"]')!;
+    expect(cluesBtn.style.minHeight).toBe('44px');
+
+    // [P0-VETO4-LANDSCAPE-SOLVED-STAMP-SYSTEMIC]: Solved 7x7 Classic Crossword at 844x390 Landscape
+    // moves Play Bonus 7x7 into right side rail (flexDirection: 'row', alignItems: 'flex-start') so Row 1 NEVER clips!
+    const vol3Classic: MiniCrosswordData = { ...CLASSIC_7X7, id: 'v3-p10-classic-crossword' };
+    const solvedClassicState = {
+      ...createInitialMiniCrosswordState(vol3Classic),
+      entries: vol3Classic.solutionGrid.map((r) => r.split('')),
+    };
+    act(() => {
+      root.render(
+        React.createElement(MiniCrosswordView, {
+          key: 'v3-classic-landscape-solved',
+          puzzle: vol3Classic,
+          savedState: solvedClassicState,
+          solved: true,
+          viewportMode: 'landscape',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    const landStage = container.querySelector('[data-crossword-stage="true"]') as HTMLElement;
+    expect(landStage.style.flexDirection).toBe('row');
+    expect(landStage.style.alignItems).toBe('flex-start');
+    expect(container.querySelector('[data-crossword-landscape-solved-rail="true"]')).not.toBeNull();
+
+    act(() => root.unmount());
+    container.remove();
+  });
 });

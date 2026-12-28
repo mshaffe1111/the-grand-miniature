@@ -381,10 +381,40 @@ def check_stubs_and_tests(findings: list[Finding]) -> None:
                     Finding("ST-05", "P0", f"{rel(fpath)}:{line_no_at(code, m.start())}", f"{desc}: '{m.group(0)}'")
                 )
         if fpath.suffix.lower() in TS_EXTS:
+            # Collect same-file helper functions whose bodies genuinely invoke expect()/assert
+            asserting_helpers: set[str] = set()
+            fn_head_pat = re.compile(r"\b(?:async\s+)?function\s+([A-Za-z_]\w*)\s*\(")
+            for fm in fn_head_pat.finditer(code):
+                # Walk balanced (...) for parameter list (may contain inline object/fn types)
+                idx = fm.end() - 1
+                pdepth = 0
+                n_code = len(code)
+                while idx < n_code:
+                    ch = code[idx]
+                    if ch == "(":
+                        pdepth += 1
+                    elif ch == ")":
+                        pdepth -= 1
+                        if pdepth == 0:
+                            idx += 1
+                            break
+                    idx += 1
+                # Skip optional return type annotation up to opening '{'
+                while idx < n_code and code[idx] != "{":
+                    idx += 1
+                if idx < n_code and code[idx] == "{":
+                    fbody = _extract_balanced_block(code, idx)
+                    if ("expect(" in fbody) or ("assert" in fbody):
+                        asserting_helpers.add(fm.group(1))
             for m in test_call_pat.finditer(code):
                 brace_idx = m.end() - 1
                 body = _extract_balanced_block(code, brace_idx)
                 has_assert = ("expect(" in body) or ("assert" in body)
+                if not has_assert and asserting_helpers:
+                    for hname in asserting_helpers:
+                        if re.search(rf"\b{re.escape(hname)}\s*\(", body):
+                            has_assert = True
+                            break
                 if not has_assert:
                     findings.append(
                         Finding(
@@ -1172,6 +1202,128 @@ def check_gate_t_anti_slop(findings: list[Finding]) -> None:
             )
 
 
+def check_css_asset_paths(findings: list[Finding]) -> None:
+    """ST-11: Prevent broken Vite/GitHub-Pages CSS url() double-prefixing (assets/assets/ 404s) in src/ and dist/."""
+    url_pat = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", re.IGNORECASE)
+
+    # 1. Source CSS: ban assets/assets/, ./assets/, and root-relative /assets/ (CSS compiles into dist/assets/*.css!)
+    styles_dir = SRC_DIR / "styles"
+    css_sources = iter_files(styles_dir, {".css"}) if styles_dir.exists() else []
+    for fpath in iter_files(SRC_DIR, {".css"}):
+        if fpath not in css_sources:
+            css_sources.append(fpath)
+
+    for fpath in css_sources:
+        raw = fpath.read_text(encoding="utf-8", errors="replace")
+        code = strip_c_style_comments(raw)
+        for m in url_pat.finditer(code):
+            target = m.group(2).strip()
+            if not target or target.startswith(("data:", "http://", "https://", "#")):
+                continue
+            low = target.lower()
+            if "assets/assets/" in low:
+                findings.append(
+                    Finding(
+                        "ST-11",
+                        "P0",
+                        f"{rel(fpath)}:{line_no_at(code, m.start())}",
+                        f"Broken double-prefixed CSS asset URL '{target}' (causes 404 in production).",
+                    )
+                )
+            elif low.startswith("./assets/") or low.startswith("assets/") or low.startswith("/assets/"):
+                findings.append(
+                    Finding(
+                        "ST-11",
+                        "P0",
+                        f"{rel(fpath)}:{line_no_at(code, m.start())}",
+                        f"Unsafe CSS url('{target}'): compiled dist/assets/*.css resolves './assets/' as 'assets/assets/' (404 on GitHub Pages). Inject via resolveAssetUrl() CSS variable instead.",
+                    )
+                )
+
+    # 2. Compiled dist/assets/*.css (when dist/ exists): ban assets/assets/, ./assets/, and missing relative targets!
+    dist_assets_dir = ROOT / "dist" / "assets"
+    if dist_assets_dir.exists():
+        for css_file in sorted(dist_assets_dir.glob("*.css")):
+            txt = css_file.read_text(encoding="utf-8", errors="replace")
+            for m in url_pat.finditer(txt):
+                target = m.group(2).strip()
+                if not target or target.startswith(("data:", "http://", "https://", "#")):
+                    continue
+                clean = target.split("?", 1)[0].split("#", 1)[0]
+                low = clean.lower()
+                if "assets/assets/" in low or low.startswith("./assets/") or low.startswith("/assets/"):
+                    findings.append(
+                        Finding(
+                            "ST-11",
+                            "P0",
+                            rel(css_file),
+                            f"Compiled CSS contains broken subpath/double-assets URL '{target}'.",
+                        )
+                    )
+                    continue
+                resolved = (css_file.parent / clean).resolve()
+                if not resolved.exists() or resolved.stat().st_size == 0:
+                    findings.append(
+                        Finding(
+                            "ST-11",
+                            "P0",
+                            rel(css_file),
+                            f"Compiled CSS url('{target}') resolves to missing/empty file '{rel(resolved)}'.",
+                        )
+                    )
+
+
+def check_vault_password_spoilers(findings: list[Finding]) -> None:
+    """ST-12: Zero Back-Cover Vault secret passwords leaked inside locked Collector Stamp copy."""
+    vault_pat = re.compile(
+        r"\b(CHIME|CHART|TEMPO|RAILS|PETAL|FLARE|WALTZ|CRUMB|CEDAR|MIRTH)\b"
+    )
+    json_catalogs = [
+        ROOT / "content" / "shared" / "keepsake-awards.json",
+        ROOT / "content" / "shared" / "collector-stamps-expanded.json",
+    ]
+    for jpath in json_catalogs:
+        if not jpath.exists():
+            continue
+        try:
+            data = json.loads(jpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for stamp in data.get("stamps", []):
+            if not isinstance(stamp, dict):
+                continue
+            sid = stamp.get("id", "unknown")
+            for field in ("title", "criteria", "ribbonQuip"):
+                val = str(stamp.get(field, ""))
+                m = vault_pat.search(val)
+                if m:
+                    findings.append(
+                        Finding(
+                            "ST-12",
+                            "P1",
+                            f"{rel(jpath)}:{sid}.{field}",
+                            f"Locked Collector Stamp copy spoils Back-Cover Vault password '{m.group(1)}': {val!r}",
+                        )
+                    )
+
+    awards_ts = SRC_DIR / "shell" / "keepsakeAwards.ts"
+    if awards_ts.exists():
+        raw = awards_ts.read_text(encoding="utf-8", errors="replace")
+        code = strip_c_style_comments(raw)
+        for m in re.finditer(r"(title|criteria|ribbonQuip)\s*:\s*(['\"`])((?:\\.|(?!\2).)*)\2", code):
+            field, _, val = m.group(1), m.group(2), m.group(3)
+            vm = vault_pat.search(val)
+            if vm:
+                findings.append(
+                    Finding(
+                        "ST-12",
+                        "P1",
+                        f"{rel(awards_ts)}:{line_no_at(code, m.start())}",
+                        f"Locked Collector Stamp `{field}` spoils Back-Cover Vault password '{vm.group(1)}': {val!r}",
+                    )
+                )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Classic Puzzles Red-Team Static Audit Suite")
     parser.add_argument("--json-out", type=Path, default=None, help="Optional JSON report output path")
@@ -1188,6 +1340,8 @@ def main() -> int:
         ("ST-07/08 Manifest, Schema, Registry & Puzzle Math", check_manifest_and_integrity),
         ("ST-09 Audio Asset & True-Peak Hygiene (ffprobe/ebur128)", check_audio_hygiene),
         ("ST-10 Gate T Taste: Zero-Emoji, Zero-BBB Pills, Ultra-HD >=1200px & Copy", check_gate_t_anti_slop),
+        ("ST-11 Production CSS Asset-Path Integrity (Zero assets/assets 404s)", check_css_asset_paths),
+        ("ST-12 Zero Back-Cover Vault Password Spoilers in Locked Stamps", check_vault_password_spoilers),
     ]
 
     all_findings: list[Finding] = []

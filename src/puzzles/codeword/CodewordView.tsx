@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -30,7 +31,7 @@ import {
 export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -118,12 +119,20 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   const keyStates = useMemo(() => computeCodewordKeyboardStates(state), [state]);
   const isSolvedNow = isCodewordSolved(state, activePuzzle);
 
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeCodewordProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
+
   const persistState = useCallback(
     (next: CodewordState, boardOverride?: CodewordData, idxOverride?: number) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetIdx = idxOverride ?? replayIndexRef.current;
-      const envelope =
-        targetIdx > 0 ? ({ ...next, replayIndex: targetIdx } as CodewordState) : next;
+      const envelope = { ...next, replayIndex: targetIdx } as CodewordState;
       stateRef.current = next;
       setState(next);
       onStateChange(envelope, computeCodewordProgressPercent(next, targetBoard));
@@ -235,7 +244,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
     } else {
       onContextStripChange({
         label: state.activeCode !== null ? `CODE #${state.activeCode}${boardTag}` : `CODEWORD${boardTag}`,
-        text: 'Each number 1–26 stands for one unique letter.',
+        text: `Each number 1–${presentCodes.length} stands for one unique letter.`,
         counter,
       });
     }
@@ -378,7 +387,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   const isDesktop = viewportMode === 'desktop';
   const maxDim = Math.max(activePuzzle.rows, activePuzzle.cols);
 
-  const bezelPadPx = isDesktop ? 7 : isTight || isLandscape ? 3 : 5;
+  const bezelPadPx = isDesktop ? 7 : isTight ? 2 : isLandscape ? 3 : 5;
   const cellPx =
     maxDim >= 9
       ? isDesktop
@@ -386,14 +395,14 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
         : isLandscape
           ? 29
           : isTight
-            ? 31
+            ? 29
             : 36
       : isDesktop
         ? 46
         : isLandscape
           ? 32
           : isTight
-            ? 39
+            ? 33
             : 45;
 
   const gridOuterW = cellPx * activePuzzle.cols + (activePuzzle.cols - 1) + 4;
@@ -405,10 +414,10 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
         flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isLandscape ? '6px' : isTight ? '6px' : '8px',
+        gap: isTight ? '4px' : isLandscape ? '6px' : '8px',
         width: '100%',
         height: '100%',
-        padding: isLandscape ? '4px 4px' : isTight ? '4px 6px' : '8px 10px',
+        padding: isLandscape ? '4px 4px' : isTight ? '2px 6px' : '8px 10px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -507,10 +516,13 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                   border: 'none',
                   borderRadius: 0,
                   backgroundColor: bg,
-                  boxShadow: isPrimaryCell ? `inset 0 0 0 2.5px ${PRINT_PALETTE.cobalt}` : 'none',
+                  boxShadow: isPrimaryCell
+                    ? `inset 0 0 0 ${isTight ? '2px' : '2.5px'} ${PRINT_PALETTE.cobalt}`
+                    : 'none',
                   display: 'flex',
-                  alignItems: 'center',
+                  alignItems: isTight ? 'flex-end' : 'center',
                   justifyContent: 'center',
+                  paddingBottom: isTight ? '2px' : 0,
                   cursor: isSolvedNow ? 'default' : 'pointer',
                   transition: `background-color ${CELEBRATION_TIMING.rippleMs / 2}ms ease ${delayMs}ms`,
                 }}
@@ -518,10 +530,10 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 <span
                   style={{
                     position: 'absolute',
-                    top: '1.5px',
-                    left: '2.5px',
+                    top: isTight ? '2.5px' : '2px',
+                    left: isTight ? '3px' : '3px',
                     fontSize: `${Math.max(12, Math.round(cellPx * 0.25))}px`,
-                    lineHeight: 1,
+                    lineHeight: isTight ? 0.92 : 1,
                     fontWeight: 700,
                     fontVariantNumeric: 'tabular-nums',
                     color: isSiblingCode ? PRINT_PALETTE.cobalt : PRINT_PALETTE.graphite,
@@ -534,10 +546,10 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 <span
                   style={{
                     fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-                    fontSize: `${Math.max(15, Math.round(cellPx * 0.5))}px`,
+                    fontSize: isTight ? '15px' : `${Math.max(15, Math.round(cellPx * 0.5))}px`,
                     fontWeight: 800,
                     lineHeight: 1,
-                    paddingTop: '5px',
+                    paddingTop: isTight ? 0 : '5px',
                     color: isConflict
                       ? PRINT_PALETTE.vermilion
                       : isLocked
@@ -577,13 +589,13 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
             : {
                 width: '100%',
                 maxWidth: `${Math.max(352, gridOuterW + 32)}px`,
-                paddingTop: '4px',
+                paddingTop: isTight ? '3px' : '4px',
                 borderTopWidth: '2px',
                 borderTopStyle: 'double',
                 borderTopColor: PRINT_PALETTE.ink,
                 display: 'grid',
                 gridTemplateColumns: `repeat(${Math.min(9, Math.max(6, Math.ceil(presentCodes.length / 2)))}, minmax(0, 1fr))`,
-                gap: '4px',
+                gap: isTight ? '3px' : '4px',
               }
         }
       >
@@ -604,8 +616,8 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 style={{
                   width: '100%',
                   minWidth: 0,
-                  minHeight: '44px',
-                  padding: '2px 2px',
+                  minHeight: isTight ? '34px' : '44px',
+                  padding: isTight ? '1px 2px' : '2px 2px',
                   borderTopWidth: '0px',
                   borderLeftWidth: '0px',
                   borderRightWidth: '0px',
@@ -628,7 +640,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  lineHeight: 1.1,
+                  lineHeight: isTight ? 1.05 : 1.1,
                   cursor: isSolvedNow ? 'default' : 'pointer',
                 }}
               >

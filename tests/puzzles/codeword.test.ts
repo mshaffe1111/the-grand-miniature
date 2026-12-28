@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import type { CodewordData } from '../../src/contracts';
+// @vitest-environment jsdom
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { describe, expect, it, vi } from 'vitest';
+import type { CodewordData, KeyboardInputChannel } from '../../src/contracts';
+import { CodewordView } from '../../src/puzzles/codeword/CodewordView';
 import {
   applyCodewordHint,
   assignCodewordLetter,
@@ -71,5 +75,88 @@ describe('Codeword Engine (20/20 Master Roster Finale)', () => {
     expect(h2.revealedLetter).toBe('T');
     expect(isCodewordSolved(h2.state, SAMPLE_CODEWORD)).toBe(true);
     expect(computeCodewordProgressPercent(h2.state, SAMPLE_CODEWORD)).toBe(100);
+  });
+
+  it('[P0-VETO4-360-CODEWORD] compacts 7x7 cells (33px) & legend chips (34px) on portrait-tight and reports exact 1-N code range', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const NOOP_CHANNEL: KeyboardInputChannel = {
+      subscribe: () => () => undefined,
+      emit: () => undefined,
+    };
+    const SEVENTEEN_CODE_7X7: CodewordData = {
+      id: 'test-codeword-17',
+      kind: 'codeword',
+      title: 'Seaport 7x7',
+      subtitle: 'Decode 17 letters.',
+      rows: 7,
+      cols: 7,
+      solutionGrid: [
+        'ABC#DEF',
+        'GHI#JKL',
+        'MNOPQAB',
+        '##CDE##',
+        'FGHIJKL',
+        'MNO#PQA',
+        'BCD#EFG',
+      ],
+      letterToCode: {
+        A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, I: 9,
+        J: 10, K: 11, L: 12, M: 13, N: 14, O: 15, P: 16, Q: 17,
+      },
+      starterLetters: ['A', 'E'],
+      flavorNote: 'Seventeen codes cracked!',
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onContextStripChange = vi.fn();
+
+    const renderView = (viewportMode: 'portrait-tight' | 'portrait') => {
+      act(() => {
+        root.render(
+          React.createElement(CodewordView, {
+            puzzle: SEVENTEEN_CODE_7X7,
+            savedState: null,
+            solved: false,
+            viewportMode,
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange: vi.fn(),
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange: vi.fn(),
+            onContextStripChange,
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: vi.fn(),
+          }),
+        );
+      });
+    };
+
+    renderView('portrait-tight');
+    const lastStrip = onContextStripChange.mock.calls.at(-1)?.[0];
+    expect(lastStrip?.text).toBe('Each number 1–17 stands for one unique letter.');
+    expect(lastStrip?.text).not.toContain('1–26');
+
+    const tightCell = container.querySelector<HTMLButtonElement>('[role="gridcell"]')!;
+    expect(tightCell.style.width).toBe('33px');
+    expect(tightCell.style.height).toBe('33px');
+    expect(tightCell.style.alignItems).toBe('flex-end');
+    const codeBadge = tightCell.querySelector<HTMLSpanElement>('span')!;
+    expect(parseFloat(codeBadge.style.top)).toBeGreaterThanOrEqual(2);
+    expect(parseFloat(codeBadge.style.left)).toBeGreaterThanOrEqual(3);
+
+    const tightLegendBtn = container.querySelector<HTMLButtonElement>('[aria-label="Cipher number legend"] button')!;
+    expect(tightLegendBtn.style.minHeight).toBe('34px');
+
+    // Standard portrait (390x844) retains full 45px cells and 44px legend chips
+    renderView('portrait');
+    expect(container.querySelector<HTMLButtonElement>('[role="gridcell"]')!.style.width).toBe('45px');
+    expect(
+      container.querySelector<HTMLButtonElement>('[aria-label="Cipher number legend"] button')!.style.minHeight,
+    ).toBe('44px');
+
+    act(() => root.unmount());
+    container.remove();
   });
 });

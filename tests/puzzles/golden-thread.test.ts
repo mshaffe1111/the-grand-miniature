@@ -108,10 +108,10 @@ function solveBoardCompletely(board: GoldenThreadBoard, replayIndex = 0): Golden
 }
 
 describe('Game #28 — The Golden Thread (Exact 48-Tile Partition & Engine)', () => {
-  it('certifies all 8 seeded boards as exact 6x8 = 48-tile disjoint partitions with edge-to-edge Spangrams and 8-way paths', () => {
+  it('certifies all 20 seeded boards as exact 6x8 = 48-tile disjoint partitions with edge-to-edge Spangrams and 8-way paths', () => {
     const pool = getGoldenThreadSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
+    expect(pool).toHaveLength(20);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(20);
 
     for (const board of pool) {
       expect(board.rows).toBe(8);
@@ -465,7 +465,7 @@ describe('Game #28 — GoldenThreadView (DOM Tap-Chain, Pointer Drag, Hint Halo,
 
     const nextBtn = host.querySelector('[data-golden-next="true"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/20)');
 
     act(() => {
       nextBtn.click();
@@ -491,5 +491,38 @@ describe('Game #28 — GoldenThreadView (DOM Tap-Chain, Pointer Drag, Hint Halo,
       tile00.click();
     });
     expect(tile00.getAttribute('data-tile-state')).toBe('active');
+  });
+
+  it('[P0-VETO4-A2P02-STRANDS-844]: Landscape 844x390 word ribbon uses compact copy with minWidth:0 & inner span so text never clips at both ends', () => {
+    const board: GoldenThreadData = { ...GOLDEN_THREAD_SEED_BOARDS[0], kind: 'golden-thread' };
+    act(() => {
+      root.render(
+        React.createElement(GoldenThreadView, {
+          puzzle: board,
+          savedState: null,
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: createStubKeyboardChannel(),
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const ribbon = host.querySelector('[data-golden-word-ribbon="true"]') as HTMLDivElement;
+    expect(ribbon).not.toBeNull();
+    expect(ribbon.textContent).toBe(`0/${board.themeWords.length} words · Thread hidden`);
+    expect(ribbon.style.minWidth).toBe('0');
+    expect(ribbon.style.maxWidth).toBe('100%');
+    const innerSpan = ribbon.querySelector('span') as HTMLSpanElement;
+    expect(innerSpan).not.toBeNull();
+    expect(innerSpan.style.minWidth).toBe('0');
+    expect(innerSpan.style.maxWidth).toBe('100%');
+    expect(innerSpan.style.whiteSpace).toBe('normal');
   });
 });

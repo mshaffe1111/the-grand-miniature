@@ -3,15 +3,20 @@
   "brandIdentity": "THE GRAND MINIATURE",
   "releasePhase": "sprint4-expansion",
   "catalogTitle": "Sprint 4 Curated Mini-Books Expansion",
-  "catalogSubtitle": "Four new collector playlists weaving Brass Filigree, The Golden Thread, Brass Kakuro, and Lantern Tents across our full 30-game house.",
+  "catalogSubtitle": "Four new collector playlists weaving all nine Arcade Vol. 2 classics across our full 35-game house.",
   "designContract": {
     "newPlaylistsCount": 4,
-    "totalCanonicalPuzzleKinds": 30,
+    "totalCanonicalPuzzleKinds": 35,
     "sprint4NewKinds": [
       "brass-filigree",
       "golden-thread",
       "brass-kakuro",
-      "lantern-tents"
+      "lantern-tents",
+      "clockwork-skyscrapers",
+      "starlight-battle",
+      "clockwork-tectonic",
+      "brass-hitori",
+      "brass-nurikabe"
     ],
     "maxTaglineChars": 52,
     "maxCollectorNoteChars": 68,
@@ -50,6 +55,43 @@
     "golden-thread",
     "brass-kakuro",
     "lantern-tents"
+  ],
+  "canonicalPuzzleKinds35": [
+    "mini-crossword",
+    "classic-crossword",
+    "wordle",
+    "word-search",
+    "hangman",
+    "connections",
+    "rebus",
+    "word-ladder",
+    "letter-wheel",
+    "nonogram",
+    "murdle",
+    "sudoku",
+    "queens",
+    "cryptogram",
+    "codeword",
+    "whats-wrong",
+    "spot-the-difference",
+    "hidden-pictures",
+    "maze-zip",
+    "dot-to-dot-coloring",
+    "coloring",
+    "clockwork-bridges",
+    "gilded-calcudoku",
+    "lantern-gallery",
+    "cross-wordle",
+    "clockwork-jumble",
+    "brass-filigree",
+    "golden-thread",
+    "brass-kakuro",
+    "lantern-tents",
+    "clockwork-skyscrapers",
+    "starlight-battle",
+    "clockwork-tectonic",
+    "brass-hitori",
+    "brass-nurikabe"
   ],
   "playlists": [
     {
@@ -122,16 +164,16 @@
     {
       "id": "playlist-grand-30-game-omnibus",
       "order": 12,
-      "title": "The Grand 30-Game Omnibus",
-      "tagline": "Every press in the studio—all thirty games.",
-      "estimatedMinutes": 115,
+      "title": "The Grand 35-Game Omnibus",
+      "tagline": "Every press in the studio—all thirty-five games.",
+      "estimatedMinutes": 135,
       "mood": "grand-variety",
-      "moodLabel": "Complete 30-Game Anthology",
+      "moodLabel": "Complete 35-Game Anthology",
       "difficultyArc": "Breezy → Medium → Spicy",
       "accentHex": "#8F5E1E",
       "textOnAccentHex": "#F7F3E9",
       "emblemSlug": "royal-press-crest",
-      "pageCount": 30,
+      "pageCount": 35,
       "puzzleKinds": [
         "mini-crossword",
         "whats-wrong",
@@ -157,6 +199,11 @@
         "murdle",
         "letter-wheel",
         "brass-kakuro",
+        "clockwork-skyscrapers",
+        "starlight-battle",
+        "clockwork-tectonic",
+        "brass-hitori",
+        "brass-nurikabe",
         "maze-zip",
         "cryptogram",
         "cross-wordle",
@@ -164,7 +211,7 @@
         "classic-crossword",
         "coloring"
       ],
-      "collectorNote": "The complete Grand Miniature collection—all 30 presses in one tour."
+      "collectorNote": "The complete Grand Miniature tour—all 35 presses in one anthology."
     }
   ]
 }

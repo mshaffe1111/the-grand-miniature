@@ -1,0 +1,83 @@
+{
+  "id": "v9-p08-connections",
+  "kind": "connections",
+  "title": "Alpine Chalet Four-Way Sort",
+  "subtitle": "Group evergreens, fireside drinks, famed peaks, and four crisp snow compounds.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v9-g1",
+      "difficulty": 1,
+      "category": "Evergreen Trees",
+      "explanation": "Winter timberland charted! Four needle-bearing conifers logged.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "FIR",
+        "PINE",
+        "REDWOOD",
+        "SPRUCE"
+      ]
+    },
+    {
+      "id": "v9-g2",
+      "difficulty": 2,
+      "category": "Hot Winter Drinks",
+      "explanation": "Hearthside cups steaming! Four classic fireside warmers paired.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CIDER",
+        "COCOA",
+        "EGGNOG",
+        "TODDY"
+      ]
+    },
+    {
+      "id": "v9-g3",
+      "difficulty": 3,
+      "category": "Famous Mountain Ranges",
+      "explanation": "Summit atlas complete! Four legendary global ridges scaled.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "ALPS",
+        "ANDES",
+        "HIMALAYAS",
+        "ROCKIES"
+      ]
+    },
+    {
+      "id": "v9-g4",
+      "difficulty": 4,
+      "category": "SNOW ___",
+      "explanation": "Category #120! SNOWBALL, SNOWDRIFT, SNOWFLAKE, and SNOWGLOBE!",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BALL",
+        "DRIFT",
+        "FLAKE",
+        "GLOBE"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "FIR",
+    "COCOA",
+    "HIMALAYAS",
+    "GLOBE",
+    "EGGNOG",
+    "SPRUCE",
+    "BALL",
+    "ANDES",
+    "ROCKIES",
+    "FLAKE",
+    "PINE",
+    "CIDER",
+    "DRIFT",
+    "ALPS",
+    "TODDY",
+    "REDWOOD"
+  ]
+}

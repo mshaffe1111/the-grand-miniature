@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -150,7 +151,7 @@ export const StarlightBattleView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -193,6 +194,16 @@ export const StarlightBattleView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeStarlightProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -514,7 +525,8 @@ export const StarlightBattleView: React.FC<
     ? Math.max(240, stageBox.height - bezelPadPx * 2 - 10)
     : Math.max(250, stageBox.height - (isTight ? 128 : 146) - bezelPadPx * 2);
 
-  const cellPx = Math.max(34, Math.min(62, Math.floor(Math.min(availW, availH) / n)));
+  const minCell = n >= 8 ? (isLandscape ? 30 : 32) : 34;
+  const cellPx = Math.max(minCell, Math.min(62, Math.floor(Math.min(availW, availH) / n)));
   const gridPx = cellPx * n;
 
   const playCellFoley = useCallback(
@@ -971,14 +983,24 @@ export const StarlightBattleView: React.FC<
         <div
           role="group"
           aria-label="Starlight Battle drafting tools"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '100%',
-            borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
-            borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
-          }}
+          style={
+            isLandscape
+              ? {
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  width: '100%',
+                  borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
+                  borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+                }
+              : {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,
+                  borderBottom: `1px solid ${PRINT_PALETTE.paperRule}`,
+                }
+          }
         >
           <button
             type="button"
@@ -986,16 +1008,21 @@ export const StarlightBattleView: React.FC<
             aria-pressed={state.tool === 'star'}
             onClick={() => handleSelectTool('star')}
             style={{
-              flex: '1.1 1 0',
+              flex: '1.05 1 0',
+              minWidth: 0,
               minHeight: '44px',
-              padding: '0 6px',
+              padding: '0 4px',
               border: 'none',
               borderBottom:
-                state.tool === 'star' ? '3px solid #9D6E1C' : '3px solid transparent',
+                state.tool === 'star'
+                  ? '3px solid #9D6E1C'
+                  : isLandscape
+                    ? `1px solid ${PRINT_PALETTE.paperRule}`
+                    : '3px solid transparent',
               backgroundColor: state.tool === 'star' ? '#EFE4CE' : 'transparent',
               color: state.tool === 'star' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-              fontSize: '13px',
+              fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'star' ? 700 : 600,
               display: 'flex',
               alignItems: 'center',
@@ -1016,16 +1043,21 @@ export const StarlightBattleView: React.FC<
             onClick={() => handleSelectTool('mark')}
             style={{
               flex: '1 1 0',
+              minWidth: 0,
               minHeight: '44px',
-              padding: '0 6px',
+              padding: '0 4px',
               border: 'none',
               borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
               borderBottom:
-                state.tool === 'mark' ? `3px solid ${PRINT_PALETTE.cobalt}` : '3px solid transparent',
+                state.tool === 'mark'
+                  ? `3px solid ${PRINT_PALETTE.cobalt}`
+                  : isLandscape
+                    ? `1px solid ${PRINT_PALETTE.paperRule}`
+                    : '3px solid transparent',
               backgroundColor: state.tool === 'mark' ? '#E4ECF6' : 'transparent',
               color: state.tool === 'mark' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-              fontSize: '13px',
+              fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'mark' ? 700 : 600,
               cursor: 'pointer',
               whiteSpace: 'nowrap',
@@ -1041,16 +1073,17 @@ export const StarlightBattleView: React.FC<
             onClick={() => handleSelectTool('erase')}
             style={{
               flex: '0.95 1 0',
+              minWidth: 0,
               minHeight: '44px',
-              padding: '0 6px',
+              padding: '0 4px',
               border: 'none',
-              borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
+              borderLeft: isLandscape ? 'none' : `1px solid ${PRINT_PALETTE.paperRule}`,
               borderBottom:
                 state.tool === 'erase' ? `3px solid ${PRINT_PALETTE.vermilion}` : '3px solid transparent',
               backgroundColor: state.tool === 'erase' ? '#F6E6E1' : 'transparent',
               color: state.tool === 'erase' ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
               fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-              fontSize: '13px',
+              fontSize: isTight ? '12px' : '13px',
               fontWeight: state.tool === 'erase' ? 700 : 600,
               cursor: 'pointer',
               whiteSpace: 'nowrap',
@@ -1072,8 +1105,9 @@ export const StarlightBattleView: React.FC<
             }}
             style={{
               flex: '1 1 0',
+              minWidth: 0,
               minHeight: '44px',
-              padding: '0 6px',
+              padding: '0 4px',
               border: 'none',
               borderLeft: `1px solid ${PRINT_PALETTE.paperRule}`,
               backgroundColor: state.autoCross ? '#E4EFE6' : 'transparent',

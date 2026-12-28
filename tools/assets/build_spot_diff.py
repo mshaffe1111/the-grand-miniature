@@ -215,7 +215,7 @@ def render_diff_qa_sheet(
     sdraw = ImageDraw.Draw(sheet)
     for label_txt, pos in [
         ("PLATE A (ORIGINAL)", (pad + 12, pad + 10)),
-        ("PLATE B (FEATHERED 7-MASK COMPOSITE)", (tw + pad * 2 + 12, pad + 10)),
+        (f"PLATE B (FEATHERED {len(targets)}-MASK COMPOSITE)", (tw + pad * 2 + 12, pad + 10)),
         ("CALIBRATED HIT RETICLES", (pad + 12, th + pad * 2 + 10)),
         ("SSIM DIFF MAP (PURE BLACK = 0.0000 DRIFT)", (tw + pad * 2 + 12, th + pad * 2 + 10)),
     ]:

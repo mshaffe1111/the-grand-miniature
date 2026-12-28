@@ -1,10 +1,11 @@
 /**
  * Cross-Volume Curated Mini-Book Playlists & Multi-Volume Folio Resolver for THE GRAND MINIATURE.
- * Consumes content/shared/curated-playlists.json as single source of truth (8 curated anthologies
- * spanning all 26 canonical PuzzleKinds across Vol 1, Vol 2, Arcade, and future volumes!).
+ * Consumes content/shared/curated-playlists.json + content/shared/sprint4-playlists-expansion.json
+ * as single source of truth (12 curated anthologies spanning our full 35-game house across all volumes!).
  */
 
 import rawPlaylists from '../../content/shared/curated-playlists.json';
+import rawSprint4Playlists from '../../content/shared/sprint4-playlists-expansion.json';
 import type { PuzzleKind, VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import {
   canonicalizeCatalogType,
@@ -54,10 +55,24 @@ const FALLBACK_CATALOG: CuratedPlaylistCatalog = {
   playlists: [],
 };
 
-function parseCuratedCatalog(raw: unknown): CuratedPlaylistCatalog {
+function parseCuratedCatalog(raw: unknown, rawExpansion?: unknown): CuratedPlaylistCatalog {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return FALLBACK_CATALOG;
   const obj = raw as Record<string, unknown>;
-  const list = Array.isArray(obj.playlists) ? (obj.playlists as CuratedPlaylist[]) : [];
+  const baseList = Array.isArray(obj.playlists) ? (obj.playlists as CuratedPlaylist[]) : [];
+  const expObj =
+    rawExpansion && typeof rawExpansion === 'object' && !Array.isArray(rawExpansion)
+      ? (rawExpansion as Record<string, unknown>)
+      : null;
+  const expansionList =
+    expObj && Array.isArray(expObj.playlists) ? (expObj.playlists as CuratedPlaylist[]) : [];
+
+  const deduped = new Map<string, CuratedPlaylist>();
+  for (const item of [...baseList, ...expansionList]) {
+    if (item && typeof item.id === 'string' && !deduped.has(item.id)) {
+      deduped.set(item.id, item);
+    }
+  }
+
   return {
     schemaVersion: typeof obj.schemaVersion === 'string' ? obj.schemaVersion : '2.0.0',
     brandIdentity: typeof obj.brandIdentity === 'string' ? obj.brandIdentity : 'THE GRAND MINIATURE',
@@ -67,16 +82,35 @@ function parseCuratedCatalog(raw: unknown): CuratedPlaylistCatalog {
       typeof obj.catalogSubtitle === 'string'
         ? obj.catalogSubtitle
         : FALLBACK_CATALOG.catalogSubtitle,
-    playlists: [...list].sort((a, b) => (a.order ?? 99) - (b.order ?? 99)),
+    playlists: Array.from(deduped.values()).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)),
   };
 }
 
-export const CURATED_PLAYLIST_CATALOG: CuratedPlaylistCatalog = parseCuratedCatalog(rawPlaylists);
+export const CURATED_PLAYLIST_CATALOG: CuratedPlaylistCatalog = parseCuratedCatalog(
+  rawPlaylists,
+  rawSprint4Playlists,
+);
 export const CURATED_PLAYLISTS: CuratedPlaylist[] = CURATED_PLAYLIST_CATALOG.playlists;
 
 export function getCuratedPlaylistById(playlistId: string | null | undefined): CuratedPlaylist | null {
   if (!playlistId) return null;
   return CURATED_PLAYLISTS.find((p) => p.id === playlistId) ?? null;
+}
+
+/**
+ * Pass 19 [P1]: Dynamically sync Omnibus playlist title count (e.g. "The Grand 30-Game Omnibus")
+ * with the actual live resolved page count (26p on Sprint 3, 30p/35p on Sprint 4) so title & badge NEVER drift!
+ */
+export function formatCuratedPlaylistTitle(
+  playlist: CuratedPlaylist,
+  matchedCount: number,
+): string {
+  if (/\b\d+-Game Omnibus\b/i.test(playlist.title)) {
+    return matchedCount > 0
+      ? playlist.title.replace(/\b\d+-Game Omnibus\b/i, `${matchedCount}-Game Omnibus`)
+      : playlist.title.replace(/\b\d+-Game Omnibus\b/i, 'Anthology Omnibus');
+  }
+  return playlist.title;
 }
 
 /** Normalize playlist JSON kind identifiers (e.g. 'dot-to-dot-coloring' -> 'dot-to-dot') to runtime PuzzleKind */

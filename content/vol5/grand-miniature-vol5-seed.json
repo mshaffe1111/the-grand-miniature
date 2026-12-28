@@ -39,18 +39,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "COP", "row": 0, "col": 2, "length": 3, "clue": "Beat officer on patrol—or '___ out' of a chore" },
-          { "number": 4, "answer": "NOVA", "row": 1, "col": 1, "length": 4, "clue": "Suddenly blazing star spotted through a brass dome" },
-          { "number": 5, "answer": "SOLAR", "row": 2, "col": 0, "length": 5, "clue": "Sun-powered—like our cloud-deck glasshouse panels" },
-          { "number": 6, "answer": "IDOL", "row": 3, "col": 0, "length": 4, "clue": "Revered pop icon—or a golden temple statue" },
-          { "number": 7, "answer": "PEN", "row": 4, "col": 0, "length": 3, "clue": "Gold-nibbed desk tool—or a fenced sheep enclosure" }
+          {
+            "number": 1,
+            "answer": "COP",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Beat officer on patrol—or '___ out' of a chore"
+          },
+          {
+            "number": 4,
+            "answer": "NOVA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Suddenly blazing star spotted through a brass dome"
+          },
+          {
+            "number": 5,
+            "answer": "SOLAR",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Sun-powered—like our cloud-deck glasshouse panels"
+          },
+          {
+            "number": 6,
+            "answer": "IDOL",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Revered pop icon—or a golden temple statue"
+          },
+          {
+            "number": 7,
+            "answer": "PEN",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Gold-nibbed desk tool—or a fenced sheep enclosure"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "COLON", "row": 0, "col": 2, "length": 5, "clue": "Twin-dot mark introducing a crisp checklist" },
-          { "number": 2, "answer": "OVAL", "row": 0, "col": 3, "length": 4, "clue": "Egg-shaped dome outline—or a famous West Wing office" },
-          { "number": 3, "answer": "PAR", "row": 0, "col": 4, "length": 3, "clue": "Standard golf score—or 'up to ___' in craft" },
-          { "number": 4, "answer": "NODE", "row": 1, "col": 1, "length": 4, "clue": "Stem joint sprouting fresh orchid leaves" },
-          { "number": 5, "answer": "SIP", "row": 2, "col": 0, "length": 3, "clue": "Sample hot chamomile tea cautiously at dusk" }
+          {
+            "number": 1,
+            "answer": "COLON",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Twin-dot mark introducing a crisp checklist"
+          },
+          {
+            "number": 2,
+            "answer": "OVAL",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Egg-shaped dome outline—or a famous West Wing office"
+          },
+          {
+            "number": 3,
+            "answer": "PAR",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Standard golf score—or 'up to ___' in craft"
+          },
+          {
+            "number": 4,
+            "answer": "NODE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Stem joint sprouting fresh orchid leaves"
+          },
+          {
+            "number": 5,
+            "answer": "SIP",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Sample hot chamomile tea cautiously at dusk"
+          }
         ]
       }
     },
@@ -64,16 +134,56 @@
       "assetSlug": "vol5-p02-whats-wrong-dome",
       "targetCount": 10,
       "items": [
-        { "id": "v5ww-french-horn", "shortLabel": "French-Horn Optics", "punchline": "Coiled brass optics—great acoustics, terrible focal length." },
-        { "id": "v5ww-gravy-boat", "shortLabel": "Gravy-Boat Watering", "punchline": "Rich demi-glace feeding—prize orchids demand fine dining." },
-        { "id": "v5ww-welder-owl", "shortLabel": "Goggled Night Owl", "punchline": "Safety-first night owl—ready for solar flare season." },
-        { "id": "v5ww-billiard-cactus", "shortLabel": "Billiard Cactus", "punchline": "Rare corner-pocket cactus—handle strictly with cue chalk." },
-        { "id": "v5ww-ceiling-sundial", "shortLabel": "Ceiling Sundial", "punchline": "Inverted indoor sundial—accurate twice a lunar eclipse." },
-        { "id": "v5ww-pinking-shears", "shortLabel": "Zigzag Fern Trim", "punchline": "Tailor-cut fronds—every fern gets a crisp zigzag hem." },
-        { "id": "v5ww-baguette-compass", "shortLabel": "Baguette Compass", "punchline": "Crusty compass needle—always points straight toward brunch." },
-        { "id": "v5ww-leashed-cloud", "shortLabel": "Leashed Cumulus", "punchline": "House-trained cumulus—only drizzles when excited." },
-        { "id": "v5ww-star-can", "shortLabel": "Starlight Spout", "punchline": "High-altitude irrigation—strictly starlight from the spout." },
-        { "id": "v5ww-jetpack-snail", "shortLabel": "Jetpack Snail", "punchline": "Rocket-assisted gastropod—breaking greenhouse speed limits." }
+        {
+          "id": "v5ww-french-horn",
+          "shortLabel": "French-Horn Optics",
+          "punchline": "Coiled brass optics—great acoustics, terrible focal length."
+        },
+        {
+          "id": "v5ww-gravy-boat",
+          "shortLabel": "Gravy-Boat Watering",
+          "punchline": "Rich demi-glace feeding—prize orchids demand fine dining."
+        },
+        {
+          "id": "v5ww-welder-owl",
+          "shortLabel": "Goggled Night Owl",
+          "punchline": "Safety-first night owl—ready for solar flare season."
+        },
+        {
+          "id": "v5ww-billiard-cactus",
+          "shortLabel": "Billiard Cactus",
+          "punchline": "Rare corner-pocket cactus—handle strictly with cue chalk."
+        },
+        {
+          "id": "v5ww-ceiling-sundial",
+          "shortLabel": "Ceiling Sundial",
+          "punchline": "Inverted indoor sundial—accurate twice a lunar eclipse."
+        },
+        {
+          "id": "v5ww-pinking-shears",
+          "shortLabel": "Zigzag Fern Trim",
+          "punchline": "Tailor-cut fronds—every fern gets a crisp zigzag hem."
+        },
+        {
+          "id": "v5ww-baguette-compass",
+          "shortLabel": "Baguette Compass",
+          "punchline": "Crusty compass needle—always points straight toward brunch."
+        },
+        {
+          "id": "v5ww-leashed-cloud",
+          "shortLabel": "Leashed Cumulus",
+          "punchline": "House-trained cumulus—only drizzles when excited."
+        },
+        {
+          "id": "v5ww-star-can",
+          "shortLabel": "Starlight Spout",
+          "punchline": "High-altitude irrigation—strictly starlight from the spout."
+        },
+        {
+          "id": "v5ww-jetpack-snail",
+          "shortLabel": "Jetpack Snail",
+          "punchline": "Rocket-assisted gastropod—breaking greenhouse speed limits."
+        }
       ],
       "allFoundToast": "Ten for ten! Every glasshouse prankster caught red-handed."
     },
@@ -87,7 +197,10 @@
       "artisticTradition": "17th-Century Ukiyo-e Woodblock x Antique Celestial Star-Chart Botanical Broadsheet",
       "nonWindowPlate": true,
       "assetSlug": "vol5-p03-coloring-star-chart",
-      "regionBudget": [58, 66],
+      "regionBudget": [
+        58,
+        66
+      ],
       "recommendedPairingTip": "Blend Coral Blush into Sunburst Gold along the cloud rims with Colored Pencil and Paper Smudger.",
       "collectorPlaque": "Cloud-Top Star Flora—Woodblock Folio Press."
     },
@@ -103,17 +216,145 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 0, 0, 0, 1, 1, 0],
-        [0, 0, 0, 1, 1, 1, 1, 1],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [1, 1, 1, 1, 1, 0, 0, 0],
-        [0, 1, 1, 1, 0, 0, 0, 0],
-        [0, 0, 0, 1, 0, 0, 0, 0],
-        [0, 0, 1, 1, 1, 0, 0, 0],
-        [0, 1, 0, 1, 0, 1, 0, 0]
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
       ],
-      "rowClues": [[2], [5], [6], [5], [3], [1], [3], [1, 1, 1]],
-      "colClues": [[1], [3, 1], [3, 1], [7], [3, 1], [3, 1], [3], [1]],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "colClues": [
+        [
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -177,16 +418,49 @@
       "editorialIntro": "Eight sky-and-botany essentials tucked across an 8-way grid—flip to Clues for adult mode!",
       "revealToast": "Bench cataloged clean! Every lens, crystal, and blossom logged.",
       "recommendedGridSize": 9,
-      "words": ["SUNDIAL", "ORCHID", "NEBULA", "CANOPY", "QUARTZ", "COMET", "PRISM", "LOTUS"],
+      "words": [
+        "SUNDIAL",
+        "ORCHID",
+        "NEBULA",
+        "CANOPY",
+        "QUARTZ",
+        "COMET",
+        "PRISM",
+        "LOTUS"
+      ],
       "adultClues": [
-        { "word": "SUNDIAL", "clue": "Shadow-casting garden timepiece" },
-        { "word": "ORCHID", "clue": "Prized tropical glasshouse bloom" },
-        { "word": "NEBULA", "clue": "Glowing deep-space star nursery" },
-        { "word": "CANOPY", "clue": "Leafy uppermost glasshouse arch" },
-        { "word": "QUARTZ", "clue": "Watchmaking crystal keeping true time" },
-        { "word": "COMET", "clue": "Icy sky traveler trailing dust" },
-        { "word": "PRISM", "clue": "Glass wedge splitting white light" },
-        { "word": "LOTUS", "clue": "Pond blossom revered in woodblock art" }
+        {
+          "word": "SUNDIAL",
+          "clue": "Shadow-casting garden timepiece"
+        },
+        {
+          "word": "ORCHID",
+          "clue": "Prized tropical glasshouse bloom"
+        },
+        {
+          "word": "NEBULA",
+          "clue": "Glowing deep-space star nursery"
+        },
+        {
+          "word": "CANOPY",
+          "clue": "Leafy uppermost glasshouse arch"
+        },
+        {
+          "word": "QUARTZ",
+          "clue": "Watchmaking crystal keeping true time"
+        },
+        {
+          "word": "COMET",
+          "clue": "Icy sky traveler trailing dust"
+        },
+        {
+          "word": "PRISM",
+          "clue": "Glass wedge splitting white light"
+        },
+        {
+          "word": "LOTUS",
+          "clue": "Pond blossom revered in woodblock art"
+        }
       ],
       "grid": [
         "MCNPBOVII",
@@ -200,14 +474,94 @@
         "TLAIDNUSZ"
       ],
       "placements": [
-        { "word": "SUNDIAL", "start": [8, 7], "end": [8, 1] },
-        { "word": "ORCHID", "start": [7, 2], "end": [2, 7] },
-        { "word": "NEBULA", "start": [0, 2], "end": [5, 7] },
-        { "word": "CANOPY", "start": [2, 1], "end": [7, 1] },
-        { "word": "QUARTZ", "start": [3, 8], "end": [8, 8] },
-        { "word": "COMET", "start": [1, 8], "end": [1, 4] },
-        { "word": "PRISM", "start": [4, 4], "end": [0, 0] },
-        { "word": "LOTUS", "start": [7, 3], "end": [7, 7] }
+        {
+          "word": "SUNDIAL",
+          "start": [
+            8,
+            7
+          ],
+          "end": [
+            8,
+            1
+          ]
+        },
+        {
+          "word": "ORCHID",
+          "start": [
+            7,
+            2
+          ],
+          "end": [
+            2,
+            7
+          ]
+        },
+        {
+          "word": "NEBULA",
+          "start": [
+            0,
+            2
+          ],
+          "end": [
+            5,
+            7
+          ]
+        },
+        {
+          "word": "CANOPY",
+          "start": [
+            2,
+            1
+          ],
+          "end": [
+            7,
+            1
+          ]
+        },
+        {
+          "word": "QUARTZ",
+          "start": [
+            3,
+            8
+          ],
+          "end": [
+            8,
+            8
+          ]
+        },
+        {
+          "word": "COMET",
+          "start": [
+            1,
+            8
+          ],
+          "end": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "PRISM",
+          "start": [
+            4,
+            4
+          ],
+          "end": [
+            0,
+            0
+          ]
+        },
+        {
+          "word": "LOTUS",
+          "start": [
+            7,
+            3
+          ],
+          "end": [
+            7,
+            7
+          ]
+        }
       ]
     },
     {
@@ -224,7 +578,10 @@
           "order": 1,
           "category": "Starlight Joy",
           "phrase": "OVER THE MOON",
-          "mobileWrapLines": ["OVER THE", "MOON"],
+          "mobileWrapLines": [
+            "OVER THE",
+            "MOON"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-cinch the brass cleats and guess again!",
           "hint": "Thrilled beyond words—floating clear above the glass dome.",
@@ -235,7 +592,10 @@
           "order": 2,
           "category": "High Altitude",
           "phrase": "CLOUD NINE",
-          "mobileWrapLines": ["CLOUD", "NINE"],
+          "mobileWrapLines": [
+            "CLOUD",
+            "NINE"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-cinch the brass cleats and guess again!",
           "hint": "Pure floating bliss right outside our observatory railing.",
@@ -246,7 +606,10 @@
           "order": 3,
           "category": "Dome Ambition",
           "phrase": "SHOOT FOR THE STARS",
-          "mobileWrapLines": ["SHOOT FOR", "THE STARS"],
+          "mobileWrapLines": [
+            "SHOOT FOR",
+            "THE STARS"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—re-cinch the brass cleats and guess again!",
           "hint": "Aim boldly high—just like an ambitious cloud-top astronomer.",
@@ -266,10 +629,22 @@
       "noSpoilerOnLoss": true,
       "retryPrompt": "Conservatory board stays sealed—rethink those sky decoys and try again!",
       "shuffledTiles": [
-        "IRIS", "JUPITER", "CIRRUS", "SPY",
-        "LOOKING", "PEONY", "STRATUS", "VENUS",
-        "MARS", "SHOT", "LILY", "CUMULUS",
-        "NIMBUS", "HOUR", "DAISY", "SATURN"
+        "IRIS",
+        "JUPITER",
+        "CIRRUS",
+        "SPY",
+        "LOOKING",
+        "PEONY",
+        "STRATUS",
+        "VENUS",
+        "MARS",
+        "SHOT",
+        "LILY",
+        "CUMULUS",
+        "NIMBUS",
+        "HOUR",
+        "DAISY",
+        "SATURN"
       ],
       "categories": [
         {
@@ -277,7 +652,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Garden Flowers",
-          "words": ["DAISY", "IRIS", "LILY", "PEONY"],
+          "words": [
+            "DAISY",
+            "IRIS",
+            "LILY",
+            "PEONY"
+          ],
           "celebrationLine": "Fresh bouquet tied! Four classic blooms sorted clean."
         },
         {
@@ -285,7 +665,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Planets in Our Solar System",
-          "words": ["JUPITER", "MARS", "SATURN", "VENUS"],
+          "words": [
+            "JUPITER",
+            "MARS",
+            "SATURN",
+            "VENUS"
+          ],
           "celebrationLine": "Orrery aligned! Four wandering worlds locked into orbit."
         },
         {
@@ -293,7 +678,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Types of Cloud",
-          "words": ["CIRRUS", "CUMULUS", "NIMBUS", "STRATUS"],
+          "words": [
+            "CIRRUS",
+            "CUMULUS",
+            "NIMBUS",
+            "STRATUS"
+          ],
           "celebrationLine": "Forecast logged! All four sky-deck cloud formations named."
         },
         {
@@ -301,7 +691,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "___ GLASS",
-          "words": ["HOUR", "LOOKING", "SHOT", "SPY"],
+          "words": [
+            "HOUR",
+            "LOOKING",
+            "SHOT",
+            "SPY"
+          ],
           "celebrationLine": "Crystal clear! HOUR, LOOKING, SHOT, and SPY GLASS cracked."
         }
       ],
@@ -331,7 +726,10 @@
             "inkHex": "#1C1B19",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["FALLING STAR", "A FALLING STAR"],
+          "acceptedAnswers": [
+            "FALLING STAR",
+            "A FALLING STAR"
+          ],
           "hint": "Quick twilight wish-maker streaking across the glass dome.",
           "lateralNudge": "Notice which direction the four stacked letters are dropping!",
           "revealNote": "STAR tumbling straight downward—make a wish!"
@@ -350,7 +748,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#C23B2B"
           },
-          "acceptedAnswers": ["WALK IN THE PARK", "A WALK IN THE PARK"],
+          "acceptedAnswers": [
+            "WALK IN THE PARK",
+            "A WALK IN THE PARK"
+          ],
           "hint": "Effortless Sunday stroll—easier than weeding one pot.",
           "lateralNudge": "Read the inner word first, then spot what word wraps around it!",
           "revealNote": "WALK tucked cleanly inside PARK—breezy afternoon work!"
@@ -368,7 +769,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["THREE BLIND MICE"],
+          "acceptedAnswers": [
+            "THREE BLIND MICE"
+          ],
           "hint": "Classic nursery-rhyme trio famous for having zero eyes.",
           "lateralNudge": "Count the three near-words—and notice which single letter ('I') is missing!",
           "revealNote": "Three MICE with no I's—classic typographic sight-pun!"
@@ -385,7 +788,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["HIGH NOON"],
+          "acceptedAnswers": [
+            "HIGH NOON"
+          ],
           "hint": "Classic Western showdown hour when shadows shrink to zero.",
           "lateralNudge": "Notice where the four-letter time sits vertically inside the box!",
           "revealNote": "NOON perched up HIGH—right at the top of the dial!"
@@ -404,7 +809,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#C23B2B"
           },
-          "acceptedAnswers": ["BIG FISH IN A SMALL POND", "A BIG FISH IN A SMALL POND"],
+          "acceptedAnswers": [
+            "BIG FISH IN A SMALL POND",
+            "A BIG FISH IN A SMALL POND"
+          ],
           "hint": "Local celebrity reigning effortlessly over a tiny neighborhood.",
           "lateralNudge": "Compare the giant size of the middle word to the tiny word bracketing it!",
           "revealNote": "Oversized FISH squeezed into a tiny pond—local legend!"
@@ -422,39 +830,75 @@
       "deductionStyle": "dual-pair-cross-elimination",
       "noSpoilerOnLoss": true,
       "retryPrompt": "Observatory dossier stays sealed—recheck your marks and accuse again!",
-      "setupBlurb": "Right before dusk bloom, the prized glowing Moon-Orchid bulb vanished from the Orchid Terrace—leaving crushed glass grit and three airy alibis.",
+      "setupBlurb": "Right before dusk bloom, the glowing Moon-Orchid bulb vanished from the Orchid Terrace—leaving crushed glass grit and three airy alibis. Who lifted the bulb from the Orchid Terrace?",
       "suspects": [
         {
           "id": "linnea",
           "name": "Linnea Fern",
           "role": "Chief Orchid Keeper",
           "bio": "Mists rare petals strictly with rainwater.",
-          "quote": "Glasshouse stairs ruin my silk hem!"
+          "quote": "Glasshouse stairs ruin my silk hem!",
+          "shortLabel": "Linnea",
+          "blurb": "Mists rare orchid blooms strictly with rain."
         },
         {
           "id": "galileo",
           "name": "Galileo Brass",
           "role": "Optics Grinder",
           "bio": "Polishes starlight lenses until dawn breaks.",
-          "quote": "Just checking refractors—zero dirt!"
+          "quote": "Just checking refractors—zero dirt!",
+          "shortLabel": "Galileo",
+          "blurb": "Polishes starlight lenses until dawn breaks."
         },
         {
           "id": "iris",
           "name": "Iris Cloud",
           "role": "Sky-Kite Pilot",
           "bio": "Measures high-altitude gusts with silk kites.",
-          "quote": "Spotting comets beats digging soil!"
+          "quote": "Spotting comets beats digging soil!",
+          "shortLabel": "Iris",
+          "blurb": "Measures high-altitude gusts with silk kites."
         }
       ],
       "items": [
-        { "id": "trowel", "name": "Glass Trowel" },
-        { "id": "eyepiece", "name": "Brass Eyepiece" },
-        { "id": "reel", "name": "Silk Kite-Reel" }
+        {
+          "id": "trowel",
+          "name": "Glass Trowel",
+          "shortLabel": "Trowel",
+          "blurb": "Hand-blown glass spade for delicate bulbs."
+        },
+        {
+          "id": "eyepiece",
+          "name": "Brass Eyepiece",
+          "shortLabel": "Eyepiece",
+          "blurb": "Turned brass lens tuned for crisp zeniths."
+        },
+        {
+          "id": "reel",
+          "name": "Silk Kite-Reel",
+          "shortLabel": "Kite Reel",
+          "blurb": "Carved spool wound tight with waxed silk."
+        }
       ],
       "locations": [
-        { "id": "terrace", "name": "Orchid Terrace" },
-        { "id": "dome", "name": "Telescope Dome" },
-        { "id": "deck", "name": "Cloud Deck" }
+        {
+          "id": "terrace",
+          "name": "Orchid Terrace",
+          "shortLabel": "Terrace",
+          "blurb": "Misted glasshouse shelf for rare night blooms."
+        },
+        {
+          "id": "dome",
+          "name": "Telescope Dome",
+          "shortLabel": "Dome",
+          "blurb": "Revolving copper cupola open to twilight stars."
+        },
+        {
+          "id": "deck",
+          "name": "Cloud Deck",
+          "shortLabel": "Cloud Deck",
+          "blurb": "Breezy upper catwalk strung with wind vanes."
+        }
       ],
       "clues": [
         {
@@ -476,9 +920,18 @@
         "item": "trowel",
         "location": "terrace",
         "assignments": {
-          "linnea": { "item": "reel", "location": "deck" },
-          "galileo": { "item": "trowel", "location": "terrace" },
-          "iris": { "item": "eyepiece", "location": "dome" }
+          "linnea": {
+            "item": "reel",
+            "location": "deck"
+          },
+          "galileo": {
+            "item": "trowel",
+            "location": "terrace"
+          },
+          "iris": {
+            "item": "eyepiece",
+            "location": "dome"
+          }
         }
       },
       "revealNote": "Soil on his lens cloth! Galileo moved the bulb to test moonlit optics.",
@@ -486,8 +939,18 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [4, 6, 4],
-        "atomicSubclauseDropCounts": [4, 2, 3, 2, 2]
+        "minimalClueDropCounts": [
+          4,
+          6,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          2,
+          3,
+          2,
+          2
+        ]
       }
     },
     {
@@ -511,22 +974,120 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "EMU", "row": 0, "col": 0, "length": 3, "clue": "Fleet-footed Australian bird taller than a gardener" },
-          { "number": 4, "answer": "BASE", "row": 1, "col": 0, "length": 4, "clue": "Sturdy pedestal supporting our brass telescope tripod" },
-          { "number": 6, "answer": "BLURB", "row": 2, "col": 0, "length": 5, "clue": "Crisp back-cover praise on a collector's folio" },
-          { "number": 8, "answer": "STARLIT", "row": 3, "col": 0, "length": 7, "clue": "Aglow strictly under twinkling twilight constellations" },
-          { "number": 11, "answer": "LOOSE", "row": 4, "col": 2, "length": 5, "clue": "Unfastened—like a fluttering kite string or brass bolt" },
-          { "number": 12, "answer": "ROLE", "row": 5, "col": 3, "length": 4, "clue": "Part played on stage—or an astronomer's night duty" },
-          { "number": 13, "answer": "MEN", "row": 6, "col": 4, "length": 3, "clue": "Gentlemen—or carved pieces arranged across a chessboard" }
+          {
+            "number": 1,
+            "answer": "EMU",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Fleet-footed Australian bird taller than a gardener"
+          },
+          {
+            "number": 4,
+            "answer": "BASE",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Sturdy pedestal supporting our brass telescope tripod"
+          },
+          {
+            "number": 6,
+            "answer": "BLURB",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Crisp back-cover praise on a collector's folio"
+          },
+          {
+            "number": 8,
+            "answer": "STARLIT",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Aglow strictly under twinkling twilight constellations"
+          },
+          {
+            "number": 11,
+            "answer": "LOOSE",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Unfastened—like a fluttering kite string or brass bolt"
+          },
+          {
+            "number": 12,
+            "answer": "ROLE",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Part played on stage—or an astronomer's night duty"
+          },
+          {
+            "number": 13,
+            "answer": "MEN",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Gentlemen—or carved pieces arranged across a chessboard"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "EBBS", "row": 0, "col": 0, "length": 4, "clue": "Recedes gently, like a twilight harbor tide" },
-          { "number": 2, "answer": "MALT", "row": 0, "col": 1, "length": 4, "clue": "Toasted barley grain giving fountain shakes classic snap" },
-          { "number": 3, "answer": "USUAL", "row": 0, "col": 2, "length": 5, "clue": "Customary order—as in 'I'll have the ___, please'" },
-          { "number": 5, "answer": "ERROR", "row": 1, "col": 3, "length": 5, "clue": "Slip of the pencil—easily cleared with an ink eraser" },
-          { "number": 7, "answer": "BLOOM", "row": 2, "col": 4, "length": 5, "clue": "Unfurl bright moon-orchid petals at golden hour" },
-          { "number": 9, "answer": "ISLE", "row": 3, "col": 5, "length": 4, "clue": "Pocket-sized land mass surrounded by calm water" },
-          { "number": 10, "answer": "TEEN", "row": 3, "col": 6, "length": 4, "clue": "High-schooler navigating driver's ed and algebra" }
+          {
+            "number": 1,
+            "answer": "EBBS",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Recedes gently, like a twilight harbor tide"
+          },
+          {
+            "number": 2,
+            "answer": "MALT",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Toasted barley grain giving fountain shakes classic snap"
+          },
+          {
+            "number": 3,
+            "answer": "USUAL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Customary order—as in 'I'll have the ___, please'"
+          },
+          {
+            "number": 5,
+            "answer": "ERROR",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Slip of the pencil—easily cleared with an ink eraser"
+          },
+          {
+            "number": 7,
+            "answer": "BLOOM",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Unfurl bright moon-orchid petals at golden hour"
+          },
+          {
+            "number": 9,
+            "answer": "ISLE",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Pocket-sized land mass surrounded by calm water"
+          },
+          {
+            "number": 10,
+            "answer": "TEEN",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "High-schooler navigating driver's ed and algebra"
+          }
         ]
       }
     },
@@ -541,14 +1102,46 @@
       "plateBSlug": "vol5-p12-spot-diff-b",
       "targetCount": 8,
       "differences": [
-        { "id": "v5sd-astrolabe-pointer", "shortLabel": "Rotated Astrolabe", "punchline": "Astrolabe re-aimed—tracking a fresh twilight comet." },
-        { "id": "v5sd-lantern-hook", "shortLabel": "Extended Lantern Chain", "punchline": "Deck lantern lowered two links for closer pruning light." },
-        { "id": "v5sd-kite-bows", "shortLabel": "Missing Kite Bow", "punchline": "Wind stole a silk kite bow over the cumulus ridge." },
-        { "id": "v5sd-terrarium-bud", "shortLabel": "Third Fiddlehead", "punchline": "Third fern fiddlehead unfurled right before our eyes." },
-        { "id": "v5sd-watering-rose", "shortLabel": "Bare Spout", "punchline": "Unscrewed the watering rose—high-pressure orchid soak." },
-        { "id": "v5sd-shears-open", "shortLabel": "Open Brass Shears", "punchline": "Pruning shears left open—mind your miniature thumbs!" },
-        { "id": "v5sd-pot-bands", "shortLabel": "Single Pot Rim", "punchline": "Swapped the prized terracotta pot for a simpler rim." },
-        { "id": "v5sd-moth-perch", "shortLabel": "Hopped Moon-Moth", "punchline": "Moon-moth hopped across the margin to critique your notes." }
+        {
+          "id": "v5sd-astrolabe-pointer",
+          "shortLabel": "Rotated Astrolabe",
+          "punchline": "Astrolabe re-aimed—tracking a fresh twilight comet."
+        },
+        {
+          "id": "v5sd-lantern-hook",
+          "shortLabel": "Extended Lantern Chain",
+          "punchline": "Deck lantern lowered two links for closer pruning light."
+        },
+        {
+          "id": "v5sd-kite-bows",
+          "shortLabel": "Missing Kite Bow",
+          "punchline": "Wind stole a silk kite bow over the cumulus ridge."
+        },
+        {
+          "id": "v5sd-terrarium-bud",
+          "shortLabel": "Third Fiddlehead",
+          "punchline": "Third fern fiddlehead unfurled right before our eyes."
+        },
+        {
+          "id": "v5sd-watering-rose",
+          "shortLabel": "Bare Spout",
+          "punchline": "Unscrewed the watering rose—high-pressure orchid soak."
+        },
+        {
+          "id": "v5sd-shears-open",
+          "shortLabel": "Open Brass Shears",
+          "punchline": "Pruning shears left open—mind your miniature thumbs!"
+        },
+        {
+          "id": "v5sd-pot-bands",
+          "shortLabel": "Single Pot Rim",
+          "punchline": "Swapped the prized terracotta pot for a simpler rim."
+        },
+        {
+          "id": "v5sd-moth-perch",
+          "shortLabel": "Hopped Moon-Moth",
+          "punchline": "Moon-moth hopped across the margin to critique your notes."
+        }
       ],
       "allFoundToast": "Eight for eight! Not a single shifted astrolabe slipped past your loupe."
     }

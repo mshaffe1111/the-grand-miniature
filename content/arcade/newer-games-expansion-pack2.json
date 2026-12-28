@@ -1,0 +1,2131 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "newer-games-expansion-pack-2",
+  "packTitle": "Newer-Games Mega Expansion Pack #2",
+  "packSubtitle": "Thirty-six freshly verified boards scaling Cross-Wordle to 24, Clockwork Jumble to 24, Letter Wheel to 17, Word Ladder to 25, and Cryptogram to 23!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "crossWordleAdded": 8,
+    "crossWordleTotalAfterPack": 24,
+    "clockworkJumbleAdded": 8,
+    "clockworkJumbleTotalAfterPack": 24,
+    "letterWheelAdded": 6,
+    "letterWheelTotalAfterPack": 17,
+    "wordLadderAdded": 8,
+    "wordLadderTotalAfterPack": 25,
+    "cryptogramAdded": 6,
+    "cryptogramTotalAfterPack": 23
+  },
+  "bonusCrossWordleBoards": [
+    {
+      "id": "cw24-17-latch-larva",
+      "order": 17,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Garden Gate Galley",
+      "subtitle": "Six crisp words weaving LATCH, ROBIN, and ABOVE in twelve smooth swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "LCIOH",
+        "R#T#A",
+        "OVBNC",
+        "B#E#A",
+        "AAVOE"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "Y#Y#X",
+        "YXGYY",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "LATCH",
+        "A#A#E",
+        "ROBIN",
+        "V#O#C",
+        "ABOVE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "LATCH",
+            "clue": "Brass spring clasp locking a wooden garden gate shut"
+          },
+          {
+            "row": 2,
+            "word": "ROBIN",
+            "clue": "Red-breasted morning songbird eyeing a sunny lawn"
+          },
+          {
+            "row": 4,
+            "word": "ABOVE",
+            "clue": "Floating overhead—like twilight stars crowning the tent"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "LARVA",
+            "clue": "Early stage before a painted butterfly spreads wings"
+          },
+          {
+            "col": 2,
+            "word": "TABOO",
+            "clue": "Strictly off-limits—like peeking early at an answer"
+          },
+          {
+            "col": 4,
+            "word": "HENCE",
+            "clue": "Classic logician's crisp 'therefore' on a grid"
+          }
+        ]
+      },
+      "revealToast": "Garden Gate aligned clean—ROBIN and LATCH locked emerald!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-18-envoy-erase",
+      "order": 18,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Salon Bouquet Galley",
+      "subtitle": "Cross ENVOY, AROMA, and VIOLA across twenty-one gleaming brass tiles.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "EENRY",
+        "S#V#O",
+        "NLOAR",
+        "I#S#M",
+        "EACAT"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#X",
+        "XXGYY",
+        "X#X#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "ENVOY",
+        "R#I#E",
+        "AROMA",
+        "S#L#S",
+        "ENACT"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "ENVOY",
+            "clue": "Diplomatic traveler bearing wax-sealed royal letters"
+          },
+          {
+            "row": 2,
+            "word": "AROMA",
+            "clue": "Warm inviting scent of fresh brioche and spiced tea"
+          },
+          {
+            "row": 4,
+            "word": "ENACT",
+            "clue": "Stage a lively play—or pass a formal studio rule"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "ERASE",
+            "clue": "Lift a stray pencil mark spotless off cotton paper"
+          },
+          {
+            "col": 2,
+            "word": "VIOLA",
+            "clue": "Mellow orchestral string pitched right below a violin"
+          },
+          {
+            "col": 4,
+            "word": "YEAST",
+            "clue": "Living bakery leavening puffing warm loaves tall"
+          }
+        ]
+      },
+      "revealToast": "Salon Bouquet squared—AROMA and VIOLA chime emerald!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-19-poker-putty",
+      "order": 19,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Parlor Hearth Galley",
+      "subtitle": "Sort POKER, KOALA, and RAYON cleanly in twelve crisp press swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 12,
+      "startGrid": [
+        "PEYOR",
+        "E#K#E",
+        "ROATT",
+        "A#R#A",
+        "YOLUN"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#Y#X",
+        "YXGYX",
+        "X#X#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "POKER",
+        "U#O#A",
+        "TEARY",
+        "T#L#O",
+        "YEARN"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "POKER",
+            "clue": "Iron fireplace rod—or classic five-card bluffing game"
+          },
+          {
+            "row": 2,
+            "word": "TEARY",
+            "clue": "Misty-eyed during an encore ballad at curtain call"
+          },
+          {
+            "row": 4,
+            "word": "YEARN",
+            "clue": "Long deeply for another crisp Sunday puzzle omnibus"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "PUTTY",
+            "clue": "Pliable glazier's compound sealing brass window frames"
+          },
+          {
+            "col": 2,
+            "word": "KOALA",
+            "clue": "Eucalyptus-munching treetop marsupial from Australia"
+          },
+          {
+            "col": 4,
+            "word": "RAYON",
+            "clue": "Silky vintage theater curtain fiber woven lustrous"
+          }
+        ]
+      },
+      "revealToast": "Parlor Hearth settled clean—not one stray tile left!",
+      "verification": {
+        "exactMinSwaps": 12,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-20-scarf-slant",
+      "order": 20,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "Alpine Drift Galley",
+      "subtitle": "Weave SCARF, SLANT, and ANGLE smoothly in just ten clean swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "SEONF",
+        "N#R#A",
+        "TAGLE",
+        "L#E#R",
+        "TNTCH"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#X#X",
+        "XYGXY",
+        "Y#Y#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "SCARF",
+        "L#N#O",
+        "ANGER",
+        "N#L#T",
+        "TEETH"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "SCARF",
+            "clue": "Knitted winter wrap trailing behind joyful skaters"
+          },
+          {
+            "row": 2,
+            "word": "ANGER",
+            "clue": "Stormy temper swiftly cooled by warm hearth cocoa"
+          },
+          {
+            "row": 4,
+            "word": "TEETH",
+            "clue": "Precision notched cogs driving a Swiss cuckoo gear"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "SLANT",
+            "clue": "Diagonal printing tilt—or fresh playful perspective"
+          },
+          {
+            "col": 2,
+            "word": "ANGLE",
+            "clue": "Sharp geometric corner measured with brass dividers"
+          },
+          {
+            "col": 4,
+            "word": "FORTH",
+            "clue": "Onward and outward—as in 'back and ___ on a swing'"
+          }
+        ]
+      },
+      "revealToast": "Alpine Drift mastered in ten swift brass swaps!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-21-delta-drawn",
+      "order": 21,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Cartographer's Galley",
+      "subtitle": "Link DELTA, DRAWN, and ARENA cleanly across six intersecting words.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "DTEAA",
+        "W#E#U",
+        "RIGRR",
+        "O#L#J",
+        "NNINA"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "YXGXY",
+        "X#Y#X",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "DELTA",
+        "R#O#R",
+        "ARGUE",
+        "W#I#N",
+        "NINJA"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "DELTA",
+            "clue": "Triangular river mouth—or fourth crisp Greek letter"
+          },
+          {
+            "row": 2,
+            "word": "ARGUE",
+            "clue": "Debate a tricky crossword clue amicably over tea"
+          },
+          {
+            "row": 4,
+            "word": "NINJA",
+            "clue": "Silent agile shadow sneaking swiftly across rooftops"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "DRAWN",
+            "clue": "Hand-inked in charcoal—or tied even at full time"
+          },
+          {
+            "col": 2,
+            "word": "LOGIN",
+            "clue": "Enter your credentials at a digital guild desk"
+          },
+          {
+            "col": 4,
+            "word": "ARENA",
+            "clue": "Circular grand performance ring lit warm by lamps"
+          }
+        ]
+      },
+      "revealToast": "Cartographer's Galley locked—DELTA and ARENA shine!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 8,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-22-equal-embed",
+      "order": 22,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Typesetter's Balance",
+      "subtitle": "Balance EQUAL, BELOW, and LOWER cleanly in eleven brisk swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "EUEEL",
+        "E#A#E",
+        "IOLWB",
+        "N#Q#O",
+        "DTEMR"
+      ],
+      "initialFeedback": [
+        "GYXXG",
+        "Y#X#Y",
+        "XYGYY",
+        "X#X#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "EQUAL",
+        "M#N#O",
+        "BELOW",
+        "E#I#E",
+        "DETER"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "EQUAL",
+            "clue": "Balanced perfectly—like twin brass clock weights"
+          },
+          {
+            "row": 2,
+            "word": "BELOW",
+            "clue": "Underneath the waterline—or down in the press room"
+          },
+          {
+            "row": 4,
+            "word": "DETER",
+            "clue": "Gently discourage mischief around the pastry case"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "EMBED",
+            "clue": "Set a gleaming jewel deep inside burnished brass"
+          },
+          {
+            "col": 2,
+            "word": "UNLIT",
+            "clue": "Waiting quietly for a twilight lamplighter's spark"
+          },
+          {
+            "col": 4,
+            "word": "LOWER",
+            "clue": "Drop gently downward—like a velvet theater curtain"
+          }
+        ]
+      },
+      "revealToast": "Typesetter's Balance achieved—every word reads crisp!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-23-valid-vigil",
+      "order": 23,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Lantern Watch Galley",
+      "subtitle": "Interlock VALID, LOYAL, and DWELL cleanly in eleven thoughtful swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "VIILD",
+        "W#R#L",
+        "EYAGL",
+        "F#E#A",
+        "LAIOL"
+      ],
+      "initialFeedback": [
+        "GYXYG",
+        "X#X#Y",
+        "YXGYY",
+        "X#Y#X",
+        "GYXYG"
+      ],
+      "solutionGrid": [
+        "VALID",
+        "I#E#W",
+        "GLARE",
+        "I#F#L",
+        "LOYAL"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "VALID",
+            "clue": "Mathematically sound—passing every solver check"
+          },
+          {
+            "row": 2,
+            "word": "GLARE",
+            "clue": "Bright sunlight off snow softened by tinted glass"
+          },
+          {
+            "row": 4,
+            "word": "LOYAL",
+            "clue": "Steadfast and true—like an everyday puzzle regular"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "VIGIL",
+            "clue": "Quiet candlelit watch atop a coastal lighthouse"
+          },
+          {
+            "col": 2,
+            "word": "LEAFY",
+            "clue": "Shaded lush green beneath tall conservatory ferns"
+          },
+          {
+            "col": 4,
+            "word": "DWELL",
+            "clue": "Linger warmly inside a favorite miniature world"
+          }
+        ]
+      },
+      "revealToast": "Lantern Watch squared—VALID, LOYAL, and DWELL gleam!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-24-froth-finch",
+      "order": 24,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Grand Finale #24 Galley",
+      "subtitle": "Crown Board #24 weaving FROTH, FINCH, and HARDY in eleven crisp swaps!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "FUREH",
+        "C#U#T",
+        "CRCRI",
+        "D#R#A",
+        "HIONY"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "Y#Y#X",
+        "XYGXY",
+        "X#X#Y",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "FROTH",
+        "I#C#A",
+        "NICER",
+        "C#U#D",
+        "HURRY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "FROTH",
+            "clue": "Velvety steamed milk foam crowning warm espresso"
+          },
+          {
+            "row": 2,
+            "word": "NICER",
+            "clue": "Kinder and smoother—like a well-edited Tuesday clue"
+          },
+          {
+            "row": 4,
+            "word": "HURRY",
+            "clue": "Scramble briskly before the final carousel bell rings"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "FINCH",
+            "clue": "Cheerful musical songbird perched near garden eaves"
+          },
+          {
+            "col": 2,
+            "word": "OCCUR",
+            "clue": "Pop up suddenly—like a sparkling 'Aha!' realization"
+          },
+          {
+            "col": 4,
+            "word": "HARDY",
+            "clue": "Sturdy and resilient against frosty alpine winds"
+          }
+        ]
+      },
+      "revealToast": "Twenty-four Brass Cross-Wordles mastered—grand press encore!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "bonusClockworkJumbleBoards": [
+    {
+      "id": "cj-17-fair-play",
+      "order": 17,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Honest Ring-Toss Booth",
+      "riddleSetup": "Why did the carnival ringmaster inspect every single brass hoop before twilight opening?",
+      "punchlinePrompt": "He insisted on spotless —",
+      "punchlineAnswer": "FAIR PLAY",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "LEAFY",
+          "scrambled": "EFYAL",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "PATIO",
+          "scrambled": "IOAPT",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "COMPLY",
+          "scrambled": "LYOCPM",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "REASON",
+          "scrambled": "ONSEAR",
+          "circledIndices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "LFAIPYRA",
+      "revealToast": "Every midway hoop true and square—pure FAIR PLAY!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-18-show-time",
+      "order": 18,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Punctual Stage Manager",
+      "riddleSetup": "Why did the velvet theater's grand lobby clock chime extra loud at eight o'clock sharp?",
+      "punchlinePrompt": "Because it was officially —",
+      "punchlineAnswer": "SHOW TIME",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "MEDIA",
+          "scrambled": "IDAME",
+          "circledIndices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word": "HILLY",
+          "scrambled": "YLHIL",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "SYMBOL",
+          "scrambled": "BLSOYM",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "THROWN",
+          "scrambled": "ONHWRT",
+          "circledIndices": [
+            0,
+            3,
+            4
+          ]
+        }
+      ],
+      "circledLetterBank": "MEIHSTOW",
+      "revealToast": "Velvet curtains rising bright—it's officially SHOW TIME!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-19-cold-snap",
+      "order": 19,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Frosty Ginger Biscuit",
+      "riddleSetup": "What did the Swiss chalet baker call the brisk wintry morning her crisp ginger cookies cracked in half?",
+      "punchlinePrompt": "A classic alpine —",
+      "punchlineAnswer": "COLD SNAP",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "CRAMP",
+          "scrambled": "APRCM",
+          "circledIndices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "SLANT",
+          "scrambled": "ANSTL",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "ADVISE",
+          "scrambled": "SAEVDI",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "CANOPY",
+          "scrambled": "PNOAYC",
+          "circledIndices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "CAPSLDNO",
+      "revealToast": "Crisp ginger crunch in snow—a classic COLD SNAP!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-20-full-swing",
+      "order": 20,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Clocktower Pendulum",
+      "riddleSetup": "Once the master horologist oiled both brass weights, how was the midnight carnival running?",
+      "punchlinePrompt": "Right back into —",
+      "punchlineAnswer": "FULL SWING",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "WORLD",
+          "scrambled": "LRDWO",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "BUILT",
+          "scrambled": "TBUIL",
+          "circledIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "word": "CHOSEN",
+          "scrambled": "NESOCH",
+          "circledIndices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word": "FILING",
+          "scrambled": "IGIFLN",
+          "circledIndices": [
+            0,
+            1,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "WLULSNFIG",
+      "revealToast": "Pendulum sweeping wide and steady—back in FULL SWING!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-21-fine-print",
+      "order": 21,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Magnifying Loupe Mystery",
+      "riddleSetup": "Why did the pocket-press editor hand every visiting critic a tiny brass magnifying glass?",
+      "punchlinePrompt": "To admire the crisp —",
+      "punchlineAnswer": "FINE PRINT",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "UNFIT",
+          "scrambled": "TFNUI",
+          "circledIndices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word": "GLEAM",
+          "scrambled": "MGAEL",
+          "circledIndices": [
+            2
+          ]
+        },
+        {
+          "word": "PICKED",
+          "scrambled": "DKPCIE",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "PRINCE",
+          "scrambled": "CEPINR",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "NFTEPIRIN",
+      "revealToast": "Not a single serif missed—admiring the FINE PRINT!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-22-gold-rush",
+      "order": 22,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gilding Studio Deadline",
+      "riddleSetup": "What broke out in the workshop when ten issue covers all needed foil stamping before dusk?",
+      "punchlinePrompt": "A genuine press-room —",
+      "punchlineAnswer": "GOLD RUSH",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "SUSHI",
+          "scrambled": "HIUSS",
+          "circledIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word": "MONTH",
+          "scrambled": "THONM",
+          "circledIndices": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "DURING",
+          "scrambled": "URGNDI",
+          "circledIndices": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "word": "VOLUME",
+          "scrambled": "EVOMUL",
+          "circledIndices": [
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "SUOHDRGL",
+      "revealToast": "Foil brushes flying brisk—a genuine studio GOLD RUSH!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-23-main-line",
+      "order": 23,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Express Ticket Conductor",
+      "riddleSetup": "When asked which gleaming brass railway track carried the Orient Tea Express straight to Paris, what did the conductor point to?",
+      "punchlinePrompt": "Strictly the —",
+      "punchlineAnswer": "MAIN LINE",
+      "punchlinePattern": [
+        4,
+        4
+      ],
+      "words": [
+        {
+          "word": "FLOCK",
+          "scrambled": "LKCFO",
+          "circledIndices": [
+            1
+          ]
+        },
+        {
+          "word": "MOTIF",
+          "scrambled": "IFMTO",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "EATING",
+          "scrambled": "ITNGEA",
+          "circledIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "word": "LENGTH",
+          "scrambled": "ELTHGN",
+          "circledIndices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "circledLetterBank": "LMIAINEN",
+      "revealToast": "All switches aligned smooth—right down the MAIN LINE!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-24-last-laugh",
+      "order": 24,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Closing Matinee Encore",
+      "riddleSetup": "Why did the witty comic wait patiently until the final curtain call on Board #24 to tell his best joke?",
+      "punchlinePrompt": "He always loved having the —",
+      "punchlineAnswer": "LAST LAUGH",
+      "punchlinePattern": [
+        4,
+        5
+      ],
+      "words": [
+        {
+          "word": "PLUSH",
+          "scrambled": "SUPHL",
+          "circledIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word": "AWARD",
+          "scrambled": "RDWAA",
+          "circledIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word": "LIKELY",
+          "scrambled": "KYILEL",
+          "circledIndices": [
+            0
+          ]
+        },
+        {
+          "word": "WEIGHT",
+          "scrambled": "TWGEIH",
+          "circledIndices": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "circledLetterBank": "LUSAALGHT",
+      "revealToast": "Twenty-four Clockwork Jumbles cracked—you earned the LAST LAUGH!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "letterWheelReplayHives": [
+    {
+      "id": "lw12-golden-lantern",
+      "order": 12,
+      "title": "Golden Lantern",
+      "center": "L",
+      "outer": [
+        "A",
+        "E",
+        "N",
+        "O",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "TOLERANT"
+      ],
+      "flavorNote": "Tolerant L-centered ring packing fifty crisp words—zero S-plurals!",
+      "validWords": [
+        "ALERT",
+        "ALLOT",
+        "ALOE",
+        "ALONE",
+        "ALTAR",
+        "ALTER",
+        "ALTO",
+        "ATOLL",
+        "EARL",
+        "ELAN",
+        "ELATE",
+        "LANE",
+        "LANTERN",
+        "LATE",
+        "LATER",
+        "LATTE",
+        "LATTER",
+        "LEAN",
+        "LEANT",
+        "LEARN",
+        "LEER",
+        "LENT",
+        "LETTER",
+        "LOAN",
+        "LOLL",
+        "LONE",
+        "LOON",
+        "LOOT",
+        "LORE",
+        "NATAL",
+        "ORAL",
+        "RATTLE",
+        "REAL",
+        "REEL",
+        "RELATE",
+        "ROLE",
+        "ROLL",
+        "TALE",
+        "TALENT",
+        "TALL",
+        "TALON",
+        "TARANTELLA",
+        "TEAL",
+        "TELL",
+        "TOLERANT",
+        "TOLL",
+        "TONAL",
+        "TOOL",
+        "TOTAL",
+        "TROLL"
+      ]
+    },
+    {
+      "id": "lw13-atelier-painter",
+      "order": 13,
+      "title": "Atelier Painter",
+      "center": "P",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "N",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "PAINTER"
+      ],
+      "flavorNote": "Bright P-centered studio wheel anchored by PAINTER and PENNANT.",
+      "validWords": [
+        "APART",
+        "APNEA",
+        "APPARENT",
+        "APPEAR",
+        "INEPT",
+        "PAIN",
+        "PAINT",
+        "PAINTER",
+        "PAIR",
+        "PANE",
+        "PANT",
+        "PAPER",
+        "PARE",
+        "PARENT",
+        "PARER",
+        "PART",
+        "PATENT",
+        "PATIENT",
+        "PEAR",
+        "PEAT",
+        "PEEP",
+        "PEER",
+        "PENNANT",
+        "PENNE",
+        "PERTINENT",
+        "PIER",
+        "PINE",
+        "PINT",
+        "PIPE",
+        "PIPER",
+        "PITA",
+        "PREEN",
+        "PREP",
+        "PRINT",
+        "REAP",
+        "REPAIR",
+        "REPEAT",
+        "RIPE",
+        "RIPEN",
+        "RIPER",
+        "TAPE",
+        "TAPER",
+        "TAPIR",
+        "TARP",
+        "TEPEE",
+        "TRAP",
+        "TRIP",
+        "TRIPE"
+      ]
+    },
+    {
+      "id": "lw14-bakery-praline",
+      "order": 14,
+      "title": "Bakery Praline",
+      "center": "L",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "N",
+        "P",
+        "R"
+      ],
+      "featuredPangrams": [
+        "PRALINE"
+      ],
+      "flavorNote": "Confectioner's L-wheel swirling PEARL, APPLE, and crisp PRALINE.",
+      "validWords": [
+        "AIRLINE",
+        "ALIEN",
+        "APPEAL",
+        "APPLE",
+        "EARL",
+        "ELAN",
+        "LAIN",
+        "LAIR",
+        "LANE",
+        "LAPEL",
+        "LEAN",
+        "LEAP",
+        "LEARN",
+        "LEER",
+        "LIAR",
+        "LIEN",
+        "LINE",
+        "LINEN",
+        "LINER",
+        "NAIL",
+        "PAIL",
+        "PALE",
+        "PALER",
+        "PALL",
+        "PANEL",
+        "PEAL",
+        "PEARL",
+        "PEEL",
+        "PENAL",
+        "PERIL",
+        "PILE",
+        "PILL",
+        "PLAIN",
+        "PLAN",
+        "PLANE",
+        "PLEA",
+        "PLIER",
+        "PRALINE",
+        "RAIL",
+        "REAL",
+        "REEL",
+        "REPEL"
+      ]
+    },
+    {
+      "id": "lw15-summit-chapter",
+      "order": 15,
+      "title": "Summit Chapter",
+      "center": "P",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "H",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "CHAPTER",
+        "PATCHER"
+      ],
+      "flavorNote": "Bookbinder's P-ring with twin pangrams CHAPTER and PATCHER.",
+      "validWords": [
+        "ACCEPT",
+        "APART",
+        "APPEAR",
+        "CAPE",
+        "CAPER",
+        "CARP",
+        "CHAP",
+        "CHAPTER",
+        "CHEAP",
+        "CREEP",
+        "CREPE",
+        "CREPT",
+        "HARP",
+        "HEAP",
+        "PACE",
+        "PACT",
+        "PAPER",
+        "PARE",
+        "PARER",
+        "PART",
+        "PATCH",
+        "PATCHER",
+        "PATH",
+        "PEACE",
+        "PEACH",
+        "PEAR",
+        "PEAT",
+        "PEEP",
+        "PEER",
+        "PERCH",
+        "PREACHER",
+        "PREP",
+        "REAP",
+        "RECAP",
+        "REPEAT",
+        "TAPE",
+        "TAPER",
+        "TARP",
+        "TEPEE",
+        "TRAP"
+      ]
+    },
+    {
+      "id": "lw16-parlor-miracle",
+      "order": 16,
+      "title": "Parlor Miracle",
+      "center": "M",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "I",
+        "L",
+        "R"
+      ],
+      "featuredPangrams": [
+        "MIRACLE"
+      ],
+      "flavorNote": "Crisp M-centered salon ring celebrating MIRACLE, CREAM, and CAMERA.",
+      "validWords": [
+        "ACME",
+        "ALARM",
+        "CALM",
+        "CAME",
+        "CAMEL",
+        "CAMERA",
+        "CLAIM",
+        "CLAM",
+        "CRAM",
+        "CREAM",
+        "CREME",
+        "CRIME",
+        "EMAIL",
+        "EMCEE",
+        "LAME",
+        "LIME",
+        "LLAMA",
+        "MACE",
+        "MAIL",
+        "MAIM",
+        "MALE",
+        "MALL",
+        "MAMMA",
+        "MARE",
+        "MEAL",
+        "MELEE",
+        "MERE",
+        "MICA",
+        "MICE",
+        "MILE",
+        "MILL",
+        "MILLER",
+        "MIME",
+        "MIMIC",
+        "MIRACLE",
+        "REAM",
+        "REARM"
+      ]
+    },
+    {
+      "id": "lw17-meadow-valentine",
+      "order": 17,
+      "title": "Meadow Valentine",
+      "center": "V",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "L",
+        "N",
+        "T"
+      ],
+      "featuredPangrams": [
+        "VALENTINE"
+      ],
+      "flavorNote": "Rare V-centered hive unlocking VELVET, VANILLA, and VALENTINE!",
+      "validWords": [
+        "ALIVE",
+        "ANVIL",
+        "AVAIL",
+        "AVIAN",
+        "EAVE",
+        "ELEVEN",
+        "EVEN",
+        "EVENT",
+        "EVIL",
+        "LAVA",
+        "LEAVE",
+        "LEVEL",
+        "LIVE",
+        "NAIVE",
+        "NATIVE",
+        "NAVAL",
+        "NAVE",
+        "NAVEL",
+        "VAIN",
+        "VALE",
+        "VALENTINE",
+        "VALET",
+        "VALIANT",
+        "VALVE",
+        "VANE",
+        "VANILLA",
+        "VEAL",
+        "VEIL",
+        "VEIN",
+        "VELVET",
+        "VENT",
+        "VIAL",
+        "VILE",
+        "VILLA",
+        "VINE",
+        "VITAL",
+        "VIVA"
+      ]
+    }
+  ],
+  "wordLadderReplayPuzzles": [
+    {
+      "id": "wl18-harp-lute",
+      "order": 18,
+      "title": "String Recital",
+      "startWord": "HARP",
+      "endWord": "LUTE",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "HARP",
+          "clue": "Tall gilded concert instrument plucked with graceful sweeps"
+        },
+        {
+          "word": "HARE",
+          "clue": "Swift long-eared woodland runner of classic fables"
+        },
+        {
+          "word": "HATE",
+          "clue": "Strong opposite of love—never felt toward a clever clue"
+        },
+        {
+          "word": "LATE",
+          "clue": "Running past the curtain chime—unlike Swiss watchwork"
+        },
+        {
+          "word": "LUTE",
+          "clue": "Pear-shaped Renaissance parlor string strummed at dusk"
+        }
+      ]
+    },
+    {
+      "id": "wl19-gold-coin",
+      "order": 19,
+      "title": "Royal Mint",
+      "startWord": "GOLD",
+      "endWord": "COIN",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "GOLD",
+          "clue": "Warm burnished foil gleaming across our ten issue covers"
+        },
+        {
+          "word": "COLD",
+          "clue": "Crisp alpine breeze blowing right through snowy passes"
+        },
+        {
+          "word": "CORD",
+          "clue": "Braided silk rope parting heavy velvet box curtains"
+        },
+        {
+          "word": "CORN",
+          "clue": "Golden kernel popped hot inside a midway brass kettle"
+        },
+        {
+          "word": "COIN",
+          "clue": "Stamped gleaming token traded for a spinning carousel ride"
+        }
+      ]
+    },
+    {
+      "id": "wl20-milk-cake",
+      "order": 20,
+      "title": "Tea Salon Bake",
+      "startWord": "MILK",
+      "endWord": "CAKE",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "MILK",
+          "clue": "Steamed velvety pitcher poured into morning cafe au lait"
+        },
+        {
+          "word": "MILE",
+          "clue": "Classic unit along brass railway distance markers"
+        },
+        {
+          "word": "MALE",
+          "clue": "Peacock fanning bright emerald tail feathers in courtship"
+        },
+        {
+          "word": "MAKE",
+          "clue": "Craft from scratch by hand—our studio's favorite verb"
+        },
+        {
+          "word": "CAKE",
+          "clue": "Multi-tier frosted centerpiece crowning a jubilee tea"
+        }
+      ]
+    },
+    {
+      "id": "wl21-moth-wing",
+      "order": 21,
+      "title": "Sun-Moth Flight",
+      "startWord": "MOTH",
+      "endWord": "WING",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "MOTH",
+          "clue": "Iconic golden stained-glass hero of Issue No. 01"
+        },
+        {
+          "word": "MOTE",
+          "clue": "Tiny sunlit speck dancing inside a warm library beam"
+        },
+        {
+          "word": "MITE",
+          "clue": "Just a tiny pinch—as in 'a ___ bit spicy on that clue'"
+        },
+        {
+          "word": "MINE",
+          "clue": "Deep glittering quarry—or 'that corner brass ring is ___!'"
+        },
+        {
+          "word": "WINE",
+          "clue": "Aged Bordeaux vintage resting quiet in cool stone cellars"
+        },
+        {
+          "word": "WING",
+          "clue": "Backstage theater side-corridor—or stained-glass flight panel"
+        }
+      ]
+    },
+    {
+      "id": "wl22-spark-shine",
+      "order": 22,
+      "title": "Lantern Glow",
+      "startWord": "SPARK",
+      "endWord": "SHINE",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "SPARK",
+          "clue": "Bright initial flash igniting an inspired creative idea"
+        },
+        {
+          "word": "SHARK",
+          "clue": "Sleek ocean cruiser patrolling deep sunlit coral reefs"
+        },
+        {
+          "word": "SHIRK",
+          "clue": "Dodge one's fair share of chores—never our guild style"
+        },
+        {
+          "word": "SHIRE",
+          "clue": "Rolling green English county dotted with stone cottages"
+        },
+        {
+          "word": "SHINE",
+          "clue": "Warm burnished polish gleaming on freshly buffed brass"
+        }
+      ]
+    },
+    {
+      "id": "wl23-story-scene",
+      "order": 23,
+      "title": "Curtain Tableau",
+      "startWord": "STORY",
+      "endWord": "SCENE",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "STORY",
+          "clue": "Illustrated narrative unfolding across twelve rich pages"
+        },
+        {
+          "word": "STONY",
+          "clue": "Paved with rugged cobbles—or a deadpan unmoved expression"
+        },
+        {
+          "word": "STONE",
+          "clue": "Carved alpine hearth block—or polished precious gem"
+        },
+        {
+          "word": "SCONE",
+          "clue": "Flaky warm bakery biscuit served with jam and clotted cream"
+        },
+        {
+          "word": "SCENE",
+          "clue": "Vivid theatrical act framed cleanly behind velvet drapes"
+        }
+      ]
+    },
+    {
+      "id": "wl24-chord-scale",
+      "order": 24,
+      "title": "Calliope Keys",
+      "startWord": "CHORD",
+      "endWord": "SCALE",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "CHORD",
+          "clue": "Three harmonious notes chiming rich together at once"
+        },
+        {
+          "word": "CHARD",
+          "clue": "Leafy rainbow-stemmed garden green sautéed with garlic"
+        },
+        {
+          "word": "SHARD",
+          "clue": "Bright jewel-toned sliver of vintage leaded glass"
+        },
+        {
+          "word": "SHARE",
+          "clue": "Pass a warm box of macarons gladly around the table"
+        },
+        {
+          "word": "SCARE",
+          "clue": "Playful midnight fairground startle—strictly good fun"
+        },
+        {
+          "word": "SCALE",
+          "clue": "Rising musical do-re-mi ladder—or brass bakery balance"
+        }
+      ]
+    },
+    {
+      "id": "wl25-river-manor",
+      "order": 25,
+      "title": "Estate Voyage",
+      "startWord": "RIVER",
+      "endWord": "MANOR",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "RIVER",
+          "clue": "Winding emerald waterway gliding beneath stone bridges"
+        },
+        {
+          "word": "DIVER",
+          "clue": "Brass-helmeted deep-sea explorer charting sunken shelves"
+        },
+        {
+          "word": "DINER",
+          "clue": "Classic railcar guest enjoying warm soup and fresh rolls"
+        },
+        {
+          "word": "MINER",
+          "clue": "Lantern-capped prospector panning gleaming stream gold"
+        },
+        {
+          "word": "MINOR",
+          "clue": "Bittersweet musical key—or modest easy-to-fix slip"
+        },
+        {
+          "word": "MANOR",
+          "clue": "Grand ivy-clad country estate hosting classic mysteries"
+        }
+      ]
+    }
+  ],
+  "cryptogramReplayPuzzles": [
+    {
+      "id": "cr18-carousel",
+      "order": 18,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A GOLDEN CAROUSEL SPINS EVERY RIDER BACK TO WONDER BEFORE THE BRASS CALLIOPE HITS ITS LAST NOTE.",
+      "ciphertext": "O QYTUSR KOVYJNST NEMRN SHSVZ VMUSV WOKG DY XYRUSV WSLYVS DAS WVONN KOTTMYES AMDN MDN TOND RYDS.",
+      "attribution": "Midway Chronicle",
+      "hint": "Start with single-letter 'A' and watch 'THE' near the middle."
+    },
+    {
+      "id": "cr19-curiosity",
+      "order": 19,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "GOOD RIDDLES NEVER TRY TO OUTSMART THE READER; THEY INVITE YOU TO LAUGH THE SECOND IT CLICKS.",
+      "ciphertext": "FPPB ZABBWXM UXDXZ SZR SP PLSMEQZS STX ZXQBXZ; STXR AUDASX RPL SP WQLFT STX MXNPUB AS NWANHM.",
+      "attribution": "Pocket Press Guild",
+      "hint": "Spot 'THE' twice and the doubled 'OO'/'DD' letter pairs."
+    },
+    {
+      "id": "cr20-horology",
+      "order": 20,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "ONE TINY BRASS GEAR MISSING FROM A TOWER CLOCK CAN TURN HIGH NOON INTO A VERY LONG MORNING.",
+      "ciphertext": "WMF LZME VDCBB PFCD HZBBZMP KDWH C LWYFD TSWTU TCM LQDM JZPJ MWWM ZMLW C IFDE SWMP HWDMZMP.",
+      "attribution": "Alpine Watchbook",
+      "hint": "Notice two single-letter 'A's and doubled 'OO' mid-line."
+    },
+    {
+      "id": "cr21-craft",
+      "order": 21,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "PAINT THE SMALLEST CORNER WITH THE SAME CARE AS THE CENTER STAGE AND EVERY VISITOR WILL NOTICE.",
+      "ciphertext": "JOEDM MCB QPOVVBQM WRTDBT HEMC MCB QOPB WOTB OQ MCB WBDMBT QMOIB ODY BXBTA XEQEMRT HEVV DRMEWB.",
+      "attribution": "Atelier Notebook",
+      "hint": "Watch 'THE' appearing three times plus doubled 'LL' endings!"
+    },
+    {
+      "id": "cr22-mystery",
+      "order": 22,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "WHEN EVERY ALIBI SOUNDS REHEARSED, TRUST THE MUDDY BOOT PRINT LEFT QUIETLY BESIDE THE HEARTH.",
+      "ciphertext": "AZIQ IKIOB TCNXN LMFQPL OIZITOLIP, VOFLV VZI JFPPB XMMV EONQV CIRV DFNIVCB XILNPI VZI ZITOVZ.",
+      "attribution": "Parlor Detective",
+      "hint": "Spot 'THE' twice and doubled 'DD'/'OO' letters mid-quote."
+    },
+    {
+      "id": "cr23-jubilee",
+      "order": 23,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "TEN MINIATURE WORLDS LATER, ONE SIMPLE RULE STILL HOLDS: SHARP WIT AND WARM PAPER NEVER AGE.",
+      "ciphertext": "LJU QXUXGLNOJ DVOSTE SGLJO, VUJ EXQRSJ ONSJ ELXSS CVSTE: ECGOR DXL GUT DGOQ RGRJO UJFJO GBJ.",
+      "attribution": "Tenth-Issue Folio",
+      "hint": "Look for 'AND' late in the quote plus doubled 'LL' pairs."
+    }
+  ]
+}

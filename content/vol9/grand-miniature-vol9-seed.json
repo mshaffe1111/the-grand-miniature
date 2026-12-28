@@ -39,18 +39,88 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "RIB", "row": 0, "col": 2, "length": 3, "clue": "Tease playfully—or a curved umbrella spoke" },
-          { "number": 4, "answer": "SODA", "row": 1, "col": 1, "length": 4, "clue": "Fizzy fountain pop—or baking ___ leavening scones" },
-          { "number": 5, "answer": "WOOLY", "row": 2, "col": 0, "length": 5, "clue": "Thickly fleeced, like a winter chalet sweater" },
-          { "number": 6, "answer": "ELSE", "row": 3, "col": 0, "length": 4, "clue": "Otherwise—as in 'what ___ hides inside the dome?'" },
-          { "number": 7, "answer": "DOT", "row": 4, "col": 0, "length": 3, "clue": "Tiny ink mark capping every lowercase i and j" }
+          {
+            "number": 1,
+            "answer": "RIB",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Tease playfully—or a curved umbrella spoke"
+          },
+          {
+            "number": 4,
+            "answer": "SODA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Fizzy fountain pop—or baking ___ leavening scones"
+          },
+          {
+            "number": 5,
+            "answer": "WOOLY",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Thickly fleeced, like a winter chalet sweater"
+          },
+          {
+            "number": 6,
+            "answer": "ELSE",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Otherwise—as in 'what ___ hides inside the dome?'"
+          },
+          {
+            "number": 7,
+            "answer": "DOT",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Tiny ink mark capping every lowercase i and j"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "ROOST", "row": 0, "col": 2, "length": 5, "clue": "Perch for the night—like our carved wooden cuckoo" },
-          { "number": 2, "answer": "IDLE", "row": 0, "col": 3, "length": 4, "clue": "Paused calmly between turns—never our busy studio!" },
-          { "number": 3, "answer": "BAY", "row": 0, "col": 4, "length": 3, "clue": "Fragrant stew leaf—or sheltered alpine inlet" },
-          { "number": 4, "answer": "SOLO", "row": 1, "col": 1, "length": 4, "clue": "Single-handed performance—or quiet evening solve" },
-          { "number": 5, "answer": "WED", "row": 2, "col": 0, "length": 3, "clue": "Tie the knot beneath winter bells—or midweek abbr." }
+          {
+            "number": 1,
+            "answer": "ROOST",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Perch for the night—like our carved wooden cuckoo"
+          },
+          {
+            "number": 2,
+            "answer": "IDLE",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Paused calmly between turns—never our busy studio!"
+          },
+          {
+            "number": 3,
+            "answer": "BAY",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Fragrant stew leaf—or sheltered alpine inlet"
+          },
+          {
+            "number": 4,
+            "answer": "SOLO",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Single-handed performance—or quiet evening solve"
+          },
+          {
+            "number": 5,
+            "answer": "WED",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Tie the knot beneath winter bells—or midweek abbr."
+          }
         ]
       }
     },
@@ -64,16 +134,56 @@
       "assetSlug": "vol9-p02-whats-wrong-chalet",
       "targetCount": 10,
       "items": [
-        { "id": "v9ww-cactus-cuckoo", "shortLabel": "Cactus Cuckoo", "punchline": "Desert timekeeper—pops out strictly at high noon." },
-        { "id": "v9ww-beach-chair", "shortLabel": "Snowy Beach Chair", "punchline": "Optimistic alpine resort—strictly BYO tropical breeze." },
-        { "id": "v9ww-pineapple-weights", "shortLabel": "Pineapple Weights", "punchline": "Tropical counterweight—keeps precision Swiss island time." },
-        { "id": "v9ww-skis-indoors", "shortLabel": "Indoor Ski Chef", "punchline": "Downhill fondue service—watch the corners by the hearth." },
-        { "id": "v9ww-accordion-bellows", "shortLabel": "Accordion Bellows", "punchline": "Musical kindling—fans alpine sparks strictly in polkas." },
-        { "id": "v9ww-rubber-duck-fondue", "shortLabel": "Fondue Rubber Duck", "punchline": "Cheddar bath time—mind the hot Gruyère splash zone!" },
-        { "id": "v9ww-golf-funicular", "shortLabel": "Funicular Golf Bag", "punchline": "High-altitude tee time—par four straight across the glacier." },
-        { "id": "v9ww-polar-bear-carver", "shortLabel": "Polar Bear Joiner", "punchline": "Master arctic joiner—never minds an unheated workshop." },
-        { "id": "v9ww-surfboard-shutter", "shortLabel": "Roof Surfboard", "punchline": "Waiting strictly for the great spring snowmelt swell." },
-        { "id": "v9ww-diver-snowman", "shortLabel": "Diver Snowman", "punchline": "Deep-drift Frosty—sealed tight against heavy snowglobe shakes." }
+        {
+          "id": "v9ww-cactus-cuckoo",
+          "shortLabel": "Cactus Cuckoo",
+          "punchline": "Desert timekeeper—pops out strictly at high noon."
+        },
+        {
+          "id": "v9ww-beach-chair",
+          "shortLabel": "Snowy Beach Chair",
+          "punchline": "Optimistic alpine resort—strictly BYO tropical breeze."
+        },
+        {
+          "id": "v9ww-pineapple-weights",
+          "shortLabel": "Pineapple Weights",
+          "punchline": "Tropical counterweight—keeps precision Swiss island time."
+        },
+        {
+          "id": "v9ww-skis-indoors",
+          "shortLabel": "Indoor Ski Chef",
+          "punchline": "Downhill fondue service—watch the corners by the hearth."
+        },
+        {
+          "id": "v9ww-accordion-bellows",
+          "shortLabel": "Accordion Bellows",
+          "punchline": "Musical kindling—fans alpine sparks strictly in polkas."
+        },
+        {
+          "id": "v9ww-rubber-duck-fondue",
+          "shortLabel": "Fondue Rubber Duck",
+          "punchline": "Cheddar bath time—mind the hot Gruyère splash zone!"
+        },
+        {
+          "id": "v9ww-golf-funicular",
+          "shortLabel": "Funicular Golf Bag",
+          "punchline": "High-altitude tee time—par four straight across the glacier."
+        },
+        {
+          "id": "v9ww-polar-bear-carver",
+          "shortLabel": "Polar Bear Joiner",
+          "punchline": "Master arctic joiner—never minds an unheated workshop."
+        },
+        {
+          "id": "v9ww-surfboard-shutter",
+          "shortLabel": "Roof Surfboard",
+          "punchline": "Waiting strictly for the great spring snowmelt swell."
+        },
+        {
+          "id": "v9ww-diver-snowman",
+          "shortLabel": "Diver Snowman",
+          "punchline": "Deep-drift Frosty—sealed tight against heavy snowglobe shakes."
+        }
       ],
       "allFoundToast": "Ten for ten! Every mischievous alpine prankster caught in the drift!"
     },
@@ -87,7 +197,10 @@
       "artisticTradition": "Swiss Scherenschnitte Symmetrical Paper-Cut x Carved Alpine Woodblock & Edelweiss Clockwork Folk Print",
       "nonWindowPlate": true,
       "assetSlug": "vol9-p03-coloring-alpine-folk",
-      "regionBudget": [58, 66],
+      "regionBudget": [
+        58,
+        66
+      ],
       "recommendedPairingTip": "Pair Ruby Escapement with Emerald Wing and Periwinkle Mist using Gouache Brush for crisp Swiss folk contrast.",
       "collectorPlaque": "Swiss Scherenschnitte & Edelweiss Folk Press."
     },
@@ -103,17 +216,149 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 0, 1, 1, 0, 0, 0],
-        [0, 0, 1, 1, 1, 1, 0, 0],
-        [0, 1, 1, 0, 0, 1, 1, 0],
-        [1, 1, 1, 1, 1, 1, 1, 1],
-        [0, 1, 1, 0, 0, 1, 1, 0],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [0, 0, 1, 0, 0, 1, 0, 0],
-        [0, 1, 1, 0, 0, 1, 1, 0]
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
       ],
-      "rowClues": [[2], [4], [2, 2], [8], [2, 2], [6], [1, 1], [2, 2]],
-      "colClues": [[1], [4, 1], [7], [2, 1, 1], [2, 1, 1], [7], [4, 1], [1]],
+      "rowClues": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          8
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "colClues": [
+        [
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1
+        ]
+      ],
       "verification": {
         "solutionCount": 1,
         "lineLogicSolvable": true,
@@ -177,16 +422,49 @@
       "editorialIntro": "Eight Swiss alpine treasures tucked once across the snowglobe—flip to Clues for adult mode!",
       "revealToast": "Chalet shelf cleared spotless! Every glacier, sleigh, and mitten logged.",
       "recommendedGridSize": 9,
-      "words": ["GLACIER", "CHALET", "CUCKOO", "ALPINE", "SLEIGH", "MITTEN", "FROST", "PEAK"],
+      "words": [
+        "GLACIER",
+        "CHALET",
+        "CUCKOO",
+        "ALPINE",
+        "SLEIGH",
+        "MITTEN",
+        "FROST",
+        "PEAK"
+      ],
       "adultClues": [
-        { "word": "GLACIER", "clue": "Slow-moving river of alpine ice" },
-        { "word": "CHALET", "clue": "Wide-eaved Swiss timber house" },
-        { "word": "CUCKOO", "clue": "Clock bird announcing the hour" },
-        { "word": "ALPINE", "clue": "High-mountain Swiss peak style" },
-        { "word": "SLEIGH", "clue": "Bell-trimmed winter snow runner" },
-        { "word": "MITTEN", "clue": "Thumb-only knitted hand warmer" },
-        { "word": "FROST", "clue": "Lacy white rime on glass domes" },
-        { "word": "PEAK", "clue": "Snow-crowned Swiss summit crest" }
+        {
+          "word": "GLACIER",
+          "clue": "Slow-moving river of alpine ice"
+        },
+        {
+          "word": "CHALET",
+          "clue": "Wide-eaved Swiss timber house"
+        },
+        {
+          "word": "CUCKOO",
+          "clue": "Clock bird announcing the hour"
+        },
+        {
+          "word": "ALPINE",
+          "clue": "High-mountain Swiss peak style"
+        },
+        {
+          "word": "SLEIGH",
+          "clue": "Bell-trimmed winter snow runner"
+        },
+        {
+          "word": "MITTEN",
+          "clue": "Thumb-only knitted hand warmer"
+        },
+        {
+          "word": "FROST",
+          "clue": "Lacy white rime on glass domes"
+        },
+        {
+          "word": "PEAK",
+          "clue": "Snow-crowned Swiss summit crest"
+        }
       ],
       "grid": [
         "CJRORQNHO",
@@ -200,14 +478,94 @@
         "GUMOTMJHR"
       ],
       "placements": [
-        { "word": "GLACIER", "start": [7, 4], "end": [1, 4] },
-        { "word": "CHALET", "start": [2, 0], "end": [2, 5] },
-        { "word": "CUCKOO", "start": [0, 0], "end": [5, 0] },
-        { "word": "ALPINE", "start": [6, 5], "end": [6, 0] },
-        { "word": "SLEIGH", "start": [7, 3], "end": [2, 8] },
-        { "word": "MITTEN", "start": [5, 6], "end": [0, 6] },
-        { "word": "FROST", "start": [4, 8], "end": [8, 4] },
-        { "word": "PEAK", "start": [6, 3], "end": [3, 0] }
+        {
+          "word": "GLACIER",
+          "start": [
+            7,
+            4
+          ],
+          "end": [
+            1,
+            4
+          ]
+        },
+        {
+          "word": "CHALET",
+          "start": [
+            2,
+            0
+          ],
+          "end": [
+            2,
+            5
+          ]
+        },
+        {
+          "word": "CUCKOO",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            5,
+            0
+          ]
+        },
+        {
+          "word": "ALPINE",
+          "start": [
+            6,
+            5
+          ],
+          "end": [
+            6,
+            0
+          ]
+        },
+        {
+          "word": "SLEIGH",
+          "start": [
+            7,
+            3
+          ],
+          "end": [
+            2,
+            8
+          ]
+        },
+        {
+          "word": "MITTEN",
+          "start": [
+            5,
+            6
+          ],
+          "end": [
+            0,
+            6
+          ]
+        },
+        {
+          "word": "FROST",
+          "start": [
+            4,
+            8
+          ],
+          "end": [
+            8,
+            4
+          ]
+        },
+        {
+          "word": "PEAK",
+          "start": [
+            6,
+            3
+          ],
+          "end": [
+            3,
+            0
+          ]
+        }
       ]
     },
     {
@@ -224,7 +582,10 @@
           "order": 1,
           "category": "Hidden Depth",
           "phrase": "TIP OF THE ICEBERG",
-          "mobileWrapLines": ["TIP OF THE", "ICEBERG"],
+          "mobileWrapLines": [
+            "TIP OF THE",
+            "ICEBERG"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
           "hint": "Just the tiny visible crest of a far grander story underneath.",
@@ -235,7 +596,10 @@
           "order": 2,
           "category": "Second Thoughts",
           "phrase": "GET COLD FEET",
-          "mobileWrapLines": ["GET COLD", "FEET"],
+          "mobileWrapLines": [
+            "GET COLD",
+            "FEET"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
           "hint": "Lose nerve right before stepping onto the steep alpine ledge.",
@@ -246,7 +610,10 @@
           "order": 3,
           "category": "Swiss Precision",
           "phrase": "LIKE CLOCKWORK",
-          "mobileWrapLines": ["LIKE", "CLOCKWORK"],
+          "mobileWrapLines": [
+            "LIKE",
+            "CLOCKWORK"
+          ],
           "noSpoilerOnLoss": true,
           "retryPrompt": "Phrase stays sealed—reset the brass cog-brakes and guess again!",
           "hint": "Running smoothly, punctually, and without a single missed beat.",
@@ -266,10 +633,22 @@
       "noSpoilerOnLoss": true,
       "retryPrompt": "Chalet board stays frosted—watch that alpine decoy and try again!",
       "shuffledTiles": [
-        "GLOBE", "PINE", "CIDER", "ALPS",
-        "ANDES", "FLAKE", "COCOA", "SPRUCE",
-        "FIR", "DRIFT", "ROCKIES", "EGGNOG",
-        "TODDY", "BALL", "REDWOOD", "HIMALAYAS"
+        "GLOBE",
+        "PINE",
+        "CIDER",
+        "ALPS",
+        "ANDES",
+        "FLAKE",
+        "COCOA",
+        "SPRUCE",
+        "FIR",
+        "DRIFT",
+        "ROCKIES",
+        "EGGNOG",
+        "TODDY",
+        "BALL",
+        "REDWOOD",
+        "HIMALAYAS"
       ],
       "categories": [
         {
@@ -277,7 +656,12 @@
           "colorHex": "#F0B841",
           "textHex": "#1C1B19",
           "title": "Evergreen Trees",
-          "words": ["FIR", "PINE", "REDWOOD", "SPRUCE"],
+          "words": [
+            "FIR",
+            "PINE",
+            "REDWOOD",
+            "SPRUCE"
+          ],
           "celebrationLine": "Winter timberland charted! Four needle-bearing conifers logged."
         },
         {
@@ -285,7 +669,12 @@
           "colorHex": "#266541",
           "textHex": "#F7F3E9",
           "title": "Hot Winter Drinks",
-          "words": ["CIDER", "COCOA", "EGGNOG", "TODDY"],
+          "words": [
+            "CIDER",
+            "COCOA",
+            "EGGNOG",
+            "TODDY"
+          ],
           "celebrationLine": "Hearthside cups steaming! Four classic fireside warmers paired."
         },
         {
@@ -293,7 +682,12 @@
           "colorHex": "#1D4E89",
           "textHex": "#F7F3E9",
           "title": "Famous Mountain Ranges",
-          "words": ["ALPS", "ANDES", "HIMALAYAS", "ROCKIES"],
+          "words": [
+            "ALPS",
+            "ANDES",
+            "HIMALAYAS",
+            "ROCKIES"
+          ],
           "celebrationLine": "Summit atlas complete! Four legendary global ridges scaled."
         },
         {
@@ -301,7 +695,12 @@
           "colorHex": "#653C78",
           "textHex": "#F7F3E9",
           "title": "SNOW ___",
-          "words": ["BALL", "DRIFT", "FLAKE", "GLOBE"],
+          "words": [
+            "BALL",
+            "DRIFT",
+            "FLAKE",
+            "GLOBE"
+          ],
           "celebrationLine": "Category #120! SNOWBALL, SNOWDRIFT, SNOWFLAKE, and SNOWGLOBE!"
         }
       ],
@@ -331,7 +730,10 @@
             "inkHex": "#1C1B19",
             "accentHex": "#C23B2B"
           },
-          "acceptedAnswers": ["JACK IN THE BOX", "A JACK IN THE BOX"],
+          "acceptedAnswers": [
+            "JACK IN THE BOX",
+            "A JACK IN THE BOX"
+          ],
           "hint": "Spring-loaded vintage clockwork toy popping up on the final note.",
           "lateralNudge": "Read the four-letter name inside, then name the exact four-sided frame holding it!",
           "revealNote": "Literally JACK tucked snugly IN THE BOX—pop goes the spring!"
@@ -350,7 +752,10 @@
             "outerHex": "#1C1B19",
             "innerHex": "#8F5E1E"
           },
-          "acceptedAnswers": ["FOOT IN THE DOOR", "A FOOT IN THE DOOR"],
+          "acceptedAnswers": [
+            "FOOT IN THE DOOR",
+            "A FOOT IN THE DOOR"
+          ],
           "hint": "Promising first step securing a golden opening opportunity.",
           "lateralNudge": "Read the inner word first, then spot what four-letter entryway wraps around it!",
           "revealNote": "FOOT wedged cleanly IN THE DOOR—welcome inside!"
@@ -369,7 +774,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#1D4E89"
           },
-          "acceptedAnswers": ["STEP ON IT"],
+          "acceptedAnswers": [
+            "STEP ON IT"
+          ],
           "hint": "Lively hurry-up cry when the last mountain funicular bell rings!",
           "lateralNudge": "Read the top verb first, then name where it rests right atop the two-letter word!",
           "revealNote": "Literally STEP perched straight ON IT—pick up the pace!"
@@ -386,7 +793,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#1B6B6E"
           },
-          "acceptedAnswers": ["FALLING BEHIND"],
+          "acceptedAnswers": [
+            "FALLING BEHIND"
+          ],
           "hint": "Slipping slightly off schedule—never a risk with Swiss gears!",
           "lateralNudge": "Read the six-letter word and notice which vertical direction it is dropping!",
           "revealNote": "BEHIND dropping straight down—time to wind the clock!"
@@ -403,7 +812,9 @@
             "inkHex": "#1C1B19",
             "accentHex": "#653C78"
           },
-          "acceptedAnswers": ["JUST AROUND THE CORNER"],
+          "acceptedAnswers": [
+            "JUST AROUND THE CORNER"
+          ],
           "hint": "Coming up very soon—like warm spring sunshine after snow.",
           "lateralNudge": "Read the four-letter word, then describe how it bends past that sharp right angle!",
           "revealNote": "Literally JUST curving cleanly AROUND THE CORNER!"
@@ -421,39 +832,75 @@
       "deductionStyle": "item-anchor-plus-hearth-pin",
       "noSpoilerOnLoss": true,
       "retryPrompt": "Chalet watch-log stays sealed—recheck your marks and accuse again!",
-      "setupBlurb": "At midnight sharp, someone wedged a tiny cork inside the cuckoo shutter up in the Clock Belfry—leaving snowy boot prints and three crisp alpine alibis.",
+      "setupBlurb": "At midnight sharp, someone wedged a tiny cork inside the cuckoo shutter up in the Clock Belfry—leaving snowy boot prints behind. Who muted the cuckoo up in the Clock Belfry?",
       "suspects": [
         {
           "id": "greta",
           "name": "Greta Pine",
           "role": "Chalet Innkeeper",
           "bio": "Keeps copper cocoa kettles steaming till dawn.",
-          "quote": "I tended the hearth fire all midnight!"
+          "quote": "I tended the hearth fire all midnight!",
+          "shortLabel": "Greta",
+          "blurb": "Keeps copper cocoa kettles steaming till dawn."
         },
         {
           "id": "lukas",
           "name": "Lukas Bell",
           "role": "Sleepy Horologist",
           "bio": "Values dead quiet after ten o'clock sharp.",
-          "quote": "No woodcarving chisels in my pockets!"
+          "quote": "No woodcarving chisels in my pockets!",
+          "shortLabel": "Lukas",
+          "blurb": "Values dead quiet after ten o'clock sharp."
         },
         {
           "id": "heidi",
           "name": "Heidi Frost",
           "role": "Funicular Driver",
           "bio": "Pilots crimson cog-cars through midnight snow.",
-          "quote": "My tram runs strictly on Swiss beats!"
+          "quote": "My tram runs strictly on Swiss beats!",
+          "shortLabel": "Heidi",
+          "blurb": "Pilots crimson cog-cars through alpine snow."
         }
       ],
       "items": [
-        { "id": "pendulum", "name": "Pinecone Weight" },
-        { "id": "chisel", "name": "Carving Chisel" },
-        { "id": "thermos", "name": "Cocoa Thermos" }
+        {
+          "id": "pendulum",
+          "name": "Pinecone Weight",
+          "shortLabel": "Weight",
+          "blurb": "Cast-iron pinecone driving the chime gear."
+        },
+        {
+          "id": "chisel",
+          "name": "Carving Chisel",
+          "shortLabel": "Chisel",
+          "blurb": "Razor-keen gouge for carved spruce scrollwork."
+        },
+        {
+          "id": "thermos",
+          "name": "Cocoa Thermos",
+          "shortLabel": "Thermos",
+          "blurb": "Tall insulated flask brimming with hot cocoa."
+        }
       ],
       "locations": [
-        { "id": "belfry", "name": "Clock Belfry" },
-        { "id": "hearth", "name": "Chalet Hearth" },
-        { "id": "cablecar", "name": "Brass Funicular" }
+        {
+          "id": "belfry",
+          "name": "Clock Belfry",
+          "shortLabel": "Belfry",
+          "blurb": "Carved timber tower housing the midnight bird."
+        },
+        {
+          "id": "hearth",
+          "name": "Chalet Hearth",
+          "shortLabel": "Hearth",
+          "blurb": "Crackling stone fireplace warming wool mittens."
+        },
+        {
+          "id": "cablecar",
+          "name": "Brass Funicular",
+          "shortLabel": "Funicular",
+          "blurb": "Polished brass cog-car perched on snowy tracks."
+        }
       ],
       "clues": [
         {
@@ -475,9 +922,18 @@
         "item": "pendulum",
         "location": "belfry",
         "assignments": {
-          "greta": { "item": "thermos", "location": "hearth" },
-          "lukas": { "item": "pendulum", "location": "belfry" },
-          "heidi": { "item": "chisel", "location": "cablecar" }
+          "greta": {
+            "item": "thermos",
+            "location": "hearth"
+          },
+          "lukas": {
+            "item": "pendulum",
+            "location": "belfry"
+          },
+          "heidi": {
+            "item": "chisel",
+            "location": "cablecar"
+          }
         }
       },
       "revealNote": "Caught craving extra shut-eye! Lukas corked the cuckoo right before twelve.",
@@ -485,8 +941,17 @@
         "solutionCount": 1,
         "stateSpace": 36,
         "redundantClues": 0,
-        "minimalClueDropCounts": [5, 6, 2],
-        "atomicSubclauseDropCounts": [5, 4, 2, 2]
+        "minimalClueDropCounts": [
+          5,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          5,
+          4,
+          2,
+          2
+        ]
       }
     },
     {
@@ -510,22 +975,120 @@
       ],
       "clues": {
         "across": [
-          { "number": 1, "answer": "OPT", "row": 0, "col": 0, "length": 3, "clue": "Choose freely—as in '___ for hot cocoa over ice'" },
-          { "number": 4, "answer": "BLOB", "row": 1, "col": 0, "length": 4, "clue": "Unshaped drop of paint—strictly banned in our studio!" },
-          { "number": 6, "answer": "OUTER", "row": 2, "col": 0, "length": 5, "clue": "Exterior ring of six letters on a Letter Wheel" },
-          { "number": 8, "answer": "EMERALD", "row": 3, "col": 0, "length": 7, "clue": "Rich jewel-green tone of snow-dusted alpine pines" },
-          { "number": 11, "answer": "MEDIA", "row": 4, "col": 2, "length": 5, "clue": "Gouache, ink, and watercolor—or news press channels" },
-          { "number": 12, "answer": "TIER", "row": 5, "col": 3, "length": 4, "clue": "Single level of a stacked pastry stand or Connections board" },
-          { "number": 13, "answer": "INK", "row": 6, "col": 4, "length": 3, "clue": "Rich press charcoal liquid filling every nib" }
+          {
+            "number": 1,
+            "answer": "OPT",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Choose freely—as in '___ for hot cocoa over ice'"
+          },
+          {
+            "number": 4,
+            "answer": "BLOB",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Unshaped drop of paint—strictly banned in our studio!"
+          },
+          {
+            "number": 6,
+            "answer": "OUTER",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Exterior ring of six letters on a Letter Wheel"
+          },
+          {
+            "number": 8,
+            "answer": "EMERALD",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Rich jewel-green tone of snow-dusted alpine pines"
+          },
+          {
+            "number": 11,
+            "answer": "MEDIA",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Gouache, ink, and watercolor—or news press channels"
+          },
+          {
+            "number": 12,
+            "answer": "TIER",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Single level of a stacked pastry stand or Connections board"
+          },
+          {
+            "number": 13,
+            "answer": "INK",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Rich press charcoal liquid filling every nib"
+          }
         ],
         "down": [
-          { "number": 1, "answer": "OBOE", "row": 0, "col": 0, "length": 4, "clue": "Double-reed woodwind tuning the entire concert hall" },
-          { "number": 2, "answer": "PLUM", "row": 0, "col": 1, "length": 4, "clue": "Deep royal purple stone fruit—or a prized choice role" },
-          { "number": 3, "answer": "TOTEM", "row": 0, "col": 2, "length": 5, "clue": "Tall hand-carved timber emblem standing proud" },
-          { "number": 5, "answer": "BERET", "row": 1, "col": 3, "length": 5, "clue": "Soft round woolen artist cap worn tilted jauntily" },
-          { "number": 7, "answer": "RADII", "row": 2, "col": 4, "length": 5, "clue": "Center-to-rim spokes measuring a crystal snowglobe dome" },
-          { "number": 9, "answer": "LIEN", "row": 3, "col": 5, "length": 4, "clue": "Legal claim registered cleanly against property" },
-          { "number": 10, "answer": "DARK", "row": 3, "col": 6, "length": 4, "clue": "Velvet midnight shade—or bittersweet alpine chocolate" }
+          {
+            "number": 1,
+            "answer": "OBOE",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Double-reed woodwind tuning the entire concert hall"
+          },
+          {
+            "number": 2,
+            "answer": "PLUM",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Deep royal purple stone fruit—or a prized choice role"
+          },
+          {
+            "number": 3,
+            "answer": "TOTEM",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Tall hand-carved timber emblem standing proud"
+          },
+          {
+            "number": 5,
+            "answer": "BERET",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Soft round woolen artist cap worn tilted jauntily"
+          },
+          {
+            "number": 7,
+            "answer": "RADII",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Center-to-rim spokes measuring a crystal snowglobe dome"
+          },
+          {
+            "number": 9,
+            "answer": "LIEN",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Legal claim registered cleanly against property"
+          },
+          {
+            "number": 10,
+            "answer": "DARK",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Velvet midnight shade—or bittersweet alpine chocolate"
+          }
         ]
       }
     },
@@ -540,14 +1103,46 @@
       "plateBSlug": "vol9-p12-spot-diff-b",
       "targetCount": 8,
       "differences": [
-        { "id": "v9sd-icicle-count", "shortLabel": "Three Eave Icicles", "punchline": "One chalet icicle melted off the eaves in hearth warmth!" },
-        { "id": "v9sd-cuckoo-wings", "shortLabel": "Spread Cuckoo Wings", "punchline": "Wooden cuckoo spread its wings early for midnight chime!" },
-        { "id": "v9sd-weight-level", "shortLabel": "Raised Brass Weight", "punchline": "Someone wound the right pinecone weight up for night duty!" },
-        { "id": "v9sd-kettle-steam", "shortLabel": "Tilted Kettle Lid", "punchline": "Cracked the copper kettle lid—rich alpine cocoa is ready!" },
-        { "id": "v9sd-chisel-handle", "shortLabel": "Flipped Chisel", "punchline": "Left-handed Swiss carver flipped the fine bevel chisel." },
-        { "id": "v9sd-gear-spokes", "shortLabel": "Four-Spoke Wheel", "punchline": "Installed a four-spoke wheel—watch out for speedy ticks!" },
-        { "id": "v9sd-mitten-stripe", "shortLabel": "Single Mitten Band", "punchline": "Swapped the chalet mitten for an apprentice knit cuff." },
-        { "id": "v9sd-shaving-curl", "shortLabel": "Twin Brass Screws", "punchline": "Spotted an extra stray brass screw hiding in the shavings!" }
+        {
+          "id": "v9sd-icicle-count",
+          "shortLabel": "Three Eave Icicles",
+          "punchline": "One chalet icicle melted off the eaves in hearth warmth!"
+        },
+        {
+          "id": "v9sd-cuckoo-wings",
+          "shortLabel": "Spread Cuckoo Wings",
+          "punchline": "Wooden cuckoo spread its wings early for midnight chime!"
+        },
+        {
+          "id": "v9sd-weight-level",
+          "shortLabel": "Raised Brass Weight",
+          "punchline": "Someone wound the right pinecone weight up for night duty!"
+        },
+        {
+          "id": "v9sd-kettle-steam",
+          "shortLabel": "Tilted Kettle Lid",
+          "punchline": "Cracked the copper kettle lid—rich alpine cocoa is ready!"
+        },
+        {
+          "id": "v9sd-chisel-handle",
+          "shortLabel": "Flipped Chisel",
+          "punchline": "Left-handed Swiss carver flipped the fine bevel chisel."
+        },
+        {
+          "id": "v9sd-gear-spokes",
+          "shortLabel": "Four-Spoke Wheel",
+          "punchline": "Installed a four-spoke wheel—watch out for speedy ticks!"
+        },
+        {
+          "id": "v9sd-mitten-stripe",
+          "shortLabel": "Single Mitten Band",
+          "punchline": "Swapped the chalet mitten for an apprentice knit cuff."
+        },
+        {
+          "id": "v9sd-shaving-curl",
+          "shortLabel": "Twin Brass Screws",
+          "punchline": "Spotted an extra stray brass screw hiding in the shavings!"
+        }
       ],
       "allFoundToast": "Eight for eight! Not one melted icicle or flipped chisel slipped past."
     }

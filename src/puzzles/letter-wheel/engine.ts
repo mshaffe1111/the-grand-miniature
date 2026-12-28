@@ -14,6 +14,8 @@ import type {
 import vol2Manifest from '../../../content/vol2/grand-miniature-vol2.json';
 import vol2Wit from '../../../content/vol2/living-world-wit-vol2.json';
 import vol2ReplayBank from '../../../content/vol2/vol2-replay-bank.json';
+import newerGamesExpansion from '../../../content/arcade/newer-games-expansion-pack.json';
+import newerGamesExpansion2 from '../../../content/arcade/newer-games-expansion-pack2.json';
 
 export type { LetterWheelData, LetterWheelHive, LetterWheelRankDef };
 
@@ -46,12 +48,24 @@ export interface LetterWheelProgress {
   rank: LetterWheelRankDef;
   nextRank: LetterWheelRankDef | null;
   pointsToNextRank: number;
+  /** Optional bonus prestige tier above the casual-adult Page-Stamp rank (Grand Master / Queen Bee) */
+  prestigeNextRank: LetterWheelRankDef | null;
+  pointsToPrestige: number;
   pangramsFound: string[];
   totalPangrams: number;
   percentToMaster: number;
   isMastered: boolean;
   isCompleteHive: boolean;
 }
+
+/**
+ * [P1-MAJOR-V2P10-GRIND]: Casual-adult Page-Stamp & `Next Hive` unlock cap.
+ * Even on 230+ word hives (`maxScore > 1,600`), players earn the Page Stamp and
+ * unlock `Next Hive` within a joyful 4–5 minute session (<= 90 pts, ~12–15 words
+ * or 1 Pangram + ~11 words), while word fanatics can keep chasing optional
+ * Prestige ranks (`Grand Master` / `Queen Bee`) above the stamp!
+ */
+export const LETTER_WHEEL_STAMP_SCORE_CAP = 90;
 
 export const DEFAULT_LETTER_WHEEL_RANKS: LetterWheelRankDef[] = [
   { id: 'novice', label: 'Novice', thresholdRatio: 0 },
@@ -166,6 +180,24 @@ export function getLetterWheelSeedData(
         }).letterWheelReplayHives
       ).map(sanitizeHive)
     : [];
+  const expansionHives = Array.isArray(
+    (newerGamesExpansion as unknown as { letterWheelReplayHives?: unknown[] }).letterWheelReplayHives,
+  )
+    ? (
+        (newerGamesExpansion as unknown as {
+          letterWheelReplayHives: Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>;
+        }).letterWheelReplayHives
+      ).map(sanitizeHive)
+    : [];
+  const expansionHives2 = Array.isArray(
+    (newerGamesExpansion2 as unknown as { letterWheelReplayHives?: unknown[] }).letterWheelReplayHives,
+  )
+    ? (
+        (newerGamesExpansion2 as unknown as {
+          letterWheelReplayHives: Array<Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }>;
+        }).letterWheelReplayHives
+      ).map(sanitizeHive)
+    : [];
 
   const combined: SanitizedLetterWheelHive[] = [];
   const seen = new Set<string>();
@@ -181,6 +213,8 @@ export function getLetterWheelSeedData(
   }
   for (const h of mainHives) addHive(h);
   for (const h of replayHives) addHive(h);
+  for (const h of expansionHives) addHive(h);
+  for (const h of expansionHives2) addHive(h);
 
   return {
     id: primary?.id ?? (typeof page?.id === 'string' ? page.id : 'v2-p09-letter-wheel'),
@@ -276,27 +310,76 @@ export function evaluateLetterWheelProgress(
   puzzle: LetterWheelData,
 ): LetterWheelProgress {
   const hive = getActiveHive(puzzle, state.hiveIndex);
-  const ranks = resolveLetterWheelRanks(puzzle);
+  const baseRanks = resolveLetterWheelRanks(puzzle);
   const maxScore = hive.validWords.reduce((sum, w) => sum + scoreLetterWheelWord(w, hive), 0);
   const score = state.foundWords.reduce((sum, w) => sum + scoreLetterWheelWord(w, hive), 0);
 
-  const masterRatio = ranks[ranks.length - 1]?.thresholdRatio ?? 0.7;
-  const masterScoreTarget = Math.max(1, Math.ceil(maxScore * masterRatio));
+  const masterRatio = baseRanks[baseRanks.length - 1]?.thresholdRatio ?? 0.7;
+  const rawMasterTarget = Math.max(1, Math.ceil(maxScore * masterRatio));
+  const masterScoreTarget = Math.min(rawMasterTarget, LETTER_WHEEL_STAMP_SCORE_CAP);
 
-  let rankIndex = 0;
-  for (let i = 0; i < ranks.length; i++) {
-    const req = i === 0 ? 0 : Math.max(1, Math.ceil(maxScore * ranks[i].thresholdRatio));
-    if (score >= req) rankIndex = i;
+  // Compute strictly increasing proportional point targets up to the capped Page-Stamp threshold
+  const baseTargets = baseRanks.map((r, i) => {
+    if (i === 0) return 0;
+    if (i === baseRanks.length - 1) return masterScoreTarget;
+    const frac = masterRatio > 0 ? r.thresholdRatio / masterRatio : i / (baseRanks.length - 1);
+    const scaled = Math.ceil(masterScoreTarget * frac);
+    return Math.max(i, Math.min(Math.max(i, masterScoreTarget - 1), scaled));
+  });
+
+  // Optional prestige ranks above the Page-Stamp target for deep-lexicon hives
+  const prestigeTiers: Array<{ def: LetterWheelRankDef; target: number }> = [];
+  if (maxScore >= masterScoreTarget + 40) {
+    const grandMasterTarget = Math.min(
+      maxScore - 1,
+      Math.max(masterScoreTarget + 35, Math.min(200, Math.ceil((masterScoreTarget + maxScore) / 2))),
+    );
+    prestigeTiers.push({
+      def: {
+        id: 'grand-master',
+        label: 'Grand Master',
+        thresholdRatio: grandMasterTarget / Math.max(1, maxScore),
+      },
+      target: grandMasterTarget,
+    });
+  }
+  if (maxScore >= masterScoreTarget + 15) {
+    prestigeTiers.push({
+      def: {
+        id: 'queen-bee',
+        label: 'Queen Bee',
+        thresholdRatio: 1,
+      },
+      target: maxScore,
+    });
   }
 
-  const nextRank = rankIndex + 1 < ranks.length ? ranks[rankIndex + 1] : null;
-  const nextReq = nextRank ? Math.max(1, Math.ceil(maxScore * nextRank.thresholdRatio)) : maxScore;
-  const pointsToNextRank = Math.max(0, nextReq - score);
+  const allTiers: Array<{ def: LetterWheelRankDef; target: number }> = [
+    ...baseRanks.map((def, i) => ({ def, target: baseTargets[i] })),
+    ...prestigeTiers,
+  ];
+
+  let rankIndex = 0;
+  for (let i = 0; i < allTiers.length; i++) {
+    if (score >= allTiers[i].target) rankIndex = i;
+  }
+
+  const stampLastIdx = baseRanks.length - 1;
+  const isMastered = score >= masterScoreTarget;
+  const nextRank = !isMastered && rankIndex < stampLastIdx ? allTiers[rankIndex + 1].def : null;
+  const nextReq =
+    !isMastered && rankIndex < stampLastIdx ? allTiers[rankIndex + 1].target : masterScoreTarget;
+  const pointsToNextRank = !isMastered ? Math.max(0, nextReq - score) : 0;
+
+  const nextPrestigeTier = isMastered
+    ? prestigeTiers.find((tier) => score < tier.target) ?? null
+    : null;
+  const prestigeNextRank = nextPrestigeTier?.def ?? null;
+  const pointsToPrestige = nextPrestigeTier ? Math.max(0, nextPrestigeTier.target - score) : 0;
 
   const pangramsFound = state.foundWords.filter((w) => isLetterWheelPangram(w, hive));
   const totalPangrams = hive.validWords.filter((w) => isLetterWheelPangram(w, hive)).length;
 
-  const isMastered = score >= masterScoreTarget;
   const isCompleteHive = hive.validWords.length > 0 && state.foundWords.length >= hive.validWords.length;
   const percentToMaster = isMastered
     ? 100
@@ -307,9 +390,11 @@ export function evaluateLetterWheelProgress(
     maxScore,
     masterScoreTarget,
     rankIndex,
-    rank: ranks[rankIndex],
+    rank: allTiers[rankIndex].def,
     nextRank,
     pointsToNextRank,
+    prestigeNextRank,
+    pointsToPrestige,
     pangramsFound,
     totalPangrams,
     percentToMaster,

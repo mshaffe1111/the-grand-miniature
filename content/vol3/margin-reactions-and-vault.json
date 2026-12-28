@@ -23,7 +23,7 @@
       "pageId": "v3-p02-whats-wrong",
       "pageNumber": 2,
       "inkAccentHex": "#C23B2B",
-      "stampLabel": "10/10 CAUGHT",
+      "stampLabel": "8/8 CAUGHT",
       "reaction": "Every typewriter deadline gag flagged before the final bell rang."
     },
     {
@@ -52,7 +52,7 @@
       "pageNumber": 6,
       "inkAccentHex": "#653C78",
       "stampLabel": "HARMONIZED",
-      "reaction": "Sorted past every jazz-and-foliage decoy without missing a beat."
+      "reaction": "Untangled every tricky decoy and sorted all four groups clean!"
     },
     {
       "pageId": "v3-p07-murdle",
@@ -81,6 +81,20 @@
       "inkAccentHex": "#1D4E89",
       "stampLabel": "ENCORE",
       "reaction": "Seven-by-seven finale inked clean—standing ovation from the pit!"
+    },
+    {
+      "pageId": "v3-p11-spot-diff",
+      "pageNumber": 11,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "10/10 FOUND",
+      "reaction": "Every shifted brass vial and apothecary label caught clean!"
+    },
+    {
+      "pageId": "v3-p12-word-search",
+      "pageNumber": 12,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SWEPT",
+      "reaction": "Every orchestra-pit treasure circled from baton to cello!"
     }
   ],
   "bonusReplayMarginalia": [
@@ -163,8 +177,8 @@
       "headline": "THE BRASS HORN SINGS ENCORE!",
       "epilogueNote": "A warm jazz chord blooms through the glass canopy as petals drift across the turntable—your name shines in the Royal Conservatory Ledger!",
       "fullIssueHonors": {
-        "requiredPages": 10,
-        "stampLabel": "MASTER MAESTRO 10/10",
+        "requiredPages": 12,
+        "stampLabel": "MASTER MAESTRO 12/12",
         "note": "Every chord, clue, dragonfly wing, and turntable case in Issue No. 3 cleared—all aboard the Midnight Express!"
       }
     }

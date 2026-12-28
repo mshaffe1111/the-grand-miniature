@@ -1,7 +1,7 @@
 /**
  * Game #32: Starlight Battle (Classic Two Not Touch / Star Battle) — Unique Seed Bank
  *
- * All 8 boards (2x 1-star 6x6 Breezy, 4x 2-star 8x8 Medium, 2x 2-star 9x9 Spicy)
+ * All 12 boards (4x 1-star 6x6 Breezy, 4x 2-star 8x8 Medium, 4x 2-star 9x9 Spicy)
  * are solver-certified to have EXACTLY ONE valid non-touching star placement
  * (solutionCount === 1) across every row, column, and orthogonally connected region.
  */
@@ -198,6 +198,176 @@ export const STARLIGHT_BATTLE_SEED_BOARDS: readonly StarlightBattleBoard[] = [
       ]
     ],
     "revealToast": "Equinox aligned—every chamber holds one serene star!"
+  },
+  {
+    "id": "sb-09-vesper-ring",
+    "difficulty": "easy",
+    "title": "Vesper Ring",
+    "subtitle": "Breezy 6×6 chart—seat 1 golden star per row, column, and colored constellation.",
+    "size": 6,
+    "starsPerUnit": 1,
+    "regions": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        2,
+        5
+      ],
+      [
+        3,
+        0,
+        0,
+        2,
+        2,
+        5
+      ],
+      [
+        3,
+        0,
+        1,
+        5,
+        5,
+        5
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        5,
+        5
+      ],
+      [
+        0,
+        4,
+        4,
+        1,
+        1,
+        5
+      ]
+    ],
+    "solutionStars": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "revealToast": "Vesper Ring charted—six astrolabe stars shining solo!"
+  },
+  {
+    "id": "sb-10-polar-arc",
+    "difficulty": "easy",
+    "title": "The Polar Arc",
+    "subtitle": "Gentle 6×6 warm-up—use tight 2-cell chambers to cross out forbidden corners.",
+    "size": 6,
+    "starsPerUnit": 1,
+    "regions": [
+      [
+        4,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        4,
+        4,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ],
+      [
+        5,
+        5,
+        4,
+        3,
+        3,
+        3
+      ]
+    ],
+    "solutionStars": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "revealToast": "Polar Arc aligned—zero touching stars!"
   },
   {
     "id": "sb-03-twilight-orrery",
@@ -1194,5 +1364,373 @@ export const STARLIGHT_BATTLE_SEED_BOARDS: readonly StarlightBattleBoard[] = [
       ]
     ],
     "revealToast": "The Grand Astrolabe stands complete—master astronomer's seal!"
+  },
+  {
+    "id": "sb-11-apogee-vault",
+    "difficulty": "spicy",
+    "title": "Apogee Vault",
+    "subtitle": "Spicy 9×9 Two Not Touch—pair 18 stars across nine winding celestial chambers.",
+    "size": 9,
+    "starsPerUnit": 2,
+    "regions": [
+      [
+        7,
+        7,
+        7,
+        8,
+        8,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        2,
+        2,
+        4
+      ],
+      [
+        7,
+        7,
+        8,
+        8,
+        4,
+        8,
+        8,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        5,
+        4,
+        4,
+        0,
+        4,
+        6,
+        6
+      ],
+      [
+        5,
+        1,
+        3,
+        3,
+        3,
+        0,
+        6,
+        6,
+        6
+      ],
+      [
+        1,
+        1,
+        3,
+        3,
+        3,
+        0,
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        1,
+        1,
+        3,
+        3,
+        0,
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        1,
+        3,
+        3,
+        0,
+        0,
+        0,
+        6,
+        6
+      ]
+    ],
+    "solutionStars": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "revealToast": "Apogee Vault illuminated—eighteen stars in serene orbit!"
+  },
+  {
+    "id": "sb-12-sovereign-cosmos",
+    "difficulty": "spicy",
+    "title": "The Sovereign Cosmos",
+    "subtitle": "Collector's 9×9 grand star-chart finale—pure Two Not Touch logic.",
+    "size": 9,
+    "starsPerUnit": 2,
+    "regions": [
+      [
+        4,
+        4,
+        7,
+        7,
+        7,
+        8,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        4,
+        4,
+        7,
+        7,
+        8,
+        8,
+        1,
+        1
+      ],
+      [
+        4,
+        4,
+        4,
+        7,
+        7,
+        8,
+        5,
+        5,
+        1
+      ],
+      [
+        4,
+        4,
+        4,
+        7,
+        8,
+        8,
+        8,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        8,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        8,
+        6,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        8,
+        6,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        3,
+        3,
+        3
+      ]
+    ],
+    "solutionStars": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "revealToast": "Twelve Starlight Charts mastered—royal astronomer's seal!"
   }
 ];

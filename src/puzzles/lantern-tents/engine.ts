@@ -122,11 +122,12 @@ export function getLanternTentsSeedPool(primary?: LanternTentsData): LanternTent
     });
   };
   if (primary) {
-    add(primary);
-    if (Array.isArray(primary.boards)) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
       for (const extra of primary.boards) {
         add(extra);
       }
+    } else {
+      add(primary);
     }
   }
   for (const seed of LANTERN_TENTS_SEED_BOARDS) {

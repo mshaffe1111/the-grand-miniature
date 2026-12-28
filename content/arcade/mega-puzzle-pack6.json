@@ -1,0 +1,5179 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-6",
+  "packTitle": "Sprint 4/5 Mega Puzzle Pack #6",
+  "packSubtitle": "Thirty-two mathematically proven logic gems deepening Sudoku 6x6 (+6) & 9x9 (+6), Queens 6x6 (+6) & 7x7 (+6), and Tramway Zip 5x5 & 6x6 (+8) — 100% unique solutionCount === 1!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "sudoku6x6Added": 6,
+    "sudoku9x9Added": 6,
+    "queens6x6Added": 6,
+    "queens7x7Added": 6,
+    "zipAdded": 8,
+    "allUniqueSolutionProven": true
+  },
+  "sudoku6x6ReplayBoards": [
+    {
+      "id": "sud-pack-01-morning-escapement",
+      "order": 1,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "breezy",
+      "tierLabel": "Morning Tick",
+      "shortTitle": "Morning Dial 6×6",
+      "title": "Morning Escapement 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 18,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Balanced six-digit gear dial—wind up smoothly with zero guesses!",
+      "puzzle": [
+        [
+          3,
+          0,
+          0,
+          0,
+          5,
+          4
+        ],
+        [
+          0,
+          6,
+          4,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          3,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          6,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          3,
+          0,
+          5,
+          6,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          1,
+          6,
+          5,
+          4
+        ],
+        [
+          5,
+          6,
+          4,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          5,
+          1,
+          3,
+          6
+        ],
+        [
+          6,
+          1,
+          3,
+          4,
+          2,
+          5
+        ],
+        [
+          1,
+          5,
+          6,
+          2,
+          4,
+          3
+        ],
+        [
+          4,
+          3,
+          2,
+          5,
+          6,
+          1
+        ]
+      ],
+      "completionToast": "Morning Escapement 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 18
+      }
+    },
+    {
+      "id": "sud-pack-02-espresso-counter",
+      "order": 2,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "breezy",
+      "tierLabel": "Cafe Sprint",
+      "shortTitle": "Cafe Counter 6×6",
+      "title": "Espresso Counter 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 17,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Quick six-by-six companion right beside warm morning brioche.",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          6,
+          5,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          4,
+          0,
+          0,
+          2,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          2,
+          0,
+          1,
+          6
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          4,
+          6,
+          5,
+          2
+        ],
+        [
+          2,
+          6,
+          5,
+          1,
+          3,
+          4
+        ],
+        [
+          6,
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          6,
+          1
+        ],
+        [
+          5,
+          1,
+          6,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          2,
+          5,
+          1,
+          6
+        ]
+      ],
+      "completionToast": "Espresso Counter 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 17
+      }
+    },
+    {
+      "id": "sud-pack-03-conservatory-pane",
+      "order": 3,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "medium",
+      "tierLabel": "Glasshouse",
+      "shortTitle": "Glass Pane 6×6",
+      "title": "Conservatory Pane 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 14,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Clean two-by-three panes rewarding sharp scanning across rows!",
+      "puzzle": [
+        [
+          4,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3,
+          0,
+          4
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          6,
+          3,
+          1
+        ],
+        [
+          6,
+          1,
+          3,
+          4,
+          2,
+          5
+        ],
+        [
+          1,
+          4,
+          2,
+          5,
+          6,
+          3
+        ],
+        [
+          3,
+          5,
+          6,
+          1,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          4,
+          2,
+          1,
+          6
+        ],
+        [
+          2,
+          6,
+          1,
+          3,
+          5,
+          4
+        ]
+      ],
+      "completionToast": "Conservatory Pane 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 14
+      }
+    },
+    {
+      "id": "sud-pack-04-brass-pendulum",
+      "order": 4,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "medium",
+      "tierLabel": "Pendulum",
+      "shortTitle": "Brass Swing 6×6",
+      "title": "Brass Pendulum 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 13,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Steady rhythmic cadence—thirteen crisp givens unlock all 36!",
+      "puzzle": [
+        [
+          0,
+          3,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          6,
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          5,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          6,
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          1,
+          2,
+          6,
+          4,
+          3
+        ],
+        [
+          4,
+          2,
+          1,
+          5,
+          3,
+          6
+        ],
+        [
+          3,
+          5,
+          6,
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          6,
+          1
+        ],
+        [
+          1,
+          6,
+          3,
+          4,
+          5,
+          2
+        ]
+      ],
+      "completionToast": "Brass Pendulum 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 13
+      }
+    },
+    {
+      "id": "sud-pack-05-midnight-belfry",
+      "order": 5,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "spicy",
+      "tierLabel": "Belfry Chime",
+      "shortTitle": "Belfry Dial 6×6",
+      "title": "Midnight Belfry 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 11,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Just eleven starter numerals—pure deduction, zero trial runs!",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          5,
+          3,
+          0,
+          4,
+          0,
+          6
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          6,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          4,
+          6,
+          2,
+          5,
+          3
+        ],
+        [
+          5,
+          3,
+          2,
+          4,
+          1,
+          6
+        ],
+        [
+          4,
+          5,
+          3,
+          6,
+          2,
+          1
+        ],
+        [
+          6,
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          6,
+          5,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          4,
+          5,
+          6,
+          2
+        ]
+      ],
+      "completionToast": "Midnight Belfry 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 11
+      }
+    },
+    {
+      "id": "sud-pack-06-pocket-almanac",
+      "order": 6,
+      "type": "sudoku",
+      "variant": "6x6",
+      "difficulty": "spicy",
+      "tierLabel": "Master Press",
+      "shortTitle": "Almanac 6×6",
+      "title": "Pocket Almanac 6×6",
+      "boxRows": 2,
+      "boxCols": 3,
+      "givensCount": 10,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Lean ten-given six-by-six gem proven uniquely solvable cold!",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          0,
+          0,
+          3
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          1,
+          6,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          2,
+          5,
+          1,
+          6
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          5,
+          3,
+          4,
+          2
+        ],
+        [
+          4,
+          2,
+          3,
+          1,
+          6,
+          5
+        ],
+        [
+          6,
+          5,
+          1,
+          4,
+          2,
+          3
+        ]
+      ],
+      "completionToast": "Pocket Almanac 6×6 locked spotless—pure logic, zero guesswork!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 10
+      }
+    }
+  ],
+  "sudoku9x9ReplayBoards": [
+    {
+      "id": "sud-pack-07-sunday-gazette",
+      "order": 7,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "breezy",
+      "tierLabel": "Sunday Press",
+      "shortTitle": "Gazette 9×9",
+      "title": "Sunday Gazette 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 38,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Welcoming nine-by-nine classic tuned for calm morning tea.",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          8,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          3,
+          7,
+          6,
+          1,
+          9,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          9,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          2,
+          0,
+          7,
+          0,
+          1,
+          8,
+          4,
+          9,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          6,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          5,
+          9,
+          3,
+          4,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          9,
+          0,
+          4,
+          3,
+          6,
+          7,
+          2,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          9,
+          2,
+          8,
+          6,
+          4,
+          7,
+          1,
+          3,
+          5
+        ],
+        [
+          4,
+          5,
+          1,
+          3,
+          8,
+          2,
+          9,
+          7,
+          6
+        ],
+        [
+          3,
+          7,
+          6,
+          1,
+          9,
+          5,
+          2,
+          8,
+          4
+        ],
+        [
+          1,
+          4,
+          9,
+          2,
+          6,
+          3,
+          8,
+          5,
+          7
+        ],
+        [
+          2,
+          6,
+          7,
+          5,
+          1,
+          8,
+          4,
+          9,
+          3
+        ],
+        [
+          5,
+          8,
+          3,
+          9,
+          7,
+          4,
+          6,
+          1,
+          2
+        ],
+        [
+          6,
+          1,
+          2,
+          7,
+          5,
+          9,
+          3,
+          4,
+          8
+        ],
+        [
+          7,
+          3,
+          4,
+          8,
+          2,
+          1,
+          5,
+          6,
+          9
+        ],
+        [
+          8,
+          9,
+          5,
+          4,
+          3,
+          6,
+          7,
+          2,
+          1
+        ]
+      ],
+      "completionToast": "Sunday Gazette 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 38
+      }
+    },
+    {
+      "id": "sud-pack-08-observatory-lens",
+      "order": 8,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "breezy",
+      "tierLabel": "Starlight",
+      "shortTitle": "Brass Lens 9×9",
+      "title": "Observatory Lens 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 36,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Thirty-six crystal-clear givens aligning every celestial box!",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          3,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          5,
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          4,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          9,
+          0,
+          0,
+          3,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          8,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          7,
+          2,
+          0,
+          0,
+          4,
+          0,
+          3,
+          6,
+          8
+        ],
+        [
+          5,
+          0,
+          8,
+          0,
+          6,
+          0,
+          9,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          4,
+          2,
+          5
+        ]
+      ],
+      "solution": [
+        [
+          8,
+          7,
+          2,
+          6,
+          3,
+          4,
+          5,
+          9,
+          1
+        ],
+        [
+          6,
+          3,
+          5,
+          2,
+          9,
+          1,
+          8,
+          7,
+          4
+        ],
+        [
+          1,
+          9,
+          4,
+          8,
+          5,
+          7,
+          6,
+          3,
+          2
+        ],
+        [
+          4,
+          5,
+          7,
+          9,
+          2,
+          6,
+          1,
+          8,
+          3
+        ],
+        [
+          2,
+          8,
+          9,
+          4,
+          1,
+          3,
+          7,
+          5,
+          6
+        ],
+        [
+          3,
+          1,
+          6,
+          7,
+          8,
+          5,
+          2,
+          4,
+          9
+        ],
+        [
+          7,
+          2,
+          1,
+          5,
+          4,
+          9,
+          3,
+          6,
+          8
+        ],
+        [
+          5,
+          4,
+          8,
+          3,
+          6,
+          2,
+          9,
+          1,
+          7
+        ],
+        [
+          9,
+          6,
+          3,
+          1,
+          7,
+          8,
+          4,
+          2,
+          5
+        ]
+      ],
+      "completionToast": "Observatory Lens 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 36
+      }
+    },
+    {
+      "id": "sud-pack-09-velvet-overture",
+      "order": 9,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "medium",
+      "tierLabel": "Curtain Call",
+      "shortTitle": "Overture 9×9",
+      "title": "Velvet Overture 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 32,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Crisp Tuesday tempo across nine balanced three-by-three acts.",
+      "puzzle": [
+        [
+          0,
+          1,
+          5,
+          0,
+          6,
+          0,
+          4,
+          2,
+          8
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          5,
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          3,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          5,
+          0,
+          0,
+          8,
+          1,
+          0,
+          9,
+          4
+        ],
+        [
+          5,
+          4,
+          0,
+          0,
+          0,
+          9,
+          6,
+          0,
+          2
+        ],
+        [
+          6,
+          2,
+          7,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          7,
+          1,
+          5,
+          9,
+          6,
+          3,
+          4,
+          2,
+          8
+        ],
+        [
+          4,
+          6,
+          3,
+          2,
+          1,
+          8,
+          9,
+          7,
+          5
+        ],
+        [
+          2,
+          8,
+          9,
+          7,
+          5,
+          4,
+          1,
+          3,
+          6
+        ],
+        [
+          1,
+          7,
+          6,
+          4,
+          9,
+          2,
+          8,
+          5,
+          3
+        ],
+        [
+          8,
+          9,
+          4,
+          5,
+          3,
+          7,
+          2,
+          6,
+          1
+        ],
+        [
+          3,
+          5,
+          2,
+          6,
+          8,
+          1,
+          7,
+          9,
+          4
+        ],
+        [
+          5,
+          4,
+          1,
+          3,
+          7,
+          9,
+          6,
+          8,
+          2
+        ],
+        [
+          6,
+          2,
+          7,
+          8,
+          4,
+          5,
+          3,
+          1,
+          9
+        ],
+        [
+          9,
+          3,
+          8,
+          1,
+          2,
+          6,
+          5,
+          4,
+          7
+        ]
+      ],
+      "completionToast": "Velvet Overture 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 32
+      }
+    },
+    {
+      "id": "sud-pack-10-montmartre-salon",
+      "order": 10,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "medium",
+      "tierLabel": "Patisserie",
+      "shortTitle": "Salon Grid 9×9",
+      "title": "Montmartre Salon 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 30,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Thirty neat givens baked golden—not a single guess required!",
+      "puzzle": [
+        [
+          0,
+          6,
+          7,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          1,
+          9,
+          0,
+          3,
+          0,
+          4
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          6,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          6,
+          9,
+          0,
+          0,
+          3,
+          0,
+          7,
+          0,
+          8
+        ],
+        [
+          0,
+          7,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          6,
+          7,
+          8,
+          4,
+          2,
+          1,
+          9,
+          5
+        ],
+        [
+          4,
+          1,
+          9,
+          6,
+          5,
+          3,
+          8,
+          7,
+          2
+        ],
+        [
+          2,
+          5,
+          8,
+          1,
+          9,
+          7,
+          3,
+          6,
+          4
+        ],
+        [
+          5,
+          2,
+          6,
+          7,
+          1,
+          8,
+          4,
+          3,
+          9
+        ],
+        [
+          7,
+          4,
+          3,
+          9,
+          6,
+          5,
+          2,
+          8,
+          1
+        ],
+        [
+          9,
+          8,
+          1,
+          3,
+          2,
+          4,
+          6,
+          5,
+          7
+        ],
+        [
+          6,
+          9,
+          5,
+          2,
+          3,
+          1,
+          7,
+          4,
+          8
+        ],
+        [
+          1,
+          7,
+          4,
+          5,
+          8,
+          6,
+          9,
+          2,
+          3
+        ],
+        [
+          8,
+          3,
+          2,
+          4,
+          7,
+          9,
+          5,
+          1,
+          6
+        ]
+      ],
+      "completionToast": "Montmartre Salon 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "naked-singles",
+        "givensCount": 30
+      }
+    },
+    {
+      "id": "sud-pack-11-alpine-chronometer",
+      "order": 11,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "spicy",
+      "tierLabel": "Swiss Master",
+      "shortTitle": "Chronometer 9×9",
+      "title": "Alpine Chronometer 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 27,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Twenty-seven precision givens calling for crisp hidden singles!",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          6,
+          0,
+          0
+        ],
+        [
+          7,
+          9,
+          5,
+          0,
+          0,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          6,
+          9,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0,
+          2,
+          7,
+          0,
+          6
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          4,
+          0,
+          9,
+          0,
+          0,
+          7
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          2,
+          4,
+          5,
+          1,
+          7,
+          6,
+          8,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          8,
+          4,
+          6,
+          2,
+          1,
+          3
+        ],
+        [
+          8,
+          6,
+          1,
+          2,
+          9,
+          3,
+          4,
+          7,
+          5
+        ],
+        [
+          2,
+          8,
+          6,
+          9,
+          7,
+          4,
+          3,
+          5,
+          1
+        ],
+        [
+          5,
+          1,
+          9,
+          3,
+          8,
+          2,
+          7,
+          4,
+          6
+        ],
+        [
+          4,
+          3,
+          7,
+          6,
+          5,
+          1,
+          9,
+          2,
+          8
+        ],
+        [
+          6,
+          4,
+          8,
+          7,
+          3,
+          5,
+          1,
+          9,
+          2
+        ],
+        [
+          9,
+          7,
+          2,
+          1,
+          6,
+          8,
+          5,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          3,
+          4,
+          2,
+          9,
+          8,
+          6,
+          7
+        ]
+      ],
+      "completionToast": "Alpine Chronometer 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "hidden-singles",
+        "givensCount": 27
+      }
+    },
+    {
+      "id": "sud-pack-12-grand-horology",
+      "order": 12,
+      "type": "sudoku",
+      "variant": "9x9",
+      "difficulty": "spicy",
+      "tierLabel": "Grand Master",
+      "shortTitle": "Horology 9×9",
+      "title": "Grand Horology 9×9",
+      "boxRows": 3,
+      "boxCols": 3,
+      "givensCount": 25,
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Lean twenty-five-given finale—100% logical, zero guesswork!",
+      "puzzle": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          6,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          2,
+          5,
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          8,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          8,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7,
+          3
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          7,
+          1,
+          8,
+          3,
+          9,
+          6,
+          5,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          9,
+          7,
+          2,
+          5,
+          6,
+          8,
+          1
+        ],
+        [
+          5,
+          6,
+          2,
+          1,
+          8,
+          4,
+          7,
+          3,
+          9
+        ],
+        [
+          1,
+          2,
+          3,
+          8,
+          6,
+          7,
+          9,
+          4,
+          5
+        ],
+        [
+          8,
+          9,
+          4,
+          5,
+          3,
+          1,
+          2,
+          6,
+          7
+        ],
+        [
+          6,
+          5,
+          7,
+          2,
+          4,
+          9,
+          3,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          5,
+          6,
+          1,
+          2,
+          4,
+          7,
+          3
+        ],
+        [
+          2,
+          7,
+          1,
+          4,
+          5,
+          3,
+          8,
+          9,
+          6
+        ],
+        [
+          4,
+          3,
+          6,
+          9,
+          7,
+          8,
+          1,
+          5,
+          2
+        ]
+      ],
+      "completionToast": "Grand Horology 9×9 balanced clean across all eighty-one squares!",
+      "verification": {
+        "solutionCount": 1,
+        "humanSolvable": true,
+        "maxTechnique": "hidden-singles",
+        "givensCount": 25
+      }
+    }
+  ],
+  "queens6x6ReplayBoards": [
+    {
+      "id": "q-pack-01-sunburst-garden",
+      "order": 1,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Sunburst 6×6",
+      "title": "Sunburst Garden Court",
+      "subtitle": "Start with the compact three-cell beds to lock all six crowns.",
+      "flavorNote": "Six royal crowns seated apart with zero diagonal clashes!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          5,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          5,
+          5,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          5,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          5,
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          4,
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          2
+        ]
+      ],
+      "solutionColsByRow": [
+        1,
+        3,
+        5,
+        2,
+        4,
+        0
+      ],
+      "completionToast": "Six royal crowns seated apart with zero diagonal clashes!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          3,
+          3,
+          8,
+          4,
+          5,
+          13
+        ]
+      }
+    },
+    {
+      "id": "q-pack-02-harbor-terrace",
+      "order": 2,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Harbor 6×6",
+      "title": "Harbor Terrace Courts",
+      "subtitle": "Spot the sleek two-cell ruby strip first to unlock the harbor.",
+      "flavorNote": "Every terrace crowned spotless across all six coastal quays!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          5,
+          5,
+          5,
+          3
+        ],
+        [
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionColsByRow": [
+        2,
+        0,
+        3,
+        5,
+        1,
+        4
+      ],
+      "completionToast": "Every terrace crowned spotless across all six coastal quays!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          6,
+          2,
+          3,
+          9,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "id": "q-pack-03-atelier-mosaic",
+      "order": 3,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Atelier 6×6",
+      "title": "Atelier Tile Mosaic",
+      "subtitle": "Pin the tight peacock bar early to clear neighboring diagonals.",
+      "flavorNote": "Six enameled court tiles crowned with museum-grade symmetry!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          4,
+          4,
+          5,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          4,
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          3
+        ]
+      ],
+      "solutionColsByRow": [
+        0,
+        3,
+        1,
+        5,
+        2,
+        4
+      ],
+      "completionToast": "Six enameled court tiles crowned with museum-grade symmetry!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          9,
+          5,
+          3,
+          9,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "id": "q-pack-04-patisserie-trays",
+      "order": 4,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Salon 6×6",
+      "title": "Patisserie Display Trays",
+      "subtitle": "Trace column exclusions from the compact sapphire tray outward.",
+      "flavorNote": "Every gilded pastry tray claimed—zero neighboring crowns!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          5,
+          3,
+          3,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          5,
+          3,
+          4,
+          4
+        ]
+      ],
+      "solutionColsByRow": [
+        0,
+        4,
+        1,
+        3,
+        5,
+        2
+      ],
+      "completionToast": "Every gilded pastry tray claimed—zero neighboring crowns!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          10,
+          6,
+          6,
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "id": "q-pack-05-chalet-balconies",
+      "order": 5,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Chalet 6×6",
+      "title": "Alpine Chalet Balconies",
+      "subtitle": "Every region spans three-plus squares—lean on clean row trims!",
+      "flavorNote": "All six snowy balconies crowned with crisp Swiss precision!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          4,
+          4,
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionColsByRow": [
+        1,
+        3,
+        5,
+        0,
+        2,
+        4
+      ],
+      "completionToast": "All six snowy balconies crowned with crisp Swiss precision!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          9,
+          10,
+          5,
+          3,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "id": "q-pack-06-carousel-boxes",
+      "order": 6,
+      "type": "queens",
+      "size": 6,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Carousel 6×6",
+      "title": "Carousel Pavilion Boxes",
+      "subtitle": "Use 8-way touch exclusions around the emerald strip to crack it.",
+      "flavorNote": "Six fairground pavilion crowns seated without one border rub!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          3,
+          4,
+          4,
+          0
+        ],
+        [
+          2,
+          2,
+          3,
+          4,
+          4,
+          0
+        ],
+        [
+          2,
+          5,
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          4,
+          4
+        ]
+      ],
+      "solutionColsByRow": [
+        5,
+        3,
+        0,
+        2,
+        4,
+        1
+      ],
+      "completionToast": "Six fairground pavilion crowns seated without one border rub!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          7,
+          8,
+          4,
+          3,
+          10,
+          4
+        ]
+      }
+    }
+  ],
+  "queens7x7ReplayBoards": [
+    {
+      "id": "q-pack-07-botanical-parterre",
+      "order": 7,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Parterre 7×7",
+      "title": "Botanical Parterre 7×7",
+      "subtitle": "Anchor on the tight two-cell emerald bed and cascade outward.",
+      "flavorNote": "Seven conservatory parterres crowned clean in quiet harmony!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          0
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          0
+        ],
+        [
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          0
+        ]
+      ],
+      "solutionColsByRow": [
+        6,
+        1,
+        4,
+        2,
+        0,
+        3,
+        5
+      ],
+      "completionToast": "Seven conservatory parterres crowned clean in quiet harmony!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          14,
+          8,
+          7,
+          2,
+          3,
+          9,
+          6
+        ]
+      }
+    },
+    {
+      "id": "q-pack-08-velvet-balcony",
+      "order": 8,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Velvet 7×7",
+      "title": "Velvet Opera Balcony 7×7",
+      "subtitle": "Spot the compact three-cell amethyst box to claim center stage.",
+      "flavorNote": "All seven crimson opera tiers seated cleanly for curtain call!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          3,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          6,
+          4,
+          2,
+          2,
+          5,
+          5,
+          3
+        ],
+        [
+          6,
+          4,
+          4,
+          2,
+          5,
+          5,
+          3
+        ],
+        [
+          6,
+          6,
+          2,
+          2,
+          5,
+          5,
+          3
+        ],
+        [
+          6,
+          2,
+          2,
+          2,
+          2,
+          5,
+          5
+        ]
+      ],
+      "solutionColsByRow": [
+        1,
+        5,
+        3,
+        6,
+        2,
+        4,
+        0
+      ],
+      "completionToast": "All seven crimson opera tiers seated cleanly for curtain call!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          4,
+          7,
+          14,
+          8,
+          3,
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "id": "q-pack-09-railway-junction",
+      "order": 9,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Junction 7×7",
+      "title": "Orient Railway Junction 7×7",
+      "subtitle": "Twin three-cell spurs clear half the switchboard in seconds!",
+      "flavorNote": "Seven express rail districts crowned with zero track clashes!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          4,
+          4,
+          4,
+          3,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          6,
+          4,
+          4,
+          5,
+          3
+        ],
+        [
+          4,
+          6,
+          6,
+          5,
+          5,
+          5,
+          3
+        ]
+      ],
+      "solutionColsByRow": [
+        0,
+        4,
+        2,
+        6,
+        3,
+        5,
+        1
+      ],
+      "completionToast": "Seven express rail districts crowned with zero track clashes!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          12,
+          10,
+          3,
+          8,
+          8,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "id": "q-pack-10-lighthouse-shoals",
+      "order": 10,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Shoals 7×7",
+      "title": "Sunken Lighthouse Shoals 7×7",
+      "subtitle": "Narrow the twin four-cell bays before conquering the open sea.",
+      "flavorNote": "Seven coastal shoals charted clean under calm amber light!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          5
+        ],
+        [
+          1,
+          3,
+          3,
+          2,
+          2,
+          5,
+          5
+        ],
+        [
+          4,
+          3,
+          4,
+          4,
+          2,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionColsByRow": [
+        5,
+        0,
+        4,
+        1,
+        3,
+        6,
+        2
+      ],
+      "completionToast": "Seven coastal shoals charted clean under calm amber light!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          6,
+          5,
+          4,
+          4,
+          8,
+          17,
+          5
+        ]
+      }
+    },
+    {
+      "id": "q-pack-11-clocktower-gears",
+      "order": 11,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Clocktower 7×7",
+      "title": "Clocktower Gearworks 7×7",
+      "subtitle": "Every region holds three-plus tiles—chain row and column locks!",
+      "flavorNote": "Seven precision brass plates crowned right on the twelve chime!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          3,
+          1,
+          6
+        ],
+        [
+          4,
+          5,
+          5,
+          3,
+          3,
+          1,
+          6
+        ],
+        [
+          4,
+          5,
+          3,
+          3,
+          3,
+          3,
+          6
+        ],
+        [
+          4,
+          5,
+          5,
+          5,
+          3,
+          6,
+          6
+        ],
+        [
+          5,
+          5,
+          5,
+          3,
+          3,
+          6,
+          6
+        ]
+      ],
+      "solutionColsByRow": [
+        2,
+        5,
+        1,
+        4,
+        0,
+        3,
+        6
+      ],
+      "completionToast": "Seven precision brass plates crowned right on the twelve chime!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          7,
+          9,
+          3,
+          10,
+          3,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "id": "q-pack-12-grand-omnibus",
+      "order": 12,
+      "type": "queens",
+      "size": 7,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Omnibus 7×7",
+      "title": "Grand Omnibus Court 7×7",
+      "subtitle": "Our spiciest seven-by-seven—let subtle diagonal trims shine!",
+      "flavorNote": "Twelve new Queens courts mastered—undisputed royal tactician!",
+      "regionPalette": [
+        {
+          "regionId": 0,
+          "name": "Sunburst Parchment",
+          "tintHex": "#F5E2B4",
+          "borderHex": "#8F5E1E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 1,
+          "name": "Ruby Blush",
+          "tintHex": "#F0CFC8",
+          "borderHex": "#C23B2B",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 2,
+          "name": "Peacock Mist",
+          "tintHex": "#C5E2E2",
+          "borderHex": "#1B6B6E",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 3,
+          "name": "Emerald Meadow",
+          "tintHex": "#C9DFD2",
+          "borderHex": "#266541",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 4,
+          "name": "Amethyst Silk",
+          "tintHex": "#DDD0E3",
+          "borderHex": "#653C78",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 5,
+          "name": "Sapphire Sky",
+          "tintHex": "#CAD9EA",
+          "borderHex": "#1D4E89",
+          "crownInkHex": "#1C1B19"
+        },
+        {
+          "regionId": 6,
+          "name": "Apricot Linen",
+          "tintHex": "#F3D8BE",
+          "borderHex": "#A6531B",
+          "crownInkHex": "#1C1B19"
+        }
+      ],
+      "regions": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          5,
+          3,
+          3
+        ],
+        [
+          4,
+          6,
+          4,
+          5,
+          5,
+          5,
+          3
+        ],
+        [
+          6,
+          6,
+          4,
+          4,
+          5,
+          3,
+          3
+        ]
+      ],
+      "solutionColsByRow": [
+        4,
+        0,
+        3,
+        6,
+        2,
+        5,
+        1
+      ],
+      "completionToast": "Twelve new Queens courts mastered—undisputed royal tactician!",
+      "verification": {
+        "solutionCount": 1,
+        "allRegions4Connected": true,
+        "regionSizes": [
+          5,
+          6,
+          6,
+          15,
+          8,
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "zipReplayBoards": [
+    {
+      "id": "zip-pack-01-clockshop-tram",
+      "order": 1,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Clockshop 5×5",
+      "title": "Clockshop Tramway 5×5",
+      "subtitle": "Trace one unbroken ink route from 1 to 5 visiting all 25 squares.",
+      "themeInkHex": "#1D4E89",
+      "rows": 5,
+      "cols": 5,
+      "flavorNote": "One unbroken tram line sweeping all twenty-five brass squares!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 1,
+          "c": 3
+        },
+        {
+          "number": 2,
+          "r": 3,
+          "c": 3
+        },
+        {
+          "number": 3,
+          "r": 2,
+          "c": 0
+        },
+        {
+          "number": 4,
+          "r": 2,
+          "c": 4
+        },
+        {
+          "number": 5,
+          "r": 1,
+          "c": 1
+        }
+      ],
+      "solutionPath": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "completionToast": "One unbroken tram line sweeping all twenty-five brass squares!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 25,
+        "waypointCount": 5
+      }
+    },
+    {
+      "id": "zip-pack-02-bistro-delivery",
+      "order": 2,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Bistro 5×5",
+      "title": "Bistro Delivery Run 5×5",
+      "subtitle": "Trace one unbroken ink route from 1 to 5 visiting all 25 squares.",
+      "themeInkHex": "#C23B2B",
+      "rows": 5,
+      "cols": 5,
+      "flavorNote": "Deliver warm morning tarts to every corner with zero crossings.",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 2,
+          "c": 0
+        },
+        {
+          "number": 2,
+          "r": 0,
+          "c": 2
+        },
+        {
+          "number": 3,
+          "r": 3,
+          "c": 3
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 4
+        },
+        {
+          "number": 5,
+          "r": 2,
+          "c": 2
+        }
+      ],
+      "solutionPath": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "completionToast": "Deliver warm morning tarts to every corner with zero crossings.",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 25,
+        "waypointCount": 5
+      }
+    },
+    {
+      "id": "zip-pack-03-alpine-funicular",
+      "order": 3,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Funicular 5×5",
+      "title": "Alpine Funicular Track 5×5",
+      "subtitle": "Trace one unbroken ink route from 1 to 5 visiting all 25 squares.",
+      "themeInkHex": "#266541",
+      "rows": 5,
+      "cols": 5,
+      "flavorNote": "Steep mountain switchbacks winding spotless through snowy pines!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 1,
+          "c": 3
+        },
+        {
+          "number": 2,
+          "r": 4,
+          "c": 4
+        },
+        {
+          "number": 3,
+          "r": 0,
+          "c": 0
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 4
+        },
+        {
+          "number": 5,
+          "r": 2,
+          "c": 2
+        }
+      ],
+      "solutionPath": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "completionToast": "Steep mountain switchbacks winding spotless through snowy pines!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 25,
+        "waypointCount": 5
+      }
+    },
+    {
+      "id": "zip-pack-04-carousel-midway",
+      "order": 4,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Midway 5×5",
+      "title": "Carousel Midway Line 5×5",
+      "subtitle": "Trace one unbroken ink route from 1 to 6 visiting all 25 squares.",
+      "themeInkHex": "#8F5E1E",
+      "rows": 5,
+      "cols": 5,
+      "flavorNote": "Six brass stops threading every fairground lantern tile cleanly!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 2,
+          "c": 0
+        },
+        {
+          "number": 2,
+          "r": 3,
+          "c": 1
+        },
+        {
+          "number": 3,
+          "r": 1,
+          "c": 3
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 0
+        },
+        {
+          "number": 5,
+          "r": 3,
+          "c": 3
+        },
+        {
+          "number": 6,
+          "r": 4,
+          "c": 2
+        }
+      ],
+      "solutionPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "completionToast": "Six brass stops threading every fairground lantern tile cleanly!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 25,
+        "waypointCount": 6
+      }
+    },
+    {
+      "id": "zip-pack-05-paris-boulevard",
+      "order": 5,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Boulevard 6×6",
+      "title": "Parisian Boulevard Tram 6×6",
+      "subtitle": "Trace one unbroken ink route from 1 to 6 visiting all 36 squares.",
+      "themeInkHex": "#1B6B6E",
+      "rows": 6,
+      "cols": 6,
+      "flavorNote": "Thirty-six cobblestone squares swept in one twilight tram run.",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 0,
+          "c": 4
+        },
+        {
+          "number": 2,
+          "r": 0,
+          "c": 3
+        },
+        {
+          "number": 3,
+          "r": 2,
+          "c": 4
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 0
+        },
+        {
+          "number": 5,
+          "r": 5,
+          "c": 5
+        },
+        {
+          "number": 6,
+          "r": 5,
+          "c": 0
+        }
+      ],
+      "solutionPath": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "completionToast": "Thirty-six cobblestone squares swept in one twilight tram run.",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 36,
+        "waypointCount": 6
+      }
+    },
+    {
+      "id": "zip-pack-06-velvet-promenade",
+      "order": 6,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Promenade 6×6",
+      "title": "Velvet Promenade Line 6×6",
+      "subtitle": "Trace one unbroken ink route from 1 to 7 visiting all 36 squares.",
+      "themeInkHex": "#653C78",
+      "rows": 6,
+      "cols": 6,
+      "flavorNote": "Seven gilded theater stops threading every velvet box tile!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 1,
+          "c": 4
+        },
+        {
+          "number": 2,
+          "r": 3,
+          "c": 5
+        },
+        {
+          "number": 3,
+          "r": 0,
+          "c": 0
+        },
+        {
+          "number": 4,
+          "r": 4,
+          "c": 1
+        },
+        {
+          "number": 5,
+          "r": 4,
+          "c": 4
+        },
+        {
+          "number": 6,
+          "r": 0,
+          "c": 3
+        },
+        {
+          "number": 7,
+          "r": 2,
+          "c": 2
+        }
+      ],
+      "solutionPath": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "completionToast": "Seven gilded theater stops threading every velvet box tile!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 36,
+        "waypointCount": 7
+      }
+    },
+    {
+      "id": "zip-pack-07-glacier-express",
+      "order": 7,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Glacier 6×6",
+      "title": "Glacier Express Circuit 6×6",
+      "subtitle": "Trace one unbroken ink route from 1 to 5 visiting all 36 squares.",
+      "themeInkHex": "#1D4E89",
+      "rows": 6,
+      "cols": 6,
+      "flavorNote": "Five ordered brass stops—strictly one 36-tile route exists!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 3,
+          "c": 3
+        },
+        {
+          "number": 2,
+          "r": 0,
+          "c": 3
+        },
+        {
+          "number": 3,
+          "r": 4,
+          "c": 4
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 1
+        },
+        {
+          "number": 5,
+          "r": 1,
+          "c": 4
+        }
+      ],
+      "solutionPath": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "completionToast": "Five ordered brass stops—strictly one 36-tile route exists!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 36,
+        "waypointCount": 5
+      }
+    },
+    {
+      "id": "zip-pack-08-grand-miniature-line",
+      "order": 8,
+      "type": "maze-zip",
+      "mode": "zip",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Grand Line 6×6",
+      "title": "Grand Miniature Express 6×6",
+      "subtitle": "Trace one unbroken ink route from 1 to 7 visiting all 36 squares.",
+      "themeInkHex": "#C23B2B",
+      "rows": 6,
+      "cols": 6,
+      "flavorNote": "Thirty-six squares linked spotless—all ten worlds served!",
+      "waypoints": [
+        {
+          "number": 1,
+          "r": 3,
+          "c": 2
+        },
+        {
+          "number": 2,
+          "r": 5,
+          "c": 4
+        },
+        {
+          "number": 3,
+          "r": 4,
+          "c": 3
+        },
+        {
+          "number": 4,
+          "r": 0,
+          "c": 0
+        },
+        {
+          "number": 5,
+          "r": 4,
+          "c": 0
+        },
+        {
+          "number": 6,
+          "r": 2,
+          "c": 4
+        },
+        {
+          "number": 7,
+          "r": 2,
+          "c": 2
+        }
+      ],
+      "solutionPath": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "completionToast": "Thirty-six squares linked spotless—all ten worlds served!",
+      "verification": {
+        "solutionCount": 1,
+        "hamiltonianPathLength": 36,
+        "waypointCount": 7
+      }
+    }
+  ]
+}

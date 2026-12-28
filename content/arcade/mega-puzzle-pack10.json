@@ -1,0 +1,11400 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade2",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-10",
+  "packTitle": "Sprint 5 Mega Puzzle Pack #10 — Arcade Vol. 2 Classics Expansion",
+  "packSubtitle": "Seventy-six mathematically proven expansion boards across all nine Arcade Vol. 2 classics: Brass Filigree (+8), Golden Thread (+12 -> 32 total!), Brass Kakuro (+8), Lantern Tents (+8), Clockwork Skyscrapers (+8), Starlight Battle (+8), Clockwork Tectonic (+8), Brass Hitori (+8), and Brass Nurikabe (+8) — 100% unique solutionCount === 1!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "brassFiligreeAdded": 8,
+    "goldenThreadAdded": 12,
+    "brassKakuroAdded": 8,
+    "lanternTentsAdded": 8,
+    "clockworkSkyscrapersAdded": 8,
+    "starlightBattleAdded": 8,
+    "clockworkTectonicAdded": 8,
+    "brassHitoriAdded": 8,
+    "brassNurikabeAdded": 8,
+    "totalBoardsAdded": 76,
+    "allUniqueSolutionProven": true,
+    "zeroDuplicatesVsArcade2": true
+  },
+  "brassFiligreeBoards": [
+    {
+      "id": "bf-13-gilded-clasp",
+      "difficulty": "easy",
+      "title": "The Gilded Clasp 5×5",
+      "subtitle": "Crisp 5×5 filigree—clear corner 0s first, then wrap every 3.",
+      "rows": 5,
+      "cols": 5,
+      "clues": [
+        [
+          2,
+          null,
+          null,
+          2,
+          null
+        ],
+        [
+          1,
+          null,
+          1,
+          null,
+          3
+        ],
+        [
+          null,
+          3,
+          2,
+          null,
+          null
+        ],
+        [
+          null,
+          2,
+          null,
+          1,
+          null
+        ],
+        [
+          1,
+          0,
+          null,
+          0,
+          0
+        ]
+      ],
+      "solutionH": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "One unbroken brass clasp—zero stray pins!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-14-pocket-scroll",
+      "difficulty": "easy",
+      "title": "Pocket Scrollwork 5×5",
+      "subtitle": "Clean 5×5 loop—lock the adjacent 3-3 pair early to anchor the ribbon.",
+      "rows": 5,
+      "cols": 5,
+      "clues": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          3,
+          null
+        ],
+        [
+          1,
+          null,
+          null,
+          3,
+          0
+        ],
+        [
+          null,
+          1,
+          null,
+          2,
+          null
+        ],
+        [
+          3,
+          null,
+          null,
+          3,
+          1
+        ]
+      ],
+      "solutionH": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Pocket scrollwork traced spotless—unbroken ring!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-15-belfry-chain",
+      "difficulty": "medium",
+      "title": "Belfry Chain 5×5",
+      "subtitle": "Balanced 5×5 filigree—prevent premature tiny sub-loops!",
+      "rows": 5,
+      "cols": 5,
+      "clues": [
+        [
+          1,
+          null,
+          1,
+          1,
+          null
+        ],
+        [
+          null,
+          1,
+          null,
+          null,
+          1
+        ],
+        [
+          null,
+          1,
+          null,
+          null,
+          1
+        ],
+        [
+          null,
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          2,
+          1,
+          3,
+          null
+        ]
+      ],
+      "solutionH": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Belfry chain closed gleaming—pure loop logic!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-16-watchcase-rim",
+      "difficulty": "medium",
+      "title": "Watchcase Rim 5×5",
+      "subtitle": "Lean 5×5 loop—ten clues bend every brass corner uniquely.",
+      "rows": 5,
+      "cols": 5,
+      "clues": [
+        [
+          null,
+          null,
+          2,
+          null,
+          null
+        ],
+        [
+          null,
+          2,
+          null,
+          1,
+          1
+        ],
+        [
+          null,
+          0,
+          1,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          1
+        ],
+        [
+          0,
+          null,
+          1,
+          null,
+          2
+        ]
+      ],
+      "solutionH": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "solutionV": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "revealToast": "Watchcase rim seated flush—not one loose wire!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-17-chronometer-coil",
+      "difficulty": "medium",
+      "title": "Chronometer Coil 6×6",
+      "subtitle": "Rich 6×6 Slitherlink—thread one continuous loop across 36 tiles.",
+      "rows": 6,
+      "cols": 6,
+      "clues": [
+        [
+          2,
+          3,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          2,
+          1,
+          null,
+          null,
+          2
+        ],
+        [
+          null,
+          1,
+          2,
+          0,
+          null,
+          3
+        ],
+        [
+          null,
+          0,
+          null,
+          null,
+          null,
+          2
+        ],
+        [
+          null,
+          0,
+          0,
+          null,
+          3,
+          null
+        ]
+      ],
+      "solutionH": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Chronometer coil complete—smooth golden loop!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-18-observatory-ring",
+      "difficulty": "spicy",
+      "title": "Observatory Filigree 6×6",
+      "subtitle": "Deep 6×6 loop—chain corner 2s and 3s around the dome.",
+      "rows": 6,
+      "cols": 6,
+      "clues": [
+        [
+          0,
+          0,
+          null,
+          3,
+          1,
+          0
+        ],
+        [
+          null,
+          null,
+          null,
+          1,
+          null,
+          null
+        ],
+        [
+          null,
+          1,
+          1,
+          null,
+          null,
+          1
+        ],
+        [
+          1,
+          null,
+          1,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          0,
+          null,
+          null,
+          2
+        ],
+        [
+          1,
+          null,
+          2,
+          null,
+          2,
+          0
+        ]
+      ],
+      "solutionH": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "revealToast": "Observatory ring aligned—every brass link closed!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-19-velvet-brooch",
+      "difficulty": "spicy",
+      "title": "Velvet Brooch 6×6",
+      "subtitle": "Spicy 6×6 filigree—zero branching, zero tiny pockets!",
+      "rows": 6,
+      "cols": 6,
+      "clues": [
+        [
+          0,
+          null,
+          1,
+          3,
+          null,
+          null
+        ],
+        [
+          0,
+          null,
+          1,
+          null,
+          null,
+          1
+        ],
+        [
+          null,
+          null,
+          null,
+          1,
+          null,
+          1
+        ],
+        [
+          0,
+          null,
+          3,
+          0,
+          null,
+          null
+        ],
+        [
+          0,
+          0,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          0,
+          null,
+          1,
+          3
+        ]
+      ],
+      "solutionH": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solutionV": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "revealToast": "Velvet Brooch gleaming—master brass wireworker!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bf-20-grand-medallion",
+      "difficulty": "spicy",
+      "title": "The Grand Medallion 6×6",
+      "subtitle": "Our spiciest 6×6 Slitherlink finale—one unique golden circuit!",
+      "rows": 6,
+      "cols": 6,
+      "clues": [
+        [
+          null,
+          2,
+          2,
+          null,
+          1,
+          null
+        ],
+        [
+          null,
+          3,
+          null,
+          null,
+          2,
+          null
+        ],
+        [
+          null,
+          null,
+          0,
+          0,
+          1,
+          null
+        ],
+        [
+          0,
+          null,
+          null,
+          null,
+          0,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          1,
+          2
+        ],
+        [
+          0,
+          null,
+          null,
+          2,
+          2,
+          2
+        ]
+      ],
+      "solutionH": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "solutionV": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "revealToast": "Twenty Brass Filigrees forged—sovereign jeweler!",
+      "kind": "brass-filigree",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "goldenThreadBoards": [
+    {
+      "id": "gt-21-artisan-bakery",
+      "difficulty": "easy",
+      "title": "Morning Boulangerie",
+      "themeClue": "Flaky layers fresh from the stone deck",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "SBRIHE",
+        "RIAOCC",
+        "ECLIOR",
+        "NASSCA",
+        "TGUEAM",
+        "BATTRE",
+        "APENOI",
+        "TISSER"
+      ],
+      "spangram": {
+        "word": "PATISSERIE",
+        "path": [
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "ECLAIRS",
+          "path": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "BRIOCHE",
+          "path": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "CROISSANT",
+          "path": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "BAGUETTE",
+          "path": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "MACARON",
+          "path": [
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Warm butter perfection—every golden pastry threaded!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-22-silver-screen",
+      "difficulty": "easy",
+      "title": "Velvet Picture Palace",
+      "themeClue": "Flickering reels inside a velvet palace",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "TCEJOR",
+        "ORTINP",
+        "IFAMEE",
+        "LMEUAM",
+        "ITEQRN",
+        "CIDROR",
+        "KRECTO",
+        "ETPOPC"
+      ],
+      "spangram": {
+        "word": "PROJECTOR",
+        "path": [
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "MATINEE",
+          "path": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "FILM",
+          "path": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "TICKET",
+          "path": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "POPCORN",
+          "path": [
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "MARQUEE",
+          "path": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "DIRECTOR",
+          "path": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Roll the credits—every matinee classic in focus!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-23-symphony-hall",
+      "difficulty": "easy",
+      "title": "Symphony Hall",
+      "themeClue": "Tuning A440 beneath gilded balconies",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "RCHEST",
+        "OEAMAR",
+        "ISTOCI",
+        "NORLCP",
+        "ACELOL",
+        "PABNIO",
+        "MSSOLV",
+        "ITNOOI"
+      ],
+      "spangram": {
+        "word": "ORCHESTRA",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "PICCOLO",
+          "path": [
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "VIOLIN",
+          "path": [
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "BASSOON",
+          "path": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "TIMPANI",
+          "path": [
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "MAESTRO",
+          "path": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "CELLO",
+          "path": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Standing ovation—every concert chair in crisp tune!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-24-mountain-rail",
+      "difficulty": "easy",
+      "title": "Mountain Switchback",
+      "themeClue": "Climbing granite passes on iron tracks",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "AREARE",
+        "LSTMTS",
+        "UUTELT",
+        "CNLLOD",
+        "INEACN",
+        "NOOBAO",
+        "USAIVG",
+        "FEDUCT"
+      ],
+      "spangram": {
+        "word": "FUNICULAR",
+        "path": [
+          [
+            7,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "VIADUCT",
+          "path": [
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "GONDOLA",
+          "path": [
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "CABOOSE",
+          "path": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "STEAM",
+          "path": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "TRESTLE",
+          "path": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "TUNNEL",
+          "path": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "revealToast": "All aboard—every alpine pass linked right on schedule!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-25-woodworking-bench",
+      "difficulty": "medium",
+      "title": "Master Joiner's Bench",
+      "themeClue": "Hand-cut timber joints & bright curls",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "ACTSUD",
+        "RLMALW",
+        "PIAELA",
+        "EETTVS",
+        "NVHCAR",
+        "TOIENN",
+        "RDSLAI",
+        "YLEPHS"
+      ],
+      "spangram": {
+        "word": "CARPENTRY",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "SAWDUST",
+          "path": [
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "MALLET",
+          "path": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "VARNISH",
+          "path": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "PLANE",
+          "path": [
+            [
+              7,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "CHISEL",
+          "path": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "DOVETAIL",
+          "path": [
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Squared dead true—every workbench tool accounted for!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-26-celestial-nav",
+      "difficulty": "medium",
+      "title": "Celestial Navigation",
+      "themeClue": "Charting midnight seas by starlight",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "STROBE",
+        "ANOLAC",
+        "ESZIRO",
+        "XSALOM",
+        "TIROHP",
+        "ANHPHA",
+        "ZTTRTS",
+        "ENIONS"
+      ],
+      "spangram": {
+        "word": "ASTROLABE",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "COMPASS",
+          "path": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "NORTH",
+          "path": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "HORIZON",
+          "path": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "SEXTANT",
+          "path": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "ZENITH",
+          "path": [
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "POLARIS",
+          "path": [
+            [
+              5,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "revealToast": "True bearing locked—smooth sailing under bright stars!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-27-grand-carousel",
+      "difficulty": "medium",
+      "title": "Grand Fairground Ring",
+      "themeClue": "Painted horses spinning to brass pipes",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "KCNRET",
+        "EITLAN",
+        "TSPEAN",
+        "POINNT",
+        "EMLLAC",
+        "LIAYST",
+        "EDWACE",
+        "SUORDE"
+      ],
+      "spangram": {
+        "word": "CALLIOPE",
+        "path": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "LANTERN",
+          "path": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "TICKETS",
+          "path": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "PENNANT",
+          "path": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "MIDWAY",
+          "path": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "STEED",
+          "path": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "CAROUSEL",
+          "path": [
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Catch the brass ring—every midway light spinning bright!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-28-artisan-creamery",
+      "difficulty": "medium",
+      "title": "Artisan Fromagerie",
+      "themeClue": "Aged wheels sliced off marble slabs",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "YREMAE",
+        "RIORCR",
+        "OCNADD",
+        "TTACHE",
+        "AAMORA",
+        "SGRUIN",
+        "IOEYTN",
+        "AGREFO"
+      ],
+      "spangram": {
+        "word": "CREAMERY",
+        "path": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "CHEDDAR",
+          "path": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "RICOTTA",
+          "path": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "ASIAGO",
+          "path": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "GRUYERE",
+          "path": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "FONTINA",
+          "path": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "ROMANO",
+          "path": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Fine tasting flight—every artisan wheel cleanly plated!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-29-letterpress-print",
+      "difficulty": "spicy",
+      "title": "Copper Printmaker's Shop",
+      "themeClue": "Hand-inked metal blocks & cotton rag",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "ELCDIO",
+        "TTUOLL",
+        "TEWOOI",
+        "EPYTFN",
+        "RINGLO",
+        "PHCTLC",
+        "RSIEEU",
+        "ESNKWT"
+      ],
+      "spangram": {
+        "word": "LETTERPRESS",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "ETCHING",
+          "path": [
+            [
+              6,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "TYPE",
+          "path": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "WOODCUT",
+          "path": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "INKWELL",
+          "path": [
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "FOLIO",
+          "path": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "LINOCUT",
+          "path": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Crisp ink proof pulled—every press block spotless!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-30-opera-house",
+      "difficulty": "spicy",
+      "title": "Grand Opera House",
+      "themeClue": "Velvet boxes & soaring high notes",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "NOTOCO",
+        "ABINNR",
+        "RAREEE",
+        "PERBIL",
+        "OTTOAI",
+        "SIRATN",
+        "EACURO",
+        "RUTREV"
+      ],
+      "spangram": {
+        "word": "OVERTURE",
+        "path": [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "SOPRANO",
+          "path": [
+            [
+              5,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "BARITONE",
+          "path": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "ENCORE",
+          "path": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "LIBRETTO",
+          "path": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "ARIA",
+          "path": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "CURTAIN",
+          "path": [
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Bravo! Every golden aria threaded before curtain call!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-31-spice-bazaar",
+      "difficulty": "spicy",
+      "title": "Spice Bazaar",
+      "themeClue": "Aromatic jars lining copper shelves",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "CARDAM",
+        "ANICMO",
+        "KNACEM",
+        "IRMIRR",
+        "APOINU",
+        "PENGGT",
+        "ISNREG",
+        "NAUTME"
+      ],
+      "spangram": {
+        "word": "CARDAMOM",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "ANISE",
+          "path": [
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "word": "PAPRIKA",
+          "path": [
+            [
+              5,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "CINNAMON",
+          "path": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "GINGER",
+          "path": [
+            [
+              5,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        },
+        {
+          "word": "NUTMEG",
+          "path": [
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "word": "TURMERIC",
+          "path": [
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Fragrant cabinet sorted—every precious spice sealed!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "gt-32-winter-games",
+      "difficulty": "spicy",
+      "title": "Alpine Winter Games",
+      "themeClue": "Carving crisp powder on frosty slopes",
+      "rows": 8,
+      "cols": 6,
+      "grid": [
+        "WNHILL",
+        "OILRUC",
+        "DNGSKA",
+        "DEIBGT",
+        "SLATNI",
+        "BOLHLA",
+        "LBONSL",
+        "UGOMMO"
+      ],
+      "spangram": {
+        "word": "DOWNHILL",
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "themeWords": [
+        {
+          "word": "SLALOM",
+          "path": [
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "MOGUL",
+          "path": [
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "BOBSLED",
+          "path": [
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "word": "CURLING",
+          "path": [
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "word": "SKATING",
+          "path": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "word": "BIATHLON",
+          "path": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "revealToast": "Gold-medal run—all thirty-two Golden Threads mastered!",
+      "kind": "golden-thread",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "brassKakuroBoards": [
+    {
+      "id": "bk-13-teller-brass",
+      "difficulty": "easy",
+      "title": "Brass Teller Slip 5×5",
+      "subtitle": "Crisp 5×5 cross-sum—spot forced 1+2 pairs first to unlock the grid.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "clue",
+            "down": 7
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 13
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "clue",
+            "down": 7
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ]
+      ],
+      "revealToast": "Ledger balanced cleanly to the very last brass digit!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-14-mint-tally",
+      "difficulty": "easy",
+      "title": "Mint Tally 5×5",
+      "subtitle": "Warm 5×5 Kakuro—distinct 1–9 digits across every run.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 24
+          },
+          {
+            "type": "clue",
+            "down": 4
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9,
+            "down": 18
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 20,
+            "down": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 3
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Mint Tally squared spotless—zero colliding digits!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-15-watchbench-sum",
+      "difficulty": "medium",
+      "title": "Watchbench Sums 5×5",
+      "subtitle": "Sleek 5×5 cross-sum—pair corners with four-cell runs.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 20
+          },
+          {
+            "type": "clue",
+            "down": 20
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 5
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 10
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 19
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 15
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Every brass spring counted—spotless horology math!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-16-vault-balance",
+      "difficulty": "medium",
+      "title": "Vault Balance 5×5",
+      "subtitle": "Clever 5×5 Kakuro—interlocking sums lock without guessing.",
+      "rows": 5,
+      "cols": 5,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 21
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 16,
+            "down": 7
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 15
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Vault Balance closed tight—every sum verified!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-17-foundry-ledger",
+      "difficulty": "medium",
+      "title": "Foundry Ledger 6×6",
+      "subtitle": "Rich 6×6 cross-sum—start from tight two-cell corners!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "clue",
+            "down": 13
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 14
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "clue",
+            "down": 17
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 21
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 8
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          }
+        ]
+      ],
+      "revealToast": "Foundry Ledger gleaming—every column balanced!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-18-treasury-cross",
+      "difficulty": "spicy",
+      "title": "Treasury Crossbeam 6×6",
+      "subtitle": "Deep 6×6 Kakuro—chain unique digit intersections cleanly.",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 23
+          },
+          {
+            "type": "clue",
+            "down": 3
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 11,
+            "down": 24
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 18,
+            "down": 13
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 1
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 22,
+            "down": 3
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 11
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 4
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Treasury Crossbeam locked true—pure arithmetic mastery!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-19-gilded-abacus",
+      "difficulty": "spicy",
+      "title": "Gilded Abacus 6×6",
+      "subtitle": "Crisp 6×6 cross-sum—pair forced 3s with interlocking four-cell runs!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 18
+          },
+          {
+            "type": "clue",
+            "down": 26
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 3
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "clue",
+            "down": 13
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 20
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 3
+          },
+          {
+            "type": "clue",
+            "down": 3
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 12
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Gilded Abacus tallied spotless—not one slip!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bk-20-grand-exchequer",
+      "difficulty": "spicy",
+      "title": "The Grand Exchequer 6×6",
+      "subtitle": "Our finest 6×6 Kakuro finale—uniquely determined to the cent!",
+      "rows": 6,
+      "cols": 6,
+      "cells": [
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "down": 22
+          },
+          {
+            "type": "clue",
+            "down": 15
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 13,
+            "down": 26
+          },
+          {
+            "type": "open",
+            "solution": 4
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "solid"
+          },
+          {
+            "type": "clue",
+            "across": 9,
+            "down": 16
+          },
+          {
+            "type": "open",
+            "solution": 2
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 6
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 24
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 16
+          },
+          {
+            "type": "open",
+            "solution": 1
+          },
+          {
+            "type": "open",
+            "solution": 7
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ],
+        [
+          {
+            "type": "clue",
+            "across": 17
+          },
+          {
+            "type": "open",
+            "solution": 8
+          },
+          {
+            "type": "open",
+            "solution": 9
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          },
+          {
+            "type": "solid"
+          }
+        ]
+      ],
+      "revealToast": "Twenty Kakuro ledgers balanced—master accountant!",
+      "kind": "brass-kakuro",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "lanternTentsBoards": [
+    {
+      "id": "lt-13-willow-glade",
+      "difficulty": "easy",
+      "title": "Willow Glade 6×6",
+      "subtitle": "Breezy 6×6 grove—pitch one lantern tent beside every tree.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        2,
+        0,
+        2,
+        0,
+        0,
+        3
+      ],
+      "colClues": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "trees": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Seven glowing tents pitched spotless under the willows!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-14-aspen-hollow",
+      "difficulty": "easy",
+      "title": "Aspen Hollow 6×6",
+      "subtitle": "Crisp 6×6 woodland—zero-count rows clear the grass fast!",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "colClues": [
+        1,
+        1,
+        2,
+        0,
+        2,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Aspen Hollow lit warm—not a single tent touching!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-15-fir-overlook",
+      "difficulty": "medium",
+      "title": "Silver Fir Overlook 6×6",
+      "subtitle": "Rich 6×6 camp—eight lantern tents paired 1-to-1 with pines.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "colClues": [
+        2,
+        0,
+        3,
+        0,
+        2,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Eight canvas lanterns glowing bright across the ridge!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-16-cypress-bend",
+      "difficulty": "medium",
+      "title": "Cypress Bend 6×6",
+      "subtitle": "Tight 6×6 grove—use diagonal halos to lock every clearing.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        2,
+        0,
+        3,
+        0,
+        1,
+        2
+      ],
+      "colClues": [
+        1,
+        2,
+        1,
+        2,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Cypress Bend settled—every tree sheltered for dusk!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-17-larch-terrace",
+      "difficulty": "medium",
+      "title": "Golden Larch Terrace 7×7",
+      "subtitle": "Expansive 7×7 meadow—nine lantern tents paired cleanly.",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1
+      ],
+      "colClues": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "revealToast": "Nine golden lanterns lit—smooth twilight encampment!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-18-hemlock-pass",
+      "difficulty": "spicy",
+      "title": "Hemlock Pass 7×7",
+      "subtitle": "Deep 7×7 camp—ten trees, ten non-touching tents, zero guesses!",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        3,
+        0,
+        3,
+        0,
+        2,
+        0,
+        2
+      ],
+      "colClues": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Hemlock Pass glowing calm across forty-nine squares!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-19-redwood-basin",
+      "difficulty": "spicy",
+      "title": "Redwood Basin 7×7",
+      "subtitle": "Spicy 7×7 woodland—chain row counts with isolated trees!",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        3
+      ],
+      "colClues": [
+        3,
+        0,
+        1,
+        3,
+        0,
+        0,
+        3
+      ],
+      "trees": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Redwood Basin pitched clean—pure campcraft logic!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "lt-20-grand-timberline",
+      "difficulty": "spicy",
+      "title": "Grand Timberline 7×7",
+      "subtitle": "Eleven tents across 7×7—our grandest twilight meadow!",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        2
+      ],
+      "colClues": [
+        3,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Twenty Lantern Groves pitched—master trail guide!",
+      "kind": "lantern-tents",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "clockworkSkyscrapersBoards": [
+    {
+      "id": "cs-13-brass-belfries",
+      "difficulty": "easy",
+      "title": "Brass Belfry Row",
+      "subtitle": "Breezy 5×5 skyline—anchor every tallest 5-spire behind a '1' clue.",
+      "size": 5,
+      "top": [
+        4,
+        2,
+        1,
+        null,
+        null
+      ],
+      "bottom": [
+        null,
+        null,
+        3,
+        2,
+        2
+      ],
+      "left": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "right": [
+        3,
+        4,
+        null,
+        1,
+        null
+      ],
+      "solution": [
+        [
+          2,
+          1,
+          5,
+          4,
+          3
+        ],
+        [
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Five gilded belfries aligned spotless along the horizon!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-14-harbor-spires",
+      "difficulty": "easy",
+      "title": "Harbor Spire Quay",
+      "subtitle": "Clean 5×5 waterfront skyline—anchor tall 5-spires from '1' clues, then narrow '4' lanes.",
+      "size": 5,
+      "top": [
+        3,
+        1,
+        null,
+        null,
+        3
+      ],
+      "bottom": [
+        2,
+        null,
+        1,
+        null,
+        null
+      ],
+      "left": [
+        2,
+        3,
+        null,
+        1,
+        2
+      ],
+      "right": [
+        4,
+        2,
+        null,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          4,
+          2,
+          3,
+          1,
+          5
+        ],
+        [
+          5,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          1,
+          5,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Harbor skyline standing tall—every view count verified!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-15-lantern-terrace",
+      "difficulty": "medium",
+      "title": "Lantern Terrace",
+      "subtitle": "Balanced 5×5 skyline—cross-check top and side sightlines.",
+      "size": 5,
+      "top": [
+        null,
+        2,
+        3,
+        1,
+        2
+      ],
+      "bottom": [
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "left": [
+        3,
+        5,
+        2,
+        2,
+        null
+      ],
+      "right": [
+        2,
+        null,
+        null,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        [
+          4,
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          3,
+          4,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Lantern towers lit clean—zero blocked sightlines!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-16-clockmaker-ridge",
+      "difficulty": "medium",
+      "title": "Clockmaker's Ridge",
+      "subtitle": "Crisp 5×5 horology skyline—pair '2' clues with 5-tower placement.",
+      "size": 5,
+      "top": [
+        3,
+        null,
+        null,
+        3,
+        1
+      ],
+      "bottom": [
+        null,
+        null,
+        2,
+        1,
+        3
+      ],
+      "left": [
+        null,
+        2,
+        2,
+        null,
+        2
+      ],
+      "right": [
+        null,
+        3,
+        2,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        [
+          5,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Clockmaker's Ridge rising true—every brass spire exact!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-17-observatory-peaks",
+      "difficulty": "medium",
+      "title": "Observatory Peaks",
+      "subtitle": "Sharp 5×5 elevation puzzle—lean on hidden 4s and 5s.",
+      "size": 5,
+      "top": [
+        null,
+        3,
+        null,
+        3,
+        3
+      ],
+      "bottom": [
+        4,
+        2,
+        null,
+        null,
+        null
+      ],
+      "left": [
+        2,
+        null,
+        2,
+        2,
+        3
+      ],
+      "right": [
+        2,
+        null,
+        null,
+        null,
+        null
+      ],
+      "solution": [
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          5
+        ]
+      ],
+      "revealToast": "All twenty-five domes and spires calibrated to perfection!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-18-velvet-skyline",
+      "difficulty": "spicy",
+      "title": "Velvet Theater Skyline",
+      "subtitle": "Lean-clue 5×5 challenge—deduce unseen rows with pure logic!",
+      "size": 5,
+      "top": [
+        null,
+        null,
+        2,
+        null,
+        null
+      ],
+      "bottom": [
+        3,
+        null,
+        1,
+        3,
+        null
+      ],
+      "left": [
+        null,
+        5,
+        2,
+        null,
+        3
+      ],
+      "right": [
+        3,
+        null,
+        null,
+        null,
+        2
+      ],
+      "solution": [
+        [
+          5,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "revealToast": "Curtain up—every theater roof standing at exact height!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-19-alpine-towers",
+      "difficulty": "spicy",
+      "title": "Alpine Bell Towers",
+      "subtitle": "Minimal-clue 5×5 summit—zero guessing across twenty-five tiles.",
+      "size": 5,
+      "top": [
+        3,
+        null,
+        3,
+        null,
+        null
+      ],
+      "bottom": [
+        3,
+        1,
+        null,
+        3,
+        null
+      ],
+      "left": [
+        4,
+        null,
+        null,
+        2,
+        null
+      ],
+      "right": [
+        null,
+        null,
+        null,
+        2,
+        2
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        [
+          3,
+          1,
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          1,
+          5,
+          3,
+          2,
+          4
+        ]
+      ],
+      "revealToast": "Alpine ridge charted cold—unmistakable skyline mastery!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "cs-20-grand-horizon",
+      "difficulty": "spicy",
+      "title": "The Grand Horizon",
+      "subtitle": "Our leanest 5×5 Skyscrapers finale—pure sightline precision!",
+      "size": 5,
+      "top": [
+        null,
+        null,
+        4,
+        1,
+        null
+      ],
+      "bottom": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "left": [
+        3,
+        2,
+        null,
+        null,
+        2
+      ],
+      "right": [
+        null,
+        null,
+        3,
+        3,
+        3
+      ],
+      "solution": [
+        [
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          1,
+          5,
+          3,
+          4,
+          2
+        ]
+      ],
+      "revealToast": "Twenty Skyscrapers conquered—master skyline architect!",
+      "kind": "clockwork-skyscrapers",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "starlightBattleBoards": [
+    {
+      "id": "sb-13-solstice-ring",
+      "difficulty": "easy",
+      "title": "Solstice Ring 6×6",
+      "subtitle": "Breezy 6×6 star chart—place 1 brass star per row, column, and region.",
+      "size": 6,
+      "starsPerUnit": 1,
+      "regions": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          4,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Six solstice stars placed cleanly—zero touching beams!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-14-meridian-glass",
+      "difficulty": "easy",
+      "title": "Meridian Glass 6×6",
+      "subtitle": "Crisp 6×6 celestial chart—spot compact regions first.",
+      "size": 6,
+      "starsPerUnit": 1,
+      "regions": [
+        [
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          2,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          5,
+          5,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Meridian Glass aligned—six uncontested stars glowing!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-15-lantern-prism",
+      "difficulty": "medium",
+      "title": "Lantern Prism 6×6",
+      "subtitle": "Balanced 6×6 star puzzle—use 8-way halos to clear corridors.",
+      "size": 6,
+      "starsPerUnit": 1,
+      "regions": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          5,
+          3,
+          3
+        ],
+        [
+          2,
+          4,
+          5,
+          5,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          5,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Lantern Prism charted spotless—pure celestial logic!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-16-astrolabe-arc",
+      "difficulty": "medium",
+      "title": "Astrolabe Arc 6×6",
+      "subtitle": "Sleek 6×6 star chart—deduce every crown with zero guesses.",
+      "size": 6,
+      "starsPerUnit": 1,
+      "regions": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          5,
+          5,
+          2,
+          4
+        ],
+        [
+          5,
+          3,
+          5,
+          5,
+          2,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          2,
+          2,
+          2
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Astrolabe Arc locked bright—not one neighbor rub!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-17-twin-nebula",
+      "difficulty": "medium",
+      "title": "Twin Nebula 8×8",
+      "subtitle": "2-star 8×8 star chart—seat 2 non-touching stars per row, col, and region!",
+      "size": 8,
+      "starsPerUnit": 2,
+      "regions": [
+        [
+          3,
+          3,
+          3,
+          3,
+          4,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          4,
+          6,
+          6,
+          6
+        ],
+        [
+          2,
+          1,
+          2,
+          2,
+          0,
+          6,
+          6,
+          6
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          6,
+          6
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          7,
+          7,
+          6,
+          7
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          7,
+          7,
+          7
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "revealToast": "Sixteen twin stars glowing clean across eight regions!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-18-zenith-orrery",
+      "difficulty": "spicy",
+      "title": "Zenith Orrery 8×8",
+      "subtitle": "Deep 2-star 8×8 challenge—use 2×2 crowding blocks to lock corners.",
+      "size": 8,
+      "starsPerUnit": 2,
+      "regions": [
+        [
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        [
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          3,
+          2,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "revealToast": "Zenith Orrery charted spotless—master navigator!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-19-equinox-vault",
+      "difficulty": "spicy",
+      "title": "Equinox Vault 8×8",
+      "subtitle": "Spicy 2-star 8×8 celestial grid—pure elimination across 64 squares!",
+      "size": 8,
+      "starsPerUnit": 2,
+      "regions": [
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          7,
+          7,
+          7,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          7,
+          7,
+          6,
+          6,
+          6,
+          4,
+          4,
+          4
+        ],
+        [
+          7,
+          6,
+          6,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          7,
+          6,
+          6,
+          4,
+          4,
+          5,
+          4,
+          4
+        ],
+        [
+          7,
+          7,
+          7,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "revealToast": "Equinox Vault aligned—sixteen stars shining apart!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "sb-20-grand-planetarium",
+      "difficulty": "spicy",
+      "title": "Grand Planetarium 8×8",
+      "subtitle": "Our spiciest 2-star 8×8 finale—every constellation uniquely fixed!",
+      "size": 8,
+      "starsPerUnit": 2,
+      "regions": [
+        [
+          1,
+          1,
+          0,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        [
+          1,
+          1,
+          0,
+          7,
+          7,
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          6,
+          6,
+          6,
+          5
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          6,
+          4,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          6,
+          4,
+          4,
+          5
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          2,
+          2,
+          2,
+          4,
+          5,
+          5
+        ],
+        [
+          2,
+          3,
+          3,
+          3,
+          2,
+          4,
+          4,
+          4
+        ]
+      ],
+      "solutionStars": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "revealToast": "Twenty Starlight Battles solved—sovereign astronomer!",
+      "kind": "starlight-battle",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "clockworkTectonicBoards": [
+    {
+      "id": "ct-13-brass-geodes",
+      "difficulty": "easy",
+      "title": "Brass Geodes 6×6",
+      "subtitle": "Breezy 6×6 Suguru—fill every bold chamber 1..K with zero touching equals.",
+      "rows": 6,
+      "cols": 6,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          2,
+          2,
+          1,
+          4,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          1,
+          4,
+          7,
+          5
+        ],
+        [
+          6,
+          2,
+          1,
+          4,
+          7,
+          5
+        ],
+        [
+          6,
+          6,
+          1,
+          4,
+          7,
+          5
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          5,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          4,
+          3,
+          4,
+          5,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          4
+        ],
+        [
+          3,
+          5,
+          4,
+          3,
+          5,
+          3
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          3,
+          4,
+          5,
+          4,
+          3,
+          4
+        ],
+        [
+          2,
+          1,
+          3,
+          2,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Every brass geode packed cleanly—zero colliding digits!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-14-enamel-shards",
+      "difficulty": "easy",
+      "title": "Enamel Shards 6×6",
+      "subtitle": "Crisp 6×6 Tectonic—anchor small two- and three-cell chambers first.",
+      "rows": 6,
+      "cols": 6,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          6,
+          7,
+          7,
+          7,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          6,
+          6,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          3,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          3,
+          5,
+          5,
+          5
+        ],
+        [
+          2,
+          3,
+          3,
+          8,
+          5,
+          5
+        ]
+      ],
+      "givens": [
+        [
+          5,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          1,
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4,
+          1,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          5,
+          3,
+          5,
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          1,
+          4,
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Enamel Shards seated spotless—pure region deduction!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-15-gear-strata",
+      "difficulty": "medium",
+      "title": "Gearbox Strata 6×6",
+      "subtitle": "Balanced 6×6 plates—watch 8-way corner neighbors across borders.",
+      "rows": 6,
+      "cols": 6,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          6,
+          6,
+          6,
+          6,
+          3,
+          3
+        ],
+        [
+          4,
+          1,
+          6,
+          2,
+          3,
+          3
+        ],
+        [
+          4,
+          1,
+          1,
+          2,
+          5,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          8,
+          0,
+          0,
+          7,
+          7
+        ]
+      ],
+      "givens": [
+        [
+          0,
+          3,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          4,
+          3,
+          2,
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          1,
+          5,
+          4,
+          5,
+          1
+        ],
+        [
+          4,
+          2,
+          3,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          1,
+          5,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          3,
+          5
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Gearbox Strata locked flush—not one numeral touching!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-16-mosaic-vault",
+      "difficulty": "medium",
+      "title": "Mosaic Vault 6×6",
+      "subtitle": "Lean 6×6 Tectonic—eight crisp givens unlock all thirty-six cells!",
+      "rows": 6,
+      "cols": 6,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          2,
+          6,
+          6,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          7,
+          7,
+          7,
+          3,
+          4,
+          4
+        ],
+        [
+          7,
+          5,
+          5,
+          3,
+          3,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          3,
+          3,
+          4
+        ]
+      ],
+      "givens": [
+        [
+          5,
+          0,
+          0,
+          4,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          3,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          5,
+          2,
+          1,
+          4,
+          2,
+          5
+        ],
+        [
+          1,
+          3,
+          5,
+          3,
+          1,
+          3
+        ],
+        [
+          4,
+          2,
+          1,
+          2,
+          4,
+          2
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          3,
+          5
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          4,
+          3,
+          4,
+          3,
+          4
+        ]
+      ],
+      "revealToast": "Mosaic Vault balanced spotless—zero guesswork!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-17-slate-chambers",
+      "difficulty": "medium",
+      "title": "Slate Chambers 7×7",
+      "subtitle": "Rich 7×7 Suguru—chain five-cell chambers across the slate.",
+      "rows": 7,
+      "cols": 7,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          6,
+          6,
+          5,
+          5,
+          5,
+          2,
+          2
+        ],
+        [
+          6,
+          6,
+          5,
+          5,
+          9,
+          2,
+          2
+        ],
+        [
+          6,
+          0,
+          3,
+          3,
+          9,
+          9,
+          2
+        ],
+        [
+          10,
+          0,
+          0,
+          3,
+          3,
+          7,
+          7
+        ],
+        [
+          4,
+          0,
+          0,
+          3,
+          1,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          1,
+          1,
+          1,
+          8,
+          11
+        ],
+        [
+          4,
+          4,
+          1,
+          8,
+          8,
+          8,
+          11
+        ]
+      ],
+      "givens": [
+        [
+          3,
+          0,
+          5,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          3,
+          2
+        ]
+      ],
+      "solution": [
+        [
+          3,
+          1,
+          5,
+          1,
+          4,
+          1,
+          3
+        ],
+        [
+          5,
+          4,
+          2,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          3,
+          1,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          5,
+          2,
+          5,
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1,
+          3,
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          5,
+          2,
+          4,
+          5,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          3,
+          1,
+          2,
+          3,
+          2
+        ]
+      ],
+      "revealToast": "Forty-nine slate chambers filled—zero neighbor clashes!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-18-quarry-plates",
+      "difficulty": "spicy",
+      "title": "Quarry Plates 7×7",
+      "subtitle": "Deep 7×7 Tectonic—use hidden singles inside tight chambers.",
+      "rows": 7,
+      "cols": 7,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          9
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          11,
+          4,
+          5,
+          3,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4,
+          5,
+          5,
+          7,
+          7
+        ],
+        [
+          10,
+          4,
+          6,
+          6,
+          5,
+          7,
+          1
+        ],
+        [
+          10,
+          10,
+          6,
+          6,
+          5,
+          1,
+          1
+        ],
+        [
+          10,
+          10,
+          6,
+          8,
+          8,
+          1,
+          1
+        ]
+      ],
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          4,
+          3,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          5,
+          2,
+          1,
+          4,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          3,
+          5,
+          2,
+          4
+        ],
+        [
+          5,
+          1,
+          5,
+          2,
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          3,
+          4,
+          5,
+          4,
+          1
+        ],
+        [
+          5,
+          1,
+          5,
+          2,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          3,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      ],
+      "revealToast": "Quarry Plates fitted clean—master tectonic mason!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-19-cathedral-tile",
+      "difficulty": "spicy",
+      "title": "Cathedral Tilework 7×7",
+      "subtitle": "Spicy 7×7 mosaic—twelve givens determine every numeral uniquely!",
+      "rows": 7,
+      "cols": 7,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          10,
+          10,
+          7,
+          7,
+          6,
+          6,
+          6
+        ],
+        [
+          10,
+          7,
+          7,
+          3,
+          11,
+          6,
+          6
+        ],
+        [
+          4,
+          9,
+          9,
+          3,
+          3,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          9,
+          3,
+          3,
+          5,
+          5
+        ],
+        [
+          4,
+          0,
+          9,
+          9,
+          2,
+          8,
+          8
+        ],
+        [
+          4,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "givens": [
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          1
+        ],
+        [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          1,
+          4,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          3,
+          5,
+          2,
+          5,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          4,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          5,
+          1,
+          2,
+          5,
+          2,
+          1
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          1,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          3,
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Cathedral Tilework gleaming—zero colliding digits!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "ct-20-grand-monolith",
+      "difficulty": "spicy",
+      "title": "The Grand Monolith 7×7",
+      "subtitle": "Our spiciest 7×7 Tectonic finale—pure neighborhood logic!",
+      "rows": 7,
+      "cols": 7,
+      "maxRegionSize": 5,
+      "regions": [
+        [
+          1,
+          1,
+          1,
+          8,
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1,
+          10,
+          8,
+          5,
+          5,
+          9
+        ],
+        [
+          10,
+          10,
+          10,
+          8,
+          0,
+          0,
+          9
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          4,
+          3,
+          3,
+          2,
+          11,
+          7,
+          7
+        ],
+        [
+          4,
+          2,
+          2,
+          2,
+          6,
+          6,
+          7
+        ],
+        [
+          4,
+          4,
+          2,
+          6,
+          6,
+          6,
+          7
+        ]
+      ],
+      "givens": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          4,
+          3,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1
+        ]
+      ],
+      "solution": [
+        [
+          1,
+          3,
+          2,
+          1,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          2
+        ],
+        [
+          2,
+          3,
+          1,
+          2,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          5,
+          4,
+          5,
+          4,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          3,
+          1,
+          5,
+          3
+        ],
+        [
+          1,
+          5,
+          1,
+          4,
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          3,
+          2,
+          5,
+          1,
+          3,
+          1
+        ]
+      ],
+      "revealToast": "Twenty Tectonic plates mastered—sovereign geologist!",
+      "kind": "clockwork-tectonic",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "brassHitoriBoards": [
+    {
+      "id": "bh-13-typecase-six",
+      "difficulty": "easy",
+      "title": "Typecase Tray 6×6",
+      "subtitle": "Breezy 6×6 Hitori—shade duplicates, keep white cells connected.",
+      "size": 6,
+      "numbers": [
+        [
+          2,
+          5,
+          2,
+          4,
+          6,
+          6
+        ],
+        [
+          1,
+          5,
+          5,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          6,
+          3,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          2,
+          4,
+          6,
+          3,
+          5
+        ],
+        [
+          6,
+          1,
+          2,
+          5,
+          4,
+          4
+        ],
+        [
+          4,
+          5,
+          6,
+          6,
+          5,
+          2
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "revealToast": "Clean proof sheet—every duplicate stamped out!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-14-galley-press",
+      "difficulty": "easy",
+      "title": "Galley Press 6×6",
+      "subtitle": "Crisp 6×6 Hitori—spot ABA sandwiches to lock centers white!",
+      "size": 6,
+      "numbers": [
+        [
+          1,
+          5,
+          4,
+          3,
+          3,
+          6
+        ],
+        [
+          3,
+          6,
+          5,
+          2,
+          6,
+          5
+        ],
+        [
+          1,
+          6,
+          3,
+          6,
+          2,
+          5
+        ],
+        [
+          2,
+          3,
+          6,
+          5,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          6,
+          3,
+          3,
+          4
+        ],
+        [
+          4,
+          1,
+          2,
+          6,
+          5,
+          1
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Galley Press balanced—one unbroken ivory field!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-15-foundry-proof",
+      "difficulty": "medium",
+      "title": "Foundry Proof 6×6",
+      "subtitle": "Sharp 6×6 Hitori—use corner pairs and non-touching rules.",
+      "size": 6,
+      "numbers": [
+        [
+          3,
+          1,
+          2,
+          5,
+          3,
+          3
+        ],
+        [
+          4,
+          5,
+          1,
+          2,
+          6,
+          1
+        ],
+        [
+          5,
+          4,
+          1,
+          2,
+          3,
+          2
+        ],
+        [
+          1,
+          5,
+          5,
+          4,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          5,
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          5,
+          4,
+          3,
+          1,
+          5
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "revealToast": "Foundry Proof spotless—zero duplicate numerals!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-16-brass-ledger",
+      "difficulty": "medium",
+      "title": "Brass Ledger 6×6",
+      "subtitle": "Tight 6×6 Hitori—watch white connectivity around the edges.",
+      "size": 6,
+      "numbers": [
+        [
+          2,
+          3,
+          6,
+          6,
+          4,
+          2
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          1,
+          3,
+          1
+        ],
+        [
+          5,
+          1,
+          6,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          4,
+          4,
+          2,
+          1,
+          6
+        ],
+        [
+          4,
+          6,
+          1,
+          3,
+          3,
+          2
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Brass Ledger audited—pure pressroom precision!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-17-broadsheet-seven",
+      "difficulty": "medium",
+      "title": "Broadsheet Proof 7×7",
+      "subtitle": "Expansive 7×7 Hitori—chain triples and white bridges cleanly.",
+      "size": 7,
+      "numbers": [
+        [
+          4,
+          1,
+          7,
+          1,
+          5,
+          3,
+          5
+        ],
+        [
+          4,
+          6,
+          3,
+          4,
+          3,
+          3,
+          7
+        ],
+        [
+          3,
+          4,
+          2,
+          7,
+          7,
+          6,
+          1
+        ],
+        [
+          2,
+          6,
+          4,
+          7,
+          6,
+          7,
+          5
+        ],
+        [
+          6,
+          5,
+          3,
+          1,
+          5,
+          7,
+          4
+        ],
+        [
+          2,
+          2,
+          6,
+          6,
+          4,
+          5,
+          4
+        ],
+        [
+          5,
+          7,
+          6,
+          3,
+          4,
+          4,
+          2
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Broadsheet locked crisp across forty-nine squares!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-18-linotype-folio",
+      "difficulty": "spicy",
+      "title": "Linotype Folio 7×7",
+      "subtitle": "Deep 7×7 Hitori—prevent isolated white pockets on every move!",
+      "size": 7,
+      "numbers": [
+        [
+          3,
+          4,
+          2,
+          1,
+          5,
+          6,
+          2
+        ],
+        [
+          6,
+          3,
+          2,
+          6,
+          2,
+          5,
+          6
+        ],
+        [
+          6,
+          2,
+          3,
+          3,
+          4,
+          7,
+          1
+        ],
+        [
+          7,
+          1,
+          3,
+          7,
+          2,
+          2,
+          5
+        ],
+        [
+          7,
+          5,
+          6,
+          5,
+          2,
+          1,
+          6
+        ],
+        [
+          2,
+          7,
+          1,
+          5,
+          7,
+          3,
+          6
+        ],
+        [
+          5,
+          2,
+          1,
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Linotype Folio spotless—not one touching ink block!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-19-edition-block",
+      "difficulty": "spicy",
+      "title": "First-Edition Block 7×7",
+      "subtitle": "Spicy 7×7 Hitori—pure sandwich and bridge deduction!",
+      "size": 7,
+      "numbers": [
+        [
+          6,
+          1,
+          4,
+          3,
+          7,
+          7,
+          3
+        ],
+        [
+          6,
+          7,
+          1,
+          1,
+          4,
+          5,
+          6
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          7,
+          7,
+          3
+        ],
+        [
+          5,
+          3,
+          5,
+          7,
+          7,
+          1,
+          4
+        ],
+        [
+          2,
+          7,
+          7,
+          2,
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          5,
+          2,
+          1,
+          3,
+          6,
+          6
+        ],
+        [
+          7,
+          4,
+          3,
+          3,
+          6,
+          2,
+          1
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "First-Edition Block cleared—master proofreader!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bh-20-grand-colophon",
+      "difficulty": "spicy",
+      "title": "The Grand Colophon 7×7",
+      "subtitle": "Our spiciest 7×7 Hitori finale—uniquely solved with zero guesses!",
+      "size": 7,
+      "numbers": [
+        [
+          5,
+          6,
+          4,
+          7,
+          3,
+          7,
+          6
+        ],
+        [
+          3,
+          1,
+          6,
+          5,
+          1,
+          4,
+          7
+        ],
+        [
+          6,
+          2,
+          1,
+          4,
+          7,
+          2,
+          5
+        ],
+        [
+          2,
+          4,
+          4,
+          3,
+          4,
+          6,
+          1
+        ],
+        [
+          7,
+          3,
+          6,
+          1,
+          4,
+          3,
+          2
+        ],
+        [
+          1,
+          3,
+          5,
+          6,
+          2,
+          3,
+          6
+        ],
+        [
+          4,
+          6,
+          6,
+          2,
+          5,
+          7,
+          5
+        ]
+      ],
+      "solutionShaded": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Twenty Hitori proofs certified—sovereign compositor!",
+      "kind": "brass-hitori",
+      "noSpoilerOnLoss": true
+    }
+  ],
+  "brassNurikabeBoards": [
+    {
+      "id": "bn-13-coral-islets",
+      "difficulty": "easy",
+      "title": "Coral Islets 6×6",
+      "subtitle": "Breezy 6×6 Nurikabe—ring every 1-island with sea glass, avoid 2×2 pools.",
+      "size": 6,
+      "clues": [
+        [
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          5,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          3,
+          4
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Coral Islets charted—one unbroken crystal channel!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-14-tidal-atolls",
+      "difficulty": "easy",
+      "title": "Tidal Atolls 6×6",
+      "subtitle": "Crisp 6×6 sea chart—separate numbered islands with narrow streams.",
+      "size": 6,
+      "clues": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          5
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          2,
+          2
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Tidal Atolls dry and crisp—zero 2×2 water pools!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-15-kelp-channel",
+      "difficulty": "medium",
+      "title": "Kelp Channel 6×6",
+      "subtitle": "Balanced 6×6 Nurikabe—keep the entire sea-glass stream connected!",
+      "size": 6,
+      "clues": [
+        [
+          0,
+          5,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          5
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          5,
+          0,
+          1
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Kelp Channel navigated spotless—every island exact!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-16-shoal-chart",
+      "difficulty": "medium",
+      "title": "Shoal Chart 6×6",
+      "subtitle": "Sharp 6×6 archipelago—use 2×2 pool avoidance to extend land!",
+      "size": 6,
+      "clues": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          1
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Shoal Chart sealed—pure coastal deduction!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-17-fjord-isles",
+      "difficulty": "medium",
+      "title": "Fjord Isles 7×7",
+      "subtitle": "Expansive 7×7 sea chart—carve one continuous channel round every isle.",
+      "size": 7,
+      "clues": [
+        [
+          0,
+          4,
+          3
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          3,
+          6,
+          4
+        ],
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          6,
+          0,
+          1
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Fjord Isles surveyed—forty-nine tiles balanced!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-18-harbor-soundings",
+      "difficulty": "spicy",
+      "title": "Harbor Soundings 7×7",
+      "subtitle": "Deep 7×7 Nurikabe—chain diagonal walls and forced sea bridges.",
+      "size": 7,
+      "clues": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          5,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          3,
+          1
+        ],
+        [
+          6,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          3
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Harbor Soundings logged—not one stray water pool!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-19-archipelago-folio",
+      "difficulty": "spicy",
+      "title": "Archipelago Folio 7×7",
+      "subtitle": "Spicy 7×7 sea chart—every island shape uniquely forced!",
+      "size": 7,
+      "clues": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          6,
+          3
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          6,
+          1
+        ],
+        [
+          6,
+          1,
+          2
+        ],
+        [
+          6,
+          4,
+          3
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Archipelago Folio complete—master cartographer!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    },
+    {
+      "id": "bn-20-grand-estuary",
+      "difficulty": "spicy",
+      "title": "The Grand Estuary 7×7",
+      "subtitle": "Our spiciest 7×7 Nurikabe finale—one unbroken sea-glass stream!",
+      "size": 7,
+      "clues": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          3,
+          5
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          6,
+          3
+        ],
+        [
+          6,
+          1,
+          2
+        ],
+        [
+          6,
+          6,
+          1
+        ]
+      ],
+      "solutionWater": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "Twenty Nurikabe charts mastered—sovereign admiral!",
+      "kind": "brass-nurikabe",
+      "noSpoilerOnLoss": true
+    }
+  ]
+}

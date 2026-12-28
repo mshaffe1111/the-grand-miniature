@@ -2,7 +2,7 @@
   "id": "v3-p09-rebus",
   "kind": "rebus",
   "title": "Conservatory Sight-Puns",
-  "subtitle": "Read the crack, stacking, boxing, and jewel ink\u2014five Conservatory sight-puns in plain type.",
+  "subtitle": "Read the split, stacking, and boxing\u2014five Conservatory sight-puns in plain type.",
   "items": [
     {
       "id": "v3-rb01-broken-record",
@@ -18,16 +18,16 @@
       "revealNote": "Split cleanly in two\u2014just don't play this pun over and over."
     },
     {
-      "id": "v3-rb02-goldensilence",
-      "layoutType": "color-word",
-      "primaryText": "SILENCE",
-      "accentHex": "#F0B841",
+      "id": "v3-rb02-just-in-time",
+      "layoutType": "inside",
+      "primaryText": "TIME",
+      "secondaryText": "JUST",
+      "accentHex": "#8A4F1D",
       "acceptedAnswers": [
-        "SILENCE IS GOLDEN",
-        "GOLDEN SILENCE"
+        "JUST IN TIME"
       ],
-      "hint": "Proverbial luxury when the brass quartet finally takes five.",
-      "revealNote": "Set in solid Sunburst Gold\u2014speech is silver, quiet wins."
+      "hint": "Arriving on the exact downbeat before the conservatory doors latch.",
+      "revealNote": "JUST tucked snugly inside TIME\u2014not a beat too late!"
     },
     {
       "id": "v3-rb03-understand",

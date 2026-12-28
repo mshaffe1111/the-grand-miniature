@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -89,7 +90,7 @@ const QUEENS_DISTINCT_PALETTE: ReadonlyArray<{
 export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -216,14 +217,20 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   const activeGrid = liveGrid ?? state.grid;
   const isSolvedNow = isQueensSolved(state, activePuzzle);
 
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeQueensProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
+
   const persistState = useCallback(
     (next: QueensState, boardOverride?: QueensData, idxOverride?: number) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetIdx = idxOverride ?? replayIndexRef.current;
-      const envelope =
-        targetIdx > 0
-          ? ({ ...next, replayIndex: targetIdx } as QueensState)
-          : next;
+      const envelope = { ...next, replayIndex: targetIdx } as QueensState;
       stateRef.current = next;
       setState(next);
       onStateChange(envelope, computeQueensProgressPercent(next, targetBoard));
@@ -384,9 +391,13 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       reset() {
         const puz = activePuzzleRef.current;
         solvedFiredRef.current = false;
+        milestoneFlagsRef.current = { first: false, half: false };
         setCelebrating(false);
+        setLiveGrid(null);
+        liveGridRef.current = null;
         setVisibleConflicts(new Set());
         setHintPulse(null);
+        setWitToast('');
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
         persistState(createInitialQueensState(puz), puz, replayIndexRef.current);

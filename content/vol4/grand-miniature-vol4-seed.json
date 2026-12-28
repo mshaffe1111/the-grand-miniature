@@ -271,53 +271,71 @@
       "shortTitle": "Case #05: Express",
       "title": "Case #05: The Vanished Express Timetable",
       "noSpoilerOnLoss": true,
-      "setupBlurb": "Halfway across the Alpine viaduct, the master brass timetable vanished from the cab—leaving a punched ticket confetti dot in the Sleeper Berth.",
+      "setupBlurb": "Halfway across the Alpine viaduct, the master timetable vanished from the cab—leaving ticket confetti in the Sleeper Berth. Who hid the timetable in the Sleeper Berth?",
       "suspects": [
         {
           "id": "vera",
           "name": "Countess Vera",
           "role": "First-Class Passenger",
-          "iconHint": "Opera binoculars"
+          "iconHint": "Opera binoculars",
+          "shortLabel": "Vera",
+          "blurb": "Scans alpine peaks through pearl binoculars."
         },
         {
           "id": "henri",
           "name": "Chef Henri",
           "role": "Dining-Car Chef",
-          "iconHint": "Tall pleated toque"
+          "iconHint": "Tall pleated toque",
+          "shortLabel": "Henri",
+          "blurb": "Guards his copper saucepans with fierce pride."
         },
         {
           "id": "miles",
           "name": "Porter Miles",
           "role": "Night Attendant",
-          "iconHint": "Brass luggage key"
+          "iconHint": "Brass luggage key",
+          "shortLabel": "Miles",
+          "blurb": "Knows every berth latch along the express."
         }
       ],
       "items": [
         {
           "id": "punch",
-          "name": "Brass Punch"
+          "name": "Brass Punch",
+          "shortLabel": "Punch",
+          "blurb": "Star-shaped brass ticket nipper on a chain."
         },
         {
           "id": "cloche",
-          "name": "Silver Cloche"
+          "name": "Silver Cloche",
+          "shortLabel": "Cloche",
+          "blurb": "Mirror-bright silver dome for warm entrées."
         },
         {
           "id": "scarf",
-          "name": "Silk Scarf"
+          "name": "Silk Scarf",
+          "shortLabel": "Scarf",
+          "blurb": "Crimson mulberry silk knotted neat at dusk."
         }
       ],
       "locations": [
         {
           "id": "dining",
-          "name": "Dining Car"
+          "name": "Dining Car",
+          "shortLabel": "Dining Car",
+          "blurb": "Mahogany tables lit by amber brass lamps."
         },
         {
           "id": "berth",
-          "name": "Sleeper Berth"
+          "name": "Sleeper Berth",
+          "shortLabel": "Berth",
+          "blurb": "Curtained mahogany bunk humming down the line."
         },
         {
           "id": "deck",
-          "name": "Observation Deck"
+          "name": "Observation Deck",
+          "shortLabel": "Obs Deck",
+          "blurb": "Open-air rear balcony facing snowy viaducts."
         }
       ],
       "clues": [

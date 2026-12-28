@@ -43,6 +43,8 @@ export const GOLDEN_THREAD_WIT = {
 export interface GoldenThreadSnapshot {
   foundWords: string[];
   spangramFound: boolean;
+  /** True when the Golden Thread spangram was woven before any non-spangram theme word (`award-20-golden-weaver`). */
+  spangramFoundFirst?: boolean;
   bonusWords: string[];
   hintCharge: number;
   hintWord: string | null;
@@ -53,6 +55,8 @@ export interface GoldenThreadState {
   /** Found non-spangram theme words (uppercase) in discovery order */
   foundWords: string[];
   spangramFound: boolean;
+  /** True when the Golden Thread spangram was woven before any non-spangram theme word (`award-20-golden-weaver`). */
+  spangramFoundFirst?: boolean;
   /** Valid non-theme 4+ letter bonus words discovered on this board */
   bonusWords: string[];
   /** Current Brass Hint Spool charge (0..3) */
@@ -256,11 +260,12 @@ export function getGoldenThreadSeedPool(primary?: GoldenThreadData): GoldenThrea
   };
 
   if (primary) {
-    add(primary);
-    if (Array.isArray(primary.boards)) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
       for (const extra of primary.boards) {
         add(extra);
       }
+    } else {
+      add(primary);
     }
   }
   for (const seed of GOLDEN_THREAD_SEED_BOARDS) {
@@ -376,6 +381,7 @@ export function hydrateGoldenThreadState(
   return {
     foundWords,
     spangramFound,
+    spangramFoundFirst: Boolean(saved.spangramFoundFirst),
     bonusWords,
     hintCharge:
       typeof saved.hintCharge === 'number'
@@ -519,6 +525,7 @@ export function submitGoldenThreadPath(
     const nextState: GoldenThreadState = {
       ...state,
       spangramFound: true,
+      spangramFoundFirst: state.spangramFoundFirst || state.foundWords.length === 0,
       hintWord: state.hintWord === spangramWord ? null : state.hintWord,
       hintRevealFirst: state.hintWord === spangramWord ? false : state.hintRevealFirst,
       undoStack: [...state.undoStack.slice(-(MAX_UNDO_STEPS - 1)), makeSnapshot(state)],

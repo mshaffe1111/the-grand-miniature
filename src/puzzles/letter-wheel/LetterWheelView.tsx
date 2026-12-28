@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -30,7 +31,7 @@ const PETAL_ANGLES_DEG = [-90, -30, 30, 90, 150, 210] as const;
 export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWheelState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -62,6 +63,16 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   stateRef.current = state;
   const fullDataRef = useRef(fullData);
   fullDataRef.current = fullData;
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: progress.isMastered,
+    healKey: `${puzzle.id}:${state.hiveIndex}`,
+    getEnvelope: () => stateRef.current,
+    getProgressPercent: () =>
+      evaluateLetterWheelProgress(stateRef.current, fullDataRef.current).percentToMaster,
+    onStateChange,
+  });
   const solvedFiredRef = useRef(progress.isMastered);
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<LetterWheelState | null | undefined>(savedState);
@@ -258,7 +269,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const wheelTag = fullData.hives.length > 1 ? ` · #${state.hiveIndex + 1}/${fullData.hives.length}` : '';
   const rankHeaderLabel = `${progress.rank.label.toUpperCase()}${wheelTag}`;
   const hiveInstructionText = progress.isMastered
-    ? `${activeHive.title} mastered! Keep hunting or switch hives.`
+    ? progress.prestigeNextRank
+      ? `${activeHive.title} stamped! Keep hunting (${progress.pointsToPrestige} pts to ${progress.prestigeNextRank.label}) or jump to Next Hive.`
+      : `${activeHive.title} mastered! Keep hunting or switch hives.`
     : `Build 4+ letter words using "${activeHive.center}" every time.`;
 
   // In Landscape (844x390), integrate the APPRENTICE · #1/5 rank/progress header cleanly into the
@@ -433,7 +446,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           data-wheel-toast="true"
           style={{
             minHeight: isCompactVertical ? (toastText ? '16px' : '2px') : '20px',
-            fontSize: isCompactVertical ? '11.5px' : '12px',
+            fontSize: '12px',
             fontWeight: 700,
             textAlign: 'center',
             color:

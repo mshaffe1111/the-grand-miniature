@@ -1,0 +1,92 @@
+{
+  "id": "v4-p15-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "The Conductor's Caboose Tea Pantry",
+  "prompt": "Compare both Midnight Express caboose pantry plates closely and spot all 10 subtle swaps!",
+  "imageAUrl": "./assets/art/vol4-caboose-a.webp",
+  "imageBUrl": "./assets/art/vol4-caboose-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "cab-cloche-open",
+      "x": 0.455,
+      "y": 0.626,
+      "radius": 0.115,
+      "label": "Uncovered Meringue Tart",
+      "caption": "Someone lifted the mirror-silver cloche\u2014revealing a swirled Alpine meringue tart!"
+    },
+    {
+      "id": "cab-quill-angle",
+      "x": 0.754,
+      "y": 0.548,
+      "radius": 0.095,
+      "label": "Flipped Feather Quill",
+      "caption": "The conductor signed the midnight log\u2014now the feather quill leans right instead of left."
+    },
+    {
+      "id": "cab-flag-color",
+      "x": 0.837,
+      "y": 0.384,
+      "radius": 0.092,
+      "label": "Crimson Signal Flag",
+      "caption": "All-clear green rolled away\u2014now a bright crimson stop flag waits beside the brass bell."
+    },
+    {
+      "id": "cab-wax-seals",
+      "x": 0.299,
+      "y": 0.915,
+      "radius": 0.085,
+      "label": "Twin Express Wax Seals",
+      "caption": "First-class dispatch\u2014this twine-bound envelope now carries two crimson wax seals."
+    },
+    {
+      "id": "cab-cap-feather",
+      "x": 0.573,
+      "y": 0.828,
+      "radius": 0.088,
+      "label": "Pheasant-Feather Cap",
+      "caption": "Feeling festive\u2014the conductor tucked a curved golden pheasant feather into his gold band."
+    },
+    {
+      "id": "cab-jar-cork",
+      "x": 0.595,
+      "y": 0.235,
+      "radius": 0.075,
+      "label": "Corked Butterscotch Jar",
+      "caption": "The domed brass candy-jar lid vanished\u2014replaced by a tall natural cork plug."
+    },
+    {
+      "id": "cab-luggage-tag",
+      "x": 0.233,
+      "y": 0.61,
+      "radius": 0.072,
+      "label": "Sapphire Diamond Tag",
+      "caption": "Swapped the round emerald baggage tag for a crisp sapphire-blue express diamond."
+    },
+    {
+      "id": "cab-lantern-cord",
+      "x": 0.214,
+      "y": 0.08,
+      "radius": 0.078,
+      "label": "Crimson Lantern Cord",
+      "caption": "The hanging brass oil lantern traded its metal link chain for a braided crimson tassel cord."
+    },
+    {
+      "id": "cab-loco-owl",
+      "x": 0.894,
+      "y": 0.757,
+      "radius": 0.072,
+      "label": "Bronze Cab-Roof Owl",
+      "caption": "A tiny sculpted bronze night-owl quietly perched atop the miniature locomotive cab."
+    },
+    {
+      "id": "cab-clock-hands",
+      "x": 0.41,
+      "y": 0.293,
+      "radius": 0.075,
+      "label": "Eight-O'Clock Shift",
+      "caption": "Time flies on the Midnight Express\u2014the brass pantry clock hands jumped from 3:00 to 8:00."
+    }
+  ]
+}

@@ -25,9 +25,9 @@ const NOOP_CHANNEL: KeyboardInputChannel = {
 };
 
 describe('Game #24: Brass Cross-Wordle (Crossword × Wordle Swap Hybrid)', () => {
-  it('matches seed initialFeedback 100% cell-for-cell across all 16 live boards (cw24-01..16) and solves cleanly', () => {
+  it('matches seed initialFeedback 100% cell-for-cell across all 32 live boards (cw24-01..32) and solves cleanly', () => {
     const pool = getCrossWordleSeedPool();
-    expect(pool).toHaveLength(16);
+    expect(pool).toHaveLength(32);
     expect(pool.slice(0, 4).map((p) => p.id)).toEqual([
       'cw24-01-comet-press',
       'cw24-02-ridge-lodge',

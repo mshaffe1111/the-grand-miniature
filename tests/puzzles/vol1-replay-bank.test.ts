@@ -4,13 +4,16 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   ConnectionsData,
+  HangmanData,
   KeyboardInputChannel,
   MiniCrosswordData,
   MurdleData,
   NonogramData,
   RebusData,
+  WordleData,
   WordSearchData,
 } from '../../src/contracts';
+import vol1WordleRaw from '../../public/puzzles/vol1/p05-wordle.json';
 import { ConnectionsView } from '../../src/puzzles/connections/ConnectionsView';
 import { createInitialConnectionsState } from '../../src/puzzles/connections/engine';
 import { MiniCrosswordView } from '../../src/puzzles/mini-crossword/MiniCrosswordView';
@@ -24,13 +27,17 @@ import { createInitialRebusState } from '../../src/puzzles/rebus/engine';
 import { WordSearchView } from '../../src/puzzles/word-search/WordSearchView';
 import { createInitialWordSearchState } from '../../src/puzzles/word-search/engine';
 import {
+  getClassicCrosswordReplayPool,
   getConnectionsReplayPool,
+  getHangmanReplayData,
   getMiniCrosswordReplayPool,
   getMurdleReplayPool,
   getNonogramReplayPool,
   getRebusReplayPool,
+  getWordleReplayData,
   getWordSearchReplayPool,
 } from '../../src/puzzles/shared/vol1ReplayBank';
+import { ANTHOLOGY_VAULT_CODES, isAnthologyVaultCode } from '../../src/puzzles/shared/vaultWordGuard';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -125,30 +132,41 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     container.remove();
   });
 
-  it('loads +4 bonus 5x5 Minis, +4 Connections boards, and +3 Murdle cases (including spicy 4x4 Case #04) for Vol. 1 and gracefully no-ops for other puzzles', () => {
+  it('loads Vol 1 + Mega Pack #4/#5 bonus Minis (13), Classics (6), Connections (13), and Murdle cases (10) and gracefully no-ops for other puzzles', () => {
     const miniPool = getMiniCrosswordReplayPool(VOL1_MINI);
-    expect(miniPool).toHaveLength(5);
-    expect(miniPool.slice(1).every((m) => m.rows === 5 && m.cols === 5 && m.clues.length === 10)).toBe(true);
+    expect(miniPool).toHaveLength(13);
+    expect(miniPool.slice(1).every((m) => m.rows === 5 && m.cols === 5 && m.clues.length >= 8)).toBe(true);
     expect(getMiniCrosswordReplayPool({ ...VOL1_MINI, id: 'custom-mini' })).toHaveLength(1);
 
-    const classicPool = getMiniCrosswordReplayPool({
+    const classicPool = getClassicCrosswordReplayPool({
       ...VOL1_MINI,
       id: 'p11-classic-crossword',
       kind: 'classic-crossword',
     });
-    expect(classicPool).toHaveLength(2);
+    expect(classicPool).toHaveLength(6);
     expect(classicPool[1].id).toBe('p11b-classic-encores');
     expect(classicPool[1].rows).toBe(7);
     expect(classicPool[1].cols).toBe(7);
     expect(classicPool[1].clues).toHaveLength(14);
+    expect(classicPool.slice(2).map((b) => b.id)).toEqual([
+      'ccw-pack-01-closest-nasal',
+      'ccw-pack-02-trident-radar',
+      'ccw-pack-03-seabird-tuber',
+      'ccw-pack-04-topsail-aisle',
+    ]);
+    for (const cw of classicPool.slice(1)) {
+      expect(cw.rows).toBe(7);
+      expect(cw.cols).toBe(7);
+      expect(cw.clues.length).toBeGreaterThanOrEqual(12);
+    }
 
     const connPool = getConnectionsReplayPool(VOL1_CONNECTIONS);
-    expect(connPool).toHaveLength(5);
+    expect(connPool).toHaveLength(13);
     expect(connPool.slice(1).every((c) => c.groups.length === 4 && c.initialOrder.length === 16)).toBe(true);
     expect(getConnectionsReplayPool({ ...VOL1_CONNECTIONS, id: 'custom-conn' })).toHaveLength(1);
 
     const murdlePool = getMurdleReplayPool(VOL1_MURDLE);
-    expect(murdlePool).toHaveLength(4);
+    expect(murdlePool).toHaveLength(10);
     expect(murdlePool[1].suspects).toHaveLength(3);
     expect(murdlePool[1].culpritSuspectId).toBe('gideon');
     expect(murdlePool[2].suspects).toHaveLength(3);
@@ -326,8 +344,10 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
       ],
     };
     const pool = getRebusReplayPool(primaryRebus);
-    expect(pool).toHaveLength(2);
+    expect(pool).toHaveLength(4);
     expect(pool[1].items.map((it) => it.id)).toEqual(['rb06-second-hand', 'rb07-between-us']);
+    expect(pool[2].id).toBe('mega-rebus-encore-1');
+    expect(pool[3].id).toBe('mega-rebus-encore-2');
     expect(getRebusReplayPool({ ...primaryRebus, id: 'custom-rebus' })).toHaveLength(1);
 
     const onStateChange = vi.fn();
@@ -386,7 +406,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     };
 
     const pool = getWordSearchReplayPool(primaryWS);
-    expect(pool).toHaveLength(3);
+    expect(pool).toHaveLength(11);
     expect(pool[1].id).toBe('ws02-vaudeville');
     expect(pool[2].id).toBe('ws03-stained-glass');
     // Deterministically verify every single bonus word placement spells its exact word on the 9x9 matrix!
@@ -460,7 +480,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
       flavorNote: 'Ticking!',
     };
     const pool = getNonogramReplayPool(primaryNono);
-    expect(pool).toHaveLength(3);
+    expect(pool).toHaveLength(11);
     expect(pool[1].id).toBe('nono02-loupe');
     expect(pool[2].id).toBe('nono03-tophat');
     expect(getNonogramReplayPool({ ...primaryNono, id: 'custom-nono' })).toHaveLength(1);
@@ -507,5 +527,88 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     expect(nextState.replayIndex).toBe(1);
     expect(nextState.grid).toHaveLength(8);
     expect(container.textContent).not.toContain('Play Bonus Watch');
+  });
+
+  it('delegates v4-..v10- IDs seamlessly across Mini Crossword, Connections, Murdle, Rebus, and unified Hangman replay banks, and scales Vol 1 Wordle to 70 curated targets', () => {
+    const baseRebus: RebusData = {
+      id: 'p09-rebus',
+      kind: 'rebus',
+      title: 'Primary Rebus',
+      subtitle: 'Primary',
+      items: [
+        {
+          id: 'rb-base',
+          layoutType: 'stack',
+          primaryText: 'STAND',
+          secondaryText: 'I',
+          acceptedAnswers: ['I UNDERSTAND'],
+          hint: 'Under',
+          revealNote: 'I under STAND!',
+        },
+      ],
+    };
+    const baseHangman: HangmanData = {
+      id: 'p12-hangman',
+      kind: 'hangman',
+      title: 'Primary Hangman',
+      subtitle: 'Primary',
+      maxWrongGuesses: 6,
+      stageImageUrls: [],
+      entries: [
+        {
+          id: 'hm-base',
+          phrase: 'CLOCKWORK',
+          category: 'Workshop',
+          hint: 'Gears',
+          flavorNote: 'Ticking.',
+        },
+      ],
+    };
+
+    for (const prefix of ['v4-', 'v5-', 'v6-', 'v7-', 'v8-', 'v9-', 'v10-'] as const) {
+      const miniPool = getMiniCrosswordReplayPool({ ...VOL1_MINI, id: `${prefix}p01-mini-crossword` });
+      expect(miniPool.length).toBeGreaterThan(1);
+
+      const connPool = getConnectionsReplayPool({ ...VOL1_CONNECTIONS, id: `${prefix}p08-connections` });
+      expect(connPool.length).toBeGreaterThan(1);
+
+      const murdlePool = getMurdleReplayPool({ ...VOL1_MURDLE, id: `${prefix}p10-murdle` });
+      expect(murdlePool.length).toBeGreaterThan(1);
+
+      const rebusPool = getRebusReplayPool({ ...baseRebus, id: `${prefix}p09-rebus` });
+      expect(rebusPool).toHaveLength(2);
+      expect(rebusPool[1].items.length).toBeGreaterThanOrEqual(4);
+
+      const hangmanMerged = getHangmanReplayData({ ...baseHangman, id: `${prefix}p12-hangman` });
+      expect(hangmanMerged.entries.length).toBeGreaterThan(baseHangman.entries.length);
+    }
+
+    // Vol. 1 Wordle appends +40 curated Mega Pack #3 targets and strips all 10 anthology vault codes
+    const vol1PrimaryNonVaultCount = (vol1WordleRaw as unknown as WordleData).entries.filter(
+      (e) => !isAnthologyVaultCode(e.word),
+    ).length;
+    const liveWordle = getWordleReplayData(vol1WordleRaw as unknown as WordleData);
+    expect(liveWordle.entries).toHaveLength(vol1PrimaryNonVaultCount + 40);
+    expect(liveWordle.entries.length).toBeGreaterThanOrEqual(68);
+    expect(new Set(liveWordle.entries.map((e) => e.word.toUpperCase())).size).toBe(liveWordle.entries.length);
+    const allowedSet = new Set(liveWordle.allowedGuesses.map((w) => w.toUpperCase()));
+    for (const entry of liveWordle.entries) {
+      expect(entry.word).toHaveLength(5);
+      expect(isAnthologyVaultCode(entry.word)).toBe(false);
+      expect(allowedSet.has(entry.word.toUpperCase())).toBe(true);
+    }
+    // Vault codes remain valid player guesses even though stripped from secret target entries
+    for (const vaultCode of ANTHOLOGY_VAULT_CODES) {
+      expect(allowedSet.has(vaultCode)).toBe(true);
+    }
+
+    // Non-volume fixtures remain completely unexpanded (while still vault-code guarded)
+    expect(getHangmanReplayData({ ...baseHangman, id: 'custom-hangman' })).toEqual({
+      ...baseHangman,
+      id: 'custom-hangman',
+    });
+    expect(
+      getWordleReplayData({ ...(vol1WordleRaw as unknown as WordleData), id: 'custom-wordle' }).entries,
+    ).toHaveLength(vol1PrimaryNonVaultCount);
   });
 });

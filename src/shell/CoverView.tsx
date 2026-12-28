@@ -4,7 +4,7 @@
  * seamless ./assets/art/vol1-cover.png with graceful editorial SVG fallback.
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import { resolveAssetUrl } from '../contracts/puzzle';
 import { getIssueRomanNumeral, isArcadeVolume } from './issueShelfCopy';
@@ -50,24 +50,44 @@ export const CoverView: React.FC<CoverViewProps> = ({
   const [artFailed, setArtFailed] = useState(false);
   const [failedTabThumbs, setFailedTabThumbs] = useState<Record<string, boolean>>({});
   const swipeStartXRef = useRef<number | null>(null);
+  const volNavRef = useRef<HTMLElement | null>(null);
 
   const showVolumeSwitcher =
     Boolean(onSelectVolume) && Boolean(publishedVolumes && publishedVolumes.length > 1);
   const currentVolId = activeVolumeId ?? manifest.volumeId;
+
+  useEffect(() => {
+    const activeBtn = volNavRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [currentVolId, publishedVolumes?.length]);
 
   const totalPages = manifest.pages.length;
   const allSolved = totalPages > 0 && solvedCount >= totalPages;
   const coverSrc = manifest.coverArtUrl ? resolveAssetUrl(manifest.coverArtUrl) : '';
   const issuePadded = String(manifest.issueNumber).padStart(2, '0');
   const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
-  const issueKickerLabel = isArcade ? 'Bonus Volume' : `Issue No. ${issuePadded}`;
+  const isArcade2 = currentVolId === 'arcade2';
+  const issueKickerLabel = isArcade
+    ? isArcade2
+      ? 'Bonus Volume II'
+      : 'Bonus Volume'
+    : `Issue No. ${issuePadded}`;
   const resumeLabel = resumePage
     ? `RESUME · p. ${String(resumePage.pageNumber).padStart(2, '0')}`
     : isArcade
-      ? 'OPEN THE ARCADE'
+      ? isArcade2
+        ? 'OPEN ARCADE II'
+        : 'OPEN THE ARCADE'
       : `OPEN ISSUE No. ${issuePadded}`;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('.fb-volume-switcher-shell, .fb-cover-volume-switcher')) {
+      swipeStartXRef.current = null;
+      return;
+    }
     swipeStartXRef.current = e.clientX;
   };
 
@@ -103,6 +123,7 @@ export const CoverView: React.FC<CoverViewProps> = ({
             data-scrollable={publishedVolumes.length >= 4 ? 'true' : 'false'}
           >
             <nav
+              ref={volNavRef}
               className="fb-cover-volume-switcher"
               data-vol-count={publishedVolumes.length}
               data-overflow-shelf={publishedVolumes.length >= 4 ? 'true' : 'false'}

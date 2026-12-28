@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "volumeId": "arcade2",
+  "issueNumber": 12,
+  "title": "THE GRAND MINIATURE",
+  "subtitle": "The Grand Brass Arcade \u2014 Vol. 2",
+  "editionLabel": "ARCADE II \u00b7 116 BOARDS",
+  "coverArtUrl": "./assets/art/arcade2-cover.webp",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "puzzleId": "a06-brass-filigree",
+      "kind": "brass-filigree",
+      "title": "Brass Filigree",
+      "shortTitle": "Brass Filigree",
+      "subtitle": "Trace one unbroken gilt watch-case loop around every numbered jewel without branching or crossing.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade2/a06-brass-filigree.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p01.webp"
+    },
+    {
+      "pageNumber": 2,
+      "puzzleId": "a07-golden-thread",
+      "kind": "golden-thread",
+      "title": "The Golden Thread",
+      "shortTitle": "Golden Thread",
+      "subtitle": "Weave every theme word across the 6\u00d78 letter mosaic and link opposite edges with the gilded Spangram.",
+      "estimatedMinutes": 5,
+      "difficulty": "easy",
+      "dataUrl": "./puzzles/arcade2/a07-golden-thread.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p02.webp"
+    },
+    {
+      "pageNumber": 3,
+      "puzzleId": "a08-brass-kakuro",
+      "kind": "brass-kakuro",
+      "title": "Brass Kakuro",
+      "shortTitle": "Brass Kakuro",
+      "subtitle": "Fill 1 through 9 with zero repeats per run to reconcile every etched diagonal cross-sum ledger.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade2/a08-brass-kakuro.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p03.webp"
+    },
+    {
+      "pageNumber": 4,
+      "puzzleId": "a09-lantern-tents",
+      "kind": "lantern-tents",
+      "title": "Lantern Tents",
+      "shortTitle": "Lantern Tents",
+      "subtitle": "Pitch one glowing brass lantern tent beside each miniature tree without touching tents even diagonally.",
+      "estimatedMinutes": 5,
+      "difficulty": "easy",
+      "dataUrl": "./puzzles/arcade2/a09-lantern-tents.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p04.webp"
+    },
+    {
+      "pageNumber": 5,
+      "puzzleId": "a10-clockwork-skyscrapers",
+      "kind": "clockwork-skyscrapers",
+      "title": "Clockwork Skyscrapers",
+      "shortTitle": "Skyscrapers",
+      "subtitle": "Raise 1-to-N brass clocktowers once per row and column to satisfy every perimeter spyglass sightline.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade2/a10-clockwork-skyscrapers.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p05.webp"
+    },
+    {
+      "pageNumber": 6,
+      "puzzleId": "a11-starlight-battle",
+      "kind": "starlight-battle",
+      "title": "Starlight Battle",
+      "shortTitle": "Starlight Battle",
+      "subtitle": "Place exact astrolabe stars in every row, column, and jewel chamber with zero 8-way touching beams.",
+      "estimatedMinutes": 7,
+      "difficulty": "spicy",
+      "dataUrl": "./puzzles/arcade2/a11-starlight-battle.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p06.webp"
+    },
+    {
+      "pageNumber": 7,
+      "puzzleId": "a12-clockwork-tectonic",
+      "kind": "clockwork-tectonic",
+      "title": "Clockwork Tectonic",
+      "shortTitle": "Tectonic",
+      "subtitle": "Fill every bold jewel chamber with 1 through K while keeping equal numerals apart in all eight directions.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade2/a12-clockwork-tectonic.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p07.webp"
+    },
+    {
+      "pageNumber": 8,
+      "puzzleId": "a13-brass-hitori",
+      "kind": "brass-hitori",
+      "title": "Brass Hitori",
+      "shortTitle": "Brass Hitori",
+      "subtitle": "Stamp out row and column duplicates without touching shaded blocks or severing the single white field.",
+      "estimatedMinutes": 6,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/arcade2/a13-brass-hitori.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p08.webp"
+    },
+    {
+      "pageNumber": 9,
+      "puzzleId": "a14-brass-nurikabe",
+      "kind": "brass-nurikabe",
+      "title": "Brass Nurikabe",
+      "shortTitle": "Brass Nurikabe",
+      "subtitle": "Carve one unbroken sea-glass stream with zero 2\u00d72 pools around every numbered miniature island.",
+      "estimatedMinutes": 7,
+      "difficulty": "spicy",
+      "dataUrl": "./puzzles/arcade2/a14-brass-nurikabe.json",
+      "thumbnailUrl": "./assets/art/thumbs/arcade2-p09.webp"
+    }
+  ]
+}

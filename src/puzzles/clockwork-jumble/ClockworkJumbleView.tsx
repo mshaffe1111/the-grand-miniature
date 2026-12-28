@@ -4,6 +4,7 @@ import {
   PRINT_TYPOGRAPHY,
   type PuzzlePageProps,
 } from '../../contracts';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   appendJumbleChar,
   applyJumbleHint,
@@ -31,7 +32,7 @@ export const ClockworkJumbleView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -54,6 +55,15 @@ export const ClockworkJumbleView: React.FC<
   const isLostNow = !isSolvedNow && state.status === 'lost';
   const allWordsSolved = state.solvedWordIndices.length >= activePuzzle.words.length;
 
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeJumbleProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
+
   const [shakingTarget, setShakingTarget] = useState<'punchline' | number | null>(null);
   const [noticeText, setNoticeText] = useState<string>('');
 
@@ -66,6 +76,7 @@ export const ClockworkJumbleView: React.FC<
   const prevSavedStateRef = useRef<ClockworkJumbleState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
   const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const punchlineCardRef = useRef<HTMLDivElement | null>(null);
   const prevFocusKeyRef = useRef<string>('word:0');
 
@@ -463,27 +474,43 @@ export const ClockworkJumbleView: React.FC<
     }
   }, [state.focus]);
 
+  // Reset stage scroll back to top on solve / fresh board so the top walnut bezel is never clipped
+  useEffect(() => {
+    if (
+      isSolvedNow ||
+      (state.solvedWordIndices.length === 0 &&
+        state.focus.kind === 'word' &&
+        state.focus.wordIndex === 0)
+    ) {
+      const stage = stageRef.current;
+      if (stage) {
+        stage.scrollTop = 0;
+      }
+    }
+  }, [isSolvedNow, replayIndex, state.focus, state.solvedWordIndices.length]);
+
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const punchTotalLen = getCanonicalPunchlineLetters(activePuzzle).length;
   const tileSizeW = isTight ? 40 : 44;
-  const tileSizeH = 40;
-  const slotSizeW = isTight ? 36 : 38;
-  const slotSizeH = isTight || isLandscape ? 32 : 34;
+  const tileSizeH = isTight ? 28 : 40;
+  const slotSizeW = isTight ? 34 : 38;
+  const slotSizeH = isTight ? 24 : isLandscape ? 32 : 34;
 
   return (
     <div
+      ref={stageRef}
       data-jumble-stage="true"
       style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'flex-start',
-        gap: isTight || isLandscape ? '6px' : '8px',
+        gap: isTight ? '3px' : isLandscape ? '6px' : '8px',
         width: '100%',
         height: '100%',
-        paddingTop: isTight || isLandscape ? '4px' : '6px',
-        paddingBottom: '12px',
+        paddingTop: isTight ? '2px' : isLandscape ? '4px' : '6px',
+        paddingBottom: isTight ? '8px' : '12px',
         paddingLeft: isTight ? '5px' : '8px',
         paddingRight: isTight ? '5px' : '8px',
         boxSizing: 'border-box',
@@ -510,7 +537,7 @@ export const ClockworkJumbleView: React.FC<
         style={{
           width: '100%',
           maxWidth: '420px',
-          padding: isTight || isLandscape ? '4px' : '6px',
+          padding: isTight ? '2px' : isLandscape ? '4px' : '6px',
           boxSizing: 'border-box',
           background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
           borderWidth: '2px',
@@ -527,11 +554,11 @@ export const ClockworkJumbleView: React.FC<
             borderWidth: '1px',
             borderStyle: 'solid',
             borderColor: '#9B7426',
-            padding: isTight || isLandscape ? '4px 5px' : '6px 7px',
+            padding: isTight ? '2px 4px' : isLandscape ? '4px 5px' : '6px 7px',
             boxSizing: 'border-box',
             display: 'flex',
             flexDirection: 'column',
-            gap: isTight || isLandscape ? '5px' : '6px',
+            gap: isTight ? '2px' : isLandscape ? '5px' : '6px',
           }}
         >
           {activePuzzle.words.map((item, wIdx) => {
@@ -571,8 +598,8 @@ export const ClockworkJumbleView: React.FC<
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: isTight || isLandscape ? '4px' : '5px',
-                  padding: isTight || isLandscape ? '4px 4px' : '5px 6px',
+                  gap: isTight ? '2px' : isLandscape ? '4px' : '5px',
+                  padding: isTight ? '1.5px 4px' : isLandscape ? '4px 4px' : '5px 6px',
                   boxSizing: 'border-box',
                   width: '100%',
                   backgroundColor: wordSolved
@@ -637,7 +664,7 @@ export const ClockworkJumbleView: React.FC<
                           backgroundColor: consumed ? '#EFE9DA' : '#F3E4BE',
                           color: consumed ? '#9A9182' : PRINT_PALETTE.ink,
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                          fontSize: '16px',
+                          fontSize: isTight ? '14px' : '16px',
                           fontWeight: 800,
                           lineHeight: 1,
                           cursor: consumed ? 'default' : 'pointer',
@@ -702,7 +729,7 @@ export const ClockworkJumbleView: React.FC<
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                          fontSize: '16px',
+                          fontSize: isTight ? '14px' : '16px',
                           fontWeight: 800,
                           color: wordSolved
                             ? PRINT_PALETTE.pressGreen
@@ -729,7 +756,7 @@ export const ClockworkJumbleView: React.FC<
         style={{
           width: '100%',
           maxWidth: '420px',
-          padding: isTight || isLandscape ? '6px 8px' : '8px 10px',
+          padding: isTight ? '3px 6px' : isLandscape ? '6px 8px' : '8px 10px',
           boxSizing: 'border-box',
           backgroundColor: PRINT_PALETTE.paperWarm,
           borderWidth: '1.5px',
@@ -739,19 +766,19 @@ export const ClockworkJumbleView: React.FC<
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '5px',
+          gap: isTight ? '2px' : '5px',
           flexShrink: 0,
         }}
       >
         <div
           style={{
             fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-            fontSize: isTight ? '12.5px' : '13px',
+            fontSize: isTight ? '12px' : '13px',
             fontStyle: 'italic',
             fontWeight: 600,
             color: PRINT_PALETTE.ink,
             textAlign: 'center',
-            lineHeight: 1.28,
+            lineHeight: isTight ? 1.18 : 1.28,
           }}
         >
           {activePuzzle.riddleSetup}
@@ -762,6 +789,7 @@ export const ClockworkJumbleView: React.FC<
             fontWeight: 800,
             color: '#5A3E10',
             textAlign: 'center',
+            lineHeight: isTight ? 1.15 : 1.25,
           }}
         >
           {activePuzzle.punchlinePrompt}
@@ -782,7 +810,7 @@ export const ClockworkJumbleView: React.FC<
             alignItems: 'center',
             justifyContent: 'center',
             gap: '10px',
-            padding: '2px 0',
+            padding: isTight ? '0' : '2px 0',
             cursor: state.status === 'playing' ? 'pointer' : 'default',
             animation: shakingTarget === 'punchline' ? 'fb-cj-shake 340ms ease-in-out' : 'none',
           }}
@@ -815,7 +843,7 @@ export const ClockworkJumbleView: React.FC<
                         data-hint-locked={isHintLocked ? 'true' : undefined}
                         style={{
                           width: `${slotW}px`,
-                          height: '30px',
+                          height: isTight ? '22px' : '30px',
                           borderBottomWidth: '2.5px',
                           borderBottomStyle: 'solid',
                           borderBottomColor: isSolvedNow
@@ -830,7 +858,7 @@ export const ClockworkJumbleView: React.FC<
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                          fontSize: '16px',
+                          fontSize: isTight ? '14px' : '16px',
                           fontWeight: 900,
                           color: isSolvedNow
                             ? PRINT_PALETTE.pressGreen
@@ -849,8 +877,8 @@ export const ClockworkJumbleView: React.FC<
           })()}
         </div>
 
-        {/* Circled Brass Gear Letter Bank + Shuffle Button */}
-        {state.status === 'playing' && (
+        {/* Circled Brass Gear Letter Bank + Shuffle Button ([P0-VETO4-360-JUMBLE]: expand on tight phones once words are solved or punchline focused!) */}
+        {state.status === 'playing' && (!isTight || allWordsSolved || state.focus.kind === 'punchline') && (
           <div
             style={{
               display: 'flex',

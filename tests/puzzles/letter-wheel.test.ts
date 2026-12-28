@@ -11,6 +11,7 @@ import {
   evaluateLetterWheelProgress,
   getLetterWheelSeedData,
   isLetterWheelPangram,
+  LETTER_WHEEL_STAMP_SCORE_CAP,
   scoreLetterWheelWord,
   shuffleLetterWheelOuter,
   submitLetterWheelWord,
@@ -41,9 +42,9 @@ const COMPACT_TEST_WHEEL: LetterWheelData = {
 };
 
 describe('Volume 2 Game: Letter Wheel / Beehive', () => {
-  it('verifies all official Volume 2 hives (grand-miniature-vol2 + replay bank) have valid letter constraints and real 7-letter Pangrams', () => {
+  it('verifies all 17 official hives (Vol 2 + replay bank + newer-games packs 1 & 2) have valid letter constraints and real 7-letter Pangrams', () => {
     const data = getLetterWheelSeedData();
-    expect(data.hives.length).toBeGreaterThanOrEqual(5);
+    expect(data.hives).toHaveLength(17);
 
     for (const hive of data.hives) {
       expect(hive.center).toHaveLength(1);
@@ -299,6 +300,113 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
       `Found Words (${masteredState.foundWords.length})`,
     );
 
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('[P1-MAJOR-V2P10-GRIND]: caps Page-Stamp & Next Hive unlock threshold to <= 90 pts across ALL 17 official hives (including 230+ word hives) while preserving optional prestige ranks', () => {
+    const vol2Data = getLetterWheelSeedData();
+    expect(vol2Data.hives).toHaveLength(17);
+
+    // Every single official hive must be stampable within <= 100 pts (capped at 90 pts)
+    for (let idx = 0; idx < vol2Data.hives.length; idx++) {
+      const init = createInitialLetterWheelState(vol2Data, idx);
+      const prog = evaluateLetterWheelProgress(init, vol2Data);
+      expect(prog.masterScoreTarget).toBeLessThanOrEqual(LETTER_WHEEL_STAMP_SCORE_CAP);
+      expect(prog.masterScoreTarget).toBeLessThanOrEqual(100);
+      expect(prog.masterScoreTarget).toBeGreaterThanOrEqual(10);
+    }
+
+    // Build a synthetic 231-word hive (like Vol. 2 Hive #1/17) with maxScore > 1,500 pts
+    const hugeWords = Array.from({ length: 231 }, (_, i) => {
+      const base = ['G', 'A', 'D', 'E', 'I', 'N', 'R'];
+      const suffix = [
+        base[i % 7],
+        base[Math.floor(i / 7) % 7],
+        base[Math.floor(i / 49) % 7],
+      ].join('');
+      return `GARDEN${suffix}`;
+    });
+    const hugeHivePuzzle: LetterWheelData = {
+      id: 'v2-p09-letter-wheel-huge',
+      kind: 'letter-wheel',
+      title: 'The Brass Astrolabe Wheel',
+      ranks: [
+        { id: 'apprentice', label: 'Apprentice', thresholdRatio: 0 },
+        { id: 'cartographer', label: 'Cartographer', thresholdRatio: 0.12 },
+        { id: 'clockmaster', label: 'Clockmaster', thresholdRatio: 0.3 },
+        { id: 'grand-architect', label: 'Grand Architect', thresholdRatio: 0.5 },
+      ],
+      hives: [
+        {
+          id: 'lw-huge-1',
+          title: 'Charts & Compass',
+          center: 'G',
+          outer: ['A', 'D', 'E', 'I', 'N', 'R'],
+          featuredPangrams: ['GARDENING'],
+          validWords: ['GARDENING', ...hugeWords],
+        },
+        vol2Data.hives[1],
+      ],
+    };
+
+    const startProg = evaluateLetterWheelProgress(
+      createInitialLetterWheelState(hugeHivePuzzle, 0),
+      hugeHivePuzzle,
+    );
+    expect(startProg.maxScore).toBeGreaterThan(1500);
+    expect(startProg.masterScoreTarget).toBe(90);
+    expect(startProg.masterScoreTarget).toBeLessThanOrEqual(100);
+    expect(startProg.pointsToNextRank).toBeLessThanOrEqual(30);
+
+    // Finding ~10 words (~100 pts) crosses the 90-pt Stamp threshold and unlocks Next Hive!
+    const stampedState = {
+      ...createInitialLetterWheelState(hugeHivePuzzle, 0),
+      foundWords: ['GARDENING', ...hugeWords.slice(0, 8)],
+    };
+    const stampedProg = evaluateLetterWheelProgress(stampedState, hugeHivePuzzle);
+    expect(stampedProg.score).toBeGreaterThanOrEqual(90);
+    expect(stampedProg.score).toBeLessThan(200);
+    expect(stampedProg.isMastered).toBe(true);
+    expect(stampedProg.percentToMaster).toBe(100);
+    expect(stampedProg.rank.label).toBe('Grand Architect');
+    expect(stampedProg.prestigeNextRank?.label).toBe('Grand Master');
+
+    // Continuing past 200 pts awards optional Grand Master prestige rank while chasing Queen Bee
+    const prestigeState = {
+      ...createInitialLetterWheelState(hugeHivePuzzle, 0),
+      foundWords: ['GARDENING', ...hugeWords.slice(0, 25)],
+    };
+    const prestigeProg = evaluateLetterWheelProgress(prestigeState, hugeHivePuzzle);
+    expect(prestigeProg.isMastered).toBe(true);
+    expect(prestigeProg.rank.label).toBe('Grand Master');
+    expect(prestigeProg.prestigeNextRank?.label).toBe('Queen Bee');
+
+    // Render LetterWheelView at ~96 pts on 232-word hive and confirm Next Hive (2/2) unlocks immediately!
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        React.createElement(LetterWheelView, {
+          puzzle: hugeHivePuzzle,
+          savedState: stampedState,
+          solved: true,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    const nextBtn = container.querySelector<HTMLButtonElement>('[data-wheel-next="true"]');
+    expect(nextBtn).not.toBeNull();
+    expect(nextBtn?.textContent).toContain('Next Hive (2/');
     act(() => root.unmount());
     container.remove();
   });

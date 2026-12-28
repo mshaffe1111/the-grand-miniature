@@ -1,7 +1,13 @@
 import type React from 'react';
 import type { PuzzleKind, PuzzlePageProps } from '../contracts';
+import { BrassFiligreeView } from './brass-filigree/BrassFiligreeView';
+import { BrassHitoriView } from './brass-hitori/BrassHitoriView';
+import { BrassKakuroView } from './brass-kakuro/BrassKakuroView';
+import { BrassNurikabeView } from './brass-nurikabe/BrassNurikabeView';
 import { ClockworkBridgesView } from './clockwork-bridges/ClockworkBridgesView';
 import { ClockworkJumbleView } from './clockwork-jumble/ClockworkJumbleView';
+import { ClockworkSkyscrapersView } from './clockwork-skyscrapers/ClockworkSkyscrapersView';
+import { ClockworkTectonicView } from './clockwork-tectonic/ClockworkTectonicView';
 import { CodewordView } from './codeword/CodewordView';
 import { ColoringView } from './coloring/ColoringView';
 import { ConnectionsView } from './connections/ConnectionsView';
@@ -9,9 +15,11 @@ import { CrossWordleView } from './cross-wordle/CrossWordleView';
 import { CryptogramView } from './cryptogram/CryptogramView';
 import { DotToDotView } from './dot-to-dot/DotToDotView';
 import { GildedCalcudokuView } from './gilded-calcudoku/GildedCalcudokuView';
+import { GoldenThreadView } from './golden-thread/GoldenThreadView';
 import { HangmanView } from './hangman/HangmanView';
 import { HiddenPicturesView } from './hidden-pictures/HiddenPicturesView';
 import { LanternGalleryView } from './lantern-gallery/LanternGalleryView';
+import { LanternTentsView } from './lantern-tents/LanternTentsView';
 import { LetterWheelView } from './letter-wheel/LetterWheelView';
 import { MazeZipView } from './maze-zip/MazeZipView';
 import { MiniCrosswordView } from './mini-crossword/MiniCrosswordView';
@@ -20,6 +28,7 @@ import { NonogramView } from './nonogram/NonogramView';
 import { QueensView } from './queens/QueensView';
 import { RebusView } from './rebus/RebusView';
 import { SpotDiffView } from './spot-the-difference/SpotDiffView';
+import { StarlightBattleView } from './starlight-battle/StarlightBattleView';
 import { SudokuView } from './sudoku/SudokuView';
 import { WhatsWrongView } from './whats-wrong/WhatsWrongView';
 import { WordLadderView } from './word-ladder/WordLadderView';
@@ -30,8 +39,9 @@ import { WordleView } from './wordle/WordleView';
 export type AnyPuzzlePageComponent = React.ComponentType<PuzzlePageProps<any, any>>;
 
 /**
- * Canonical 26/26 COMPLETE Master Puzzle Registry for FOLDED BACK!
- * Every single PuzzleKind in src/contracts/puzzle.ts is live and registered.
+ * Canonical 35/35 FINAL LOCKED Master Puzzle Registry for FOLDED BACK!
+ * Every single PuzzleKind in src/contracts/puzzle.ts (26 Sprint 1–3 + 9 Sprint 4 classics)
+ * is live, solver-certified, and registered.
  */
 export const PUZZLE_REGISTRY: Record<PuzzleKind, AnyPuzzlePageComponent> = {
   'mini-crossword': MiniCrosswordView,
@@ -60,6 +70,15 @@ export const PUZZLE_REGISTRY: Record<PuzzleKind, AnyPuzzlePageComponent> = {
   'lantern-gallery': LanternGalleryView,
   'cross-wordle': CrossWordleView,
   'clockwork-jumble': ClockworkJumbleView,
+  'brass-filigree': BrassFiligreeView,
+  'golden-thread': GoldenThreadView,
+  'brass-kakuro': BrassKakuroView,
+  'lantern-tents': LanternTentsView,
+  'clockwork-skyscrapers': ClockworkSkyscrapersView,
+  'starlight-battle': StarlightBattleView,
+  'clockwork-tectonic': ClockworkTectonicView,
+  'brass-hitori': BrassHitoriView,
+  'brass-nurikabe': BrassNurikabeView,
 };
 
 export function getPuzzleComponent(kind: PuzzleKind): AnyPuzzlePageComponent | null {

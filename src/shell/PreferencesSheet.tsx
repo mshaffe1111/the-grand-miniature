@@ -15,9 +15,11 @@ export interface PreferencesSheetProps {
   muted: boolean;
   volume: number;
   reducedMotion: MotionPreference;
+  highContrast?: boolean;
   onSetMuted: (muted: boolean) => void;
   onSetVolume: (volume: number) => void;
   onSetReducedMotion: (pref: MotionPreference) => void;
+  onSetHighContrast?: (enabled: boolean) => void;
   onClose: () => void;
 }
 
@@ -25,9 +27,11 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
   muted,
   volume,
   reducedMotion,
+  highContrast = false,
   onSetMuted,
   onSetVolume,
   onSetReducedMotion,
+  onSetHighContrast,
   onClose,
 }) => {
   const doneBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -217,6 +221,37 @@ export const PreferencesSheet: React.FC<PreferencesSheetProps> = ({
                 onClick={() => onSetReducedMotion('reduce')}
               >
                 Reduced
+              </button>
+            </div>
+          </div>
+
+          {/* Row 4: High Contrast Ink Comfort Toggle (WCAG-AAA darkened ink & rules for phone readers) */}
+          <div className="fb-prefs-row">
+            <div className="fb-prefs-label-group">
+              <span className="fb-prefs-label">High Contrast Ink</span>
+              <span className="fb-prefs-desc">
+                Darker letterpress ink and crisper borders for effortless reading
+              </span>
+            </div>
+
+            <div className="fb-segmented-ink" role="group" aria-label="High Contrast Ink Preference">
+              <button
+                type="button"
+                data-testid="pref-high-contrast-off"
+                className="fb-btn fb-segmented-btn"
+                aria-pressed={!highContrast}
+                onClick={() => onSetHighContrast?.(false)}
+              >
+                Standard
+              </button>
+              <button
+                type="button"
+                data-testid="pref-high-contrast-on"
+                className="fb-btn fb-segmented-btn"
+                aria-pressed={highContrast}
+                onClick={() => onSetHighContrast?.(true)}
+              >
+                High Contrast
               </button>
             </div>
           </div>

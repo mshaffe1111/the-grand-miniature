@@ -4,7 +4,7 @@
  * Engine, 4-Rule Live Evaluator, Single-Snapshot Drag & DOM Verification Suite
  *
  * Verifies:
- *  - All 8 double-certified unique boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy) solve cleanly to 100%
+ *  - All 12 double-certified unique boards (4x 5x5 Breezy, 4x 6x6 Medium, 4x 7x7 Spicy) solve cleanly to 100%
  *  - Live 4-rule Nikoli evaluator:
  *      1. Exact island size satisfaction + merged-clue & oversized-island & pinched-island detection
  *      2. Instant 2x2 water pool crimson detection
@@ -14,7 +14,7 @@
  *  - Multi-step Undo/Redo (including post-solve) & smart 1-cell Hint
  *  - Desktop PC keyboard (`Arrow*`, `Space`/`Enter`, `D`/`.` dot, `Backspace`/`Delete` + `defaultPrevented` guard)
  *  - Zero-Softlock Reset (`handle.reset()` AND `savedState: solved -> null` while `solved={true}`)
- *  - Post-solve `Next Board (2/8) →` switcher, zero `<input>`, zero OS emoji
+ *  - Post-solve `Next Board (2/12) →` switcher, zero `<input>`, zero OS emoji
  */
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -63,14 +63,14 @@ function makeSolvedNurikabeState(
   return s;
 }
 
-describe('Milestone Game #35 — Brass Nurikabe (4-Rule Nikoli Evaluator & 8 Unique Seeds)', () => {
-  it('ships 8 unique boards (3x 5x5, 3x 6x6, 2x 7x7) that all satisfy all 4 Nikoli laws at 100%', () => {
+describe('Milestone Game #35 — Brass Nurikabe (4-Rule Nikoli Evaluator & 12 Unique Seeds)', () => {
+  it('ships 12 unique boards (4x 5x5, 4x 6x6, 4x 7x7) that all satisfy all 4 Nikoli laws at 100%', () => {
     const pool = getBrassNurikabeSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
-    expect(pool.filter((b) => b.size === 5)).toHaveLength(3);
-    expect(pool.filter((b) => b.size === 6)).toHaveLength(3);
-    expect(pool.filter((b) => b.size === 7)).toHaveLength(2);
+    expect(pool).toHaveLength(12);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(12);
+    expect(pool.filter((b) => b.size === 5)).toHaveLength(4);
+    expect(pool.filter((b) => b.size === 6)).toHaveLength(4);
+    expect(pool.filter((b) => b.size === 7)).toHaveLength(4);
 
     for (const board of pool) {
       const clueMap = buildClueMap(board);
@@ -342,7 +342,7 @@ describe('Milestone Game #35 — BrassNurikabeView (Single-Snapshot Drag, Keyboa
     expect(onStateChange).toHaveBeenCalled();
   });
 
-  it('solves cleanly, switches Next Board (2/8) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
+  it('solves cleanly, switches Next Board (2/12) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
     const board: BrassNurikabeData = {
       ...BRASS_NURIKABE_SEED_BOARDS[0],
       kind: 'brass-nurikabe',
@@ -393,10 +393,10 @@ describe('Milestone Game #35 — BrassNurikabeView (Single-Snapshot Drag, Keyboa
     expect(capsRef.current?.canUndo).toBe(true);
     expect(capsRef.current?.canHint).toBe(false);
 
-    // Post-solve Next Board (2/8) -> switcher appears and loads Board #2 cleanly
+    // Post-solve Next Board (2/12) -> switcher appears and loads Board #2 cleanly
     const nextBtn = host.querySelector('[data-testid="nurikabe-next-board"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/12)');
 
     act(() => {
       nextBtn.click();

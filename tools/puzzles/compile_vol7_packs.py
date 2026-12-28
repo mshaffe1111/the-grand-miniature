@@ -118,13 +118,37 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         {
             "id": s["id"],
             "name": s["name"],
-            "bio": s.get("bio") or f"{s.get('role', 'Theater Cast')}.",
-            "quote": s.get("quote") or f"Check the playbill — {s['name']} stayed on cue.",
+            "shortLabel": s.get("shortLabel") or s["name"].split()[-1],
+            "blurb": s.get("blurb") or s.get("bio") or f"{s.get('role', 'Theater Cast')}.",
         }
         for s in src["suspects"]
     ]
-    items = [{"id": it["id"], "name": it["name"]} for it in src["items"]]
-    locations = [{"id": loc["id"], "name": loc["name"]} for loc in src["locations"]]
+    items = [
+        {
+            "id": it["id"],
+            "name": it["name"],
+            "shortLabel": it.get("shortLabel") or it["name"].split()[-1],
+            "blurb": it.get("blurb") or f"Backstage stage prop: {it['name']}.",
+        }
+        for it in src["items"]
+    ]
+    locations = [
+        {
+            "id": loc["id"],
+            "name": loc["name"],
+            "shortLabel": loc.get("shortLabel") or loc["name"],
+            "blurb": loc.get("blurb") or f"Grand theater wing: {loc['name']}.",
+        }
+        for loc in src["locations"]
+    ]
+    intro_txt = str(src["setupBlurb"]).strip()
+    if "?" not in intro_txt:
+        fq = str(src.get("finalQuestion", "")).strip()
+        if "?" in fq:
+            intro_txt = f"{intro_txt} {fq}"
+        else:
+            cl_name = next((l["name"] for l in locations if l["id"] == src["solution"]["location"]), "the theater")
+            intro_txt = f"{intro_txt} Who was inside the {cl_name}?"
 
     raw_clues = [c["text"] if isinstance(c, dict) else str(c) for c in src["clues"]]
     clues_clean: list[str] = []
@@ -149,7 +173,7 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         "kind": "murdle",
         "title": src["title"],
         "caseNumber": case_num,
-        "intro": src["setupBlurb"],
+        "intro": intro_txt,
         "suspects": suspects,
         "items": items,
         "locations": locations,
@@ -227,10 +251,13 @@ def main() -> int:
     for t in raw_wl["targets"]:
         w = t["word"].upper()
         defn = t["revealNote"]
-        # [V7-WORDLE-DUP-01] OPERA already appeared in Vol 3 replay bank -> substitute fresh opera cheer BRAVO!
+        # [V7-WORDLE-DUP-01] OPERA / TRILL already appeared in Vol 3 -> substitute crisp fresh opera entries!
         if w == "OPERA" and w in prior_wordle_words:
             w = "BRAVO"
             defn = "Standing-ovation roar echoing down from every velvet opera balcony!"
+        elif w == "TRILL" and w in prior_wordle_words:
+            w = "TENOR"
+            defn = "Soaring high male opera voice ringing cleanly up to the royal loge!"
         assert len(w) == 5 and w.isalpha() and w in allowed_set, f"Invalid Vol 7 Wordle target: {w}"
         assert w not in prior_wordle_words, f"Cross-volume Wordle duplicate detected: {w}"
         wl_entries.append({"word": w, "definition": defn})

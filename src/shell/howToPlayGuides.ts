@@ -1,12 +1,16 @@
 /**
- * Visual How-to-Play Field Guide Loader covering ALL 26 canonical PuzzleKinds.
- * Consumes content/shared/how-to-play-copy.json as single source of truth,
- * resolving typeAliases cleanly to official steps, proTips, and menu subtitles,
- * with built-in editorial guides for the 5 Brass Arcade mechanics whenever not yet in JSON.
+ * Visual How-to-Play Field Guide Loader covering ALL 35 canonical PuzzleKinds.
+ * Consumes content/shared/how-to-play-copy.json + Sprint 4 copy catalogs via sprint4GuidesPrestage
+ * as single source of truth, resolving typeAliases cleanly to official steps, proTips, and menu subtitles.
  */
 
 import rawHowToPlay from '../../content/shared/how-to-play-copy.json';
 import type { PuzzleKind } from '../contracts/puzzle';
+import {
+  SPRINT4_HOW_TO_PLAY_GUIDES,
+  SPRINT4_PRESTAGE_KINDS,
+  isSprint4PrestageKind,
+} from './sprint4GuidesPrestage';
 
 interface RawGuideEntry {
   type: string;
@@ -147,6 +151,42 @@ const CONTROLS_BY_KIND: Record<PuzzleKind, { touchTip: string; desktopTip: strin
     touchTip: 'Tap scrambled tiles (or type below) to place letters; tap a slot to lift.',
     desktopTip: 'Type A–Z directly to fill the active row; Enter checks, Backspace lifts.',
   },
+  'brass-filigree': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-filigree'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-filigree'].desktopTip,
+  },
+  'golden-thread': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['golden-thread'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['golden-thread'].desktopTip,
+  },
+  'brass-kakuro': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-kakuro'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-kakuro'].desktopTip,
+  },
+  'lantern-tents': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['lantern-tents'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['lantern-tents'].desktopTip,
+  },
+  'clockwork-skyscrapers': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['clockwork-skyscrapers'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['clockwork-skyscrapers'].desktopTip,
+  },
+  'starlight-battle': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['starlight-battle'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['starlight-battle'].desktopTip,
+  },
+  'clockwork-tectonic': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['clockwork-tectonic'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['clockwork-tectonic'].desktopTip,
+  },
+  'brass-hitori': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-hitori'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-hitori'].desktopTip,
+  },
+  'brass-nurikabe': {
+    touchTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-nurikabe'].touchTip,
+    desktopTip: SPRINT4_HOW_TO_PLAY_GUIDES['brass-nurikabe'].desktopTip,
+  },
 };
 
 const FALLBACK_GUIDES: Partial<
@@ -186,7 +226,7 @@ const FALLBACK_GUIDES: Partial<
       'Emerald tiles are locked right; amber belongs elsewhere in that word; slate belongs elsewhere.',
       'Solve all three across and three down words before your fifteen brass swaps run out.',
     ],
-    proTip: 'Tap any A1–D3 badge to read a clue, and swap corner junctions into emerald first.',
+    proTip: 'Tap any 1A–3D badge to read a clue, and swap corner junctions into emerald first.',
   },
   'letter-wheel': {
     displayName: 'Letter Wheel',
@@ -244,10 +284,23 @@ const ALL_KINDS: PuzzleKind[] = [
   'lantern-gallery',
   'cross-wordle',
   'clockwork-jumble',
+  ...SPRINT4_PRESTAGE_KINDS,
 ];
 
 export const HOW_TO_PLAY_GUIDES: Record<PuzzleKind, HowToPlayGuide> = ALL_KINDS.reduce(
   (acc, kind) => {
+    if (isSprint4PrestageKind(kind)) {
+      const s4 = SPRINT4_HOW_TO_PLAY_GUIDES[kind];
+      acc[kind] = {
+        kind,
+        title: s4.title.replace(/^How to Play\s+/i, ''),
+        steps: s4.steps,
+        proTip: s4.proTip,
+        touchTip: s4.touchTip,
+        desktopTip: s4.desktopTip,
+      };
+      return acc;
+    }
     const raw = findRawGuideOrNull(kind);
     const fallback = FALLBACK_GUIDES[kind];
     const controls = CONTROLS_BY_KIND[kind];

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -37,7 +38,7 @@ export const GoldenThreadView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -84,6 +85,16 @@ export const GoldenThreadView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeGoldenThreadProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const activePathRef = useRef<ThreadCoord[]>(activePath);
   activePathRef.current = activePath;
@@ -429,7 +440,7 @@ export const GoldenThreadView: React.FC<
 
   const pitchByW = Math.floor((availGridW - gridPadPx * 2) / activePuzzle.cols);
   const pitchByH = Math.floor((availGridH - gridPadPx * 2) / activePuzzle.rows);
-  const minPitch = isLandscape ? 34 : 44;
+  const minPitch = isLandscape ? 30 : 42;
   const tilePitch = Math.max(minPitch, Math.min(60, Math.min(pitchByW, pitchByH)));
 
   const gridW = activePuzzle.cols * tilePitch + gridPadPx * 2;
@@ -819,9 +830,13 @@ export const GoldenThreadView: React.FC<
       ? ribbonFlash.text
       : isSolvedNow
         ? activePuzzle.revealToast ?? GOLDEN_THREAD_WIT.winQuip
-        : `${evaluation.foundThemeCount}/${evaluation.totalThemeCount} theme words · ${
-            evaluation.spangramFound ? 'Golden Thread spun' : 'Golden Thread hidden'
-          }`;
+        : isLandscape || isTight
+          ? `${evaluation.foundThemeCount}/${evaluation.totalThemeCount} words · ${
+              evaluation.spangramFound ? 'Thread found!' : 'Thread hidden'
+            }`
+          : `${evaluation.foundThemeCount}/${evaluation.totalThemeCount} theme words · ${
+              evaluation.spangramFound ? 'Golden Thread spun' : 'Golden Thread hidden'
+            }`;
 
   const renderThemeHeaderAndRibbon = () => (
     <div
@@ -881,8 +896,10 @@ export const GoldenThreadView: React.FC<
         data-ribbon-tone={liveTracedWord ? 'tracing' : ribbonFlash?.tone ?? 'idle'}
         style={{
           width: '100%',
-          height: isTight ? '34px' : '38px',
-          padding: '0 10px',
+          maxWidth: '100%',
+          minWidth: 0,
+          minHeight: isTight ? '34px' : '38px',
+          padding: '4px 10px',
           boxSizing: 'border-box',
           backgroundColor: ribbonBg,
           borderTop: `1.5px solid ${ribbonBorder}`,
@@ -898,13 +915,23 @@ export const GoldenThreadView: React.FC<
           fontSize: liveTracedWord ? '17px' : '12px',
           fontWeight: liveTracedWord ? 800 : 700,
           letterSpacing: liveTracedWord ? '0.16em' : '0.01em',
-          whiteSpace: 'nowrap',
           overflow: 'hidden',
-          textOverflow: 'ellipsis',
           transition: 'background-color 140ms ease, border-color 140ms ease',
         }}
       >
-        {ribbonDisplayText}
+        <span
+          style={{
+            display: 'block',
+            minWidth: 0,
+            maxWidth: '100%',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: liveTracedWord ? 'nowrap' : 'normal',
+            lineHeight: 1.2,
+          }}
+        >
+          {ribbonDisplayText}
+        </span>
       </div>
     </div>
   );

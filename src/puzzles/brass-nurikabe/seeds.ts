@@ -2,7 +2,7 @@
  * Milestone Game #35: Brass Nurikabe (Classic Nikoli Islands in the Stream)
  * Mathematically Proven Unique Seed Bank
  *
- * All 8 boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy) are double-certified
+ * All 12 boards (4x 5x5 Breezy, 4x 6x6 Medium, 4x 7x7 Spicy) are double-certified
  * via exact constraint-propagating Nikoli solver (forward + reverse branching) to
  * have EXACTLY ONE valid solution (solutionCount === 1) under all 4 Nikoli laws:
  *  1. Every island contains exactly 1 clue cell and has exact orthogonal area N.
@@ -281,6 +281,82 @@ export const BRASS_NURIKABE_SEED_BOARDS: readonly BrassNurikabeBoard[] = [
       ]
     ],
     "revealToast": "Lantern Shoals lit—every channel flowing smooth!"
+  },
+  {
+    "id": "bn-09-harbor-islets",
+    "difficulty": "easy",
+    "title": "Harbor Islets",
+    "subtitle": "Breezy 5×5 lagoon—separate numbered islets with sea-glass stream, zero 2×2 pools.",
+    "size": 5,
+    "clues": [
+      [
+        0,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        5
+      ],
+      [
+        3,
+        0,
+        3
+      ],
+      [
+        4,
+        4,
+        2
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "revealToast": "Harbor Islets charted—clean channels across twenty-five squares!"
   },
   {
     "id": "bn-04-channel-chart",
@@ -660,6 +736,129 @@ export const BRASS_NURIKABE_SEED_BOARDS: readonly BrassNurikabeBoard[] = [
     "revealToast": "Brass Archipelago mapped—zero orphans, zero 2×2 pools!"
   },
   {
+    "id": "bn-10-mariner-cove",
+    "difficulty": "medium",
+    "title": "Mariner's Cove",
+    "subtitle": "Medium 6×6 reef chart—anchor island corners before threading the unbroken tide.",
+    "size": 6,
+    "clues": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        5,
+        1
+      ],
+      [
+        2,
+        5,
+        2
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        5,
+        2,
+        6
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "revealToast": "Mariner's Cove mapped—every cove and islet exact!"
+  },
+  {
     "id": "bn-07-grand-estuary",
     "difficulty": "spicy",
     "title": "Grand Estuary",
@@ -978,5 +1177,313 @@ export const BRASS_NURIKABE_SEED_BOARDS: readonly BrassNurikabeBoard[] = [
       ]
     ],
     "revealToast": "The Royal Nurikabe stands certified—master cartographer's seal!"
+  },
+  {
+    "id": "bn-11-soundings-folio",
+    "difficulty": "spicy",
+    "title": "Soundings Folio",
+    "subtitle": "Spicy 7×7 deep-water Nurikabe—balance winding straits against large archipelagos.",
+    "size": 7,
+    "clues": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        1,
+        6,
+        3
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        5,
+        2
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        6,
+        6,
+        5
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "revealToast": "Soundings Folio verified—one seamless sea-glass current!"
+  },
+  {
+    "id": "bn-12-sovereign-atoll",
+    "difficulty": "spicy",
+    "title": "The Sovereign Atoll",
+    "subtitle": "Collector's 7×7 finale—pure Nikoli Islands in the Stream deduction.",
+    "size": 7,
+    "clues": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        6,
+        2
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        3,
+        0,
+        5
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        6,
+        2
+      ],
+      [
+        5,
+        3,
+        7
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "revealToast": "Twelve Brass Nurikabes charted—grand hydrographer's seal!"
   }
 ];

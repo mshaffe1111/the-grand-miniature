@@ -1,4 +1,67 @@
-import type { MurdleData } from '../../contracts';
+import type { MurdleData, MurdleEntity } from '../../contracts';
+
+const MURDLE_SUSPECT_TITLES_RE =
+  /^(chef|dr\.?|mr\.?|ms\.?|mrs\.?|sir|lady|countess|duchess|baron|baroness|captain|porter|madame|maestro|inspector|professor)$/i;
+
+/**
+ * Defense-in-depth display helper for Murdle entities:
+ * returns `shortLabel` when present, falling back to `name` and then `fallback`
+ * so omitted `shortLabel` fields in anthology JSONs never render blank or `"undefined"`.
+ */
+export function getEntityShortLabel(
+  entity: { shortLabel?: string | null; name?: string | null } | null | undefined,
+  fallback = '',
+): string {
+  const short = typeof entity?.shortLabel === 'string' ? entity.shortLabel.trim() : '';
+  if (short) return short;
+  const full = typeof entity?.name === 'string' ? entity.name.trim() : '';
+  if (full) return full;
+  return fallback;
+}
+
+function deriveCompactToken(fullName: string, kind: 'suspect' | 'item' | 'location'): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  if (kind === 'suspect') {
+    const first = parts[0];
+    if (MURDLE_SUSPECT_TITLES_RE.test(first) && parts[1]) {
+      return parts[1];
+    }
+    return first;
+  }
+  return parts[parts.length - 1];
+}
+
+/**
+ * Compact header label for Murdle logic-grid column/row headers:
+ * prefers explicit `shortLabel`; when omitted, uses a crisp single-word token
+ * (given name for suspects, noun for items/locations) ONLY if unique across `siblings`,
+ * otherwise falls back cleanly to `getEntityShortLabel(entity, fallback)`.
+ */
+export function getMurdleHeaderLabel(
+  entity: MurdleEntity | null | undefined,
+  siblings: readonly MurdleEntity[],
+  kind: 'suspect' | 'item' | 'location',
+  fallback = '',
+): string {
+  const explicit = typeof entity?.shortLabel === 'string' ? entity.shortLabel.trim() : '';
+  if (explicit) return explicit;
+
+  const full = getEntityShortLabel(entity, fallback);
+  if (!full) return fallback;
+
+  const token = deriveCompactToken(full, kind);
+  if (!token) return full;
+
+  const tokenLower = token.toLowerCase();
+  const collisionCount = siblings.reduce((count, other) => {
+    const otherExplicit = typeof other?.shortLabel === 'string' ? other.shortLabel.trim() : '';
+    const otherLabel = otherExplicit || deriveCompactToken(getEntityShortLabel(other), kind);
+    return count + (otherLabel.toLowerCase() === tokenLower ? 1 : 0);
+  }, 0);
+
+  return collisionCount <= 1 ? token : full;
+}
 
 /** 0 = empty, 1 = manual × (vermilion), 2 = confirmed ✓ (press green), 3 = auto-× from a row/col ✓ */
 export type MurdleCell = 0 | 1 | 2 | 3;
@@ -389,7 +452,7 @@ export function applyMurdleHint(
           undoStack: [...state.undoStack, cloneMurdleBlocks(state.blocks)].slice(-MAX_UNDO_HISTORY),
           redoStack: [],
         },
-        message: `Deduction: ${suspect.shortLabel} had ${item.shortLabel}.`,
+        message: `Deduction: ${getEntityShortLabel(suspect, suspect.id)} had ${getEntityShortLabel(item, item.id)}.`,
       };
     }
 
@@ -409,7 +472,7 @@ export function applyMurdleHint(
           undoStack: [...state.undoStack, cloneMurdleBlocks(state.blocks)].slice(-MAX_UNDO_HISTORY),
           redoStack: [],
         },
-        message: `Deduction: ${suspect.shortLabel} was in ${loc.shortLabel}.`,
+        message: `Deduction: ${getEntityShortLabel(suspect, suspect.id)} was in ${getEntityShortLabel(loc, loc.id)}.`,
       };
     }
   }

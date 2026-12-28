@@ -1,0 +1,92 @@
+{
+  "id": "v3-p11-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "The Clockwork Apothecary Shelf",
+  "prompt": "Compare both conservatory apothecary plates closely and spot all 10 subtle shelf swaps!",
+  "imageAUrl": "./assets/art/vol3-apothecary-a.webp",
+  "imageBUrl": "./assets/art/vol3-apothecary-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "apoth-scale-tilt",
+      "x": 0.502,
+      "y": 0.683,
+      "radius": 0.135,
+      "label": "Tipped Brass Balance",
+      "caption": "Someone nudged the apothecary scales\u2014now the left pan dips heavy with brass weights."
+    },
+    {
+      "id": "apoth-stopper-swap",
+      "x": 0.256,
+      "y": 0.091,
+      "radius": 0.072,
+      "label": "Corked Amber Bottle",
+      "caption": "The faceted glass stopper vanished\u2014replaced by a tall natural cork plug."
+    },
+    {
+      "id": "apoth-ladder-rung",
+      "x": 0.089,
+      "y": 0.492,
+      "radius": 0.072,
+      "label": "Missing Ladder Rung",
+      "caption": "Mind your step on the shelf ladder\u2014the middle oak rung is clean gone!"
+    },
+    {
+      "id": "apoth-mortar-angle",
+      "x": 0.254,
+      "y": 0.735,
+      "radius": 0.092,
+      "label": "Flipped Mortar Pestle",
+      "caption": "The porcelain pestle switched sides\u2014now leaning right after a midnight grind."
+    },
+    {
+      "id": "apoth-drawer-pull",
+      "x": 0.413,
+      "y": 0.434,
+      "radius": 0.072,
+      "label": "Bar Drawer Handle",
+      "caption": "That walnut herb drawer traded its round brass ring for a flat horizontal pull bar."
+    },
+    {
+      "id": "apoth-bell-jar-moth",
+      "x": 0.585,
+      "y": 0.184,
+      "radius": 0.085,
+      "label": "Clockwork Bell-Jar Moth",
+      "caption": "The spare brass gear inside the dome hatched into a crimson-and-gold mechanical moth."
+    },
+    {
+      "id": "apoth-sieve-ribbon",
+      "x": 0.76,
+      "y": 0.133,
+      "radius": 0.085,
+      "label": "Crimson Sieve Ribbon",
+      "caption": "The hanging copper herb sieve swapped plain hemp twine for a red silk bow."
+    },
+    {
+      "id": "apoth-wax-seal",
+      "x": 0.413,
+      "y": 0.868,
+      "radius": 0.075,
+      "label": "Double Wax Seals",
+      "caption": "Top-secret tonic formula\u2014this twine-bound letter now carries twin crimson wax seals."
+    },
+    {
+      "id": "apoth-spectacles",
+      "x": 0.831,
+      "y": 0.829,
+      "radius": 0.1,
+      "label": "Folded Reading Spectacles",
+      "caption": "The apothecary folded those brass spectacles shut\u2014shift's over at the ledger desk."
+    },
+    {
+      "id": "apoth-cat-tail",
+      "x": 0.917,
+      "y": 0.509,
+      "radius": 0.076,
+      "label": "Curled Bronze Cat Tail",
+      "caption": "The shelf's brass feline tucked its tail neatly around the front of its paws."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "v10-p08-connections",
+  "kind": "connections",
+  "title": "Grand Midway Four-Way Sort",
+  "subtitle": "Group midway sweets, carousel riding gear, spinning verbs, and four crisp fair phrases.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v10-g1",
+      "difficulty": 1,
+      "category": "Classic Fairground Treats",
+      "explanation": "Midway snack box packed! Four classic boardwalk favorites paired.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "FUDGE",
+        "POPCORN",
+        "PRETZEL",
+        "TAFFY"
+      ]
+    },
+    {
+      "id": "v10-g2",
+      "difficulty": 2,
+      "category": "Horse Tack & Riding Gear",
+      "explanation": "Carousel charger saddled! Four classic equestrian fittings sorted.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BRIDLE",
+        "REINS",
+        "SADDLE",
+        "STIRRUP"
+      ]
+    },
+    {
+      "id": "v10-g3",
+      "difficulty": 3,
+      "category": "Words for a Rotating Spin",
+      "explanation": "Full graceful rotation! Four kinetic spinning verbs grouped.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "GYRATE",
+        "PIROUETTE",
+        "TWIRL",
+        "WHIRL"
+      ]
+    },
+    {
+      "id": "v10-g4",
+      "difficulty": 4,
+      "category": "FAIR ___",
+      "explanation": "Category #136! FAIR GAME, FAIRGROUND, FAIR PLAY, and FAIR WEATHER!",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "GAME",
+        "GROUND",
+        "PLAY",
+        "WEATHER"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "FUDGE",
+    "REINS",
+    "TWIRL",
+    "WEATHER",
+    "SADDLE",
+    "TAFFY",
+    "GAME",
+    "PIROUETTE",
+    "WHIRL",
+    "PLAY",
+    "POPCORN",
+    "BRIDLE",
+    "GROUND",
+    "GYRATE",
+    "STIRRUP",
+    "PRETZEL"
+  ]
+}

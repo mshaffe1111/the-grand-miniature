@@ -3,53 +3,65 @@
   "kind": "murdle",
   "title": "Case #09: The Missing Moon-Orchid Bulb",
   "caseNumber": "CASE #09",
-  "intro": "Right before dusk bloom, the prized glowing Moon-Orchid bulb vanished from the Orchid Terrace\u2014leaving crushed glass grit and three airy alibis.",
+  "intro": "Right before dusk bloom, the glowing Moon-Orchid bulb vanished from the Orchid Terrace\u2014leaving crushed glass grit and three airy alibis. Who lifted the bulb from the Orchid Terrace?",
   "suspects": [
     {
       "id": "linnea",
       "name": "Linnea Fern",
-      "bio": "Mists rare petals strictly with rainwater.",
-      "quote": "Glasshouse stairs ruin my silk hem!"
+      "shortLabel": "Linnea",
+      "blurb": "Mists rare orchid blooms strictly with rain."
     },
     {
       "id": "galileo",
       "name": "Galileo Brass",
-      "bio": "Polishes starlight lenses until dawn breaks.",
-      "quote": "Just checking refractors\u2014zero dirt!"
+      "shortLabel": "Galileo",
+      "blurb": "Polishes starlight lenses until dawn breaks."
     },
     {
       "id": "iris",
       "name": "Iris Cloud",
-      "bio": "Measures high-altitude gusts with silk kites.",
-      "quote": "Spotting comets beats digging soil!"
+      "shortLabel": "Iris",
+      "blurb": "Measures high-altitude gusts with silk kites."
     }
   ],
   "items": [
     {
       "id": "trowel",
-      "name": "Glass Trowel"
+      "name": "Glass Trowel",
+      "shortLabel": "Trowel",
+      "blurb": "Hand-blown glass spade for delicate bulbs."
     },
     {
       "id": "eyepiece",
-      "name": "Brass Eyepiece"
+      "name": "Brass Eyepiece",
+      "shortLabel": "Eyepiece",
+      "blurb": "Turned brass lens tuned for crisp zeniths."
     },
     {
       "id": "reel",
-      "name": "Silk Kite-Reel"
+      "name": "Silk Kite-Reel",
+      "shortLabel": "Kite Reel",
+      "blurb": "Carved spool wound tight with waxed silk."
     }
   ],
   "locations": [
     {
       "id": "terrace",
-      "name": "Orchid Terrace"
+      "name": "Orchid Terrace",
+      "shortLabel": "Terrace",
+      "blurb": "Misted glasshouse shelf for rare night blooms."
     },
     {
       "id": "dome",
-      "name": "Telescope Dome"
+      "name": "Telescope Dome",
+      "shortLabel": "Dome",
+      "blurb": "Revolving copper cupola open to twilight stars."
     },
     {
       "id": "deck",
-      "name": "Cloud Deck"
+      "name": "Cloud Deck",
+      "shortLabel": "Cloud Deck",
+      "blurb": "Breezy upper catwalk strung with wind vanes."
     }
   ],
   "clues": [

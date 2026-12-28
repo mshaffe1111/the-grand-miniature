@@ -16,6 +16,14 @@
  */
 
 import vol2ReplayRaw from '../../../content/vol2/vol2-replay-bank.json';
+import newerGamesExpansionRaw from '../../../content/arcade/newer-games-expansion-pack.json';
+import newerGamesExpansion2Raw from '../../../content/arcade/newer-games-expansion-pack2.json';
+import megaPack3Raw from '../../../content/arcade/mega-puzzle-pack3.json';
+import {
+  getMegaPackQueensBoards,
+  getMegaPackSudokuBoards,
+  getMegaPackZipBoards,
+} from '../content/megaReplayBankPart2';
 import type {
   CodewordData,
   CrosswordClue,
@@ -62,7 +70,8 @@ interface RawVol2WordLadder {
   id: string;
   title: string;
   startWord: string;
-  endWord: string;
+  endWord?: string;
+  targetWord?: string;
   rungs: Array<{ word: string; clue: string }>;
   revealToast?: string;
 }
@@ -140,8 +149,10 @@ export function getVol2SudokuReplayPool(primary: SudokuData): SudokuData[] {
     flavorNote: raw.completionToast ?? primary.flavorNote,
   }));
 
+  const megaMapped =
+    primary.size === 6 || primary.size === 9 ? getMegaPackSudokuBoards(primary.size) : [];
   const seen = new Set<string>([primary.id]);
-  return [primary, ...mapped.filter((b) => !seen.has(b.id) && seen.add(b.id))];
+  return [primary, ...[...mapped, ...megaMapped].filter((b) => !seen.has(b.id) && seen.add(b.id))];
 }
 
 export function getVol2QueensReplayPool(primary: QueensData): QueensData[] {
@@ -169,18 +180,28 @@ export function getVol2QueensReplayPool(primary: QueensData): QueensData[] {
     };
   });
 
+  const megaMapped =
+    primary.size === 6 || primary.size === 7 ? getMegaPackQueensBoards(primary.size) : [];
   const seen = new Set<string>([primary.id]);
-  return [primary, ...mapped.filter((b) => !seen.has(b.id) && seen.add(b.id))];
+  return [primary, ...[...mapped, ...megaMapped].filter((b) => !seen.has(b.id) && seen.add(b.id))];
 }
 
 export function getVol2CryptogramData(primary: CryptogramData): CryptogramData {
   if (!isVol2Id(primary.id)) return primary;
-  const rawList = (vol2ReplayRaw.cryptogramReplayPuzzles ?? []) as unknown as RawVol2Cryptogram[];
+  const vol2List = (vol2ReplayRaw.cryptogramReplayPuzzles ?? []) as unknown as RawVol2Cryptogram[];
+  const expansionList = (newerGamesExpansionRaw.cryptogramReplayPuzzles ?? []) as unknown as RawVol2Cryptogram[];
+  const expansion2List = (newerGamesExpansion2Raw.cryptogramReplayPuzzles ?? []) as unknown as RawVol2Cryptogram[];
+  const rawList = [...vol2List, ...expansionList, ...expansion2List];
   if (rawList.length === 0) return primary;
 
   const existingIds = new Set(primary.entries.map((e) => e.id));
+  const seenIds = new Set(existingIds);
   const extraEntries = rawList
-    .filter((raw) => !existingIds.has(raw.id))
+    .filter((raw) => {
+      if (!raw?.id || seenIds.has(raw.id)) return false;
+      seenIds.add(raw.id);
+      return true;
+    })
     .map((raw) => ({
       id: raw.id,
       author: raw.attribution,
@@ -199,37 +220,68 @@ export function getVol2CryptogramData(primary: CryptogramData): CryptogramData {
 
 export function getVol2WordLadderReplayPool(primary: WordLadderData): WordLadderData[] {
   if (!isVol2Id(primary.id)) return [primary];
-  const rawList = (vol2ReplayRaw.wordLadderReplayPuzzles ?? []) as unknown as RawVol2WordLadder[];
+  const vol2List = (vol2ReplayRaw.wordLadderReplayPuzzles ?? []) as unknown as RawVol2WordLadder[];
+  const expansionList = (newerGamesExpansionRaw.wordLadderReplayPuzzles ?? []) as unknown as RawVol2WordLadder[];
+  const expansion2List = (newerGamesExpansion2Raw.wordLadderReplayPuzzles ?? []) as unknown as RawVol2WordLadder[];
+  const rawList = [...vol2List, ...expansionList, ...expansion2List];
   if (rawList.length === 0) return [primary];
 
-  const baseAllowed = new Set(primary.allowedWords.map((w) => w.toUpperCase()));
-  const mapped: WordLadderData[] = rawList.map((raw) => {
+  // Build unified uppercase dictionary containing primary.allowedWords PLUS every
+  // ladder's startWord, endWord/targetWord, and rungs ([S4-WL-DICT-01] prevents
+  // valid expansion rung words like BASK/BALE/BIND/BENT from missing the 2,415-word base dict).
+  const sharedAllowed = new Set<string>(
+    primary.allowedWords.map((w) => w.trim().toUpperCase()).filter(Boolean),
+  );
+  const primaryStart = primary.startWord.trim().toUpperCase();
+  const primaryEnd = primary.endWord.trim().toUpperCase();
+  sharedAllowed.add(primaryStart);
+  sharedAllowed.add(primaryEnd);
+  const primaryRungs = primary.rungs
+    .filter((r, idx) => !(idx === 0 && r.word.trim().toUpperCase() === primaryStart))
+    .map((r) => {
+      const upper = r.word.trim().toUpperCase();
+      sharedAllowed.add(upper);
+      return { word: upper, clue: r.clue };
+    });
+
+  const normalizedBonus = rawList.map((raw) => {
     const startUpper = raw.startWord.trim().toUpperCase();
-    const endUpper = raw.endWord.trim().toUpperCase();
+    const endUpper = (raw.endWord ?? raw.targetWord ?? '').trim().toUpperCase();
     const rungs = raw.rungs
       .filter((r, idx) => !(idx === 0 && r.word.trim().toUpperCase() === startUpper))
-      .map((r) => ({
-        word: r.word.trim().toUpperCase(),
-        clue: r.clue,
-      }));
-    const allowedSet = new Set(baseAllowed);
-    allowedSet.add(startUpper);
-    allowedSet.add(endUpper);
-    for (const r of rungs) allowedSet.add(r.word);
-    return {
-      id: raw.id,
-      kind: 'word-ladder',
-      title: raw.title,
-      subtitle: raw.revealToast ?? primary.subtitle,
-      startWord: startUpper,
-      endWord: endUpper,
-      rungs,
-      allowedWords: Array.from(allowedSet),
-    };
+      .map((r) => {
+        const upper = r.word.trim().toUpperCase();
+        sharedAllowed.add(upper);
+        return { word: upper, clue: r.clue };
+      });
+    sharedAllowed.add(startUpper);
+    if (endUpper) sharedAllowed.add(endUpper);
+    return { raw, startUpper, endUpper, rungs };
   });
 
-  const seen = new Set<string>([primary.id]);
-  return [primary, ...mapped.filter((b) => !seen.has(b.id) && seen.add(b.id))];
+  const mergedAllowed = Array.from(sharedAllowed);
+
+  const normalizedPrimary: WordLadderData = {
+    ...primary,
+    startWord: primaryStart,
+    endWord: primaryEnd,
+    rungs: primaryRungs,
+    allowedWords: mergedAllowed,
+  };
+
+  const mapped: WordLadderData[] = normalizedBonus.map(({ raw, startUpper, endUpper, rungs }) => ({
+    id: raw.id,
+    kind: 'word-ladder',
+    title: raw.title,
+    subtitle: raw.revealToast ?? primary.subtitle,
+    startWord: startUpper,
+    endWord: endUpper,
+    rungs,
+    allowedWords: mergedAllowed,
+  }));
+
+  const seen = new Set<string>([normalizedPrimary.id]);
+  return [normalizedPrimary, ...mapped.filter((b) => !seen.has(b.id) && seen.add(b.id))];
 }
 
 export function getVol2MazeZipReplayPool(primary: MazeZipData): MazeZipData[] {
@@ -254,8 +306,9 @@ export function getVol2MazeZipReplayPool(primary: MazeZipData): MazeZipData[] {
     flavorNote: raw.completionToast ?? primary.flavorNote,
   }));
 
+  const megaMapped = getMegaPackZipBoards();
   const seen = new Set<string>([primary.id]);
-  return [primary, ...mapped.filter((b) => !seen.has(b.id) && seen.add(b.id))];
+  return [primary, ...[...mapped, ...megaMapped].filter((b) => !seen.has(b.id) && seen.add(b.id))];
 }
 
 export function getVol2ClassicCrosswordReplayPool(primary: MiniCrosswordData): MiniCrosswordData[] {
@@ -337,10 +390,12 @@ export function getVol2CodewordReplayPool(primary: CodewordData): CodewordData[]
   }
 
   if (isVol2Id(primary.id)) {
-    const bankBoards = (
-      (vol2ReplayRaw as unknown as { codewordReplayBoards?: RawVol2Codeword[] })
-        .codewordReplayBoards ?? []
-    );
+    const bankBoards = [
+      ...((vol2ReplayRaw as unknown as { codewordReplayBoards?: RawVol2Codeword[] })
+        .codewordReplayBoards ?? []),
+      ...((megaPack3Raw as unknown as { codewordReplayBoards?: RawVol2Codeword[] })
+        .codewordReplayBoards ?? []),
+    ];
     for (const raw of bankBoards) {
       const grid = raw.solutionGrid ?? raw.grid;
       if (!Array.isArray(grid) || grid.length === 0) continue;

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
 from pathlib import Path
 from typing import Any, Callable
 
@@ -59,6 +60,126 @@ def audit_clue_minimality(
     return sols, redundant
 
 
+def _build_general_murdle_predicates(
+    data: dict[str, Any],
+) -> tuple[list[Predicate], str, list[str]]:
+    """
+    Deterministic English-clause CSP parser for general Murdle cases (Mega Packs & future volumes).
+    Splits compound clues on ', and ', ', while ', ', right where ', ', where ', ', which ' while
+    resolving anaphoric pronouns ('she'/'he' -> last suspect, 'which' -> last item, 'where' -> last location).
+    """
+    parse_errs: list[str] = []
+    s_map = [(s["name"].lower(), s["id"]) for s in data["suspects"]]
+    i_map = [(it["name"].lower(), it["id"]) for it in data["items"]]
+    l_map = [(loc["name"].lower(), loc["id"]) for loc in data["locations"]]
+    # Sort longest names first so partial overlaps never mis-match
+    s_map.sort(key=lambda kv: -len(kv[0]))
+    i_map.sort(key=lambda kv: -len(kv[0]))
+    l_map.sort(key=lambda kv: -len(kv[0]))
+
+    def _find_entities(text_l: str, table: list[tuple[str, str]]) -> list[tuple[int, str]]:
+        hits: list[tuple[int, str]] = []
+        for name_l, eid in table:
+            pos = text_l.find(name_l)
+            if pos >= 0:
+                hits.append((pos, eid))
+        hits.sort(key=lambda x: x[0])
+        return hits
+
+    neg_re = re.compile(
+        r"\b(never|not|neither|nor|no trace|stayed out|avoided|skipped|did not|didn't)\b",
+        re.IGNORECASE,
+    )
+    stay_pos_re = re.compile(r"\bnever\s+left\b", re.IGNORECASE)
+    split_re = re.compile(r",\s+(?:and\s+|while\s+|right\s+where\s+|where\s+|which\s+)", re.IGNORECASE)
+
+    predicates: list[Predicate] = []
+    for c_idx, raw_clue in enumerate(data.get("clues", [])):
+        # Split while capturing delimiter so we know whether 'where' or 'which' anchored the relative clause
+        parts = re.split(r"(,\s+(?:and|while|right\s+where|where|which)\s+)", raw_clue, flags=re.IGNORECASE)
+        subclauses: list[tuple[str, str]] = [("", parts[0])]
+        for k in range(1, len(parts), 2):
+            delim = parts[k].lower()
+            body = parts[k + 1] if k + 1 < len(parts) else ""
+            subclauses.append((delim, body))
+
+        last_s: str | None = None
+        last_i: str | None = None
+        last_l: str | None = None
+        clause_preds: list[Predicate] = []
+
+        for delim, body in subclauses:
+            bl = body.lower()
+            ss = [eid for _, eid in _find_entities(bl, s_map)]
+            ii = [eid for _, eid in _find_entities(bl, i_map)]
+            ll = [eid for _, eid in _find_entities(bl, l_map)]
+
+            # Resolve relative pronouns cleanly from prior clause
+            if "which" in delim and not ii and last_i:
+                ii = [last_i]
+            if "where" in delim and not ll and last_l:
+                ll = [last_l]
+            if re.search(r"\b(she|he)\b", bl) and not ss and last_s:
+                ss = [last_s]
+
+            if ss:
+                last_s = ss[-1]
+            if ii:
+                last_i = ii[-1]
+            if ll:
+                last_l = ll[-1]
+
+            # "never left X" is a POSITIVE stay constraint; all other neg words invert!
+            is_neg = bool(neg_re.search(bl)) and not bool(stay_pos_re.search(bl))
+
+            def _add_pair(s_list: list[str], i_list: list[str], l_list: list[str], neg: bool) -> None:
+                if s_list and i_list and l_list and not neg:
+                    for s_id in s_list:
+                        for i_id in i_list:
+                            for l_id in l_list:
+                                clause_preds.append(lambda a, s=s_id, i=i_id, l=l_id: a[s] == (i, l))
+                    return
+                if s_list and i_list:
+                    for s_id in s_list:
+                        for i_id in i_list:
+                            if neg:
+                                clause_preds.append(lambda a, s=s_id, i=i_id: a[s][0] != i)
+                            else:
+                                clause_preds.append(lambda a, s=s_id, i=i_id: a[s][0] == i)
+                if s_list and l_list:
+                    for s_id in s_list:
+                        for l_id in l_list:
+                            if neg:
+                                clause_preds.append(lambda a, s=s_id, l=l_id: a[s][1] != l)
+                            else:
+                                clause_preds.append(lambda a, s=s_id, l=l_id: a[s][1] == l)
+                if i_list and l_list and not s_list:
+                    for i_id in i_list:
+                        for l_id in l_list:
+                            if neg:
+                                clause_preds.append(
+                                    lambda a, i=i_id, l=l_id: all(lc != l for it, lc in a.values() if it == i)
+                                )
+                            else:
+                                clause_preds.append(
+                                    lambda a, i=i_id, l=l_id: any(it == i and lc == l for it, lc in a.values())
+                                )
+
+            before_n = len(clause_preds)
+            _add_pair(ss, ii, ll, is_neg)
+            if len(clause_preds) == before_n:
+                parse_errs.append(f"Clue[{c_idx}] subclause unparsed ({ss=}, {ii=}, {ll=}): {body!r}")
+
+        if clause_preds:
+            predicates.append(lambda a, ps=list(clause_preds): all(p(a) for p in ps))
+
+    # Infer culprit scene location from declared culprit assignment
+    culprit_id = data.get("culpritSuspectId", "")
+    decl_sol = data.get("solution", {})
+    scene_loc = decl_sol.get(culprit_id, {}).get("locationId", "")
+    return predicates, scene_loc, parse_errs
+
+
 def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[str, Any]]:
     """
     Deterministically prove Case #01 (supports both Grand Miniature 'Vanishing Golden Pretzel'
@@ -77,6 +198,19 @@ def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[st
     for idx, clue in enumerate(data.get("clues", [])):
         if len(clue) > 95:
             errors.append(f"Clue[{idx}] exceeds 95 chars ({len(clue)} chars): {clue!r}")
+
+    # Permanent Red-Team Murdle UI & Copy Integrity Guard:
+    # 1. Every suspect, item, and location MUST have non-empty shortLabel and blurb.
+    for group_name in ("suspects", "items", "locations"):
+        for ent in data.get(group_name, []):
+            if not str(ent.get("shortLabel", "")).strip():
+                errors.append(f"{group_name}[{ent.get('id')}] missing non-empty shortLabel")
+            if not str(ent.get("blurb", "")).strip():
+                errors.append(f"{group_name}[{ent.get('id')}] missing non-empty blurb")
+    # 2. Intro must contain an explicit '?' question sentence (legacy frozen Sprint-1 p10-murdle exempt during freeze).
+    intro_txt = str(data.get("intro", ""))
+    if data.get("id") != "p10-murdle" and "?" not in intro_txt:
+        errors.append("Murdle intro missing explicit '?' culprit question sentence")
 
     if {"spyglass", "glove", "wrench"}.issubset(item_set):
         # Grand Miniature Case #01 — The Missing Golden Gear:
@@ -396,6 +530,71 @@ def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[st
 
         predicates = [clue1, clue2, clue3, clue4, clue5]
         scene_loc = "vault"
+    elif {"pendulum", "chisel", "thermos"}.issubset(item_set):
+        # Grand Miniature Vol 9 Case #25 — The Silenced Midnight Cuckoo:
+        def clue1(a: Assignment) -> bool:
+            return any(it == "chisel" and loc == "cablecar" for it, loc in a.values())
+
+        def clue2(a: Assignment) -> bool:
+            return a["greta"][1] == "hearth" and a["lukas"][0] != "chisel"
+
+        def clue3(a: Assignment) -> bool:
+            return all(loc != "belfry" for it, loc in a.values() if it == "thermos")
+
+        predicates = [clue1, clue2, clue3]
+        scene_loc = "belfry"
+    elif {"lantern", "ski", "bell"}.issubset(item_set):
+        # Vol 9 Replay Case #26 — The Covered Bridge Lantern Snatch:
+        def clue1(a: Assignment) -> bool:
+            return a["fritz"][0] not in ("lantern", "ski")
+
+        def clue2(a: Assignment) -> bool:
+            return a["fritz"][1] not in ("bridge", "attic")
+
+        def clue3(a: Assignment) -> bool:
+            return a["clara"][0] != "ski" and all(loc != "attic" for it, loc in a.values() if it == "lantern")
+
+        predicates = [clue1, clue2, clue3]
+        scene_loc = "bridge"
+    elif {"wrench", "kettle", "scarf"}.issubset(item_set):
+        # Vol 9 Replay Case #27 — The Silenced Weathervane:
+        def clue1(a: Assignment) -> bool:
+            return any(it == "kettle" and loc == "workshop" for it, loc in a.values())
+
+        def clue2(a: Assignment) -> bool:
+            return a["bruno"][0] == "scarf" and a["anna"][1] != "workshop"
+
+        def clue3(a: Assignment) -> bool:
+            return all(loc != "roof" for it, loc in a.values() if it == "scarf")
+
+        predicates = [clue1, clue2, clue3]
+        scene_loc = "roof"
+    elif {"compass", "mallet", "locket", "goggles"}.issubset(item_set):
+        # Vol 9 Replay Case #28 (4x4 Spicy!) — The Midnight Clocktower Gala:
+        def clue1(a: Assignment) -> bool:
+            return a["otto"][0] == "compass" and a["otto"][1] == "hearth"
+
+        def clue2(a: Assignment) -> bool:
+            return any(it == "goggles" and loc == "cellar" for it, loc in a.values()) and a["elsa"][1] == "veranda"
+
+        def clue3(a: Assignment) -> bool:
+            return a["hans"][0] != "goggles" and all(loc != "belfry" for it, loc in a.values() if it == "locket")
+
+        predicates = [clue1, clue2, clue3]
+        scene_loc = "belfry"
+    elif {"pipe", "oilcan", "ticket"}.issubset(item_set):
+        # Grand Miniature Vol 10 Case #29 — The Missing Brass Calliope Pipe:
+        def clue1(a: Assignment) -> bool:
+            return any(it == "ticket" and loc == "booth" for it, loc in a.values())
+
+        def clue2(a: Assignment) -> bool:
+            return a["marcel"][1] == "ring" and a["ruby"][0] != "ticket"
+
+        def clue3(a: Assignment) -> bool:
+            return all(loc != "organ" for it, loc in a.values() if it == "oilcan")
+
+        predicates = [clue1, clue2, clue3]
+        scene_loc = "organ"
     elif {"spyglass", "glove", "whisk"}.issubset(item_set):
         def clue1(a: Assignment) -> bool:
             return any(it == "whisk" and loc == "coatroom" for it, loc in a.values()) and a["bellini"][0] != "whisk"
@@ -408,7 +607,7 @@ def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[st
 
         predicates = [clue1, clue2, clue3]
         scene_loc = "coatroom"
-    else:
+    elif {"trowel", "teapot"}.issubset(item_set) and "bellini" in suspects:
         # Legacy Case #01 fallback
         def clue1(a: Assignment) -> bool:
             return any(it == "trowel" and loc == "coatroom" for it, loc in a.values()) and a["bellini"][0] != "trowel"
@@ -421,6 +620,9 @@ def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[st
 
         predicates = [clue1, clue2, clue3]
         scene_loc = "coatroom"
+    else:
+        predicates, scene_loc, parse_errs = _build_general_murdle_predicates(data)
+        errors.extend(parse_errs)
 
     sols, redundant = audit_clue_minimality(suspects, items, locations, predicates)
     if len(sols) != 1:
@@ -441,6 +643,14 @@ def verify_murdle_case01(data: dict[str, Any]) -> tuple[bool, list[str], dict[st
         if scene_suspects != [data["culpritSuspectId"]]:
             errors.append(
                 f"Culprit mismatch: declared {data['culpritSuspectId']!r}, {scene_loc} suspect={scene_suspects}"
+            )
+        # 3. Culprit location's display name MUST appear in intro or clues so players can deduce WHO did it!
+        loc_by_id = {loc["id"]: str(loc["name"]) for loc in data.get("locations", [])}
+        culprit_loc_name = loc_by_id.get(scene_loc, "")
+        combined_text = (intro_txt + " " + " ".join(data.get("clues", []))).lower()
+        if culprit_loc_name and culprit_loc_name.lower() not in combined_text:
+            errors.append(
+                f"Culprit location {culprit_loc_name!r} never mentioned in intro or clues"
             )
 
     stats = {

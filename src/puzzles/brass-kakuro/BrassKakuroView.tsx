@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -31,7 +32,7 @@ export const BrassKakuroView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -76,6 +77,16 @@ export const BrassKakuroView: React.FC<
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
   const indexRef = useRef(kakuroIndex);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeKakuroProgressPercent(stateRef.current, activePuzzleRef.current, indexRef.current),
+    onStateChange,
+  });
   indexRef.current = kakuroIndex;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -195,13 +206,22 @@ export const BrassKakuroView: React.FC<
     (next: BrassKakuroState, boardOverride?: BrassKakuroBoard) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetIdx = boardOverride ? buildKakuroIndex(boardOverride) : indexRef.current;
-      stateRef.current = next;
+      const ev = evaluateBrassKakuro(next, targetBoard, targetIdx);
+      const stickySpotless =
+        Boolean(stateRef.current.spotlessBoardSolved) ||
+        Boolean(next.spotlessBoardSolved) ||
+        (ev.isSolved && next.hintsUsed === 0);
+      const stampedNext: BrassKakuroState =
+        stickySpotless && !next.spotlessBoardSolved
+          ? { ...next, spotlessBoardSolved: true }
+          : next;
+
+      stateRef.current = stampedNext;
       activePuzzleRef.current = targetBoard;
       indexRef.current = targetIdx;
-      setState(next);
-      onStateChange(next, computeKakuroProgressPercent(next, targetBoard, targetIdx));
+      setState(stampedNext);
+      onStateChange(stampedNext, computeKakuroProgressPercent(stampedNext, targetBoard, targetIdx));
 
-      const ev = evaluateBrassKakuro(next, targetBoard, targetIdx);
       if (ev.isSolved) {
         setNoticeText('');
         if (!solvedFiredRef.current) {
@@ -210,7 +230,7 @@ export const BrassKakuroView: React.FC<
           onSolved({
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
-            hintsUsed: next.hintsUsed,
+            hintsUsed: stampedNext.hintsUsed,
             summaryLine: targetBoard.revealToast ?? BRASS_KAKURO_WIT.winQuip,
           });
         }
@@ -420,7 +440,10 @@ export const BrassKakuroView: React.FC<
     setNoticeText('');
     startedAtRef.current = Date.now();
     onPlayFoley('page_flip');
-    persistState(createInitialKakuroState(nextBoard, nextIdx), nextBoard);
+    persistState(
+      createInitialKakuroState(nextBoard, nextIdx, Boolean(stateRef.current.spotlessBoardSolved)),
+      nextBoard,
+    );
   }, [clearTimers, onPlayFoley, persistState, puzzle, replayIndex, seedPool]);
 
   // Register PuzzleEngineHandle
@@ -460,7 +483,11 @@ export const BrassKakuroView: React.FC<
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
         persistState(
-          createInitialKakuroState(activePuzzleRef.current, replayIndex),
+          createInitialKakuroState(
+            activePuzzleRef.current,
+            replayIndex,
+            Boolean(stateRef.current.spotlessBoardSolved),
+          ),
           activePuzzleRef.current,
         );
       },
@@ -505,7 +532,12 @@ export const BrassKakuroView: React.FC<
   );
   const cellByW = Math.floor(availW / activePuzzle.cols);
   const cellByH = Math.floor(availH / activePuzzle.rows);
-  const cellPx = Math.max(44, Math.min(72, Math.min(cellByW, cellByH)));
+  const minCell = isLandscape
+    ? 34
+    : activePuzzle.rows >= 6 || activePuzzle.cols >= 6
+      ? 38
+      : 44;
+  const cellPx = Math.max(minCell, Math.min(72, Math.min(cellByW, cellByH)));
   const gridPxW = cellPx * activePuzzle.cols;
   const gridPxH = cellPx * activePuzzle.rows;
 

@@ -66,7 +66,7 @@
     {
       "id": "award-06-vault-cracker",
       "order": 6,
-      "title": "CHIME Vault Cracker",
+      "title": "Watchmaker Vault Cracker",
       "criteria": "Unlock the Back-Cover Watchmaker's Vault",
       "ribbonQuip": "Twelve-fifteen rings proud across the brass towers!",
       "motif": "Five interlocking Roman-numeral seals ringing a golden belltower",
@@ -96,7 +96,7 @@
     {
       "id": "award-09-midnight-streak",
       "order": 9,
-      "title": "Midnight Chime Streak",
+      "title": "Midnight Pendulum Streak",
       "criteria": "Solve five puzzles in one sitting",
       "ribbonQuip": "Steady escapement rhythm—five crisp stamps in a row!",
       "motif": "Crescent moon cradling five gleaming pendulum clock weights",

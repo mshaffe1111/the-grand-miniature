@@ -3,7 +3,7 @@
  * Game #34: Brass Hitori (Classic Nikoli Hitori) — Engine & DOM Verification Suite
  *
  * Verifies:
- *  - All 8 solver-proven unique boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy) solve to exact 100%
+ *  - All 12 solver-proven unique boards (4x 5x5 Breezy, 4x 6x6 Medium, 4x 7x7 Spicy) solve to exact 100%
  *  - Live 3-rule Nikoli Hitori checks:
  *      1. Unshaded row/column duplicate highlighting
  *      2. Orthogonal adjacent shaded square rejection
@@ -12,7 +12,7 @@
  *  - Multi-step Undo/Redo (including post-solve) & smart 1-cell Hint
  *  - Desktop PC keyboard (`Arrow*`, `Space`/`Enter`, `C` circle, `Backspace` + `defaultPrevented` guard)
  *  - Zero-Softlock Play Again / Reset (`handle.reset()` AND `savedState: solved -> null` while `solved={true}`)
- *  - Post-solve `Next Board (2/8) →` switcher, zero `<input>`, zero OS emoji
+ *  - Post-solve `Next Board (2/12) →` switcher, zero `<input>`, zero OS emoji
  */
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -58,13 +58,13 @@ function makeSolvedHitoriState(board: BrassHitoriBoard, replayIndex = 0): BrassH
 }
 
 describe('Game #34 — Brass Hitori (3-Rule Nikoli Evaluator & Unique Seeds)', () => {
-  it('ships 8 unique boards (3x 5x5, 3x 6x6, 2x 7x7) that all satisfy all 3 Nikoli laws at 100%', () => {
+  it('ships 12 unique boards (4x 5x5, 4x 6x6, 4x 7x7) that all satisfy all 3 Nikoli laws at 100%', () => {
     const pool = getBrassHitoriSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
-    expect(pool.filter((b) => b.size === 5)).toHaveLength(3);
-    expect(pool.filter((b) => b.size === 6)).toHaveLength(3);
-    expect(pool.filter((b) => b.size === 7)).toHaveLength(2);
+    expect(pool).toHaveLength(12);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(12);
+    expect(pool.filter((b) => b.size === 5)).toHaveLength(4);
+    expect(pool.filter((b) => b.size === 6)).toHaveLength(4);
+    expect(pool.filter((b) => b.size === 7)).toHaveLength(4);
 
     for (const board of pool) {
       expect(board.numbers).toHaveLength(board.size);
@@ -242,7 +242,7 @@ describe('Game #34 — BrassHitoriView (DOM, Keyboard, Live 3-Rule Flags & Zero-
     );
   });
 
-  it('solves cleanly, switches Next Board (2/8) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
+  it('solves cleanly, switches Next Board (2/12) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
     const board: BrassHitoriData = { ...BRASS_HITORI_SEED_BOARDS[0], kind: 'brass-hitori' };
     const [lastR, lastC] = board.solutionShaded[0];
     const solvedState = makeSolvedHitoriState(board, 0);
@@ -295,7 +295,7 @@ describe('Game #34 — BrassHitoriView (DOM, Keyboard, Live 3-Rule Flags & Zero-
       host.querySelector(`[data-hitori-cell="${lastR},${lastC}"]`)?.getAttribute('data-cell-mark'),
     ).toBe('open');
 
-    // Fresh mount hydrated from solvedState -> Next Board (2/8) -> advances to bh-02-typeset-tray
+    // Fresh mount hydrated from solvedState -> Next Board (2/12) -> advances to bh-02-typeset-tray
     act(() => {
       root.unmount();
     });
@@ -303,7 +303,7 @@ describe('Game #34 — BrassHitoriView (DOM, Keyboard, Live 3-Rule Flags & Zero-
     renderWith(solvedState, true);
     const nextBtn = host.querySelector('[data-hitori-next="true"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/12)');
     act(() => {
       nextBtn.click();
     });

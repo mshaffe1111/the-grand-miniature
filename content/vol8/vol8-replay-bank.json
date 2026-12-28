@@ -600,23 +600,33 @@
       "revealNote": "HANDS running straight DOWN—uncontested victory!"
     },
     {
-      "id": "v8-rb10-a-cut-above-the-rest",
+      "id": "v8-rb10-crying-over-spilled-milk",
       "order": 5,
+      "layout": "stack",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'CUT' centered directly above a crisp hairline rule over bold 'THE REST'",
+      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'CRYING' centered directly above a crisp hairline rule over bold 'SPILLED MILK'",
       "displaySpec": {
         "primitive": "STACKED_OVER",
-        "topText": "CUT",
-        "bottomText": "THE REST",
+        "layout": "stack",
+        "topText": "CRYING",
+        "bottomText": "SPILLED MILK",
+        "top": "CRYING",
+        "bottom": "SPILLED MILK",
         "dividerRule": true,
         "inkHex": "#1C1B19",
         "accentHex": "#1D4E89"
       },
-      "acceptedAnswers": ["A CUT ABOVE THE REST", "CUT ABOVE THE REST"],
-      "hint": "Rebus #60's gold-standard compliment for standout Parisian craft.",
-      "lateralNudge": "Read the short top word first, then name where it rests relative to the bottom phrase!",
-      "revealNote": "Literally CUT sitting proudly ABOVE THE REST—sixty rebuses strong!"
+      "acceptedAnswers": [
+        "CRYING OVER SPILLED MILK",
+        "CRY OVER SPILLED MILK",
+        "CRYING OVER SPILT MILK",
+        "CRY OVER SPILT MILK",
+        "DON'T CRY OVER SPILLED MILK"
+      ],
+      "hint": "Rebus #60's wise café proverb—no use fussing over an already-tipped cream jug!",
+      "lateralNudge": "Read the top word first, then describe where it rests relative to the bottom two words!",
+      "revealNote": "Literally CRYING sitting squarely OVER SPILLED MILK—sixty rebuses strong!"
     }
   ],
   "hangmanReplayRounds": [

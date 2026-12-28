@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -84,7 +85,7 @@ export const ClockworkTectonicView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -129,6 +130,16 @@ export const ClockworkTectonicView: React.FC<
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
   const indexRef = useRef(tectonicIndex);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeTectonicProgressPercent(stateRef.current, activePuzzleRef.current, indexRef.current),
+    onStateChange,
+  });
   indexRef.current = tectonicIndex;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -286,15 +297,20 @@ export const ClockworkTectonicView: React.FC<
     [onPlayFoley, onSolved, onStateChange, puzzle.id, showNotice],
   );
 
-  // Publish Shell PaperLogicPad spec with exact maxDigit = maxRegionSize (1..5 -> ZERO dead '6' key!)
+  const boardMaxChamberK = useMemo(
+    () => Math.max(1, ...tectonicIndex.chamberSizes),
+    [tectonicIndex],
+  );
+
+  // Publish Shell PaperLogicPad spec with exact maxDigit derived from actual board chambers (1..5 -> ZERO dead '6' key!)
   useEffect(() => {
     onKeyboardSpecChange({
       kind: isSolvedNow ? 'none' : 'logic-pad',
       logicMode: 'sudoku-6',
-      maxDigit: activePuzzle.maxRegionSize,
+      maxDigit: boardMaxChamberK,
       activeLogicTool: state.tool,
     });
-  }, [activePuzzle.maxRegionSize, isSolvedNow, onKeyboardSpecChange, state.tool]);
+  }, [boardMaxChamberK, isSolvedNow, onKeyboardSpecChange, state.tool]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -333,13 +349,14 @@ export const ClockworkTectonicView: React.FC<
       });
     } else {
       onContextStripChange({
-        label: `CHAMBER 1–${selectedChamberK}${boardTag}`,
-        text: `Fill each chamber 1..K with zero touching equal digits (not even diagonally).`,
+        label: `CHAMBER 1–${boardMaxChamberK}${boardTag}`,
+        text: `This chamber: 1–${selectedChamberK} · Fill each chamber 1..K with zero touching twins.`,
         counter: `${evaluation.satisfiedChamberCount}/${evaluation.totalChamberCount}`,
       });
     }
   }, [
     activePuzzle.revealToast,
+    boardMaxChamberK,
     evaluation.chamberConflictCells.size,
     evaluation.neighborConflictCells.size,
     evaluation.satisfiedChamberCount,
@@ -420,7 +437,8 @@ export const ClockworkTectonicView: React.FC<
       if (target && (target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
 
       const puz = activePuzzleRef.current;
-      if (e.key >= '1' && e.key <= String(puz.maxRegionSize)) {
+      const liveMaxK = Math.max(1, ...indexRef.current.chamberSizes);
+      if (e.key >= '1' && e.key <= String(liveMaxK)) {
         e.preventDefault();
         handleDigitEntry(Number(e.key));
       } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
@@ -525,7 +543,14 @@ export const ClockworkTectonicView: React.FC<
   );
   const cellByW = Math.floor(availW / activePuzzle.cols);
   const cellByH = Math.floor(availH / activePuzzle.rows);
-  const minCell = isLandscape ? 38 : 44;
+  const minCell =
+    activePuzzle.rows >= 7 || activePuzzle.cols >= 7
+      ? isLandscape
+        ? 32
+        : 34
+      : isLandscape
+        ? 36
+        : 42;
   const cellPx = Math.max(minCell, Math.min(64, Math.min(cellByW, cellByH)));
   const gridPxW = cellPx * activePuzzle.cols;
   const gridPxH = cellPx * activePuzzle.rows;

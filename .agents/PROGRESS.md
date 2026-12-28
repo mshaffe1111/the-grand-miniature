@@ -1,23 +1,23 @@
 # CLASSIC PUZZLES — PROGRESS & HANDOFF LOG
 
 ## Current Status
-- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — Sprint 2 (`sprint-2-0.2.0`, Issue No. 1: 13 pages) **CERTIFIED & LIVE ON GITHUB PAGES** (`https://mshaffe1111.github.io/the-grand-miniature/`). **Sprint 3 (`sprint-3-0.3.0`, ALL 26 PUZZLE KINDS ACROSS 3 VOLUMES — 31 LIVE PAGES / 60+ BOARDS)** 95% complete and staging atomic `library.json` flip!
+- **Active Brand & Milestone:** ***THE GRAND MINIATURE*** — **Sprint 4 Gold Master (`sprint-4-0.4.3`, ALL 35 LOCKED PUZZLE ENGINES ACROSS 5 LIVE VOLUMES — 52 LIVE PAGES / 480+ PLAYABLE BOARDS)** **CERTIFIED `UNCONDITIONAL GO` (`54/54` LIVE PLAYWRIGHT E2E, `307/307` VITEST, `0` STATIC FINDINGS `ST-01..ST-12`, `0` CHUNKS >= 500 kB, `5/5` LIVE MANIFESTS PASS) & PUBLISHING LIVE TO GITHUB PAGES!**
+- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (`sprint-4-0.4.3`).
 - **Real-Time Test Machine URL:** `http://127.0.0.1:4173` (Vite dev live server running via `task-221`).
-- **Live Public GitHub Pages:** `https://mshaffe1111.github.io/the-grand-miniature/` (repo: `https://github.com/mshaffe1111/the-grand-miniature`).
-- **Approved Visual Benchmarks:** `.agents/skills/studio-taste-training/GOLDEN_BENCHMARK_COVER.png` and `GOLDEN_BENCHMARK_MOTH.png`.
+- **Next Active Sprint:** **Sprint 5 (`sprint-5-0.5.0`) — ISSUE NO. 04 (*THE MIDNIGHT EXPRESS DINING CAR*, 16p ALREADY 10/10 ART-COMPLETE!) + WAVE 5/6 LAZY CHUNKS (`+304` CERTIFIED BOARDS AT `+0 kB` INITIAL BOOT!) + PASS 34 POLISH (`v3-p04` 844×390 & `v3-p07` Desktop Case Dossier Sync) + 62-CLIP SPRINT 5 ACOUSTIC FOLEY PACK + `shell-almanac` SPLIT + `stripTransientUndoForSave` + `PUZZLE_CSS_TOKENS` HIGH CONTRAST + VOL. 3/4 LIVING WIT!**
+  - Hard Production Law locked with User: **Roster permanently locked at 35 puzzle engines** — 100% focus on rock-solid stability, External QA `>= 9.3/10` craft, fresh Collectible Issues (`Vol. 04`–`Vol. 10`), and deep non-repetitive puzzle volume across both classic and newer games!
 
 ## Completed & Certified
-- **Volume 1 (*Inside the Brass Pocket Watch* — 13 Pages):** All 13 pages live, Red-Team `UNCONDITIONAL GO`, 13/13 cohesive golden-age tabletop gallery cards, Adult Coloring Book Studio (4-connected `Lines On`, Wax Crayon, Prismacolor Pencil, Watercolor Wash, Paper Smudger, Colorless Blender, Touch Loupe, `Save Print`), full-bleed open-sky *Nautilus Brass Airship* (`60` zones, `0.0000%` voids), Adult 10-Absurdity *Grand Piano*, Two-Picture *Watchmaker's Observatory Desk* (`SSIM = 1.0000`).
-- **Volume 2 (*The Ship-in-a-Bottle Archipelago* — 13 Pages):** `public/puzzles/vol2/manifest.json` 100% solver-certified (`validate_pack.py` PASS, `14.80:1` cover contrast, `SSIM=1.0000` Drydock Spot Diff, Gate T 10/10 Coral Reef Hidden Pictures, 6×6 & 9×9 Sudoku, 6×6 & 7×7 Queens, Cryptogram, Codeword, Word Ladder, Letter Wheel 5 hives/181 words, Maze, Zip, full-bleed *Ernst Haeckel* Clockwork Glass Jellyfish coloring `0.0000%` voids, 13/13 tabletop thumbnails).
-- **Bonus Volume (*The Watchmaker's Brass Arcade* — 5 Games × 8 Proven Boards = 40 Boards):** `public/puzzles/arcade/manifest.json` 100% solver-certified (`solve_brass_arcade.py` 40/40 unique, `15.06:1` trilogy cover parity, 5/5 tabletop thumbnails): Clockwork Bridges (#21), Gilded Calcudoku (#22), Lantern Gallery (#23), Brass Cross-Wordle (#24), Clockwork Jumble (#25).
-- **Mobile 4G Chunk Splitting:** `vite.config.ts` `manualChunks` reduced main bundle `-65.7%` (`382.57 kB`, `0` Vite warnings, `DIST_ROOT_LEAKS=0`), 3-Volume Switcher verified across all 4 viewports (`360×660`, `390×844`, `844×390`, `1280×800`).
-
-## Active Team Dispatch (5/5 Active, ZERO Idle)
-1. **Puzzle Writer Director (`5403972e-35b6-48bb-bd01-724918a7dd88`):** Finishing `content/shared/curated-playlists.json` (8 cross-volume 26-game playlists) + Vol 2 Codeword/Cryptogram/Word Ladder replay depth.
-2. **UI Director (`dceb3527-125e-4a39-a918-4c1cb2df6415`):** Building Sprint 4 Cross-Volume Curated Folios & Genre Picker, 4–6 volume scroll-snap bookshelf scaling, and parchment scrollbars (`[P2-POLISH-SCROLLBAR]`).
-3. **Puzzle Mechanic Director (`fc287a5b-83af-4109-a04e-aad45c6c62cc`):** Finishing Round 11 fixes (`[P0-BLOCKER-P11-SOFTLOCK]` on `p.01`/`p.11`, `[P1-MAJOR-P07-CALLIT]` `⌫` + bolt count, `[P1-MAJOR-P08-PIN-SYM]` tier glyphs + Pin-lock, Round 10 `MurdleView`/`WordSearchView` fixes, 2 Murdle test syncs) + 8-board multi-board switchers across Brass Arcade & Vol 2.
-4. **Python Solver, Audio & Art Director (`d0e3b144-68a0-4b64-84e7-00b2e38a3efa`):** Cleaning `[P12-PRETINT-01]` blank Nautilus ink plate + building Sprint 4 Volume 3 (*The Brass Gramophone Conservatory*) Ultra-HD art, cover, non-window coloring plate, and solver-verified packs.
-5. **Red-Team Technical Auditor (`17808228-06f9-477b-bf5b-9eb320f7345c`):** Completing Sprint 3 Wave 2 audit + staging `tests/e2e/sprint3.spec.ts` across all 4 viewports for Sprint 3 `UNCONDITIONAL GO` certification.
-
-## External Independent QA (`add8600c-4497-4ec2-badc-d17a735eb59d`)
-- Strictly outside the team, reports directly to User. Currently running Round 12; receives clean black-box Sprint 3 handoff immediately upon Red-Team certification + GitHub Pages publish of `sprint-3-0.3.0`.
+- **Sprint 4 Gold Master (`sprint-4-0.4.3` — `reports/SPRINT4_RED_TEAM_CERTIFICATION.md` `UNCONDITIONAL GO`):**
+  - **5 Live Volumes (52 Live Pages covering ALL 35/35 Locked Puzzle Engines):**
+    1. `Vol. 01` (*Inside the Brass Pocket Watch*, 13p, `CHIME` Vault)
+    2. `Vol. 02` (*The Ship-in-a-Bottle Archipelago*, 13p, `CHART` Vault, `453`-word ENABLE1×Norvig Letter Wheel capped at `90 pts` casual-adult stamp + optional Prestige ranks, `8×8` Reef Chart Maze, `53`-region Glass Jellyfish)
+    3. `Vol. 03` (*The Brass Gramophone Conservatory*, 12p, `TEMPO` Vault, Portrait `3:4` `1536×2048` camouflaged adult *Typewriter Hall*, `47`-region single-component Ernst Haeckel Glass Dragonfly `0` multi-islands, `SSIM=1.0000` 10-mask *Apothecary Shelf*, 7-stage Jazz Maestra *Hold the Turntable!* Hangman, 12 conservatory tabletop cards)
+    4. `Brass Arcade Vol. 1` (5 classics, 40 base boards + expanded `32` Cross-Wordles & `32` Clockwork Jumbles)
+    5. `Brass Arcade Vol. 2` (*The Grand Brass Arcade — Vol. 2*, 9 brand-new classics `#27–#35`, **`116/116`** solver-proven unique boards, octagonal verdigris-brass pavilion cover + 9 tabletop cards)
+  - **32 Collector's Brass Stamps** (`ST-12` zero vault-password leaks + sticky mobile tap-to-reveal criteria callout + `Grand Omnibus Laureate 5/5` + `Brass Kakuro Treasurer` spotless fix), **12 Curated Mini-Books (`Pick ▾`)**, **2-Row `>= 44px` 5-Volume Mobile Switcher**, **High Contrast Ink**, **Universal Engine-Truth Stale-Solved Self-Heal**, **Absolute `--paper-grain-url` (`ST-11`)**, **Universal Mobile Admire-Bar Seal (zero floating-stamp collisions)**, **`32×32px` Landscape `9×9` Sudoku**, and **`Murdle` `844×390` Clues `flexShrink: 0`**.
+- **Pre-Staged Sprint 5–6 Content & Art Already Certified (`0` Errors):**
+  - **Issue No. 04 (*The Midnight Express Dining Car*, 16/16 pages)** 100% Art-Complete, PM 10/10 signed off, `validate_pack.py` PASS (`178` SHA-256 locks).
+  - **Issue No. 05 (*The Cloud-Top Botanical Observatory*)** Cover (`15.02:1`), Portrait `3:4` Starlight Glasshouse, 59-region Japanese Ukiyo-e Star-Chart (`0` multi-islands), & Hangman Stage 0 locked (Nano Banana resumes at `13:19 UTC` for remaining 17 images).
+  - **14 Mega Packs (`#3–#16`) = `831/831` (`100%`) solver-certified via `audit_all_mega_packs.py`** (plus Pack #17 in flight breaking `1,200+` unique Crossword words!).
+  - **Sprint 5 Acoustic Foley Pack:** `15` cues / `62` crisp organic clips (incl. `vault_unlock`) mastered at `-16.0 LUFS` (`287.5 KB` total, ready for `--install-live`).

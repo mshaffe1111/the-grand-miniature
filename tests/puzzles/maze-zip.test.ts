@@ -263,8 +263,9 @@ describe('Maze & Zip Engine (Walls, Diagonal L-Elbow Assist, Backtrack & Waypoin
     const panel = container.querySelector('[data-maze-landscape-panel="true"]');
     expect(panel).not.toBeNull();
     const text = panel?.textContent ?? '';
-    // Must show numeric 2/2 completion counter instead of "MAZE SOLVED SOLVED"
-    expect(text).toContain('2/2');
+    // Pass 17 [P1-MAZE-COPY-COUNTER]: Must show live 100% progress counter instead of misleading 2/2 or "MAZE SOLVED SOLVED"
+    expect(text).toContain('100%');
+    expect(text).not.toContain('2/2');
     expect(text).not.toMatch(/MAZE SOLVED\s*SOLVED/);
     // Flavor note must appear ONCE, never duplicated verbatim
     const matches = text.match(/Out of the labyrinth\./g) ?? [];

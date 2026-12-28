@@ -2,7 +2,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
-import type { KeyboardInputChannel, QueensData } from '../../src/contracts';
+import type { KeyboardInputChannel, PuzzleEngineHandle, QueensData } from '../../src/contracts';
 import { QueensView } from '../../src/puzzles/queens/QueensView';
 import {
   applyQueensDragMark,
@@ -16,6 +16,7 @@ import {
   tapQueensCell,
   toggleQueensAutoCross,
   undoQueens,
+  type QueensState,
 } from '../../src/puzzles/queens/engine';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -171,6 +172,66 @@ describe('Queens Engine (×-First Cycle, Auto-×, Clashes & Drag Paint)', () => 
     expect(pinkCell.style.backgroundImage).not.toBe('none');
     expect(peachCell.style.backgroundImage).not.toBe('none');
     expect(pinkCell.style.backgroundImage).not.toBe(peachCell.style.backgroundImage);
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('always persists explicit replayIndex: 0 on Board #1 and cleanly resets state on handle.reset() and savedState -> null', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onStateChange = vi.fn();
+    const handleRef: { current: PuzzleEngineHandle | null } = { current: null };
+
+    const renderView = (saved: QueensState | null, isSolved: boolean) => {
+      act(() => {
+        root.render(
+          React.createElement(QueensView, {
+            puzzle: SAMPLE_QUEENS,
+            savedState: saved,
+            solved: isSolved,
+            viewportMode: 'portrait',
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange,
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange: vi.fn(),
+            onContextStripChange: vi.fn(),
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: (h: PuzzleEngineHandle | null) => {
+              handleRef.current = h;
+            },
+          }),
+        );
+      });
+    };
+
+    renderView(null, false);
+    const cell01 = container.querySelector<HTMLButtonElement>('[data-queens-cell="0:1"]')!;
+    act(() => {
+      cell01.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+      window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    });
+    expect(onStateChange).toHaveBeenCalled();
+    const [persistedState] = onStateChange.mock.calls[onStateChange.mock.calls.length - 1];
+    expect(persistedState.replayIndex).toBe(0);
+
+    // handle.reset() cleanly wipes marks and emits explicit replayIndex: 0
+    act(() => {
+      handleRef.current?.reset();
+    });
+    const [resetState, resetPct] = onStateChange.mock.calls[onStateChange.mock.calls.length - 1];
+    expect(resetPct).toBe(0);
+    expect(resetState.replayIndex).toBe(0);
+    expect(cell01.getAttribute('aria-label')).toContain(', empty');
+
+    // External savedState -> null cleanly resets too
+    renderView(persistedState, true);
+    renderView(null, true);
+    expect(
+      container.querySelector<HTMLButtonElement>('[data-queens-cell="0:1"]')!.getAttribute('aria-label'),
+    ).toContain(', empty');
 
     act(() => root.unmount());
     container.remove();

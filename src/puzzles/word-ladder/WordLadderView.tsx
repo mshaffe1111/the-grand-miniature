@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -28,7 +29,7 @@ import {
 export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadderState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -109,16 +110,23 @@ export const WordLadderView: React.FC<PuzzlePageProps<WordLadderData, WordLadder
   const wordLen = getWordLength(activePuzzle);
   const activeIdx = state.solvedRungs.length;
   const isSolvedNow = isWordLadderSolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeWordLadderProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   const activeRung = !isSolvedNow ? editableRungs[activeIdx] ?? null : null;
 
   const persistState = useCallback(
     (next: WordLadderState, boardOverride?: WordLadderData, idxOverride?: number) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetIdx = idxOverride ?? replayIndexRef.current;
-      const envelope =
-        targetIdx > 0
-          ? ({ ...next, replayIndex: targetIdx } as WordLadderState)
-          : next;
+      const envelope = { ...next, replayIndex: targetIdx } as WordLadderState;
       stateRef.current = next;
       setState(next);
       onStateChange(envelope, computeWordLadderProgressPercent(next, targetBoard));

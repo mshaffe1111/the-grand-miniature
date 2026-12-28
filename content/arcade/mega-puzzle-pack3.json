@@ -1,0 +1,1523 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-3",
+  "packTitle": "Sprint 4/5 Mega Puzzle Pack #3",
+  "packSubtitle": "Fifty-nine freshly verified boards deepening Golden Thread (+8 -> 20), 7x7 Codeword (+7 -> 10), Classic 7x7 Crosswords (+4 -> 614 unique CW words!), and Curated Wordles (+40 -> 119+).",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "goldenThreadAdded": 8,
+    "goldenThreadTotalAfterPack": 20,
+    "codewordAdded": 7,
+    "codewordTotalAfterPack": 10,
+    "classicCrossword7x7Added": 4,
+    "wordleTargetsAdded": 40
+  },
+  "goldenThreadReplayBoards": [
+    {
+      "id": "gt-13-sunday-brunch",
+      "order": 13,
+      "difficulty": "breezy",
+      "title": "Sunday Brunch Table",
+      "themeClue": "Late-morning cafe favorites",
+      "spangram": "BRUNCHTIME",
+      "themeWords": [
+        "BAGEL",
+        "MIMOSA",
+        "MUFFIN",
+        "OMELETTE",
+        "PANCAKE",
+        "WAFFLE"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Sunday table set spotless—pass the warm maple syrup!"
+    },
+    {
+      "id": "gt-14-antique-bookshop",
+      "order": 14,
+      "difficulty": "breezy",
+      "title": "Antique Bookshop",
+      "themeClue": "Inside the leather-bound stacks",
+      "spangram": "BOOKSHOP",
+      "themeWords": [
+        "ARCHIVE",
+        "BINDING",
+        "CHAPTER",
+        "EDITION",
+        "MARGIN",
+        "SCROLL"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Rare first edition found—every crisp page stitched tight!"
+    },
+    {
+      "id": "gt-15-coastal-boardwalk",
+      "order": 15,
+      "difficulty": "medium",
+      "title": "Coastal Boardwalk",
+      "themeClue": "Strolling beside salty breezes",
+      "spangram": "BOARDWALK",
+      "themeWords": [
+        "DUNE",
+        "HARBOR",
+        "PARASOL",
+        "PELICAN",
+        "SEAGULL",
+        "SEASHELL"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Seaside promenade stitched end to end beneath sunny sails!"
+    },
+    {
+      "id": "gt-16-midnight-jazz",
+      "order": 16,
+      "difficulty": "medium",
+      "title": "Midnight Jazz Vinyl",
+      "themeClue": "Spinning warm brass grooves",
+      "spangram": "JAZZCLUB",
+      "themeWords": [
+        "QUARTET",
+        "RECORD",
+        "RHYTHM",
+        "SAXOPHONE",
+        "SWING",
+        "TRUMPET"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Smooth brass quartet in full groove—encore spin earned!"
+    },
+    {
+      "id": "gt-17-botanical-apothecary",
+      "order": 17,
+      "difficulty": "medium",
+      "title": "Botanical Apothecary",
+      "themeClue": "Fragrant dried blooms and herbs",
+      "spangram": "APOTHECARY",
+      "themeWords": [
+        "CHAMOMILE",
+        "JASMINE",
+        "LAVENDER",
+        "MORTAR",
+        "ROSEMARY"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Every glass herb jar labeled crisp—soothing tea awaits!"
+    },
+    {
+      "id": "gt-18-world-cuisines",
+      "order": 18,
+      "difficulty": "medium",
+      "title": "World Cuisines",
+      "themeClue": "Signature dishes across continents",
+      "spangram": "CULINARY",
+      "themeWords": [
+        "CEVICHE",
+        "NOODLES",
+        "PAELLA",
+        "RISOTTO",
+        "TAGINE",
+        "TEMPURA"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Six global kitchens tasted spotless—bon appetit, traveler!"
+    },
+    {
+      "id": "gt-19-autumn-orchard",
+      "order": 19,
+      "difficulty": "spicy",
+      "title": "Autumn Orchard",
+      "themeClue": "Crisp October grove bounty",
+      "spangram": "HARVEST",
+      "themeWords": [
+        "ACORN",
+        "CHESTNUT",
+        "CIDER",
+        "MAPLE",
+        "ORCHARD",
+        "PEAR",
+        "PUMPKIN"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "October wicker basket brimming—pour a warm cider glass!"
+    },
+    {
+      "id": "gt-20-grand-architecture",
+      "order": 20,
+      "difficulty": "spicy",
+      "title": "Grand Architecture",
+      "themeClue": "Classical marble building details",
+      "spangram": "ARCHITECT",
+      "themeWords": [
+        "ARCH",
+        "CORNICE",
+        "CUPOLA",
+        "PAVILION",
+        "PORTICO",
+        "ROTUNDA"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Board #20 drafted clean—classical marble symmetry complete!"
+    }
+  ],
+  "codewordReplayBoards": [
+    {
+      "id": "cw-pack-03-seaside-platter",
+      "order": 3,
+      "type": "codeword",
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Seaside Bistro 7×7",
+      "title": "Seaside Bistro Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two bustling bistro words.",
+      "strategyTips": [
+        "Start with your three brass-stamped letters (E, S, T) to spot the twin double-T and double-E patterns.",
+        "Look at the bottom-right three-letter palindrome (E_E) to crack an instant mid-grid consonant!",
+        "Assign any code number once and every matching square snaps live across the entire grid."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "GAS#BAN",
+        "ALE#EGO",
+        "PLATTER",
+        "##SOW##",
+        "WAITERS",
+        "HID#EYE",
+        "ODE#NEW"
+      ],
+      "letterToCode": {
+        "A": 4,
+        "B": 1,
+        "D": 7,
+        "E": 10,
+        "G": 6,
+        "H": 14,
+        "I": 9,
+        "L": 8,
+        "N": 3,
+        "O": 13,
+        "P": 11,
+        "R": 12,
+        "S": 15,
+        "T": 2,
+        "W": 16,
+        "Y": 5
+      },
+      "starterLetters": [
+        "E",
+        "S",
+        "T"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "PLATTER",
+        "WAITERS",
+        "SEASIDE",
+        "BETWEEN"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All sixteen Seaside Bistro cipher tiles cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-04-starlit-bonfire",
+      "order": 4,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Starlit Hearth 7×7",
+      "title": "Starlit Hearth Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two glowing twilight words.",
+      "strategyTips": [
+        "Begin with your three brass starters (E, G, R) and spot the doubled N in the third-column seven-letter word.",
+        "Check the twin bottom-left and bottom-right three-letter palindromes (E_E) to unlock V and Y fast.",
+        "Every single cell is doubly checked across rows and columns—let crossing endings confirm each guess!"
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "JET#WHO",
+        "AGO#HEN",
+        "BONFIRE",
+        "##NOR##",
+        "STARLIT",
+        "HOG#EVE",
+        "EYE#RYE"
+      ],
+      "letterToCode": {
+        "A": 14,
+        "B": 16,
+        "E": 15,
+        "F": 4,
+        "G": 1,
+        "H": 11,
+        "I": 2,
+        "J": 10,
+        "L": 3,
+        "N": 6,
+        "O": 9,
+        "R": 8,
+        "S": 17,
+        "T": 7,
+        "V": 12,
+        "W": 5,
+        "Y": 13
+      },
+      "starterLetters": [
+        "E",
+        "G",
+        "R"
+      ],
+      "distinctLetterCount": 17,
+      "marqueeWords": [
+        "BONFIRE",
+        "STARLIT",
+        "TONNAGE",
+        "WHIRLER"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All seventeen Starlit Hearth cipher numbers cracked clean!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-05-tempera-studio",
+      "order": 5,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Tempera Atelier 7×7",
+      "title": "Tempera Atelier Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 15 numbered letters across twenty-two crisp studio words.",
+      "strategyTips": [
+        "Start with your three brass-stamped letters (A, N, T) and spot the twin M's inside the upper seven-letter row.",
+        "Look at the top-right three-letter opener (TAN) to lock a fresh vowel pattern right down column five.",
+        "With just fifteen distinct letters across forty-one squares, every letter unlocks multiple crossings at once!"
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "YOU#TAN",
+        "EAT#EGO",
+        "TRIMMER",
+        "##LAP##",
+        "STIPEND",
+        "PET#RAY",
+        "ANY#APE"
+      ],
+      "letterToCode": {
+        "A": 3,
+        "D": 9,
+        "E": 1,
+        "G": 5,
+        "I": 13,
+        "L": 14,
+        "M": 4,
+        "N": 11,
+        "O": 8,
+        "P": 7,
+        "R": 15,
+        "S": 6,
+        "T": 10,
+        "U": 12,
+        "Y": 2
+      },
+      "starterLetters": [
+        "A",
+        "N",
+        "T"
+      ],
+      "distinctLetterCount": 15,
+      "marqueeWords": [
+        "TRIMMER",
+        "STIPEND",
+        "UTILITY",
+        "TEMPERA"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All fifteen Tempera Atelier cipher numbers decoded spotless!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-06-afternoon-teatime",
+      "order": 6,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Afternoon Tea 7×7",
+      "title": "Afternoon Teatime Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two parlor tea-hour words.",
+      "strategyTips": [
+        "Start with your three brass starters (A, E, T) and look right across row three for a classic seven-letter parlor word.",
+        "Check the bottom-right coastal three-letter word ending in A to confirm your high-frequency S!",
+        "Trace crossing three-letter corner clusters whenever a seven-letter word leaves just one open square."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "GAS#WHO",
+        "OPT#HAD",
+        "TEATIME",
+        "##NUT##",
+        "BUDGETS",
+        "ORB#NIP",
+        "ANY#SEA"
+      ],
+      "letterToCode": {
+        "A": 15,
+        "B": 14,
+        "D": 9,
+        "E": 2,
+        "G": 12,
+        "H": 13,
+        "I": 16,
+        "M": 5,
+        "N": 17,
+        "O": 6,
+        "P": 11,
+        "R": 3,
+        "S": 10,
+        "T": 7,
+        "U": 4,
+        "W": 8,
+        "Y": 1
+      },
+      "starterLetters": [
+        "A",
+        "E",
+        "T"
+      ],
+      "distinctLetterCount": 17,
+      "marqueeWords": [
+        "TEATIME",
+        "BUDGETS",
+        "STANDBY",
+        "WHITENS"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All seventeen Afternoon Teatime cipher tiles solved—kettle's ready!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-07-showman-episode",
+      "order": 7,
+      "type": "codeword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Showman's Stage 7×7",
+      "title": "Showman's Stage Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two theatrical words.",
+      "strategyTips": [
+        "Begin with your three brass letters (A, D, O) and note the repeated O pattern in column five's seven-letter entry.",
+        "Look right in the dead-center three-letter fish word (_OD) to crack C and unlock row three cleanly.",
+        "Every code from 1 to 16 maps strictly to one unique letter—eliminate candidates as you go!"
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "ACT#WAS",
+        "PAR#ONE",
+        "EPISODE",
+        "##COD##",
+        "SHOWMAN",
+        "OUR#AGE",
+        "DEN#NOW"
+      ],
+      "letterToCode": {
+        "A": 9,
+        "C": 6,
+        "D": 3,
+        "E": 16,
+        "G": 1,
+        "H": 8,
+        "I": 12,
+        "M": 2,
+        "N": 13,
+        "O": 14,
+        "P": 4,
+        "R": 15,
+        "S": 10,
+        "T": 5,
+        "U": 11,
+        "W": 7
+      },
+      "starterLetters": [
+        "A",
+        "D",
+        "O"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "EPISODE",
+        "SHOWMAN",
+        "TRICORN",
+        "WOODMAN"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All sixteen Showman's Stage cipher codes cracked under spotlight!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-08-terrace-spatula",
+      "order": 8,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Terrace Kitchen 7×7",
+      "title": "Terrace Kitchen Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 18 numbered letters across twenty-two culinary & architectural words.",
+      "strategyTips": [
+        "Start with your three brass letters (A, E, R) and spot the doubled R inside column three's seven-letter entry.",
+        "Check the bottom-right three-letter palindrome (E_E) and upper-right number word (_WO) for swift leverage!",
+        "Eighteen distinct letters offer spicy deduction—let short three-letter crossings guide rarer consonants."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "MET#TWO",
+        "AGE#ROW",
+        "TORSION",
+        "##RIB##",
+        "SPATULA",
+        "ARC#NAP",
+        "DOE#EYE"
+      ],
+      "letterToCode": {
+        "A": 13,
+        "B": 11,
+        "C": 2,
+        "D": 7,
+        "E": 12,
+        "G": 15,
+        "I": 16,
+        "L": 8,
+        "M": 5,
+        "N": 14,
+        "O": 18,
+        "P": 3,
+        "R": 6,
+        "S": 17,
+        "T": 9,
+        "U": 10,
+        "W": 4,
+        "Y": 1
+      },
+      "starterLetters": [
+        "A",
+        "E",
+        "R"
+      ],
+      "distinctLetterCount": 18,
+      "marqueeWords": [
+        "TORSION",
+        "SPATULA",
+        "TERRACE",
+        "TRIBUNE"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "All eighteen Terrace Kitchen cipher tiles decoded crisp!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    },
+    {
+      "id": "cw-pack-09-stardom-outpost",
+      "order": 9,
+      "type": "codeword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Stardom Outpost 7×7",
+      "title": "Stardom Outpost Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 16 numbered letters across twenty-two lively everyday words.",
+      "strategyTips": [
+        "Begin with your three brass starters (A, G, T) and notice the repeating T's in column five's seven-letter entry.",
+        "Check the bottom-right three-letter number (T_O) and top-right woodland tree (_A_) to unlock O and K early.",
+        "Crack all ten Codeword boards across the omnibus for pure letter-pattern mastery!"
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "WAS#OAK",
+        "OPT#USE",
+        "WEALTHY",
+        "##RAP##",
+        "TADPOLE",
+        "AGO#SAG",
+        "GEM#TWO"
+      ],
+      "letterToCode": {
+        "A": 7,
+        "D": 6,
+        "E": 5,
+        "G": 9,
+        "H": 15,
+        "K": 14,
+        "L": 2,
+        "M": 13,
+        "O": 3,
+        "P": 8,
+        "R": 16,
+        "S": 4,
+        "T": 12,
+        "U": 10,
+        "W": 11,
+        "Y": 1
+      },
+      "starterLetters": [
+        "A",
+        "G",
+        "T"
+      ],
+      "distinctLetterCount": 16,
+      "marqueeWords": [
+        "WEALTHY",
+        "TADPOLE",
+        "STARDOM",
+        "OUTPOST"
+      ],
+      "completionStamp": "DECODED",
+      "completionToast": "Board #10 decoded clean—master codebreaker status stamped!",
+      "verification": {
+        "allCellsChecked": true,
+        "singleConnectedComponent": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "starterCount": 3,
+        "starterCoveragePct": 34.1,
+        "zeroOverlapWithPriorCodewords": true
+      }
+    }
+  ],
+  "classicCrosswordReplayBoards": [
+    {
+      "id": "ccw-pack-01-closest-nasal",
+      "order": 1,
+      "type": "classic-crossword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Sunday Salon 7×7",
+      "title": "NYT-Style 7×7: Closest Finish",
+      "authorNote": "180° symmetrical Tuesday-level 7×7 crossing CLOSEST and NASAL—100% fresh vs all 558 prior CW words.",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "DOC####",
+        "IRON###",
+        "SALAD##",
+        "CLOSEST",
+        "##RACER",
+        "###LATE",
+        "####YAK"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "DOC",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Friendly neighborhood physician—or bespectacled fairytale dwarf"
+          },
+          {
+            "number": 4,
+            "answer": "IRON",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Press crisp linen pleats—or sturdy cast-___ skillet"
+          },
+          {
+            "number": 6,
+            "answer": "SALAD",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Crisp garden greens tossed bright with lemon vinaigrette"
+          },
+          {
+            "number": 8,
+            "answer": "CLOSEST",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Nearest at hand—or tightest photo-finish race margin"
+          },
+          {
+            "number": 11,
+            "answer": "RACER",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Sleek speedster zooming past striped grandstand flags"
+          },
+          {
+            "number": 12,
+            "answer": "LATE",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Running behind schedule—never a risk with Swiss gears"
+          },
+          {
+            "number": 13,
+            "answer": "YAK",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Shaggy high-altitude Himalayan ox—or chat away cheerfully"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "DISC",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Spinning vinyl LP—or bright brass percussion gong"
+          },
+          {
+            "number": 2,
+            "answer": "ORAL",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Spoken aloud—like classic fireside storybook folklore"
+          },
+          {
+            "number": 3,
+            "answer": "COLOR",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Rich gouache pigment—or shade a watertight folk plate"
+          },
+          {
+            "number": 5,
+            "answer": "NASAL",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Twangy vocal resonance—or winter cold sound"
+          },
+          {
+            "number": 7,
+            "answer": "DECAY",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Slow natural weathering—kept away from archival paper"
+          },
+          {
+            "number": 9,
+            "answer": "SETA",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Slender botanical bristle studied under a brass loupe"
+          },
+          {
+            "number": 10,
+            "answer": "TREK",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Long scenic mountain hike from lodge to high pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccw-pack-02-trident-radar",
+      "order": 2,
+      "type": "classic-crossword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Harbor Trident 7×7",
+      "title": "NYT-Style 7×7: Sea Trident",
+      "authorNote": "180° symmetrical nautical-meets-noir 7×7 crossing TRIDENT and RADAR—zero repeats across 572+ words.",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "POD####",
+        "EVER###",
+        "REBAR##",
+        "TRIDENT",
+        "##TABOO",
+        "###RUIN",
+        "####TRY"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "POD",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Social group of playful whales—or crisp garden pea shell"
+          },
+          {
+            "number": 4,
+            "answer": "EVER",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "At any time—as in 'happily ___ after' on page twelve"
+          },
+          {
+            "number": 6,
+            "answer": "REBAR",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Ribbed steel rod reinforcing sturdy harbor concrete"
+          },
+          {
+            "number": 8,
+            "answer": "TRIDENT",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Poseidon's iconic three-pronged royal sea scepter"
+          },
+          {
+            "number": 11,
+            "answer": "TABOO",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Strictly off-limits—like giving away a vault secret early"
+          },
+          {
+            "number": 12,
+            "answer": "RUIN",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Ivy-covered antique stone abbey—or spoil a soufflé"
+          },
+          {
+            "number": 13,
+            "answer": "TRY",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Give a spicy grid an honest shot—as in '___ again!'"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "PERT",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Lively, cheeky, and full of sparkling parlor wit"
+          },
+          {
+            "number": 2,
+            "answer": "OVER",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Finished cleanly—or '___ the moon' after a fast solve"
+          },
+          {
+            "number": 3,
+            "answer": "DEBIT",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Direct bank-card charge—opposite of a ledger credit"
+          },
+          {
+            "number": 5,
+            "answer": "RADAR",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Palindrome tracking planes cleanly through cloudy skies"
+          },
+          {
+            "number": 7,
+            "answer": "REBUT",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Counter an opponent's suspect alibi with sharp proof"
+          },
+          {
+            "number": 9,
+            "answer": "NOIR",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Shadowy classic detective cinema style—or pinot ___"
+          },
+          {
+            "number": 10,
+            "answer": "TONY",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Posh and stylish—or Broadway's prestigious theater prize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccw-pack-03-seabird-tuber",
+      "order": 3,
+      "type": "classic-crossword",
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Coastal Seabird 7×7",
+      "title": "NYT-Style 7×7: Coastal Wing",
+      "authorNote": "180° symmetrical coastal 7×7 crossing SEABIRD and TUBER—fourteen crisp everyday words.",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "OLD####",
+        "POET###",
+        "UNCUT##",
+        "SEABIRD",
+        "##LEMUR",
+        "###RIDE",
+        "####DEW"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "OLD",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Well-seasoned vintage—like treasured heirloom rag paper"
+          },
+          {
+            "number": 4,
+            "answer": "POET",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Lyrical verse craftsperson penning crisp rhyming stanzas"
+          },
+          {
+            "number": 6,
+            "answer": "UNCUT",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Full director's edition—or raw unpolished gemstone"
+          },
+          {
+            "number": 8,
+            "answer": "SEABIRD",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "Pelican, puffin, or albatross soaring above salty spray"
+          },
+          {
+            "number": 11,
+            "answer": "LEMUR",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Ring-tailed nocturnal treetop sprite of Madagascar"
+          },
+          {
+            "number": 12,
+            "answer": "RIDE",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Spin around the gilded carousel—or catch the evening train"
+          },
+          {
+            "number": 13,
+            "answer": "DEW",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Sparkling morning droplets jeweling conservatory petals"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "OPUS",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Numbered masterwork composition—like a grand symphony"
+          },
+          {
+            "number": 2,
+            "answer": "LONE",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Solo and solitary—like a distant coastal lighthouse"
+          },
+          {
+            "number": 3,
+            "answer": "DECAL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Pressed decorative transfer sticker on vintage luggage"
+          },
+          {
+            "number": 5,
+            "answer": "TUBER",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Hearty underground root crop like a potato or yam"
+          },
+          {
+            "number": 7,
+            "answer": "TIMID",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Shy and hesitant before stepping out into the spotlight"
+          },
+          {
+            "number": 9,
+            "answer": "RUDE",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Noticeably impolite—never tolerated inside our tea salon"
+          },
+          {
+            "number": 10,
+            "answer": "DREW",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Sketched crisp charcoal contours—or pulled a winning card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccw-pack-04-topsail-aisle",
+      "order": 4,
+      "type": "classic-crossword",
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Grand Topsail 7×7",
+      "title": "NYT-Style 7×7: High Topsail",
+      "authorNote": "180° symmetrical Wednesday-spicy 7×7 crossing TOPSAIL and AISLE—pushing omnibus to 614 unique CW words!",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "FAD####",
+        "AURA###",
+        "STAIN##",
+        "TOPSAIL",
+        "##ELIDE",
+        "###EVEN",
+        "####EAT"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "FAD",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Short-lived craze—unlike timeless hand-inked puzzles"
+          },
+          {
+            "number": 4,
+            "answer": "AURA",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Subtle glowing atmosphere surrounding a grand theater"
+          },
+          {
+            "number": 6,
+            "answer": "STAIN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Rich walnut wood tint—or accidental drop of berry jam"
+          },
+          {
+            "number": 8,
+            "answer": "TOPSAIL",
+            "row": 3,
+            "col": 0,
+            "length": 7,
+            "clue": "High square canvas catching crisp trade winds aloft"
+          },
+          {
+            "number": 11,
+            "answer": "ELIDE",
+            "row": 4,
+            "col": 2,
+            "length": 5,
+            "clue": "Drop a syllable smoothly in speech—like 'o'er' for 'over'"
+          },
+          {
+            "number": 12,
+            "answer": "EVEN",
+            "row": 5,
+            "col": 3,
+            "length": 4,
+            "clue": "Balanced level—or divisible cleanly by two"
+          },
+          {
+            "number": 13,
+            "answer": "EAT",
+            "row": 6,
+            "col": 4,
+            "length": 3,
+            "clue": "Enjoy warm flaky almond croissants right at brunch"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "FAST",
+            "row": 0,
+            "col": 0,
+            "length": 4,
+            "clue": "Brisk and zippy—like a two-minute morning mini solve"
+          },
+          {
+            "number": 2,
+            "answer": "AUTO",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Vintage touring motorcar—or self-operating prefix"
+          },
+          {
+            "number": 3,
+            "answer": "DRAPE",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Fold heavy crimson velvet curtains along a box frame"
+          },
+          {
+            "number": 5,
+            "answer": "AISLE",
+            "row": 1,
+            "col": 3,
+            "length": 5,
+            "clue": "Center walkway leading straight to front-row seats"
+          },
+          {
+            "number": 7,
+            "answer": "NAIVE",
+            "row": 2,
+            "col": 4,
+            "length": 5,
+            "clue": "Charmingly innocent—believing every suspect's first alibi"
+          },
+          {
+            "number": 9,
+            "answer": "IDEA",
+            "row": 3,
+            "col": 5,
+            "length": 4,
+            "clue": "Bright spark of inspiration born in a creative room"
+          },
+          {
+            "number": 10,
+            "answer": "LENT",
+            "row": 3,
+            "col": 6,
+            "length": 4,
+            "clue": "Loaned a favorite mystery paperback to a trusted friend"
+          }
+        ]
+      }
+    }
+  ],
+  "wordleReplayTargets": [
+    {
+      "id": "wordle-pack-01-acorn",
+      "order": 1,
+      "word": "ACORN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Tiny oak nut tucked snug beside autumn garden paths!"
+    },
+    {
+      "id": "wordle-pack-02-amber",
+      "order": 2,
+      "word": "AMBER",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Warm golden glow lighting every twilight miniature window."
+    },
+    {
+      "id": "wordle-pack-03-apron",
+      "order": 3,
+      "word": "APRON",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Linen workshop wrap dusted crisp with flour and gold leaf!"
+    },
+    {
+      "id": "wordle-pack-04-aroma",
+      "order": 4,
+      "word": "AROMA",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Rich inviting bouquet drifting straight out of the salon."
+    },
+    {
+      "id": "wordle-pack-05-baker",
+      "order": 5,
+      "word": "BAKER",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Early-morning artisan pulling flaky tarts from copper ovens."
+    },
+    {
+      "id": "wordle-pack-06-berry",
+      "order": 6,
+      "word": "BERRY",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Jewel-bright raspberry crowning a chilled Sunday custard!"
+    },
+    {
+      "id": "wordle-pack-07-bread",
+      "order": 7,
+      "word": "BREAD",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Crusty golden hearth loaf sliced warm right at noon."
+    },
+    {
+      "id": "wordle-pack-08-brush",
+      "order": 8,
+      "word": "BRUSH",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Fine sable tip laying smooth museum gouache across rag paper."
+    },
+    {
+      "id": "wordle-pack-09-cameo",
+      "order": 9,
+      "word": "CAMEO",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Carved ivory portrait brooch—or surprise guest appearance!"
+    },
+    {
+      "id": "wordle-pack-10-canoe",
+      "order": 10,
+      "word": "CANOE",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Quiet timber-ribbed skiff gliding smoothly across calm bays."
+    },
+    {
+      "id": "wordle-pack-11-charm",
+      "order": 11,
+      "word": "CHARM",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Tiny gilded brass keepsake sparkling on a collector's chain."
+    },
+    {
+      "id": "wordle-pack-12-chess",
+      "order": 12,
+      "word": "CHESS",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Sixty-four classic squares rewarding calm tactical foresight!"
+    },
+    {
+      "id": "wordle-pack-13-clock",
+      "order": 13,
+      "word": "CLOCK",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Steady pendulum timepiece ticking crisp across ten worlds."
+    },
+    {
+      "id": "wordle-pack-14-coral",
+      "order": 14,
+      "word": "CORAL",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Warm reef blush tinting antique marine cartography plates."
+    },
+    {
+      "id": "wordle-pack-15-craft",
+      "order": 15,
+      "word": "CRAFT",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Patient handmade pride showing clean in every crisp detail!"
+    },
+    {
+      "id": "wordle-pack-16-crown",
+      "order": 16,
+      "word": "CROWN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Winding knob atop a pocket watch—or royal jubilee emblem."
+    },
+    {
+      "id": "wordle-pack-17-daisy",
+      "order": 17,
+      "word": "DAISY",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Crisp white-petaled meadow blossom greeting bright morning sun."
+    },
+    {
+      "id": "wordle-pack-18-easel",
+      "order": 18,
+      "word": "EASEL",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Three-legged wooden studio stand supporting fresh paintings."
+    },
+    {
+      "id": "wordle-pack-19-ember",
+      "order": 19,
+      "word": "EMBER",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Glowing hearth coal keeping alpine parlors warm till dawn."
+    },
+    {
+      "id": "wordle-pack-20-ferry",
+      "order": 20,
+      "word": "FERRY",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Harbor paddleboat carrying day-trippers across blue straits."
+    },
+    {
+      "id": "wordle-pack-21-finch",
+      "order": 21,
+      "word": "FINCH",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Cheerful songbird whistling tunes beside conservatory eaves."
+    },
+    {
+      "id": "wordle-pack-22-frame",
+      "order": 22,
+      "word": "FRAME",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Gilded walnut border showcasing a finished coloring folio!"
+    },
+    {
+      "id": "wordle-pack-23-frost",
+      "order": 23,
+      "word": "FROST",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Lacy crystalline winter rime glistening across glass domes."
+    },
+    {
+      "id": "wordle-pack-24-gleam",
+      "order": 24,
+      "word": "GLEAM",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Crisp polish catching lantern light on freshly buffed brass."
+    },
+    {
+      "id": "wordle-pack-25-guild",
+      "order": 25,
+      "word": "GUILD",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Storied association of master printers, carvers, and artists."
+    },
+    {
+      "id": "wordle-pack-26-haven",
+      "order": 26,
+      "word": "HAVEN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Sheltered coastal cove welcoming tired vessels home safe."
+    },
+    {
+      "id": "wordle-pack-27-honey",
+      "order": 27,
+      "word": "HONEY",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Golden wildflower nectar drizzled over warm morning scones."
+    },
+    {
+      "id": "wordle-pack-28-ivory",
+      "order": 28,
+      "word": "IVORY",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Warm archival cream shade of fine cotton-rag book paper."
+    },
+    {
+      "id": "wordle-pack-29-jewel",
+      "order": 29,
+      "word": "JEWEL",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Faceted ruby pivot keeping mechanical watch gears smooth."
+    },
+    {
+      "id": "wordle-pack-30-lemon",
+      "order": 30,
+      "word": "LEMON",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Bright sunny citrus zest lifting chilled patisserie tarts!"
+    },
+    {
+      "id": "wordle-pack-31-linen",
+      "order": 31,
+      "word": "LINEN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Crisp woven bookbinding cloth framing heirloom pocket editions."
+    },
+    {
+      "id": "wordle-pack-32-manor",
+      "order": 32,
+      "word": "MANOR",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Grand ivy-clad country estate hosting classic parlor mysteries."
+    },
+    {
+      "id": "wordle-pack-33-olive",
+      "order": 33,
+      "word": "OLIVE",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Savory Mediterranean branch—and classic savory salon garnish."
+    },
+    {
+      "id": "wordle-pack-34-peach",
+      "order": 34,
+      "word": "PEACH",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Velvety late-summer orchard fruit ripened sweet in sunlight."
+    },
+    {
+      "id": "wordle-pack-35-piano",
+      "order": 35,
+      "word": "PIANO",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Grand lacquered keyboard anchoring every parlor concert hall."
+    },
+    {
+      "id": "wordle-pack-36-robin",
+      "order": 36,
+      "word": "ROBIN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Red-breasted garden regular announcing crisp spring mornings!"
+    },
+    {
+      "id": "wordle-pack-37-satin",
+      "order": 37,
+      "word": "SATIN",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Lustrous smooth theater ribbon tied neat on velvet programs."
+    },
+    {
+      "id": "wordle-pack-38-tiger",
+      "order": 38,
+      "word": "TIGER",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Bold striped prowler—and proud carved carousel curiosity!"
+    },
+    {
+      "id": "wordle-pack-39-topaz",
+      "order": 39,
+      "word": "TOPAZ",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Sunburst golden gemstone glowing rich inside brass lockets."
+    },
+    {
+      "id": "wordle-pack-40-villa",
+      "order": 40,
+      "word": "VILLA",
+      "noSpoilerOnLoss": true,
+      "flavorNote": "Sun-drenched terracotta courtyard house set on cypress hills."
+    }
+  ]
+}

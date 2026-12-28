@@ -1,7 +1,8 @@
 /**
  * Canonical Multi-Volume Royal Pocket Press Marginalia, Brass Arcade Living Wit & Back-Cover Meta-Vaults loader.
- * Consumes content/vol1..vol7 margin-reactions-and-vault.json + content/arcade/arcade-living-wit.json +
- * content/shared/issue-shelf-copy.json as single source of truth (CHIME / CHART / TEMPO / RAILS / PETAL / FLARE / WALTZ).
+ * Consumes content/vol1..vol10 margin-reactions-and-vault.json + content/arcade/arcade-living-wit.json +
+ * content/shared/issue-shelf-copy.json as single source of truth
+ * (CHIME / CHART / TEMPO / RAILS / PETAL / FLARE / WALTZ / CRUMB / CEDAR / MIRTH).
  */
 
 import rawArcadeWit from '../../content/arcade/arcade-living-wit.json';
@@ -12,8 +13,12 @@ import rawVol4Content from '../../content/vol4/margin-reactions-and-vault.json';
 import rawVol5Content from '../../content/vol5/margin-reactions-and-vault.json';
 import rawVol6Content from '../../content/vol6/margin-reactions-and-vault.json';
 import rawVol7Content from '../../content/vol7/margin-reactions-and-vault.json';
+import rawVol8Content from '../../content/vol8/margin-reactions-and-vault.json';
+import rawVol9Content from '../../content/vol9/margin-reactions-and-vault.json';
+import rawVol10Content from '../../content/vol10/margin-reactions-and-vault.json';
 import type { PuzzleKind, VolumePageRef } from '../contracts/puzzle';
 import { getArcadeMarginReaction, isArcadeVolume } from './issueShelfCopy';
+import { getSprint4LivingWit, isSprint4PrestageKind } from './sprint4GuidesPrestage';
 
 export interface PageMarginaliaEntry {
   pageId: string;
@@ -117,6 +122,12 @@ export const VOL6_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
   rawVol6Content as VolumeMarginaliaAndVault;
 export const VOL7_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
   rawVol7Content as VolumeMarginaliaAndVault;
+export const VOL8_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol8Content as VolumeMarginaliaAndVault;
+export const VOL9_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol9Content as VolumeMarginaliaAndVault;
+export const VOL10_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol10Content as VolumeMarginaliaAndVault;
 
 export const VOLUME_MARGINALIA_AND_VAULTS: Record<number, VolumeMarginaliaAndVault> = {
   1: VOL1_MARGINALIA_AND_VAULT,
@@ -126,6 +137,9 @@ export const VOLUME_MARGINALIA_AND_VAULTS: Record<number, VolumeMarginaliaAndVau
   5: VOL5_MARGINALIA_AND_VAULT,
   6: VOL6_MARGINALIA_AND_VAULT,
   7: VOL7_MARGINALIA_AND_VAULT,
+  8: VOL8_MARGINALIA_AND_VAULT,
+  9: VOL9_MARGINALIA_AND_VAULT,
+  10: VOL10_MARGINALIA_AND_VAULT,
 };
 
 export const ARCADE_LIVING_WIT: ArcadeLivingWitEntry[] = Array.isArray(
@@ -139,7 +153,7 @@ export function getArcadeLivingWit(kind: PuzzleKind): ArcadeLivingWitEntry | nul
 }
 
 /**
- * Resolve the canonical marginalia + Back-Cover Vault bundle for a published volume (Issues 1..7).
+ * Resolve the canonical marginalia + Back-Cover Vault bundle for a published volume (Issues 1..10).
  * Returns null for Brass Arcade (which uses bespoke Arcade living-wit honors instead of a 5-letter riddle vault)
  * and for unauthored future issues.
  */
@@ -156,6 +170,9 @@ export function getVolumeMarginaliaAndVault(
   if (volumeId === 'vol5') return VOL5_MARGINALIA_AND_VAULT;
   if (volumeId === 'vol6') return VOL6_MARGINALIA_AND_VAULT;
   if (volumeId === 'vol7') return VOL7_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol8') return VOL8_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol9') return VOL9_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol10') return VOL10_MARGINALIA_AND_VAULT;
   return VOLUME_MARGINALIA_AND_VAULTS[issueNumber] ?? null;
 }
 
@@ -243,6 +260,16 @@ export function findPageMarginalia(
           reaction: livingWit.primaryMarginReaction,
         };
       }
+      if (isSprint4PrestageKind(kind)) {
+        const s4Wit = getSprint4LivingWit(kind);
+        return {
+          pageId,
+          pageNumber,
+          inkAccentHex: s4Wit.inkAccentHex,
+          stampLabel: s4Wit.stampLabel,
+          reaction: s4Wit.solvedReaction,
+        };
+      }
     }
     return null;
   }
@@ -262,21 +289,33 @@ export function findPageMarginalia(
                 ? VOL6_MARGINALIA_AND_VAULT
                 : volumeId === 'vol7'
                   ? VOL7_MARGINALIA_AND_VAULT
-                  : /^v2-/i.test(pageId)
-                    ? VOL2_MARGINALIA_AND_VAULT
-                    : /^v3-/i.test(pageId)
-                      ? VOL3_MARGINALIA_AND_VAULT
-                      : /^v4-/i.test(pageId)
-                        ? VOL4_MARGINALIA_AND_VAULT
-                        : /^v5-/i.test(pageId)
-                          ? VOL5_MARGINALIA_AND_VAULT
-                          : /^v6-/i.test(pageId)
-                            ? VOL6_MARGINALIA_AND_VAULT
-                            : /^v7-/i.test(pageId)
-                              ? VOL7_MARGINALIA_AND_VAULT
-                              : /^p\d+/i.test(pageId)
-                                ? VOL1_MARGINALIA_AND_VAULT
-                                : null;
+                  : volumeId === 'vol8'
+                    ? VOL8_MARGINALIA_AND_VAULT
+                    : volumeId === 'vol9'
+                      ? VOL9_MARGINALIA_AND_VAULT
+                      : volumeId === 'vol10'
+                        ? VOL10_MARGINALIA_AND_VAULT
+                        : /^v2-/i.test(pageId)
+                          ? VOL2_MARGINALIA_AND_VAULT
+                          : /^v3-/i.test(pageId)
+                            ? VOL3_MARGINALIA_AND_VAULT
+                            : /^v4-/i.test(pageId)
+                              ? VOL4_MARGINALIA_AND_VAULT
+                              : /^v5-/i.test(pageId)
+                                ? VOL5_MARGINALIA_AND_VAULT
+                                : /^v6-/i.test(pageId)
+                                  ? VOL6_MARGINALIA_AND_VAULT
+                                  : /^v7-/i.test(pageId)
+                                    ? VOL7_MARGINALIA_AND_VAULT
+                                    : /^v8-/i.test(pageId)
+                                      ? VOL8_MARGINALIA_AND_VAULT
+                                      : /^v9-/i.test(pageId)
+                                        ? VOL9_MARGINALIA_AND_VAULT
+                                        : /^v10-/i.test(pageId)
+                                          ? VOL10_MARGINALIA_AND_VAULT
+                                          : /^p\d+/i.test(pageId)
+                                            ? VOL1_MARGINALIA_AND_VAULT
+                                            : null;
 
   if (targetBundle) {
     const hit = findEntryInBundle(targetBundle, pageId);
@@ -285,7 +324,7 @@ export function findPageMarginalia(
       const byNum = targetBundle.pageMarginalia.find((m) => m.pageNumber === pageNumber);
       if (byNum) return byNum;
     }
-    // If an Arcade mechanic appears inside Vol 4/5 without a custom pageId match, fall back gracefully to its Arcade Living Wit
+    // If an Arcade or Sprint 4 mechanic appears inside Vol 4..10 without a custom pageId match, fall back gracefully to its Living Wit
     if (kind) {
       const livingWit = getArcadeLivingWit(kind);
       if (livingWit) {
@@ -295,6 +334,16 @@ export function findPageMarginalia(
           inkAccentHex: livingWit.inkAccentHex,
           stampLabel: livingWit.stampLabel,
           reaction: livingWit.primaryMarginReaction,
+        };
+      }
+      if (isSprint4PrestageKind(kind)) {
+        const s4Wit = getSprint4LivingWit(kind);
+        return {
+          pageId,
+          pageNumber,
+          inkAccentHex: s4Wit.inkAccentHex,
+          stampLabel: s4Wit.stampLabel,
+          reaction: s4Wit.solvedReaction,
         };
       }
     }
@@ -309,16 +358,29 @@ export function findPageMarginalia(
     VOL5_MARGINALIA_AND_VAULT,
     VOL6_MARGINALIA_AND_VAULT,
     VOL7_MARGINALIA_AND_VAULT,
+    VOL8_MARGINALIA_AND_VAULT,
+    VOL9_MARGINALIA_AND_VAULT,
+    VOL10_MARGINALIA_AND_VAULT,
   ]) {
     const hit = findEntryInBundle(bundle, pageId);
     if (hit) return hit;
+  }
+  if (kind && isSprint4PrestageKind(kind)) {
+    const s4Wit = getSprint4LivingWit(kind);
+    return {
+      pageId,
+      pageNumber,
+      inkAccentHex: s4Wit.inkAccentHex,
+      stampLabel: s4Wit.stampLabel,
+      reaction: s4Wit.solvedReaction,
+    };
   }
   return null;
 }
 
 /**
  * Return the 5 Brass Seals ordered strictly by their dialPosition (1..5),
- * yielding the canonical scrambled dial sequence (M·C·E·I·H, R·C·T·A·H, O·M·T·E·P, L·S·R·A·I, A·L·P·E·T, A·R·E·F·L, L·Z·W·A·T).
+ * yielding the canonical scrambled dial sequence (Vol 1..10: CHIME..MIRTH).
  */
 export function getOrderedDialSeals(
   vault: BackCoverMetaVaultConfig = VOL1_MARGINALIA_AND_VAULT.backCoverMetaVault,
@@ -346,7 +408,7 @@ export function findPageForBrassSeal(
 
 /**
  * Derive dynamic full-issue page count from manifest.pages.length so every issue displays
- * its live total (e.g. 13/13 on Vol 1 & Vol 2, 10/10 on Vol 3, 12/12 on Vol 4 & Vol 5) dynamically.
+ * its live total (e.g. 13/13 on Vol 1 & Vol 2, 12/12 on Vol 3, 12/12 on Vol 4 & Vol 5) dynamically.
  */
 export function getDynamicIssuePageCount(
   manifestPageCount: number,

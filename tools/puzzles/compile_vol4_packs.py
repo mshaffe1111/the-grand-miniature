@@ -118,13 +118,37 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         {
             "id": s["id"],
             "name": s["name"],
-            "bio": s.get("bio") or f"{s.get('role', 'Passenger')} ({s.get('iconHint', 'express guest')}).",
-            "quote": s.get("quote") or f"Check the timetable — {s['name']} stays on schedule.",
+            "shortLabel": s.get("shortLabel") or s["name"].split()[-1],
+            "blurb": s.get("blurb") or s.get("bio") or f"{s.get('role', 'Express Passenger')} — {s.get('iconHint', 'sharp eye')}.",
         }
         for s in src["suspects"]
     ]
-    items = [{"id": it["id"], "name": it["name"]} for it in src["items"]]
-    locations = [{"id": loc["id"], "name": loc["name"]} for loc in src["locations"]]
+    items = [
+        {
+            "id": it["id"],
+            "name": it["name"],
+            "shortLabel": it.get("shortLabel") or it["name"].split()[-1],
+            "blurb": it.get("blurb") or f"Express dining-car clue object: {it['name']}.",
+        }
+        for it in src["items"]
+    ]
+    locations = [
+        {
+            "id": loc["id"],
+            "name": loc["name"],
+            "shortLabel": loc.get("shortLabel") or loc["name"],
+            "blurb": loc.get("blurb") or f"Carriage compartment aboard the express: {loc['name']}.",
+        }
+        for loc in src["locations"]
+    ]
+    intro_txt = str(src["setupBlurb"]).strip()
+    if "?" not in intro_txt:
+        fq = str(src.get("finalQuestion", "")).strip()
+        if "?" in fq:
+            intro_txt = f"{intro_txt} {fq}"
+        else:
+            cl_name = next((l["name"] for l in locations if l["id"] == src["solution"]["location"]), "the carriage")
+            intro_txt = f"{intro_txt} Who was inside the {cl_name}?"
 
     # Trim any >95c clue text cleanly while keeping 100% logical fidelity
     raw_clues = [c["text"] if isinstance(c, dict) else str(c) for c in src["clues"]]
@@ -151,7 +175,7 @@ def _convert_murdle(src: dict[str, Any], puzzle_id: str, case_num: str) -> dict[
         "kind": "murdle",
         "title": src["title"],
         "caseNumber": case_num,
-        "intro": src["setupBlurb"],
+        "intro": intro_txt,
         "suspects": suspects,
         "items": items,
         "locations": locations,

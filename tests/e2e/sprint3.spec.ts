@@ -598,6 +598,12 @@ test.describe('Sprint 3 Multi-Volume Bookshelf & 13 New Games Regression Lock', 
         // 5. Clockwork Jumble
         await openPageByPuzzleIdOrTitle(page, 'a05-clockwork-jumble', 'Clockwork Jumble');
         await assertCoreLayoutInvariants(page, vp, 'arcade-clockwork-jumble');
+        // Pass 18 [P0-VETO4-360-JUMBLE]: on 360x660, locked ? bank stays tucked until words solved or punchline focused
+        if (vp.name === 'portrait_360x660') {
+          const punchlineSlots = page.locator('[data-jumble-punchline-slots="true"]').first();
+          await expect(punchlineSlots).toBeVisible({ timeout: 5000 });
+          await punchlineSlots.click();
+        }
         const shuffleJumbleBtn = page.locator('[data-jumble-shuffle="true"]');
         await expect(shuffleJumbleBtn).toBeVisible({ timeout: 8000 });
         const shuffleBox = await shuffleJumbleBtn.boundingBox();

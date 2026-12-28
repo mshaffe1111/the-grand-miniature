@@ -1,7 +1,7 @@
 /**
  * Game #31: Clockwork Skyscrapers (Tower Sightlines) — Mathematically Proven Unique Seed Bank
  *
- * All 8 boards (3x 4x4 Breezy, 3x 5x5 Medium, 2x 5x5 Spicy) are solver-certified
+ * All 12 boards (4x 4x4 Breezy, 4x 5x5 Medium, 4x 5x5 Spicy) are solver-certified
  * to have EXACTLY ONE valid Latin-square tower arrangement (solutionCount === 1)
  * matching every brass spyglass sightline clue on all 4 edges.
  */
@@ -202,6 +202,64 @@ export const CLOCKWORK_SKYSCRAPERS_SEED_BOARDS: readonly ClockworkSkyscrapersBoa
       ]
     ],
     "revealToast": "Horizon spotless—not a single spire out of line!"
+  },
+  {
+    "id": "cs-09-lantern-row",
+    "difficulty": "easy",
+    "title": "Lantern Row",
+    "subtitle": "Breezy 4×4 skyline—plant 4-towers next to every 1-spyglass first.",
+    "size": 4,
+    "top": [
+      1,
+      null,
+      null,
+      3
+    ],
+    "bottom": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "left": [
+      1,
+      2,
+      null,
+      null
+    ],
+    "right": [
+      null,
+      2,
+      null,
+      null
+    ],
+    "solution": [
+      [
+        4,
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        1,
+        3
+      ],
+      [
+        1,
+        3,
+        2,
+        4
+      ]
+    ],
+    "revealToast": "Lantern Row aligned—all four brass tiers gleaming!"
   },
   {
     "id": "cs-04-observatory-spires",
@@ -423,6 +481,79 @@ export const CLOCKWORK_SKYSCRAPERS_SEED_BOARDS: readonly ClockworkSkyscrapersBoa
     "revealToast": "Every chronometer spire leveled—zero sightline clashes!"
   },
   {
+    "id": "cs-10-foundry-spires",
+    "difficulty": "medium",
+    "title": "Foundry Spires",
+    "subtitle": "Medium 5×5 district—cross-reference opposing sightlines to lock the 5-spires.",
+    "size": 5,
+    "top": [
+      null,
+      3,
+      1,
+      2,
+      3
+    ],
+    "bottom": [
+      3,
+      null,
+      2,
+      2,
+      null
+    ],
+    "left": [
+      2,
+      null,
+      3,
+      2,
+      2
+    ],
+    "right": [
+      null,
+      null,
+      2,
+      null,
+      3
+    ],
+    "solution": [
+      [
+        3,
+        1,
+        5,
+        4,
+        2
+      ],
+      [
+        5,
+        4,
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        5,
+        4
+      ],
+      [
+        4,
+        2,
+        3,
+        1,
+        5
+      ],
+      [
+        1,
+        5,
+        4,
+        2,
+        3
+      ]
+    ],
+    "revealToast": "Foundry Spires raised—every sightline exact!"
+  },
+  {
     "id": "cs-07-cathedral-horizon",
     "difficulty": "spicy",
     "title": "Cathedral Horizon",
@@ -567,5 +698,151 @@ export const CLOCKWORK_SKYSCRAPERS_SEED_BOARDS: readonly ClockworkSkyscrapersBoa
       ]
     ],
     "revealToast": "The Grand Skyline stands complete—master draftsman's seal earned!"
+  },
+  {
+    "id": "cs-11-observatory-ridge",
+    "difficulty": "spicy",
+    "title": "Observatory Ridge",
+    "subtitle": "Spicy 5×5 horizon—lean spyglass clues reward pure Latin-square deduction.",
+    "size": 5,
+    "top": [
+      3,
+      1,
+      2,
+      null,
+      2
+    ],
+    "bottom": [
+      null,
+      2,
+      3,
+      null,
+      null
+    ],
+    "left": [
+      null,
+      3,
+      null,
+      null,
+      3
+    ],
+    "right": [
+      2,
+      null,
+      4,
+      null,
+      1
+    ],
+    "solution": [
+      [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      [
+        2,
+        3,
+        5,
+        4,
+        1
+      ],
+      [
+        5,
+        1,
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        2,
+        1,
+        5,
+        3
+      ],
+      [
+        3,
+        4,
+        2,
+        1,
+        5
+      ]
+    ],
+    "revealToast": "Observatory Ridge surveyed—not a spire out of place!"
+  },
+  {
+    "id": "cs-12-sovereign-skyline",
+    "difficulty": "spicy",
+    "title": "The Sovereign Skyline",
+    "subtitle": "Collector's 5×5 finale—minimal brass sightlines, maximum architectural grace.",
+    "size": 5,
+    "top": [
+      2,
+      null,
+      2,
+      null,
+      null
+    ],
+    "bottom": [
+      2,
+      3,
+      null,
+      null,
+      4
+    ],
+    "left": [
+      2,
+      null,
+      3,
+      null,
+      null
+    ],
+    "right": [
+      null,
+      3,
+      2,
+      3,
+      null
+    ],
+    "solution": [
+      [
+        4,
+        1,
+        3,
+        2,
+        5
+      ],
+      [
+        3,
+        5,
+        1,
+        4,
+        2
+      ],
+      [
+        1,
+        2,
+        5,
+        3,
+        4
+      ],
+      [
+        5,
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        1
+      ]
+    ],
+    "revealToast": "Twelve Clockwork Skylines raised—master surveyor's seal!"
   }
 ];

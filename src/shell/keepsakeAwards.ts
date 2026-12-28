@@ -1,7 +1,8 @@
 /**
- * Watchmaker's & Grand Omnibus Collector Stamps (24 Bespoke Engraved Brass Seals).
+ * Watchmaker's & Grand Omnibus Collector Stamps (32 Bespoke Engraved Brass Seals).
  * Consumes content/shared/keepsake-awards.json (award-01..12) +
- * content/shared/collector-stamps-expanded.json (award-13..24) as single source of truth
+ * content/shared/collector-stamps-expanded.json (award-13..24) +
+ * Sprint 4 Conservatory & Brass Arcade II Seals (award-25..32)
  * and derives 100% real unlocked status & live progress across all published volumes.
  */
 
@@ -61,11 +62,113 @@ export interface KeepsakeAwardEvalContext {
   sessionSolvedCount?: number;
 }
 
+export const SPRINT4_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
+  {
+    id: 'award-25-conservatory-virtuoso',
+    order: 25,
+    title: 'Conservatory Virtuoso',
+    criteria: 'Solve 6 or more pages in Issue No. 03: The Brass Gramophone Conservatory.',
+    ribbonQuip: 'Six conservatory recitals stamped—brass reeds humming in key.',
+    motif: 'gramophone-horn',
+    accentHex: '#653C78',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-26-conservatory-vault',
+    order: 26,
+    title: 'Conservatory Vault Cracker',
+    criteria: "Collect all five conservatory brass seals and unseal Vol. 03's Back-Cover Vault.",
+    ribbonQuip: "Downbeat struck—the conservatory's brass metronome swings open!",
+    motif: 'metronome-key',
+    accentHex: '#8F5E1E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-27-glass-dragonfly-painter',
+    order: 27,
+    title: 'Glass Dragonfly Painter',
+    criteria: 'Complete or frame The Clockwork Glass Dragonfly (Vol. 03 p.03).',
+    ribbonQuip: 'Stained-glass dragonfly wings pinned clean under the dome.',
+    motif: 'dragonfly-wings',
+    accentHex: '#1B6B6E',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-28-apothecary-hawkeye',
+    order: 28,
+    title: 'Apothecary Hawkeye',
+    criteria: 'Spot all shelf swaps on The Clockwork Apothecary Shelf (Vol. 03 p.11).',
+    ribbonQuip: 'Every brass vial and cork stopper accounted for on both plates.',
+    motif: 'apothecary-vial',
+    accentHex: '#C23B2B',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-29-jazz-maestra-encore',
+    order: 29,
+    title: 'Jazz Maestra Encore',
+    criteria: 'Rescue the Jazz Maestra in Hold the Turntable! (Vol. 03 p.08).',
+    ribbonQuip: 'The vinyl kept spinning—not a single ruby pin out of groove.',
+    motif: 'vinyl-disc',
+    accentHex: '#1D4E89',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-30-arcade2-trailblazer',
+    order: 30,
+    title: 'Arcade II Trailblazer',
+    criteria: 'Stamp any one of the 9 new Brass Arcade Vol. 2 classics (#27–#35).',
+    ribbonQuip: 'First gears turned on the grand nine-game Arcade II workbench.',
+    motif: 'arcade-compass-star',
+    accentHex: '#8A5D22',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-31-logic-architect',
+    order: 31,
+    title: 'Logic Architect',
+    criteria: 'Solve 5 distinct Brass Arcade Vol. 2 classics (#27–#35) across the anthology.',
+    ribbonQuip: 'Five fresh logic machines mastered with pure deduction.',
+    motif: 'caliper-blueprint',
+    accentHex: '#266541',
+    textOnAccentHex: '#F7F3E9',
+  },
+  {
+    id: 'award-32-grand-anthology-polymath',
+    order: 32,
+    title: 'Grand Anthology Polymath',
+    criteria: 'Solve 15+ distinct puzzle kinds across the anthology.',
+    ribbonQuip: 'Fifteen distinct presses mastered—true polymath of the house!',
+    motif: 'polymath-crown',
+    accentHex: '#9A3424',
+    textOnAccentHex: '#F7F3E9',
+  },
+];
+
+const SPRINT4_ARCADE2_KINDS = new Set<string>([
+  'brass-filigree',
+  'golden-thread',
+  'brass-kakuro',
+  'lantern-tents',
+  'clockwork-skyscrapers',
+  'starlight-battle',
+  'clockwork-tectonic',
+  'brass-hitori',
+  'brass-nurikabe',
+]);
+
+const BASE_EXPANDED_CATALOG: KeepsakeAwardsCatalog =
+  rawExpandedAwardsJson as KeepsakeAwardsCatalog;
+
 export const KEEPSAKE_AWARDS_CATALOG: KeepsakeAwardsCatalog =
   rawAwardsJson as KeepsakeAwardsCatalog;
 
-export const EXPANDED_COLLECTOR_AWARDS_CATALOG: KeepsakeAwardsCatalog =
-  rawExpandedAwardsJson as KeepsakeAwardsCatalog;
+export const EXPANDED_COLLECTOR_AWARDS_CATALOG: KeepsakeAwardsCatalog = {
+  ...BASE_EXPANDED_CATALOG,
+  stamps: [...BASE_EXPANDED_CATALOG.stamps, ...SPRINT4_COLLECTOR_STAMPS].sort(
+    (a, b) => a.order - b.order,
+  ),
+};
 
 export const ALL_COLLECTOR_STAMPS: KeepsakeAwardDefinition[] = [
   ...KEEPSAKE_AWARDS_CATALOG.stamps,
@@ -415,15 +518,31 @@ export function evaluateKeepsakeAwards(
   });
 }
 
-const KNOWN_MAIN_ISSUE_IDS = ['vol1', 'vol2', 'vol3', 'vol4', 'vol5', 'vol6', 'vol7'] as const;
+const KNOWN_MAIN_ISSUE_IDS = [
+  'vol1',
+  'vol2',
+  'vol3',
+  'vol4',
+  'vol5',
+  'vol6',
+  'vol7',
+  'vol8',
+  'vol9',
+  'vol10',
+] as const;
 const DEFAULT_ISSUE_PAGE_COUNTS: Record<string, number> = {
   vol1: 13,
   vol2: 13,
-  vol3: 10,
+  vol3: 12,
   vol4: 12,
   vol5: 12,
   vol6: 12,
   vol7: 12,
+  vol8: 12,
+  vol9: 12,
+  vol10: 12,
+  arcade: 5,
+  arcade2: 9,
 };
 
 /**
@@ -447,8 +566,8 @@ export function evaluateExpandedCollectorAwards(
     (a, b) => a.order - b.order,
   );
 
-  // Collect saves across all known volumes + any additional published volumes
-  const volumeIdSet = new Set<string>([...KNOWN_MAIN_ISSUE_IDS, 'arcade', activeVolumeId]);
+  // Collect saves across all known volumes + both Arcades + any additional published volumes
+  const volumeIdSet = new Set<string>([...KNOWN_MAIN_ISSUE_IDS, 'arcade', 'arcade2', activeVolumeId]);
   if (publishedVolumes) {
     for (const vol of publishedVolumes) {
       volumeIdSet.add(vol.volumeId);
@@ -496,6 +615,8 @@ export function evaluateExpandedCollectorAwards(
   let filigreeCleared = 0;
   let goldenSpangramFirst = false;
   let kakuroSpotless = 0;
+  const solvedSprint4ClassicKinds = new Set<string>();
+  const distinctSolvedKinds = new Set<string>();
 
   for (const [, pMap] of puzzleMapByVolume) {
     for (const env of Object.values(pMap)) {
@@ -506,6 +627,13 @@ export function evaluateExpandedCollectorAwards(
       const envHints = typeof env.hintsUsed === 'number' ? env.hintsUsed : 0;
       const dataHints = typeof data?.hintsUsed === 'number' ? data.hintsUsed : 0;
       const maxHints = Math.max(envHints, dataHints);
+
+      if (stamped && kindStr.length > 0) {
+        distinctSolvedKinds.add(kindStr);
+        if (SPRINT4_ARCADE2_KINDS.has(kindStr)) {
+          solvedSprint4ClassicKinds.add(kindStr);
+        }
+      }
 
       if (kindStr === 'clockwork-bridges' && stamped) {
         bridgesCleared += 1;
@@ -571,7 +699,11 @@ export function evaluateExpandedCollectorAwards(
         }
       }
 
-      if (kindStr === 'brass-kakuro' && stamped && maxHints === 0) {
+      if (
+        kindStr === 'brass-kakuro' &&
+        stamped &&
+        (data?.spotlessBoardSolved === true || dataHints === 0 || maxHints === 0)
+      ) {
         kakuroSpotless += 1;
       }
     }
@@ -585,6 +717,29 @@ export function evaluateExpandedCollectorAwards(
     manifest: getManifestForVolume('vol2'),
     fallbackPageCount: vol2Total,
   });
+
+  // Vol. 3 Gramophone Conservatory milestones (award-25..29)
+  const vol3Puzzles = puzzleMapByVolume.get('vol3') ?? {};
+  const vol3Total = getTotalForVolume('vol3');
+  const vol3Solved = countSolvedPagesForVolume({
+    volumeId: 'vol3',
+    puzzles: vol3Puzzles,
+    manifest: getManifestForVolume('vol3'),
+    fallbackPageCount: vol3Total,
+  });
+  const vol3VaultCracked = Boolean(saveByVolume.get('vol3')?.vaultCracked);
+  const findVol3Env = (prefix: string): PageSaveRecord<unknown> | undefined =>
+    Object.values(vol3Puzzles).find((e) => e.puzzleId.startsWith(prefix));
+  const v3DragonflyEnv = findVol3Env('v3-p03');
+  const v3DragonflyPainted = Boolean(
+    v3DragonflyEnv &&
+      (isPageStamped(v3DragonflyEnv) ||
+        hasCustomArtworkDataUrl(v3DragonflyEnv.puzzleId, v3DragonflyEnv.data)),
+  );
+  const v3ApothecaryEnv = findVol3Env('v3-p11');
+  const v3ApothecaryCleared = Boolean(v3ApothecaryEnv && isPageStamped(v3ApothecaryEnv));
+  const v3JazzMaestraEnv = findVol3Env('v3-p08');
+  const v3JazzMaestraCleared = Boolean(v3JazzMaestraEnv && isPageStamped(v3JazzMaestraEnv));
 
   // Curated Mini-Book playlist completion (award-22)
   let completedPlaylists = 0;
@@ -612,9 +767,10 @@ export function evaluateExpandedCollectorAwards(
     }
   }
 
-  // Full 5-issue Omnibus completion (award-24)
-  let completedMainIssuesCount = 0;
-  for (const volId of KNOWN_MAIN_ISSUE_IDS) {
+  // Pass 27B [P1-MAJOR-KEEPSAKE-OMNIBUS-3OF5]: Count ALL completed anthology volumes
+  // (vol1, vol2, vol3, arcade, arcade2, plus future issues) so finishing all 5 live volumes (52/52) unlocks 5/5 Earned!
+  let completedVolumesCount = 0;
+  for (const volId of volumeIdSet) {
     const total = getTotalForVolume(volId);
     if (total <= 0) continue;
     const solved = countSolvedPagesForVolume({
@@ -624,7 +780,7 @@ export function evaluateExpandedCollectorAwards(
       fallbackPageCount: total,
     });
     if (solved >= total) {
-      completedMainIssuesCount += 1;
+      completedVolumesCount += 1;
     }
   }
 
@@ -691,8 +847,48 @@ export function evaluateExpandedCollectorAwards(
         break;
       case 'award-24-grand-omnibus':
         progressTarget = 5;
-        progressCurrent = Math.min(5, completedMainIssuesCount);
-        unlocked = completedMainIssuesCount >= 5;
+        progressCurrent = Math.min(5, completedVolumesCount);
+        unlocked = completedVolumesCount >= 5;
+        break;
+      case 'award-25-conservatory-virtuoso':
+        progressTarget = 6;
+        progressCurrent = Math.min(6, vol3Solved);
+        unlocked = vol3Solved >= 6;
+        break;
+      case 'award-26-conservatory-vault':
+        progressTarget = 1;
+        progressCurrent = vol3VaultCracked ? 1 : 0;
+        unlocked = vol3VaultCracked;
+        break;
+      case 'award-27-glass-dragonfly-painter':
+        progressTarget = 1;
+        progressCurrent = v3DragonflyPainted ? 1 : 0;
+        unlocked = v3DragonflyPainted;
+        break;
+      case 'award-28-apothecary-hawkeye':
+        progressTarget = 1;
+        progressCurrent = v3ApothecaryCleared ? 1 : 0;
+        unlocked = v3ApothecaryCleared;
+        break;
+      case 'award-29-jazz-maestra-encore':
+        progressTarget = 1;
+        progressCurrent = v3JazzMaestraCleared ? 1 : 0;
+        unlocked = v3JazzMaestraCleared;
+        break;
+      case 'award-30-arcade2-trailblazer':
+        progressTarget = 1;
+        progressCurrent = Math.min(1, solvedSprint4ClassicKinds.size);
+        unlocked = solvedSprint4ClassicKinds.size >= 1;
+        break;
+      case 'award-31-logic-architect':
+        progressTarget = 5;
+        progressCurrent = Math.min(5, solvedSprint4ClassicKinds.size);
+        unlocked = solvedSprint4ClassicKinds.size >= 5;
+        break;
+      case 'award-32-grand-anthology-polymath':
+        progressTarget = 15;
+        progressCurrent = Math.min(15, distinctSolvedKinds.size);
+        unlocked = distinctSolvedKinds.size >= 15;
         break;
       default:
         break;
@@ -715,7 +911,7 @@ export function evaluateExpandedCollectorAwards(
   });
 }
 
-/** Convenience evaluator returning all 24 Collector Brass Stamps (award-01..24) in order. */
+/** Convenience evaluator returning all 32 Collector Brass Stamps (award-01..32) in order. */
 export function evaluateAllCollectorAwards(
   issue1Ctx: KeepsakeAwardEvalContext,
   expandedCtx: ExpandedAwardEvalContext,

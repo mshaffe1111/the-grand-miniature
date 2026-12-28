@@ -3,6 +3,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
+  CodewordData,
   CryptogramData,
   KeyboardInputChannel,
   MazeZipData,
@@ -11,6 +12,7 @@ import type {
   WordLadderData,
 } from '../../src/contracts';
 import {
+  getVol2CodewordReplayPool,
   getVol2CryptogramData,
   getVol2MazeZipReplayPool,
   getVol2QueensReplayPool,
@@ -28,7 +30,12 @@ import {
   createInitialWordLadderState,
   getEditableRungs,
   hammingDistance,
+  isWordLadderSolved,
+  submitWordLadderRung,
 } from '../../src/puzzles/word-ladder/engine';
+import vol2WordLadderRaw from '../../public/puzzles/vol2/v2-p08-word-ladder.json';
+import vol2CryptogramRaw from '../../public/puzzles/vol2/v2-p06-cryptogram.json';
+import vol2CodewordRaw from '../../public/puzzles/vol2/v2-p07-codeword.json';
 import { MazeZipView } from '../../src/puzzles/maze-zip/MazeZipView';
 import { createInitialMazeZipState, isMazeZipSolved } from '../../src/puzzles/maze-zip/engine';
 import { ClockworkBridgesView } from '../../src/puzzles/clockwork-bridges/ClockworkBridgesView';
@@ -182,23 +189,23 @@ const VOL2_ZIP: MazeZipData = {
 };
 
 describe('Vol 2 Replay Bank Adapter & Mathematical Integrity', () => {
-  it('exposes exact Vol 2 replay bank counts (+3 6x6 & +2 9x9 Sudoku, +3 6x6 & +2 7x7 Queens, +3 Cryptograms, +3 Word Ladders, +2 Zip)', () => {
+  it('exposes exact Vol 2 + Mega Pack #6 replay bank counts (10 6x6 & 9 9x9 Sudoku, 10 6x6 & 9 7x7 Queens, Cryptograms, Word Ladders, 11 Zip)', () => {
     const s6 = getVol2SudokuReplayPool(VOL2_SUDOKU_6);
-    expect(s6).toHaveLength(4);
+    expect(s6).toHaveLength(10);
     for (const board of s6.slice(1)) {
       const solvedState = { ...createInitialSudokuState(board), values: board.solution.map((r) => [...r]) };
       expect(isSudokuSolved(solvedState, board)).toBe(true);
     }
 
     const s9 = getVol2SudokuReplayPool(VOL2_SUDOKU_9);
-    expect(s9).toHaveLength(3);
+    expect(s9).toHaveLength(9);
     for (const board of s9.slice(1)) {
       const solvedState = { ...createInitialSudokuState(board), values: board.solution.map((r) => [...r]) };
       expect(isSudokuSolved(solvedState, board)).toBe(true);
     }
 
     const q6 = getVol2QueensReplayPool(VOL2_QUEENS_6);
-    expect(q6).toHaveLength(4);
+    expect(q6).toHaveLength(10);
     for (const board of q6.slice(1)) {
       const grid: QueensCell[][] = Array.from({ length: board.size }, (_, r) =>
         Array.from({ length: board.size }, (__, c) => (board.solutionCols[r] === c ? 2 : 0)),
@@ -207,7 +214,7 @@ describe('Vol 2 Replay Bank Adapter & Mathematical Integrity', () => {
     }
 
     const q7 = getVol2QueensReplayPool(VOL2_QUEENS_7);
-    expect(q7).toHaveLength(3);
+    expect(q7).toHaveLength(9);
     for (const board of q7.slice(1)) {
       const grid: QueensCell[][] = Array.from({ length: board.size }, (_, r) =>
         Array.from({ length: board.size }, (__, c) => (board.solutionCols[r] === c ? 2 : 0)),
@@ -236,11 +243,58 @@ describe('Vol 2 Replay Bank Adapter & Mathematical Integrity', () => {
     }
 
     const zips = getVol2MazeZipReplayPool(VOL2_ZIP);
-    expect(zips).toHaveLength(3); // 1 primary + 2 Vol 2 Zip boards
+    expect(zips).toHaveLength(11); // 1 primary + 2 Vol 2 + 8 Mega Pack #6 Zip boards
     for (const board of zips.slice(1)) {
       const path = board.solutionPath.map(([row, col]) => ({ row, col }));
       expect(isMazeZipSolved({ ...createInitialMazeZipState(board), path }, board)).toBe(true);
     }
+  });
+
+  it('[S4-WL-DICT-01] merges every Vol 2 + Packs 1 & 2 Word Ladder startWord/endWord/rungs (including BASK/BALE/BIND/BENT) into allowedWords, strips leading startWord, solves all 22 ladders, and scales Cryptogram (23) & Codeword (10)', () => {
+    const livePrimary = vol2WordLadderRaw as unknown as WordLadderData;
+    const pool = getVol2WordLadderReplayPool(livePrimary);
+    expect(pool).toHaveLength(22);
+
+    // Explicitly verify Red-Team catch: wl12-mask-ball (BASK, BALE) and wl13-bird-nest (BIND, BENT)
+    const wl12 = pool.find((b) => b.id === 'wl12-mask-ball');
+    const wl13 = pool.find((b) => b.id === 'wl13-bird-nest');
+    const wl25 = pool.find((b) => b.id === 'wl25-river-manor');
+    expect(wl12).toBeDefined();
+    expect(wl13).toBeDefined();
+    expect(wl25).toBeDefined();
+    expect(wl12!.allowedWords).toContain('BASK');
+    expect(wl12!.allowedWords).toContain('BALE');
+    expect(wl13!.allowedWords).toContain('BIND');
+    expect(wl13!.allowedWords).toContain('BENT');
+
+    for (const board of pool) {
+      const allowedSet = new Set(board.allowedWords.map((w) => w.toUpperCase()));
+      expect(allowedSet.has(board.startWord.toUpperCase())).toBe(true);
+      expect(allowedSet.has(board.endWord.toUpperCase())).toBe(true);
+      expect(board.rungs.length).toBeGreaterThanOrEqual(3);
+      // Leading startWord must NEVER be duplicated at rungs[0]
+      expect(board.rungs[0].word.toUpperCase()).not.toBe(board.startWord.toUpperCase());
+
+      // Walk through submitWordLadderRung end-to-end on every editable rung!
+      let st = createInitialWordLadderState();
+      const editable = getEditableRungs(board);
+      for (const rung of editable) {
+        expect(allowedSet.has(rung.word.toUpperCase())).toBe(true);
+        const res = submitWordLadderRung({ ...st, currentInput: rung.word }, board);
+        expect(res.outcome.kind).toBe('accepted');
+        st = res.state;
+      }
+      expect(isWordLadderSolved(st, board)).toBe(true);
+    }
+
+    // Wave 3 scale certification: 23 live Cryptograms & 10 live 7x7 Codewords!
+    const liveCrypto = getVol2CryptogramData(vol2CryptogramRaw as unknown as CryptogramData);
+    expect(liveCrypto.entries).toHaveLength(23);
+    expect(new Set(liveCrypto.entries.map((e) => e.id)).size).toBe(23);
+
+    const liveCodewords = getVol2CodewordReplayPool(vol2CodewordRaw as unknown as CodewordData);
+    expect(liveCodewords).toHaveLength(10);
+    expect(new Set(liveCodewords.map((b) => b.id)).size).toBe(10);
   });
 });
 
@@ -272,16 +326,16 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
     expect(cb).toHaveLength(8);
     expect(gc).toHaveLength(8);
     expect(lg).toHaveLength(8);
-    expect(cw).toHaveLength(16);
-    expect(cj).toHaveLength(16);
-    expect(lw.hives).toHaveLength(5);
+    expect(cw).toHaveLength(32);
+    expect(cj).toHaveLength(32);
+    expect(lw.hives).toHaveLength(17);
 
     // Passing a manifest object with embedded `boards` array preserves order & deduplicates cleanly
     expect(getClockworkBridgesSeedPool({ ...cb[0], boards: [cb[1], cb[2]] })).toHaveLength(8);
     expect(getGildedCalcudokuSeedPool({ ...gc[0], boards: [gc[1], gc[2]] })).toHaveLength(8);
     expect(getLanternGallerySeedPool({ ...lg[0], boards: [lg[1], lg[2]] })).toHaveLength(8);
-    expect(getCrossWordleSeedPool({ ...cw[0], boards: [cw[1], cw[2]] })).toHaveLength(16);
-    expect(getClockworkJumbleSeedPool({ ...cj[0], boards: [cj[1], cj[2]] })).toHaveLength(16);
+    expect(getCrossWordleSeedPool({ ...cw[0], boards: [cw[1], cw[2]] })).toHaveLength(32);
+    expect(getClockworkJumbleSeedPool({ ...cj[0], boards: [cj[1], cj[2]] })).toHaveLength(32);
   });
 
   it('renders Next Board (2/8) → on solve across all 5 Brass Arcade engines and Next Hive (2/5) → on LetterWheel, resetting canHint: true', () => {
@@ -396,7 +450,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const lwNext = container.querySelector<HTMLButtonElement>('[data-wheel-next]');
-    expect(lwNext?.textContent).toBe('Next Hive (2/5) →');
+    expect(lwNext?.textContent).toBe('Next Hive (2/17) →');
     act(() => lwNext!.click());
     expect(lwCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
   });
@@ -491,7 +545,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const sdNext = container.querySelector<HTMLButtonElement>('[data-sudoku-next]');
-    expect(sdNext?.textContent).toBe('Play Bonus Board (2/4) →');
+    expect(sdNext?.textContent).toBe('Play Bonus Board (2/10) →');
     act(() => sdNext!.click());
     expect(sdCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     // Zero clutter during active play on Board 2!
@@ -521,7 +575,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const qNext = container.querySelector<HTMLButtonElement>('[data-queens-next]');
-    expect(qNext?.textContent).toBe('Play Bonus Board (2/4) →');
+    expect(qNext?.textContent).toBe('Play Bonus Board (2/10) →');
     act(() => qNext!.click());
     expect(qCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-queens-next]')).toBeNull();
@@ -610,7 +664,7 @@ describe('Sprint 3 8-Board Multi-Board Playability & Vol 2 Bonus Switchers (DOM 
       );
     });
     const mzNext = container.querySelector<HTMLButtonElement>('[data-maze-zip-next]');
-    expect(mzNext?.textContent).toBe('Play Bonus Board (2/3) →');
+    expect(mzNext?.textContent).toBe('Play Bonus Board (2/11) →');
     act(() => mzNext!.click());
     expect(mzCaps.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
     expect(container.querySelector('[data-maze-zip-next]')).toBeNull();

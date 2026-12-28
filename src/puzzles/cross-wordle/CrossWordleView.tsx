@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -33,7 +34,7 @@ interface ClueBadgeMeta {
 export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWordleState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -70,6 +71,16 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: evaluation.isSolved,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeCrossWordleProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);

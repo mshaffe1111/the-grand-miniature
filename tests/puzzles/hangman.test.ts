@@ -314,6 +314,66 @@ describe("Hangman Engine (Don't Drop the Ringmaster)", () => {
     expect(container.textContent).toContain('Five bolts held');
     expect(container.textContent).not.toContain('All six bolts held');
 
+    // [P1-MAJOR-V3P08-OCTOPUS-LOSS-COPY] + [P0-VETO4-LANDSCAPE-SOLVED-STAMP-SYSTEMIC] + [P0-VETO4-V3P08-MIDWORD-WRAP-844]:
+    // Vol. 3 Hangman loss uses Conservatory copy (zero octopus leak), Landscape renders horizontal row,
+    // and long category "IMPROVISATION" NEVER breaks mid-word!
+    const vol3Puzzle: HangmanData = {
+      ...SAMPLE_HANGMAN,
+      id: 'v3-p08-hangman',
+      entries: [
+        { ...SAMPLE_HANGMAN.entries[0], category: 'IMPROVISATION' },
+      ],
+    };
+    const onVol3Strip = vi.fn();
+    act(() => {
+      root.render(
+        React.createElement(HangmanView, {
+          key: 'vol3-loss-landscape',
+          puzzle: vol3Puzzle,
+          savedState: { ...afterMiss, wrongGuesses: 6, status: 'lost' },
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: liveChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: onVol3Strip,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    const stage = container.querySelector('[data-hangman-stage="true"]') as HTMLElement;
+    expect(stage.style.flexDirection).toBe('row');
+    const catEl = container.querySelector('[data-hangman-category="true"]') as HTMLElement;
+    expect(catEl.style.whiteSpace).toBe('nowrap');
+    expect(catEl.style.wordBreak).toBe('normal');
+    expect(container.textContent).toContain('Needle skipped! The brass horn kept the secret');
+    expect(container.textContent?.toLowerCase()).not.toContain('octopus');
+
+    // Verify won state maps long "IMPROVISATION" to compact "IMPROV" in Context Strip (zero mid-word wrap)
+    act(() => {
+      root.render(
+        React.createElement(HangmanView, {
+          key: 'vol3-won-landscape',
+          puzzle: vol3Puzzle,
+          savedState: { ...afterWin, status: 'won' },
+          solved: true,
+          viewportMode: 'landscape',
+          keyboardChannel: liveChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: onVol3Strip,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    expect(onVol3Strip.mock.calls.at(-1)?.[0]?.label).toBe('IMPROV');
+
     act(() => root.unmount());
     container.remove();
   });

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -30,7 +31,7 @@ export const BrassHitoriView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -72,6 +73,15 @@ export const BrassHitoriView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeHitoriProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -454,7 +464,7 @@ export const BrassHitoriView: React.FC<
     ? Math.max(230, stageBox.height - bezelPadPx * 2 - 10)
     : Math.max(250, stageBox.height - (isTight ? 116 : 134) - bezelPadPx * 2);
 
-  const minCell = isLandscape ? 38 : 44;
+  const minCell = n >= 7 ? (isLandscape ? 32 : 38) : isLandscape ? 36 : 42;
   const cellPx = Math.max(minCell, Math.min(64, Math.floor(Math.min(availW, availH) / n)));
   const gridPx = cellPx * n;
 

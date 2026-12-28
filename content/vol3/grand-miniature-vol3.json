@@ -221,14 +221,62 @@
       "nanoBananaLineArtPrompt": "Ultra-HD 3:4 vertical pure monochrome Press Charcoal (#1C1B19) Art-Nouveau Tiffany stained-glass and clockwork ink line art on clean warm cotton-rag paper (#F7F3E9). Subject: a magnificent symmetrical mechanical Clockwork Glass Dragonfly soaring dramatically upward across stylized botanical leaf swirls, with four sweeping arched Tiffany stained-glass wings, faceted jewel compound eyes, smooth teardrop antennae, and a segmented jeweled tail tapering cleanly toward the base. STRICT ANTI-SLIVER RULES: Use bold uniform >= 6px Press Charcoal Tiffany leadlines dividing the four wings and tail into 34 to 44 large cleanly closed colorable panes; draw SMOOTH TEARDROP ANTENNAE (zero fine bristles!); render tiny interior gear teeth strictly as SOLID-BLACK (#1C1B19) silhouette ornaments so zero microscopic flood-fill slivers form; keep 10% clear breathing margin all around so zero wingtips clip. ZERO gray shading, ZERO cross-hatching, ZERO gradients, ZERO color fill, ZERO text or numbers.",
       "negativePrompt": "color, gray shading, cross-hatching, stippling, feathery antenna barbs, thin hairline strokes, tiny gear-tooth slivers, muddy blotches, broken contours, clipped wingtips, 3D render, text, numbers, watermark",
       "palette": [
-        { "index": 1, "name": "Sunburst Gold", "hex": "#F0B841", "textOnSwatch": "#1C1B19", "useHint": "Wing sunburst panes & gleaming brass joints" },
-        { "index": 2, "name": "Ruby Escapement", "hex": "#C23B2B", "textOnSwatch": "#F7F3E9", "useHint": "Jewel compound eyes & tail-ring accents" },
-        { "index": 3, "name": "Peacock Teal", "hex": "#1B6B6E", "textOnSwatch": "#F7F3E9", "useHint": "Upper arched Tiffany stained-glass wing tips" },
-        { "index": 4, "name": "Sapphire Night", "hex": "#1D4E89", "textOnSwatch": "#F7F3E9", "useHint": "Deep iridescent tail segments & lower wings" },
-        { "index": 5, "name": "Emerald Wing", "hex": "#266541", "textOnSwatch": "#F7F3E9", "useHint": "Conservatory leaf swirls & inner wing panes" },
-        { "index": 6, "name": "Apricot Lantern", "hex": "#E8833A", "textOnSwatch": "#1C1B19", "useHint": "Warm glass highlights & teardrop antenna tips" },
-        { "index": 7, "name": "Royal Amethyst", "hex": "#653C78", "textOnSwatch": "#F7F3E9", "useHint": "Faceted jewel diamonds along the wing spine" },
-        { "index": 8, "name": "Burnished Brass", "hex": "#8F5E1E", "textOnSwatch": "#F7F3E9", "useHint": "Clockwork thorax casing & wing-hinge collars" }
+        {
+          "index": 1,
+          "name": "Sunburst Gold",
+          "hex": "#F0B841",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Wing sunburst panes & gleaming brass joints"
+        },
+        {
+          "index": 2,
+          "name": "Ruby Escapement",
+          "hex": "#C23B2B",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Jewel compound eyes & tail-ring accents"
+        },
+        {
+          "index": 3,
+          "name": "Peacock Teal",
+          "hex": "#1B6B6E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Upper arched Tiffany stained-glass wing tips"
+        },
+        {
+          "index": 4,
+          "name": "Sapphire Night",
+          "hex": "#1D4E89",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Deep iridescent tail segments & lower wings"
+        },
+        {
+          "index": 5,
+          "name": "Emerald Wing",
+          "hex": "#266541",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Conservatory leaf swirls & inner wing panes"
+        },
+        {
+          "index": 6,
+          "name": "Apricot Lantern",
+          "hex": "#E8833A",
+          "textOnSwatch": "#1C1B19",
+          "useHint": "Warm glass highlights & teardrop antenna tips"
+        },
+        {
+          "index": 7,
+          "name": "Royal Amethyst",
+          "hex": "#653C78",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Faceted jewel diamonds along the wing spine"
+        },
+        {
+          "index": 8,
+          "name": "Burnished Brass",
+          "hex": "#8F5E1E",
+          "textOnSwatch": "#F7F3E9",
+          "useHint": "Clockwork thorax casing & wing-hinge collars"
+        }
       ]
     },
     {
@@ -243,34 +291,144 @@
       "rows": 8,
       "cols": 8,
       "matrix": [
-        [0, 0, 1, 1, 1, 0, 0, 0],
-        [0, 1, 1, 1, 1, 1, 0, 0],
-        [0, 1, 1, 1, 1, 1, 1, 0],
-        [0, 0, 0, 1, 1, 1, 1, 1],
-        [0, 0, 0, 0, 0, 0, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 0],
-        [1, 1, 1, 1, 1, 1, 1, 1],
-        [0, 1, 1, 1, 1, 1, 1, 0]
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       ],
       "rowClues": [
-        [3],
-        [5],
-        [6],
-        [5],
-        [2],
-        [7],
-        [8],
-        [6]
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
       ],
       "colClues": [
-        [2],
-        [2, 3],
-        [3, 3],
-        [4, 3],
-        [4, 3],
-        [3, 3],
-        [6],
-        [2, 1]
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          6
+        ],
+        [
+          2,
+          1
+        ]
       ],
       "verification": {
         "solutionCount": 1,
@@ -289,11 +447,11 @@
       "wordLength": 5,
       "targets": [
         {
-          "id": "v3w01-tempo",
+          "id": "v3w01-brass",
           "order": 1,
           "role": "starter",
-          "word": "TEMPO",
-          "revealNote": "Symphonic pacing—or how fast you walk when the last tram rings."
+          "word": "BRASS",
+          "revealNote": "Gleaming golden alloy powering every conservatory horn and tiny gear."
         },
         {
           "id": "v3w02-flute",
@@ -310,11 +468,11 @@
           "revealNote": "Gravitational loop—or how moths treat any unshaded desk lamp."
         },
         {
-          "id": "v3w04-chime",
+          "id": "v3w04-trill",
           "order": 4,
           "role": "replay",
-          "word": "CHIME",
-          "revealNote": "Clear horological ring echoing straight from Issue One's Vault."
+          "word": "TRILL",
+          "revealNote": "Rapid shimmering vocal flutter crowning a conservatory aria!"
         },
         {
           "id": "v3w05-plaza",
@@ -334,10 +492,22 @@
       "subtitle": "Sort 16 letterpress tiles into four hidden sets—watch closely where DASH and DART truly belong.",
       "maxMistakes": 4,
       "shuffledTiles": [
-        "DASH", "KEY", "SOLE", "BOLT",
-        "COMMA", "BILL", "DART", "HEEL",
-        "HYPHEN", "CARD", "ZIP", "TONGUE",
-        "SPRINT", "STORY", "COLON", "LACE"
+        "DASH",
+        "KEY",
+        "SOLE",
+        "BOLT",
+        "COMMA",
+        "BILL",
+        "DART",
+        "HEEL",
+        "HYPHEN",
+        "CARD",
+        "ZIP",
+        "TONGUE",
+        "SPRINT",
+        "STORY",
+        "COLON",
+        "LACE"
       ],
       "categories": [
         {
@@ -347,7 +517,12 @@
           "swatchHex": "#F0B841",
           "textOnSwatch": "#1C1B19",
           "title": "Move at Full Tilt",
-          "words": ["BOLT", "DART", "SPRINT", "ZIP"],
+          "words": [
+            "BOLT",
+            "DART",
+            "SPRINT",
+            "ZIP"
+          ],
           "explanation": "Four brisk verbs for clearing out—DASH belongs down in Punctuation."
         },
         {
@@ -357,7 +532,12 @@
           "swatchHex": "#266541",
           "textOnSwatch": "#F7F3E9",
           "title": "Punctuation Marks",
-          "words": ["COLON", "COMMA", "DASH", "HYPHEN"],
+          "words": [
+            "COLON",
+            "COMMA",
+            "DASH",
+            "HYPHEN"
+          ],
           "explanation": "The Royal Pocket Press typesetters' favorite pausing and joining marks."
         },
         {
@@ -367,7 +547,12 @@
           "swatchHex": "#1D4E89",
           "textOnSwatch": "#F7F3E9",
           "title": "Parts of a Shoe",
-          "words": ["HEEL", "LACE", "SOLE", "TONGUE"],
+          "words": [
+            "HEEL",
+            "LACE",
+            "SOLE",
+            "TONGUE"
+          ],
           "explanation": "Parts holding a well-cobbled oxford together from tread to knot."
         },
         {
@@ -377,7 +562,12 @@
           "swatchHex": "#653C78",
           "textOnSwatch": "#F7F3E9",
           "title": "___ BOARD",
-          "words": ["BILL", "CARD", "KEY", "STORY"],
+          "words": [
+            "BILL",
+            "CARD",
+            "KEY",
+            "STORY"
+          ],
           "explanation": "Billboard, cardboard, keyboard, and storyboard—with DART and DASH trying to crash the set."
         }
       ],
@@ -394,19 +584,52 @@
       "title": "Case #02: The Sabotaged Vinyl Record",
       "setupBlurb": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl vanished—leaving clipped orchid petals inside the Turntable Pit and three suspects.",
       "suspects": [
-        { "id": "finnegan", "name": "Maestro Finnegan", "role": "Jazz Trumpeter", "iconHint": "Mini brass mute" },
-        { "id": "ivy", "name": "Duchess Ivy", "role": "Head Botanist", "iconHint": "Pressed fern brooch" },
-        { "id": "barnaby", "name": "Barnaby Brass", "role": "Sound Engineer", "iconHint": "Coiled tuning fork" }
+        {
+          "id": "finnegan",
+          "name": "Maestro Finnegan",
+          "role": "Jazz Trumpeter",
+          "iconHint": "Mini brass mute"
+        },
+        {
+          "id": "ivy",
+          "name": "Duchess Ivy",
+          "role": "Head Botanist",
+          "iconHint": "Pressed fern brooch"
+        },
+        {
+          "id": "barnaby",
+          "name": "Barnaby Brass",
+          "role": "Sound Engineer",
+          "iconHint": "Coiled tuning fork"
+        }
       ],
       "items": [
-        { "id": "needle", "name": "Brass Needle" },
-        { "id": "shears", "name": "Orchid Shears" },
-        { "id": "duster", "name": "Velvet Duster" }
+        {
+          "id": "needle",
+          "name": "Brass Needle"
+        },
+        {
+          "id": "shears",
+          "name": "Orchid Shears"
+        },
+        {
+          "id": "duster",
+          "name": "Velvet Duster"
+        }
       ],
       "locations": [
-        { "id": "gallery", "name": "Horn Gallery" },
-        { "id": "pit", "name": "Turntable Pit" },
-        { "id": "dome", "name": "Glasshouse Dome" }
+        {
+          "id": "gallery",
+          "name": "Horn Gallery"
+        },
+        {
+          "id": "pit",
+          "name": "Turntable Pit"
+        },
+        {
+          "id": "dome",
+          "name": "Glasshouse Dome"
+        }
       ],
       "clues": [
         {
@@ -428,9 +651,18 @@
         "item": "shears",
         "location": "pit",
         "assignments": {
-          "finnegan": { "item": "duster", "location": "gallery" },
-          "ivy": { "item": "shears", "location": "pit" },
-          "barnaby": { "item": "needle", "location": "dome" }
+          "finnegan": {
+            "item": "duster",
+            "location": "gallery"
+          },
+          "ivy": {
+            "item": "shears",
+            "location": "pit"
+          },
+          "barnaby": {
+            "item": "needle",
+            "location": "dome"
+          }
         }
       },
       "revealNote": "Caught petal-handed—Duchess Ivy swore the trumpet solos were bruising her begonias.",
@@ -564,7 +796,10 @@
             "text": "FIVE",
             "accentHex": "#1D4E89"
           },
-          "acceptedAnswers": ["HIGH FIVE", "A HIGH FIVE"],
+          "acceptedAnswers": [
+            "HIGH FIVE",
+            "A HIGH FIVE"
+          ],
           "hint": "Classic mid-air palm slap after nailing an impossible shot.",
           "revealNote": "Up top—five perched cleanly at nosebleed altitude."
         },
@@ -578,7 +813,10 @@
             "rotationDeg": -90,
             "accentHex": "#1C1B19"
           },
-          "acceptedAnswers": ["SIDEKICK", "SIDE KICK"],
+          "acceptedAnswers": [
+            "SIDEKICK",
+            "SIDE KICK"
+          ],
           "hint": "Wry number-two trailing every eccentric detective.",
           "revealNote": "Turned ninety degrees on edge—no sleuth solves alone."
         },
@@ -594,7 +832,10 @@
             "left": "L",
             "accentHex": "#8F5E1E"
           },
-          "acceptedAnswers": ["SQUARE MEAL", "A SQUARE MEAL"],
+          "acceptedAnswers": [
+            "SQUARE MEAL",
+            "A SQUARE MEAL"
+          ],
           "hint": "Honest three-course supper with all four corners accounted for.",
           "revealNote": "Named for wooden naval trenchers cut in true right angles."
         },
@@ -607,7 +848,9 @@
             "scrambledText": "ELFGENIS",
             "accentHex": "#653C78"
           },
-          "acceptedAnswers": ["MIXED FEELINGS"],
+          "acceptedAnswers": [
+            "MIXED FEELINGS"
+          ],
           "hint": "Equal parts thrilled and uneasy, tossed in one bowl.",
           "revealNote": "FEELINGS thoroughly scrambled—simultaneously proud and suspicious."
         },
@@ -621,7 +864,10 @@
             "textHex": "#F0B841",
             "outlineHex": "#1C1B19"
           },
-          "acceptedAnswers": ["SILENCE IS GOLDEN", "GOLDEN SILENCE"],
+          "acceptedAnswers": [
+            "SILENCE IS GOLDEN",
+            "GOLDEN SILENCE"
+          ],
           "hint": "Proverbial luxury when the brass quartet finally takes five.",
           "revealNote": "Set in solid Sunburst Gold—speech is silver, quiet wins."
         }

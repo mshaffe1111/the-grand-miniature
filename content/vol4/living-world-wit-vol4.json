@@ -147,7 +147,7 @@
         "id": "vera",
         "name": "Countess Vera",
         "alibiQuip": "I watched the snowy viaduct from the deck—check my opera glasses.",
-        "accusedWrong": "Me, touch a greasy brass punch? Perish the thought—try again!",
+        "accusedWrong": "Me, tamper with the timetable? Perish the thought—try again!",
         "accusedRight": "Impossible—I never left the Observation Deck!"
       },
       {
@@ -155,13 +155,13 @@
         "name": "Chef Henri",
         "alibiQuip": "My soufflés collapse if I stray ten feet from the Dining Car!",
         "accusedWrong": "Accusing the chef before dessert? Check your deductions again.",
-        "accusedRight": "My toque is innocent—check the Sleeper Berth!"
+        "accusedRight": "My toque is spotless—recheck your notebook clues!"
       },
       {
         "id": "miles",
         "name": "Porter Miles",
         "alibiQuip": "Just tidying the sleeper berths and punching late tickets, sir.",
-        "accusedWrong": "Hold on—re-check which tool went with the Sleeper Berth!",
+        "accusedWrong": "Hold on—my ticket log clears me! Recheck the timetable clues.",
         "accusedRight": "Guilty! I only delayed the train ten minutes to save the soufflé!"
       }
     ],

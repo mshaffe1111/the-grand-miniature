@@ -66,6 +66,7 @@ import {
 import {
   DEFAULT_VOLUME_ID,
   getActiveVolumeId,
+  isFramedFreeColorRecord,
   isPageStamped,
   loadBookSave,
   saveBookSave,
@@ -157,6 +158,15 @@ const UNDO_CAPABLE_KINDS = new Set<PuzzleKind>([
   'lantern-gallery',
   'cross-wordle',
   'clockwork-jumble',
+  'brass-filigree',
+  'golden-thread',
+  'brass-kakuro',
+  'lantern-tents',
+  'clockwork-skyscrapers',
+  'starlight-battle',
+  'clockwork-tectonic',
+  'brass-hitori',
+  'brass-nurikabe',
 ]);
 
 function computeViewportMode(width: number, height: number): ViewportMode {
@@ -213,10 +223,6 @@ function isFreshReplayStart(
     nextState && typeof nextState === 'object' && !Array.isArray(nextState)
       ? (nextState as Record<string, unknown>)
       : null;
-  const prevObj =
-    prevEnv.data && typeof prevEnv.data === 'object' && !Array.isArray(prevEnv.data)
-      ? (prevEnv.data as Record<string, unknown>)
-      : null;
 
   // Coloring & dot-to-dot plates may stay at 0% numbered coverage in Free Color AFTER framing:
   // only treat as a fresh replay when the plate is explicitly unframed & blank (0% + no artwork).
@@ -236,29 +242,13 @@ function isFreshReplayStart(
   }
 
   if (progressPercent <= 0) return true;
-  if (!nextObj) return false;
-  if (nextObj.status === 'playing') {
+  if (progressPercent < 100) {
+    // Pass 17 & 18 [P0-BLOCKER-MULTIBOARD-STALE-SOLVED]:
+    // Across all 33 non-coloring puzzle kinds, an already-solved active board stays at 100%.
+    // Any non-Undo state transition below 100% (Play Again, internal Reset, Queens #1/4 reset 0/6,
+    // Codeword #2/3 at 18%, Zip #2/3 at 12%, Bridges #2/8 at 0%, Wordle Round 2 at 14%, or any
+    // Sprint 4 multi-board switch) is an active unsolved round -> clear solved:false, preserve everSolved:true!
     return true;
-  }
-  // Multi-board switch detection across Brass Arcade & Replay Packs (e.g. Board #1 -> Board #2/8)
-  if (prevObj) {
-    for (const key of [
-      'boardIndex',
-      'replayIndex',
-      'entryIndex',
-      'caseIndex',
-      'hiveIndex',
-      'puzzleIndex',
-      'roundIndex',
-    ] as const) {
-      if (
-        typeof nextObj[key] === 'number' &&
-        typeof prevObj[key] === 'number' &&
-        nextObj[key] !== prevObj[key]
-      ) {
-        return true;
-      }
-    }
   }
   return false;
 }
@@ -377,12 +367,18 @@ export const BookShell: React.FC<BookShellProps> = ({
     return computeViewportMode(width, height);
   });
 
+  const lastDvhRef = useRef<string>('');
   useEffect(() => {
     const syncViewport = () => {
       const { width, height } = getViewportDimensions();
-      setViewportMode(computeViewportMode(width, height));
+      const nextMode = computeViewportMode(width, height);
+      setViewportMode((prev) => (prev === nextMode ? prev : nextMode));
       if (height > 0 && typeof document !== 'undefined') {
-        document.documentElement.style.setProperty('--app-dvh', `${height}px`);
+        const nextDvh = `${height}px`;
+        if (lastDvhRef.current !== nextDvh) {
+          lastDvhRef.current = nextDvh;
+          document.documentElement.style.setProperty('--app-dvh', nextDvh);
+        }
       }
     };
 
@@ -418,11 +414,18 @@ export const BookShell: React.FC<BookShellProps> = ({
     };
   }, []);
 
-  // Optional cotton-rag paper texture upgrade via resolveAssetUrl (zero broken CSS image)
+  // Optional cotton-rag paper texture upgrade via absolute URL (Pass 18 [P0-BLOCKER-GHPAGES-404]:
+  // CSS custom properties resolve relative to dist/assets/index-*.css, so always resolve to absolute href!)
   useEffect(() => {
     if (typeof window === 'undefined' || typeof Image === 'undefined') return;
     let cancelled = false;
-    const url = resolveAssetUrl('./assets/textures/paper-grain.png');
+    const rawUrl = resolveAssetUrl('./assets/textures/paper-grain.png');
+    let url = rawUrl;
+    try {
+      url = new URL(rawUrl, window.location.href).href;
+    } catch {
+      url = rawUrl;
+    }
     const probe = new Image();
     probe.onload = () => {
       if (!cancelled) {
@@ -443,7 +446,9 @@ export const BookShell: React.FC<BookShellProps> = ({
   const effectiveManifestUrl = activeVolumeRef?.manifestUrl ?? manifestUrl;
   const initialResolvedManifest =
     volumeManifests?.[activeVolumeId] ??
-    (propManifest && propManifest.volumeId === activeVolumeId ? propManifest : propManifest ?? null);
+    (propManifest && (!libraryUrl || propManifest.volumeId === activeVolumeId)
+      ? propManifest
+      : null);
 
   const [manifest, setManifest] = useState<VolumeManifest | null>(initialResolvedManifest);
   const [manifestError, setManifestError] = useState<string | null>(null);
@@ -451,68 +456,120 @@ export const BookShell: React.FC<BookShellProps> = ({
     Record<string, VolumeManifest>
   >(() => {
     const initial: Record<string, VolumeManifest> = { ...(volumeManifests ?? {}) };
-    if (initialResolvedManifest) {
-      initial[activeVolumeId] = initialResolvedManifest;
+    if (initialResolvedManifest && initialResolvedManifest.volumeId) {
+      initial[initialResolvedManifest.volumeId] = initialResolvedManifest;
     }
     return initial;
   });
+  const loadedManifestsRef = useRef<Record<string, VolumeManifest>>(loadedVolumeManifests);
+  loadedManifestsRef.current = loadedVolumeManifests;
+  const inFlightManifestsRef = useRef<Set<string>>(new Set());
 
+  // Pass 27A [P0-BLOCKER-REACT-DEPTH]: Guard every manifest cache sync with strict reference equality
+  // and decouple background prefetch & active-manifest effects from loadedVolumeManifests state so
+  // switching volumes on cold reload can NEVER trigger a React update-depth cycle!
   useEffect(() => {
-    if (volumeManifests) {
-      setLoadedVolumeManifests((prev) => ({ ...prev, ...volumeManifests }));
-    }
+    if (!volumeManifests) return;
+    setLoadedVolumeManifests((prev) => {
+      let changed = false;
+      for (const [vid, man] of Object.entries(volumeManifests)) {
+        if (prev[vid] !== man) {
+          changed = true;
+          break;
+        }
+      }
+      if (!changed) return prev;
+      const next = { ...prev, ...volumeManifests };
+      loadedManifestsRef.current = next;
+      return next;
+    });
   }, [volumeManifests]);
 
+  // Pass 25 [P0-BLOCKER-VOL2-ZERO-GLITCH]: Strictly key loadedVolumeManifests by manifest.volumeId
+  // (NEVER by activeVolumeId) so switching volumes can NEVER poison a sibling volume's manifest!
   useEffect(() => {
-    if (manifest) {
-      setLoadedVolumeManifests((prev) =>
-        prev[activeVolumeId] === manifest ? prev : { ...prev, [activeVolumeId]: manifest },
-      );
+    if (manifest && manifest.volumeId) {
+      const ownerId = manifest.volumeId;
+      if (loadedManifestsRef.current[ownerId] === manifest) return;
+      setLoadedVolumeManifests((prev) => {
+        if (prev[ownerId] === manifest) return prev;
+        const next = { ...prev, [ownerId]: manifest };
+        loadedManifestsRef.current = next;
+        return next;
+      });
     }
-  }, [activeVolumeId, manifest]);
+  }, [manifest]);
 
-  // Background-load sibling published volume manifests (~3 KB JSON each) to power Cross-Volume Curated Folios & Genre Picker!
+  // Background-load sibling published volume manifests (~3 KB JSON each) without depending on loadedVolumeManifests!
   useEffect(() => {
     if (publishedVolumes.length <= 1) return;
     const missing = publishedVolumes.filter(
-      (v) => !volumeManifests?.[v.volumeId] && !loadedVolumeManifests[v.volumeId],
+      (v) =>
+        !volumeManifests?.[v.volumeId] &&
+        !loadedManifestsRef.current[v.volumeId] &&
+        !inFlightManifestsRef.current.has(v.volumeId),
     );
     if (missing.length === 0) return;
 
     let cancelled = false;
     for (const vol of missing) {
+      inFlightManifestsRef.current.add(vol.volumeId);
       fetch(resolveAssetUrl(vol.manifestUrl), { cache: 'default' })
         .then((res) => (res.ok ? (res.json() as Promise<VolumeManifest>) : null))
         .then((loaded) => {
-          if (!cancelled && loaded) {
-            setLoadedVolumeManifests((prev) =>
-              prev[vol.volumeId] ? prev : { ...prev, [vol.volumeId]: loaded },
-            );
+          if (!cancelled && loaded && (!loaded.volumeId || loaded.volumeId === vol.volumeId)) {
+            setLoadedVolumeManifests((prev) => {
+              if (prev[vol.volumeId]) return prev;
+              const next = { ...prev, [vol.volumeId]: loaded };
+              loadedManifestsRef.current = next;
+              return next;
+            });
+            if (activeVolumeIdRef.current === vol.volumeId) {
+              setManifest((prev) => (prev === loaded ? prev : loaded));
+              setManifestError((prev) => (prev === null ? prev : null));
+            }
           }
         })
         .catch(() => {
           // Graceful offline fallback — keep already-loaded volumes playable
+        })
+        .finally(() => {
+          inFlightManifestsRef.current.delete(vol.volumeId);
         });
     }
     return () => {
       cancelled = true;
+      for (const vol of missing) {
+        inFlightManifestsRef.current.delete(vol.volumeId);
+      }
     };
-  }, [publishedVolumes, volumeManifests, loadedVolumeManifests]);
+  }, [publishedVolumes, volumeManifests]);
 
   useEffect(() => {
-    const preloadedForVol = volumeManifests?.[activeVolumeId];
+    const candidatePreloaded =
+      volumeManifests?.[activeVolumeId] ?? loadedManifestsRef.current[activeVolumeId];
+    const preloadedForVol =
+      candidatePreloaded &&
+      (!candidatePreloaded.volumeId || candidatePreloaded.volumeId === activeVolumeId)
+        ? candidatePreloaded
+        : null;
     if (preloadedForVol) {
-      setManifest(preloadedForVol);
-      setManifestError(null);
+      setManifest((prev) => (prev === preloadedForVol ? prev : preloadedForVol));
+      setManifestError((prev) => (prev === null ? prev : null));
       return;
     }
     if (propManifest && (!activeVolumeRef || propManifest.volumeId === activeVolumeId)) {
-      setManifest(propManifest);
-      setManifestError(null);
+      setManifest((prev) => (prev === propManifest ? prev : propManifest));
+      setManifestError((prev) => (prev === null ? prev : null));
+      return;
+    }
+    // Wait for library.json to resolve before fetching non-default volume manifestUrl (prevents fetching vol1 for vol2!)
+    if (libraryUrl && !propLibrary && !propManifest && !library && activeVolumeId !== DEFAULT_VOLUME_ID) {
       return;
     }
 
     let cancelled = false;
+    const targetVolId = activeVolumeId;
     const url = resolveAssetUrl(effectiveManifestUrl);
     fetch(url, { cache: 'default' })
       .then((res) => {
@@ -520,13 +577,20 @@ export const BookShell: React.FC<BookShellProps> = ({
         return res.json() as Promise<VolumeManifest>;
       })
       .then((loaded) => {
-        if (!cancelled) {
-          setManifest(loaded);
-          setManifestError(null);
+        if (!cancelled && activeVolumeIdRef.current === targetVolId) {
+          const ownerId = loaded.volumeId || targetVolId;
+          setLoadedVolumeManifests((prev) => {
+            if (prev[ownerId] === loaded) return prev;
+            const next = { ...prev, [ownerId]: loaded };
+            loadedManifestsRef.current = next;
+            return next;
+          });
+          setManifest((prev) => (prev === loaded ? prev : loaded));
+          setManifestError((prev) => (prev === null ? prev : null));
         }
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!cancelled && activeVolumeIdRef.current === targetVolId) {
           setManifestError('Could not load issue manifest.');
         }
       });
@@ -534,7 +598,16 @@ export const BookShell: React.FC<BookShellProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [activeVolumeId, activeVolumeRef, effectiveManifestUrl, propManifest, volumeManifests]);
+  }, [
+    activeVolumeId,
+    activeVolumeRef,
+    effectiveManifestUrl,
+    library,
+    libraryUrl,
+    propLibrary,
+    propManifest,
+    volumeManifests,
+  ]);
 
   // Sync browser tab title dynamically to active manifest title/subtitle
   useEffect(() => {
@@ -577,12 +650,25 @@ export const BookShell: React.FC<BookShellProps> = ({
   const [puzzleCache, setPuzzleCache] = useState<Record<string, unknown>>(
     () => preloadedPuzzles ?? {},
   );
+  const puzzleCacheRef = useRef<Record<string, unknown>>(puzzleCache);
+  puzzleCacheRef.current = puzzleCache;
   const [puzzleLoadError, setPuzzleLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (preloadedPuzzles) {
-      setPuzzleCache((prev) => ({ ...prev, ...preloadedPuzzles }));
-    }
+    if (!preloadedPuzzles) return;
+    setPuzzleCache((prev) => {
+      let changed = false;
+      for (const [pid, payload] of Object.entries(preloadedPuzzles)) {
+        if (prev[pid] !== payload) {
+          changed = true;
+          break;
+        }
+      }
+      if (!changed) return prev;
+      const next = { ...prev, ...preloadedPuzzles };
+      puzzleCacheRef.current = next;
+      return next;
+    });
   }, [preloadedPuzzles]);
 
   const activePage: VolumePageRef | null = useMemo(() => {
@@ -594,16 +680,17 @@ export const BookShell: React.FC<BookShellProps> = ({
     );
   }, [manifest, activePageNumber]);
 
-  // Fetch active page JSON when needed
+  // Fetch active page JSON when needed (decoupled from puzzleCache state to avoid redundant effect re-runs)
   useEffect(() => {
     if (view !== 'page' || !activePage) return;
-    if (puzzleCache[activePage.puzzleId] !== undefined) {
-      setPuzzleLoadError(null);
+    if (puzzleCacheRef.current[activePage.puzzleId] !== undefined) {
+      setPuzzleLoadError((prev) => (prev === null ? prev : null));
       return;
     }
 
     let cancelled = false;
-    setPuzzleLoadError(null);
+    setPuzzleLoadError((prev) => (prev === null ? prev : null));
+    const targetPuzzleId = activePage.puzzleId;
     const url = resolveAssetUrl(activePage.dataUrl);
     fetch(url, { cache: 'default' })
       .then((res) => {
@@ -612,7 +699,12 @@ export const BookShell: React.FC<BookShellProps> = ({
       })
       .then((data: unknown) => {
         if (!cancelled) {
-          setPuzzleCache((prev) => ({ ...prev, [activePage.puzzleId]: data }));
+          setPuzzleCache((prev) => {
+            if (prev[targetPuzzleId] === data) return prev;
+            const next = { ...prev, [targetPuzzleId]: data };
+            puzzleCacheRef.current = next;
+            return next;
+          });
         }
       })
       .catch(() => {
@@ -624,7 +716,7 @@ export const BookShell: React.FC<BookShellProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [view, activePage, puzzleCache]);
+  }, [view, activePage]);
 
   // Shell <-> Puzzle communication state
   const keyboardChannel = useMemo(() => createKeyboardChannel(), []);
@@ -804,19 +896,22 @@ export const BookShell: React.FC<BookShellProps> = ({
       }
 
       const targetVol = publishedVolumes.find((v) => v.volumeId === cleanId);
-      const cachedMan = volumeManifests?.[cleanId] ?? loadedVolumeManifests[cleanId] ?? null;
+      const cachedMan = volumeManifests?.[cleanId] ?? loadedManifestsRef.current[cleanId] ?? null;
       if (!targetVol && !cachedMan) {
         navigateToPage(pageNumber, explicitDir);
         return;
       }
 
-      // Flush outgoing volume save cleanly BEFORE switching active volume key
+      // Flush outgoing volume save unconditionally BEFORE switching active volume key!
+      const outgoingVolId = activeVolumeIdRef.current;
       flushPendingSave();
+      saveBookSave(saveStateRef.current, outgoingVolId);
 
       const prevGlobalPrefs = {
         muted: saveStateRef.current.muted,
         volume: saveStateRef.current.volume,
         reducedMotion: saveStateRef.current.reducedMotion,
+        highContrast: saveStateRef.current.highContrast,
       };
       const carriedFilter =
         saveStateRef.current.folioFilter.mode !== 'all'
@@ -833,6 +928,7 @@ export const BookShell: React.FC<BookShellProps> = ({
         muted: prevGlobalPrefs.muted,
         volume: prevGlobalPrefs.volume,
         reducedMotion: prevGlobalPrefs.reducedMotion,
+        highContrast: prevGlobalPrefs.highContrast,
         activePageNumber: pageNumber,
         folioFilter: carriedFilter ?? loaded.folioFilter,
       };
@@ -868,7 +964,6 @@ export const BookShell: React.FC<BookShellProps> = ({
     [
       flushPendingSave,
       handlePlayFoley,
-      loadedVolumeManifests,
       navigateToPage,
       publishedVolumes,
       resetTransientPageState,
@@ -883,17 +978,19 @@ export const BookShell: React.FC<BookShellProps> = ({
       const targetVol = publishedVolumes.find((v) => v.volumeId === cleanId);
       if (!targetVol && !volumeManifests?.[cleanId]) return;
 
-      // Flush any throttled save to outgoing volume BEFORE switching keys!
+      // Flush outgoing volume save unconditionally BEFORE switching keys (seals [P0-BLOCKER-VOL2-ZERO-GLITCH]!)
+      const outgoingVolId = activeVolumeIdRef.current;
       if (pendingFlushRef.current !== null) {
         window.clearTimeout(pendingFlushRef.current);
         pendingFlushRef.current = null;
-        saveBookSave(saveStateRef.current, activeVolumeIdRef.current);
       }
+      saveBookSave(saveStateRef.current, outgoingVolId);
 
       const prevGlobalPrefs = {
         muted: saveStateRef.current.muted,
         volume: saveStateRef.current.volume,
         reducedMotion: saveStateRef.current.reducedMotion,
+        highContrast: saveStateRef.current.highContrast,
       };
       const carriedFilter =
         saveStateRef.current.folioFilter.mode !== 'all'
@@ -910,6 +1007,7 @@ export const BookShell: React.FC<BookShellProps> = ({
         muted: prevGlobalPrefs.muted,
         volume: prevGlobalPrefs.volume,
         reducedMotion: prevGlobalPrefs.reducedMotion,
+        highContrast: prevGlobalPrefs.highContrast,
         folioFilter: carriedFilter ?? loaded.folioFilter,
       };
       saveStateRef.current = merged;
@@ -919,8 +1017,10 @@ export const BookShell: React.FC<BookShellProps> = ({
       resetTransientPageState();
       setFolioFallbackNotice(null);
       setKeepsakeOpen(false);
-      setManifest(volumeManifests?.[cleanId] ?? loadedVolumeManifests[cleanId] ?? null);
-      setPuzzleCache(preloadedPuzzles ?? {});
+      setManifest(volumeManifests?.[cleanId] ?? loadedManifestsRef.current[cleanId] ?? null);
+      const nextCache = preloadedPuzzles ?? {};
+      puzzleCacheRef.current = nextCache;
+      setPuzzleCache(nextCache);
       setPuzzleLoadError(null);
       setActivePageNumber(merged.activePageNumber ?? 1);
       setView(targetView);
@@ -930,7 +1030,13 @@ export const BookShell: React.FC<BookShellProps> = ({
         : cleanId;
       setLiveAnnouncement(`Opened ${issueLabel}.`);
     },
-    [handlePlayFoley, preloadedPuzzles, publishedVolumes, resetTransientPageState, volumeManifests],
+    [
+      handlePlayFoley,
+      preloadedPuzzles,
+      publishedVolumes,
+      resetTransientPageState,
+      volumeManifests,
+    ],
   );
 
   // Clear flip animation attribute cleanly after 320ms
@@ -982,6 +1088,15 @@ export const BookShell: React.FC<BookShellProps> = ({
     (pref: MotionPreference) => {
       handlePlayFoley('ui_click');
       commitSaveImmediate((prev) => ({ ...prev, reducedMotion: pref }));
+    },
+    [commitSaveImmediate, handlePlayFoley],
+  );
+
+  const handleSetHighContrast = useCallback(
+    (enabled: boolean) => {
+      handlePlayFoley('ui_click');
+      setLiveAnnouncement(enabled ? 'High Contrast Ink enabled.' : 'Standard ink contrast restored.');
+      commitSaveImmediate((prev) => ({ ...prev, highContrast: enabled }));
     },
     [commitSaveImmediate, handlePlayFoley],
   );
@@ -1385,8 +1500,8 @@ export const BookShell: React.FC<BookShellProps> = ({
     clearCelebrationTimers();
     setCelebrationPhase('idle');
     setCelebrationPayload(null);
-    setRibbonDismissed(false);
-    setMarginNoteDismissed(false);
+    setRibbonDismissed(true);
+    setMarginNoteDismissed(true);
     setActiveReplaySession(false);
     setConfirmResetArmed(false);
     setRibbonOpen(false);
@@ -1791,6 +1906,7 @@ export const BookShell: React.FC<BookShellProps> = ({
   };
 
   const reducedMotionAttr = saveState.reducedMotion === 'reduce' ? 'true' : undefined;
+  const highContrastAttr = saveState.highContrast ? 'true' : undefined;
 
   const handleVaultCracked = useCallback(() => {
     handlePlayFoley('stamp_slam');
@@ -1878,9 +1994,11 @@ export const BookShell: React.FC<BookShellProps> = ({
           muted={saveState.muted}
           volume={saveState.volume}
           reducedMotion={saveState.reducedMotion}
+          highContrast={saveState.highContrast}
           onSetMuted={handleSetMuted}
           onSetVolume={handleSetVolume}
           onSetReducedMotion={handleSetReducedMotion}
+          onSetHighContrast={handleSetHighContrast}
           onClose={() => {
             handlePlayFoley('ui_click');
             setPrefsOpen(false);
@@ -1898,6 +2016,7 @@ export const BookShell: React.FC<BookShellProps> = ({
         data-viewport-mode={viewportMode}
         data-book-theme={bookTheme}
         data-reduced-motion={reducedMotionAttr}
+        data-high-contrast={highContrastAttr}
       >
         <div className="fb-editorial-notice">
           <h2>THE GRAND MINIATURE</h2>
@@ -1915,6 +2034,7 @@ export const BookShell: React.FC<BookShellProps> = ({
         data-viewport-mode={viewportMode}
         data-book-theme={bookTheme}
         data-reduced-motion={reducedMotionAttr}
+        data-high-contrast={highContrastAttr}
       >
         <CoverView
           manifest={manifest}
@@ -1957,6 +2077,7 @@ export const BookShell: React.FC<BookShellProps> = ({
         data-viewport-mode={viewportMode}
         data-book-theme={bookTheme}
         data-reduced-motion={reducedMotionAttr}
+        data-high-contrast={highContrastAttr}
       >
         <TocSheet
           manifest={manifest}
@@ -1998,7 +2119,19 @@ export const BookShell: React.FC<BookShellProps> = ({
 
   // Active Puzzle Page View
   const savedEnvelope = saveState.puzzles[activePage.puzzleId];
-  const isSolved = Boolean(savedEnvelope?.solved);
+  const isFramedFreeColor = savedEnvelope
+    ? isFramedFreeColorRecord(
+        savedEnvelope.kind,
+        savedEnvelope.data,
+        savedEnvelope.progressPercent ?? 0,
+      )
+    : false;
+  // Pass 20 [P0-BLOCKER-MULTIBOARD-STALE-SOLVED]: Guard active in-page solved chrome so an
+  // unsolved 0% / 12% / 18% board can NEVER show a SOLVED! stamp, margin note, or Admire Bar,
+  // while Gallery/Cover/Vaults stay permanently Stamped ✓ via sticky everSolved: true!
+  const isSolved = Boolean(
+    savedEnvelope?.solved && ((savedEnvelope.progressPercent ?? 0) >= 100 || isFramedFreeColor),
+  );
   const isBookmarked = Boolean(
     saveState.bookmarks[activePage.puzzleId] || savedEnvelope?.bookmarked,
   );
@@ -2012,8 +2145,6 @@ export const BookShell: React.FC<BookShellProps> = ({
     activePage.kind,
     activeVolumeId,
   );
-  const isPortraitViewport =
-    viewportMode === 'portrait' || viewportMode === 'portrait-tight';
   const showCompletionRibbon =
     celebrationPhase === 'ribbon' && celebrationPayload !== null && !ribbonDismissed;
   const savedDataObj =
@@ -2042,16 +2173,14 @@ export const BookShell: React.FC<BookShellProps> = ({
     !marginNoteDismissed &&
     !showCompletionRibbon &&
     (viewportMode === 'desktop' || !ART_VISUAL_KINDS.has(activePage.kind));
-  // Pass 14 [P0-BLOCKER-STALE-SOLVED-AND-SPOILERS]: NEVER float the circular SOLVED! stamp over
-  // studio brush toolbars (coloring/dot-to-dot Wash/Eraser on PC & mobile!), mobile visual plates,
-  // or Landscape Maze/Zip & Word Search right-edge legends/CLUES tabs — render ✦ seal cleanly inside Admire Bar!
+  // Pass 27A PERMANENT UNIVERSAL LAW ([P0-VETO4-V3P04-NONO-STAMP-844], [P0-VETO4-V3P05-WORDLE-STAMP-360-844]):
+  // On ALL Mobile Portrait (360x660, 390x844) & Mobile Landscape (844x390), suppress the floating circular
+  // .fb-solved-stamp across all 35 games so it NEVER collides over headings, definitions, or "Next Board" CTAs —
+  // rendering the gleaming ✦ <STAMP> seal cleanly inside .fb-admire-bar while Desktop 1280x800 keeps its margin stamp!
   const suppressFloatingSolvedStamp =
+    viewportMode !== 'desktop' ||
     activePage.kind === 'coloring' ||
-    activePage.kind === 'dot-to-dot' ||
-    ((isPortraitViewport || viewportMode === 'landscape') &&
-      ART_VISUAL_KINDS.has(activePage.kind)) ||
-    (viewportMode === 'landscape' &&
-      (activePage.kind === 'maze-zip' || activePage.kind === 'word-search'));
+    activePage.kind === 'dot-to-dot';
   const supportsUndoRedo =
     UNDO_CAPABLE_KINDS.has(activePage.kind) || capabilities.canUndo || capabilities.canRedo;
   // QA Round 8 [P1-MAJOR-P02-DUPEZOOM]: Visual/Art engines already render their own live [- | X.X× | +] zoom bar,
@@ -2068,6 +2197,7 @@ export const BookShell: React.FC<BookShellProps> = ({
       data-viewport-mode={viewportMode}
       data-book-theme={bookTheme}
       data-reduced-motion={reducedMotionAttr}
+      data-high-contrast={highContrastAttr}
     >
       <div className="fb-book-viewport">
         {/* Desktop antique-brass & mahogany collector top bar (>= 44px controls, zero grey SaaS pills!) */}
@@ -2569,7 +2699,8 @@ export const BookShell: React.FC<BookShellProps> = ({
                   role="toolbar"
                   aria-label="Page Edit Controls"
                 >
-                  {supportsUndoRedo && (
+                  {/* Pass 17 [P0-VETO4-V2P04-SOLVED-844]: Hide redundant Undo/Redo in Landscape Admire Bar (left spine already owns them!) */}
+                  {supportsUndoRedo && viewportMode !== 'landscape' && (
                     <>
                       <button
                         type="button"
@@ -2616,13 +2747,23 @@ export const BookShell: React.FC<BookShellProps> = ({
                   {suppressFloatingSolvedStamp && (
                     <span
                       className="fb-admire-framed-seal"
-                      aria-label={`Page status: ${activeMarginalia?.stampLabel ?? 'FRAMED'}`}
+                      aria-label={`Page status: ${
+                        activeMarginalia?.stampLabel ??
+                        (activePage.kind === 'coloring' || activePage.kind === 'dot-to-dot'
+                          ? 'FRAMED'
+                          : 'SOLVED')
+                      }`}
                     >
-                      ✦ {activeMarginalia?.stampLabel ?? 'FRAMED'}
+                      ✦{' '}
+                      {activeMarginalia?.stampLabel ??
+                        (activePage.kind === 'coloring' || activePage.kind === 'dot-to-dot'
+                          ? 'FRAMED'
+                          : 'SOLVED')}
                     </span>
                   )}
 
-                  {supportsUndoRedo && (
+                  {/* Pass 17 [P0-VETO4-V2P04-SOLVED-844]: Hide redundant Undo/Redo in Landscape Admire Bar (left spine already owns them!) */}
+                  {supportsUndoRedo && viewportMode !== 'landscape' && (
                     <>
                       <button
                         type="button"

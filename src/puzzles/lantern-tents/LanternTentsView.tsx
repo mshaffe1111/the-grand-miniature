@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -119,7 +120,7 @@ export const LanternTentsView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -162,6 +163,16 @@ export const LanternTentsView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeLanternTentsProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -490,7 +501,14 @@ export const LanternTentsView: React.FC<
 
   const cellByW = Math.floor((availW - headerPx) / activePuzzle.cols);
   const cellByH = Math.floor((availH - headerPx) / activePuzzle.rows);
-  const minCell = isLandscape ? 36 : 44;
+  const minCell =
+    activePuzzle.rows >= 7 || activePuzzle.cols >= 7
+      ? isLandscape
+        ? 32
+        : 38
+      : isLandscape
+        ? 36
+        : 44;
   const cellPx = Math.max(minCell, Math.min(64, Math.min(cellByW, cellByH)));
 
   const gridPxW = headerPx + cellPx * activePuzzle.cols;

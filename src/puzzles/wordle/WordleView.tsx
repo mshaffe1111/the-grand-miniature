@@ -6,7 +6,8 @@ import {
   type WordleData,
 } from '../../contracts';
 import { getWordleRankReaction, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
-import { getVol3WordleData } from '../shared/vol3ReplayBank';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
+import { getWordleReplayData } from '../shared/vol1ReplayBank';
 import {
   appendWordleChar,
   applyWordleHint,
@@ -58,7 +59,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const puzzle = useMemo(() => getVol3WordleData(rawPuzzle), [rawPuzzle]);
+  const puzzle = useMemo(() => getWordleReplayData(rawPuzzle), [rawPuzzle]);
   const [state, setState] = useState<WordleState>(() => hydrateWordleState(puzzle, savedState));
   // Tracks how many rows have fully finished flipping so keyboard keyStates update strictly AFTER tile #5!
   const [revealedRowCount, setRevealedRowCount] = useState<number>(() =>
@@ -170,6 +171,15 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   );
 
   const isFinished = state.status !== 'playing' && flippingRow === null;
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: state.status === 'won',
+    healKey: `${puzzle.id}:${state.entryIndex}`,
+    getEnvelope: () => stateRef.current,
+    getProgressPercent: () => computeWordleProgress(stateRef.current, puzzle),
+    onStateChange,
+  });
 
   const showToast = useCallback(
     (msg: string, durationMs = 1500) => {
@@ -483,32 +493,38 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   const isLandscape = viewportMode === 'landscape';
   const isDesktop = viewportMode === 'desktop';
 
-  const gapPx = isLandscape ? 4 : isTight ? 5 : 7;
-  const bezelPadPx = isLandscape ? 6 : isTight ? 8 : 13;
-  const reservedBottomH = isLandscape ? 24 : isFinished ? 132 : 34;
+  const gapPx = isLandscape ? 4 : isTight ? (isFinished ? 4 : 5) : 7;
+  const bezelPadPx = isLandscape ? 5 : isTight ? (isFinished ? 6 : 8) : 13;
+  const toastLaneH = isLandscape || (isTight && isFinished) ? 20 : 26;
+  const toastMarginBottom = isTight || isLandscape ? 2 : 6;
+  const revealCardReserve = isLandscape ? 0 : isFinished ? (isTight ? 136 : 152) : 0;
+  const reservedVerticalH =
+    toastLaneH + toastMarginBottom + revealCardReserve + (isTight || isLandscape ? 8 : 20);
   const availW = isLandscape && isFinished ? Math.max(200, stageBox.width - 210) : stageBox.width;
   const maxTileByW = Math.floor(
     (availW - bezelPadPx * 2 - 20 - gapPx * (puzzle.wordLength - 1)) / puzzle.wordLength,
   );
   const maxTileByH = Math.floor(
-    (stageBox.height - reservedBottomH - bezelPadPx * 2 - 14 - gapPx * (puzzle.maxGuesses - 1)) /
+    (stageBox.height - reservedVerticalH - bezelPadPx * 2 - 6 - gapPx * (puzzle.maxGuesses - 1)) /
       puzzle.maxGuesses,
   );
   const computedTile = Math.min(maxTileByW, maxTileByH);
-  const fallbackTile = isDesktop ? 62 : isLandscape ? 38 : isTight ? 46 : 58;
+  const fallbackTile = isDesktop ? 62 : isLandscape ? 38 : isTight ? (isFinished ? 34 : 46) : 58;
+  const minTileFloor = isLandscape ? (isFinished ? 28 : 32) : isTight && isFinished ? 30 : 38;
   const tileSize = Math.max(
-    isLandscape ? 32 : 38,
+    minTileFloor,
     Math.min(isDesktop ? 66 : 62, computedTile > 24 ? computedTile : fallbackTile),
   );
 
   return (
     <div
       ref={containerRef}
+      data-wordle-stage="true"
       style={{
         display: 'flex',
         flexDirection: isLandscape && isFinished ? 'row' : 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignItems: isLandscape && isFinished ? 'flex-start' : 'center',
+        justifyContent: !isLandscape && isTight && isFinished ? 'flex-start' : 'center',
         gap: isLandscape && isFinished ? '12px' : '0px',
         width: '100%',
         height: '100%',
@@ -549,17 +565,27 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
         }
       `}</style>
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          marginTop: isLandscape && isFinished ? 'auto' : undefined,
+          marginBottom: isLandscape && isFinished ? 'auto' : undefined,
+        }}
+      >
       {/* Reserved Inline Toast Lane — ZERO layout shift when invalid-word/hint notices appear */}
       <div
         aria-live="polite"
+        data-wordle-toast-lane="true"
         style={{
-          height: isLandscape ? '20px' : '26px',
-          minHeight: isLandscape ? '20px' : '26px',
+          height: `${toastLaneH}px`,
+          minHeight: `${toastLaneH}px`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          marginBottom: isTight || isLandscape ? '2px' : '6px',
+          marginBottom: `${toastMarginBottom}px`,
+          flexShrink: 0,
         }}
       >
         {toastText && (
@@ -763,10 +789,12 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
       {/* Post-Round Hairline-Ruled Dictionary Entry Reveal (Zero boxy modal!) */}
       {isFinished && (
         <div
+          data-wordle-reveal-card="true"
           style={{
-            marginTop: isLandscape ? '0px' : '10px',
-            paddingTop: '8px',
-            paddingBottom: '8px',
+            marginTop: isLandscape ? 'auto' : isTight ? '6px' : '10px',
+            marginBottom: isLandscape ? 'auto' : undefined,
+            paddingTop: isTight ? '5px' : '8px',
+            paddingBottom: isTight ? '5px' : '8px',
             paddingLeft: '6px',
             paddingRight: '6px',
             width: isLandscape ? '196px' : '100%',
@@ -778,6 +806,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
             borderBottomWidth: '1px',
             borderBottomStyle: 'solid',
             borderBottomColor: PRINT_PALETTE.paperRule,
+            flexShrink: 0,
           }}
         >
           {state.status === 'won' ? (
@@ -835,7 +864,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
               justifyContent: 'center',
               flexWrap: 'wrap',
               gap: '8px',
-              marginTop: '8px',
+              marginTop: isTight ? '5px' : '8px',
             }}
           >
             {state.status === 'lost' && (

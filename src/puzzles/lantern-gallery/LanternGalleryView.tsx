@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -29,7 +30,7 @@ export const LanternGalleryView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -63,6 +64,16 @@ export const LanternGalleryView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: evaluation.isSolved,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeLanternProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
@@ -354,14 +365,16 @@ export const LanternGalleryView: React.FC<
   const isDesktop = viewportMode === 'desktop';
 
   const landscapeRailW = 176;
-  const bezelPadPx = isTight || isLandscape ? 4 : 6;
-  const bezelChromePx = bezelPadPx * 2 + 8;
+  const isWidePortraitGrid = !isDesktop && !isLandscape && activePuzzle.cols >= 8;
+  const bezelPadPx = isTight || isLandscape || isWidePortraitGrid ? 3 : 6;
+  const bezelChromePx = bezelPadPx * 2 + 6;
+  const sidePadPx = isWidePortraitGrid ? 2 : 6;
   const availW = isLandscape
     ? stageBox.width - landscapeRailW - 22 - bezelChromePx
-    : stageBox.width - 12 - bezelChromePx;
+    : stageBox.width - sidePadPx * 2 - bezelChromePx;
   const availH = isLandscape
     ? stageBox.height - 12 - bezelChromePx
-    : stageBox.height - (isTight ? 90 : 108) - bezelChromePx;
+    : stageBox.height - (isTight ? 90 : 104) - bezelChromePx;
 
   const computedCell = Math.floor(
     Math.min(availW / Math.max(1, activePuzzle.cols), availH / Math.max(1, activePuzzle.rows)),
@@ -384,8 +397,8 @@ export const LanternGalleryView: React.FC<
         height: '100%',
         paddingTop: isTight ? '2px' : '4px',
         paddingBottom: isTight ? '4px' : '6px',
-        paddingLeft: '6px',
-        paddingRight: '6px',
+        paddingLeft: `${sidePadPx}px`,
+        paddingRight: `${sidePadPx}px`,
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,

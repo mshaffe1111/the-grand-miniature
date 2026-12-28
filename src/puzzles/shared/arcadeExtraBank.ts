@@ -4,13 +4,19 @@
  *  - All 5 Brass Arcade living-wit sets (Games #21-#25: Clockwork Bridges, Gilded Calcudoku,
  *    Lantern Gallery, Brass Cross-Wordle, Clockwork Jumble) with tiered solve reactions,
  *    zero-spoiler retry lines, streak quips, and idle desk nudges.
- *  - +8 extra Brass Cross-Wordle boards (`cw24-09..12` from `arcade-living-wit.json` +
- *    `cw24-13..16` from `arcade-expansion-pack2.json` -> extends 8-board arcade pack to 16!).
- *  - +8 extra Clockwork Jumble boards (`cj-09..12` + `cj-13..16` -> extends 8-board arcade pack to 16!).
+ *  - +16 extra Brass Cross-Wordle boards (`cw24-09..12` from `arcade-living-wit.json` +
+ *    `cw24-13..16` from `arcade-expansion-pack2.json` + `cw24-17..24` from
+ *    `newer-games-expansion-pack2.json` -> extends 8-board arcade pack to 24!).
+ *  - +16 extra Clockwork Jumble boards (`cj-09..12` + `cj-13..16` + `cj-17..24` -> extends 8-board arcade pack to 24!).
  */
 
 import arcadeWitRaw from '../../../content/arcade/arcade-living-wit.json';
 import arcadePack2Raw from '../../../content/arcade/arcade-expansion-pack2.json';
+import newerPack2Raw from '../../../content/arcade/newer-games-expansion-pack2.json';
+import {
+  getMegaPackClockworkJumbleBoards,
+  getMegaPackCrossWordleBoards,
+} from '../content/megaReplayBank';
 import type {
   ClockworkJumbleData,
   CrossWordleClueEntry,
@@ -164,12 +170,18 @@ export function getArcadeLivingWitByType(type: ArcadeGameKind): ArcadeGameWitEnt
 export function getArcadeBonusCrossWordleBoards(): CrossWordleData[] {
   const pack1 = (arcadeWitRaw.bonusCrossWordleBoards ?? []) as unknown as RawBonusCrossWordle[];
   const pack2 = (arcadePack2Raw.bonusCrossWordleBoards ?? []) as unknown as RawBonusCrossWordle[];
+  const pack3 = (newerPack2Raw.bonusCrossWordleBoards ?? []) as unknown as RawBonusCrossWordle[];
   const seen = new Set<string>();
   const out: CrossWordleData[] = [];
-  for (const raw of [...pack1, ...pack2]) {
+  for (const raw of [...pack1, ...pack2, ...pack3]) {
     if (!raw?.id || seen.has(raw.id)) continue;
     seen.add(raw.id);
     out.push(mapBonusCrossWordle(raw));
+  }
+  for (const mega of getMegaPackCrossWordleBoards()) {
+    if (!mega?.id || seen.has(mega.id)) continue;
+    seen.add(mega.id);
+    out.push(mega);
   }
   return out;
 }
@@ -201,12 +213,19 @@ export function getArcadeBonusClockworkJumbleBoards(): ClockworkJumbleData[] {
     []) as unknown as RawBonusClockworkJumble[];
   const pack2 = (arcadePack2Raw.bonusClockworkJumbleBoards ??
     []) as unknown as RawBonusClockworkJumble[];
+  const pack3 = (newerPack2Raw.bonusClockworkJumbleBoards ??
+    []) as unknown as RawBonusClockworkJumble[];
   const seen = new Set<string>();
   const out: ClockworkJumbleData[] = [];
-  for (const raw of [...pack1, ...pack2]) {
+  for (const raw of [...pack1, ...pack2, ...pack3]) {
     if (!raw?.id || seen.has(raw.id)) continue;
     seen.add(raw.id);
     out.push(mapBonusClockworkJumble(raw));
+  }
+  for (const mega of getMegaPackClockworkJumbleBoards()) {
+    if (!mega?.id || seen.has(mega.id)) continue;
+    seen.add(mega.id);
+    out.push(mega);
   }
   return out;
 }

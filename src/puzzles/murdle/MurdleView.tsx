@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -15,6 +16,8 @@ import {
   computeMurdleProgressPercent,
   createInitialMurdleState,
   cycleMurdleCell,
+  getEntityShortLabel,
+  getMurdleHeaderLabel,
   hydrateMurdleState,
   redoMurdle,
   setMurdleAccusationField,
@@ -117,6 +120,15 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   }, [puzzle.id]);
 
   const isSolvedNow = state.solved;
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeMurdleProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   const displayBlocks = liveBlocks ?? state.blocks;
 
   const persistState = useCallback(
@@ -612,7 +624,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     letterSpacing: '0.01em',
                   }}
                 >
-                  {item.shortLabel}
+                  {getMurdleHeaderLabel(item, activePuzzle.items, 'item', item.id)}
                 </span>
               </div>
             ))}
@@ -652,7 +664,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     letterSpacing: '0.01em',
                   }}
                 >
-                  {loc.shortLabel}
+                  {getMurdleHeaderLabel(loc, activePuzzle.locations, 'location', loc.id)}
                 </span>
               </div>
             ))}
@@ -681,7 +693,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   lineHeight: 1.1,
                 }}
               >
-                {s.shortLabel}
+                {getMurdleHeaderLabel(s, activePuzzle.suspects, 'suspect', s.id)}
               </div>
             ))}
           </div>
@@ -712,7 +724,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                   lineHeight: 1.1,
                 }}
               >
-                {loc.shortLabel}
+                {getMurdleHeaderLabel(loc, activePuzzle.locations, 'location', loc.id)}
               </div>
             ))}
           </div>
@@ -904,8 +916,10 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
 
             {activeTab === 'clues' ? (
               <div
+                data-murdle-clues-panel="true"
                 style={{
                   flex: '1 1 0',
+                  minHeight: 0,
                   overflowY: 'auto',
                   padding: '4px 8px',
                   display: 'flex',
@@ -914,12 +928,15 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                 }}
               >
                 <div
+                  data-murdle-intro="true"
                   style={{
+                    flexShrink: 0,
+                    height: 'auto',
                     fontSize: '12px',
                     fontStyle: 'italic',
                     color: PRINT_PALETTE.graphite,
-                    lineHeight: 1.22,
-                    padding: '1px 2px 2px',
+                    lineHeight: 1.24,
+                    padding: '1px 2px 3px',
                   }}
                 >
                   {activePuzzle.intro}
@@ -930,13 +947,16 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     <button
                       key={idx}
                       type="button"
+                      data-murdle-clue-item="true"
                       onClick={() => {
                         onPlayFoley('pencil_tap', { volume: 0.5 });
                         persistState(toggleMurdleClueCrossed(stateRef.current, idx));
                       }}
                       style={{
+                        flexShrink: 0,
+                        height: 'auto',
                         minHeight: '44px',
-                        padding: '3px 4px',
+                        padding: '4px 4px',
                         textAlign: 'left',
                         borderTopWidth: '0px',
                         borderLeftWidth: '0px',
@@ -980,12 +1000,13 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                 data-murdle-accuse-panel="true"
                 style={{
                   flex: '1 1 0',
+                  minHeight: 0,
                   overflowY: 'auto',
                   padding: '5px 8px',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '5px',
+                  justifyContent: 'flex-start',
+                  gap: '6px',
                 }}
               >
                 {[
@@ -1018,7 +1039,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                     : null;
 
                   return (
-                    <div key={field}>
+                    <div key={field} style={{ flexShrink: 0, height: 'auto' }}>
                       <div
                         style={{
                           display: 'flex',
@@ -1090,7 +1111,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                                 cursor: 'pointer',
                               }}
                             >
-                              {opt.shortLabel}
+                              {getEntityShortLabel(opt, opt.id)}
                             </button>
                           );
                         })}

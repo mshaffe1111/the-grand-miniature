@@ -3,14 +3,14 @@
  * Game #31: Clockwork Skyscrapers (Tower Sightlines) — Engine & DOM Verification Suite
  *
  * Verifies:
- *  - All 8 solver-proven unique boards (3x 4x4 Breezy, 3x 5x5 Medium, 2x 5x5 Spicy)
+ *  - All 12 solver-proven unique boards (4x 4x4 Breezy, 4x 5x5 Medium, 4x 5x5 Spicy)
  *    are valid Latin squares matching every 4-edge spyglass sightline clue and solve to 100%
  *  - Visibility counter, row/col duplicate detection, violated complete sightline flagging
  *  - Ink vs Pencil notes + automatic row/col peer pruning, Undo/Redo, smart 1-cell Hint
  *  - PaperLogicPad spec (`logicMode: 'sudoku-6'`, exact `maxDigit: activePuzzle.size` -> zero dead keys!)
  *  - Physical Desktop PC keyboard (`Arrow*`, `1..N`, `Backspace`, `P`/`N` + `defaultPrevented` guard)
  *  - Zero-Softlock Play Again / Reset (`handle.reset()` AND `savedState: solved -> null` while `solved={true}`)
- *  - Post-solve `Next Board (2/8) →` switcher, zero `<input>`, zero OS emoji
+ *  - Post-solve `Next Board (2/12) →` switcher, zero `<input>`, zero OS emoji
  */
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -68,17 +68,17 @@ function makeSolvedSkyscrapersState(
 }
 
 describe('Game #31 — Clockwork Skyscrapers (Sightline Math & Engine)', () => {
-  it('computes visible tower counts accurately and certifies all 8 unique boards (3x 4x4, 5x 5x5) solve to exact 100%', () => {
+  it('computes visible tower counts accurately and certifies all 12 unique boards (4x 4x4, 8x 5x5) solve to exact 100%', () => {
     expect(countVisibleTowers([1, 2, 3, 4])).toBe(4);
     expect(countVisibleTowers([4, 3, 2, 1])).toBe(1);
     expect(countVisibleTowers([2, 1, 4, 3])).toBe(2);
     expect(countVisibleTowers([2, 4, 1, 5, 3])).toBe(3);
 
     const pool = getClockworkSkyscrapersSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
-    expect(pool.filter((b) => b.size === 4)).toHaveLength(3);
-    expect(pool.filter((b) => b.size === 5)).toHaveLength(5);
+    expect(pool).toHaveLength(12);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(12);
+    expect(pool.filter((b) => b.size === 4)).toHaveLength(4);
+    expect(pool.filter((b) => b.size === 5)).toHaveLength(8);
 
     for (const board of pool) {
       const n = board.size;
@@ -281,7 +281,7 @@ describe('Game #31 — ClockworkSkyscrapersView (maxDigit PaperLogicPad, Keyboar
     expect(onStateChange.mock.calls.length).toBe(callsBefore);
   });
 
-  it('solves cleanly, switches Next Board (2/8) ->, scales maxDigit to 5 on 5x5, and NEVER softlocks on Reset', () => {
+  it('solves cleanly, switches Next Board (2/12) ->, scales maxDigit to 5 on 5x5, and NEVER softlocks on Reset', () => {
     const board: ClockworkSkyscrapersData = {
       ...CLOCKWORK_SKYSCRAPERS_SEED_BOARDS[0],
       kind: 'clockwork-skyscrapers',
@@ -346,7 +346,7 @@ describe('Game #31 — ClockworkSkyscrapersView (maxDigit PaperLogicPad, Keyboar
     expect(capsRef.current?.canHint).toBe(true);
     expect(host.querySelector('[data-sky-cell="0,0"]')?.getAttribute('data-tower-height')).toBe('0');
 
-    // Fresh mount hydrated from solvedState -> Next Board (2/8) -> advances to cs-02
+    // Fresh mount hydrated from solvedState -> Next Board (2/12) -> advances to cs-02
     act(() => {
       root.unmount();
     });
@@ -354,7 +354,7 @@ describe('Game #31 — ClockworkSkyscrapersView (maxDigit PaperLogicPad, Keyboar
     renderWith(board, solvedState, true);
     const nextBtn = host.querySelector('[data-skyscrapers-next="true"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/12)');
     act(() => {
       nextBtn.click();
     });
@@ -375,7 +375,7 @@ describe('Game #31 — ClockworkSkyscrapersView (maxDigit PaperLogicPad, Keyboar
 
     // Confirm 5x5 board publishes maxDigit: 5!
     const board5: ClockworkSkyscrapersData = {
-      ...CLOCKWORK_SKYSCRAPERS_SEED_BOARDS[3],
+      ...CLOCKWORK_SKYSCRAPERS_SEED_BOARDS.find((b) => b.size === 5)!,
       kind: 'clockwork-skyscrapers',
     };
     act(() => {

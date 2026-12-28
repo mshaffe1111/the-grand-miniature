@@ -1,0 +1,2727 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "mega-puzzle-pack-4",
+  "packTitle": "Sprint 4/5 Mega Puzzle Pack #4",
+  "packSubtitle": "Forty-eight freshly verified adult puzzles scaling Connections to 180 categories, Murdles to 38 cases (incl. 2 spicy 4x4s), Rebuses to 90, Crosswords to 694 unique words, and Hangmans to 120!",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "connectionsBoardsAdded": 8,
+    "connectionsCategoriesTotalAfterPack": 180,
+    "murdleCasesAdded": 6,
+    "murdleCasesTotalAfterPack": 38,
+    "rebusFramesAdded": 10,
+    "rebusTotalAfterPack": 90,
+    "miniCrosswordsAdded": 8,
+    "uniqueCrosswordWordsTotalAfterPack": 694,
+    "hangmanRoundsAdded": 16,
+    "hangmanTotalAfterPack": 120
+  },
+  "connectionsReplayBoards": [
+    {
+      "id": "conn-pack-01-sunday-bistro",
+      "type": "connections",
+      "shortTitle": "Bistro Sort",
+      "title": "Sunday Bistro Four-Way Sort",
+      "subtitle": "Group salad greens, ripe berries, kitchen tools, and four crisp hot phrases.",
+      "difficulty": "breezy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Bistro board stays locked—watch that diner decoy and try again!",
+      "shuffledTiles": [
+        "ARUGULA",
+        "CRANBERRY",
+        "COLANDER",
+        "CAKE",
+        "CURRANT",
+        "LADLE",
+        "DOG",
+        "ENDIVE",
+        "PEELER",
+        "SEAT",
+        "KALE",
+        "MULBERRY",
+        "SHOT",
+        "ROMAINE",
+        "RASPBERRY",
+        "TONGS"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Salad Greens",
+          "words": [
+            "ARUGULA",
+            "ENDIVE",
+            "KALE",
+            "ROMAINE"
+          ],
+          "celebrationLine": "Crisp salad bowl tossed bright! Four classic leafy greens paired."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Types of Berries",
+          "words": [
+            "CRANBERRY",
+            "CURRANT",
+            "MULBERRY",
+            "RASPBERRY"
+          ],
+          "celebrationLine": "Orchard basket brimming! Four tart-sweet market berries grouped."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Cooking Utensils",
+          "words": [
+            "COLANDER",
+            "LADLE",
+            "PEELER",
+            "TONGS"
+          ],
+          "celebrationLine": "Chef's rail stocked spotless! Four everyday prep tools sorted."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "HOT ___",
+          "words": [
+            "CAKE",
+            "DOG",
+            "SEAT",
+            "SHOT"
+          ],
+          "celebrationLine": "Sizzling idioms! HOTCAKE, HOT DOG, HOT SEAT, and HOTSHOT!"
+        }
+      ],
+      "redHerrings": [
+        "CAKE and DOG pair temptingly with kitchen fare before locking cleanly into HOT ___.",
+        "CURRANT echoes baked cakes alongside HOTCAKE until settling into Types of Berries."
+      ]
+    },
+    {
+      "id": "conn-pack-02-study-desk",
+      "type": "connections",
+      "shortTitle": "Study Desk Sort",
+      "title": "Collector's Desk Four-Way Sort",
+      "subtitle": "Sort desk supplies, sharp adjectives, neckwear styles, and four classic pen compounds.",
+      "difficulty": "breezy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Desk drawer stays shut—spot that stationery decoy and try again!",
+      "shuffledTiles": [
+        "BINDER",
+        "ASTUTE",
+        "ASCOT",
+        "FRIEND",
+        "KEEN",
+        "BOWTIE",
+        "KNIFE",
+        "CLIP",
+        "CRAVAT",
+        "NAME",
+        "FOLDER",
+        "SAVVY",
+        "PAL",
+        "STAPLER",
+        "SHREWD",
+        "LANYARD"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Desk Stationery Items",
+          "words": [
+            "BINDER",
+            "CLIP",
+            "FOLDER",
+            "STAPLER"
+          ],
+          "celebrationLine": "Rolltop desk tidied spotless! Four classic paper fasteners paired."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Words for 'Clever'",
+          "words": [
+            "ASTUTE",
+            "KEEN",
+            "SAVVY",
+            "SHREWD"
+          ],
+          "celebrationLine": "Sharp minds alike! Four crisp adjectives praising quick wit."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Types of Neckwear",
+          "words": [
+            "ASCOT",
+            "BOWTIE",
+            "CRAVAT",
+            "LANYARD"
+          ],
+          "celebrationLine": "Haberdashery squared! Four distinctive collar and neck accents."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "PEN ___",
+          "words": [
+            "FRIEND",
+            "KNIFE",
+            "NAME",
+            "PAL"
+          ],
+          "celebrationLine": "Inkwell wordplay! PEN FRIEND, PENKNIFE, PEN NAME, and PEN PAL!"
+        }
+      ],
+      "redHerrings": [
+        "CLIP and KNIFE feel like metal pocket gadgets until splitting across Stationery and PENKNIFE.",
+        "FRIEND and PAL clearly echo each other before locking straight into PEN ___."
+      ]
+    },
+    {
+      "id": "conn-pack-03-world-atlas",
+      "type": "connections",
+      "shortTitle": "World Atlas Sort",
+      "title": "Grand Atlas Four-Way Sort",
+      "subtitle": "Divide dry deserts, global currencies, sunny islands, and four lofty phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Atlas folio stays closed—check that maritime decoy and try again!",
+      "shuffledTiles": [
+        "ATACAMA",
+        "DIRHAM",
+        "AZORES",
+        "NOON",
+        "FRANC",
+        "BALI",
+        "ROAD",
+        "GOBI",
+        "CRETE",
+        "TIDE",
+        "KALAHARI",
+        "RUPEE",
+        "WIRE",
+        "SAHARA",
+        "YEN",
+        "TAHITI"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Famous World Deserts",
+          "words": [
+            "ATACAMA",
+            "GOBI",
+            "KALAHARI",
+            "SAHARA"
+          ],
+          "celebrationLine": "Compass steady across dunes! Four legendary global deserts mapped."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "World Currencies",
+          "words": [
+            "DIRHAM",
+            "FRANC",
+            "RUPEE",
+            "YEN"
+          ],
+          "celebrationLine": "Purser's exchange balanced! Four iconic international currencies."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Oceanic Islands & Archipelagos",
+          "words": [
+            "AZORES",
+            "BALI",
+            "CRETE",
+            "TAHITI"
+          ],
+          "celebrationLine": "Island chart pinned bright! Four storied sea destinations paired."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "HIGH ___",
+          "words": [
+            "NOON",
+            "ROAD",
+            "TIDE",
+            "WIRE"
+          ],
+          "celebrationLine": "Elevated idioms! HIGH NOON, HIGH ROAD, HIGH TIDE, and HIGH WIRE!"
+        }
+      ],
+      "redHerrings": [
+        "TIDE pairs naturally with Oceanic Islands before rising cleanly into HIGH TIDE!",
+        "ROAD tempts travelers straight alongside deserts until locking squarely into HIGH ROAD."
+      ]
+    },
+    {
+      "id": "conn-pack-04-cinema-parlor",
+      "type": "connections",
+      "shortTitle": "Matinee Sort",
+      "title": "Velvet Matinee Four-Way Sort",
+      "subtitle": "Separate film crew roles, stage musicals, lively nouns, and four silver expressions.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Reel stays paused—watch that backstage decoy and try again!",
+      "shuffledTiles": [
+        "DIRECTOR",
+        "CABARET",
+        "GUSTO",
+        "FOX",
+        "CAMELOT",
+        "RELISH",
+        "LINING",
+        "EDITOR",
+        "VERVE",
+        "SCREEN",
+        "GAFFER",
+        "CAROUSEL",
+        "SPOON",
+        "PRODUCER",
+        "CHICAGO",
+        "ZEST"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Film Production Roles",
+          "words": [
+            "DIRECTOR",
+            "EDITOR",
+            "GAFFER",
+            "PRODUCER"
+          ],
+          "celebrationLine": "Credits rolled clean! Four essential cinema set leaders grouped."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Classic Musicals",
+          "words": [
+            "CABARET",
+            "CAMELOT",
+            "CAROUSEL",
+            "CHICAGO"
+          ],
+          "celebrationLine": "Marquee lit gold! Four timeless Broadway C-titled classics."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Words for 'Enthusiasm'",
+          "words": [
+            "GUSTO",
+            "RELISH",
+            "VERVE",
+            "ZEST"
+          ],
+          "celebrationLine": "Pure opening-night spark! Four spirited nouns for joyful energy."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "SILVER ___",
+          "words": [
+            "FOX",
+            "LINING",
+            "SCREEN",
+            "SPOON"
+          ],
+          "celebrationLine": "Sterling finish! SILVER FOX, SILVER LINING, SILVER SCREEN, SILVER SPOON!"
+        }
+      ],
+      "redHerrings": [
+        "SCREEN tempts film buffs straight toward Film Production Roles before locking into SILVER SCREEN!",
+        "RELISH and ZEST sound culinary beside SPOON until pairing cleanly as Words for 'Enthusiasm'."
+      ]
+    },
+    {
+      "id": "conn-pack-05-botanical-garden",
+      "type": "connections",
+      "shortTitle": "Woodland Sort",
+      "title": "Conservatory Walk Four-Way Sort",
+      "subtitle": "Group root crops, woodland critters, light rainfall, and four crisp green compounds.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Garden gate holds fast—spot that botanical decoy and try again!",
+      "shuffledTiles": [
+        "BEET",
+        "BADGER",
+        "DRIZZLE",
+        "HOUSE",
+        "BEAVER",
+        "MIST",
+        "LIGHT",
+        "PARSNIP",
+        "SHOWER",
+        "ROOM",
+        "RADISH",
+        "OTTER",
+        "THUMB",
+        "TURNIP",
+        "WEASEL",
+        "SPRINKLE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Root Vegetables",
+          "words": [
+            "BEET",
+            "PARSNIP",
+            "RADISH",
+            "TURNIP"
+          ],
+          "celebrationLine": "Cellar harvest washed clean! Four crisp earthy root vegetables."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Woodland Mammals",
+          "words": [
+            "BADGER",
+            "BEAVER",
+            "OTTER",
+            "WEASEL"
+          ],
+          "celebrationLine": "Stream bank wildlife spotted! Four nimble furred forest neighbors."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Words for 'Gentle Rain'",
+          "words": [
+            "DRIZZLE",
+            "MIST",
+            "SHOWER",
+            "SPRINKLE"
+          ],
+          "celebrationLine": "Umbrellas up softly! Four delicate ways skies water the garden."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "GREEN ___",
+          "words": [
+            "HOUSE",
+            "LIGHT",
+            "ROOM",
+            "THUMB"
+          ],
+          "celebrationLine": "Botanical polish! GREENHOUSE, GREEN LIGHT, GREEN ROOM, GREEN THUMB!"
+        }
+      ],
+      "redHerrings": [
+        "SPRINKLE and THUMB feel right at home in the garden before splitting across rainfall and GREEN THUMB.",
+        "HOUSE and ROOM sound domestic until locking briskly into GREEN ___."
+      ]
+    },
+    {
+      "id": "conn-pack-06-antique-clockshop",
+      "type": "connections",
+      "shortTitle": "Parlor Craft Sort",
+      "title": "Clockshop Bench Four-Way Sort",
+      "subtitle": "Untangle classic knots, card suits, spinning devices, and four clever double phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Workbench stays sealed—spot the nautical decoy and try again!",
+      "shuffledTiles": [
+        "BOWLINE",
+        "CLUB",
+        "COMPASS",
+        "CHECK",
+        "DIAMOND",
+        "GYROSCOPE",
+        "DUTCH",
+        "CLOVE",
+        "TOP",
+        "TAKE",
+        "REEF",
+        "HEART",
+        "TIME",
+        "WINDSOR",
+        "SPADE",
+        "TURBINE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Types of Knots",
+          "words": [
+            "BOWLINE",
+            "CLOVE",
+            "REEF",
+            "WINDSOR"
+          ],
+          "celebrationLine": "Rigging tied spotless! Four classic nautical and sartorial knots."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Traditional Card Suits",
+          "words": [
+            "CLUB",
+            "DIAMOND",
+            "HEART",
+            "SPADE"
+          ],
+          "celebrationLine": "Fresh deck shuffled crisp! All four classic playing-card suits."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Things That Spin",
+          "words": [
+            "COMPASS",
+            "GYROSCOPE",
+            "TOP",
+            "TURBINE"
+          ],
+          "celebrationLine": "Full smooth rotation! Four iconic turning needles and rotors."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "DOUBLE ___",
+          "words": [
+            "CHECK",
+            "DUTCH",
+            "TAKE",
+            "TIME"
+          ],
+          "celebrationLine": "Twin wordplay! DOUBLE CHECK, DOUBLE DUTCH, DOUBLE TAKE, DOUBLE TIME!"
+        }
+      ],
+      "redHerrings": [
+        "COMPASS and REEF sound like pure ocean sailing until dividing across knots and spinning gear.",
+        "CHECK echoes card and board games right beside CLUB and SPADE before snapping into DOUBLE CHECK."
+      ]
+    },
+    {
+      "id": "conn-pack-07-grand-gallery",
+      "type": "connections",
+      "shortTitle": "Gallery Sort",
+      "title": "Grand Museum Four-Way Sort",
+      "subtitle": "Separate Renaissance masters, museum spaces, rich blues, and four vivid red phrases.",
+      "difficulty": "spicy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Gallery rope stays up—watch that painter's decoy and try again!",
+      "shuffledTiles": [
+        "BOTTICELLI",
+        "ALCOVE",
+        "AZURE",
+        "CARPET",
+        "ATRIUM",
+        "COBALT",
+        "HERRING",
+        "DONATELLO",
+        "INDIGO",
+        "TAPE",
+        "RAPHAEL",
+        "GALLERY",
+        "VELVET",
+        "TITIAN",
+        "ROTUNDA",
+        "NAVY"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Famous Renaissance Masters",
+          "words": [
+            "BOTTICELLI",
+            "DONATELLO",
+            "RAPHAEL",
+            "TITIAN"
+          ],
+          "celebrationLine": "Uffizi wing admired! Four immortal Italian Renaissance legends."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Art Museum Rooms & Features",
+          "words": [
+            "ALCOVE",
+            "ATRIUM",
+            "GALLERY",
+            "ROTUNDA"
+          ],
+          "celebrationLine": "Curator's floorplan mapped! Four stately architectural museum halls."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Shades of Blue",
+          "words": [
+            "AZURE",
+            "COBALT",
+            "INDIGO",
+            "NAVY"
+          ],
+          "celebrationLine": "Ultramarine palette mixed! Four deep archival blue pigments."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "RED ___",
+          "words": [
+            "CARPET",
+            "HERRING",
+            "TAPE",
+            "VELVET"
+          ],
+          "celebrationLine": "Crimson twist! RED CARPET, RED HERRING, RED TAPE, and RED VELVET!"
+        }
+      ],
+      "redHerrings": [
+        "TITIAN is famous for fiery red pigment, tempting solvers beside RED ___ before locking with Renaissance Masters!",
+        "VELVET and CARPET sound like grand museum decor until snapping cleanly into RED ___."
+      ]
+    },
+    {
+      "id": "conn-pack-08-midnight-library",
+      "type": "connections",
+      "shortTitle": "Library Sort",
+      "title": "Midnight Library Four-Way Sort",
+      "subtitle": "Sort poetry forms, mystery tropes, tiny measures, and four crisp bookish compounds.",
+      "difficulty": "spicy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Archive stays latched—watch that literary decoy and try again!",
+      "shuffledTiles": [
+        "BALLAD",
+        "ALIBI",
+        "DASH",
+        "CLUB",
+        "CLUE",
+        "IOTA",
+        "END",
+        "HAIKU",
+        "PINCH",
+        "MARK",
+        "LIMERICK",
+        "MOTIVE",
+        "WORM",
+        "SONNET",
+        "SUSPECT",
+        "SMIDGEN"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Poetry Forms",
+          "words": [
+            "BALLAD",
+            "HAIKU",
+            "LIMERICK",
+            "SONNET"
+          ],
+          "celebrationLine": "Verse anthology bound! Four celebrated rhythmic poetic structures."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Detective Fiction Tropes",
+          "words": [
+            "ALIBI",
+            "CLUE",
+            "MOTIVE",
+            "SUSPECT"
+          ],
+          "celebrationLine": "Inspector's notebook complete! Four staples of every classic whodunit."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Words for 'Tiny Amount'",
+          "words": [
+            "DASH",
+            "IOTA",
+            "PINCH",
+            "SMIDGEN"
+          ],
+          "celebrationLine": "Measured to the grain! Four crisp words for just the faintest bit."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "BOOK ___",
+          "words": [
+            "CLUB",
+            "END",
+            "MARK",
+            "WORM"
+          ],
+          "celebrationLine": "Category #180! BOOK CLUB, BOOKEND, BOOKMARK, and BOOKWORM!"
+        }
+      ],
+      "redHerrings": [
+        "DASH reads like book punctuation right beside MARK before settling into Words for 'Tiny Amount'.",
+        "CLUE and MARK sound like classic detective evidence until splitting into Tropes and BOOKMARK!"
+      ]
+    }
+  ],
+  "murdleReplayCases": [
+    {
+      "id": "murdle-pack-33-gilded-frame",
+      "type": "murdle",
+      "shortTitle": "Case #33 · Frame",
+      "title": "Case #33: The Tilted Gallery Portrait",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "pure-negative-elimination",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Gallery ledger stays sealed—recheck your exclusions and accuse again!",
+      "setupBlurb": "Before opening reception, someone swapped the duke's portrait upside down inside the Grand Gallery—leaving fine chalk dust and three cultured alibis.",
+      "suspects": [
+        {
+          "id": "claire",
+          "name": "Claire Varnish",
+          "role": "Chief Restorer",
+          "bio": "Inspects centuries-old brushwork calmly.",
+          "quote": "I guarded canvases inside the vault!"
+        },
+        {
+          "id": "arthur",
+          "name": "Arthur Frame",
+          "role": "Art Appraiser",
+          "bio": "Checks gilded edges with a brass loupe.",
+          "quote": "Just checking the wire on that frame!"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia Charcoal",
+          "role": "Portrait Artist",
+          "bio": "Draws twilight gardens out on terraces.",
+          "quote": "Sketching kept me outside all hour!"
+        }
+      ],
+      "items": [
+        {
+          "id": "palette",
+          "name": "Wood Palette"
+        },
+        {
+          "id": "loupe",
+          "name": "Brass Loupe"
+        },
+        {
+          "id": "sketch",
+          "name": "Sketch Pad"
+        }
+      ],
+      "locations": [
+        {
+          "id": "gallery",
+          "name": "Grand Gallery"
+        },
+        {
+          "id": "vault",
+          "name": "Print Vault"
+        },
+        {
+          "id": "terrace",
+          "name": "Stone Terrace"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Claire Varnish never carried either the Brass Loupe or the Sketch Pad before the reception."
+        },
+        {
+          "index": 2,
+          "text": "Claire Varnish stayed out of both the Grand Gallery and the Stone Terrace all evening."
+        },
+        {
+          "index": 3,
+          "text": "Arthur Frame never held the Sketch Pad, and the Brass Loupe never went out onto the Stone Terrace."
+        }
+      ],
+      "finalQuestion": "Tiny gold flakes dusted the wall hook inside the Grand Gallery. Who flipped the portrait upside down, and what item did they carry?",
+      "solution": {
+        "culprit": "arthur",
+        "item": "loupe",
+        "location": "gallery",
+        "assignments": {
+          "claire": {
+            "item": "palette",
+            "location": "vault"
+          },
+          "arthur": {
+            "item": "loupe",
+            "location": "gallery"
+          },
+          "nadia": {
+            "item": "sketch",
+            "location": "terrace"
+          }
+        }
+      },
+      "revealNote": "Arthur flipped the frame in the Grand Gallery to inspect the canvas back with his Brass Loupe!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          5,
+          4,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          3,
+          3,
+          2,
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "murdle-pack-34-espresso-key",
+      "type": "murdle",
+      "shortTitle": "Case #34 · Roastery",
+      "title": "Case #34: The Locked Espresso Hopper",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "two-step-chain",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Cafe ledger stays closed—trace your chain cleanly and accuse again!",
+      "setupBlurb": "Right before morning rush, someone padlocked the prized Ethiopian bean bin inside the Brass Roastery—leaving warm grounds and three caffeinated alibis.",
+      "suspects": [
+        {
+          "id": "marco",
+          "name": "Marco Roast",
+          "role": "Patio Server",
+          "bio": "Sets linen tables under striped umbrellas.",
+          "quote": "My clean apron never saw the roastery!"
+        },
+        {
+          "id": "simone",
+          "name": "Simone Crema",
+          "role": "Head Barista",
+          "bio": "Guards rare single-origin espresso beans.",
+          "quote": "Saving the finest roast for regulars!"
+        },
+        {
+          "id": "henri",
+          "name": "Henri Whisk",
+          "role": "Pastry Cook",
+          "bio": "Whips chilled vanilla cream downstairs.",
+          "quote": "Check the cool cellar for my whisk!"
+        }
+      ],
+      "items": [
+        {
+          "id": "key",
+          "name": "Brass Key"
+        },
+        {
+          "id": "whisk",
+          "name": "Copper Whisk"
+        },
+        {
+          "id": "apron",
+          "name": "Linen Apron"
+        }
+      ],
+      "locations": [
+        {
+          "id": "roastery",
+          "name": "Brass Roastery"
+        },
+        {
+          "id": "patio",
+          "name": "Sun Patio"
+        },
+        {
+          "id": "cellar",
+          "name": "Cream Cellar"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Copper Whisk stayed down in the Cream Cellar throughout the morning prep."
+        },
+        {
+          "index": 2,
+          "text": "Marco Roast wore the Linen Apron, while Simone Crema never once visited the Cream Cellar."
+        },
+        {
+          "index": 3,
+          "text": "No trace of the Linen Apron ever appeared inside the Brass Roastery."
+        }
+      ],
+      "finalQuestion": "Fresh roasted grounds ringed the padlock inside the Brass Roastery. Who locked up the prized beans, and what item did they carry?",
+      "solution": {
+        "culprit": "simone",
+        "item": "key",
+        "location": "roastery",
+        "assignments": {
+          "marco": {
+            "item": "apron",
+            "location": "patio"
+          },
+          "simone": {
+            "item": "key",
+            "location": "roastery"
+          },
+          "henri": {
+            "item": "whisk",
+            "location": "cellar"
+          }
+        }
+      },
+      "revealNote": "Simone turned the Brass Key inside the Brass Roastery to save the best beans for brunch!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          6,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          6,
+          4,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "murdle-pack-35-rare-orchid",
+      "type": "murdle",
+      "shortTitle": "Case #35 · Orchid",
+      "title": "Case #35: The Snipped Moon-Orchid",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "room-pin-plus-cross-exclusion",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Conservatory log stays sealed—recheck your marks and accuse again!",
+      "setupBlurb": "At twilight misting, the prize silver-petaled orchid stem vanished cleanly inside the Dome Glasshouse—leaving tiny dew prints and three botanical excuses.",
+      "suspects": [
+        {
+          "id": "june",
+          "name": "June Moss",
+          "role": "Botanical Sketcher",
+          "bio": "Paints wisteria blossoms under wood arbors.",
+          "quote": "I painted vines out by the Rose Arbor!"
+        },
+        {
+          "id": "edgar",
+          "name": "Edgar Prune",
+          "role": "Orchid Breeder",
+          "bio": "Trims prized stems with surgical shears.",
+          "quote": "Zero muddy trowels in my coat pockets!"
+        },
+        {
+          "id": "vera",
+          "name": "Vera Clay",
+          "role": "Potting Master",
+          "bio": "Repots terracotta seedlings every dusk.",
+          "quote": "Potting fresh fern bulbs in my shed!"
+        }
+      ],
+      "items": [
+        {
+          "id": "shears",
+          "name": "Brass Shears"
+        },
+        {
+          "id": "trowel",
+          "name": "Hand Trowel"
+        },
+        {
+          "id": "sprayer",
+          "name": "Mist Sprayer"
+        }
+      ],
+      "locations": [
+        {
+          "id": "glasshouse",
+          "name": "Dome Glasshouse"
+        },
+        {
+          "id": "shed",
+          "name": "Potting Shed"
+        },
+        {
+          "id": "arbor",
+          "name": "Rose Arbor"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Hand Trowel stayed inside the Potting Shed throughout the twilight misting."
+        },
+        {
+          "index": 2,
+          "text": "June Moss spent the entire evening beneath the Rose Arbor, while Edgar Prune never touched the Hand Trowel."
+        },
+        {
+          "index": 3,
+          "text": "No trace of the Mist Sprayer ever entered the Dome Glasshouse."
+        }
+      ],
+      "finalQuestion": "Clean diagonal stem cuts lay right on the bench of the Dome Glasshouse. Who snipped the rare orchid, and what item did they hold?",
+      "solution": {
+        "culprit": "edgar",
+        "item": "shears",
+        "location": "glasshouse",
+        "assignments": {
+          "june": {
+            "item": "sprayer",
+            "location": "arbor"
+          },
+          "edgar": {
+            "item": "shears",
+            "location": "glasshouse"
+          },
+          "vera": {
+            "item": "trowel",
+            "location": "shed"
+          }
+        }
+      },
+      "revealNote": "Edgar clipped the stem in the Dome Glasshouse with Brass Shears to press a specimen!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          5,
+          6,
+          2
+        ],
+        "atomicSubclauseDropCounts": [
+          5,
+          4,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "murdle-pack-36-first-folio",
+      "type": "murdle",
+      "shortTitle": "Case #36 · Folio",
+      "title": "Case #36: The Blotted First Folio",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "double-item-anchor-plus-room-pin",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Library dossier stays sealed—check both anchors and accuse again!",
+      "setupBlurb": "Someone left a neat sapphire ink blot on the margin of the 1623 Folio inside the Rare Archive—leaving three hushed scholarly explanations.",
+      "suspects": [
+        {
+          "id": "thomas",
+          "name": "Thomas Margin",
+          "role": "Bookbinder",
+          "bio": "Stitches silk ribbons into antique spines.",
+          "quote": "Open candle flames near books? Never!"
+        },
+        {
+          "id": "olivia",
+          "name": "Olivia Quill",
+          "role": "Archivist",
+          "bio": "Catalogs rare folios late into the night.",
+          "quote": "Just jotting one quick archival date!"
+        },
+        {
+          "id": "felix",
+          "name": "Felix Ladder",
+          "role": "Stack Keeper",
+          "bio": "Glides rolling ladders down tall aisles.",
+          "quote": "Checking tall shelves by candle glow!"
+        }
+      ],
+      "items": [
+        {
+          "id": "bookmark",
+          "name": "Silk Bookmark"
+        },
+        {
+          "id": "inkwell",
+          "name": "Sapphire Inkwell"
+        },
+        {
+          "id": "candle",
+          "name": "Beeswax Candle"
+        }
+      ],
+      "locations": [
+        {
+          "id": "reading",
+          "name": "Reading Room"
+        },
+        {
+          "id": "archive",
+          "name": "Rare Archive"
+        },
+        {
+          "id": "stacks",
+          "name": "Upper Stacks"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Silk Bookmark stayed in the Reading Room, and the Beeswax Candle stayed up in the Upper Stacks."
+        },
+        {
+          "index": 2,
+          "text": "Thomas Margin never once carried the Beeswax Candle."
+        },
+        {
+          "index": 3,
+          "text": "Olivia Quill spent the whole evening researching inside the Rare Archive."
+        }
+      ],
+      "finalQuestion": "Fresh sapphire smudges ringed the reading desk inside the Rare Archive. Who blotted the First Folio, and what item did they carry?",
+      "solution": {
+        "culprit": "olivia",
+        "item": "inkwell",
+        "location": "archive",
+        "assignments": {
+          "thomas": {
+            "item": "bookmark",
+            "location": "reading"
+          },
+          "olivia": {
+            "item": "inkwell",
+            "location": "archive"
+          },
+          "felix": {
+            "item": "candle",
+            "location": "stacks"
+          }
+        }
+      },
+      "revealNote": "Olivia tipped her Sapphire Inkwell in the Rare Archive—lucky for her, blotter paper saved it!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          8,
+          2,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          2,
+          3,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "murdle-pack-37-conservatory-gala-4x4",
+      "type": "murdle",
+      "shortTitle": "Case #37 · 4×4 Gala",
+      "title": "Case #37: The Rotunda Compass Caper (4×4 Spicy)",
+      "gridSize": 4,
+      "difficulty": "spicy",
+      "deductionStyle": "four-by-four-anchor-cascade",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Four-by-four dossier stays sealed—trace every cross and accuse again!",
+      "setupBlurb": "During the grand museum reception, the bronze sundial needle was turned two hours early inside the Marble Rotunda—leaving four esteemed guests across four halls.",
+      "suspects": [
+        {
+          "id": "helena",
+          "name": "Helena Jewel",
+          "role": "Opera Patron",
+          "bio": "Wears heirloom enamel brooches to galas.",
+          "quote": "Cool breeze out on the Terrace won me!"
+        },
+        {
+          "id": "victor",
+          "name": "Victor North",
+          "role": "Navigator",
+          "bio": "Adjusts antique sundials on pure reflex.",
+          "quote": "No silk parlor fans in my jacket!"
+        },
+        {
+          "id": "beatrice",
+          "name": "Beatrice Silk",
+          "role": "Salon Hostess",
+          "bio": "Greets guests warmly beside string music.",
+          "quote": "I kept time with the salon quartet!"
+        },
+        {
+          "id": "julian",
+          "name": "Julian Lens",
+          "role": "Rare Collector",
+          "bio": "Peers at marble busts through one glass.",
+          "quote": "My monocle stayed out in the garden!"
+        }
+      ],
+      "items": [
+        {
+          "id": "brooch",
+          "name": "Enamel Brooch"
+        },
+        {
+          "id": "compass",
+          "name": "Brass Compass"
+        },
+        {
+          "id": "fan",
+          "name": "Silk Fan"
+        },
+        {
+          "id": "monocle",
+          "name": "Gold Monocle"
+        }
+      ],
+      "locations": [
+        {
+          "id": "terrace",
+          "name": "East Terrace"
+        },
+        {
+          "id": "rotunda",
+          "name": "Marble Rotunda"
+        },
+        {
+          "id": "salon",
+          "name": "Music Salon"
+        },
+        {
+          "id": "garden",
+          "name": "Moon Garden"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Julian Lens wore the Gold Monocle, which never left the Moon Garden."
+        },
+        {
+          "index": 2,
+          "text": "The Silk Fan stayed inside the Music Salon, while Helena Jewel spent the whole gala on the East Terrace."
+        },
+        {
+          "index": 3,
+          "text": "Victor North never touched the Silk Fan, and the Enamel Brooch never appeared inside the Marble Rotunda."
+        }
+      ],
+      "finalQuestion": "Fresh brass compass scratches gleamed beside the sundial inside the Marble Rotunda. Who shifted the dial early, and with what item?",
+      "solution": {
+        "culprit": "victor",
+        "item": "compass",
+        "location": "rotunda",
+        "assignments": {
+          "helena": {
+            "item": "brooch",
+            "location": "terrace"
+          },
+          "victor": {
+            "item": "compass",
+            "location": "rotunda"
+          },
+          "beatrice": {
+            "item": "fan",
+            "location": "salon"
+          },
+          "julian": {
+            "item": "monocle",
+            "location": "garden"
+          }
+        }
+      },
+      "revealNote": "Victor calibrated the Marble Rotunda sundial with his Brass Compass—strictly out of habit!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 576,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          16,
+          16,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          3,
+          5,
+          4,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "murdle-pack-38-midnight-press-4x4",
+      "type": "murdle",
+      "shortTitle": "Case #38 · 4×4 Press",
+      "title": "Case #38: The Swapped Front-Page Type (4×4 Spicy)",
+      "gridSize": 4,
+      "difficulty": "spicy",
+      "deductionStyle": "four-by-four-dual-room-pin",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Press-room log stays sealed—verify every exclusion and accuse again!",
+      "setupBlurb": "At midnight proofing, someone slipped a cheeky limerick into the front-page galley inside the Main Pressroom—leaving four printers across four bustling floors.",
+      "suspects": [
+        {
+          "id": "clara",
+          "name": "Clara Wax",
+          "role": "Master Binder",
+          "bio": "Stamps gold colophons onto fresh covers.",
+          "quote": "My brass stamp stayed in the bindery!"
+        },
+        {
+          "id": "oscar",
+          "name": "Oscar Type",
+          "role": "Lead Typesetter",
+          "bio": "Spots crooked serifs from ten paces.",
+          "quote": "Too dusty up in that cramped attic!"
+        },
+        {
+          "id": "diana",
+          "name": "Diana Ink",
+          "role": "Senior Editor",
+          "bio": "Drafts crisp headlines in her quiet study.",
+          "quote": "Penning Tuesday clues inside my study!"
+        },
+        {
+          "id": "edwin",
+          "name": "Edwin Margin",
+          "role": "Layout Drafter",
+          "bio": "Measures column widths to the millimeter.",
+          "quote": "Sorting fresh proofs up in the attic!"
+        }
+      ],
+      "items": [
+        {
+          "id": "stamp",
+          "name": "Brass Stamp"
+        },
+        {
+          "id": "loupe",
+          "name": "Printer's Loupe"
+        },
+        {
+          "id": "nib",
+          "name": "Gold Nib"
+        },
+        {
+          "id": "ruler",
+          "name": "Steel Ruler"
+        }
+      ],
+      "locations": [
+        {
+          "id": "bindery",
+          "name": "Folio Bindery"
+        },
+        {
+          "id": "pressroom",
+          "name": "Main Pressroom"
+        },
+        {
+          "id": "study",
+          "name": "Editor's Study"
+        },
+        {
+          "id": "attic",
+          "name": "Proof Attic"
+        }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Diana Ink stayed inside the Editor's Study, where the Gold Nib remained all night."
+        },
+        {
+          "index": 2,
+          "text": "The Steel Ruler stayed up in the Proof Attic, while Clara Wax carried the Brass Stamp."
+        },
+        {
+          "index": 3,
+          "text": "Oscar Type never once climbed up into the Proof Attic, and the Brass Stamp never entered the Main Pressroom."
+        }
+      ],
+      "finalQuestion": "Fresh lead type shavings sat beside the headline tray inside the Main Pressroom. Who slipped in the limerick, and what item did they carry?",
+      "solution": {
+        "culprit": "oscar",
+        "item": "loupe",
+        "location": "pressroom",
+        "assignments": {
+          "clara": {
+            "item": "stamp",
+            "location": "bindery"
+          },
+          "oscar": {
+            "item": "loupe",
+            "location": "pressroom"
+          },
+          "diana": {
+            "item": "nib",
+            "location": "study"
+          },
+          "edwin": {
+            "item": "ruler",
+            "location": "attic"
+          }
+        }
+      },
+      "revealNote": "Oscar set the limerick inside the Main Pressroom using his Printer's Loupe—and everyone laughed!",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 576,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [
+          16,
+          16,
+          4
+        ],
+        "atomicSubclauseDropCounts": [
+          4,
+          2,
+          6,
+          4,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "rebusReplayPuzzles": [
+    {
+      "id": "rb-pack-01-bad-spelling",
+      "order": 1,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "MISSPELLED_WORD: Bold Press Charcoal (#1C1B19) letters 'S P E L I N G' missing its second L squarely in the center",
+      "displaySpec": {
+        "primitive": "MISSPELLED_WORD",
+        "text": "SPELING",
+        "inkHex": "#1C1B19",
+        "accentHex": "#C23B2B"
+      },
+      "acceptedAnswers": [
+        "BAD SPELLING",
+        "POOR SPELLING"
+      ],
+      "hint": "Classic red-ink notebook slip-up in English class!",
+      "lateralNudge": "Look closely at the seven letters—what exact flaw is happening to the word itself?",
+      "revealNote": "SPELING missing an L—textbook BAD SPELLING!"
+    },
+    {
+      "id": "rb-pack-02-try-to-understand",
+      "order": 2,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'TRY' over bold numeral '2' perched above a crisp rule over bold 'STAND'",
+      "displaySpec": {
+        "primitive": "STACKED_OVER",
+        "topText": "TRY 2",
+        "bottomText": "STAND",
+        "dividerRule": true,
+        "inkHex": "#1C1B19",
+        "accentHex": "#1D4E89"
+      },
+      "acceptedAnswers": [
+        "TRY TO UNDERSTAND"
+      ],
+      "hint": "Empathetic plea asking someone to see your side clearly.",
+      "lateralNudge": "Read the top phrase aloud, then notice where STAND rests relative to it!",
+      "revealNote": "TRY 2 sitting literally over STAND—TRY TO UNDERSTAND!"
+    },
+    {
+      "id": "rb-pack-03-seven-seas",
+      "order": 3,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "REPEATED_ROW: Seven bold Press Charcoal (#1C1B19) capital letters 'C  C  C  C  C  C  C' marching evenly across the page",
+      "displaySpec": {
+        "primitive": "REPEATED_ROW",
+        "token": "C",
+        "count": 7,
+        "inkHex": "#1C1B19",
+        "accentHex": "#1B6B6E"
+      },
+      "acceptedAnswers": [
+        "SEVEN SEAS",
+        "THE SEVEN SEAS",
+        "7 SEAS"
+      ],
+      "hint": "Every classic mariner's legendary global sailing waters!",
+      "lateralNudge": "Count the exact number of repeated capital letters and say the letter aloud!",
+      "revealNote": "Seven capital C's in a neat row—sail the SEVEN SEAS!"
+    },
+    {
+      "id": "rb-pack-04-big-time",
+      "order": 4,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "GIANT_FONT: Monumental extra-heavy Press Charcoal (#1C1B19) 'TIME' filling the entire width of the card frame",
+      "displaySpec": {
+        "primitive": "GIANT_FONT",
+        "word": "TIME",
+        "inkHex": "#1C1B19",
+        "accentHex": "#8F5E1E"
+      },
+      "acceptedAnswers": [
+        "BIG TIME",
+        "BIG-TIME"
+      ],
+      "hint": "Major league spotlight—or 'thanks a huge amount!'",
+      "lateralNudge": "Read the four-letter noun and describe its unmistakably huge print size!",
+      "revealNote": "Oversized monumental lettering spelling TIME—pure BIG TIME!"
+    },
+    {
+      "id": "rb-pack-05-side-by-side",
+      "order": 5,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "SIDE_BY_SIDE: Twin bold Press Charcoal (#1C1B19) copies of 'SIDE' standing shoulder-to-shoulder ('SIDE  SIDE')",
+      "displaySpec": {
+        "primitive": "SIDE_BY_SIDE",
+        "leftText": "SIDE",
+        "rightText": "SIDE",
+        "inkHex": "#1C1B19",
+        "accentHex": "#266541"
+      },
+      "acceptedAnswers": [
+        "SIDE BY SIDE",
+        "SIDE-BY-SIDE"
+      ],
+      "hint": "Right next to one another—like twin Spot-the-Difference plates!",
+      "lateralNudge": "Read the left word, note its position next to the twin copy, and read the right word!",
+      "revealNote": "Literally SIDE right next to SIDE—SIDE BY SIDE!"
+    },
+    {
+      "id": "rb-pack-06-point-blank",
+      "order": 6,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "WORD_PLUS_BLANK: Bold Press Charcoal (#1C1B19) 'POINT' followed immediately by a crisp empty underline blank ('POINT _____')",
+      "displaySpec": {
+        "primitive": "WORD_PLUS_BLANK",
+        "word": "POINT",
+        "inkHex": "#1C1B19",
+        "accentHex": "#C23B2B"
+      },
+      "acceptedAnswers": [
+        "POINT BLANK",
+        "POINT-BLANK"
+      ],
+      "hint": "Direct, blunt, and unmistakable—zero beating around the bush!",
+      "lateralNudge": "Read the five-letter word, then name the empty fill-in space right beside it!",
+      "revealNote": "Literally POINT followed by an empty BLANK—POINT BLANK!"
+    },
+    {
+      "id": "rb-pack-07-two-peas-in-a-pod",
+      "order": 7,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "NESTED_WORD: Bold Press Charcoal (#1C1B19) 'PO' and 'D' cleanly enclosing twin centered 'P P' ('PO [P P] D')",
+      "displaySpec": {
+        "primitive": "NESTED_WORD",
+        "outerLeft": "PO",
+        "inner": "P P",
+        "outerRight": "D",
+        "outerHex": "#1C1B19",
+        "innerHex": "#266541"
+      },
+      "acceptedAnswers": [
+        "TWO PEAS IN A POD",
+        "2 PEAS IN A POD",
+        "LIKE TWO PEAS IN A POD"
+      ],
+      "hint": "Inseparable pair who look and think remarkably alike!",
+      "lateralNudge": "Count the twin capital letters tucked snugly inside that three-letter outer shell!",
+      "revealNote": "Two P's nestled cleanly inside POD—TWO PEAS IN A POD!"
+    },
+    {
+      "id": "rb-pack-08-stand-out",
+      "order": 8,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "OUTSIDE_BOX: A crisp square Press Charcoal (#1C1B19) ink box with bold 'STAND' standing cleanly outside its right edge",
+      "displaySpec": {
+        "primitive": "OUTSIDE_BOX",
+        "word": "STAND",
+        "inkHex": "#1C1B19",
+        "accentHex": "#653C78"
+      },
+      "acceptedAnswers": [
+        "STAND OUT",
+        "STANDOUT"
+      ],
+      "hint": "Shine unmistakably above the ordinary crowd!",
+      "lateralNudge": "Read the five-letter verb and note whether it sits inside or outside the drawn box!",
+      "revealNote": "Literally STAND placed outside—undeniably a STAND OUT!"
+    },
+    {
+      "id": "rb-pack-09-mixed-up",
+      "order": 9,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "VERTICAL_ASCEND: Bold Press Charcoal (#1C1B19) letters 'D / E / X / I / M' stacked cleanly bottom-to-top reading straight upward",
+      "displaySpec": {
+        "primitive": "VERTICAL_ASCEND",
+        "word": "MIXED",
+        "inkHex": "#1C1B19",
+        "accentHex": "#1D4E89"
+      },
+      "acceptedAnswers": [
+        "MIXED UP",
+        "MIXED-UP"
+      ],
+      "hint": "Slightly scrambled and confused—like a fresh Clockwork Jumble!",
+      "lateralNudge": "Read the five letters climbing from bottom to top and name their vertical direction!",
+      "revealNote": "MIXED reading straight upward—delightfully MIXED UP!"
+    },
+    {
+      "id": "rb-pack-10-top-banana",
+      "order": 10,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "TOP_ALIGNED: Bold Press Charcoal (#1C1B19) word 'BANANA' perched right along the very top hairline edge of an open frame",
+      "displaySpec": {
+        "primitive": "TOP_ALIGNED",
+        "word": "BANANA",
+        "inkHex": "#1C1B19",
+        "accentHex": "#8F5E1E"
+      },
+      "acceptedAnswers": [
+        "TOP BANANA"
+      ],
+      "hint": "Old-school vaudeville slang for the headlining lead comic!",
+      "lateralNudge": "Read the yellow fruit word and notice exactly where along the frame it perches!",
+      "revealNote": "BANANA perched right at the TOP—Rebus #90 crowns our TOP BANANA!"
+    }
+  ],
+  "bonusMiniCrosswords": [
+    {
+      "id": "mini-pack-01-worst-surly",
+      "order": 1,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Island Luau 5×5",
+      "title": "Bonus Sprint 5×5: Island Luau",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##SEC",
+        "#LUAU",
+        "WORST",
+        "ALLY#",
+        "SLY##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "SEC",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Just a quick moment—as in 'hold on one ___!'"
+          },
+          {
+            "number": 4,
+            "answer": "LUAU",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Festive Hawaiian feast lit by sunset torches"
+          },
+          {
+            "number": 5,
+            "answer": "WORST",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Absolute bottom—opposite of personal best"
+          },
+          {
+            "number": 6,
+            "answer": "ALLY",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Trusted partner backing your clever deduction"
+          },
+          {
+            "number": 7,
+            "answer": "SLY",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Playfully cunning—like our favorite sight-gags"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "SURLY",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Grumpy and gruff before morning coffee arrives"
+          },
+          {
+            "number": 2,
+            "answer": "EASY",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Breezy Monday-level warm-up difficulty tier"
+          },
+          {
+            "number": 3,
+            "answer": "CUT",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Director's crisp call wrapping a flawless film take"
+          },
+          {
+            "number": 4,
+            "answer": "LOLL",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Lounge lazily inside a sunlit garden hammock"
+          },
+          {
+            "number": 5,
+            "answer": "WAS",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Existed earlier—past tense of 'is'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-02-loyal-kayak",
+      "order": 2,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "River Kayak 5×5",
+      "title": "Bonus Sprint 5×5: River Kayak",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "IRK##",
+        "LOAD#",
+        "LOYAL",
+        "#MAMA",
+        "##KEG"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "IRK",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Mildly annoy—like a squeaky clockwork hinge"
+          },
+          {
+            "number": 4,
+            "answer": "LOAD",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Stack crisp paper sheets straight onto the press"
+          },
+          {
+            "number": 6,
+            "answer": "LOYAL",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Faithful and steadfast through ten full volumes"
+          },
+          {
+            "number": 8,
+            "answer": "MAMA",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Affectionate child's word for mother"
+          },
+          {
+            "number": 9,
+            "answer": "KEG",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Stout wooden barrel aging root beer or cider"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "ILL",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Under the weather—or '___ at ease' in a mystery"
+          },
+          {
+            "number": 2,
+            "answer": "ROOM",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Parlor, study, or ballroom on a Murdle grid"
+          },
+          {
+            "number": 3,
+            "answer": "KAYAK",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Sleek palindrome paddling cleanly down calm bays"
+          },
+          {
+            "number": 5,
+            "answer": "DAME",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Title honoring legends like Agatha Christie!"
+          },
+          {
+            "number": 7,
+            "answer": "LAG",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Sluggish frame delay—strictly banned at 60 FPS!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-03-haven-covey",
+      "order": 3,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Quiet Haven 5×5",
+      "title": "Bonus Sprint 5×5: Quiet Haven",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##CAM",
+        "#YOGA",
+        "HAVEN",
+        "OWED#",
+        "PLY##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "CAM",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Rotating clockwork lobe lifting a brass lever"
+          },
+          {
+            "number": 4,
+            "answer": "YOGA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Calm stretching practice starting with sun salutations"
+          },
+          {
+            "number": 5,
+            "answer": "HAVEN",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Peaceful sheltered harbor—or favorite reading nook"
+          },
+          {
+            "number": 6,
+            "answer": "OWED",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Still due on the bistro tab—as in '___ a favor'"
+          },
+          {
+            "number": 7,
+            "answer": "PLY",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Single folded sheet layer—or work one's trade"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "COVEY",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Small bustling flock of quail rising at dawn"
+          },
+          {
+            "number": 2,
+            "answer": "AGED",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Matured patiently—like sharp alpine Gruyère cheese"
+          },
+          {
+            "number": 3,
+            "answer": "MAN",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Staff a ticket booth—or chess piece on the board"
+          },
+          {
+            "number": 4,
+            "answer": "YAWL",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Graceful two-masted classic wooden sailboat"
+          },
+          {
+            "number": 5,
+            "answer": "HOP",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Lively bunny leap—or crisp craft-brewed flower cone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-04-flyer-royal",
+      "order": 4,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Royal Flyer 5×5",
+      "title": "Bonus Sprint 5×5: Royal Flyer",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "ERR##",
+        "LOOM#",
+        "FLYER",
+        "#LAMA",
+        "##LOP"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ERR",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Make a human slip—famously paired with 'to forgive'"
+          },
+          {
+            "number": 4,
+            "answer": "LOOM",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Wooden frame weaving crisp heirloom brocade linen!"
+          },
+          {
+            "number": 6,
+            "answer": "FLYER",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Printed carnival handbill—or soaring vintage aviator"
+          },
+          {
+            "number": 8,
+            "answer": "LAMA",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Revered Tibetan spiritual teacher—single-L spelling"
+          },
+          {
+            "number": 9,
+            "answer": "LOP",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Trim stray garden branches cleanly with shears"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "ELF",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Pointed-eared storybook workshop helper"
+          },
+          {
+            "number": 2,
+            "answer": "ROLL",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Warm crusty dinner bun—or drum fanfare at dusk"
+          },
+          {
+            "number": 3,
+            "answer": "ROYAL",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Regal crown-worthy prefix of our Pocket Press!"
+          },
+          {
+            "number": 5,
+            "answer": "MEMO",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Crisp studio dispatch pinned neatly to the board"
+          },
+          {
+            "number": 7,
+            "answer": "RAP",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Brisk rhythmic knuckle knock at the study door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-05-pivot-woven",
+      "order": 5,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Woven Pivot 5×5",
+      "title": "Bonus Sprint 5×5: Woven Pivot",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##WIG",
+        "#LOCO",
+        "PIVOT",
+        "AMEN#",
+        "WAN##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "WIG",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Powdered theatrical hairpiece backstage in Act One"
+          },
+          {
+            "number": 4,
+            "answer": "LOCO",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Playfully zany—Spanish word for wild antics"
+          },
+          {
+            "number": 5,
+            "answer": "PIVOT",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Central brass pin turning smoothly—or smart shift"
+          },
+          {
+            "number": 6,
+            "answer": "AMEN",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Heartfelt 'so be it!' closing a choir chorus"
+          },
+          {
+            "number": 7,
+            "answer": "WAN",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Pale and faded—unlike saturated museum gouache"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "WOVEN",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Interlaced neatly—like Golden Thread paths!"
+          },
+          {
+            "number": 2,
+            "answer": "ICON",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Unmistakable visual symbol standing out crisp"
+          },
+          {
+            "number": 3,
+            "answer": "GOT",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Solved cleanly—as in '___ it in one swift glance!'"
+          },
+          {
+            "number": 4,
+            "answer": "LIMA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Highland Peruvian capital—or buttery green bean"
+          },
+          {
+            "number": 5,
+            "answer": "PAW",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Velvety cushioned foot of a curious studio hound"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-06-debug-kebab",
+      "order": 6,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Night Kebab 5×5",
+      "title": "Bonus Sprint 5×5: Studio Debug",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "ASK##",
+        "DEEP#",
+        "DEBUG",
+        "#RAJA",
+        "##BAG"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ASK",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Pose a clever riddle—or '___ me another clue!'"
+          },
+          {
+            "number": 4,
+            "answer": "DEEP",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Rich midnight indigo tone crowning every cover"
+          },
+          {
+            "number": 6,
+            "answer": "DEBUG",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Hunt down every sneaky flaw until zero remain!"
+          },
+          {
+            "number": 8,
+            "answer": "RAJA",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Historic Indian royal prince on an antique board"
+          },
+          {
+            "number": 9,
+            "answer": "BAG",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Paper bakery sack warming fresh morning pastries"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "ADD",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Tally crisp numbers across a Kakuro sum run"
+          },
+          {
+            "number": 2,
+            "answer": "SEER",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Sharp crystal-ball sage foreseeing every move"
+          },
+          {
+            "number": 3,
+            "answer": "KEBAB",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Savory skewered street-market feast grilled hot"
+          },
+          {
+            "number": 5,
+            "answer": "PUJA",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Reverent traditional Hindu floral prayer ceremony"
+          },
+          {
+            "number": 7,
+            "answer": "GAG",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Witty visual sight-joke tucked inside What's Wrong?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-07-allow-allay",
+      "order": 7,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Neon Allow 5×5",
+      "title": "Bonus Sprint 5×5: Clear Neon",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##ANY",
+        "#FLEA",
+        "ALLOW",
+        "ROAN#",
+        "KEY##"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ANY",
+            "row": 0,
+            "col": 2,
+            "length": 3,
+            "clue": "Whichever one—as in 'pick ___ card from the deck!'"
+          },
+          {
+            "number": 4,
+            "answer": "FLEA",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Bustling weekend antique ___ market treasure hunt"
+          },
+          {
+            "number": 5,
+            "answer": "ALLOW",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Permit generously—like accepting alternate answers"
+          },
+          {
+            "number": 6,
+            "answer": "ROAN",
+            "row": 3,
+            "col": 0,
+            "length": 4,
+            "clue": "Dappled chestnut-and-white coat of a carved steed"
+          },
+          {
+            "number": 7,
+            "answer": "KEY",
+            "row": 4,
+            "col": 0,
+            "length": 3,
+            "clue": "Ornate brass turner unlocking a back-cover vault"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "ALLAY",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Calm gently—like soothing tricky-grid nerves"
+          },
+          {
+            "number": 2,
+            "answer": "NEON",
+            "row": 0,
+            "col": 3,
+            "length": 4,
+            "clue": "Bright diner-sign gas—kept off our archival rag paper!"
+          },
+          {
+            "number": 3,
+            "answer": "YAW",
+            "row": 0,
+            "col": 4,
+            "length": 3,
+            "clue": "Gentle side-to-side swing of a brass airship hull"
+          },
+          {
+            "number": 4,
+            "answer": "FLOE",
+            "row": 1,
+            "col": 1,
+            "length": 4,
+            "clue": "Flat drifting sheet of polar sea ice"
+          },
+          {
+            "number": 5,
+            "answer": "ARK",
+            "row": 2,
+            "col": 0,
+            "length": 3,
+            "clue": "Legendary twin-passenger wooden vessel of old"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-pack-08-manic-ennui",
+      "order": 8,
+      "type": "mini-crossword",
+      "noSpoilerOnLoss": true,
+      "shortTitle": "Kiln Craft 5×5",
+      "title": "Bonus Sprint 5×5: Kiln Craft",
+      "authorNote": "180° symmetrical arcade 5×5 sprint—100% fresh vs all 614 prior CW words!",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "ONE##",
+        "HONK#",
+        "MANIC",
+        "#HULA",
+        "##INN"
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "answer": "ONE",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Single unique solution proven by every math solver"
+          },
+          {
+            "number": 4,
+            "answer": "HONK",
+            "row": 1,
+            "col": 0,
+            "length": 4,
+            "clue": "Cheerful brass-bulb horn squeeze—or migrating goose"
+          },
+          {
+            "number": 6,
+            "answer": "MANIC",
+            "row": 2,
+            "col": 0,
+            "length": 5,
+            "clue": "Frantically buzzing with nonstop high-speed energy"
+          },
+          {
+            "number": 8,
+            "answer": "HULA",
+            "row": 3,
+            "col": 1,
+            "length": 4,
+            "clue": "Graceful storytelling island dance—or spinning hoop"
+          },
+          {
+            "number": 9,
+            "answer": "INN",
+            "row": 4,
+            "col": 2,
+            "length": 3,
+            "clue": "Timber mountain lodge glowing warm beside lanterns"
+          }
+        ],
+        "down": [
+          {
+            "number": 1,
+            "answer": "OHM",
+            "row": 0,
+            "col": 0,
+            "length": 3,
+            "clue": "Standard electrical resistance unit named for Georg"
+          },
+          {
+            "number": 2,
+            "answer": "NOAH",
+            "row": 0,
+            "col": 1,
+            "length": 4,
+            "clue": "Lexicographer Webster who shaped American spelling!"
+          },
+          {
+            "number": 3,
+            "answer": "ENNUI",
+            "row": 0,
+            "col": 2,
+            "length": 5,
+            "clue": "Listless salon boredom—cured fast by a fresh puzzle"
+          },
+          {
+            "number": 5,
+            "answer": "KILN",
+            "row": 1,
+            "col": 3,
+            "length": 4,
+            "clue": "Hot brick oven firing glossy Limoges porcelain"
+          },
+          {
+            "number": 7,
+            "answer": "CAN",
+            "row": 2,
+            "col": 4,
+            "length": 3,
+            "clue": "Able and ready—or vintage tin holding tea leaves"
+          }
+        ]
+      }
+    }
+  ],
+  "hangmanReplayRounds": [
+    {
+      "id": "hm-pack-01-best-of-both-worlds",
+      "order": 1,
+      "category": "Double Win",
+      "phrase": "BEST OF BOTH WORLDS",
+      "mobileWrapLines": [
+        "BEST OF BOTH",
+        "WORLDS"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Enjoying the finest perks of two contrasting choices at once.",
+      "flavorNote": "Like museum print craft paired with crisp mobile touch!"
+    },
+    {
+      "id": "hm-pack-02-a-penny-saved",
+      "order": 2,
+      "category": "Thrifty Wisdom",
+      "phrase": "A PENNY SAVED",
+      "mobileWrapLines": [
+        "A PENNY",
+        "SAVED"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Opening half of Benjamin Franklin's classic proverb on smart economy.",
+      "flavorNote": "Worth its weight in freshly minted carnival tokens!"
+    },
+    {
+      "id": "hm-pack-03-back-to-basics",
+      "order": 3,
+      "category": "Core Craft",
+      "phrase": "BACK TO BASICS",
+      "mobileWrapLines": [
+        "BACK TO",
+        "BASICS"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Returning cleanly to timeless, proven fundamentals without bloat.",
+      "flavorNote": "Paper, ink, wit, and zero clutter—every studio's secret!"
+    },
+    {
+      "id": "hm-pack-04-blessing-in-disguise",
+      "order": 4,
+      "category": "Silver Twist",
+      "phrase": "BLESSING IN DISGUISE",
+      "mobileWrapLines": [
+        "BLESSING IN",
+        "DISGUISE"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Apparent setback that quietly turns out to be wonderful luck.",
+      "flavorNote": "Like missing one clue and discovering a sharper shortcut!"
+    },
+    {
+      "id": "hm-pack-05-burn-bridges",
+      "order": 5,
+      "category": "No Turning Back",
+      "phrase": "BURN BRIDGES",
+      "mobileWrapLines": [
+        "BURN",
+        "BRIDGES"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Close off every retreat behind you with decisive finality.",
+      "flavorNote": "Far better to cross stone arches gently and keep friends!"
+    },
+    {
+      "id": "hm-pack-06-by-hook-or-by-crook",
+      "order": 6,
+      "category": "Clever Grit",
+      "phrase": "BY HOOK OR BY CROOK",
+      "mobileWrapLines": [
+        "BY HOOK OR",
+        "BY CROOK"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Accomplishing a tricky goal through whatever clever means work.",
+      "flavorNote": "Every lateral thinker's motto on a spicy Saturday clue!"
+    },
+    {
+      "id": "hm-pack-07-cry-over-spilt-milk",
+      "order": 7,
+      "category": "Move On",
+      "phrase": "CRY OVER SPILT MILK",
+      "mobileWrapLines": [
+        "CRY OVER",
+        "SPILT MILK"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Fret needlessly over a tiny mishap already firmly in the past.",
+      "flavorNote": "Just hit Try Again cleanly and earn that fresh solve!"
+    },
+    {
+      "id": "hm-pack-08-devil-in-the-details",
+      "order": 8,
+      "category": "Fine Craft",
+      "phrase": "DEVIL IN THE DETAILS",
+      "mobileWrapLines": [
+        "DEVIL IN",
+        "THE DETAILS"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Hidden snags hiding quietly inside small overlooked corners.",
+      "flavorNote": "Why zero-trust audits inspect every single grid square!"
+    },
+    {
+      "id": "hm-pack-09-fit-as-a-fiddle",
+      "order": 9,
+      "category": "Prime Health",
+      "phrase": "FIT AS A FIDDLE",
+      "mobileWrapLines": [
+        "FIT AS A",
+        "FIDDLE"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Tuned crisp, energetic, and in peak concert-ready shape.",
+      "flavorNote": "Especially true inside Issue No. 07's Velvet Theater!"
+    },
+    {
+      "id": "hm-pack-10-food-for-thought",
+      "order": 10,
+      "category": "Mental Feast",
+      "phrase": "FOOD FOR THOUGHT",
+      "mobileWrapLines": [
+        "FOOD FOR",
+        "THOUGHT"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Intriguing idea worth mulling over slowly beside warm tea.",
+      "flavorNote": "Served generously across every witty reveal note here!"
+    },
+    {
+      "id": "hm-pack-11-get-out-of-hand",
+      "order": 11,
+      "category": "Wild Turn",
+      "phrase": "GET OUT OF HAND",
+      "mobileWrapLines": [
+        "GET OUT",
+        "OF HAND"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Spiral playfully beyond tidy control in a bustling room.",
+      "flavorNote": "Like ten mischievous sight-gags hiding in one cutaway!"
+    },
+    {
+      "id": "hm-pack-12-go-the-extra-mile",
+      "order": 12,
+      "category": "Full Craft",
+      "phrase": "GO THE EXTRA MILE",
+      "mobileWrapLines": [
+        "GO THE",
+        "EXTRA MILE"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Put in thoughtful bonus care far beyond the bare minimum.",
+      "flavorNote": "How a good puzzle book becomes an unforgettable heirloom!"
+    },
+    {
+      "id": "hm-pack-13-hit-the-ground-running",
+      "order": 13,
+      "category": "Brisk Start",
+      "phrase": "HIT THE GROUND RUNNING",
+      "mobileWrapLines": [
+        "HIT THE GROUND",
+        "RUNNING"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Launch straight into lively momentum from the very first tap.",
+      "flavorNote": "Zero clunky tutorials—just pure intuitive tactile joy!"
+    },
+    {
+      "id": "hm-pack-14-keep-your-chin-up",
+      "order": 14,
+      "category": "Good Spirits",
+      "phrase": "KEEP YOUR CHIN UP",
+      "mobileWrapLines": [
+        "KEEP YOUR",
+        "CHIN UP"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Stay cheerful and buoyant even when a spicy riddle fights back.",
+      "flavorNote": "Every fresh attempt brings that smiling 'Aha!' closer!"
+    },
+    {
+      "id": "hm-pack-15-no-stone-unturned",
+      "order": 15,
+      "category": "Thorough Hunt",
+      "phrase": "NO STONE UNTURNED",
+      "mobileWrapLines": [
+        "NO STONE",
+        "UNTURNED"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Search every single nook and corner with detective precision.",
+      "flavorNote": "Essential habit on our lockstep Spot-the-Difference plates!"
+    },
+    {
+      "id": "hm-pack-16-rule-of-thumb",
+      "order": 16,
+      "category": "Handy Guide",
+      "phrase": "RULE OF THUMB",
+      "mobileWrapLines": [
+        "RULE OF",
+        "THUMB"
+      ],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the brass gauge and guess fresh!",
+      "hint": "Practical everyday guideline proven steady by experience.",
+      "flavorNote": "Hangman #120 stamped clean—what a monumental milestone!"
+    }
+  ]
+}

@@ -379,4 +379,59 @@ describe('Game #29 — BrassKakuroView (PaperLogicPad, Keyboard, Zero-Softlock R
       host.querySelector(`[data-kakuro-cell="${lastR},${lastC}"]`)?.getAttribute('data-cell-value'),
     ).toBe('4');
   });
+
+  it('[P1-MAJOR-KEEPSAKE-KAKURO-STAMP]: sets sticky spotlessBoardSolved=true on 0-hint solve and preserves it across Next Board, Reset & hydration', () => {
+    const board3 = BRASS_KAKURO_SEED_BOARDS[2];
+    const idx3 = buildKakuroIndex(board3);
+    const [lastR, lastC] = idx3.openCells[0];
+    const lastSol =
+      board3.cells[lastR][lastC].type === 'open' ? board3.cells[lastR][lastC].solution : 1;
+
+    // 1. Pure engine: solving board #3 with 0 hints stamps spotlessBoardSolved=true and hydration preserves it
+    const almost3 = makeSolvedKakuroState(board3, 2);
+    almost3.values[lastR][lastC] = 0;
+    almost3.selected = { r: lastR, c: lastC };
+    const solved3 = inputKakuroDigit(almost3, board3, lastSol, idx3);
+    expect(evaluateBrassKakuro(solved3, board3, idx3).isSolved).toBe(true);
+    expect(solved3.spotlessBoardSolved).toBe(true);
+    expect(hydrateKakuroState(board3, solved3, 2).spotlessBoardSolved).toBe(true);
+
+    // 2. View persistence: solving board #3 spotless -> clicking Next Board (#4/12) preserves spotlessBoardSolved=true!
+    const primaryData: BrassKakuroData = { ...BRASS_KAKURO_SEED_BOARDS[0], kind: 'brass-kakuro' };
+    const channel = createLiveKeyboardChannel();
+    const onStateChange = vi.fn();
+    act(() => {
+      root.render(
+        React.createElement(BrassKakuroView, {
+          puzzle: primaryData,
+          savedState: almost3,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: channel,
+          onStateChange,
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    act(() => {
+      channel.emit({ type: 'logic-digit', value: lastSol });
+    });
+    const [solvedEnvelope] = onStateChange.mock.calls.at(-1) as [BrassKakuroState, number];
+    expect(solvedEnvelope.spotlessBoardSolved).toBe(true);
+
+    const nextBtn = host.querySelector('[data-kakuro-next="true"]') as HTMLButtonElement;
+    expect(nextBtn).not.toBeNull();
+    act(() => {
+      nextBtn.click();
+    });
+    const [nextBoardEnvelope] = onStateChange.mock.calls.at(-1) as [BrassKakuroState, number];
+    expect(nextBoardEnvelope.replayIndex).toBe(3);
+    expect(nextBoardEnvelope.spotlessBoardSolved).toBe(true);
+  });
 });

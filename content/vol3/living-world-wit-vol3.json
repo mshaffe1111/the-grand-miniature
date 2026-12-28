@@ -57,44 +57,44 @@
     "pageId": "v3-p02-whats-wrong",
     "items": [
       {
-        "id": "tw-tablecloth",
-        "shortLabel": "Picnic Tablecloth Feed",
-        "punchline": "Paper jam? Worse—somebody loaded the Sunday picnic cloth!"
+        "id": "tw-submarine",
+        "shortLabel": "Paper-Bail Submarine",
+        "punchline": "Tiny brass sub cruising straight across the paper bail!"
       },
       {
-        "id": "tw-penguin",
-        "shortLabel": "Trapeze Penguin",
-        "punchline": "Our Antarctic correspondent always makes a flying entrance."
+        "id": "tw-croissant",
+        "shortLabel": "Flaky Croissant Knob",
+        "punchline": "Turn the platen gently—this Parisian knob flakes on touch!"
       },
       {
-        "id": "tw-duck",
-        "shortLabel": "Rubber Duck Bell",
-        "punchline": "Forget the margin ding—every line ends with a proud squeak."
+        "id": "tw-snail",
+        "shortLabel": "Ribbon-Spool Snail",
+        "punchline": "Even at ninety words a minute, this spool takes it slow."
       },
       {
-        "id": "tw-marshmallow",
-        "shortLabel": "Marshmallow Type-Bar",
-        "punchline": "Hot off the press—literally gooey between paragraphs three!"
+        "id": "tw-portafilter",
+        "shortLabel": "Espresso Return Lever",
+        "punchline": "Pull for a crisp new line—and a fresh double ristretto."
       },
       {
-        "id": "tw-watermelon",
-        "shortLabel": "Watermelon Ribbon Spool",
-        "punchline": "Prints every morning scoop in crisp seed-speckled magenta."
+        "id": "tw-pennyfarthing",
+        "shortLabel": "Penny-Farthing Gear",
+        "punchline": "Victorian cycling club parked right inside our escapement!"
       },
       {
-        "id": "tw-cherry",
-        "shortLabel": "Cherry Rodeo",
-        "punchline": "Hold onto your capitals—this shift key bucks like a bronco!"
+        "id": "tw-violin",
+        "shortLabel": "Type-Basket Violin",
+        "punchline": "Every comma plays a tiny pizzicato from the type basket."
       },
       {
-        "id": "tw-gnome",
-        "shortLabel": "Keyboard Garden Gnome",
-        "punchline": "Refuses to budge until editors grant him a Sunday column."
+        "id": "tw-divinghelmet",
+        "shortLabel": "Diving-Helmet Inkwell",
+        "punchline": "Deep-sea brass diver guarding our midnight-blue inkwell!"
       },
       {
-        "id": "tw-icecream",
-        "shortLabel": "Waffle-Cone Crank",
-        "punchline": "Smooth carriage return—just finish your story before melt!"
+        "id": "tw-pizza",
+        "shortLabel": "Sepia Pizza Shim",
+        "punchline": "Who propped up the carriage frame with a crisp slice?"
       }
     ]
   },
@@ -214,13 +214,13 @@
   "rebusHintNudges": {
     "pageId": "v3-p09-rebus",
     "byFrameId": {
-      "rb06-highfive": "Check how close to the top ceiling that number is floating!",
-      "rb07-sidekick": "Notice how the word is tipped on its edge—say that aloud.",
-      "rb08-squaremeal": "Read the four corner letters, then name the shape they build.",
-      "rb09-mixedfeelings": "Unscramble those tilted blocks—why are they jumbled up?",
-      "rb10-goldensilence": "Name the gleaming yellow-gold ink color along with the word!"
+      "v3-rb01-broken-record": "Spot what happened right down the middle of that vinyl word!",
+      "v3-rb02-just-in-time": "Read the small centered word first—then name what wraps it!",
+      "v3-rb03-understand": "Look at where that top word sits relative to the bottom line!",
+      "v3-rb04-shot-in-dark": "Read the bright word tucked squarely inside the shadowed one!",
+      "v3-rb05-mind-over-matter": "Read top first, then name where it hovers above the bottom!"
     },
-    "universalFallbackNudge": "Say the position, rotation, scramble, or ink shade out loud!"
+    "universalFallbackNudge": "Say the position, split, nesting, or stacking out loud!"
   },
   "issue3Epilogue": {
     "headline": "THE GRAND MAESTRA'S ENCORE POSTSCRIPT",

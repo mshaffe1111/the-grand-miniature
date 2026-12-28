@@ -1,6 +1,6 @@
 /**
- * Canonical Mid-Century Risograph & Editorial Print Color Signatures for ALL 26 PuzzleKinds
- * across Issue No. 01, Issue No. 02, and The Brass Arcade.
+ * Canonical Mid-Century Risograph & Editorial Print Color Signatures for ALL 35 PuzzleKinds
+ * across the Grand Miniature Anthology & Brass Arcade.
  * All primary ink hues meet WCAG AA (>= 4.5:1) against warm cotton rag (#F7F3E9)
  * and paper-white (#FAF7F0) for joyful, color-coded magazine variety with zero blank defaults.
  */
@@ -29,7 +29,16 @@ export type GenreIconKey =
   | 'calcudoku'
   | 'lantern'
   | 'wheel'
-  | 'jumble';
+  | 'jumble'
+  | 'filigree'
+  | 'thread'
+  | 'kakuro'
+  | 'tents'
+  | 'skyscrapers'
+  | 'starlight'
+  | 'tectonic'
+  | 'hitori'
+  | 'nurikabe';
 
 export interface GenreThemeMeta {
   /** Short editorial category stamp (e.g. WORD, ART HUNT, 4x4 GROUPS, MYSTERY GRID) */
@@ -226,6 +235,69 @@ export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
     primary: '#9A3424',
     secondary: '#D49A2A',
     icon: 'jumble',
+  },
+  'brass-filigree': {
+    badge: 'FILIGREE',
+    sealMotto: 'LOOPED',
+    primary: '#8F5E1E',
+    secondary: '#1B6B6E',
+    icon: 'filigree',
+  },
+  'golden-thread': {
+    badge: 'STRANDS',
+    sealMotto: 'WOVEN',
+    primary: '#1B6B6E',
+    secondary: '#D49A2A',
+    icon: 'thread',
+  },
+  'brass-kakuro': {
+    badge: 'KAKURO',
+    sealMotto: 'BALANCED',
+    primary: '#1D4E89',
+    secondary: '#D49A2A',
+    icon: 'kakuro',
+  },
+  'lantern-tents': {
+    badge: 'TENTS',
+    sealMotto: 'PITCHED',
+    primary: '#266541',
+    secondary: '#F0B841',
+    icon: 'tents',
+  },
+  'clockwork-skyscrapers': {
+    badge: 'SKYSCRAPERS',
+    sealMotto: 'TOWERED',
+    primary: '#1D4E89',
+    secondary: '#D49A2A',
+    icon: 'skyscrapers',
+  },
+  'starlight-battle': {
+    badge: 'STAR BATTLE',
+    sealMotto: 'STARRED',
+    primary: '#653C78',
+    secondary: '#F0B841',
+    icon: 'starlight',
+  },
+  'clockwork-tectonic': {
+    badge: 'TECTONIC',
+    sealMotto: 'CHAMBERED',
+    primary: '#C23B2B',
+    secondary: '#1B6B6E',
+    icon: 'tectonic',
+  },
+  'brass-hitori': {
+    badge: 'HITORI',
+    sealMotto: 'ETCHED',
+    primary: '#8F5E1E',
+    secondary: '#5B4636',
+    icon: 'hitori',
+  },
+  'brass-nurikabe': {
+    badge: 'NURIKABE',
+    sealMotto: 'STREAMED',
+    primary: '#1B6B6E',
+    secondary: '#D49A2A',
+    icon: 'nurikabe',
   },
 };
 

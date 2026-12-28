@@ -57,6 +57,8 @@ export interface BrassKakuroState {
   redoStack: KakuroSnapshot[];
   hintsUsed: number;
   replayIndex: number;
+  /** Sticky flag set permanently once ANY Brass Kakuro board is solved with 0 hints */
+  spotlessBoardSolved?: boolean;
 }
 
 export interface KakuroRunEval {
@@ -117,11 +119,12 @@ export function getBrassKakuroSeedPool(primary?: BrassKakuroData): BrassKakuroBo
     });
   };
   if (primary) {
-    add(primary);
-    if (Array.isArray(primary.boards)) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
       for (const extra of primary.boards) {
         add(extra);
       }
+    } else {
+      add(primary);
     }
   }
   for (const seed of BRASS_KAKURO_SEED_BOARDS) {
@@ -223,6 +226,7 @@ function createEmptyNotes(rows: number, cols: number): number[][][] {
 export function createInitialKakuroState(
   board: BrassKakuroBoard,
   replayIndex = 0,
+  spotlessBoardSolved = false,
 ): BrassKakuroState {
   const index = buildKakuroIndex(board);
   const first = index.openCells[0];
@@ -235,6 +239,7 @@ export function createInitialKakuroState(
     redoStack: [],
     hintsUsed: 0,
     replayIndex,
+    ...(spotlessBoardSolved ? { spotlessBoardSolved: true } : {}),
   };
 }
 
@@ -318,6 +323,7 @@ export function hydrateKakuroState(
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
         ? saved.replayIndex
         : replayIndex,
+    ...(saved.spotlessBoardSolved ? { spotlessBoardSolved: true } : {}),
   };
 }
 
@@ -399,9 +405,9 @@ export function inputKakuroDigit(
   nextSnap.values[r][c] = nextVal;
   nextSnap.notes[r][c] = [];
 
+  const index = indexOverride ?? buildKakuroIndex(board);
   // Auto-prune placed digit from peer pencil notes in same Across & Down runs
   if (nextVal !== 0) {
-    const index = indexOverride ?? buildKakuroIndex(board);
     const key = kakuroKey(r, c);
     const runsToPrune = [index.acrossByCell.get(key), index.downByCell.get(key)];
     for (const run of runsToPrune) {
@@ -415,7 +421,7 @@ export function inputKakuroDigit(
     }
   }
 
-  return {
+  const candidate: BrassKakuroState = {
     ...state,
     values: nextSnap.values,
     notes: nextSnap.notes,
@@ -423,6 +429,14 @@ export function inputKakuroDigit(
     undoStack: [...state.undoStack.slice(-(MAX_UNDO_STEPS - 1)), prevSnap],
     redoStack: [],
   };
+  if (
+    !candidate.spotlessBoardSolved &&
+    candidate.hintsUsed === 0 &&
+    evaluateBrassKakuro(candidate, board, index).isSolved
+  ) {
+    return { ...candidate, spotlessBoardSolved: true };
+  }
+  return candidate;
 }
 
 export function eraseKakuroCell(state: BrassKakuroState): BrassKakuroState {

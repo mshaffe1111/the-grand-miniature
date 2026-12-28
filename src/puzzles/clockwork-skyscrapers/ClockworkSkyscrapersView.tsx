@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -34,7 +35,7 @@ export const ClockworkSkyscrapersView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -76,6 +77,16 @@ export const ClockworkSkyscrapersView: React.FC<
   const stateRef = useRef(state);
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeSkyscrapersProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
   const halfwayFiredRef = useRef(false);
@@ -458,7 +469,8 @@ export const ClockworkSkyscrapersView: React.FC<
   );
   const cellByW = Math.floor((availW - edgePx * 2) / n);
   const cellByH = Math.floor((availH - edgePx * 2) / n);
-  const cellPx = Math.max(44, Math.min(68, Math.min(cellByW, cellByH)));
+  const minCell = isLandscape ? 36 : n >= 5 ? 40 : 44;
+  const cellPx = Math.max(minCell, Math.min(68, Math.min(cellByW, cellByH)));
 
   const totalPx = edgePx * 2 + cellPx * n;
 

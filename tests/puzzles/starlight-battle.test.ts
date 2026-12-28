@@ -3,7 +3,7 @@
  * Game #32: Starlight Battle (Classic Two Not Touch / Star Battle) — Engine & DOM Verification Suite
  *
  * Verifies:
- *  - All 8 solver-proven unique boards (2x 1-star 6x6, 4x 2-star 8x8, 2x 2-star 9x9)
+ *  - All 12 solver-proven unique boards (4x 1-star 6x6, 4x 2-star 8x8, 4x 2-star 9x9)
  *    have orthogonally connected regions, zero 8-way star contact, exact K stars per row/col/region,
  *    and solve cleanly to 100%
  *  - Diagonal/orthogonal collision rejection & over-unit detection
@@ -12,7 +12,7 @@
  *  - Accessible `gridcell` `aria-label` explicitly naming star/mark/empty + region, zero `<input>`, zero OS emoji
  *  - Desktop keyboard ergonomics + `defaultPrevented` guard
  *  - Zero-Softlock Play Again / Reset (`handle.reset()` AND `savedState: solved -> null` while `solved={true}`)
- *  - Post-solve `Next Board (2/8) →` switcher + 2-engine Arcade seed-pool dedupe (strictly 8 boards!)
+ *  - Post-solve `Next Board (2/12) →` switcher + 2-engine Arcade seed-pool dedupe (strictly 8 boards!)
  */
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -86,13 +86,13 @@ describe('Arcade Seed-Pool Dedupe Regression (Clockwork Bridges & Lantern Galler
 });
 
 describe('Game #32 — Starlight Battle (Two Not Touch Engine & Seed Math)', () => {
-  it('ships 8 valid unique boards (2x 1-star 6x6, 4x 2-star 8x8, 2x 2-star 9x9) with connected regions that solve to 100%', () => {
+  it('ships 12 valid unique boards (4x 1-star 6x6, 4x 2-star 8x8, 4x 2-star 9x9) with connected regions that solve to 100%', () => {
     const pool = getStarlightBattleSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
-    expect(pool.filter((b) => b.starsPerUnit === 1 && b.size === 6)).toHaveLength(2);
+    expect(pool).toHaveLength(12);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(12);
+    expect(pool.filter((b) => b.starsPerUnit === 1 && b.size === 6)).toHaveLength(4);
     expect(pool.filter((b) => b.starsPerUnit === 2 && b.size === 8)).toHaveLength(4);
-    expect(pool.filter((b) => b.starsPerUnit === 2 && b.size === 9)).toHaveLength(2);
+    expect(pool.filter((b) => b.starsPerUnit === 2 && b.size === 9)).toHaveLength(4);
 
     for (const board of pool) {
       const n = board.size;
@@ -144,7 +144,7 @@ describe('Game #32 — Starlight Battle (Two Not Touch Engine & Seed Math)', () 
   });
 
   it('rejects diagonal/orthogonal touching & over-units, runs Auto-× in 1 Undo snapshot, drag strokes, Undo/Redo, and smart Hint', () => {
-    const board = STARLIGHT_BATTLE_SEED_BOARDS[2]; // 8x8 2-star Twilight Orrery
+    const board = STARLIGHT_BATTLE_SEED_BOARDS.find((b) => b.size === 8 && b.starsPerUnit === 2)!; // 8x8 2-star Twilight Orrery
     let s = toggleStarAutoCross(createInitialStarlightState(board)); // Auto-× off for collision test
     expect(s.autoCross).toBe(false);
 
@@ -316,7 +316,7 @@ describe('Game #32 — StarlightBattleView (DOM, Accessible gridcell, Keyboard, 
     expect(cell00.getAttribute('data-cell-mark')).toBe('mark');
   });
 
-  it('solves cleanly, switches Next Board (2/8) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
+  it('solves cleanly, switches Next Board (2/12) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
     const board: StarlightBattleData = {
       ...STARLIGHT_BATTLE_SEED_BOARDS[0],
       kind: 'starlight-battle',
@@ -375,7 +375,7 @@ describe('Game #32 — StarlightBattleView (DOM, Accessible gridcell, Keyboard, 
       host.querySelector(`[data-star-cell="${lastR},${lastC}"]`)?.getAttribute('data-cell-mark'),
     ).toBe('empty');
 
-    // Fresh mount hydrated from solvedState -> Next Board (2/8) -> advances to sb-02-equinox-glass
+    // Fresh mount hydrated from solvedState -> Next Board (2/12) -> advances to sb-02-equinox-glass
     act(() => {
       root.unmount();
     });
@@ -383,7 +383,7 @@ describe('Game #32 — StarlightBattleView (DOM, Accessible gridcell, Keyboard, 
     renderWith(solvedState, true);
     const nextBtn = host.querySelector('[data-starlight-next="true"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/12)');
     act(() => {
       nextBtn.click();
     });
@@ -412,5 +412,35 @@ describe('Game #32 — StarlightBattleView (DOM, Accessible gridcell, Keyboard, 
       freshBtn.click();
     });
     expect(freshBtn.getAttribute('data-cell-mark')).toBe('star');
+  });
+
+  it('Landscape 844x390 renders Star/Mark/Erase/Auto-x toolbar in a 2x2 grid with zero horizontal rail overflow', () => {
+    const board: StarlightBattleData = {
+      ...STARLIGHT_BATTLE_SEED_BOARDS[0],
+      kind: 'starlight-battle',
+    };
+    act(() => {
+      root.render(
+        React.createElement(StarlightBattleView, {
+          puzzle: board,
+          savedState: null,
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: createStubKeyboardChannel(),
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const toolbar = host.querySelector('[data-star-tool="star"]')?.parentElement as HTMLDivElement;
+    expect(toolbar).not.toBeNull();
+    expect(toolbar.style.display).toBe('grid');
+    expect(toolbar.style.gridTemplateColumns).toBe('1fr 1fr');
   });
 });

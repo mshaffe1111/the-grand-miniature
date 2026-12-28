@@ -1,0 +1,131 @@
+{
+  "id": "v9-p11-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Alpine Finale 7\u00d77: Emerald Pines",
+  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing EMERALD and RADII\u2014fourteen fresh everyday words, zero repeats vs Vols 1\u20138.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "OPT####",
+    "BLOB###",
+    "OUTER##",
+    "EMERALD",
+    "##MEDIA",
+    "###TIER",
+    "####INK"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "OPT",
+      "clue": "Choose freely\u2014as in '___ for hot cocoa over ice'"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "BLOB",
+      "clue": "Unshaped drop of paint\u2014strictly banned in our studio!"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "OUTER",
+      "clue": "Exterior ring of six letters on a Letter Wheel"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "EMERALD",
+      "clue": "Rich jewel-green tone of snow-dusted alpine pines"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "MEDIA",
+      "clue": "Gouache, ink, and watercolor\u2014or news press channels"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "TIER",
+      "clue": "Single level of a stacked pastry stand or Connections board"
+    },
+    {
+      "number": 13,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "INK",
+      "clue": "Rich press charcoal liquid filling every nib"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "OBOE",
+      "clue": "Double-reed woodwind tuning the entire concert hall"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "PLUM",
+      "clue": "Deep royal purple stone fruit\u2014or a prized choice role"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "TOTEM",
+      "clue": "Tall hand-carved timber emblem standing proud"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "BERET",
+      "clue": "Soft round woolen artist cap worn tilted jauntily"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "RADII",
+      "clue": "Center-to-rim spokes measuring a crystal snowglobe dome"
+    },
+    {
+      "number": 9,
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "LIEN",
+      "clue": "Legal claim registered cleanly against property"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "DARK",
+      "clue": "Velvet midnight shade\u2014or bittersweet alpine chocolate"
+    }
+  ]
+}

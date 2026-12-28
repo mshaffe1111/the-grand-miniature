@@ -130,14 +130,14 @@
           "name": "Clara Bell",
           "role": "Night Watchwoman",
           "bio": "Patrols snowy paths by brass lantern light.",
-          "quote": "A sudden alpine gust snuffed that lamp!"
+          "quote": "A brisk alpine gust snuffed that lamp!"
         },
         {
           "id": "oskar",
           "name": "Oskar Ridge",
           "role": "Ski Courier",
           "bio": "Glides fast mail runs across steep cols.",
-          "quote": "I was waxing fresh wooden skis indoors!"
+          "quote": "I waxed my wooden skis indoors!"
         }
       ],
       "items": [
@@ -208,7 +208,7 @@
           "name": "Anna Gear",
           "role": "Master Clocksmith",
           "bio": "Tunes tiny escapements with zero squeaks.",
-          "quote": "That rusty rooster kept everyone awake!"
+          "quote": "That noisy rooster woke the chalet!"
         },
         {
           "id": "max",
@@ -595,7 +595,7 @@
       "order": 10,
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "CIRCULAR_RING: Bold Press Charcoal (#1C1B19) word 'FRIENDS' curved seamlessly around a complete 360-degree drawn ink ring",
+      "layoutCue": "CIRCULAR_RING: Bold Press Charcoal (#1C1B19) word 'FRIENDS' curved cleanly around a complete 360-degree drawn ink ring",
       "displaySpec": {
         "primitive": "CIRCULAR_RING",
         "word": "FRIENDS",

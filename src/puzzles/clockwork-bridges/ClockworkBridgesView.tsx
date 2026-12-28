@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -47,7 +48,7 @@ export const ClockworkBridgesView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -92,6 +93,20 @@ export const ClockworkBridgesView: React.FC<
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
   const graphRef = useRef(graph);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: evaluation.isSolved,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeClockworkProgressPercent(
+        { ...stateRef.current, replayIndex },
+        activePuzzleRef.current,
+        graphRef.current,
+      ),
+    onStateChange,
+  });
   graphRef.current = graph;
   const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
@@ -229,11 +244,15 @@ export const ClockworkBridgesView: React.FC<
     (next: ClockworkBridgesState, boardOverride?: ClockworkBridgesData) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetGraph = buildClockworkGraph(targetBoard);
-      stateRef.current = next;
+      const envelope: ClockworkBridgesState = {
+        ...next,
+        replayIndex: typeof next.replayIndex === 'number' ? next.replayIndex : (stateRef.current.replayIndex ?? 0),
+      };
+      stateRef.current = envelope;
       activePuzzleRef.current = targetBoard;
       graphRef.current = targetGraph;
-      setState(next);
-      onStateChange(next, computeClockworkProgressPercent(next, targetBoard, targetGraph));
+      setState(envelope);
+      onStateChange(envelope, computeClockworkProgressPercent(envelope, targetBoard, targetGraph));
 
       const ev = evaluateClockworkBridges(next, targetBoard, targetGraph);
       if (ev.isSolved) {

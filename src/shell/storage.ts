@@ -63,11 +63,43 @@ export function isPageStamped(env?: PageSaveRecord<unknown> | null): boolean {
   return Boolean(env?.solved || env?.everSolved);
 }
 
+/**
+ * Pass 20 [P0-BLOCKER-MULTIBOARD-STALE-SOLVED]: Identify framed Free-Color Studio plates
+ * that legitimately remain solved: true even when numbered paint-by-number coverage is < 100%.
+ */
+export function isFramedFreeColorRecord(
+  kind: string,
+  data: unknown,
+  progressPercent: number,
+): boolean {
+  if (kind !== 'coloring' && kind !== 'dot-to-dot') return false;
+  if (progressPercent <= 0) return false;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  const rec = data as Record<string, unknown>;
+  const nestedCs =
+    rec.coloringState && typeof rec.coloringState === 'object' && !Array.isArray(rec.coloringState)
+      ? (rec.coloringState as Record<string, unknown>)
+      : rec.coloring && typeof rec.coloring === 'object' && !Array.isArray(rec.coloring)
+        ? (rec.coloring as Record<string, unknown>)
+        : null;
+  const hasArtwork =
+    (typeof rec.artworkDataUrl === 'string' && rec.artworkDataUrl.startsWith('data:image/')) ||
+    (typeof nestedCs?.artworkDataUrl === 'string' &&
+      nestedCs.artworkDataUrl.startsWith('data:image/'));
+  const isFramed =
+    rec.freeFramed === true ||
+    rec.framed === true ||
+    nestedCs?.freeFramed === true ||
+    nestedCs?.framed === true;
+  return hasArtwork || isFramed;
+}
+
 export interface BookSaveState {
   schemaVersion: number;
   muted: boolean;
   volume: number;
   reducedMotion: MotionPreference;
+  highContrast: boolean;
   activePageNumber: number | null;
   vaultCracked: boolean;
   folioFilter: FolioFilterPreference;
@@ -81,6 +113,7 @@ export function createDefaultBookSave(): BookSaveState {
     muted: false,
     volume: 0.8,
     reducedMotion: 'system',
+    highContrast: false,
     activePageNumber: null,
     vaultCracked: false,
     folioFilter: { ...DEFAULT_FOLIO_FILTER, customTypes: [] },
@@ -120,10 +153,10 @@ function isValidEnvelope(value: unknown): value is SavedPuzzleEnvelope<unknown> 
   );
 }
 
-function sanitizeBookSave(raw: unknown): BookSaveState {
+function sanitizeBookSave(raw: unknown): { state: BookSaveState; healedDirtySolved: boolean } {
   const fallback = createDefaultBookSave();
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    return fallback;
+    return { state: fallback, healedDirtySolved: false };
   }
 
   const obj = raw as Record<string, unknown>;
@@ -141,6 +174,7 @@ function sanitizeBookSave(raw: unknown): BookSaveState {
       ? obj.activePageNumber
       : null;
   const vaultCracked = typeof obj.vaultCracked === 'boolean' ? obj.vaultCracked : false;
+  const highContrast = typeof obj.highContrast === 'boolean' ? obj.highContrast : false;
 
   const validModes: GalleryFilterMode[] = [
     'all',
@@ -181,23 +215,38 @@ function sanitizeBookSave(raw: unknown): BookSaveState {
   }
 
   const puzzles: Record<string, PageSaveRecord<unknown>> = {};
+  let healedDirtySolved = false;
   if (obj.puzzles && typeof obj.puzzles === 'object' && !Array.isArray(obj.puzzles)) {
     for (const [puzzleId, env] of Object.entries(obj.puzzles as Record<string, unknown>)) {
       if (isValidEnvelope(env)) {
+        const clampedProgress = Math.max(0, Math.min(100, env.progressPercent));
         const rawEver = (env as unknown as Record<string, unknown>).everSolved;
-        const everSolved =
-          typeof rawEver === 'boolean' ? rawEver : env.solved ? true : undefined;
+        const framedFreeColor = isFramedFreeColorRecord(env.kind, env.data, clampedProgress);
+        // Pass 20 Dirty-Save Auto-Healer: pre-fix localStorage records left solved=true on
+        // unsolved 0% / 12% / 18% active boards -> auto-heal to solved=false while preserving everSolved=true!
+        const isDirtyStaleSolved = env.solved && clampedProgress < 100 && !framedFreeColor;
+        if (isDirtyStaleSolved) {
+          healedDirtySolved = true;
+        }
+        const activeSolved = isDirtyStaleSolved ? false : env.solved;
+        const everSolved = isDirtyStaleSolved
+          ? true
+          : typeof rawEver === 'boolean'
+            ? rawEver
+            : activeSolved
+              ? true
+              : undefined;
         puzzles[puzzleId] = {
           stateVersion: env.stateVersion,
           puzzleId: env.puzzleId,
           kind: env.kind as PuzzleKind,
-          solved: env.solved,
+          solved: activeSolved,
           ...(everSolved !== undefined ? { everSolved } : {}),
           solvedAtIso: typeof env.solvedAtIso === 'string' ? env.solvedAtIso : undefined,
           bookmarked: env.bookmarked,
           elapsedMs: Math.max(0, env.elapsedMs),
           hintsUsed: Math.max(0, env.hintsUsed),
-          progressPercent: Math.max(0, Math.min(100, env.progressPercent)),
+          progressPercent: clampedProgress,
           data: env.data,
         };
       }
@@ -205,15 +254,19 @@ function sanitizeBookSave(raw: unknown): BookSaveState {
   }
 
   return {
-    schemaVersion: BOOK_SAVE_SCHEMA_VERSION,
-    muted,
-    volume,
-    reducedMotion,
-    activePageNumber,
-    vaultCracked,
-    folioFilter,
-    bookmarks,
-    puzzles,
+    state: {
+      schemaVersion: BOOK_SAVE_SCHEMA_VERSION,
+      muted,
+      volume,
+      reducedMotion,
+      highContrast,
+      activePageNumber,
+      vaultCracked,
+      folioFilter,
+      bookmarks,
+      puzzles,
+    },
+    healedDirtySolved,
   };
 }
 
@@ -227,7 +280,11 @@ export function loadBookSave(volumeId?: string): BookSaveState {
     if (!rawText) return createDefaultBookSave();
 
     const parsed: unknown = JSON.parse(rawText);
-    return sanitizeBookSave(parsed);
+    const { state, healedDirtySolved } = sanitizeBookSave(parsed);
+    if (healedDirtySolved) {
+      saveBookSave(state, volumeId);
+    }
+    return state;
   } catch {
     // Corrupt JSON detected: heal safely back to clean defaults without throwing
     const clean = createDefaultBookSave();
@@ -392,11 +449,13 @@ export function clearBookSave(volumeId?: string): void {
 export function countSolvedPagesForVolume(params: {
   volumeId: string;
   puzzles?: Record<string, PageSaveRecord<unknown>>;
-  manifest?: { pages: ReadonlyArray<{ puzzleId: string }> } | null;
+  manifest?: { volumeId?: string; pages: ReadonlyArray<{ puzzleId: string }> } | null;
   fallbackPageCount?: number;
 }): number {
   const puzzleMap = params.puzzles ?? loadBookSave(params.volumeId).puzzles;
-  if (params.manifest && params.manifest.pages.length > 0) {
+  const manifestMatchesVolume =
+    !params.manifest?.volumeId || params.manifest.volumeId === params.volumeId;
+  if (params.manifest && manifestMatchesVolume && params.manifest.pages.length > 0) {
     let count = 0;
     for (const page of params.manifest.pages) {
       if (isPageStamped(puzzleMap[page.puzzleId])) {

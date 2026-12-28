@@ -8,7 +8,7 @@ import {
 } from '../../src/contracts';
 import { PUZZLE_REGISTRY, getPuzzleComponent } from '../../src/puzzles/registry';
 
-const ALL_26_PUZZLE_KINDS: PuzzleKind[] = [
+const ALL_35_PUZZLE_KINDS: PuzzleKind[] = [
   'mini-crossword',
   'classic-crossword',
   'wordle',
@@ -35,6 +35,15 @@ const ALL_26_PUZZLE_KINDS: PuzzleKind[] = [
   'lantern-gallery',
   'cross-wordle',
   'clockwork-jumble',
+  'brass-filigree',
+  'golden-thread',
+  'brass-kakuro',
+  'lantern-tents',
+  'clockwork-skyscrapers',
+  'starlight-battle',
+  'clockwork-tectonic',
+  'brass-hitori',
+  'brass-nurikabe',
 ];
 
 describe('Canonical Gate 2 Contracts', () => {
@@ -55,11 +64,11 @@ describe('Canonical Gate 2 Contracts', () => {
     expect(PRINT_PALETTE.ink).not.toBe('#000000');
   });
 
-  it('registers all 26 canonical PuzzleKinds (20 core + 6 Sprint 3 / Vol. 2) in PUZZLE_REGISTRY', () => {
+  it('registers all 35 canonical locked PuzzleKinds (26 Sprint 1-3 + 9 Sprint 4 classics) in PUZZLE_REGISTRY', () => {
     const keys = Object.keys(PUZZLE_REGISTRY);
-    expect(keys).toHaveLength(26);
-    expect(new Set(ALL_26_PUZZLE_KINDS).size).toBe(26);
-    for (const kind of ALL_26_PUZZLE_KINDS) {
+    expect(keys).toHaveLength(35);
+    expect(new Set(ALL_35_PUZZLE_KINDS).size).toBe(35);
+    for (const kind of ALL_35_PUZZLE_KINDS) {
       const comp = getPuzzleComponent(kind);
       expect(comp, `Missing registry component for kind "${kind}"`).not.toBeNull();
       expect(typeof comp).toBe('function');

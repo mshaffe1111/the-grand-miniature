@@ -55,6 +55,15 @@ const BOOKBINDER_CLOTH_BY_KIND: Record<PuzzleKind, string> = {
   'lantern-gallery': 'linear-gradient(145deg, #5C2C0A 0%, #8B4513 100%)',
   'cross-wordle': 'linear-gradient(145deg, #19452C 0%, #266541 100%)',
   'clockwork-jumble': 'linear-gradient(145deg, #632016 0%, #9A3424 100%)',
+  'brass-filigree': 'linear-gradient(145deg, #543714 0%, #8A5D22 100%)',
+  'golden-thread': 'linear-gradient(145deg, #173E44 0%, #24626B 100%)',
+  'brass-kakuro': 'linear-gradient(145deg, #3B2848 0%, #5F4273 100%)',
+  'lantern-tents': 'linear-gradient(145deg, #1C4A2E 0%, #2C7046 100%)',
+  'clockwork-skyscrapers': 'linear-gradient(145deg, #19324A 0%, #29527A 100%)',
+  'starlight-battle': 'linear-gradient(145deg, #21244E 0%, #373D80 100%)',
+  'clockwork-tectonic': 'linear-gradient(145deg, #4E2D18 0%, #7D4A28 100%)',
+  'brass-hitori': 'linear-gradient(145deg, #3B2428 0%, #633C42 100%)',
+  'brass-nurikabe': 'linear-gradient(145deg, #153E4E 0%, #21637A 100%)',
 };
 
 interface ResolvedArtCandidate {

@@ -584,41 +584,49 @@
       "revealNote": "MIND perched squarely OVER MATTER—willpower wins every climb!"
     },
     {
-      "id": "v5-rb09-misunderstanding",
+      "id": "v5-rb09-banana-split",
       "order": 4,
+      "layout": "split",
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'STANDING' centered directly above a hairline rule over bold 'MISS'",
+      "layoutCue": "SPLIT_WORD: Bold Press Charcoal (#1C1B19) 'BAN' and 'ANA' cleaved cleanly apart down the center (BAN   ANA)",
       "displaySpec": {
-        "primitive": "STACKED_OVER",
-        "topText": "STANDING",
-        "bottomText": "MISS",
-        "dividerRule": true,
+        "primitive": "SPLIT_WORD",
+        "layout": "split",
+        "leftPart": "BAN",
+        "rightPart": "ANA",
+        "left": "BAN",
+        "right": "ANA",
         "inkHex": "#1C1B19",
-        "accentHex": "#653C78"
+        "accentHex": "#8F5E1E"
       },
-      "acceptedAnswers": ["MISUNDERSTANDING", "A MISUNDERSTANDING"],
-      "hint": "A polite little mix-up caused by crossed signals or misread notes.",
-      "lateralNudge": "Start with the bottom word, then describe where it sits relative to the top word!",
-      "revealNote": "MISS sitting directly UNDER STANDING—one word, zero confusion now!"
+      "acceptedAnswers": ["BANANA SPLIT", "A BANANA SPLIT"],
+      "hint": "Classic ice-cream parlor dessert served in a long glass boat.",
+      "lateralNudge": "Put the two separated halves back together—and name what happened right down the middle!",
+      "revealNote": "BAN and ANA cleaved cleanly apart—a classic BANANA SPLIT!"
     },
     {
-      "id": "v5-rb10-forecast",
+      "id": "v5-rb10-forever",
       "order": 5,
+      "layout": "repeat",
+      "repeatCount": 4,
       "grayscaleSolvable": true,
       "noSpoilerOnLoss": true,
-      "layoutCue": "REPEATED_ROW: Four identical bold Press Charcoal (#1C1B19) words 'CAST  CAST  CAST  CAST' spaced cleanly across one horizontal brass-framed row",
+      "layoutCue": "REPEATED_ROW: Four identical bold Press Charcoal (#1C1B19) words 'EVER  EVER  EVER  EVER' spaced cleanly across one horizontal brass-framed row",
       "displaySpec": {
         "primitive": "REPEATED_WORD",
-        "word": "CAST",
+        "layout": "repeat",
+        "word": "EVER",
+        "text": "EVER",
         "count": 4,
+        "repeatCount": 4,
         "inkHex": "#1C1B19",
         "accentHex": "#1B6B6E"
       },
-      "acceptedAnswers": ["FORECAST", "WEATHER FORECAST", "A FORECAST"],
-      "hint": "Tomorrow's rain-or-shine prediction posted on the observatory barometer.",
-      "lateralNudge": "Count exactly how many times that single four-letter word repeats!",
-      "revealNote": "Four CASTs in a row—clear skies in tonight's FORECAST!"
+      "acceptedAnswers": ["FOREVER", "FOR EVER"],
+      "hint": "Always and endlessly—like bright stars turning above the observatory dome.",
+      "lateralNudge": "Count exactly how many times that single four-letter word repeats across the row!",
+      "revealNote": "Four EVERs in a tidy row—timeless as FOREVER!"
     }
   ],
   "hangmanReplayRounds": [

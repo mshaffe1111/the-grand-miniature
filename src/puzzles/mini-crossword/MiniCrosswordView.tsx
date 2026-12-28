@@ -7,6 +7,7 @@ import {
   type PuzzlePageProps,
 } from '../../contracts';
 import { VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import { getMiniCrosswordReplayPool } from '../shared/vol1ReplayBank';
 import {
   applyMiniCrosswordHint,
@@ -41,7 +42,7 @@ export const MiniCrosswordView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -193,6 +194,16 @@ export const MiniCrosswordView: React.FC<
 
   // [P0-BLOCKER-P11-SOFTLOCK]: Derive solved strictly from live grid state so Play Again NEVER softlocks!
   const isSolvedNow = isMiniCrosswordSolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeMiniCrosswordProgress(stateRef.current, activePuzzleRef.current).percent,
+    onStateChange,
+  });
 
   const commitState = useCallback(
     (next: MiniCrosswordState, targetPuzzleOverride?: MiniCrosswordData) => {
@@ -492,18 +503,25 @@ export const MiniCrosswordView: React.FC<
   const isLandscape = viewportMode === 'landscape';
 
   const gridDim = Math.max(activePuzzle.rows, activePuzzle.cols);
+  const isTightLarge = isTight && gridDim >= 7;
   const stageHeight = stageBox.height;
   const stageWidth = stageBox.width;
-  const bezelPadPx = isDesktop ? 7 : isLandscape ? 2 : isTight ? 3 : 6;
+  const bezelPadPx = isDesktop ? 7 : isLandscape ? 2 : isTightLarge ? 2 : isTight ? 3 : 6;
   const landscapeMiniCellPx =
     stageHeight >= 292
       ? Math.max(44, Math.min(50, Math.floor((stageHeight - 66) / Math.max(1, gridDim))))
       : 44;
   // [P0-VETO4-KB-01]: Maximize 7x7 cells cleanly up to >= 44px on 844x390 Landscape without clipping!
   const landscapeLargeCellPx = Math.max(
-    38,
-    Math.min(46, Math.floor((stageHeight - 12) / Math.max(1, gridDim))),
+    32,
+    Math.min(46, Math.floor((stageHeight - 14) / Math.max(1, gridDim))),
   );
+  // [PASS19-P11-TIGHT]: On 360x660 7x7 Classic Crossword, trim vertical spacing + 1px/cell
+  // so the 44px Clues button sits cleanly above the Undo / Redo divider with zero bottom clip!
+  const tightLargeCellPx =
+    stageHeight > 0 && stageHeight < 372
+      ? Math.max(41, Math.min(43, Math.floor((stageHeight - 59) / Math.max(1, gridDim))))
+      : 43;
   const cellSizePx =
     gridDim >= 7
       ? isDesktop
@@ -511,7 +529,7 @@ export const MiniCrosswordView: React.FC<
         : isLandscape
           ? landscapeLargeCellPx
           : isTight
-            ? 44
+            ? tightLargeCellPx
             : 48
       : isDesktop
         ? 56
@@ -524,20 +542,31 @@ export const MiniCrosswordView: React.FC<
   const gridOuterWidthPx = gridInnerWidthPx + 4 + bezelPadPx * 2 + 4;
   const hideNavInLandscapeLarge = isLandscape && gridDim >= 7;
   const showLandscapeSideRail = hideNavInLandscapeLarge && !isSolvedNow && stageWidth >= gridOuterWidthPx + 84;
+  const showLandscapeSolvedRail = isLandscape && isSolvedNow && replayPool.length > 1;
+  const useLandscapeRow = showLandscapeSideRail || showLandscapeSolvedRail;
 
   return (
     <div
       ref={containerRef}
+      data-crossword-stage="true"
       style={{
         position: 'relative',
         display: 'flex',
-        flexDirection: showLandscapeSideRail ? 'row' : 'column',
-        alignItems: 'center',
-        justifyContent: isLandscape ? 'center' : 'flex-start',
-        gap: isDesktop ? '10px' : isLandscape ? '8px' : '6px',
+        flexDirection: useLandscapeRow ? 'row' : 'column',
+        alignItems: useLandscapeRow ? 'flex-start' : 'center',
+        justifyContent: useLandscapeRow ? 'center' : 'flex-start',
+        gap: isDesktop ? '10px' : isLandscape ? '10px' : '6px',
         width: '100%',
         height: '100%',
-        padding: isTight ? '2px 6px' : isLandscape ? '2px 6px' : isDesktop ? '8px 14px' : '4px 10px',
+        padding: isTightLarge
+          ? '0px 6px'
+          : isTight
+            ? '2px 6px'
+            : isLandscape
+              ? '2px 6px'
+              : isDesktop
+                ? '8px 14px'
+                : '4px 10px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -553,7 +582,9 @@ export const MiniCrosswordView: React.FC<
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: isTight ? '5px' : '7px',
+          gap: isTightLarge ? '2px' : isTight ? '5px' : '7px',
+          marginTop: isLandscape ? 'auto' : undefined,
+          marginBottom: isLandscape ? 'auto' : undefined,
         }}
       >
         {/* EXT-05: Crisp Editorial Check-Mistakes Toast (Zero layout shift when active!) */}
@@ -936,7 +967,7 @@ export const MiniCrosswordView: React.FC<
         )}
 
         {/* Zero-Clutter Post-Solve Bonus Mini Switcher (5 verified 5x5 Minis on Vol. 1 Page 1!) */}
-        {isSolvedNow && replayPool.length > 1 && (
+        {isSolvedNow && replayPool.length > 1 && !showLandscapeSolvedRail && (
           <div
             style={{
               display: 'flex',
@@ -964,7 +995,8 @@ export const MiniCrosswordView: React.FC<
                 color: '#5A3E10',
               }}
             >
-              Mini {replayIndex + 1} / {replayPool.length} Solved
+              {activePuzzle.kind === 'classic-crossword' ? '7×7' : 'Mini'} {replayIndex + 1} /{' '}
+              {replayPool.length} Solved
             </span>
             <button
               type="button"
@@ -1005,6 +1037,75 @@ export const MiniCrosswordView: React.FC<
         )}
       </div>
 
+      {/* Landscape Solved Side Rail — keeps 7x7 Row 1 100% unclipped at 844x390! */}
+      {showLandscapeSolvedRail && (
+        <div
+          data-crossword-landscape-solved-rail="true"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            marginTop: 'auto',
+            marginBottom: 'auto',
+            paddingLeft: '10px',
+            borderLeftWidth: '1.5px',
+            borderLeftStyle: 'solid',
+            borderLeftColor: '#C9A045',
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+              fontSize: '12px',
+              fontWeight: 700,
+              color: '#5A3E10',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {activePuzzle.kind === 'classic-crossword' ? '7×7' : 'Mini'} {replayIndex + 1} /{' '}
+            {replayPool.length} Solved
+          </span>
+          <button
+            type="button"
+            onClick={handlePlayNextMini}
+            style={{
+              minHeight: '44px',
+              paddingTop: '0px',
+              paddingBottom: '0px',
+              paddingLeft: '14px',
+              paddingRight: '14px',
+              borderTopWidth: '1.5px',
+              borderBottomWidth: '2.5px',
+              borderLeftWidth: '0px',
+              borderRightWidth: '0px',
+              borderStyle: 'solid',
+              borderTopColor: '#C9A045',
+              borderBottomColor: '#735318',
+              borderLeftColor: 'transparent',
+              borderRightColor: 'transparent',
+              backgroundColor: '#EFE4CE',
+              color: PRINT_PALETTE.ink,
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: '13px',
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+            }}
+          >
+            {activePuzzle.kind === 'classic-crossword'
+              ? replayIndex + 1 < replayPool.length
+                ? 'Play Bonus 7×7 →'
+                : 'Replay Main 7×7 →'
+              : replayIndex + 1 < replayPool.length
+                ? 'Next Mini →'
+                : 'Replay Main Mini →'}
+          </button>
+        </div>
+      )}
+
       {/* Landscape 7x7 Side Rail for Clues Drawer & Direction Toggle (preserves full vertical grid height!) */}
       {showLandscapeSideRail && (
         <div
@@ -1015,6 +1116,8 @@ export const MiniCrosswordView: React.FC<
             justifyContent: 'center',
             gap: '6px',
             width: '78px',
+            marginTop: 'auto',
+            marginBottom: 'auto',
             flexShrink: 0,
           }}
         >

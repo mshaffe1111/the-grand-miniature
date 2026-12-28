@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -8,6 +9,7 @@ import {
   type WordSearchWord,
 } from '../../contracts';
 import wordSearchAdultCluesJson from '../../../content/vol1/word-search-adult-clues.json';
+import { getMegaPackWordSearchAdultClues } from '../content/megaReplayBank';
 import { VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
 import { getWordSearchReplayPool } from '../shared/vol1ReplayBank';
 import {
@@ -52,8 +54,10 @@ for (const board of wordSearchAdultCluesJson.boards) {
 
 function getWordSearchClue(boardId: string, word: string): string {
   const key = word.toUpperCase();
+  const megaClues = getMegaPackWordSearchAdultClues(boardId);
   return (
     BOARD_CLUES_BY_ID[boardId]?.[key] ??
+    megaClues[key] ??
     FALLBACK_CLUES_BY_WORD[key] ??
     `Starts "${key[0]}" (${key.length} letters)`
   );
@@ -178,6 +182,16 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   }, [puzzle.id]);
 
   const isSolvedNow = isWordSearchSolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeWordSearchProgress(stateRef.current, activePuzzleRef.current).percent,
+    onStateChange,
+  });
   const { found, total } = computeWordSearchProgress(state, activePuzzle);
 
   const commitState = useCallback(
@@ -231,7 +245,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     const label = activePuzzle.theme.trim().toUpperCase();
     if (isSolvedNow) {
       const shortToast =
-        activePuzzle.revealToast.trim().length <= 68
+        activePuzzle.revealToast.trim().length <= 72
           ? activePuzzle.revealToast.trim()
           : `All ${total} hidden words circled cleanly!`;
       onContextStripChange({
@@ -241,7 +255,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
       });
     } else {
       const shortIntro =
-        activePuzzle.editorialIntro.trim().length <= 55
+        activePuzzle.editorialIntro.trim().length <= 72
           ? activePuzzle.editorialIntro.trim()
           : `Drag to circle all ${total} hidden words.`;
       onContextStripChange({
@@ -363,7 +377,8 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
 
       if (outcome.kind === 'found') {
         commitState(next, puz);
-        const isVol1PrimarySearch = puz.id.startsWith('p06-word-search');
+        const isVol1PrimarySearch =
+          (next.replayIndex ?? 0) === 0 && puz.id.startsWith('p06-word-search');
         const halfwayCount = Math.ceil(puz.words.length / 2);
 
         if (outcome.isNowSolved) {

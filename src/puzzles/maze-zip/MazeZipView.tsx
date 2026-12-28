@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -31,7 +32,7 @@ const WALL_W = 8;
 export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> = ({
   puzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -127,6 +128,15 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
 
   const activePath = livePath ?? state.path;
   const isSolvedNow = isMazeZipSolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeMazeZipProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   const sortedWaypoints = useMemo(() => getSortedWaypoints(activePuzzle), [activePuzzle]);
   const reachedWaypoints = useMemo(
     () => countReachedWaypoints(activePath, activePuzzle),
@@ -137,10 +147,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     (next: MazeZipState, boardOverride?: MazeZipData, idxOverride?: number) => {
       const targetBoard = boardOverride ?? activePuzzleRef.current;
       const targetIdx = idxOverride ?? replayIndexRef.current;
-      const envelope =
-        targetIdx > 0
-          ? ({ ...next, replayIndex: targetIdx } as MazeZipState)
-          : next;
+      const envelope = { ...next, replayIndex: targetIdx } as MazeZipState;
       stateRef.current = next;
       setState(next);
       onStateChange(envelope, computeMazeZipProgressPercent(next, targetBoard));
@@ -269,7 +276,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
     }
     return activePuzzle.mode === 'zip'
       ? `Connect 1→${sortedWaypoints.length} covering every square.`
-      : 'Sail from the Anchor Harbor to the Lighthouse Beacon.';
+      : 'Sail from the Anchor Harbor to the Lighthouse Lantern.';
   }, [
     activePath.length,
     activePuzzle.cols,
@@ -284,22 +291,19 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
 
   const contextCounter = useMemo(() => {
     const totalCells = activePuzzle.rows * activePuzzle.cols;
-    if (isSolvedNow) {
-      return activePuzzle.mode === 'zip'
+    if (activePuzzle.mode === 'zip') {
+      return isSolvedNow
         ? `${totalCells}/${totalCells}`
-        : `${sortedWaypoints.length}/${sortedWaypoints.length}`;
+        : `${activePath.length}/${totalCells}`;
     }
-    return activePuzzle.mode === 'zip'
-      ? `${activePath.length}/${totalCells}`
-      : `${reachedWaypoints}/${sortedWaypoints.length}`;
+    if (isSolvedNow) return '100%';
+    const pct = computeMazeZipProgressPercent({ ...state, path: activePath }, activePuzzle);
+    return `${pct}%`;
   }, [
-    activePath.length,
-    activePuzzle.cols,
-    activePuzzle.mode,
-    activePuzzle.rows,
+    activePath,
+    activePuzzle,
     isSolvedNow,
-    reachedWaypoints,
-    sortedWaypoints.length,
+    state,
   ]);
 
   useEffect(() => {
@@ -1178,7 +1182,7 @@ export const MazeZipView: React.FC<PuzzlePageProps<MazeZipData, MazeZipState>> =
                 const s = r * 0.68;
                 return (
                   <g key={wp.number} data-maze-landmark="goal-beacon">
-                    <title>Goal Cove — Brass Lighthouse Beacon</title>
+                    <title>Goal Cove — Brass Lighthouse Lantern</title>
                     {/* Warm golden lighthouse aureole glow */}
                     <circle
                       cx={cx}

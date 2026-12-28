@@ -1,0 +1,1134 @@
+{
+  "id": "a09-lantern-tents",
+  "difficulty": "easy",
+  "title": "The Pine Clearing",
+  "subtitle": "Breezy 5\u00d75 grove\u2014pitch one lantern tent beside every miniature tree.",
+  "rows": 5,
+  "cols": 5,
+  "rowClues": [
+    1,
+    1,
+    0,
+    1,
+    2
+  ],
+  "colClues": [
+    1,
+    1,
+    1,
+    0,
+    2
+  ],
+  "trees": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "solutionTents": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "revealToast": "Campfire lit\u2014all five brass tents pitched in quiet harmony!",
+  "kind": "lantern-tents",
+  "boards": [
+    {
+      "id": "lt-01-pine-clearing",
+      "difficulty": "easy",
+      "title": "The Pine Clearing",
+      "subtitle": "Breezy 5\u00d75 grove\u2014pitch one lantern tent beside every miniature tree.",
+      "rows": 5,
+      "cols": 5,
+      "rowClues": [
+        1,
+        1,
+        0,
+        1,
+        2
+      ],
+      "colClues": [
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "revealToast": "Campfire lit\u2014all five brass tents pitched in quiet harmony!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-02-lantern-grove",
+      "difficulty": "easy",
+      "title": "Lantern Grove",
+      "subtitle": "Watch the zero lanes and corners\u2014no two glowing tents may touch.",
+      "rows": 5,
+      "cols": 5,
+      "rowClues": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "colClues": [
+        2,
+        0,
+        1,
+        1,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "revealToast": "Every pine has its own lantern pavilion\u2014cozy night ahead!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-03-birch-meadow",
+      "difficulty": "easy",
+      "title": "Birch Meadow",
+      "subtitle": "Five clockwork trees, five neat meadow pitches\u2014spot the forced row first.",
+      "rows": 5,
+      "cols": 5,
+      "rowClues": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "colClues": [
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "revealToast": "Meadow settled\u2014not a single canvas guy-rope crossed!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-09-cedar-meadow",
+      "difficulty": "easy",
+      "title": "Cedar Meadow",
+      "subtitle": "Breezy 5\u00d75 grove\u2014clear zero-count lanes first, then pitch five tents.",
+      "rows": 5,
+      "cols": 5,
+      "rowClues": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "colClues": [
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "trees": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "revealToast": "Cedar Meadow glowing warm\u2014all five lanterns pitched!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-04-cedar-terrace",
+      "difficulty": "medium",
+      "title": "Cedar Terrace",
+      "subtitle": "Classic 6\u00d76 campsite\u2014mind diagonal neighbors as you trim the grass.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "colClues": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Cedar Terrace aglow\u2014all seven brass pavilions staked clean!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-05-timber-ridge",
+      "difficulty": "medium",
+      "title": "Timber Ridge",
+      "subtitle": "Seven tall pines along the ridge\u2014use column tallies to pin tight pairs.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "colClues": [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "revealToast": "Ridge camp pitched to perfection\u2014zero crowded corners!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-06-firefly-glade",
+      "difficulty": "medium",
+      "title": "Firefly Glade",
+      "subtitle": "Weave around clustered trees\u2014every single tree claims its own unique tent.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        1,
+        2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "colClues": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "revealToast": "Firefly Glade shines warm\u2014all seven canvas lanterns lit!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-10-spruce-hollow",
+      "difficulty": "medium",
+      "title": "Spruce Hollow",
+      "subtitle": "Medium 6\u00d76 clearing\u2014watch diagonal no-touch corners around crowded pines.",
+      "rows": 6,
+      "cols": 6,
+      "rowClues": [
+        0,
+        3,
+        0,
+        1,
+        2,
+        1
+      ],
+      "colClues": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "revealToast": "Spruce Hollow settled\u2014seven cozy camps, zero crowding!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-07-alpine-encampment",
+      "difficulty": "spicy",
+      "title": "Alpine Encampment",
+      "subtitle": "A spicy 7\u00d77 highland meadow with ten miniature pines to shelter.",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        4
+      ],
+      "colClues": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Highland camp secured\u2014ten golden lanterns beneath the stars!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-08-grand-campground",
+      "difficulty": "spicy",
+      "title": "The Grand Campground",
+      "subtitle": "Our signature 7\u00d77 collector's clearing\u2014ten tents, zero guesswork.",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "colClues": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "trees": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "The Grand Campground gleams\u2014every brass tent pitched true!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-11-alpine-ridge",
+      "difficulty": "spicy",
+      "title": "Alpine Ridge",
+      "subtitle": "Spicy 7\u00d77 timberline\u2014pair all ten pines cleanly across tall ridges.",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        2,
+        0,
+        3,
+        0,
+        2,
+        0,
+        3
+      ],
+      "colClues": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "trees": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "Alpine Ridge aglow\u2014every lantern paired one-to-one!",
+      "kind": "lantern-tents"
+    },
+    {
+      "id": "lt-12-sovereign-pines",
+      "difficulty": "spicy",
+      "title": "Sovereign Pines",
+      "subtitle": "Collector's 7\u00d77 grand woodland finale\u2014ten lantern tents in perfect solitude.",
+      "rows": 7,
+      "cols": 7,
+      "rowClues": [
+        4,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "colClues": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        3
+      ],
+      "trees": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "solutionTents": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Twelve Lantern Groves pitched\u2014master woodsman's seal!",
+      "kind": "lantern-tents"
+    }
+  ]
+}

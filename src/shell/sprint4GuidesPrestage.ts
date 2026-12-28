@@ -86,6 +86,8 @@ export interface Sprint4LivingWitMeta {
   inkAccentHex: string;
   textOnAccentHex: string;
   startQuip: string;
+  /** Warm past-tense celebratory craftsman reaction rendered post-solve in MarginNote & CompletionRibbon */
+  solvedReaction: string;
   nonSpoilerRetryLine: string;
 }
 
@@ -279,6 +281,19 @@ function buildPrestageGuide(kind: Sprint4PrestageKind): Sprint4PrestageGuide {
   };
 }
 
+/** Pass 25 [P1-MAJOR-SPRINT4-VICTORY-COPY]: Warm past-tense celebratory craftsman reactions for all 9 Arcade II classics (<= 66 chars) */
+const SPRINT4_SOLVED_REACTIONS: Record<Sprint4PrestageKind, string> = {
+  'brass-filigree': "Every brass pin ringed in unbroken gilt—a watchmaker's triumph!",
+  'golden-thread': 'Every golden seam woven edge-to-edge—the silk loom sings!',
+  'brass-kakuro': 'Every angled sum balanced clean—zero repeat digits in the ledger!',
+  'lantern-tents': 'Every lantern tent pitched snug beside its orchard pine!',
+  'clockwork-skyscrapers': 'Every brass spire raised to match each street sightline!',
+  'starlight-battle': 'Every chamber crowned with starlight—zero halos crossed!',
+  'clockwork-tectonic': 'Every polyomino chamber filled true—zero touching twins!',
+  'brass-hitori': 'Every duplicate shaded walnut-dark—one unbroken white circuit!',
+  'brass-nurikabe': 'One continuous sea-glass stream carved around every island!',
+};
+
 function buildLivingWit(kind: Sprint4PrestageKind): Sprint4LivingWitMeta {
   const fromJson = requireJsonRecord(kind);
   return {
@@ -287,6 +302,7 @@ function buildLivingWit(kind: Sprint4PrestageKind): Sprint4LivingWitMeta {
     inkAccentHex: fromJson.livingWorldWit.inkAccentHex,
     textOnAccentHex: fromJson.livingWorldWit.textOnAccentHex,
     startQuip: fromJson.livingWorldWit.startQuip,
+    solvedReaction: SPRINT4_SOLVED_REACTIONS[kind],
     nonSpoilerRetryLine: fromJson.livingWorldWit.nonSpoilerRetryLine,
   };
 }

@@ -2,74 +2,74 @@
   "id": "v3-p02-whats-wrong",
   "kind": "whats-wrong",
   "title": "Deadline Panic Inside the Vintage Typewriter",
-  "prompt": "Pinch to zoom inside the vintage typewriter newsroom and tap all 8 newsroom absurdities!",
+  "prompt": "Pinch to zoom into the antique brass typewriter newsroom and spot all 8 camouflaged impossibilities!",
   "imageUrl": "./assets/art/vol3-typewriter-whats-wrong.webp",
-  "imageWidth": 1600,
-  "imageHeight": 1200,
+  "imageWidth": 1536,
+  "imageHeight": 2048,
   "targets": [
     {
-      "id": "tw-tablecloth",
-      "x": 0.43,
-      "y": 0.205,
-      "radius": 0.115,
-      "label": "Picnic Tablecloth Feed",
-      "caption": "Paper jam? Worse\u2014someone fed in the gingham picnic cloth."
+      "id": "tw-submarine",
+      "x": 0.375,
+      "y": 0.175,
+      "radius": 0.095,
+      "label": "Paper-Bail Submarine",
+      "caption": "Riveted antique brass submarine masquerading calmly as the paper-bail weight."
     },
     {
-      "id": "tw-penguin",
-      "x": 0.08,
-      "y": 0.565,
-      "radius": 0.08,
-      "label": "Trapeze Penguin",
-      "caption": "Our Antarctic correspondent insists on arriving by ribbon."
-    },
-    {
-      "id": "tw-duck",
-      "x": 0.755,
-      "y": 0.295,
+      "id": "tw-croissant",
+      "x": 0.805,
+      "y": 0.175,
       "radius": 0.082,
-      "label": "Rubber Duck Bell",
-      "caption": "Margins now end with a bath-toy squeak\u2014editors are tense."
+      "label": "Flaky Croissant Knob",
+      "caption": "Someone bolted a golden caf\u00e9 croissant right onto the right platen axle."
     },
     {
-      "id": "tw-marshmallow",
-      "x": 0.558,
-      "y": 0.335,
-      "radius": 0.075,
-      "label": "Marshmallow Type-Bar",
-      "caption": "Hot off the press\u2014and sticky before paragraph two dries."
+      "id": "tw-snail",
+      "x": 0.32,
+      "y": 0.405,
+      "radius": 0.088,
+      "label": "Ribbon-Spool Snail",
+      "caption": "No wonder copy runs late\u2014a spiral brass snail is napping inside the left spool."
     },
     {
-      "id": "tw-watermelon",
-      "x": 0.305,
-      "y": 0.425,
-      "radius": 0.085,
-      "label": "Watermelon Ribbon Spool",
-      "caption": "Leaves the morning edition faintly pink and full of seeds."
+      "id": "tw-portafilter",
+      "x": 0.79,
+      "y": 0.345,
+      "radius": 0.105,
+      "label": "Espresso Return Lever",
+      "caption": "Carriage return doubled as a brass espresso portafilter for the midnight shift."
     },
     {
-      "id": "tw-cherry",
-      "x": 0.425,
-      "y": 0.875,
-      "radius": 0.082,
-      "label": "Cherry Rodeo",
-      "caption": "Shift-key rodeo: capital letters now require stirrups."
+      "id": "tw-pennyfarthing",
+      "x": 0.235,
+      "y": 0.67,
+      "radius": 0.092,
+      "label": "Penny-Farthing Gear",
+      "caption": "A miniature high-wheel bicycle quietly pedaling inside the brass escapement train."
     },
     {
-      "id": "tw-gnome",
-      "x": 0.678,
-      "y": 0.765,
-      "radius": 0.085,
-      "label": "Keyboard Garden Gnome",
-      "caption": "Refusing to clear the home row without his own byline."
+      "id": "tw-violin",
+      "x": 0.585,
+      "y": 0.595,
+      "radius": 0.105,
+      "label": "Type-Basket Violin",
+      "caption": "Antique walnut fiddle tucked cleanly among the fanned bronze striker bars."
     },
     {
-      "id": "tw-icecream",
-      "x": 0.895,
-      "y": 0.47,
-      "radius": 0.085,
-      "label": "Waffle-Cone Crank",
-      "caption": "Carriage return runs cold\u2014file your copy before it melts."
+      "id": "tw-divinghelmet",
+      "x": 0.165,
+      "y": 0.83,
+      "radius": 0.095,
+      "label": "Diving-Helmet Inkwell",
+      "caption": "Deep-sea copper diving helmet standing guard as the hinged inkwell lid."
+    },
+    {
+      "id": "tw-pizza",
+      "x": 0.805,
+      "y": 0.89,
+      "radius": 0.1,
+      "label": "Sepia Pizza Shim",
+      "caption": "Deadline supper disguised in vintage ink-sepia right on the brass guide tray."
     }
   ]
 }

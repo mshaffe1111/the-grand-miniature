@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -117,6 +118,16 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
     },
     [onStateChange],
   );
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: state.status === 'won',
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () =>
+      computeConnectionsProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
 
   const handlePlayNextBoard = useCallback(() => {
     if (replayPool.length <= 1) return;

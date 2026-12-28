@@ -1,0 +1,95 @@
+{
+  "id": "v9-p06-word-search",
+  "kind": "word-search",
+  "title": "Clocktower Chalet Bench",
+  "theme": "Clocktower Chalet Bench",
+  "editorialIntro": "Eight Swiss alpine treasures tucked once across the snowglobe\u2014flip to Clues for adult mode!",
+  "revealToast": "Chalet shelf cleared spotless! Every glacier, sleigh, and mitten logged.",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "IINKQVKML",
+    "MTGMFADWC",
+    "CHALETAKU",
+    "UVWPAHLIE",
+    "CTNYGCPLB",
+    "KRQIKIIEA",
+    "OUEMLHNEP",
+    "OLMITTENR",
+    "SPPFROSTT"
+  ],
+  "words": [
+    {
+      "word": "GLACIER",
+      "startRow": 1,
+      "startCol": 2,
+      "endRow": 7,
+      "endCol": 8,
+      "highlightHex": "#E5BE67",
+      "clue": "Slow-moving river of alpine ice"
+    },
+    {
+      "word": "CHALET",
+      "startRow": 2,
+      "startCol": 0,
+      "endRow": 2,
+      "endCol": 5,
+      "highlightHex": "#E39684",
+      "clue": "Wide-eaved Swiss timber house"
+    },
+    {
+      "word": "CUCKOO",
+      "startRow": 2,
+      "startCol": 0,
+      "endRow": 7,
+      "endCol": 0,
+      "highlightHex": "#9AC29D",
+      "clue": "Clock bird announcing the hour"
+    },
+    {
+      "word": "ALPINE",
+      "startRow": 2,
+      "startCol": 6,
+      "endRow": 7,
+      "endCol": 6,
+      "highlightHex": "#8BB7D4",
+      "clue": "High-mountain Swiss peak style"
+    },
+    {
+      "word": "SLEIGH",
+      "startRow": 8,
+      "startCol": 0,
+      "endRow": 3,
+      "endCol": 5,
+      "highlightHex": "#D9A875",
+      "clue": "Bell-trimmed winter snow runner"
+    },
+    {
+      "word": "MITTEN",
+      "startRow": 7,
+      "startCol": 2,
+      "endRow": 7,
+      "endCol": 7,
+      "highlightHex": "#B5A6CE",
+      "clue": "Thumb-only knitted hand warmer"
+    },
+    {
+      "word": "FROST",
+      "startRow": 8,
+      "startCol": 3,
+      "endRow": 8,
+      "endCol": 7,
+      "highlightHex": "#8CC2B4",
+      "clue": "Lacy white rime on glass domes"
+    },
+    {
+      "word": "PEAK",
+      "startRow": 3,
+      "startCol": 3,
+      "endRow": 0,
+      "endCol": 6,
+      "highlightHex": "#DF94A2",
+      "clue": "Snow-crowned Swiss summit crest"
+    }
+  ]
+}

@@ -15,6 +15,7 @@
  */
 
 import vol3ReplayRaw from '../../../content/vol3/vol3-replay-bank.json';
+import { isAnthologyVaultCode, stripAnthologyVaultTargets } from './vaultWordGuard';
 import type {
   ConnectionsData,
   ConnectionsGroup,
@@ -383,40 +384,87 @@ export function getVol3MurdleReplayPool(primary: MurdleData): MurdleData[] {
   return [primary, ...rawList.map(mapVol3Murdle)];
 }
 
+const VOL3_REBUS_FALLBACK_BONUS: RebusItem = {
+  id: 'v3-rb13-broken-heart',
+  layoutType: 'split',
+  primaryText: 'HE',
+  secondaryText: 'ART',
+  accentHex: '#1C1B19',
+  acceptedAnswers: ['BROKEN HEART', 'A BROKEN HEART'],
+  hint: 'A classic blues-ballad ache—notice the jagged crack right down the middle.',
+  revealNote: 'Split right down the center—time for an upbeat brass encore!',
+};
+
+function normalizeRebusAnswerKey(raw: string): string {
+  return raw.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+}
+
 export function getVol3RebusReplayPool(primary: RebusData): RebusData[] {
   if (!isVol3Id(primary.id)) return [primary];
   const rawList = (vol3ReplayRaw.rebusReplayPuzzles ?? []) as unknown as RawVol3Rebus[];
   if (rawList.length === 0) return [primary];
+
+  // [P2-POLISH-V3P09-REBUS-DUPE-BONUS]: Deduplicate bonus cards against primary acceptedAnswers
+  // so BONUS 1/2 never repeats primary Card 1 ("BROKEN RECORD"), keeping 2 genuinely unseen cards!
+  const primaryAnswers = new Set<string>();
+  for (const item of primary.items) {
+    for (const ans of item.acceptedAnswers) {
+      primaryAnswers.add(normalizeRebusAnswerKey(ans));
+    }
+  }
+  const seenBonusAnswers = new Set<string>();
+  const uniqueBonusItems: RebusItem[] = [];
+  for (const raw of rawList) {
+    const mapped = mapVol3RebusItem(raw);
+    const keys = mapped.acceptedAnswers.map(normalizeRebusAnswerKey);
+    if (keys.some((k) => primaryAnswers.has(k) || seenBonusAnswers.has(k))) continue;
+    keys.forEach((k) => seenBonusAnswers.add(k));
+    uniqueBonusItems.push(mapped);
+  }
+  if (uniqueBonusItems.length < 2) {
+    const fallbackKeys = VOL3_REBUS_FALLBACK_BONUS.acceptedAnswers.map(normalizeRebusAnswerKey);
+    if (!fallbackKeys.some((k) => primaryAnswers.has(k) || seenBonusAnswers.has(k))) {
+      uniqueBonusItems.unshift(VOL3_REBUS_FALLBACK_BONUS);
+    }
+  }
+  if (uniqueBonusItems.length === 0) return [primary];
+
   const bonusGallery: RebusData = {
     id: 'v3-p09b-rebus-conservatory-encore',
     kind: 'rebus',
     title: 'Conservatory Bonus Sight-Puns',
     subtitle: 'Two extra grayscale-crisp visual idioms from Issue No. 3.',
-    items: rawList.map(mapVol3RebusItem),
+    items: uniqueBonusItems,
   };
   return [primary, bonusGallery];
 }
 
 export function getVol3WordleData(primary: WordleData): WordleData {
   if (!isVol3Id(primary.id)) return primary;
+  const guardedPrimary = stripAnthologyVaultTargets(primary);
   const rawList = (vol3ReplayRaw.wordleReplayTargets ?? []) as unknown as RawVol3WordleTarget[];
-  if (rawList.length === 0) return primary;
+  if (rawList.length === 0) return guardedPrimary;
 
-  const existingWords = new Set(primary.entries.map((e) => e.word.toUpperCase()));
-  const extraEntries = rawList
-    .filter((t) => typeof t.word === 'string' && !existingWords.has(t.word.toUpperCase()))
-    .map((t) => ({
-      word: t.word.toUpperCase(),
+  const existingWords = new Set(guardedPrimary.entries.map((e) => e.word.trim().toUpperCase()));
+  const allowedSet = new Set(guardedPrimary.allowedGuesses.map((w) => w.trim().toUpperCase()));
+  const extraEntries: Array<{ word: string; definition: string }> = [];
+
+  for (const t of rawList) {
+    if (typeof t?.word !== 'string') continue;
+    const up = t.word.trim().toUpperCase();
+    if (up.length !== guardedPrimary.wordLength) continue;
+    allowedSet.add(up);
+    if (isAnthologyVaultCode(up) || existingWords.has(up)) continue;
+    existingWords.add(up);
+    extraEntries.push({
+      word: up,
       definition: t.revealNote,
-    }));
-
-  if (extraEntries.length === 0) return primary;
-  const allowedSet = new Set(primary.allowedGuesses.map((w) => w.toUpperCase()));
-  for (const e of extraEntries) allowedSet.add(e.word);
+    });
+  }
 
   return {
-    ...primary,
-    entries: [...primary.entries, ...extraEntries],
+    ...guardedPrimary,
+    entries: [...guardedPrimary.entries, ...extraEntries],
     allowedGuesses: Array.from(allowedSet),
   };
 }

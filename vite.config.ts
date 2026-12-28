@@ -23,6 +23,21 @@ const VOL2_STUDIO_PUZZLE_SEGMENTS = [
   '/src/puzzles/hidden-pictures/',
 ];
 
+const SPRINT4_PUZZLE_SEGMENTS_A = [
+  '/src/puzzles/brass-filigree/',
+  '/src/puzzles/golden-thread/',
+  '/src/puzzles/brass-kakuro/',
+  '/src/puzzles/lantern-tents/',
+  '/src/puzzles/clockwork-skyscrapers/',
+];
+
+const SPRINT4_PUZZLE_SEGMENTS_B = [
+  '/src/puzzles/starlight-battle/',
+  '/src/puzzles/clockwork-tectonic/',
+  '/src/puzzles/brass-hitori/',
+  '/src/puzzles/brass-nurikabe/',
+];
+
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -38,11 +53,20 @@ export default defineConfig({
           ) {
             return 'vendor-react';
           }
+          if (id.includes('/content/vol')) {
+            return 'content-volumes';
+          }
           if (id.includes('/content/')) {
-            return 'content-banks';
+            return 'content-arcade';
           }
           if (id.includes('/src/contracts/') || id.includes('/src/puzzles/shared/')) {
             return 'puzzles-shared';
+          }
+          if (SPRINT4_PUZZLE_SEGMENTS_A.some((seg) => id.includes(seg))) {
+            return 'puzzles-sprint4-a';
+          }
+          if (SPRINT4_PUZZLE_SEGMENTS_B.some((seg) => id.includes(seg))) {
+            return 'puzzles-sprint4-b';
           }
           if (ARCADE_PUZZLE_SEGMENTS.some((seg) => id.includes(seg))) {
             return 'puzzles-arcade';

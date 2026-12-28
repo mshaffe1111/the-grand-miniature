@@ -1,0 +1,39 @@
+{
+  "id": "v3-p08-hangman",
+  "kind": "hangman",
+  "title": "Hold the Turntable!",
+  "subtitle": "Crack the idiom before six loose pins spin the Maestra off the platter.",
+  "maxWrongGuesses": 6,
+  "stageImageUrls": [
+    "./assets/art/hangman-maestra-0.webp",
+    "./assets/art/hangman-maestra-1.webp",
+    "./assets/art/hangman-maestra-2.webp",
+    "./assets/art/hangman-maestra-3.webp",
+    "./assets/art/hangman-maestra-4.webp",
+    "./assets/art/hangman-maestra-5.webp",
+    "./assets/art/hangman-maestra-6.webp"
+  ],
+  "entries": [
+    {
+      "id": "v3hm01-music",
+      "phrase": "FACE THE MUSIC",
+      "category": "Encore Courage",
+      "hint": "Step onto the bandstand and answer squarely for the fallout.",
+      "flavorNote": "Likely born in theater pits where nervous actors stood straight facing the orchestra."
+    },
+    {
+      "id": "v3hm02-ear",
+      "phrase": "PLAY IT BY EAR",
+      "category": "Improvisation",
+      "hint": "Leave the printed score behind and improvise on instinct.",
+      "flavorNote": "Musicians who skip the score and follow melody purely by listening coined it first."
+    },
+    {
+      "id": "v3hm03-chord",
+      "phrase": "STRIKE THE RIGHT CHORD",
+      "category": "Crowd Favorite",
+      "hint": "Hit the exact emotional register that wins over the room.",
+      "flavorNote": "When three brass notes ring together in clean harmony, everybody leans in."
+    }
+  ]
+}

@@ -86,7 +86,7 @@
         "Read tile stamps: ✓ exact spot, ◆ right letter wrong spot, × absent.",
         "Crack the hidden five-letter target before all six rows run out."
       ],
-      "proTip": "Open with five distinct common letters—no target here ends in S."
+      "proTip": "Open with five distinct common letters—watch for double letters; no simple four-letter plurals ending in S."
     },
     {
       "type": "word-search",

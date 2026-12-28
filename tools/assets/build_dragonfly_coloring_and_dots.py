@@ -55,6 +55,73 @@ def _measure_region_edt(region_mask: np.ndarray) -> tuple[float, int, int]:
     return max_r, int(ly), int(lx)
 
 
+def _absorb_fragment_into_touching_neighbor(
+    grid: np.ndarray,
+    frag_mask: np.ndarray,
+    sealed_ink: np.ndarray,
+    valid_ids_mask: np.ndarray,
+    *,
+    bridge_ink: bool = True,
+    bbox: tuple[int, int, int, int] | None = None,
+    fallback_nearest: tuple[np.ndarray, np.ndarray] | None = None,
+) -> int:
+    """
+    Assign `frag_mask` strictly to the IMMEDIATELY ADJACENT valid region sharing the longest
+    border across the separating ink stroke (NEVER jumping across the canvas!).
+    Bridges the thin separating `sealed_ink` pixels strictly between `frag_mask` and `target`
+    so the merged region stays 1 single 4-connected & 8-connected component!
+    """
+    h, w = grid.shape
+    if bbox is None:
+        ys, xs = np.nonzero(frag_mask)
+        if len(ys) == 0:
+            return 0
+        r0, r1, c0, c1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+    else:
+        r0, c0, r1, c1 = bbox
+    pad = 26
+    y0, y1 = max(0, r0 - pad), min(h, r1 + pad)
+    x0, x1 = max(0, c0 - pad), min(w, c1 + pad)
+
+    sub_grid = grid[y0:y1, x0:x1]
+    sub_frag = frag_mask[y0:y1, x0:x1]
+    sub_valid = valid_ids_mask[y0:y1, x0:x1] & (~sub_frag)
+    sub_ink = sealed_ink[y0:y1, x0:x1]
+
+    target = 0
+    for rad in (6, 10, 15, 24):
+        ring = ndimage.binary_dilation(sub_frag, iterations=rad) & sub_valid
+        if np.any(ring):
+            vals, cnts = np.unique(sub_grid[ring], return_counts=True)
+            pos = vals > 0
+            if np.any(pos):
+                vals, cnts = vals[pos], cnts[pos]
+                target = int(vals[np.argmax(cnts)])
+                break
+
+    if target == 0:
+        if fallback_nearest is None:
+            _, fallback_nearest = ndimage.distance_transform_edt(~valid_ids_mask, return_indices=True)
+        fy, fx = np.nonzero(sub_frag)
+        nbrs = grid[fallback_nearest[0][y0 + fy, x0 + fx], fallback_nearest[1][y0 + fy, x0 + fx]]
+        nbrs = nbrs[nbrs > 0]
+        if len(nbrs) > 0:
+            vals, cnts = np.unique(nbrs, return_counts=True)
+            target = int(vals[np.argmax(cnts)])
+
+    if target == 0:
+        return 0
+
+    sub_grid[sub_frag] = target
+    if bridge_ink:
+        t_mask = sub_grid == target
+        dil_f = ndimage.binary_dilation(sub_frag, iterations=12)
+        dil_t = ndimage.binary_dilation(t_mask & (~sub_frag), iterations=12)
+        bridge = dil_f & dil_t & sub_ink & (sub_grid == 0)
+        sub_grid[bridge] = target
+    return target
+
+
 def _dilate_regions_under_ink(
     region_map: np.ndarray,
     ink_mask: np.ndarray,
@@ -523,75 +590,7 @@ def build_dragonfly_pack(
         cluster_names[next_cid] = cname
         next_cid += 1
 
-    # 3. Verify every region meets RT-106 (>= 10.0 CSS px @360px => r >= 21.5px @1536px)
-    min_r_px = 21.5
-    min_area_px = 1500
-
-    def classify(cur: np.ndarray) -> tuple[dict[int, tuple[int, float]], list[int]]:
-        valid: dict[int, tuple[int, float]] = {}
-        slivers: list[int] = []
-        for prop in regionprops(cur):
-            rid = int(prop.label)
-            r0, c0, r1, c1 = prop.bbox
-            sub = (cur[r0:r1, c0:c1] == rid)
-            mr, _, _ = _measure_region_edt(sub)
-            area = int(prop.area)
-            if area >= min_area_px and mr >= min_r_px:
-                valid[rid] = (area, mr)
-            else:
-                slivers.append(rid)
-        return valid, slivers
-
-    valid_map, sliver_ids = classify(clustered)
-    if sliver_ids:
-        # Keep merges strictly within the SAME specimen object & prefer same swatch!
-        for obj_id in (obj_dragonfly, obj_left_bot, obj_right_bot):
-            obj_mask = (solid_lbl == obj_id)
-            obj_valid = np.isin(clustered, list(valid_map.keys())) & obj_mask
-            if not np.any(obj_valid):
-                continue
-            _, nearest_obj = ndimage.distance_transform_edt(~obj_valid, return_indices=True)
-            for sid in sliver_ids:
-                sm = (clustered == sid) & obj_mask
-                if not np.any(sm):
-                    continue
-                nbrs = clustered[nearest_obj[0][sm], nearest_obj[1][sm]]
-                nbrs = nbrs[nbrs > 0]
-                if len(nbrs) > 0:
-                    vals, cnts = np.unique(nbrs, return_counts=True)
-                    clustered[sm] = int(vals[np.argmax(cnts)])
-
-    # 4. Sequential re-indexing 1..K + EDT anchors BEFORE dilation
-    reindexed = np.zeros_like(clustered, dtype=np.uint32)
-    regions_meta: list[dict[str, Any]] = []
-    final_id_swatch: dict[int, int] = {}
-    next_id = 1
-    for prop in sorted(regionprops(clustered), key=lambda p: -p.area):
-        rid = int(prop.label)
-        r0, c0, r1, c1 = prop.bbox
-        sub = (clustered[r0:r1, c0:c1] == rid)
-        mr, ly_loc, lx_loc = _measure_region_edt(sub)
-        css_dia = mr * 2.0 * (360.0 / w_tgt)
-        assert int(prop.area) >= min_area_px, f"Region {rid} ({cluster_names.get(rid)}) area {prop.area} < {min_area_px}"
-        assert css_dia >= 10.0, f"RT-106 violation on {rid} ({cluster_names.get(rid)}): cssDia@360={css_dia:.2f}px"
-        reindexed[clustered == rid] = next_id
-        sw = id_swatch[rid]
-        final_id_swatch[next_id] = sw
-        regions_meta.append(
-            {
-                "id": next_id,
-                "labelX": round((c0 + lx_loc) / (w_tgt - 1), 4),
-                "labelY": round((r0 + ly_loc) / (h_tgt - 1), 4),
-                "targetColorIndex": sw,
-                "areaPx": int(prop.area),
-                "maxInscribedRadiusPx": round(mr, 2),
-            }
-        )
-        next_id += 1
-
-    assert 38 <= len(regions_meta) <= 75, f"Target 38-75 regions, got {len(regions_meta)}"
-
-    # 5. Build 100% pure Press Charcoal (#1C1B19) RGBA ink overlay (`dragonfly-ink.png`, ZERO pre-tints!)
+    # 3. Build 100% pure Press Charcoal (#1C1B19) RGBA ink overlay FIRST (`dragonfly-ink.png`, ZERO pre-tints!)
     alpha_f = np.clip((228.0 - gray) / (228.0 - 70.0), 0.0, 1.0)
     alpha_u8 = np.clip(np.round((alpha_f ** 0.85) * 255.0), 0, 255).astype(np.uint8)
     alpha_u8[:12, :] = 0
@@ -610,6 +609,7 @@ def build_dragonfly_pack(
     ink_rgba[-12:, :, 3] = 0
     ink_rgba[:, :12, 3] = 0
     ink_rgba[:, -12:, 3] = 0
+    ink_a = ink_rgba[:, :, 3]
 
     ink_path = out_art_dir / "dragonfly-ink.png"
     Image.fromarray(ink_rgba, mode="RGBA").save(ink_path, format="PNG", optimize=True)
@@ -619,35 +619,271 @@ def build_dragonfly_pack(
         Path("assets-raw/art/qa-dragonfly-blank.png"), format="PNG", optimize=True
     )
 
-    # 6. 2px dilation under ink + Red-Team P2 0.0000% interior white-void closure inside ALL 3 specimens!
-    dilated = _dilate_regions_under_ink(reindexed, sealed_ink, dilation_px=2)
-    ink_a = ink_rgba[:, :, 3]
+    # 4. Split multi-component clusters BEFORE sliver absorption + absorb slivers STRICTLY into touching neighbors!
+    min_r_px = 21.5
+    min_area_px = 1500
+    sub_ink_full = ((ink_a >= 40) | sealed_ink) & all_specimens_solid
+
+    for prop in list(regionprops(clustered)):
+        rid = int(prop.label)
+        r0, c0, r1, c1 = prop.bbox
+        sub_m = clustered[r0:r1, c0:c1] == rid
+        clbl, ncomp = label(sub_m, connectivity=1, return_num=True)
+        if ncomp > 1:
+            comps = sorted(regionprops(clbl), key=lambda q: -q.area)
+            for comp in comps[1:]:
+                new_id = next_cid
+                next_cid += 1
+                cm = clbl == comp.label
+                clustered[r0:r1, c0:c1][cm] = new_id
+                id_swatch[new_id] = id_swatch[rid]
+                cluster_names[new_id] = f"{cluster_names.get(rid, 'r')}-split"
+
+    def classify(cur: np.ndarray) -> tuple[dict[int, tuple[int, float]], list[int]]:
+        valid: dict[int, tuple[int, float]] = {}
+        slivers: list[int] = []
+        for prop in regionprops(cur):
+            rid = int(prop.label)
+            r0, c0, r1, c1 = prop.bbox
+            sub = cur[r0:r1, c0:c1] == rid
+            mr, _, _ = _measure_region_edt(sub)
+            area = int(prop.area)
+            if area >= min_area_px and mr >= min_r_px:
+                valid[rid] = (area, mr)
+            else:
+                slivers.append(rid)
+        return valid, slivers
+
+    for _sweep in range(4):
+        valid_map, sliver_ids = classify(clustered)
+        if not sliver_ids:
+            break
+        valid_keys = list(valid_map.keys())
+        all_valid_mask = np.isin(clustered, valid_keys)
+        obj_valid_masks = {
+            oid: (all_valid_mask & (solid_lbl == oid))
+            for oid in (obj_dragonfly, obj_left_bot, obj_right_bot)
+        }
+        obj_nearest = {
+            oid: ndimage.distance_transform_edt(~m, return_indices=True)[1]
+            for oid, m in obj_valid_masks.items()
+            if np.any(m)
+        }
+        sliver_props = [p for p in regionprops(clustered) if int(p.label) in set(sliver_ids)]
+        for p in sorted(sliver_props, key=lambda q: -int(q.area)):
+            sid = int(p.label)
+            r0, c0, r1, c1 = p.bbox
+            sub_sm = clustered[r0:r1, c0:c1] == sid
+            if not np.any(sub_sm):
+                continue
+            ys_l, xs_l = np.nonzero(sub_sm)
+            obj_id = int(solid_lbl[r0 + ys_l[0], c0 + xs_l[0]])
+            ovm = obj_valid_masks.get(obj_id, all_valid_mask)
+            if not np.any(ovm):
+                ovm = all_valid_mask
+            sm_full = np.zeros_like(clustered, dtype=bool)
+            sm_full[r0:r1, c0:c1] = sub_sm
+            _absorb_fragment_into_touching_neighbor(
+                clustered,
+                sm_full,
+                sub_ink_full,
+                ovm,
+                bridge_ink=True,
+                bbox=(r0, c0, r1, c1),
+                fallback_nearest=obj_nearest.get(obj_id),
+            )
+
+    # Cap <= 70 regions by merging smallest strictly into an immediately touching neighbor in the same specimen
+    valid_map, _ = classify(clustered)
+    while len(valid_map) > 70:
+        smallest = min(valid_map.keys(), key=lambda k: valid_map[k][0])
+        sm = clustered == smallest
+        ys_s, xs_s = np.nonzero(sm)
+        obj_id = int(solid_lbl[ys_s[0], xs_s[0]])
+        obj_valid = np.isin(clustered, [k for k in valid_map if k != smallest]) & (solid_lbl == obj_id)
+        if not np.any(obj_valid):
+            obj_valid = np.isin(clustered, [k for k in valid_map if k != smallest])
+        _absorb_fragment_into_touching_neighbor(clustered, sm, sub_ink_full, obj_valid, bridge_ink=True)
+        valid_map, _ = classify(clustered)
+
+    # 5. 2px dilation under ink + Red-Team P2 0.0000% interior white-void closure inside ALL 3 specimens!
+    dilated = _dilate_regions_under_ink(clustered, sealed_ink, dilation_px=2)
     interior_solid = ndimage.binary_fill_holes((dilated > 0) | (ink_a >= 40)) & all_specimens_solid
     interior_white = interior_solid & (dilated == 0) & (ink_a < 180)
     if np.any(interior_white):
         for obj_id in (obj_dragonfly, obj_left_bot, obj_right_bot):
-            obj_mask = (solid_lbl == obj_id)
+            obj_mask = solid_lbl == obj_id
             obj_void = interior_white & obj_mask
             obj_valid = (dilated > 0) & obj_mask
             if np.any(obj_void) and np.any(obj_valid):
                 _, n_idx = ndimage.distance_transform_edt(~obj_valid, return_indices=True)
                 dilated[obj_void] = dilated[n_idx[0][obj_void], n_idx[1][obj_void]]
 
-    rem_voids = interior_solid & (dilated == 0) & (ink_a < 40)
-    assert int(rem_voids.sum()) == 0, f"Found {int(rem_voids.sum())} stray white interior pixels!"
+    # 6. HARD [S4-V3-DRAGONFLY-REGIONS] SINGLE-COMPONENT TOPOLOGY ENFORCEMENT ON FINAL `dilated`!
+    #    Guarantees MULTI_ISLAND_4CONN == 0 AND MULTI_ISLAND_8CONN == 0 (100% local bbox ops = <2s!).
+    for _pass in range(8):
+        changed = False
+        props_now = sorted(regionprops(dilated), key=lambda q: -q.area)
+        total_rids = len(props_now)
+        for prop in props_now:
+            rid = int(prop.label)
+            br0, bc0, br1, bc1 = prop.bbox
+            sub_m = dilated[br0:br1, bc0:bc1] == rid
+            if not np.any(sub_m):
+                continue
+            clbl, ncomp = label(sub_m, connectivity=1, return_num=True)
+            if ncomp <= 1:
+                continue
+            comps = sorted(regionprops(clbl), key=lambda q: -q.area)
+            for comp in comps[1:]:
+                cr0, cc0, cr1, cc1 = comp.bbox
+                gr0, gc0, gr1, gc1 = br0 + cr0, bc0 + cc0, br0 + cr1, bc0 + cc1
+                frag_loc = clbl[cr0:cr1, cc0:cc1] == comp.label
+                pad = 28
+                y0, y1 = max(0, gr0 - pad), min(h_tgt, gr1 + pad)
+                x0, x1 = max(0, gc0 - pad), min(w_tgt, gc1 + pad)
 
+                sub_frag = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+                sub_frag[gr0 - y0 : gr1 - y0, gc0 - x0 : gc1 - x0] = frag_loc
+
+                sub_main = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+                iy0, ix0 = max(br0, y0), max(bc0, x0)
+                iy1, ix1 = min(br1, y1), min(bc1, x1)
+                if iy1 > iy0 and ix1 > ix0:
+                    sub_main[iy0 - y0 : iy1 - y0, ix0 - x0 : ix1 - x0] = (
+                        clbl[iy0 - br0 : iy1 - br0, ix0 - bc0 : ix1 - bc0] == comps[0].label
+                    )
+
+                sub_ink = sub_ink_full[y0:y1, x0:x1]
+                sub_grid = dilated[y0:y1, x0:x1]
+                merged_ok = False
+                if np.any(sub_main):
+                    bridge_zone = (
+                        ndimage.binary_dilation(sub_frag, iterations=14)
+                        & ndimage.binary_dilation(sub_main, iterations=14)
+                        & sub_ink
+                    )
+                    if np.any(bridge_zone):
+                        trial = (sub_grid == rid) | bridge_zone
+                        tlbl, _ = label(trial, connectivity=1, return_num=True)
+                        fy, fx = np.nonzero(sub_frag)
+                        my, mx = np.nonzero(sub_main)
+                        if int(tlbl[fy[0], fx[0]]) == int(tlbl[my[0], mx[0]]):
+                            sub_grid[bridge_zone] = rid
+                            merged_ok = True
+                            changed = True
+                if not merged_ok:
+                    mr_f, _, _ = _measure_region_edt(frag_loc)
+                    if int(comp.area) >= min_area_px and mr_f >= min_r_px and total_rids < 72:
+                        new_id = next_cid
+                        next_cid += 1
+                        total_rids += 1
+                        dilated[gr0:gr1, gc0:gc1][frag_loc] = new_id
+                        id_swatch[new_id] = id_swatch.get(rid, 3)
+                        cluster_names[new_id] = f"{cluster_names.get(rid, 'r')}-iso"
+                    else:
+                        # Local-window absorption strictly into touching neighbor (ZERO full-canvas allocation!)
+                        sub_other = (sub_grid > 0) & (~sub_frag) & (sub_grid != rid)
+                        target = 0
+                        for rad in (6, 12, 20, 28):
+                            ring = ndimage.binary_dilation(sub_frag, iterations=rad) & sub_other
+                            if np.any(ring):
+                                vals, cnts = np.unique(sub_grid[ring], return_counts=True)
+                                target = int(vals[np.argmax(cnts)])
+                                break
+                        if target > 0:
+                            sub_grid[sub_frag] = target
+                            t_mask = sub_grid == target
+                            bridge = (
+                                ndimage.binary_dilation(sub_frag, iterations=10)
+                                & ndimage.binary_dilation(t_mask & (~sub_frag), iterations=10)
+                                & sub_ink
+                                & (sub_grid == 0)
+                            )
+                            sub_grid[bridge] = target
+                        elif int(comp.area) < 100:
+                            sub_grid[sub_frag] = 0
+                    changed = True
+        if not changed:
+            break
+
+    rem_voids = interior_solid & (dilated == 0) & (ink_a < 40)
+    if np.any(rem_voids):
+        for obj_id in (obj_dragonfly, obj_left_bot, obj_right_bot):
+            obj_mask = solid_lbl == obj_id
+            obj_void = rem_voids & obj_mask
+            obj_valid = (dilated > 0) & obj_mask
+            if np.any(obj_void) and np.any(obj_valid):
+                _, n_idx = ndimage.distance_transform_edt(~obj_valid, return_indices=True)
+                dilated[obj_void] = dilated[n_idx[0][obj_void], n_idx[1][obj_void]]
+    assert int((interior_solid & (dilated == 0) & (ink_a < 40)).sum()) == 0, "Stray white interior pixels remain!"
+
+    # 7. Sequential re-indexing 1..K + STRICT INK-FREE OPEN-POCKET EDT LABEL ANCHOR PLACEMENT!
+    ink_bin = (ink_a >= 40).astype(np.float64)
+    ink_pct29_map = ndimage.uniform_filter(ink_bin, size=29, mode="constant", cval=1.0) * 100.0
+    ink_clear = ink_a < 40
+
+    reindexed = np.zeros_like(dilated, dtype=np.uint32)
     final_regions: list[dict[str, Any]] = []
-    for r in regions_meta:
-        rid = r["id"]
-        lx_px = int(round(r["labelX"] * (w_tgt - 1)))
-        ly_px = int(round(r["labelY"] * (h_tgt - 1)))
-        assert int(dilated[ly_px, lx_px]) == rid, f"EDT anchor mismatch on region {rid}"
-        r["areaPx"] = int(np.sum(dilated == rid))
-        final_regions.append(r)
+    final_id_swatch: dict[int, int] = {}
+    multi_4conn = 0
+    multi_8conn = 0
+    worst_ink29 = 0.0
+    next_id = 1
+    for prop in sorted(regionprops(dilated), key=lambda p: -p.area):
+        rid = int(prop.label)
+        r0, c0, r1, c1 = prop.bbox
+        sub_full = dilated[r0:r1, c0:c1] == rid
+        mr_full, _, _ = _measure_region_edt(sub_full)
+        css_dia = mr_full * 2.0 * (360.0 / w_tgt)
+        assert int(prop.area) >= min_area_px, f"Region {rid} ({cluster_names.get(rid)}) area {prop.area} < {min_area_px}"
+        assert css_dia >= 10.0, f"RT-106 violation on {rid} ({cluster_names.get(rid)}): cssDia@360={css_dia:.2f}px"
+
+        clbl4, _ = label(sub_full, connectivity=1, return_num=True)
+        if len([q for q in regionprops(clbl4) if q.area >= 100]) > 1:
+            multi_4conn += 1
+        clbl8, _ = label(sub_full, connectivity=2, return_num=True)
+        if len([q for q in regionprops(clbl8) if q.area >= 100]) > 1:
+            multi_8conn += 1
+
+        sub_open = sub_full & ink_clear[r0:r1, c0:c1]
+        if not np.any(sub_open):
+            sub_open = sub_full
+        edt_open = ndimage.distance_transform_edt(np.pad(sub_open, 1))[1:-1, 1:-1]
+        sub_ink29 = ink_pct29_map[r0:r1, c0:c1]
+        oy_l, ox_l = np.nonzero(sub_open)
+        ink_vals = sub_ink29[oy_l, ox_l]
+        edt_vals = edt_open[oy_l, ox_l]
+        min_ink = float(ink_vals.min())
+        best_cands = np.nonzero(ink_vals <= min_ink + 0.5)[0]
+        best_idx = int(best_cands[int(np.argmax(edt_vals[best_cands]))])
+        ly_px = int(r0 + oy_l[best_idx])
+        lx_px = int(c0 + ox_l[best_idx])
+        worst_ink29 = max(worst_ink29, float(ink_pct29_map[ly_px, lx_px]))
+
+        reindexed[dilated == rid] = next_id
+        assert int(reindexed[ly_px, lx_px]) == next_id, f"EDT anchor mismatch on region {next_id}"
+        sw = id_swatch[rid]
+        final_id_swatch[next_id] = sw
+        final_regions.append(
+            {
+                "id": next_id,
+                "labelX": round(lx_px / (w_tgt - 1), 4),
+                "labelY": round(ly_px / (h_tgt - 1), 4),
+                "targetColorIndex": sw,
+                "areaPx": int(prop.area),
+                "maxInscribedRadiusPx": round(mr_full, 2),
+            }
+        )
+        next_id += 1
+
+    assert multi_4conn == 0 and multi_8conn == 0, f"[S4-V3-DRAGONFLY-REGIONS] multi4={multi_4conn}, multi8={multi_8conn}"
+    assert 38 <= len(final_regions) <= 75, f"Target 38-75 regions, got {len(final_regions)}"
 
     used_swatches = sorted({r["targetColorIndex"] for r in final_regions})
     assert used_swatches == [1, 2, 3, 4, 5, 6, 7, 8], f"Expected all 8 swatches used, got {used_swatches}"
 
+    dilated = reindexed
     rmap_path = out_art_dir / "dragonfly-region-map.png"
     Image.fromarray(_pack_rgb(dilated), mode="RGB").save(rmap_path, format="PNG", compress_level=9)
 

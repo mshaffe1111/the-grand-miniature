@@ -3,7 +3,7 @@
  * Game #33: Clockwork Tectonic (Classic Suguru / Tectonic) — Engine & DOM Verification Suite
  *
  * Verifies:
- *  - All 8 solver-proven unique boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy)
+ *  - All 12 solver-proven unique boards (4x 5x5 Breezy, 4x 6x6 Medium, 4x 7x7 Spicy)
  *    have orthogonally connected 1..5 chambers, valid 1..K solution per chamber,
  *    zero 8-way touching equal digits, proper non-adjacent chamber coloring, and solve to 100%
  *  - Chamber duplicate & 8-way diagonal neighbor duplicate detection
@@ -12,7 +12,7 @@
  *  - PaperLogicPad spec (`logicMode: 'sudoku-6'`, exact `maxDigit: 5` -> zero dead '6' key!)
  *  - Physical Desktop PC keyboard (`Arrow*`, `1..5`, `Backspace`, `P`/`N` + `defaultPrevented` guard)
  *  - Zero-Softlock Play Again / Reset (`handle.reset()` AND `savedState: solved -> null` while `solved={true}`)
- *  - Post-solve `Next Board (2/8) →` switcher, zero `<input>`, zero OS emoji
+ *  - Post-solve `Next Board (2/12) →` switcher, zero `<input>`, zero OS emoji
  */
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -70,15 +70,15 @@ function makeSolvedTectonicState(
 }
 
 describe('Game #33 — Clockwork Tectonic (Suguru Math, Proper Coloring & Engine)', () => {
-  it('ships 8 unique boards (3x 5x5, 3x 6x6, 2x 7x7) with connected 1..5 chambers, proper graph-coloring, and 100% solve', () => {
+  it('ships 12 unique boards (4x 5x5, 4x 6x6, 4x 7x7) with connected 1..5 chambers, proper graph-coloring, and 100% solve', () => {
     const pool = getClockworkTectonicSeedPool();
-    expect(pool).toHaveLength(8);
-    expect(new Set(pool.map((b) => b.id)).size).toBe(8);
+    expect(pool).toHaveLength(12);
+    expect(new Set(pool.map((b) => b.id)).size).toBe(12);
 
     const dims = pool.map((b) => `${b.rows}x${b.cols}`);
-    expect(dims.filter((d) => d === '5x5')).toHaveLength(3);
-    expect(dims.filter((d) => d === '6x6')).toHaveLength(3);
-    expect(dims.filter((d) => d === '7x7')).toHaveLength(2);
+    expect(dims.filter((d) => d === '5x5')).toHaveLength(4);
+    expect(dims.filter((d) => d === '6x6')).toHaveLength(4);
+    expect(dims.filter((d) => d === '7x7')).toHaveLength(4);
 
     for (const board of pool) {
       expect(board.maxRegionSize).toBe(5);
@@ -290,6 +290,9 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
     };
     const channel = createLiveKeyboardChannel();
     const kbSpecRef: { current: ShellKeyboardSpec | null } = { current: null };
+    const stripRef: { current: { label: string; text: string; counter?: string } | null } = {
+      current: null,
+    };
     const onStateChange = vi.fn();
 
     act(() => {
@@ -305,7 +308,9 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
             kbSpecRef.current = spec;
           },
           onCapabilitiesChange: vi.fn(),
-          onContextStripChange: vi.fn(),
+          onContextStripChange: (strip) => {
+            stripRef.current = strip;
+          },
           onPlayFoley: vi.fn(),
           onSolved: vi.fn(),
           registerHandle: vi.fn(),
@@ -318,6 +323,10 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
     expect(kbSpecRef.current?.kind).toBe('logic-pad');
     expect(kbSpecRef.current?.logicMode).toBe('sudoku-6');
     expect(kbSpecRef.current?.maxDigit).toBe(5);
+    // [P1-MAJOR-A2P07-HEADER-RANGE]: Header range derives dynamically from board max chamber size (1-5),
+    // never from the initially selected 4-cell chamber!
+    expect(stripRef.current?.label).toBe('CHAMBER 1–5 · #1/12');
+    expect(stripRef.current?.text).toContain('This chamber: 1–4');
     expect(/[\u{1F300}-\u{1FAFF}\u{26FA}\u{2B50}]/u.test(host.textContent ?? '')).toBe(false);
 
     // Place digit 1 via PaperLogicPad into initial selected open cell
@@ -354,7 +363,7 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
     expect(onStateChange.mock.calls.length).toBe(prevCalls);
   });
 
-  it('solves cleanly, switches Next Board (2/8) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
+  it('solves cleanly, switches Next Board (2/12) ->, and NEVER softlocks on handle.reset() or savedState: solved -> null', () => {
     const board: ClockworkTectonicData = {
       ...CLOCKWORK_TECTONIC_SEED_BOARDS[0],
       kind: 'clockwork-tectonic',
@@ -419,7 +428,7 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
         ?.getAttribute('data-cell-value'),
     ).toBe('0');
 
-    // Fresh mount hydrated from solvedState -> Next Board (2/8) -> advances to ct-02-quartz-seams
+    // Fresh mount hydrated from solvedState -> Next Board (2/12) -> advances to ct-02-quartz-seams
     act(() => {
       root.unmount();
     });
@@ -427,7 +436,7 @@ describe('Game #33 — ClockworkTectonicView (maxDigit=5 PaperLogicPad, Keyboard
     renderWith(solvedState, true);
     const nextBtn = host.querySelector('[data-tectonic-next="true"]') as HTMLButtonElement;
     expect(nextBtn).not.toBeNull();
-    expect(nextBtn.textContent).toContain('Next Board (2/8)');
+    expect(nextBtn.textContent).toContain('Next Board (2/12)');
     act(() => {
       nextBtn.click();
     });

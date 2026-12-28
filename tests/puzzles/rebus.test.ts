@@ -180,4 +180,33 @@ describe('Rebus Gallery Engine', () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it('[P2-POLISH-V3P09-REBUS-DUPE-BONUS]: Vol. 3 Rebus bonus pool deduplicates BROKEN RECORD against primary cards and keeps 2 unseen cards', async () => {
+    const { getVol3RebusReplayPool } = await import('../../src/puzzles/shared/vol3ReplayBank');
+    const primaryVol3: RebusData = {
+      id: 'v3-p09-rebus',
+      kind: 'rebus',
+      title: 'Conservatory Sight-Puns',
+      subtitle: 'Issue 3 primary rebus',
+      items: [
+        {
+          id: 'v3-rb01-broken-record',
+          layoutType: 'split',
+          primaryText: 'REC',
+          secondaryText: 'ORD',
+          accentHex: '#1C1B19',
+          acceptedAnswers: ['BROKEN RECORD', 'A BROKEN RECORD'],
+          hint: 'Scratched 78 RPM disc.',
+          revealNote: 'Split in two.',
+        },
+      ],
+    };
+    const pool = getVol3RebusReplayPool(primaryVol3);
+    expect(pool.length).toBeGreaterThanOrEqual(2);
+    const bonusAnswers = pool[1].items.flatMap((it) => it.acceptedAnswers.map((a) => a.toUpperCase()));
+    expect(pool[1].items).toHaveLength(2);
+    expect(bonusAnswers).not.toContain('BROKEN RECORD');
+    expect(bonusAnswers).toContain('READ BETWEEN THE LINES');
+    expect(bonusAnswers).toContain('BROKEN HEART');
+  });
 });

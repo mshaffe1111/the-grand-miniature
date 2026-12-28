@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -28,7 +29,7 @@ import {
 export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, CryptogramState>> = ({
   puzzle: rawPuzzle,
   savedState,
-  solved: _externalSolved,
+  solved: externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -93,6 +94,15 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     [puzzle, state.entryIndex],
   );
   const isEntrySolved = isCryptogramEntrySolved(state, puzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: isEntrySolved,
+    healKey: `${puzzle.id}:${state.entryIndex}`,
+    getEnvelope: () => stateRef.current,
+    getProgressPercent: () => computeCryptogramProgressPercent(stateRef.current, puzzle),
+    onStateChange,
+  });
   const dupes = useMemo(() => findDuplicatePlainMappings(state.mappings), [state.mappings]);
   const keyStates = useMemo(() => computeCryptogramKeyboardStates(state), [state]);
 

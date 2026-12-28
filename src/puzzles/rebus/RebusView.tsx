@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   PRINT_PALETTE,
   PRINT_TYPOGRAPHY,
@@ -314,10 +315,18 @@ const RebusTypographicPlate: React.FC<{
     }
 
     case 'inside': {
-      // Bonus sight-pun rb07-between-us: bold Press Charcoal U and S bracketing Ruby JUST (U [JUST] S)
-      if (item.id === 'rb07-between-us' && item.primaryText.length === 2 && item.secondaryText) {
+      // Bonus sight-puns with explicit split outer brackets (e.g. U [JUST] S or PO [P P] D)
+      const hasSplitOuter = item.primaryText.includes('|') && Boolean(item.secondaryText);
+      if (
+        (item.id === 'rb07-between-us' && item.primaryText.length === 2 && item.secondaryText) ||
+        hasSplitOuter
+      ) {
+        const [outerLeft, outerRight] = hasSplitOuter
+          ? item.primaryText.split('|')
+          : [item.primaryText[0], item.primaryText[1]];
         return (
           <div
+            data-rebus-nested="true"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -328,13 +337,13 @@ const RebusTypographicPlate: React.FC<{
             <span
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                fontSize: compact ? '40px' : '52px',
+                fontSize: compact ? '38px' : '48px',
                 fontWeight: 900,
                 lineHeight: 1,
                 color: PRINT_PALETTE.ink,
               }}
             >
-              {item.primaryText[0]}
+              {outerLeft}
             </span>
             <span
               style={{
@@ -361,13 +370,13 @@ const RebusTypographicPlate: React.FC<{
             <span
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                fontSize: compact ? '40px' : '52px',
+                fontSize: compact ? '38px' : '48px',
                 fontWeight: 900,
                 lineHeight: 1,
                 color: PRINT_PALETTE.ink,
               }}
             >
-              {item.primaryText[1]}
+              {outerRight}
             </span>
           </div>
         );
@@ -735,6 +744,280 @@ const RebusTypographicPlate: React.FC<{
         );
       }
 
+      // [P1][S4-MEGA-REBUS-REPEAT-X3]: Bespoke single-occurrence editorial layouts for Mega Pack #4 sight-puns
+      const sec = item.secondaryText ?? '';
+      if (sec.startsWith('row:')) {
+        const rowCount = Math.max(2, Math.min(12, Number(sec.slice(4)) || 7));
+        return (
+          <div
+            data-rebus-mode="repeated-row"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: compact ? '8px' : '12px',
+              flexWrap: 'nowrap',
+            }}
+          >
+            {Array.from({ length: rowCount }, (_, idx) => (
+              <span
+                key={idx}
+                style={{
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: compact ? '26px' : '34px',
+                  fontWeight: 900,
+                  lineHeight: 1,
+                  color: idx % 2 === 0 ? accent : PRINT_PALETTE.ink,
+                }}
+              >
+                {item.primaryText}
+              </span>
+            ))}
+          </div>
+        );
+      }
+
+      if (sec === 'giant') {
+        return (
+          <div
+            data-rebus-mode="giant"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '52px' : '68px',
+                fontWeight: 900,
+                lineHeight: 0.95,
+                letterSpacing: '0.06em',
+                color: accent,
+                textShadow: '0 2px 0 rgba(28, 27, 25, 0.16)',
+              }}
+            >
+              {item.primaryText}
+            </span>
+          </div>
+        );
+      }
+
+      if (sec.startsWith('beside:')) {
+        const rightText = sec.slice(7) || item.primaryText;
+        return (
+          <div
+            data-rebus-mode="side-by-side"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: compact ? '16px' : '24px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '28px' : '36px',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                color: PRINT_PALETTE.ink,
+              }}
+            >
+              {item.primaryText}
+            </span>
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '28px' : '36px',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                color: accent,
+              }}
+            >
+              {rightText}
+            </span>
+          </div>
+        );
+      }
+
+      if (sec === 'blank') {
+        return (
+          <div
+            data-rebus-mode="word-plus-blank"
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              gap: compact ? '12px' : '16px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '28px' : '36px',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                color: accent,
+                lineHeight: 1,
+              }}
+            >
+              {item.primaryText}
+            </span>
+            <span
+              aria-label="blank line"
+              style={{
+                display: 'inline-block',
+                width: compact ? '78px' : '104px',
+                height: '3px',
+                marginBottom: '4px',
+                backgroundColor: PRINT_PALETTE.ink,
+              }}
+            />
+          </div>
+        );
+      }
+
+      if (sec === 'outside-box') {
+        return (
+          <div
+            data-rebus-mode="outside-box"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: compact ? '12px' : '16px',
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                width: compact ? '62px' : '78px',
+                height: compact ? '48px' : '58px',
+                borderWidth: '2.5px',
+                borderStyle: 'solid',
+                borderColor: PRINT_PALETTE.ink,
+                boxShadow: 'inset 0 0 0 2.5px #F7F3E9, inset 0 0 0 4px #9B7426',
+                backgroundColor: PRINT_PALETTE.paperWarm,
+              }}
+            />
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '28px' : '36px',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                color: accent,
+              }}
+            >
+              {item.primaryText}
+            </span>
+          </div>
+        );
+      }
+
+      if (sec === 'ascend') {
+        const ascendingChars = Array.from(item.primaryText).reverse();
+        return (
+          <div
+            data-rebus-mode="vertical-ascend"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: compact ? '10px' : '14px',
+            }}
+          >
+            <svg
+              width={compact ? '22' : '26'}
+              height={compact ? '84' : '100'}
+              viewBox="0 0 26 100"
+              aria-hidden="true"
+            >
+              <line
+                x1="13"
+                y1="92"
+                x2="13"
+                y2="12"
+                stroke="#9B7426"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+              <polyline
+                points="6,20 13,9 20,20"
+                fill="none"
+                stroke="#9B7426"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0px',
+              }}
+            >
+              {ascendingChars.map((ch, idx) => (
+                <span
+                  key={idx}
+                  style={{
+                    fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                    fontSize: compact ? '17px' : '21px',
+                    fontWeight: 900,
+                    lineHeight: 1.02,
+                    color: idx === 0 ? accent : PRINT_PALETTE.ink,
+                  }}
+                >
+                  {ch}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      if (sec === 'misspelled') {
+        return (
+          <div
+            data-rebus-mode="misspelled"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '2px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: compact ? '32px' : '42px',
+                fontWeight: 800,
+                letterSpacing: '0.06em',
+                color: PRINT_PALETTE.ink,
+                lineHeight: 1.05,
+              }}
+            >
+              {item.primaryText}
+            </span>
+            <svg
+              width={compact ? '148' : '188'}
+              height="10"
+              viewBox="0 0 188 10"
+              aria-hidden="true"
+            >
+              <path
+                d="M 2 6 Q 10 1 18 6 T 34 6 T 50 6 T 66 6 T 82 6 T 98 6 T 114 6 T 130 6 T 146 6 T 162 6 T 178 6 T 186 6"
+                fill="none"
+                stroke={accent}
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        );
+      }
+
       const count = Math.max(2, Math.min(4, Number(item.secondaryText) || 3));
       const labels = item.secondaryText && Number.isNaN(Number(item.secondaryText))
         ? [item.primaryText, item.secondaryText]
@@ -820,6 +1103,15 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
   const activeItem = activePuzzle.items[state.activeIndex] ?? activePuzzle.items[0];
   const isCardSolved = activeItem ? state.solvedIds.includes(activeItem.id) : false;
   const isAllSolved = isRebusGallerySolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow: isAllSolved,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeRebusProgressPercent(stateRef.current, activePuzzleRef.current),
+    onStateChange,
+  });
   const isHintShown = activeItem ? state.hintShownIds.includes(activeItem.id) : false;
 
   const persistState = useCallback(

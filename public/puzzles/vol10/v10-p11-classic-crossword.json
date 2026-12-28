@@ -1,0 +1,131 @@
+{
+  "id": "v10-p11-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Milestone Finale 7\u00d77: Golden Stirrup",
+  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing STIRRUP and PERCH\u2014fourteen fresh everyday words pushing the omnibus to 528 unique CW words!",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "ORB####",
+    "NEAP###",
+    "UNSET##",
+    "STIRRUP",
+    "##SCARE",
+    "###HISS",
+    "####TAT"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "ORB",
+      "clue": "Glowing round amber lantern\u2014or royal golden sphere"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "NEAP",
+      "clue": "Gentle minimal ocean tide\u2014opposite of a spring tide"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "UNSET",
+      "clue": "Not yet mounted in gold\u2014like a loose gem on a bench"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "STIRRUP",
+      "clue": "Brass loop supporting a carousel rider's boot"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "SCARE",
+      "clue": "Playful spookhouse startle along the twilight midway"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "HISS",
+      "clue": "Soft pressurized steam sound escaping calliope valves"
+    },
+    {
+      "number": 13,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "TAT",
+      "clue": "Tit for ___\u2014or hand-knot delicate vintage lace trim"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "ONUS",
+      "clue": "Weighty burden of proof resting on a clever sleuth"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "RENT",
+      "clue": "Monthly booth fee\u2014or a jagged tear in tent canvas"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "BASIS",
+      "clue": "Solid logical foundation backing every fair deduction"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "PERCH",
+      "clue": "High painted wooden seat\u2014or classic freshwater fish"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "TRAIT",
+      "clue": "Distinguishing habit helping identify a clever suspect"
+    },
+    {
+      "number": 9,
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "URSA",
+      "clue": "Starry bear constellation shining above our fairground"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "PEST",
+      "clue": "Mischievous carnival prankster hiding odd props about"
+    }
+  ]
+}

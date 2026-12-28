@@ -15,6 +15,7 @@ Deterministic Compiler & Math Certifier for Volume 3:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -36,17 +37,74 @@ from solve_nonogram import validate_nonogram_data  # noqa: E402
 from validate_crossword import validate_crossword_data  # noqa: E402
 
 
-# Calibrated coordinates for all 8 painted absurdities on v3_p02_whats_wrong_v2 (1600x1200)
-TYPEWRITER_TARGET_COORDS: dict[str, tuple[float, float, float]] = {
-    "tw-tablecloth": (0.430, 0.205, 0.115),
-    "tw-penguin": (0.080, 0.565, 0.080),
-    "tw-duck": (0.755, 0.295, 0.082),
-    "tw-marshmallow": (0.558, 0.335, 0.075),
-    "tw-watermelon": (0.305, 0.425, 0.085),
-    "tw-cherry": (0.425, 0.875, 0.082),
-    "tw-gnome": (0.678, 0.765, 0.085),
-    "tw-icecream": (0.895, 0.470, 0.085),
-}
+# [P1-MAJOR-V3P02-ADULT-CHALLENGE-AND-VOID] Calibrated coordinates for Portrait 3:4 (1536x2048)
+# Camouflaged Antique Brass/Sepia/Walnut Typewriter Hall — 8 subtle adult 2x-zoom discoveries!
+TYPEWRITER_CAMO_TARGETS: list[dict[str, Any]] = [
+    {
+        "id": "tw-submarine",
+        "x": 0.375,
+        "y": 0.175,
+        "radius": 0.095,
+        "label": "Paper-Bail Submarine",
+        "caption": "Riveted antique brass submarine masquerading calmly as the paper-bail weight.",
+    },
+    {
+        "id": "tw-croissant",
+        "x": 0.805,
+        "y": 0.175,
+        "radius": 0.082,
+        "label": "Flaky Croissant Knob",
+        "caption": "Someone bolted a golden café croissant right onto the right platen axle.",
+    },
+    {
+        "id": "tw-snail",
+        "x": 0.320,
+        "y": 0.405,
+        "radius": 0.088,
+        "label": "Ribbon-Spool Snail",
+        "caption": "No wonder copy runs late—a spiral brass snail is napping inside the left spool.",
+    },
+    {
+        "id": "tw-portafilter",
+        "x": 0.790,
+        "y": 0.345,
+        "radius": 0.105,
+        "label": "Espresso Return Lever",
+        "caption": "Carriage return doubled as a brass espresso portafilter for the midnight shift.",
+    },
+    {
+        "id": "tw-pennyfarthing",
+        "x": 0.235,
+        "y": 0.670,
+        "radius": 0.092,
+        "label": "Penny-Farthing Gear",
+        "caption": "A miniature high-wheel bicycle quietly pedaling inside the brass escapement train.",
+    },
+    {
+        "id": "tw-violin",
+        "x": 0.585,
+        "y": 0.595,
+        "radius": 0.105,
+        "label": "Type-Basket Violin",
+        "caption": "Antique walnut fiddle tucked cleanly among the fanned bronze striker bars.",
+    },
+    {
+        "id": "tw-divinghelmet",
+        "x": 0.165,
+        "y": 0.830,
+        "radius": 0.095,
+        "label": "Diving-Helmet Inkwell",
+        "caption": "Deep-sea copper diving helmet standing guard as the hinged inkwell lid.",
+    },
+    {
+        "id": "tw-pizza",
+        "x": 0.805,
+        "y": 0.890,
+        "radius": 0.100,
+        "label": "Sepia Pizza Shim",
+        "caption": "Deadline supper disguised in vintage ink-sepia right on the brass guide tray.",
+    },
+]
 
 
 def _convert_crossword(raw: dict[str, Any], out_id: str, kind: str) -> dict[str, Any]:
@@ -94,37 +152,35 @@ def _build_latin_connections_order(categories: list[dict[str, Any]]) -> list[str
     return order
 
 
-def compile_typewriter_whats_wrong(raw_page: dict[str, Any], out_dir: Path) -> None:
+def compile_typewriter_whats_wrong(
+    raw_page: dict[str, Any],
+    out_dir: Path,
+    *,
+    src_path: Path | None = None,
+    force_refresh: bool = False,
+) -> None:
     raw_out = REPO_ROOT / "assets-raw/art/vol3-typewriter-whats-wrong.png"
     pub_out = REPO_ROOT / "public/assets/art/vol3-typewriter-whats-wrong.webp"
     thumb_out = REPO_ROOT / "public/assets/art/thumbs/v3-p02.webp"
-    if pub_out.exists() and raw_out.exists() and thumb_out.exists():
+    if not force_refresh and src_path is None and pub_out.exists() and raw_out.exists() and thumb_out.exists():
         im = Image.open(raw_out).convert("RGB")
     else:
-        src = Path(
-            r"C:\Users\mshaf\.gemini\antigravity\brain\d0e3b144-68a0-4b64-84e7-00b2e38a3efa\v3_p02_whats_wrong_v2_1798439960344.jpg"
+        src = src_path or Path(
+            r"C:\Users\mshaf\.gemini\antigravity\brain\d0e3b144-68a0-4b64-84e7-00b2e38a3efa\vol3_typewriter_portrait_camo_1798451162645.jpg"
         )
-        im = Image.open(src).convert("RGB").resize((1600, 1200), Image.Resampling.LANCZOS)
+        # Strict Portrait 3:4 (1536x2048) full-bleed so Mobile Portrait fills edge-to-edge with zero vertical void!
+        im = Image.open(src).convert("RGB").resize((1536, 2048), Image.Resampling.LANCZOS)
         im.save(raw_out, format="PNG", optimize=True)
         im.save(pub_out, format="WEBP", quality=90, method=6)
-        im.resize((640, 480), Image.Resampling.LANCZOS).save(thumb_out, format="WEBP", quality=88, method=6)
+        # Full-bleed 4:3 gallery thumbnail centered on the dramatic upper-middle typewriter heart (y=0.14..0.70)!
+        tw_crop = im.crop((0, int(2048 * 0.14), 1536, int(2048 * 0.14) + 1152)).resize(
+            (640, 480), Image.Resampling.LANCZOS
+        )
+        tw_crop.save(thumb_out, format="WEBP", quality=88, method=6)
 
     w, h = im.size
     min_side = min(w, h)
-    targets: list[dict[str, Any]] = []
-    for ab in raw_page["absurdities"]:
-        tid = ab["id"]
-        x, y, rad = TYPEWRITER_TARGET_COORDS[tid]
-        targets.append(
-            {
-                "id": tid,
-                "x": x,
-                "y": y,
-                "radius": rad,
-                "label": ab["shortLabel"],
-                "caption": ab["revealCaption"],
-            }
-        )
+    targets = [dict(t) for t in TYPEWRITER_CAMO_TARGETS]
 
     # Verify zero pairwise overlaps!
     for i in range(len(targets)):
@@ -140,14 +196,14 @@ def compile_typewriter_whats_wrong(raw_page: dict[str, Any], out_dir: Path) -> N
     for idx, t in enumerate(targets, start=1):
         cx, cy = t["x"] * w, t["y"] * h
         r_px = t["radius"] * min_side
-        od.ellipse([(cx - r_px, cy - r_px), (cx + r_px, cy + r_px)], outline=(194, 59, 43, 245), fill=(194, 59, 43, 45), width=4)
-        od.rectangle([(cx - 48, cy - r_px - 20), (cx + 110, cy - r_px - 2)], fill=(28, 27, 25, 225))
-        od.text((cx - 42, cy - r_px - 17), f"{idx}:{t['id']}", fill=(247, 243, 233, 255))
+        od.ellipse([(cx - r_px, cy - r_px), (cx + r_px, cy + r_px)], outline=(194, 59, 43, 245), fill=(194, 59, 43, 45), width=5)
+        od.rectangle([(cx - 56, cy - r_px - 24), (cx + 125, cy - r_px - 2)], fill=(28, 27, 25, 225))
+        od.text((cx - 48, cy - r_px - 19), f"{idx}:{t['id']}", fill=(247, 243, 233, 255))
     Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB").save(
         REPO_ROOT / "assets-raw/art/qa-vol3-typewriter-targets.png", format="PNG"
     )
 
-    cw, ch, pad, half = 360, 360, 12, 165
+    cw, ch, pad, half = 360, 360, 12, 185
     sheet = Image.new("RGB", (4 * cw + 5 * pad, 2 * ch + 3 * pad), (28, 27, 25))
     sd = ImageDraw.Draw(sheet)
     for idx, t in enumerate(targets):
@@ -158,7 +214,7 @@ def compile_typewriter_whats_wrong(raw_page: dict[str, Any], out_dir: Path) -> N
         px = pad + (idx % 4) * (cw + pad)
         py = pad + (idx // 4) * (ch + pad)
         sheet.paste(patch, (px, py))
-        sd.rectangle([(px + 6, py + 6), (px + 250, py + 28)], fill=(28, 27, 25))
+        sd.rectangle([(px + 6, py + 6), (px + 280, py + 28)], fill=(28, 27, 25))
         sd.text((px + 12, py + 11), f"{idx + 1}. {t['label']} ({t['id']})", fill=(247, 243, 233))
     sheet.save(REPO_ROOT / "assets-raw/art/qa-vol3-typewriter-zooms.png", format="PNG", optimize=True)
 
@@ -166,7 +222,7 @@ def compile_typewriter_whats_wrong(raw_page: dict[str, Any], out_dir: Path) -> N
         "id": "v3-p02-whats-wrong",
         "kind": "whats-wrong",
         "title": raw_page["title"],
-        "prompt": "Pinch to zoom inside the vintage typewriter newsroom and tap all 8 newsroom absurdities!",
+        "prompt": "Pinch to zoom into the antique brass typewriter newsroom and spot all 8 camouflaged impossibilities!",
         "imageUrl": "./assets/art/vol3-typewriter-whats-wrong.webp",
         "imageWidth": w,
         "imageHeight": h,
@@ -183,10 +239,15 @@ def compile_typewriter_whats_wrong(raw_page: dict[str, Any], out_dir: Path) -> N
     ]:
         prot["assets"][rel] = hashlib.sha256((REPO_ROOT / rel).read_bytes()).hexdigest()
     prot_path.write_text(json.dumps(prot, indent=2) + "\n", encoding="utf-8")
-    print(f"[PASS] v3-p02-whats-wrong: 8 non-overlapping targets, webp={pub_out.stat().st_size/1024:.1f}KB")
+    print(f"[PASS] v3-p02-whats-wrong (Portrait {w}x{h}): 8 non-overlapping camouflaged targets, webp={pub_out.stat().st_size/1024:.1f}KB, thumb={thumb_out.stat().st_size/1024:.1f}KB")
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only-typewriter", action="store_true", help="Rebuild ONLY v3-p02-whats-wrong without modifying any other Vol 3 pack")
+    parser.add_argument("--typewriter-src", help="Optional override source image for v3-p02")
+    args = parser.parse_args()
+
     vol3 = json.loads((REPO_ROOT / "content/vol3/grand-miniature-vol3.json").read_text(encoding="utf-8"))
     replay = json.loads((REPO_ROOT / "content/vol3/vol3-replay-bank.json").read_text(encoding="utf-8"))
     schema = json.loads((REPO_ROOT / "schemas/puzzle_pack.schema.json").read_text(encoding="utf-8"))
@@ -195,6 +256,19 @@ def main() -> int:
 
     out_dir = REPO_ROOT / "public/puzzles/vol3"
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.only_typewriter:
+        compile_typewriter_whats_wrong(
+            pages_by_id["v3-p02-whats-wrong"],
+            out_dir,
+            src_path=Path(args.typewriter_src) if args.typewriter_src else None,
+            force_refresh=True,
+        )
+        s_errs_ww = list(
+            schema_validator.iter_errors(json.loads((out_dir / "v3-p02-whats-wrong.json").read_text(encoding="utf-8")))
+        )
+        assert not s_errs_ww, f"Schema error in v3-p02-whats-wrong.json: {[e.message for e in s_errs_ww[:3]]}"
+        return 0
 
     def emit(fname: str, payload: dict[str, Any]) -> None:
         s_errs = sorted(schema_validator.iter_errors(payload), key=lambda e: list(e.path))
@@ -231,6 +305,13 @@ def main() -> int:
     print(f"[PASS] v3-p04-nonogram: {ng_stats}")
 
     # 5. Wordle (`v3-p05-wordle.json`) — 15 Conservatory targets + full 5,707 allowedGuesses bank
+    # Ban all 10 anthology Back-Cover Meta-Vault answers from appearing as Wordle targets!
+    VAULT_CODE_BAN = {"CHIME", "CHART", "TEMPO", "RAILS", "PETAL", "FLARE", "WALTZ", "CRUMB", "CEDAR", "MIRTH"}
+    VAULT_REPLACEMENTS = {
+        "TEMPO": ("BRASS", "Polished golden alloy giving every conservatory horn its warm gleam."),
+        "CHIME": ("TRILL", "Rapid flutter between neighboring notes—pure songbird showmanship!"),
+        "PETAL": ("FLORA", "Botanical life thriving happily beneath the warm glasshouse dome."),
+    }
     vol1_wordle = json.loads((REPO_ROOT / "public/puzzles/vol1/p05-wordle.json").read_text(encoding="utf-8"))
     allowed_set = set(vol1_wordle["allowedGuesses"])
     w_raw = pages_by_id["v3-p05-wordle"]
@@ -238,11 +319,16 @@ def main() -> int:
     seen_words: set[str] = set()
     for t in w_raw["targets"] + replay.get("wordleReplayTargets", []):
         w_up = str(t["word"]).upper()
+        defn = str(t["revealNote"]).strip()
+        if w_up in VAULT_CODE_BAN:
+            if w_up in VAULT_REPLACEMENTS:
+                w_up, defn = VAULT_REPLACEMENTS[w_up]
+            else:
+                continue
         if w_up in seen_words:
             continue
         seen_words.add(w_up)
         allowed_set.add(w_up)
-        defn = str(t["revealNote"]).strip()
         if len(defn) > 95:
             defn = defn[:94].rstrip()
         entries.append(
@@ -290,30 +376,61 @@ def main() -> int:
     emit("v3-p06-connections.json", p06)
     print("[PASS] v3-p06-connections: 4x4 Latin square compiled")
 
-    # 7. Murdle Case #02 (`v3-p07-murdle.json`)
+    # 7. Murdle Case #02 (`v3-p07-murdle.json`) — full shortLabel + blurb on all 9 entities!
     m_raw = pages_by_id["v3-p07-murdle"]
     m_sol = {
         sid: {"itemId": asgn["item"], "locationId": asgn["location"]}
         for sid, asgn in m_raw["solution"]["assignments"].items()
+    }
+    SUSPECT_META = {
+        "finnegan": ("Finnegan", "Jazz Trumpeter — Brass valve key tucked in his velvet lapel."),
+        "ivy": ("Duchess Ivy", "Head Botanist — Rare crimson orchid pinned to her sunhat."),
+        "barnaby": ("Barnaby", "Sound Engineer — Pocket pitch-pipe dangling from his waistcoat."),
+    }
+    ITEM_META = {
+        "needle": ("Needle", "Diamond-tipped brass gramophone stylus gleaming with rosin."),
+        "shears": ("Shears", "Miniature silver conservatory pruning snips dusted with pollen."),
+        "duster": ("Duster", "Crimson velvet vinyl-polishing brush smelling of cedar oil."),
+    }
+    LOC_META = {
+        "gallery": ("Gallery", "Curved mahogany balcony lined with polished brass acoustic horns."),
+        "pit": ("Turntable", "Spinning mahogany turntable dais where fresh orchid petals fell."),
+        "dome": ("Glasshouse", "Humid stained-glass conservatory rotunda full of rare blooms."),
     }
     p07 = {
         "id": "v3-p07-murdle",
         "kind": "murdle",
         "title": m_raw["title"],
         "caseNumber": "CASE #02",
-        "intro": m_raw["setupBlurb"],
+        "intro": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl vanished from the Turntable Pit\u2014leaving three orchid petals and three suspects. Who swiped the golden vinyl inside the Turntable Pit?",
         "suspects": [
             {
                 "id": s["id"],
                 "name": s["name"],
-                "bio": s.get("bio") or f"{s.get('role', 'Conservatory Musician')}.",
-                "quote": s.get("quote") or f"Check the program — {s['name']} never missed a cue.",
+                "shortLabel": SUSPECT_META[s["id"]][0],
+                "blurb": SUSPECT_META[s["id"]][1],
             }
             for s in m_raw["suspects"]
         ],
-        "items": [{"id": it["id"], "name": it["name"]} for it in m_raw["items"]],
-        "locations": [{"id": loc["id"], "name": loc["name"]} for loc in m_raw["locations"]],
-        "clues": [c["text"] for c in m_raw["clues"]] + ["Fresh clipped orchid petals were found inside the Turntable Pit."],
+        "items": [
+            {
+                "id": it["id"],
+                "name": it["name"],
+                "shortLabel": ITEM_META[it["id"]][0],
+                "blurb": ITEM_META[it["id"]][1],
+            }
+            for it in m_raw["items"]
+        ],
+        "locations": [
+            {
+                "id": loc["id"],
+                "name": loc["name"],
+                "shortLabel": LOC_META[loc["id"]][0],
+                "blurb": LOC_META[loc["id"]][1],
+            }
+            for loc in m_raw["locations"]
+        ],
+        "clues": [c["text"] for c in m_raw["clues"]] + ["Fresh clipped orchid petals inside the Turntable Pit point straight to the culprit."],
         "solution": m_sol,
         "culpritSuspectId": m_raw["solution"]["culprit"],
         "epilogue": m_raw["revealNote"],
@@ -323,12 +440,12 @@ def main() -> int:
     emit("v3-p07-murdle.json", p07)
     print(f"[PASS] v3-p07-murdle: {m_stats}")
 
-    # 9. Rebus Gallery (`v3-p09-rebus.json`) — 5 crisp Conservatory Sight-Puns on native RebusView layoutTypes!
+    # 9. Rebus Gallery (`v3-p09-rebus.json`) — 5 crisp grayscale-safe Conservatory Sight-Puns!
     p09 = {
         "id": "v3-p09-rebus",
         "kind": "rebus",
         "title": pages_by_id["v3-p09-rebus"]["title"],
-        "subtitle": "Read the crack, stacking, boxing, and jewel ink\u2014five Conservatory sight-puns in plain type.",
+        "subtitle": "Read the split, stacking, and boxing\u2014five Conservatory sight-puns in plain type.",
         "items": [
             {
                 "id": "v3-rb01-broken-record",
@@ -341,13 +458,14 @@ def main() -> int:
                 "revealNote": "Split cleanly in two\u2014just don't play this pun over and over.",
             },
             {
-                "id": "v3-rb02-goldensilence",
-                "layoutType": "color-word",
-                "primaryText": "SILENCE",
-                "accentHex": "#F0B841",
-                "acceptedAnswers": ["SILENCE IS GOLDEN", "GOLDEN SILENCE"],
-                "hint": "Proverbial luxury when the brass quartet finally takes five.",
-                "revealNote": "Set in solid Sunburst Gold\u2014speech is silver, quiet wins.",
+                "id": "v3-rb02-just-in-time",
+                "layoutType": "inside",
+                "primaryText": "TIME",
+                "secondaryText": "JUST",
+                "accentHex": "#8A4F1D",
+                "acceptedAnswers": ["JUST IN TIME"],
+                "hint": "Arriving on the exact downbeat before the conservatory doors latch.",
+                "revealNote": "JUST tucked snugly inside TIME\u2014not a beat too late!",
             },
             {
                 "id": "v3-rb03-understand",

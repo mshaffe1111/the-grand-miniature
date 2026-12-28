@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useStaleSolvedSelfHeal } from '../shared/useStaleSolvedSelfHeal';
 import {
   CELEBRATION_TIMING,
   PRINT_PALETTE,
@@ -166,6 +167,15 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
 
   const activeGrid = liveGrid ?? state.grid;
   const isSolvedNow = isNonogramSolved(state, activePuzzle);
+
+  useStaleSolvedSelfHeal({
+    externalSolved,
+    isSolvedNow,
+    healKey: `${puzzle.id}:${replayIndex}`,
+    getEnvelope: () => ({ ...stateRef.current, replayIndex }),
+    getProgressPercent: () => computeNonogramProgress(stateRef.current, activePuzzleRef.current).percent,
+    onStateChange,
+  });
 
   const commitState = useCallback(
     (next: NonogramState, targetPuzzleOverride?: NonogramData) => {
@@ -930,8 +940,11 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
       {/* Post-Solve Printed Reveal Caption + Bonus 8x8 Switcher (Zero clutter during play!) */}
       {isSolvedNow && (
         <div
+          data-nonogram-solved-col="true"
           style={{
             marginTop: isLandscape ? '0px' : '10px',
+            paddingInline: isLandscape ? '12px' : undefined,
+            boxSizing: 'border-box',
             textAlign: 'center',
             maxWidth: isLandscape ? '220px' : '340px',
             display: 'flex',
@@ -993,7 +1006,13 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
                 cursor: 'pointer',
               }}
             >
-              {replayIndex + 1 < replayPool.length ? 'Play Bonus Watch →' : 'Replay Pocket Watch →'}
+              {replayIndex + 1 < replayPool.length
+                ? puzzle.id.startsWith('p04-nonogram')
+                  ? 'Play Bonus Watch →'
+                  : 'Play Bonus Picture →'
+                : puzzle.id.startsWith('p04-nonogram')
+                  ? 'Replay Pocket Watch →'
+                  : 'Replay First Picture →'}
             </button>
           )}
         </div>

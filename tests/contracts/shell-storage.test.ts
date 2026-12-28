@@ -10,10 +10,13 @@ import {
   ACTIVE_VOLUME_STORAGE_KEY,
   BOOK_STORAGE_KEY,
   clearBookSave,
+  countSolvedPagesForVolume,
   getActiveVolumeId,
   getBookStorageKey,
   getMutedPreference,
+  isFramedFreeColorRecord,
   isPageBookmarked,
+  isPageStamped,
   loadBookSave,
   loadPuzzleEnvelope,
   saveBookSave,
@@ -297,8 +300,8 @@ describe('Smart PWA version.json Update Checker & Save-Preserving Cache Flush', 
   });
 });
 
-describe('All 26 PuzzleKind Editorial Genre Theme Coverage', () => {
-  it('provides distinct print badges, seal mottos, and hex colors for every canonical PuzzleKind (26/26)', () => {
+describe('All 35 PuzzleKind Editorial Genre Theme Coverage', () => {
+  it('provides distinct print badges, seal mottos, and hex colors for every canonical PuzzleKind (35/35)', () => {
     const requiredKinds: PuzzleKind[] = [
       'mini-crossword',
       'classic-crossword',
@@ -326,9 +329,18 @@ describe('All 26 PuzzleKind Editorial Genre Theme Coverage', () => {
       'lantern-gallery',
       'cross-wordle',
       'clockwork-jumble',
+      'brass-filigree',
+      'golden-thread',
+      'brass-kakuro',
+      'lantern-tents',
+      'clockwork-skyscrapers',
+      'starlight-battle',
+      'clockwork-tectonic',
+      'brass-hitori',
+      'brass-nurikabe',
     ];
 
-    expect(Object.keys(GENRE_THEMES).length).toBe(26);
+    expect(Object.keys(GENRE_THEMES).length).toBe(35);
     for (const kind of requiredKinds) {
       const theme = GENRE_THEMES[kind];
       expect(theme).toBeDefined();
@@ -337,6 +349,120 @@ describe('All 26 PuzzleKind Editorial Genre Theme Coverage', () => {
       expect(theme.primary).toMatch(/^#[0-9A-Fa-f]{6}$/);
       expect(theme.secondary).toMatch(/^#[0-9A-Fa-f]{6}$/);
     }
+  });
+
+  it('persists and sanitizes highContrast comfort preference cleanly across saves', () => {
+    installMemoryLocalStorage();
+    clearBookSave('vol1');
+    const initial = loadBookSave('vol1');
+    expect(initial.highContrast).toBe(false);
+
+    saveBookSave({ ...initial, highContrast: true }, 'vol1');
+    expect(loadBookSave('vol1').highContrast).toBe(true);
+
+    // Malformed non-boolean value sanitizes safely back to false
+    window.localStorage.setItem(
+      BOOK_STORAGE_KEY,
+      JSON.stringify({ ...initial, highContrast: 'always' }),
+    );
+    expect(loadBookSave('vol1').highContrast).toBe(false);
+  });
+
+  it('Pass 20 Dirty-Save Auto-Healer heals stale solved:true on 0%/12%/18% active boards to solved:false + everSolved:true while keeping framed Free-Color artwork solved', () => {
+    installMemoryLocalStorage();
+    clearBookSave('vol2');
+
+    // Simulate returning browser localStorage saved by pre-fix build with stale solved:true on unsolved boards!
+    const dirtySave = {
+      schemaVersion: 1,
+      muted: false,
+      volume: 0.8,
+      reducedMotion: 'system',
+      highContrast: false,
+      activePageNumber: 8,
+      vaultCracked: false,
+      bookmarks: {},
+      puzzles: {
+        'v2-p07-codeword': {
+          stateVersion: 1,
+          puzzleId: 'v2-p07-codeword',
+          kind: 'codeword',
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 14000,
+          hintsUsed: 0,
+          progressPercent: 18,
+          data: { replayIndex: 1, assignments: { '1': 'E' } },
+        },
+        'v2-p10b-zip': {
+          stateVersion: 1,
+          puzzleId: 'v2-p10b-zip',
+          kind: 'maze-zip',
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 9000,
+          hintsUsed: 0,
+          progressPercent: 12,
+          data: { replayIndex: 1, path: [{ row: 0, col: 0 }] },
+        },
+        'v2-p05-queens-6x6': {
+          stateVersion: 1,
+          puzzleId: 'v2-p05-queens-6x6',
+          kind: 'queens',
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 11000,
+          hintsUsed: 0,
+          progressPercent: 0,
+          data: { grid: [[0]] },
+        },
+        'v2-p04-sudoku-9x9': {
+          stateVersion: 1,
+          puzzleId: 'v2-p04-sudoku-9x9',
+          kind: 'sudoku',
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 30000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: { values: [[1]] },
+        },
+        'v2-p11-coloring-jellyfish': {
+          stateVersion: 1,
+          puzzleId: 'v2-p11-coloring-jellyfish',
+          kind: 'coloring',
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 22000,
+          hintsUsed: 0,
+          progressPercent: 24,
+          data: { artworkDataUrl: 'data:image/png;base64,iVBORw0KGgo=', freeFramed: true },
+        },
+      },
+    };
+    window.localStorage.setItem(getBookStorageKey('vol2'), JSON.stringify(dirtySave));
+
+    const healed = loadBookSave('vol2');
+    // Codeword (18%), Zip (12%), Queens (0%) MUST auto-heal to solved: false while preserving everSolved: true!
+    for (const id of ['v2-p07-codeword', 'v2-p10b-zip', 'v2-p05-queens-6x6']) {
+      expect(healed.puzzles[id]?.solved).toBe(false);
+      expect(healed.puzzles[id]?.everSolved).toBe(true);
+      expect(isPageStamped(healed.puzzles[id])).toBe(true);
+    }
+    // Genuine 100% solved Sudoku and framed Free-Color artwork (24% + artworkDataUrl) STAY solved: true!
+    expect(healed.puzzles['v2-p04-sudoku-9x9']?.solved).toBe(true);
+    expect(healed.puzzles['v2-p04-sudoku-9x9']?.everSolved).toBe(true);
+    expect(isFramedFreeColorRecord('coloring', healed.puzzles['v2-p11-coloring-jellyfish']?.data, 24)).toBe(true);
+    expect(healed.puzzles['v2-p11-coloring-jellyfish']?.solved).toBe(true);
+    expect(healed.puzzles['v2-p11-coloring-jellyfish']?.everSolved).toBe(true);
+
+    // Volume tally still preserves ALL 5 earned stamps via sticky everSolved!
+    expect(countSolvedPagesForVolume({ volumeId: 'vol2', fallbackPageCount: 13 })).toBe(5);
+
+    // Healed save was persisted cleanly back to localStorage so raw storage is clean too!
+    const rawPersisted = JSON.parse(window.localStorage.getItem(getBookStorageKey('vol2')) || '{}');
+    expect(rawPersisted.puzzles['v2-p07-codeword'].solved).toBe(false);
+    expect(rawPersisted.puzzles['v2-p07-codeword'].everSolved).toBe(true);
   });
 });
 
@@ -480,9 +606,10 @@ describe('GitHub Pages Subpath & PWA Manifest / Service Worker Safety', () => {
       expect(icon.src.startsWith('/')).toBe(false);
     }
 
-    // Zero root-relative asset/page paths in public/sw.js & network-only version.json
+    // Zero root-relative asset/page paths in public/sw.js & network-only version.json + no-cache navigations
     expect(swRaw).not.toMatch(/['"]\/(assets|puzzles|index\.html|sw\.js|version\.json|manifest)/i);
     expect(swRaw).toContain("cache: 'no-store'");
+    expect(swRaw).toContain("cache: 'no-cache'");
     expect(swRaw).toContain("new URL('./index.html', self.registration.scope)");
 
     // Social link preview meta tags & synchronized baked gm-build-id matching public/version.json

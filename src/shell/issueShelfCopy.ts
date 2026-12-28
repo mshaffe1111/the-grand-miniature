@@ -76,6 +76,9 @@ export const ISSUE_SHELF_COPY: IssueShelfCopy = rawShelfJson as unknown as Issue
 const VERIFIED_SHELF_COVERS: Record<string, string> = {
   'vol1-cover-pocket-watch': './assets/art/vol1-cover.webp',
   'vol2-cover-ship-bottle': './assets/art/vol2-cover.webp',
+  'vol3-cover-gramophone': './assets/art/vol3-cover.webp',
+  'bonus-cover-brass-arcade': './assets/art/arcade-cover.webp',
+  'bonus-cover-brass-arcade2': './assets/art/arcade2-cover.webp',
 };
 
 export function isArcadeVolume(volumeId?: string | null, editionLabel?: string | null): boolean {
@@ -109,7 +112,7 @@ export function getVerifiedShelfCoverUrl(coverAssetSlug: string): string | null 
   return VERIFIED_SHELF_COVERS[coverAssetSlug] ?? null;
 }
 
-const ROMAN_ISSUE_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const ROMAN_ISSUE_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 export function getIssueRomanNumeral(issueNumber: number): string {
   return ROMAN_ISSUE_NUMERALS[issueNumber - 1] ?? String(issueNumber);
