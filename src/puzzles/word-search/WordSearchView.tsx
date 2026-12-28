@@ -177,9 +177,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  const isSolvedNow =
-    isWordSearchSolved(state, activePuzzle) ||
-    (replayIndex === 0 && externalSolved && state.foundWords.length === 0);
+  const isSolvedNow = isWordSearchSolved(state, activePuzzle);
   const { found, total } = computeWordSearchProgress(state, activePuzzle);
 
   const commitState = useCallback(
@@ -224,8 +222,12 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
     });
   }, [isSolvedNow, onCapabilitiesChange]);
 
-  // Publish Shell contextStrip (P0-SLOP-P06: concise & deduplicated from onSolved toast!)
+  // Crisp <= 60 char Context Strip in Portrait/Desktop; in Landscape fold title+counter into right column ([P1-MAJOR-P06-LANDSCAPE])
   useEffect(() => {
+    if (viewportMode === 'landscape') {
+      onContextStripChange(null);
+      return;
+    }
     const label = activePuzzle.theme.trim().toUpperCase();
     if (isSolvedNow) {
       const shortToast =
@@ -248,7 +250,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         counter: `${found} / ${total}`,
       });
     }
-  }, [activePuzzle, found, isSolvedNow, onContextStripChange, total]);
+  }, [activePuzzle, found, isSolvedNow, onContextStripChange, total, viewportMode]);
 
   // Register imperative Shell handle
   useEffect(() => {
@@ -293,14 +295,20 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   const isDesktop = viewportMode === 'desktop';
 
   const maxDim = Math.max(activePuzzle.rows, activePuzzle.cols);
-  const bezelPadPx = isDesktop ? 7 : 3;
+  const bezelPadPx = isLandscape ? 2 : isDesktop ? 7 : 3;
   const bezelChromePx = bezelPadPx * 2 + 6;
-  const landscapeBankW = 248;
+  // Pass 14 [P1-P06-LANDSCAPE]: Adapt landscape bank width dynamically so 10x10 cells hit ~31-32px
+  // even when Shell's right workbench rail (248px) narrows stageBox.width to ~528px on 844x390!
+  const targetLandscapeGridW = activePuzzle.cols * 32 + bezelChromePx;
+  const landscapeBankW = isLandscape
+    ? Math.max(170, Math.min(236, stageBox.width - targetLandscapeGridW - 16))
+    : 236;
+  const isCompactLandscapeBank = isLandscape && landscapeBankW <= 198;
   const reservedPortraitBottomH = isTight ? 168 : 186;
   const computedCellSize = isLandscape
     ? Math.min(
-        Math.floor((stageBox.width - landscapeBankW - 22 - bezelChromePx) / Math.max(1, activePuzzle.cols)),
-        Math.floor((stageBox.height - 14 - bezelChromePx) / Math.max(1, activePuzzle.rows)),
+        Math.floor((stageBox.width - landscapeBankW - 16 - bezelChromePx) / Math.max(1, activePuzzle.cols)),
+        Math.floor((stageBox.height - 6 - bezelChromePx) / Math.max(1, activePuzzle.rows)),
       )
     : isDesktop
       ? Math.min(
@@ -315,7 +323,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
   const fallbackCellSize = isDesktop
     ? Math.floor(350 / maxDim)
     : isLandscape
-      ? Math.floor(278 / maxDim)
+      ? Math.floor(336 / maxDim)
       : isTight
         ? Math.floor(310 / maxDim)
         : Math.floor(362 / maxDim);
@@ -574,13 +582,13 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
         flexDirection: horizontalLayout ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: horizontalLayout ? 'center' : 'flex-start',
-        gap: isDesktop ? '14px' : isLandscape ? '14px' : '6px',
+        gap: isDesktop ? '14px' : isLandscape ? '8px' : '6px',
         width: '100%',
         height: '100%',
-        paddingTop: isTight ? '2px' : isLandscape ? '4px' : '4px',
-        paddingBottom: isTight ? '2px' : '6px',
-        paddingLeft: isTight ? '2px' : isLandscape ? '10px' : '3px',
-        paddingRight: isTight ? '2px' : isLandscape ? '10px' : '3px',
+        paddingTop: isTight ? '2px' : isLandscape ? '2px' : '4px',
+        paddingBottom: isTight ? '2px' : isLandscape ? '2px' : '6px',
+        paddingLeft: isTight ? '2px' : isLandscape ? '4px' : '3px',
+        paddingRight: isTight ? '2px' : isLandscape ? '4px' : '3px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -854,6 +862,51 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
           borderTopColor: '#735318',
         }}
       >
+        {/* Landscape-integrated Title & Found Counter (reclaims floating Shell strip width for >=32px cells!) */}
+        {horizontalLayout && (
+          <div
+            data-ws-landscape-header="true"
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: '6px',
+              paddingBottom: '4px',
+              marginBottom: '2px',
+              borderBottomWidth: '1px',
+              borderBottomStyle: 'solid',
+              borderBottomColor: PRINT_PALETTE.paperRule,
+              flexShrink: 0,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '12px',
+                fontWeight: 800,
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase',
+                color: '#5A3E10',
+                lineHeight: 1.2,
+              }}
+            >
+              {activePuzzle.theme}
+            </span>
+            <span
+              style={{
+                fontSize: '12px',
+                fontWeight: 800,
+                color: '#735318',
+                fontVariantNumeric: 'tabular-nums',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              {found} / {total}
+            </span>
+          </div>
+        )}
+
         {/* Sculpted Hairline Words | Clues Ledger Header (>= 44px touch targets!) */}
         <div
           style={{
@@ -922,16 +975,18 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
               );
             })}
           </div>
-          <span
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: '#5A3E10',
-              fontVariantNumeric: 'tabular-nums',
-            }}
-          >
-            {found} / {total}
-          </span>
+          {!horizontalLayout && (
+            <span
+              style={{
+                fontSize: '12px',
+                fontWeight: 700,
+                color: '#5A3E10',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {found} / {total}
+            </span>
+          )}
         </div>
 
         <div
@@ -943,7 +998,7 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                 : horizontalLayout
                   ? 'repeat(2, minmax(0, 1fr))'
                   : 'repeat(3, minmax(0, 1fr))',
-            gap: ledgerMode === 'clues' ? '4px' : isTight ? '3px 6px' : '4px 8px',
+            gap: ledgerMode === 'clues' ? '4px' : isTight || isCompactLandscapeBank ? '3px 5px' : '4px 8px',
             overflowY: 'auto',
             minHeight: 0,
             paddingBottom: '2px',
@@ -960,8 +1015,8 @@ export const WordSearchView: React.FC<PuzzlePageProps<WordSearchData, WordSearch
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '5px',
-                  fontSize: isTight ? '12px' : '12.5px',
+                  gap: isCompactLandscapeBank ? '4px' : '5px',
+                  fontSize: isTight || isCompactLandscapeBank ? '12px' : '12.5px',
                   fontWeight: isFound ? 600 : 700,
                   letterSpacing: ledgerMode === 'clues' ? '0.01em' : '0.03em',
                   color: isFound

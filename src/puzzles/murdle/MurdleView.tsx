@@ -116,12 +116,7 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  const isSolvedNow =
-    state.solved ||
-    (replayIndex === 0 &&
-      externalSolved &&
-      state.undoStack.length === 0 &&
-      state.redoStack.length === 0);
+  const isSolvedNow = state.solved;
   const displayBlocks = liveBlocks ?? state.blocks;
 
   const persistState = useCallback(
@@ -422,13 +417,15 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
   const n = activePuzzle.suspects.length;
   // [P0-VETO4-P10-01/02]: Give 844x390 Landscape >= 38px matrix cells & full Ruby Tower clearance,
   // and tighten Portrait matrix to 40px so ALL 4 clues AND all 3 Accusation rows + Submit fit 100% zero-scroll!
-  const colHeaderH = isLandscape ? 72 : isTight ? 64 : 68;
+  const colHeaderH = isLandscape ? (n >= 4 ? 66 : 72) : isTight ? 64 : 68;
   const landscapeCellPx =
-    stageHeight >= 312
-      ? Math.max(38, Math.min(40, Math.floor((stageHeight - colHeaderH - 20) / Math.max(1, n * 2))))
-      : Math.max(34, Math.min(38, Math.floor((stageHeight - colHeaderH - 18) / Math.max(1, n * 2))));
-  const cellPx = isLandscape ? landscapeCellPx : isTight ? 35 : 40;
-  const labelColW = isLandscape ? 78 : isTight ? 64 : 74;
+    n >= 4
+      ? Math.max(28, Math.min(34, Math.floor((stageHeight - colHeaderH - 18) / Math.max(1, n * 2))))
+      : stageHeight >= 312
+        ? Math.max(38, Math.min(40, Math.floor((stageHeight - colHeaderH - 20) / Math.max(1, n * 2))))
+        : Math.max(34, Math.min(38, Math.floor((stageHeight - colHeaderH - 18) / Math.max(1, n * 2))));
+  const cellPx = isLandscape ? landscapeCellPx : n >= 4 ? (isTight ? 30 : 34) : isTight ? 35 : 40;
+  const labelColW = isLandscape ? (n >= 4 ? 72 : 78) : isTight ? 62 : n >= 4 ? 68 : 74;
 
   const renderSubBlock = (
     blockKey: MurdleBlockKey,
@@ -905,31 +902,6 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
               </button>
             </div>
 
-            {/* Compact inline status strip (never slices WHO? or pushes Accuse Culprit! offscreen!) */}
-            {feedbackBanner && (
-              <div
-                aria-live="polite"
-                data-murdle-feedback="true"
-                style={{
-                  padding: '2px 8px',
-                  backgroundColor: '#FDECE9',
-                  borderBottomWidth: '1px',
-                  borderBottomStyle: 'solid',
-                  borderBottomColor: PRINT_PALETTE.vermilion,
-                  color: PRINT_PALETTE.vermilion,
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  lineHeight: 1.2,
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  flexShrink: 0,
-                }}
-              >
-                {feedbackBanner}
-              </div>
-            )}
-
             {activeTab === 'clues' ? (
               <div
                 style={{
@@ -1069,14 +1041,16 @@ export const MurdleView: React.FC<PuzzlePageProps<MurdleData, MurdleState>> = ({
                         </span>
                         {voiceNote && (
                           <span
+                            data-murdle-voice="true"
                             style={{
                               fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                               fontSize: '12px',
                               fontStyle: 'italic',
+                              lineHeight: 1.2,
                               color: '#735318',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
+                              textAlign: 'right',
+                              whiteSpace: 'normal',
+                              overflowWrap: 'break-word',
                               minWidth: 0,
                             }}
                           >

@@ -125,7 +125,7 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     container.remove();
   });
 
-  it('loads +4 bonus 5x5 Minis, +2 Connections boards, and +2 Murdle cases for Vol. 1 and gracefully no-ops for other puzzles', () => {
+  it('loads +4 bonus 5x5 Minis, +4 Connections boards, and +3 Murdle cases (including spicy 4x4 Case #04) for Vol. 1 and gracefully no-ops for other puzzles', () => {
     const miniPool = getMiniCrosswordReplayPool(VOL1_MINI);
     expect(miniPool).toHaveLength(5);
     expect(miniPool.slice(1).every((m) => m.rows === 5 && m.cols === 5 && m.clues.length === 10)).toBe(true);
@@ -143,15 +143,22 @@ describe('Vol. 1 Replay Bank Adapter & Bonus Board Switchers', () => {
     expect(classicPool[1].clues).toHaveLength(14);
 
     const connPool = getConnectionsReplayPool(VOL1_CONNECTIONS);
-    expect(connPool).toHaveLength(3);
+    expect(connPool).toHaveLength(5);
     expect(connPool.slice(1).every((c) => c.groups.length === 4 && c.initialOrder.length === 16)).toBe(true);
     expect(getConnectionsReplayPool({ ...VOL1_CONNECTIONS, id: 'custom-conn' })).toHaveLength(1);
 
     const murdlePool = getMurdleReplayPool(VOL1_MURDLE);
-    expect(murdlePool).toHaveLength(3);
-    expect(murdlePool.slice(1).every((m) => m.suspects.length === 3 && m.clues.length === 3)).toBe(true);
+    expect(murdlePool).toHaveLength(4);
+    expect(murdlePool[1].suspects).toHaveLength(3);
     expect(murdlePool[1].culpritSuspectId).toBe('gideon');
+    expect(murdlePool[2].suspects).toHaveLength(3);
     expect(murdlePool[2].culpritSuspectId).toBe('margo');
+    expect(murdlePool[3].id).toBe('murdle04-grand-chime-4x4');
+    expect(murdlePool[3].suspects).toHaveLength(4);
+    expect(murdlePool[3].items).toHaveLength(4);
+    expect(murdlePool[3].locations).toHaveLength(4);
+    expect(murdlePool[3].clues).toHaveLength(5);
+    expect(murdlePool[3].culpritSuspectId).toBe('pippa');
     expect(getMurdleReplayPool({ ...VOL1_MURDLE, id: 'custom-murdle' })).toHaveLength(1);
   });
 

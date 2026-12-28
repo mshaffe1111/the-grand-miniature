@@ -148,7 +148,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
     const hasAnyMark =
       stateRef.current.grid.some((row) => row.some((v) => v !== 0)) ||
       (stateRef.current.replayIndex ?? 0) > 0;
-    if (prevSaved != null && savedState == null && !externalSolved && hasAnyMark) {
+    if (prevSaved != null && savedState == null && (hasAnyMark || solvedFiredRef.current)) {
       solvedFiredRef.current = false;
       setCelebrating(false);
       setLiveGrid(null);
@@ -165,12 +165,7 @@ export const NonogramView: React.FC<PuzzlePageProps<NonogramData, NonogramState>
   }, [externalSolved, puzzle, savedState]);
 
   const activeGrid = liveGrid ?? state.grid;
-  const isSolvedNow =
-    isNonogramSolved(state, activePuzzle) ||
-    (replayIndex === 0 &&
-      externalSolved &&
-      state.undoStack.length === 0 &&
-      state.redoStack.length === 0);
+  const isSolvedNow = isNonogramSolved(state, activePuzzle);
 
   const commitState = useCallback(
     (next: NonogramState, targetPuzzleOverride?: NonogramData) => {

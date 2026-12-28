@@ -1,0 +1,76 @@
+{
+  "id": "v8-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #21: The Vanished Gold-Leaf \u00c9clair",
+  "caseNumber": "CASE #21",
+  "intro": "Minutes before four o'clock tea, the salon's showpiece gold-leaf \u00e9clair vanished\u2014leaving warm caramel fingerprints by the Copper Oven and three velvety alibis.",
+  "suspects": [
+    {
+      "id": "colette",
+      "name": "Colette Glaze",
+      "bio": "Tempers dark couverture to mirror perfection.",
+      "quote": "I sorted vanilla pods in the pantry!"
+    },
+    {
+      "id": "marcel",
+      "name": "Marcel Whisk",
+      "bio": "Pipes rosette peaks faster than clockwork.",
+      "quote": "Zero flour on my apron\u2014check ovens!"
+    },
+    {
+      "id": "amelia",
+      "name": "Amelia Mint",
+      "bio": "Times silver infusions down to half a tick.",
+      "quote": "Silver tongs only touch dainty scones!"
+    }
+  ],
+  "items": [
+    {
+      "id": "piping",
+      "name": "Brass Piping Cone"
+    },
+    {
+      "id": "sifter",
+      "name": "Flour Sifter"
+    },
+    {
+      "id": "tongs",
+      "name": "Silver Tongs"
+    }
+  ],
+  "locations": [
+    {
+      "id": "counter",
+      "name": "Marble Counter"
+    },
+    {
+      "id": "oven",
+      "name": "Copper Oven"
+    },
+    {
+      "id": "pantry",
+      "name": "Spice Pantry"
+    }
+  ],
+  "clues": [
+    "The Silver Tongs rested atop the polished Marble Counter all afternoon.",
+    "Colette Glaze stayed in the Spice Pantry, while Marcel Whisk never touched the Flour Sifter.",
+    "Amelia Mint carried strictly the Silver Tongs during four o'clock prep."
+  ],
+  "solution": {
+    "colette": {
+      "itemId": "sifter",
+      "locationId": "pantry"
+    },
+    "marcel": {
+      "itemId": "piping",
+      "locationId": "oven"
+    },
+    "amelia": {
+      "itemId": "tongs",
+      "locationId": "counter"
+    }
+  },
+  "culpritSuspectId": "marcel",
+  "epilogue": "Caught gold-leaf handed! Marcel taste-tested the warm custard right off the oven tray."
+}

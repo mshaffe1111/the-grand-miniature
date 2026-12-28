@@ -8,7 +8,11 @@ import {
   type AdultColoringCanvasHandle,
 } from '../../src/puzzles/coloring/AdultColoringCanvas';
 import { ColoringView } from '../../src/puzzles/coloring/ColoringView';
-import type { ColoringState } from '../../src/puzzles/coloring/engine';
+import {
+  computeColoringPlateSignature,
+  hydrateColoringState,
+  type ColoringState,
+} from '../../src/puzzles/coloring/engine';
 import { createKeyboardChannel } from '../../src/shell/keyboardChannel';
 import {
   BrushStudioSurface,
@@ -444,6 +448,7 @@ describe('[P0-1 / ADMIRE-UNDO-01] AdultColoringCanvas Consecutive Strokes & Post
       },
     });
     lsStore.set('gm_artwork_p12-test-studio', 'data:image/webp;base64,OLD_ART');
+    lsStore.set('gm_artwork_sig_p12-test-studio', computeColoringPlateSignature(SAMPLE_PLATE));
 
     const framedSaved: ColoringState = {
       filledRegions: {},
@@ -456,6 +461,7 @@ describe('[P0-1 / ADMIRE-UNDO-01] AdultColoringCanvas Consecutive Strokes & Post
       artworkDataUrl: 'data:image/webp;base64,SAVED_ART',
       freeCoveragePercent: 6,
       freeFramed: true,
+      plateSignature: computeColoringPlateSignature(SAMPLE_PLATE),
     };
 
     const renderWith = (saved: ColoringState | null, solved: boolean) => {
@@ -527,6 +533,145 @@ describe('[P0-1 / ADMIRE-UNDO-01] AdultColoringCanvas Consecutive Strokes & Post
       expect(afterNullReset.state.freeFramed).toBe(false);
       expect(afterNullReset.state.freePaintDataUrl).toBeNull();
       expect(afterNullReset.state.freeCoveragePercent).toBe(0);
+    } finally {
+      if (origLocalStorage) {
+        Object.defineProperty(window, 'localStorage', origLocalStorage);
+      }
+    }
+  });
+
+  it('[P0-BLOCKER-P12-STALESAVE] discards stale pre-rebuild localStorage freePaintDataUrl & gm_artwork when plateSignature is missing or mismatched, and resets Page 3 Coloring-Only state cleanly', () => {
+    // 1. Engine hydration discards stale free paint when plateSignature is missing (old save) or mismatched (rebuilt plate)
+    const oldMissingSig: ColoringState = {
+      filledRegions: {},
+      mode: 'free',
+      activeColorIndex: 1,
+      hintsUsed: 0,
+      undoStack: [],
+      redoStack: [],
+      freePaintDataUrl: 'data:image/webp;base64,OLD_ARCHED_WINDOW',
+      artworkDataUrl: 'data:image/webp;base64,OLD_ARTWORK',
+      freeCoveragePercent: 6,
+      freeFramed: true,
+    };
+    const hydratedMissing = hydrateColoringState(SAMPLE_PLATE, oldMissingSig);
+    expect(hydratedMissing.freePaintDataUrl).toBeNull();
+    expect(hydratedMissing.artworkDataUrl).toBeNull();
+    expect(hydratedMissing.freeCoveragePercent).toBe(0);
+    expect(hydratedMissing.freeFramed).toBe(false);
+    expect(hydratedMissing.plateSignature).toBe(computeColoringPlateSignature(SAMPLE_PLATE));
+
+    const oldWrongSig: ColoringState = {
+      ...oldMissingSig,
+      filledRegions: { 1: 1 },
+      plateSignature: 'p12-test-studio::65::./old-ink.png::1536x2048',
+    };
+    const hydratedMismatch = hydrateColoringState(SAMPLE_PLATE, oldWrongSig);
+    expect(hydratedMismatch.freePaintDataUrl).toBeNull();
+    expect(hydratedMismatch.freeFramed).toBe(false);
+    expect(hydratedMismatch.filledRegions).toEqual({});
+    expect(hydratedMismatch.plateSignature).toBe(computeColoringPlateSignature(SAMPLE_PLATE));
+
+    // 2. ColoringView purges stale gm_artwork_<pageId> on mount & notifies onStateChange(clean, 0)
+    const channel = createKeyboardChannel();
+    const stateChanges: Array<{ state: ColoringState; pct: number }> = [];
+    const contextStrips: Array<{ label: string; text: string; counter?: string } | null> = [];
+    const lsStore = new Map<string, string>();
+    const origLocalStorage = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      value: {
+        getItem: (k: string) => lsStore.get(k) ?? null,
+        setItem: (k: string, v: string) => lsStore.set(k, v),
+        removeItem: (k: string) => lsStore.delete(k),
+        clear: () => lsStore.clear(),
+      },
+    });
+    lsStore.set('gm_artwork_p12-test-studio', 'data:image/webp;base64,STALE_ARCH');
+
+    try {
+      act(() => {
+        root.render(
+          React.createElement(ColoringView, {
+            puzzle: SAMPLE_PLATE,
+            savedState: oldMissingSig,
+            solved: true,
+            viewportMode: 'portrait-tight',
+            keyboardChannel: channel,
+            onStateChange: (s, pct) => stateChanges.push({ state: s, pct }),
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange: vi.fn(),
+            onContextStripChange: (c) => contextStrips.push(c),
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: vi.fn(),
+          }),
+        );
+      });
+
+      expect(lsStore.get('gm_artwork_p12-test-studio')).toBeUndefined();
+      expect(stateChanges.length).toBeGreaterThan(0);
+      expect(stateChanges[stateChanges.length - 1].pct).toBe(0);
+      expect(stateChanges[stateChanges.length - 1].state.freePaintDataUrl).toBeNull();
+      expect(stateChanges[stateChanges.length - 1].state.freeFramed).toBe(false);
+      expect(contextStrips[contextStrips.length - 1]?.counter).toBe('0%');
+
+      // 3. Page 3 embedded ColoringView Reset -> Reset Coloring clears local filledRegions/framed state immediately
+      const onResetOnly = vi.fn();
+      const onFullReset = vi.fn();
+      const validP3Saved: ColoringState = {
+        filledRegions: { 1: 1 },
+        mode: 'free',
+        activeColorIndex: 1,
+        hintsUsed: 0,
+        undoStack: [],
+        redoStack: [],
+        freePaintDataUrl: 'data:image/webp;base64,VALID_MOTH',
+        artworkDataUrl: 'data:image/webp;base64,VALID_MOTH_ART',
+        freeCoveragePercent: 12,
+        freeFramed: true,
+        plateSignature: computeColoringPlateSignature(SAMPLE_PLATE),
+      };
+      act(() => {
+        root.render(
+          React.createElement(ColoringView, {
+            key: 'p3-embedded',
+            puzzle: SAMPLE_PLATE,
+            savedState: validP3Saved,
+            solved: false,
+            viewportMode: 'portrait-tight',
+            keyboardChannel: channel,
+            onStateChange: vi.fn(),
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange: vi.fn(),
+            onContextStripChange: (c) => contextStrips.push(c),
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: vi.fn(),
+            onResetColoringOnly: onResetOnly,
+            onFullPageReset: onFullReset,
+          }),
+        );
+      });
+
+      const resetOptsBtn = container.querySelector<HTMLButtonElement>('button[aria-label="Reset options"]');
+      expect(resetOptsBtn).not.toBeNull();
+      act(() => {
+        resetOptsBtn!.click();
+      });
+      const resetColoringBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+        (b) => b.textContent?.trim() === 'Reset Coloring',
+      );
+      expect(resetColoringBtn).not.toBeNull();
+      act(() => {
+        resetColoringBtn!.click();
+      });
+      expect(onResetOnly).toHaveBeenCalledTimes(1);
+      expect(contextStrips[contextStrips.length - 1]?.counter).toBe('0%');
+      const frameBtnAfterReset = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+        (b) => /Frame Artwork|Update Frame/i.test(b.textContent || ''),
+      );
+      expect(frameBtnAfterReset?.textContent?.trim()).toBe('Frame Artwork');
     } finally {
       if (origLocalStorage) {
         Object.defineProperty(window, 'localStorage', origLocalStorage);

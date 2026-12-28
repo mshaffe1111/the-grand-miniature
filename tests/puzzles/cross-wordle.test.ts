@@ -25,9 +25,9 @@ const NOOP_CHANNEL: KeyboardInputChannel = {
 };
 
 describe('Game #24: Brass Cross-Wordle (Crossword × Wordle Swap Hybrid)', () => {
-  it('matches seed initialFeedback 100% cell-for-cell across all seeded Sprint 3 boards (cw24-01..08) and solves cleanly', () => {
+  it('matches seed initialFeedback 100% cell-for-cell across all 16 live boards (cw24-01..16) and solves cleanly', () => {
     const pool = getCrossWordleSeedPool();
-    expect(pool.length).toBeGreaterThanOrEqual(4);
+    expect(pool).toHaveLength(16);
     expect(pool.slice(0, 4).map((p) => p.id)).toEqual([
       'cw24-01-comet-press',
       'cw24-02-ridge-lodge',
@@ -215,6 +215,92 @@ describe('Game #24: Brass Cross-Wordle (Crossword × Wordle Swap Hybrid)', () =>
     expect(container.querySelector('[data-cw-tile="0,1"]')?.getAttribute('data-cw-feedback')).not.toBe('G');
     act(() => handle!.redo());
     expect(container.querySelector('[data-cw-tile="0,1"]')?.getAttribute('data-cw-feedback')).toBe('G');
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('[P0-BLOCKER-ARC04-RESET & P1-3] handle.reset() and savedState->null completely un-solve board with full maxSwaps, canHint: true, onStateChange(0), and content-box inner grid', () => {
+    const [board] = getCrossWordleSeedPool();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onStateChange = vi.fn();
+    const onCapabilitiesChange = vi.fn();
+    const onSolved = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+
+    const solvedSaved = {
+      ...createInitialCrossWordleState(board, 0),
+      grid: board.solutionGrid.map((r) => r.split('')),
+      swapsUsed: board.minSwaps,
+      status: 'won' as const,
+    };
+
+    const renderView = (
+      saved: typeof solvedSaved | null,
+      solvedProp: boolean,
+      viewportMode: 'portrait' | 'portrait-tight' | 'landscape' | 'desktop' = 'portrait',
+      mountKey = 'pathA',
+    ) => {
+      act(() => {
+        root.render(
+          React.createElement(CrossWordleView, {
+            key: mountKey,
+            puzzle: board,
+            savedState: saved,
+            solved: solvedProp,
+            viewportMode,
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange,
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange,
+            onContextStripChange: vi.fn(),
+            onPlayFoley: vi.fn(),
+            onSolved,
+            registerHandle: (h) => {
+              handle = h;
+            },
+          }),
+        );
+      });
+    };
+
+    // 1. Verify [P1-3] content-box inner grid across all 4 viewports so Col 5 / Row 5 never overlap border
+    for (const vp of ['portrait-tight', 'portrait', 'landscape', 'desktop'] as const) {
+      renderView(solvedSaved, true, vp);
+      const gridEl = container.querySelector<HTMLElement>('[role="grid"]')!;
+      expect(gridEl.style.boxSizing).toBe('content-box');
+    }
+
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+    expect(container.querySelector('[data-cw-next="true"]')).not.toBeNull();
+
+    // 2. Solved -> handle.reset() -> unsolved with full parSwaps (15), canHint: true, onStateChange(initialState, 0)
+    act(() => handle!.reset());
+    const [resetState, resetPct] = onStateChange.mock.calls.at(-1)!;
+    expect(resetPct).toBe(0);
+    expect(resetState.swapsUsed).toBe(0);
+    expect(resetState.status).toBe('playing');
+    expect(resetState.grid).toEqual(board.startGrid.map((r) => r.split('')));
+    expect(container.querySelector('[data-swaps-left]')?.getAttribute('data-swaps-left')).toBe(
+      String(board.parSwaps),
+    );
+    expect(container.querySelector('[data-cw-next="true"]')).toBeNull();
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+
+    // 3. Solved -> savedState: null while solved={true} -> completely un-solves with full swaps and emits 0%
+    renderView(solvedSaved, true, 'portrait', 'pathB');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+    renderView(null, true, 'portrait', 'pathB');
+    const [nullResetState, nullResetPct] = onStateChange.mock.calls.at(-1)!;
+    expect(nullResetPct).toBe(0);
+    expect(nullResetState.swapsUsed).toBe(0);
+    expect(nullResetState.status).toBe('playing');
+    expect(container.querySelector('[data-swaps-left]')?.getAttribute('data-swaps-left')).toBe(
+      String(board.parSwaps),
+    );
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
 
     act(() => root.unmount());
     container.remove();

@@ -1,0 +1,332 @@
+{
+  "id": "v4-p10-cross-wordle",
+  "order": 1,
+  "difficulty": "medium",
+  "title": "Observation-Car Tray #1",
+  "subtitle": "Ten-swap warm-up\u2014follow the six gold tiles around the dining table.",
+  "rows": 5,
+  "cols": 5,
+  "screwCells": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "lockedAnchorCells": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "parSwaps": 15,
+  "minSwaps": 10,
+  "startGrid": [
+    "PNCDT",
+    "W#E#O",
+    "IRIEB",
+    "U#O#N",
+    "RGEDY"
+  ],
+  "initialFeedback": [
+    "GYYXG",
+    "Y#X#X",
+    "XYGYX",
+    "X#X#X",
+    "GYXXG"
+  ],
+  "solutionGrid": [
+    "POINT",
+    "O#C#E",
+    "WEIRD",
+    "E#N#D",
+    "RUGBY"
+  ],
+  "words": {
+    "across": [
+      {
+        "row": 0,
+        "word": "POINT",
+        "clue": "Sharp tip of a pencil\u2014or scoreboard tally"
+      },
+      {
+        "row": 2,
+        "word": "WEIRD",
+        "clue": "Delightfully odd or wonderfully unexpected"
+      },
+      {
+        "row": 4,
+        "word": "RUGBY",
+        "clue": "Oval-ball pitch sport with muddy scrums"
+      }
+    ],
+    "down": [
+      {
+        "col": 0,
+        "word": "POWER",
+        "clue": "Steam engine pull driving an uphill climb"
+      },
+      {
+        "col": 2,
+        "word": "ICING",
+        "clue": "Sweet buttercream swirl atop a birthday cake"
+      },
+      {
+        "col": 4,
+        "word": "TEDDY",
+        "clue": "Plush stitched bear tucked on a berth pillow"
+      }
+    ]
+  },
+  "revealToast": "Six crisp words aligned in ten-swap style\u2014pass the souffl\u00e9!",
+  "kind": "cross-wordle",
+  "boards": [
+    {
+      "id": "v4-p10a-cross-wordle-dining",
+      "order": 1,
+      "difficulty": "medium",
+      "title": "Observation-Car Tray #1",
+      "subtitle": "Ten-swap warm-up\u2014follow the six gold tiles around the dining table.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "PNCDT",
+        "W#E#O",
+        "IRIEB",
+        "U#O#N",
+        "RGEDY"
+      ],
+      "initialFeedback": [
+        "GYYXG",
+        "Y#X#X",
+        "XYGYX",
+        "X#X#X",
+        "GYXXG"
+      ],
+      "solutionGrid": [
+        "POINT",
+        "O#C#E",
+        "WEIRD",
+        "E#N#D",
+        "RUGBY"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "POINT",
+            "clue": "Sharp tip of a pencil\u2014or scoreboard tally"
+          },
+          {
+            "row": 2,
+            "word": "WEIRD",
+            "clue": "Delightfully odd or wonderfully unexpected"
+          },
+          {
+            "row": 4,
+            "word": "RUGBY",
+            "clue": "Oval-ball pitch sport with muddy scrums"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "POWER",
+            "clue": "Steam engine pull driving an uphill climb"
+          },
+          {
+            "col": 2,
+            "word": "ICING",
+            "clue": "Sweet buttercream swirl atop a birthday cake"
+          },
+          {
+            "col": 4,
+            "word": "TEDDY",
+            "clue": "Plush stitched bear tucked on a berth pillow"
+          }
+        ]
+      },
+      "revealToast": "Six crisp words aligned in ten-swap style\u2014pass the souffl\u00e9!",
+      "kind": "cross-wordle"
+    },
+    {
+      "id": "v4-p10b-cross-wordle-sleeper",
+      "order": 2,
+      "difficulty": "sharp",
+      "title": "Observation-Car Tray #2",
+      "subtitle": "Eleven-swap challenge\u2014six gold sparks unlock a lively crossing grid.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lockedAnchorCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "TSNTP",
+        "U#U#H",
+        "MUTOI",
+        "R#S#E",
+        "PLORE"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#X#X",
+        "YYGXY",
+        "X#X#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "TROOP",
+        "H#T#U",
+        "UNTIL",
+        "M#E#S",
+        "PURSE"
+      ],
+      "words": {
+        "across": [
+          {
+            "row": 0,
+            "word": "TROOP",
+            "clue": "Marching band of scouts hiking down a ridge"
+          },
+          {
+            "row": 2,
+            "word": "UNTIL",
+            "clue": "Up to the exact moment the station bell rings"
+          },
+          {
+            "row": 4,
+            "word": "PURSE",
+            "clue": "Clasped leather handbag\u2014or race winner's prize"
+          }
+        ],
+        "down": [
+          {
+            "col": 0,
+            "word": "THUMP",
+            "clue": "Dull rhythmic knock of iron wheels on rail joints"
+          },
+          {
+            "col": 2,
+            "word": "OTTER",
+            "clue": "Playful whiskered swimmer floating on its back"
+          },
+          {
+            "col": 4,
+            "word": "PULSE",
+            "clue": "Steady heartbeat checked at the wrist"
+          }
+        ]
+      },
+      "revealToast": "Second observation tray locked emerald\u2014smooth express finish!",
+      "kind": "cross-wordle"
+    }
+  ]
+}

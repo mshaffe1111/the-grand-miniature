@@ -1,0 +1,878 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "newer-games-expansion-pack-1",
+  "packTitle": "Newer-Games Expansion Pack",
+  "packSubtitle": "Twenty-four freshly crafted boards scaling Letter Wheel (+6), Word Ladder (+8), Cryptogram (+6), and The Golden Thread (+4).",
+  "editorialContract": {
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "letterWheelHivesAdded": 6,
+    "wordLaddersAdded": 8,
+    "cryptogramsAdded": 6,
+    "goldenThreadBoardsAdded": 4
+  },
+  "letterWheelReplayHives": [
+    {
+      "id": "lw06-clockwork-machine",
+      "order": 6,
+      "title": "Clockwork Atelier",
+      "center": "M",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "H",
+        "I",
+        "N"
+      ],
+      "featuredPangrams": [
+        "MACHINE",
+        "MECHANIC"
+      ],
+      "flavorNote": "Two brass-era pangrams built around M—zero S-plurals!",
+      "validWords": [
+        "ACME",
+        "AMEN",
+        "ANEMIA",
+        "ANEMIC",
+        "ANIME",
+        "CAME",
+        "CHIME",
+        "CINEMA",
+        "EMCEE",
+        "ICEMAN",
+        "MACE",
+        "MACH",
+        "MACHINE",
+        "MAIM",
+        "MAIN",
+        "MAMA",
+        "MAMMA",
+        "MANE",
+        "MANIA",
+        "MANIAC",
+        "MANIC",
+        "MEAN",
+        "MECCA",
+        "MECHANIC",
+        "MENACE",
+        "MICA",
+        "MICE",
+        "MIME",
+        "MIMIC",
+        "MINCE",
+        "MINE",
+        "MINI",
+        "MINIM",
+        "NAME"
+      ]
+    },
+    {
+      "id": "lw07-alpine-enchanter",
+      "order": 7,
+      "title": "Alpine Enchanter",
+      "center": "H",
+      "outer": [
+        "A",
+        "C",
+        "E",
+        "N",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "ENCHANTER",
+        "TRENCHANT"
+      ],
+      "flavorNote": "Crisp H-centered summit hive with twin nine-letter pangrams.",
+      "validWords": [
+        "ACHE",
+        "ARCH",
+        "ARCHER",
+        "CACHE",
+        "CATCH",
+        "CHANCE",
+        "CHANT",
+        "CHANTER",
+        "CHAR",
+        "CHART",
+        "CHAT",
+        "CHATTER",
+        "CHEAT",
+        "CHEER",
+        "EACH",
+        "EARTH",
+        "ENCHANT",
+        "ENCHANTER",
+        "ENHANCE",
+        "ETCH",
+        "ETCHER",
+        "ETHER",
+        "HARE",
+        "HART",
+        "HATCH",
+        "HATE",
+        "HATER",
+        "HEAR",
+        "HEART",
+        "HEAT",
+        "HEATER",
+        "HEATH",
+        "HENCE",
+        "HENNA",
+        "HERE",
+        "NETHER",
+        "RANCH",
+        "RATCHET",
+        "RATHER",
+        "REACH",
+        "RETCH",
+        "RETEACH",
+        "TEACH",
+        "TEACHER",
+        "TECH",
+        "TEETH",
+        "TENTH",
+        "TETHER",
+        "THAN",
+        "THAT",
+        "THEN",
+        "THERE",
+        "THETA",
+        "THREAT",
+        "THREE",
+        "TRENCH",
+        "TRENCHANT"
+      ]
+    },
+    {
+      "id": "lw08-harbor-liberty",
+      "order": 8,
+      "title": "Harbor Liberty Bell",
+      "center": "B",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "L",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "LIBERATE",
+        "BILATERAL"
+      ],
+      "flavorNote": "Rich B-anchored wheel packing over sixty everyday words.",
+      "validWords": [
+        "ABATE",
+        "ABET",
+        "ABLE",
+        "ALIBI",
+        "BABBLE",
+        "BABE",
+        "BAIL",
+        "BAILER",
+        "BAIT",
+        "BAITER",
+        "BALE",
+        "BALER",
+        "BALL",
+        "BALLET",
+        "BARB",
+        "BARE",
+        "BARREL",
+        "BARTER",
+        "BATE",
+        "BATTER",
+        "BATTLE",
+        "BEAR",
+        "BEAT",
+        "BEATER",
+        "BEER",
+        "BEET",
+        "BELIE",
+        "BELL",
+        "BELLE",
+        "BELT",
+        "BERET",
+        "BETA",
+        "BETTER",
+        "BIBLE",
+        "BILATERAL",
+        "BILE",
+        "BILL",
+        "BILLET",
+        "BITE",
+        "BITER",
+        "BLAB",
+        "BLARE",
+        "BLEAT",
+        "BRAT",
+        "BRIAR",
+        "BRIBE",
+        "BRIE",
+        "BRITTLE",
+        "LABEL",
+        "LIBEL",
+        "LIBERAL",
+        "LIBERATE",
+        "RABBI",
+        "RABBIT",
+        "RABBLE",
+        "REBEL",
+        "RELIABLE",
+        "TABLE",
+        "TABLET",
+        "TREBLE",
+        "TRIBE"
+      ]
+    },
+    {
+      "id": "lw09-parlor-nectarine",
+      "order": 9,
+      "title": "Parlor Nectarine",
+      "center": "C",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "N",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "CERTAIN",
+        "INTERACT",
+        "NECTARINE"
+      ],
+      "flavorNote": "Three bright C-centered pangrams from seven classic letters.",
+      "validWords": [
+        "ACRE",
+        "ANCIENT",
+        "ANTIC",
+        "ARCTIC",
+        "ATTIC",
+        "CACTI",
+        "CAIRN",
+        "CANE",
+        "CANINE",
+        "CANTEEN",
+        "CANTER",
+        "CANTINA",
+        "CARAT",
+        "CARE",
+        "CARET",
+        "CART",
+        "CARTER",
+        "CATER",
+        "CENT",
+        "CENTER",
+        "CERTAIN",
+        "CIRCA",
+        "CITE",
+        "CITRATE",
+        "CITRIC",
+        "CRANE",
+        "CRATE",
+        "CREATE",
+        "CRIER",
+        "ENACT",
+        "ERECT",
+        "INTACT",
+        "INTERACT",
+        "NACRE",
+        "NECTAR",
+        "NECTARINE",
+        "NICE",
+        "NICER",
+        "NIECE",
+        "RACE",
+        "RACER",
+        "REACT",
+        "RECENT",
+        "RECITE",
+        "REENACT",
+        "RETRACE",
+        "RICE",
+        "TACIT",
+        "TACT",
+        "TRACE",
+        "TRACT",
+        "TRANCE",
+        "TRICE"
+      ]
+    },
+    {
+      "id": "lw10-press-dateline",
+      "order": 10,
+      "title": "Royal Press Dateline",
+      "center": "D",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "L",
+        "N",
+        "T"
+      ],
+      "featuredPangrams": [
+        "DATELINE",
+        "ENTAILED",
+        "DELINEATE"
+      ],
+      "flavorNote": "Typesetter's D-wheel with three crisp newsroom pangrams.",
+      "validWords": [
+        "ADDED",
+        "AIDE",
+        "AIDED",
+        "DALE",
+        "DATA",
+        "DATE",
+        "DATED",
+        "DATELINE",
+        "DEAD",
+        "DEAL",
+        "DEALT",
+        "DEAN",
+        "DEED",
+        "DELI",
+        "DELINEATE",
+        "DELL",
+        "DELTA",
+        "DENT",
+        "DETAIL",
+        "DETAILED",
+        "DIAL",
+        "DIED",
+        "DIET",
+        "DINE",
+        "DINT",
+        "EDIT",
+        "ELATED",
+        "ELIDE",
+        "ENDED",
+        "ENTAILED",
+        "IDEA",
+        "IDEAL",
+        "IDLE",
+        "IDLED",
+        "INDEED",
+        "LADEN",
+        "LADLE",
+        "LAID",
+        "LAND",
+        "LANDED",
+        "LEAD",
+        "LEADEN",
+        "LEANED",
+        "LEND",
+        "LIED",
+        "LINDEN",
+        "LINED",
+        "NEED",
+        "TEND",
+        "TIDAL",
+        "TIDE",
+        "TIED",
+        "TILDE"
+      ]
+    },
+    {
+      "id": "lw11-alpine-granite",
+      "order": 11,
+      "title": "Summit Granite Ridge",
+      "center": "G",
+      "outer": [
+        "A",
+        "E",
+        "I",
+        "N",
+        "R",
+        "T"
+      ],
+      "featuredPangrams": [
+        "GRANITE",
+        "TEARING",
+        "INTEGRATE"
+      ],
+      "flavorNote": "Alpine G-centered ring bursting with over sixty everyday words.",
+      "validWords": [
+        "AGAIN",
+        "AGATE",
+        "AGENT",
+        "AGING",
+        "AGREE",
+        "AIRING",
+        "ANGER",
+        "ARRANGE",
+        "EAGER",
+        "EGRET",
+        "ENGINE",
+        "ERRING",
+        "GAGE",
+        "GAIN",
+        "GAIT",
+        "GAITER",
+        "GANG",
+        "GARAGE",
+        "GARNET",
+        "GARTER",
+        "GATE",
+        "GEAR",
+        "GENE",
+        "GENIE",
+        "GENRE",
+        "GENT",
+        "GIANT",
+        "GINGER",
+        "GNAT",
+        "GRAIN",
+        "GRAN",
+        "GRANGE",
+        "GRANITE",
+        "GRANT",
+        "GRATE",
+        "GREAT",
+        "GREEN",
+        "GREET",
+        "GRIN",
+        "GRIT",
+        "INGRATE",
+        "INTEGRATE",
+        "RAGE",
+        "RAGING",
+        "RAGTAG",
+        "RANG",
+        "RANGE",
+        "RANGER",
+        "RATING",
+        "REGAIN",
+        "REGENT",
+        "REIGN",
+        "RING",
+        "RINGER",
+        "TANG",
+        "TANGENT",
+        "TEARING",
+        "TIGER",
+        "TINGE",
+        "TRIAGE",
+        "TRIG"
+      ]
+    }
+  ],
+  "wordLadderReplayPuzzles": [
+    {
+      "id": "wl10-time-bell",
+      "order": 10,
+      "title": "Belfry Chime",
+      "startWord": "TIME",
+      "endWord": "BELL",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "TIME",
+          "clue": "What every brass pocket watch measures to the tick"
+        },
+        {
+          "word": "TILE",
+          "clue": "Glazed square paving a Parisian patisserie floor"
+        },
+        {
+          "word": "TILL",
+          "clue": "Cash drawer behind the bakery counter—or turn garden soil"
+        },
+        {
+          "word": "BILL",
+          "clue": "Tab arriving beside porcelain demitasse—or a duck's beak"
+        },
+        {
+          "word": "BELL",
+          "clue": "Bronze chime ringing high inside an alpine belfry"
+        }
+      ]
+    },
+    {
+      "id": "wl11-door-lock",
+      "order": 11,
+      "title": "Vault Security",
+      "startWord": "DOOR",
+      "endWord": "LOCK",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "DOOR",
+          "clue": "Carved walnut entrance opening into a warm chalet"
+        },
+        {
+          "word": "DOOM",
+          "clue": "Dramatic operatic fate foretold in Act Three"
+        },
+        {
+          "word": "LOOM",
+          "clue": "Wooden weaving frame crafting brocade curtain silk"
+        },
+        {
+          "word": "LOOK",
+          "clue": "Peer closely through a brass magnifying loupe"
+        },
+        {
+          "word": "LOCK",
+          "clue": "Precision brass clasp guarding a back-cover vault"
+        }
+      ]
+    },
+    {
+      "id": "wl12-mask-ball",
+      "order": 12,
+      "title": "Masquerade Ball",
+      "startWord": "MASK",
+      "endWord": "BALL",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "MASK",
+          "clue": "Gilded Venetian domino worn inside a velvet theater box"
+        },
+        {
+          "word": "BASK",
+          "clue": "Soak warmly in golden chandelier glow after curtain call"
+        },
+        {
+          "word": "BASE",
+          "clue": "Carved walnut pedestal cradling a pocket snowglobe"
+        },
+        {
+          "word": "BALE",
+          "clue": "Twine-bound winter bundle stacked in an alpine barn"
+        },
+        {
+          "word": "BALL",
+          "clue": "Grand candlelit evening dance—or crystal snowglobe sphere"
+        }
+      ]
+    },
+    {
+      "id": "wl13-bird-nest",
+      "order": 13,
+      "title": "Cuckoo Perch",
+      "startWord": "BIRD",
+      "endWord": "NEST",
+      "stepCount": 5,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "BIRD",
+          "clue": "Carved wooden cuckoo popping out at twelve sharp"
+        },
+        {
+          "word": "BIND",
+          "clue": "Stitch heavy cotton-rag folios into sturdy covers"
+        },
+        {
+          "word": "BEND",
+          "clue": "Curve gleaming brass filigree wire around corner pins"
+        },
+        {
+          "word": "BENT",
+          "clue": "Angled sharply—or a natural creative inclination"
+        },
+        {
+          "word": "BEST",
+          "clue": "Top-shelf craft clearing a nine-point-five studio bar"
+        },
+        {
+          "word": "NEST",
+          "clue": "Twig-woven treetop cradle perched above snowy pines"
+        }
+      ]
+    },
+    {
+      "id": "wl14-bloom-flour",
+      "order": 14,
+      "title": "Mill & Meadow",
+      "startWord": "BLOOM",
+      "endWord": "FLOUR",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "BLOOM",
+          "clue": "Unfurl bright moon-orchid petals at twilight"
+        },
+        {
+          "word": "BLOOD",
+          "clue": "Crimson ruby variety of sweet winter citrus orange"
+        },
+        {
+          "word": "FLOOD",
+          "clue": "Overflowing spring melt—or fill a Nurikabe stream"
+        },
+        {
+          "word": "FLOOR",
+          "clue": "Inlaid parquet planks supporting a miniature stage"
+        },
+        {
+          "word": "FLOUR",
+          "clue": "Fine sifted wheat dusting a marble pastry bench"
+        }
+      ]
+    },
+    {
+      "id": "wl15-smart-sharp",
+      "order": 15,
+      "title": "Sleuth's Edge",
+      "startWord": "SMART",
+      "endWord": "SHARP",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "SMART",
+          "clue": "Clever, quick-witted, and impeccably dressed"
+        },
+        {
+          "word": "START",
+          "clue": "Opening line of every brisk five-minute sprint"
+        },
+        {
+          "word": "STARE",
+          "clue": "Study a tricky sight-pun until the chuckle clicks"
+        },
+        {
+          "word": "SHARE",
+          "clue": "Split a warm almond tart evenly across two plates"
+        },
+        {
+          "word": "SHARP",
+          "clue": "Razor-keen pencil point—or a half-step raised note"
+        }
+      ]
+    },
+    {
+      "id": "wl16-blade-slice",
+      "order": 16,
+      "title": "Patisserie Cut",
+      "startWord": "BLADE",
+      "endWord": "SLICE",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "BLADE",
+          "clue": "Warmed brass server gliding cleanly through ganache"
+        },
+        {
+          "word": "GLADE",
+          "clue": "Sunlit open clearing framed by alpine spruce trees"
+        },
+        {
+          "word": "GLIDE",
+          "clue": "Coast silently across fresh powder on wooden skis"
+        },
+        {
+          "word": "SLIDE",
+          "clue": "Smooth brass rail advancing a rolling book ladder"
+        },
+        {
+          "word": "SLICE",
+          "clue": "Generous triangle served from a towering walnut torte"
+        }
+      ]
+    },
+    {
+      "id": "wl17-brain-clown",
+      "order": 17,
+      "title": "Matinee Wit",
+      "startWord": "BRAIN",
+      "endWord": "CLOWN",
+      "stepCount": 4,
+      "noSpoilerOnLoss": true,
+      "rungs": [
+        {
+          "word": "BRAIN",
+          "clue": "Sharp deductive engine powering every logic press"
+        },
+        {
+          "word": "BRAWN",
+          "clue": "Raw muscle—famously outsmarted by clever strategy"
+        },
+        {
+          "word": "BROWN",
+          "clue": "Toasted chestnut hue of caramelized brioche crust"
+        },
+        {
+          "word": "CROWN",
+          "clue": "Winding stem on a pocket watch—or royal headgear"
+        },
+        {
+          "word": "CLOWN",
+          "clue": "Painted circus comic juggling pins in the matinee"
+        }
+      ]
+    }
+  ],
+  "cryptogramReplayPuzzles": [
+    {
+      "id": "cr12-clocktower",
+      "order": 12,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "A PATIENT WATCHMAKER NEVER RUSHES THE SPRING; EVERY STEADY TICK EARNS ITS OWN GOLDEN CHIME.",
+      "ciphertext": "Q RQDAIED UQDLJYQNIB EISIB BZWJIW DJI WRBAET; ISIBH WDIQVH DALN IQBEW ADW FUE TFXVIE LJAYI.",
+      "attribution": "Watchmaker's Almanac",
+      "hint": "Look for single-letter 'A' and the repeated 'THE' pattern."
+    },
+    {
+      "id": "cr13-snowglobe",
+      "order": 13,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "SHAKE A GLASS SNOWGLOBE HARD ENOUGH AND EVERY QUIET ROOFTOP TURNS INTO A WINTER PARADE.",
+      "ciphertext": "ADUWC U VKUAA AHPSVKPIC DUQL CHPNVD UHL CTCQO JNMCB QPPZBPX BNQHA MHBP U SMHBCQ XUQULC.",
+      "attribution": "Alpine Folio Notes",
+      "hint": "Spot the two single-letter 'A's and doubled 'OO' mid-quote."
+    },
+    {
+      "id": "cr14-patisserie",
+      "order": 14,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "WARM BUTTER, SHARP KNIVES, AND GOOD COMPANY TURN EVEN RAINY MORNINGS INTO SMALL HOLIDAYS.",
+      "ciphertext": "ZEIC KWQQLI, OAEIG XPYMLO, EPS FJJS HJCGEPR QWIP LMLP IEYPR CJIPYPFO YPQJ OCEDD AJDYSERO.",
+      "attribution": "Montmartre Salon",
+      "hint": "Notice 'AND' after the comma and doubled 'TT'/'OO' letters."
+    },
+    {
+      "id": "cr15-library",
+      "order": 15,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "plaintext": "EVERY DOG-EARED NOVEL HOLDS TWO STORIES: THE ONE PRINTED IN INK AND THE ONE YOU REMEMBER.",
+      "ciphertext": "VHVSZ QIT-VPSVQ YIHVR LIRQW CMI WCISBVW: CLV IYV USBYCVQ BY BYJ PYQ CLV IYV ZID SVAVANVS.",
+      "attribution": "Royal Pocket Press",
+      "hint": "Watch 'THE ONE' repeating cleanly in the second half!"
+    },
+    {
+      "id": "cr16-deduction",
+      "order": 16,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "WHEN FOUR POLITE SUSPECTS OFFER FLAWLESS ALIBIS, CHECK WHOSE SLEEVE CARRIES THE EXTRA CHALK.",
+      "ciphertext": "URBE IWJT LWGCDB PJPLBHDP WIIBT IGQUGBPP QGCOCP, HRBHA URWPB PGBBFB HQTTCBP DRB BVDTQ HRQGA.",
+      "attribution": "Inspector's Notebook",
+      "hint": "Look for 'THE' near the end and doubled 'LL' or 'SS' pairs."
+    },
+    {
+      "id": "cr17-craft",
+      "order": 17,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "plaintext": "TRUE CRAFTSMANSHIP HIDES ITS OWN EFFORT SO COMPLETELY THAT EVERY CLEVER SOLUTION FEELS EFFORTLESS.",
+      "ciphertext": "UMSC WMXLUKDXQKTRN TRFCK RUK EGQ CLLEMU KE WEDNOCUCOP UTXU CZCMP WOCZCM KEOSUREQ LCCOK CLLEMUOCKK.",
+      "attribution": "Royal Guild Motto",
+      "hint": "Spot the doubled 'LL'/'SS' pairs and short three-letter words."
+    }
+  ],
+  "goldenThreadReplayBoards": [
+    {
+      "id": "gt-09-alpine-chalet",
+      "order": 9,
+      "difficulty": "breezy",
+      "title": "Inside the Pocket Dome",
+      "themeClue": "Shaken gently for twilight snow",
+      "spangram": "SNOWGLOBE",
+      "themeWords": [
+        "CHALET",
+        "CUCKOO",
+        "EDELWEISS",
+        "ICICLE",
+        "MITTEN",
+        "SLEIGH"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Crystal dome swirled clean—every alpine curio stitched snug!"
+    },
+    {
+      "id": "gt-10-sweet-confection",
+      "order": 10,
+      "difficulty": "medium",
+      "title": "Montmartre Chocolate Case",
+      "themeClue": "Rich sweets from the copper kettle",
+      "spangram": "CONFECTION",
+      "themeWords": [
+        "CARAMEL",
+        "COCOA",
+        "FUDGE",
+        "GANACHE",
+        "PRALINE",
+        "TRUFFLE"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Every glossy bonbon woven spotless—save one truffle for tea!"
+    },
+    {
+      "id": "gt-11-sleuth-dossier",
+      "order": 11,
+      "difficulty": "medium",
+      "title": "Chief Inspector's Desk",
+      "themeClue": "Tools of the deduction trade",
+      "spangram": "DETECTIVE",
+      "themeWords": [
+        "ALIBI",
+        "CASE",
+        "CLUE",
+        "DOSSIER",
+        "EVIDENCE",
+        "LOUPE",
+        "MOTIVE"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Open-and-shut seam—every alibi and clue stitched airtight!"
+    },
+    {
+      "id": "gt-12-atelier-easel",
+      "order": 12,
+      "difficulty": "spicy",
+      "title": "Skylight Painter's Bench",
+      "themeClue": "Inside the Royal Studio kit",
+      "spangram": "WATERCOLOR",
+      "themeWords": [
+        "CANVAS",
+        "EASEL",
+        "GOUACHE",
+        "PALETTE",
+        "PIGMENT",
+        "SKETCH"
+      ],
+      "gridDims": [
+        6,
+        8
+      ],
+      "totalLetters": 48,
+      "noSpoilerOnLoss": true,
+      "solveQuip": "Studio sheet glazed edge to edge—ready for the gilded frame!"
+    }
+  ]
+}

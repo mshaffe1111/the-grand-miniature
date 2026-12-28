@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": "arcade",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "volumeTitle": "THE WATCHMAKER'S BRASS ARCADE",
+  "editorialContract": {
+    "voice": "Dry, playful Royal Pocket-Press wit tailored for casual smart adults—zero exclamation spam, zero spoilers on loss.",
+    "maxMarginReactionChars": 65,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "arcadeGameWit": [
+    {
+      "gameNumber": 21,
+      "type": "clockwork-bridges",
+      "displayName": "Clockwork Bridges",
+      "stampLabel": "LINKED",
+      "inkAccentHex": "#8F5E1E",
+      "textOnAccentHex": "#F7F3E9",
+      "primaryMarginReaction": "Every brass strut spanned clean—one unbroken clockwork web.",
+      "tieredSolveReactions": {
+        "fastSolve": "Lightning truss work—the chief bridge engineer is taking notes.",
+        "cleanSolve": "Zero stray spans—every island hub balanced down to the bolt.",
+        "grittySolve": "A tangled detour, yet every copper tie-rod clicked home."
+      },
+      "nonSpoilerRetryLine": "Two hubs still drift apart—tap any strut to reroute cleanly.",
+      "streakQuips": {
+        "streak3": "Three bridge webs linked straight—steady draftsman's hand.",
+        "streak5": "Five spans flawless—give this architect the master compass!"
+      },
+      "idleDeskNudge": "Spot a corner island with maximum spokes—it locks first."
+    },
+    {
+      "gameNumber": 22,
+      "type": "gilded-calcudoku",
+      "displayName": "Gilded Calcudoku",
+      "stampLabel": "BALANCED",
+      "inkAccentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9",
+      "primaryMarginReaction": "Every brass cage reconciled—pure deduction, zero guesswork.",
+      "tieredSolveReactions": {
+        "fastSolve": "Mental math sharper than brass calipers—ledger closed early.",
+        "cleanSolve": "Every row, column, and bronze cage reconciled to the digit.",
+        "grittySolve": "Tricky factors tamed—the watchmaker's ledger balances clean."
+      },
+      "nonSpoilerRetryLine": "One cage tally disagrees—recheck its factors and try again.",
+      "streakQuips": {
+        "streak3": "Three ledgers balanced cold—not a single smudged digit.",
+        "streak5": "Five straight Calcudokus—pure arithmetic precision!"
+      },
+      "idleDeskNudge": "Crack prime products and lone cages first—they pin whole rows."
+    },
+    {
+      "gameNumber": 23,
+      "type": "lantern-gallery",
+      "displayName": "Lantern Gallery",
+      "stampLabel": "LIT",
+      "inkAccentHex": "#8F5E1E",
+      "textOnAccentHex": "#F7F3E9",
+      "primaryMarginReaction": "Corridors bathed in golden glasslight—zero lamp glare left.",
+      "tieredSolveReactions": {
+        "fastSolve": "Gallery aglow before the dusk chimes finished—brilliant eye.",
+        "cleanSolve": "Every dark tile lit cleanly with zero colliding beams.",
+        "grittySolve": "Every shadow corner chased out—warm amber across the floor."
+      },
+      "nonSpoilerRetryLine": "Mind those crossing rays—dim one lantern and relight fresh.",
+      "streakQuips": {
+        "streak3": "Three cloister halls glowing—not one single glare warning.",
+        "streak5": "Five galleries spotless—the Tiffany lamp-lighter salutes!"
+      },
+      "idleDeskNudge": "Mark × around every zero pillar first—forced lamps pop out."
+    },
+    {
+      "gameNumber": 24,
+      "type": "cross-wordle",
+      "displayName": "Brass Cross-Wordle",
+      "stampLabel": "ALIGNED",
+      "inkAccentHex": "#266541",
+      "textOnAccentHex": "#F7F3E9",
+      "primaryMarginReaction": "Six crossing words locked emerald—the press bell rings clean.",
+      "tieredSolveReactions": {
+        "fastSolve": "Minimum-swap mastery—the Royal Typesetter tips his green visor.",
+        "cleanSolve": "All twenty-one brass tiles settled into six crisp words.",
+        "grittySolve": "Down to the final clicks, yet every crossing letter aligned."
+      },
+      "nonSpoilerRetryLine": "Out of swaps—galley stays sealed; reset and crack it fresh!",
+      "streakQuips": {
+        "streak3": "Three interlocking trays cleared—your eyes spot gold pairs fast.",
+        "streak5": "Five Cross-Wordles aligned—promote this player to Chief Printer!"
+      },
+      "idleDeskNudge": "Swap two gold tiles that fix BOTH squares in a single move."
+    },
+    {
+      "gameNumber": 25,
+      "type": "clockwork-jumble",
+      "displayName": "Clockwork Jumble",
+      "stampLabel": "PUNNED",
+      "inkAccentHex": "#C23B2B",
+      "textOnAccentHex": "#F7F3E9",
+      "primaryMarginReaction": "Four brass gears unscrambled—our cartoonist tips his hat.",
+      "tieredSolveReactions": {
+        "fastSolve": "Cracked the pun before the ink dried—groan-worthy greatness.",
+        "cleanSolve": "All four rotary gears and the cartoon punchline stamped home.",
+        "grittySolve": "Tricky letter shuffle untangled—worth the chuckle at the end."
+      },
+      "nonSpoilerRetryLine": "Punchline stays under wraps—spin the circled gears again!",
+      "streakQuips": {
+        "streak3": "Three classic puns nailed—our humor desk is nervously impressed.",
+        "streak5": "Five straight Jumbles—hand this wordsmith the cartoon pen!"
+      },
+      "idleDeskNudge": "Spin the tray to shuffle circled letters until the pun clicks."
+    }
+  ],
+  "bonusCrossWordleBoards": [
+    {
+      "id": "cw24-09-atlas-acorn",
+      "order": 9,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Cartographer's Galley",
+      "subtitle": "Six crisp everyday words—pair off those seven gold tiles cleanly.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
+      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "AEOVS",
+        "R#E#C",
+        "REDAT",
+        "C#A#L",
+        "NLILE"
+      ],
+      "initialFeedback": [
+        "GXXXG",
+        "Y#Y#X",
+        "YYGXX",
+        "Y#Y#X",
+        "GXYXG"
+      ],
+      "solutionGrid": [
+        "ATLAS",
+        "C#A#E",
+        "OLDER",
+        "R#L#V",
+        "NIECE"
+      ],
+      "words": {
+        "across": [
+          { "row": 0, "word": "ATLAS", "clue": "Bound book of world charts and railway maps" },
+          { "row": 2, "word": "OLDER", "clue": "More seasoned—like vintage brass or fine cheese" },
+          { "row": 4, "word": "NIECE", "clue": "Sibling's daughter visiting for Sunday puzzles" }
+        ],
+        "down": [
+          { "col": 0, "word": "ACORN", "clue": "Capped oak-tree nut hoarded by autumn squirrels" },
+          { "col": 2, "word": "LADLE", "clue": "Deep long-handled spoon dipping into soup tureens" },
+          { "col": 4, "word": "SERVE", "clue": "Present warm scones—or open a tennis rally" }
+        ]
+      },
+      "revealToast": "Cartographer's Galley aligned in eleven-swap form—atlas closed!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-10-brave-north",
+      "order": 10,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Compass Bearing Galley",
+      "subtitle": "Nine glowing gold tiles guide you straight from BRAVE to NORTH.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
+      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "BETAE",
+        "O#O#R",
+        "AOTTA",
+        "V#R#C",
+        "NACRH"
+      ],
+      "initialFeedback": [
+        "GXXYG",
+        "Y#Y#Y",
+        "YXGXY",
+        "X#Y#X",
+        "GXYYG"
+      ],
+      "solutionGrid": [
+        "BRAVE",
+        "A#C#A",
+        "CATER",
+        "O#O#T",
+        "NORTH"
+      ],
+      "words": {
+        "across": [
+          { "row": 0, "word": "BRAVE", "clue": "Courageous—facing a spicy puzzle without flinching" },
+          { "row": 2, "word": "CATER", "clue": "Supply fine linen trays for a grand banquet" },
+          { "row": 4, "word": "NORTH", "clue": "Direction where every brass compass needle points" }
+        ],
+        "down": [
+          { "col": 0, "word": "BACON", "clue": "Crisp smoky breakfast strip sizzling on the griddle" },
+          { "col": 2, "word": "ACTOR", "clue": "Stage performer stepping smartly into the spotlight" },
+          { "col": 4, "word": "EARTH", "clue": "Third planet from the sun—or rich garden soil" }
+        ]
+      },
+      "revealToast": "True NORTH locked in ten clean swaps—compass approved!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 9,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-11-craft-cabin",
+      "order": 11,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Typesetter's Bookplate",
+      "subtitle": "Eleven gold tiles cross CRAFT and CABIN—mind the doubled B's!",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
+      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "parSwaps": 15,
+      "minSwaps": 11,
+      "startGrid": [
+        "CEERT",
+        "B#A#B",
+        "ARULC",
+        "B#I#A",
+        "NDTFY"
+      ],
+      "initialFeedback": [
+        "GXYYG",
+        "Y#Y#Y",
+        "YYGYX",
+        "X#X#Y",
+        "GYYXG"
+      ],
+      "solutionGrid": [
+        "CRAFT",
+        "A#C#A",
+        "BLURB",
+        "I#T#B",
+        "NEEDY"
+      ],
+      "words": {
+        "across": [
+          { "row": 0, "word": "CRAFT", "clue": "Skilled handiwork—or a stout sailing vessel" },
+          { "row": 2, "word": "BLURB", "clue": "Punchy praise printed on a hardcover book jacket" },
+          { "row": 4, "word": "NEEDY", "clue": "Clingy—constantly asking for one more hint" }
+        ],
+        "down": [
+          { "col": 0, "word": "CABIN", "clue": "Timber mountain lodge—or a ship's sleeping berth" },
+          { "col": 2, "word": "ACUTE", "clue": "Sharp-angled—under ninety crisp geometric degrees" },
+          { "col": 4, "word": "TABBY", "clue": "Striped parlor housecat curling near warm pipes" }
+        ]
+      },
+      "revealToast": "Typesetter's Bookplate locked in emerald—zero smudged ink!",
+      "verification": {
+        "exactMinSwaps": 11,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 11,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cw24-12-spark-drive",
+      "order": 12,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "Foundry Spark Galley",
+      "subtitle": "Six crisp action words crossing SPARK and DRIVE in ten sharp swaps.",
+      "rows": 5,
+      "cols": 5,
+      "screwCells": [[1, 1], [1, 3], [3, 1], [3, 3]],
+      "lockedAnchorCells": [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]],
+      "parSwaps": 15,
+      "minSwaps": 10,
+      "startGrid": [
+        "SDLVK",
+        "E#L#A",
+        "AEIRN",
+        "I#G#L",
+        "YPRAD"
+      ],
+      "initialFeedback": [
+        "GXYXG",
+        "X#X#Y",
+        "YYGYY",
+        "X#Y#X",
+        "GXXXG"
+      ],
+      "solutionGrid": [
+        "SPARK",
+        "A#G#N",
+        "DRIVE",
+        "L#L#A",
+        "YIELD"
+      ],
+      "words": {
+        "across": [
+          { "row": 0, "word": "SPARK", "clue": "Bright flint flash igniting a fresh puzzle idea" },
+          { "row": 2, "word": "DRIVE", "clue": "Steer along a scenic road—or tee off far" },
+          { "row": 4, "word": "YIELD", "clue": "Give right of way at a triangular brass sign" }
+        ],
+        "down": [
+          { "col": 0, "word": "SADLY", "clue": "Regrettably—how you sigh when the pastry tray empties" },
+          { "col": 2, "word": "AGILE", "clue": "Nimble on your feet—like a clockwork acrobat" },
+          { "col": 4, "word": "KNEAD", "clue": "Press and fold warm bakery dough into loaves" }
+        ]
+      },
+      "revealToast": "Foundry Spark aligned clean—all six press-room words glow!",
+      "verification": {
+        "exactMinSwaps": 10,
+        "parSwaps": 15,
+        "tileCount": 21,
+        "initialGreens": 5,
+        "initialYellows": 7,
+        "allSixIntersectionsValid": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ],
+  "bonusClockworkJumbleBoards": [
+    {
+      "id": "cj-09-wind-up",
+      "order": 9,
+      "difficulty": "breezy",
+      "noSpoilerOnLoss": true,
+      "title": "The Pocket-Watch Pitcher",
+      "riddleSetup": "Why did the antique pocket watch win the starting spot in the baseball bullpen?",
+      "punchlinePrompt": "He had a killer —",
+      "punchlineAnswer": "WIND UP",
+      "punchlinePattern": [4, 2],
+      "words": [
+        { "word": "RIPEN", "scrambled": "NEIPR", "circledIndices": [2, 4] },
+        { "word": "DWARF", "scrambled": "ARFDW", "circledIndices": [0, 1] },
+        { "word": "PICKLE", "scrambled": "CLIEKP", "circledIndices": [1] },
+        { "word": "SMUGLY", "scrambled": "MGLYSU", "circledIndices": [2] }
+      ],
+      "circledLetterBank": "PNDWIU",
+      "revealToast": "A killer WIND UP—strike three right across the brass dial!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-10-all-set",
+      "order": 10,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "Midnight Chime Rehearsal",
+      "riddleSetup": "What did the master horologist tell twelve freshly synchronized brass clocks?",
+      "punchlinePrompt": "Looking sharp, everyone—you're —",
+      "punchlineAnswer": "ALL SET",
+      "punchlinePattern": [3, 3],
+      "words": [
+        { "word": "LABEL", "scrambled": "BLLAE", "circledIndices": [0, 4] },
+        { "word": "SHIFT", "scrambled": "ITHSF", "circledIndices": [0, 4] },
+        { "word": "QUARRY", "scrambled": "RRQYAU", "circledIndices": [2] },
+        { "word": "VELVET", "scrambled": "EVTELV", "circledIndices": [1] }
+      ],
+      "circledLetterBank": "LLSTAE",
+      "revealToast": "Synchronized to the chime—ALL SET for midnight!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-11-on-a-roll",
+      "order": 11,
+      "difficulty": "medium",
+      "noSpoilerOnLoss": true,
+      "title": "The Gear Bakery Streak",
+      "riddleSetup": "Why did the Gear Bakery's buttered brass puzzle wheel win five straight ribbons?",
+      "punchlinePrompt": "Because it was truly —",
+      "punchlineAnswer": "ON A ROLL",
+      "punchlinePattern": [2, 1, 4],
+      "words": [
+        { "word": "DINER", "scrambled": "IERND", "circledIndices": [2, 4] },
+        { "word": "CLOCK", "scrambled": "OCLKC", "circledIndices": [1, 2] },
+        { "word": "WHOLLY", "scrambled": "OLHYWL", "circledIndices": [2, 3] },
+        { "word": "WALNUT", "scrambled": "UTNWLA", "circledIndices": [1] }
+      ],
+      "circledLetterBank": "NRLOOLA",
+      "revealToast": "Warm from the oven—truly ON A ROLL!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    },
+    {
+      "id": "cj-12-top-notch",
+      "order": 12,
+      "difficulty": "spicy",
+      "noSpoilerOnLoss": true,
+      "title": "The Escapement Inspection",
+      "riddleSetup": "How did the royal inspector grade the watchmaker's crisply filed brass gear teeth?",
+      "punchlinePrompt": "He stamped the ledger —",
+      "punchlineAnswer": "TOP NOTCH",
+      "punchlinePattern": [3, 5],
+      "words": [
+        { "word": "PUNCH", "scrambled": "NPUHC", "circledIndices": [2, 4] },
+        { "word": "WITCH", "scrambled": "TCHIW", "circledIndices": [2, 3] },
+        { "word": "TEAPOT", "scrambled": "OPTTEA", "circledIndices": [0, 3] },
+        { "word": "ORATOR", "scrambled": "AORORT", "circledIndices": [0, 4] }
+      ],
+      "circledLetterBank": "NHTCTPOO",
+      "revealToast": "Filed to brass perfection—undeniably TOP NOTCH!",
+      "verification": {
+        "allFourUnambiguousAnagrams": true,
+        "zeroFixedPointScrambles": true,
+        "circledLettersMatchPunchline": true,
+        "zeroSpoilersOnLoss": true
+      }
+    }
+  ]
+}

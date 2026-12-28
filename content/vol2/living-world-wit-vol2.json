@@ -144,7 +144,7 @@
     "duplicateLetter": "That letter already owns another number—swap cleanly first!",
     "milestone6": "Six cipher numbers cracked—watch the crossing words bloom!",
     "milestone12": "Twelve letters locked! The last few numbers are cornered.",
-    "solved": "All eighteen code numbers broken! Full Bottle-Chart decoded!"
+    "solved": "Every code number broken! Full Bottle-Chart decoded!"
   },
   "wordLadderWit": {
     "pageId": "v2-p08-word-ladder",

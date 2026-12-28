@@ -297,8 +297,8 @@ describe('Smart PWA version.json Update Checker & Save-Preserving Cache Flush', 
   });
 });
 
-describe('Volume 1 & Volume 2 Editorial Genre Theme Coverage', () => {
-  it('provides distinct print badges, seal mottos, and hex colors for every PuzzleKind', () => {
+describe('All 26 PuzzleKind Editorial Genre Theme Coverage', () => {
+  it('provides distinct print badges, seal mottos, and hex colors for every canonical PuzzleKind (26/26)', () => {
     const requiredKinds: PuzzleKind[] = [
       'mini-crossword',
       'classic-crossword',
@@ -320,8 +320,15 @@ describe('Volume 1 & Volume 2 Editorial Genre Theme Coverage', () => {
       'codeword',
       'word-ladder',
       'maze-zip',
+      'letter-wheel',
+      'clockwork-bridges',
+      'gilded-calcudoku',
+      'lantern-gallery',
+      'cross-wordle',
+      'clockwork-jumble',
     ];
 
+    expect(Object.keys(GENRE_THEMES).length).toBe(26);
     for (const kind of requiredKinds) {
       const theme = GENRE_THEMES[kind];
       expect(theme).toBeDefined();

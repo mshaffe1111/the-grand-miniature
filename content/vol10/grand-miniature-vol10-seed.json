@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 10,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueNumber": 10,
+  "issueId": "issue-10-carousel-fair",
+  "shortLabel": "Issue No. 10",
+  "title": "The Grand Carousel Clockwork Fair",
+  "tagline": "Painted steeds, brass calliope chimes, and midnight midway charm.",
+  "editionStamp": "MILESTONE EDITION · NO. 10",
+  "coverAssetSlug": "vol10-cover-carousel-fair",
+  "accentHex": "#C23B2B",
+  "textOnAccentHex": "#F7F3E9",
+  "pageCount": 12,
+  "editorialContract": {
+    "audience": "Casual Smart Adults (NYT Mon-Wed x New Yorker x Agatha Christie-Light)",
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroRecycledColoringWindows": true
+  },
+  "pages": [
+    {
+      "id": "v10-p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Fairground 5×5",
+      "title": "Midway Ticket Warm-Up 5×5",
+      "authorNote": "180° symmetrical carnival opener crossing NOMAD and TIMER—100% fresh vs Vols 1–9.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "HOT##",
+        "EDIT#",
+        "NOMAD",
+        "#REPO",
+        "##RAN"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "HOT", "row": 0, "col": 0, "length": 3, "clue": "Freshly buttered from the fairground popcorn kettle" },
+          { "number": 4, "answer": "EDIT", "row": 1, "col": 0, "length": 4, "clue": "Polish a crisp clue until every extra syllable vanishes" },
+          { "number": 6, "answer": "NOMAD", "row": 2, "col": 0, "length": 5, "clue": "Traveling wanderer—like a classic touring fairground troupe" },
+          { "number": 8, "answer": "REPO", "row": 3, "col": 1, "length": 4, "clue": "Short word for a digital archive storing clean studio builds" },
+          { "number": 9, "answer": "RAN", "row": 4, "col": 2, "length": 3, "clue": "Sprinted briskly to catch the final carousel spin" }
+        ],
+        "down": [
+          { "number": 1, "answer": "HEN", "row": 0, "col": 0, "length": 3, "clue": "Barnyard layer—or painted wooden fairground ring-toss bird" },
+          { "number": 2, "answer": "ODOR", "row": 0, "col": 1, "length": 4, "clue": "Distinctive scent wafting from warm roasted midway almonds" },
+          { "number": 3, "answer": "TIMER", "row": 0, "col": 2, "length": 5, "clue": "Brass pocket stopwatch clocking every swift mini solve" },
+          { "number": 5, "answer": "TAPA", "row": 1, "col": 3, "length": 4, "clue": "Savory Spanish small plate shared over evening sherry" },
+          { "number": 7, "answer": "DON", "row": 2, "col": 4, "length": 3, "clue": "Slip on a crimson ringmaster coat—or Oxford college fellow" }
+        ]
+      }
+    },
+    {
+      "id": "v10-p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Carousel Fair",
+      "title": "Chaos Inside the Carousel Clockwork Fair",
+      "subtitle": "Pinch, zoom, and circle ten sly golden-age midway absurdities.",
+      "assetSlug": "vol10-p02-whats-wrong-carousel",
+      "targetCount": 10,
+      "items": [
+        { "id": "v10ww-giraffe-steed", "shortLabel": "Giraffe Carousel Steed", "punchline": "Ducking beneath the awning—strictly for tall-hat riders!" },
+        { "id": "v10ww-bathtub-chariot", "shortLabel": "Claw-Foot Tub Chariot", "punchline": "Bubbling carnival ride—mind the splashing porcelain turn!" },
+        { "id": "v10ww-bagpipe-calliope", "shortLabel": "Tartan Calliope", "punchline": "Scottish fairground remix—wakes up every neighboring tent!" },
+        { "id": "v10ww-lobster-ticket", "shortLabel": "Lobster Ticket Booth", "punchline": "Snappiest ticket puncher on the entire midnight midway!" },
+        { "id": "v10ww-teapot-ferris", "shortLabel": "Teapot Ferris Car", "punchline": "High-altitude tea service—hold your saucers at the top!" },
+        { "id": "v10ww-octopus-juggler", "shortLabel": "Octopus Ring Juggler", "punchline": "Eight-arm juggler—never once drops a single gilded ring!" },
+        { "id": "v10ww-broccoli-cotton", "shortLabel": "Broccoli Candy Stick", "punchline": "Surprise midway snack—eat your greens before the rides!" },
+        { "id": "v10ww-anchor-pendulum", "shortLabel": "Ship Anchor Weight", "punchline": "Nautical fairground timepiece—definitely never runs fast." },
+        { "id": "v10ww-cactus-ringtoss", "shortLabel": "Cactus Ring-Toss", "punchline": "Spiky carnival prize game—handle those wooden hoops gently!" },
+        { "id": "v10ww-penguin-barker", "shortLabel": "Penguin Ringmaster", "punchline": "Sharpest formal tux on the fairground—strictly dressed up!" }
+      ],
+      "allFoundToast": "Ten for ten! Every mischievous midway prankster caught mid-spin!"
+    },
+    {
+      "id": "v10-p03-coloring-carousel-steed",
+      "pageNumber": 3,
+      "type": "coloring",
+      "shortTitle": "Carousel Broadsheet",
+      "title": "Victorian Carousel Steed & Calliope Broadsheet",
+      "subtitle": "Carved wooden charger, fanned brass organ pipes, and carnival pennants—zero window frames.",
+      "artisticTradition": "19th-Century Victorian Fairground Wood-Engraving x Carved Carousel Steed, Brass Calliope Pipes & Carnival Pennant Broadsheet",
+      "nonWindowPlate": true,
+      "assetSlug": "vol10-p03-coloring-carousel-steed",
+      "regionBudget": [58, 66],
+      "recommendedPairingTip": "Pair Ruby Escapement with Peacock Teal and Sunburst Gold using Gouache Brush for crisp Victorian broadsheet contrast.",
+      "collectorPlaque": "Victorian Carousel Steed & Calliope Broadsheet."
+    },
+    {
+      "id": "v10-p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "Carousel Pavilion 8×8",
+      "title": "The Grand Carousel Pavilion",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink our striped fairground canopy.",
+      "revealTitle": "Grand Carousel Pavilion",
+      "flavorNote": "Amber festoon bulbs glowing bright—step aboard for the midnight waltz!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 0, 1, 1, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 0, 1, 1, 0, 1, 0],
+        [0, 1, 0, 1, 1, 0, 1, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 0]
+      ],
+      "rowClues": [[2], [4], [6], [8], [1, 2, 1], [1, 2, 1], [8], [6]],
+      "colClues": [[1, 1], [6], [3, 2], [8], [8], [3, 2], [6], [1, 1]],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 2,
+        "filledCells": 42
+      }
+    },
+    {
+      "id": "v10-p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Midway Wordle",
+      "title": "Carousel Fair Five-Letter Press",
+      "subtitle": "Five fresh golden-age fairground targets—zero overlap with Issues 1 through 9.",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Ticket stamp stays sealed—take another spin around the ring!",
+      "targets": [
+        {
+          "id": "v10-w01-steed",
+          "order": 1,
+          "word": "STEED",
+          "hint": "Spirited painted wooden horse galloping on a brass carousel pole.",
+          "revealNote": "Gilded saddle gleaming bright beneath warm lantern glow!"
+        },
+        {
+          "id": "v10-w02-booth",
+          "order": 2,
+          "word": "BOOTH",
+          "hint": "Striped timber ticket counter or ring-toss stall on the midway.",
+          "revealNote": "Roll of crimson ride tickets spinning smoothly at dusk!"
+        },
+        {
+          "id": "v10-w03-prize",
+          "order": 3,
+          "word": "PRIZE",
+          "hint": "Coveted gilded keepsake earned by tossing a clean wooden hoop.",
+          "revealNote": "Top-shelf fairground trophy handed over with a proud flourish!"
+        },
+        {
+          "id": "v10-w04-swirl",
+          "order": 4,
+          "word": "SWIRL",
+          "hint": "Twisted spiral ribbon pattern winding up polished carousel poles.",
+          "revealNote": "Turning gently in time with every bright brass calliope waltz."
+        },
+        {
+          "id": "v10-w05-brass",
+          "order": 5,
+          "word": "BRASS",
+          "hint": "Burnished golden metal forming organ pipes and catchable fair rings.",
+          "revealNote": "Polished spotless—our signature metal across all ten issues!"
+        }
+      ]
+    },
+    {
+      "id": "v10-p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Midway Search",
+      "title": "Grand Carousel Midway Bench",
+      "editorialIntro": "Eight golden-age fairground wonders hidden once across the plaza—flip to Clues for adult mode!",
+      "revealToast": "Midway ledger complete! Every carousel, calliope, and pennant charted.",
+      "recommendedGridSize": 9,
+      "words": ["CAROUSEL", "CALLIOPE", "CARNIVAL", "PENNANT", "TICKET", "FERRIS", "CANOPY", "JUGGLE"],
+      "adultClues": [
+        { "word": "CAROUSEL", "clue": "Spinning pavilion of carved steeds" },
+        { "word": "CALLIOPE", "clue": "Brass steam organ playing waltzes" },
+        { "word": "CARNIVAL", "clue": "Lantern-lit traveling fairground" },
+        { "word": "PENNANT", "clue": "Pointed striped tent-top flag" },
+        { "word": "TICKET", "clue": "Punched paper pass for one ride" },
+        { "word": "FERRIS", "clue": "Towering starlit observation wheel" },
+        { "word": "CANOPY", "clue": "Scalloped striped overhead awning" },
+        { "word": "JUGGLE", "clue": "Toss gilded rings smoothly aloft" }
+      ],
+      "grid": [
+        "PVBWJPBCL",
+        "NNKUHSHAE",
+        "FHCICBVNP",
+        "TSGOKIVOO",
+        "ITNANNEPI",
+        "CSIRREFYL",
+        "KCAROUSEL",
+        "ECUQWSBOA",
+        "TJUGGLESC"
+      ],
+      "placements": [
+        { "word": "CAROUSEL", "start": [6, 1], "end": [6, 8] },
+        { "word": "CALLIOPE", "start": [8, 8], "end": [1, 8] },
+        { "word": "CARNIVAL", "start": [7, 1], "end": [0, 8] },
+        { "word": "PENNANT", "start": [4, 7], "end": [4, 1] },
+        { "word": "TICKET", "start": [3, 0], "end": [8, 0] },
+        { "word": "FERRIS", "start": [5, 6], "end": [5, 1] },
+        { "word": "CANOPY", "start": [0, 7], "end": [5, 7] },
+        { "word": "JUGGLE", "start": [8, 1], "end": [8, 6] }
+      ]
+    },
+    {
+      "id": "v10-p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Midway Hangman",
+      "title": "High-Wire Brass Ring Rescue",
+      "subtitle": "Keep the wooden carousel steed prancing steady before six calliope valves close.",
+      "noSpoilerOnLoss": true,
+      "rounds": [
+        {
+          "id": "v10-hm01-grab-the-brass-ring",
+          "order": 1,
+          "category": "Carousel Classic",
+          "phrase": "GRAB THE BRASS RING",
+          "mobileWrapLines": ["GRAB THE", "BRASS RING"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
+          "hint": "Reach boldly out from your painted horse to win the grand encore.",
+          "flavorNote": "Born right on golden-age wooden carousels—our ultimate fairground motto!"
+        },
+        {
+          "id": "v10-hm02-three-ring-circus",
+          "order": 2,
+          "category": "Lively Spectacle",
+          "phrase": "THREE RING CIRCUS",
+          "mobileWrapLines": ["THREE RING", "CIRCUS"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
+          "hint": "Bustling whirlwind where three separate shows unfold all at once.",
+          "flavorNote": "Much tidier when organized into twelve crisp Royal Pocket Press pages!"
+        },
+        {
+          "id": "v10-hm03-full-circle",
+          "order": 3,
+          "category": "Milestone Finale",
+          "phrase": "FULL CIRCLE",
+          "mobileWrapLines": ["FULL", "CIRCLE"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—rewind the brass organ spool and guess again!",
+          "hint": "Returning gracefully home after a complete sweeping turn around.",
+          "flavorNote": "Ten handcrafted miniature worlds spinning together in joyful harmony!"
+        }
+      ]
+    },
+    {
+      "id": "v10-p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Carousel Sort",
+      "title": "Grand Midway Four-Way Sort",
+      "subtitle": "Group midway sweets, carousel riding gear, spinning verbs, and four crisp fair phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Midway board stays locked—spot that carnival decoy and try again!",
+      "shuffledTiles": [
+        "POPCORN", "SADDLE", "WHIRL", "PLAY",
+        "TWIRL", "WEATHER", "TAFFY", "REINS",
+        "BRIDLE", "GAME", "PRETZEL", "GYRATE",
+        "PIROUETTE", "GROUND", "FUDGE", "STIRRUP"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Fairground Treats",
+          "words": ["FUDGE", "POPCORN", "PRETZEL", "TAFFY"],
+          "celebrationLine": "Midway snack box packed! Four classic boardwalk favorites paired."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Horse Tack & Riding Gear",
+          "words": ["BRIDLE", "REINS", "SADDLE", "STIRRUP"],
+          "celebrationLine": "Carousel charger saddled! Four classic equestrian fittings sorted."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Words for a Rotating Spin",
+          "words": ["GYRATE", "PIROUETTE", "TWIRL", "WHIRL"],
+          "celebrationLine": "Full graceful rotation! Four kinetic spinning verbs grouped."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "FAIR ___",
+          "words": ["GAME", "GROUND", "PLAY", "WEATHER"],
+          "celebrationLine": "Category #136! FAIR GAME, FAIRGROUND, FAIR PLAY, and FAIR WEATHER!"
+        }
+      ],
+      "redHerrings": [
+        "GAME and PLAY feel tailored straight for carnival midway booths before locking neatly into FAIR ___.",
+        "GROUND pairs naturally alongside SADDLE and STIRRUP until splitting cleanly into FAIRGROUND."
+      ]
+    },
+    {
+      "id": "v10-p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Fairground Rebuses",
+      "title": "Midway Brass Sight-Puns",
+      "subtitle": "Five grayscale-solvable typographic riddles—say what you literally see!",
+      "noSpoilerOnLoss": true,
+      "frames": [
+        {
+          "id": "v10-rb01-upside-down",
+          "order": 1,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "INVERTED_WORD: Bold Press Charcoal (#1C1B19) word 'DOWN' flipped completely 180 degrees upside down",
+          "displaySpec": {
+            "primitive": "INVERTED_WORD",
+            "word": "DOWN",
+            "rotationDeg": 180,
+            "inkHex": "#1C1B19",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["UPSIDE DOWN", "UPSIDE-DOWN"],
+          "hint": "Topsy-turvy orientation—like a tumbling fairground acrobat!",
+          "lateralNudge": "Read the four-letter word first, then notice its flipped 180-degree posture!",
+          "revealNote": "Literally the word DOWN turned cleanly UPSIDE DOWN!"
+        },
+        {
+          "id": "v10-rb02-cornerstone",
+          "order": 2,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "CORNER_PLACED: Bold Press Charcoal (#1C1B19) word 'STONE' nestled snugly inside the crisp upper-left 90-degree ink corner of the frame",
+          "displaySpec": {
+            "primitive": "CORNER_PLACED",
+            "word": "STONE",
+            "corner": "top-left",
+            "inkHex": "#1C1B19",
+            "accentHex": "#8F5E1E"
+          },
+          "acceptedAnswers": ["CORNERSTONE", "CORNER STONE"],
+          "hint": "Foundational block anchoring an entire grand architecture.",
+          "lateralNudge": "Name the exact spot inside the box frame where that five-letter rock rests!",
+          "revealNote": "Literally a STONE tucked cleanly in the CORNER—CORNERSTONE!"
+        },
+        {
+          "id": "v10-rb03-broken-heart",
+          "order": 3,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "SPLIT_GAP: Bold Press Charcoal (#1C1B19) 'HE' and 'ART' snapped apart down the center across a crisp jagged ink fissure",
+          "displaySpec": {
+            "primitive": "SPLIT_GAP",
+            "leftText": "HE",
+            "rightText": "ART",
+            "jaggedCrack": true,
+            "inkHex": "#1C1B19",
+            "accentHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["BROKEN HEART", "A BROKEN HEART"],
+          "hint": "Classic operatic romance woe—or a cracked ceramic keepsake.",
+          "lateralNudge": "Join both halves to name the five-letter organ, then describe the jagged split!",
+          "revealNote": "Literally HEART cracked clean in two—a classic BROKEN HEART!"
+        },
+        {
+          "id": "v10-rb04-first-class",
+          "order": 4,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "SIDE_BY_SIDE: Bold Press Charcoal (#1C1B19) ordinal '1ST' standing crisply right beside bold 'CLASS'",
+          "displaySpec": {
+            "primitive": "SIDE_BY_SIDE",
+            "leftText": "1ST",
+            "rightText": "CLASS",
+            "inkHex": "#1C1B19",
+            "accentHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["FIRST CLASS", "FIRST-CLASS"],
+          "hint": "Top-tier royal treatment—from sleeper railcars to carved carousels.",
+          "lateralNudge": "Say the bold ordinal on the left straight into the five-letter noun on the right!",
+          "revealNote": "Literally 1ST right beside CLASS—pure FIRST CLASS craft!"
+        },
+        {
+          "id": "v10-rb05-double-check",
+          "order": 5,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "DUPLICATE_PAIR: Bold Press Charcoal (#1C1B19) word 'CHECK' printed twice side by side identically ('CHECK  CHECK')",
+          "displaySpec": {
+            "primitive": "DUPLICATE_PAIR",
+            "word": "CHECK",
+            "count": 2,
+            "inkHex": "#1C1B19",
+            "accentHex": "#266541"
+          },
+          "acceptedAnswers": ["DOUBLE CHECK", "DOUBLE-CHECK"],
+          "hint": "Careful detective habit before stamping your final accusation!",
+          "lateralNudge": "Count how many identical copies of that five-letter word appear side by side!",
+          "revealNote": "Two crisp copies of CHECK—always smart to DOUBLE CHECK!"
+        }
+      ]
+    },
+    {
+      "id": "v10-p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Case #29 · Calliope",
+      "title": "Case #29: The Missing Brass Calliope Pipe",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "item-anchor-plus-ring-pin",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Midway ledger stays sealed—recheck your exclusions and accuse again!",
+      "setupBlurb": "Right before the milestone waltz, the high-C pipe vanished straight off the Calliope Stage—leaving warm brass steam puffs and three smooth carnival alibis.",
+      "suspects": [
+        {
+          "id": "marcel",
+          "name": "Marcel Finch",
+          "role": "Carousel Mechanic",
+          "bio": "Keeps every wooden charger gliding smooth.",
+          "quote": "I oiled the center ring gears all hour!"
+        },
+        {
+          "id": "ruby",
+          "name": "Ruby Velvet",
+          "role": "Organist Virtuoso",
+          "bio": "Knows every fairground waltz by ear.",
+          "quote": "High-C sounded sharp—it needed tuning!"
+        },
+        {
+          "id": "victor",
+          "name": "Victor Brass",
+          "role": "Midway Barker",
+          "bio": "Greets evening guests with crimson passes.",
+          "quote": "My ticket punch never left my pocket!"
+        }
+      ],
+      "items": [
+        { "id": "pipe", "name": "Calliope Pipe" },
+        { "id": "oilcan", "name": "Brass Oilcan" },
+        { "id": "ticket", "name": "Ticket Punch" }
+      ],
+      "locations": [
+        { "id": "booth", "name": "Ticket Booth" },
+        { "id": "organ", "name": "Calliope Stage" },
+        { "id": "ring", "name": "Carousel Ring" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Ticket Punch stayed behind the Ticket Booth counter throughout the midnight opening."
+        },
+        {
+          "index": 2,
+          "text": "Marcel Finch spent the entire watch on the Carousel Ring, while Ruby Velvet never touched the Ticket Punch."
+        },
+        {
+          "index": 3,
+          "text": "No trace of the Brass Oilcan ever appeared up on the Calliope Stage."
+        }
+      ],
+      "finalQuestion": "Fresh steam curls drifted straight across the Calliope Stage rack. Who unbolted the high-C pipe, and what item did they carry?",
+      "solution": {
+        "culprit": "ruby",
+        "item": "pipe",
+        "location": "organ",
+        "assignments": {
+          "marcel": { "item": "oilcan", "location": "ring" },
+          "ruby": { "item": "pipe", "location": "organ" },
+          "victor": { "item": "ticket", "location": "booth" }
+        }
+      },
+      "revealNote": "Caught tuning mid-show! Ruby borrowed the Calliope Pipe right off the Calliope Stage.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [5, 6, 2],
+        "atomicSubclauseDropCounts": [5, 4, 2, 2]
+      }
+    },
+    {
+      "id": "v10-p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Stirrup 7×7",
+      "title": "Milestone Finale 7×7: Golden Stirrup",
+      "authorNote": "180° symmetrical 7×7 crossing STIRRUP and PERCH—fourteen fresh everyday words pushing the omnibus to 528 unique CW words!",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "ORB####",
+        "NEAP###",
+        "UNSET##",
+        "STIRRUP",
+        "##SCARE",
+        "###HISS",
+        "####TAT"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "ORB", "row": 0, "col": 0, "length": 3, "clue": "Glowing round amber lantern—or royal golden sphere" },
+          { "number": 4, "answer": "NEAP", "row": 1, "col": 0, "length": 4, "clue": "Gentle minimal ocean tide—opposite of a spring tide" },
+          { "number": 6, "answer": "UNSET", "row": 2, "col": 0, "length": 5, "clue": "Not yet mounted in gold—like a loose gem on a bench" },
+          { "number": 8, "answer": "STIRRUP", "row": 3, "col": 0, "length": 7, "clue": "Brass loop supporting a carousel rider's boot" },
+          { "number": 11, "answer": "SCARE", "row": 4, "col": 2, "length": 5, "clue": "Playful spookhouse startle along the twilight midway" },
+          { "number": 12, "answer": "HISS", "row": 5, "col": 3, "length": 4, "clue": "Soft pressurized steam sound escaping calliope valves" },
+          { "number": 13, "answer": "TAT", "row": 6, "col": 4, "length": 3, "clue": "Tit for ___—or hand-knot delicate vintage lace trim" }
+        ],
+        "down": [
+          { "number": 1, "answer": "ONUS", "row": 0, "col": 0, "length": 4, "clue": "Weighty burden of proof resting on a clever sleuth" },
+          { "number": 2, "answer": "RENT", "row": 0, "col": 1, "length": 4, "clue": "Monthly booth fee—or a jagged tear in tent canvas" },
+          { "number": 3, "answer": "BASIS", "row": 0, "col": 2, "length": 5, "clue": "Solid logical foundation backing every fair deduction" },
+          { "number": 5, "answer": "PERCH", "row": 1, "col": 3, "length": 5, "clue": "High painted wooden seat—or classic freshwater fish" },
+          { "number": 7, "answer": "TRAIT", "row": 2, "col": 4, "length": 5, "clue": "Distinguishing habit helping identify a clever suspect" },
+          { "number": 9, "answer": "URSA", "row": 3, "col": 5, "length": 4, "clue": "Starry bear constellation shining above our fairground" },
+          { "number": 10, "answer": "PEST", "row": 3, "col": 6, "length": 4, "clue": "Mischievous carnival prankster hiding odd props about" }
+        ]
+      }
+    },
+    {
+      "id": "v10-p12-spot-diff",
+      "pageNumber": 12,
+      "type": "spot-the-difference",
+      "shortTitle": "Carver's Booth",
+      "title": "The Carousel Carver's Fairground Booth",
+      "subtitle": "Lockstep twin-zoom hunt for eight sly golden-age workshop tweaks.",
+      "plateASlug": "vol10-p12-spot-diff-a",
+      "plateBSlug": "vol10-p12-spot-diff-b",
+      "targetCount": 8,
+      "differences": [
+        { "id": "v10sd-pennant-stripe", "shortLabel": "Solid Red Pennant", "punchline": "Swapped the striped tent pennant for a royal crimson flag!" },
+        { "id": "v10sd-pipe-count", "shortLabel": "Five Brass Pipes", "punchline": "One brass calliope pipe pulled out for midnight tuning!" },
+        { "id": "v10sd-lantern-bulb", "shortLabel": "Unlit Amber Bulb", "punchline": "Rightmost amber festoon bulb flickered out mid-waltz!" },
+        { "id": "v10sd-saddle-tassel", "shortLabel": "Twin Gold Tassels", "punchline": "Carver stitched a spare braided gold tassel onto the saddle!" },
+        { "id": "v10sd-horse-hoof", "shortLabel": "Raised Front Hoof", "punchline": "Our wooden charger lifted its front hoof for a fresh gallop!" },
+        { "id": "v10sd-ticket-roll", "shortLabel": "Half-Used Ticket Roll", "punchline": "Busy evening crowd spun halfway through the ticket spool!" },
+        { "id": "v10sd-paintbrush-angle", "shortLabel": "Tilted Gilding Brush", "punchline": "Gilding apprentice dropped a fresh brush into the paint jar!" },
+        { "id": "v10sd-gear-tooth", "shortLabel": "Double Brass Keys", "punchline": "Spotted a spare wind-up key tucked beside the brass gears!" }
+      ],
+      "allFoundToast": "Eight for eight! Not one lifted hoof or missing calliope pipe escaped you."
+    }
+  ]
+}

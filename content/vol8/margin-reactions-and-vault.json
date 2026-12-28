@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 8,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Parisian Clockwork Patisserie",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Burnished Brass (#8F5E1E) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v8-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "TOASTED",
+      "reaction": "Morning scone five-by-five squared crisp right off the marble."
+    },
+    {
+      "pageId": "v8-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten Montmartre kitchen pranks caught before tea service!"
+    },
+    {
+      "pageId": "v8-p03-coloring-patisserie-porcelain",
+      "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "GLAZED",
+      "reaction": "Limoges porcelain and macarons shaded luminous for the window."
+    },
+    {
+      "pageId": "v8-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "STEEPED",
+      "reaction": "Silver salon teapot emerged crisp—zero guesswork, pure logic."
+    },
+    {
+      "pageId": "v8-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "BAKED",
+      "reaction": "Five-letter patisserie menu stamped warm from the copper oven."
+    },
+    {
+      "pageId": "v8-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "PLATED",
+      "reaction": "All eight French pastries circled once across every direction."
+    },
+    {
+      "pageId": "v8-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "RISEN",
+      "reaction": "Copper oven vents held tight—our golden soufflé stands proud!"
+    },
+    {
+      "pageId": "v8-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "Sixteen salon tiles boxed spotless—zero pantry decoys bought."
+    },
+    {
+      "pageId": "v8-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "SAVORED",
+      "reaction": "Five patisserie sight-puns cracked cold over steamed espresso."
+    },
+    {
+      "pageId": "v8-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "SOLVED",
+      "reaction": "Gold-leaf éclair mystery cracked—Marcel owes fresh custard!"
+    },
+    {
+      "pageId": "v8-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SERVED",
+      "reaction": "Seven-by-seven Salon Dessert inked spotless to the last bite."
+    },
+    {
+      "pageId": "v8-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight espresso-bar swaps caught across both mirror views."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v8-bonus-mini-crossword",
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "WHISKED",
+      "reaction": "Second helping five-by-five squared clean before espresso cooled."
+    },
+    {
+      "pageId": "v8-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "SEALED",
+      "reaction": "Montmartre pastry ledger closed—zero sweet alibis survived!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol8-parisian-patisserie-vault",
+    "vaultTitle": "The Tea-Caddy Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five patisserie letters—then spring the silver latch.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["M", "B", "C", "R", "U"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v8-p01-mini-crossword",
+        "dialPosition": 3,
+        "engravedLetter": "C",
+        "clueLine": "First letter of the gleaming Copper kettle simmering warm caramel."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v8-p02-whats-wrong",
+        "dialPosition": 4,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the floured Rolling pin shaping flaky puff layers."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v8-p04-nonogram",
+        "dialPosition": 5,
+        "engravedLetter": "U",
+        "clueLine": "First letter of the silver tea Urn steaming beside Limoges cups."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v8-p05-wordle",
+        "dialPosition": 1,
+        "engravedLetter": "M",
+        "clueLine": "First letter of the pastel Macaron tower stacked by silver tongs."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v8-p06-word-search",
+        "dialPosition": 2,
+        "engravedLetter": "B",
+        "clueLine": "First letter of the golden Brioche braided warm inside the oven."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those silver rings rest on their tasting notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass stops clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches chiming sweet—only one sly swap remains on the caddy!",
+      "wrongWord": "Silver clasp holds tight—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what tiny flaky golden morsel falls onto your linen napkin after the very first bite of a warm croissant?",
+      "answer": "CRUMB",
+      "acceptedAnswers": ["CRUMB", "A CRUMB", "THE CRUMB"],
+      "hint": "Arrange M, B, C, R, U into a crisp five-letter flaky pastry speck."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN CROISSANT",
+      "headline": "BON APPÉTIT, MASTER PATISSIER!",
+      "epilogueNote": "The engraved silver tea caddy clicks wide as warm vanilla steam rises over Montmartre—your signature crowns the Royal Confectioners' Folio!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "MASTER PATISSIER 12/12",
+        "note": "Every macaron, teapot, sight-pun, and Montmartre mystery in Issue No. 8 mastered—eight complete miniature worlds stamped in gold!"
+      }
+    }
+  }
+}

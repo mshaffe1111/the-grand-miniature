@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumbers": [31, 32],
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "games": [
+    {
+      "gameNumber": 31,
+      "type": "clockwork-skyscrapers",
+      "displayName": "Clockwork Skyscrapers",
+      "genreAnchor": "Skyscrapers / Latin Sightline Logic",
+      "catalogEntry": {
+        "moodId": "clockwork-logic",
+        "hook": "Raise brass towers matching rooftop sightlines",
+        "durationTag": "4–6 min",
+        "difficultyRange": "Clever–Master",
+        "tactileVerb": "Raise & Sight",
+        "touchMode": "custom-numpad"
+      },
+      "fieldGuide": {
+        "title": "How to Play Clockwork Skyscrapers",
+        "body": "Place towers of height 1–N once per row and column. Edge clues count how many rooftops stay visible from that street—taller blocks shorter.",
+        "steps": [
+          "Fill each row and column with every tower height 1 to N once.",
+          "Read each edge number as how many rooftops peek cleanly from that angle.",
+          "Remember taller brass spires hide every shorter tower standing behind them."
+        ],
+        "proTip": "Lock edge clue 1 as the tallest tower, and clue N as 1-2-3...N."
+      },
+      "livingWorldWit": {
+        "stampLabel": "TOWERED",
+        "inkAccentHex": "#1D4E89",
+        "textOnAccentHex": "#F7F3E9",
+        "noSpoilerOnLoss": true,
+        "startQuip": "Brass blueprints unrolled—raise a spotless miniature skyline.",
+        "halfwayQuip": "Half the spires framed—sight down opposite street edges now.",
+        "duplicateWarnQuip": "Duplicate height in that avenue—each street takes 1–N once.",
+        "sightlineWarnQuip": "That rooftop vista misses its edge clue—check which spire hides.",
+        "nonSpoilerRetryLine": "One skyline angle still disagrees—adjust a spire and re-sight."
+      },
+      "boardTitlesAndQuips": [
+        {
+          "id": "cs-01-clocktower-row",
+          "order": 1,
+          "difficulty": "breezy",
+          "title": "Clocktower Avenue",
+          "solveQuip": "Edge 1s and 4s locked fast—a crisp pocket-sized skyline!"
+        },
+        {
+          "id": "cs-02-belfry-square",
+          "order": 2,
+          "difficulty": "breezy",
+          "title": "Belfry Square 4×4",
+          "solveQuip": "Every sightline clear—not one copper steeple blocked wrong."
+        },
+        {
+          "id": "cs-03-foundry-terrace",
+          "order": 3,
+          "difficulty": "medium",
+          "title": "Foundry Terrace",
+          "solveQuip": "Twin opposite vistas balanced clean across every block."
+        },
+        {
+          "id": "cs-04-observatory-ridge",
+          "order": 4,
+          "difficulty": "medium",
+          "title": "Observatory Ridge",
+          "solveQuip": "Tallest brass spires pinned cleanly—zero street repeats."
+        },
+        {
+          "id": "cs-05-guildhall-plaza",
+          "order": 5,
+          "difficulty": "medium",
+          "title": "Guildhall Plaza 5×5",
+          "solveQuip": "Five floors high and every rooftop count verified sharp!"
+        },
+        {
+          "id": "cs-06-citadel-spire",
+          "order": 6,
+          "difficulty": "spicy",
+          "title": "The Citadel Spire",
+          "solveQuip": "Sneaky 2-3 opposite pairs cracked without a single guess."
+        },
+        {
+          "id": "cs-07-grand-viaduct",
+          "order": 7,
+          "difficulty": "spicy",
+          "title": "Grand Viaduct Skyline",
+          "solveQuip": "Interlocking sightlines tamed—master architect's draft!"
+        },
+        {
+          "id": "cs-08-royal-metropolis",
+          "order": 8,
+          "difficulty": "spicy",
+          "title": "Royal Clockwork City",
+          "solveQuip": "Every gilded roof gleaming on blueprint—stamp it blue!"
+        }
+      ]
+    },
+    {
+      "gameNumber": 32,
+      "type": "starlight-battle",
+      "displayName": "Starlight Battle",
+      "genreAnchor": "Star Battle / Region Spacing Logic",
+      "catalogEntry": {
+        "moodId": "clockwork-logic",
+        "hook": "Place untouched brass stars across bold regions",
+        "durationTag": "4–6 min",
+        "difficultyRange": "Clever–Master",
+        "tactileVerb": "Place & Clear",
+        "touchMode": "tap-cycle-canvas"
+      },
+      "fieldGuide": {
+        "title": "How to Play Starlight Battle",
+        "body": "Set the exact quota of brass stars in every row, column, and bold ink region—never letting two stars touch sideways or diagonally.",
+        "steps": [
+          "Place one star (or two on grand grids) in every row and column.",
+          "Match that exact star count inside every bold outlined constellation region.",
+          "Keep stars apart—no two stars may touch horizontally, vertically, or diagonally."
+        ],
+        "proTip": "Crack tiny regions first—their stars wipe out neighbor rows fast."
+      },
+      "livingWorldWit": {
+        "stampLabel": "STARRED",
+        "inkAccentHex": "#653C78",
+        "textOnAccentHex": "#F7F3E9",
+        "noSpoilerOnLoss": true,
+        "startQuip": "Unlit celestial borders wait—set every untouched brass star.",
+        "halfwayQuip": "Half the constellations lit—guard those diagonal star corners.",
+        "touchWarnQuip": "Two brass stars touch—even a diagonal kiss breaks sky spacing.",
+        "quotaWarnQuip": "Too many stars crowd one row, column, or ink region—recheck it.",
+        "nonSpoilerRetryLine": "One constellation quota disagrees—lift a star and re-balance."
+      },
+      "boardTitlesAndQuips": [
+        {
+          "id": "sb-01-single-compass",
+          "order": 1,
+          "difficulty": "breezy",
+          "title": "First Starlight 5×5",
+          "solveQuip": "One brass star per zone—crisp warm-up under clear velvet sky!"
+        },
+        {
+          "id": "sb-02-crescent-vault",
+          "order": 2,
+          "difficulty": "breezy",
+          "title": "Crescent Vault 6×6",
+          "solveQuip": "Tiny L-regions cracked cold—every star gleams in peace."
+        },
+        {
+          "id": "sb-03-dipper-angles",
+          "order": 3,
+          "difficulty": "medium",
+          "title": "The Brass Dipper",
+          "solveQuip": "Zero diagonal clashes—the whole sky-plate balances clean."
+        },
+        {
+          "id": "sb-04-orrery-sectors",
+          "order": 4,
+          "difficulty": "medium",
+          "title": "Orrery Sectors 7×7",
+          "solveQuip": "Locked every border strip without a single reckless pin."
+        },
+        {
+          "id": "sb-05-twin-gemini",
+          "order": 5,
+          "difficulty": "medium",
+          "title": "Twin-Star Nebula 8×8",
+          "solveQuip": "Two stars per lane mastered—double sparkle, zero crowding!"
+        },
+        {
+          "id": "sb-06-sextant-arcs",
+          "order": 6,
+          "difficulty": "spicy",
+          "title": "Sextant Arcs 8×8",
+          "solveQuip": "Subtle 2×2 box exclusions spotted like a veteran astronomer."
+        },
+        {
+          "id": "sb-07-meridian-crown",
+          "order": 7,
+          "difficulty": "spicy",
+          "title": "The Meridian Crown",
+          "solveQuip": "Every twin-star region squared—not one neighbor touched."
+        },
+        {
+          "id": "sb-08-grand-zodiac",
+          "order": 8,
+          "difficulty": "spicy",
+          "title": "Grand Celestial Atlas",
+          "solveQuip": "Master starfield locked in gold—stamp it in royal plum!"
+        }
+      ]
+    }
+  ]
+}

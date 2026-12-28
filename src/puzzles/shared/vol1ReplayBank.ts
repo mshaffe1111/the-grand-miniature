@@ -13,6 +13,15 @@
  */
 
 import replayBankRaw from '../../../content/vol1/vol1-replay-bank.json';
+import { getVol2ClassicCrosswordReplayPool } from './vol2ReplayBank';
+import {
+  getVol3ConnectionsReplayPool,
+  getVol3MiniCrosswordReplayPool,
+  getVol3MurdleReplayPool,
+  getVol3NonogramReplayPool,
+  getVol3RebusReplayPool,
+  getVol3WordSearchReplayPool,
+} from './vol3ReplayBank';
 import type {
   ConnectionsData,
   ConnectionsGroup,
@@ -85,6 +94,7 @@ interface RawMurdleCase {
   shortTitle: string;
   title: string;
   setupBlurb: string;
+  finalQuestion?: string;
   suspects: Array<{ id: string; name: string; role: string; quote: string }>;
   items: Array<{ id: string; name: string }>;
   locations: Array<{ id: string; name: string }>;
@@ -269,7 +279,7 @@ function mapBonusMurdle(raw: RawMurdleCase): MurdleData {
     kind: 'murdle',
     title: raw.title,
     caseNumber,
-    intro: raw.setupBlurb,
+    intro: raw.finalQuestion ? `${raw.setupBlurb} ${raw.finalQuestion}` : raw.setupBlurb,
     suspects,
     items,
     locations,
@@ -394,6 +404,12 @@ function mapBonusWordSearch(raw: RawWordSearchBoard): WordSearchData {
  * or `[primary]` cleanly for custom test fixtures.
  */
 export function getMiniCrosswordReplayPool(primary: MiniCrosswordData): MiniCrosswordData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3MiniCrosswordReplayPool(primary);
+  }
+  if (primary.id.startsWith('v2-') && primary.kind === 'classic-crossword') {
+    return getVol2ClassicCrosswordReplayPool(primary);
+  }
   if (primary.kind === 'mini-crossword' && primary.id.startsWith('p01-mini-crossword')) {
     const rawList = (replayBankRaw.bonusMiniCrosswords ?? []) as RawBonusMini[];
     return [primary, ...rawList.map((raw) => mapBonusCrossword(raw, 'mini-crossword'))];
@@ -407,9 +423,12 @@ export function getMiniCrosswordReplayPool(primary: MiniCrosswordData): MiniCros
 
 /**
  * Returns `[primary, ...vol1BonusConnections]` for Vol. 1 Page 8 (`p08-connections`),
- * or `[primary]` cleanly for non-Vol.1 fixtures.
+ * Vol. 3 Conservatory boards for `v3-`, or `[primary]` cleanly for other fixtures.
  */
 export function getConnectionsReplayPool(primary: ConnectionsData): ConnectionsData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3ConnectionsReplayPool(primary);
+  }
   if (!primary.id.startsWith('p08-connections')) {
     return [primary];
   }
@@ -419,9 +438,12 @@ export function getConnectionsReplayPool(primary: ConnectionsData): ConnectionsD
 
 /**
  * Returns `[primary, ...vol1BonusMurdleCases]` for Vol. 1 Page 10 (`p10-murdle`),
- * or `[primary]` cleanly for non-Vol.1 fixtures.
+ * Vol. 3 Conservatory cases for `v3-`, or `[primary]` cleanly for other fixtures.
  */
 export function getMurdleReplayPool(primary: MurdleData): MurdleData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3MurdleReplayPool(primary);
+  }
   if (!primary.id.startsWith('p10-murdle')) {
     return [primary];
   }
@@ -431,9 +453,12 @@ export function getMurdleReplayPool(primary: MurdleData): MurdleData[] {
 
 /**
  * Returns `[primary (5 main cards), bonusEncore (+2 curio sight-puns)]` for Vol. 1 Page 9 (`p09-rebus`),
- * or `[primary]` cleanly for non-Vol.1 fixtures.
+ * Vol. 3 Conservatory bonus cards for `v3-`, or `[primary]` cleanly for other fixtures.
  */
 export function getRebusReplayPool(primary: RebusData): RebusData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3RebusReplayPool(primary);
+  }
   if (!primary.id.startsWith('p09-rebus')) {
     return [primary];
   }
@@ -451,9 +476,12 @@ export function getRebusReplayPool(primary: RebusData): RebusData[] {
 
 /**
  * Returns `[primary, nono02-loupe, nono03-tophat]` for Vol. 1 Page 4 (`p04-nonogram`),
- * or `[primary]` cleanly for non-Vol.1 fixtures.
+ * Vol. 3 Conservatory Nonograms for `v3-`, or `[primary]` cleanly for other fixtures.
  */
 export function getNonogramReplayPool(primary: NonogramData): NonogramData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3NonogramReplayPool(primary);
+  }
   if (!primary.id.startsWith('p04-nonogram')) {
     return [primary];
   }
@@ -463,9 +491,12 @@ export function getNonogramReplayPool(primary: NonogramData): NonogramData[] {
 
 /**
  * Returns `[primary, ws02-vaudeville, ws03-stained-glass]` for Vol. 1 Page 6 (`p06-word-search`),
- * or `[primary]` cleanly for non-Vol.1 fixtures.
+ * Vol. 3 Conservatory Word Searches for `v3-`, or `[primary]` cleanly for other fixtures.
  */
 export function getWordSearchReplayPool(primary: WordSearchData): WordSearchData[] {
+  if (primary.id.startsWith('v3-')) {
+    return getVol3WordSearchReplayPool(primary);
+  }
   if (!primary.id.startsWith('p06-word-search')) {
     return [primary];
   }

@@ -28,11 +28,28 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from build_word_search import verify_word_search_data
+from solve_brass_arcade import (
+    verify_calcudoku_board,
+    verify_clockwork_bridges_board,
+    verify_clockwork_jumble_board,
+    verify_cross_wordle_board,
+    verify_lantern_gallery_board,
+    verify_letter_wheel_data,
+)
+from solve_golden_thread import verify_golden_thread_pack
+from solve_hitori import verify_hitori_pack
+from solve_kakuro import verify_kakuro_pack
+from solve_lantern_tents import verify_lantern_tents_pack
 from solve_maze_zip import count_zip_solutions, verify_perfect_maze
 from solve_murdle import verify_murdle_case01
 from solve_nonogram import validate_nonogram_data
+from solve_nurikabe import verify_nurikabe_pack
 from solve_queens import solve_queens_board
+from solve_skyscrapers import verify_skyscrapers_pack
+from solve_slitherlink import verify_slitherlink_pack
+from solve_starlight_battle import verify_starlight_battle_pack
 from solve_sudoku import count_sudoku_solutions, grade_sudoku_human_logic
+from solve_tectonic import verify_tectonic_pack
 from solve_word_ladder import verify_word_ladder_solution
 from validate_crossword import validate_crossword_data
 from validate_cryptogram import validate_cryptogram_data
@@ -553,6 +570,116 @@ def validate_pack(
                         f"[PASS] {puzzle_path.name} (zip {rows_m}x{cols_m}): "
                         f"solutionCount=1, waypoints={len(cps)}, hamiltonianCells={rows_m * cols_m}"
                     )
+
+        elif kind == "letter-wheel":
+            ok_lw, lw_errs, lw_st = verify_letter_wheel_data(pdata)
+            if not ok_lw:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in lw_errs)
+            else:
+                notes.append(f"[PASS] {puzzle_path.name} (letter-wheel): {lw_st}")
+
+        elif kind in ("clockwork-bridges", "gilded-calcudoku", "lantern-gallery", "cross-wordle", "clockwork-jumble"):
+            boards_list = pdata.get("boards") if isinstance(pdata.get("boards"), list) and pdata.get("boards") else [pdata]
+            ok_all = True
+            for b in boards_list:
+                if kind == "clockwork-bridges":
+                    ok_b, b_errs, _ = verify_clockwork_bridges_board(b, check_uniqueness=True)
+                elif kind == "gilded-calcudoku":
+                    ok_b, b_errs, _ = verify_calcudoku_board(b, check_uniqueness=True)
+                elif kind == "lantern-gallery":
+                    ok_b, b_errs, _ = verify_lantern_gallery_board(b, check_uniqueness=True)
+                elif kind == "cross-wordle":
+                    ok_b, b_errs, _ = verify_cross_wordle_board(b)
+                else:
+                    ok_b, b_errs, _ = verify_clockwork_jumble_board(b)
+                if not ok_b:
+                    ok_all = False
+                    errors.extend(f"[{puzzle_path.name}] {e}" for e in b_errs)
+            if ok_all:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} ({kind}): {len(boards_list)}/{len(boards_list)} boards mathematically proven (solutionCount=1)"
+                )
+
+        elif kind in ("brass-filigree", "slitherlink"):
+            ok_sl, sl_errs, sl_st = verify_slitherlink_pack(pdata)
+            if not ok_sl:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in sl_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} ({kind}): {sl_st['boards']}/{sl_st['boards']} boards proven unique single-loop (tiers={sl_st['tiers']})"
+                )
+
+        elif kind == "golden-thread":
+            ok_gt, gt_errs, gt_st = verify_golden_thread_pack(pdata)
+            if not ok_gt:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in gt_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (golden-thread): {gt_st['boards']}/{gt_st['boards']} 6x8 partitions verified (axes={gt_st['spanAxes']})"
+                )
+
+        elif kind == "brass-kakuro":
+            ok_kk, kk_errs, kk_st = verify_kakuro_pack(pdata)
+            if not ok_kk:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in kk_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (brass-kakuro): {kk_st['boards']}/{kk_st['boards']} boards proven unique (solutionCount=1)"
+                )
+
+        elif kind == "lantern-tents":
+            ok_lt, lt_errs, lt_st = verify_lantern_tents_pack(pdata)
+            if not ok_lt:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in lt_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (lantern-tents): {lt_st['boards']}/{lt_st['boards']} boards proven unique 1-to-1 tree-tent matchings (solutionCount=1)"
+                )
+
+        elif kind == "clockwork-skyscrapers":
+            ok_cs, cs_errs, cs_st = verify_skyscrapers_pack(pdata)
+            if not ok_cs:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in cs_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (clockwork-skyscrapers): {cs_st['boards']}/{cs_st['boards']} Latin-skyline boards proven unique (solutionCount=1)"
+                )
+
+        elif kind == "starlight-battle":
+            ok_sb, sb_errs, sb_st = verify_starlight_battle_pack(pdata)
+            if not ok_sb:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in sb_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (starlight-battle): {sb_st['boards']}/{sb_st['boards']} Star Battle boards proven unique (solutionCount=1)"
+                )
+
+        elif kind == "clockwork-tectonic":
+            ok_ct, ct_errs, ct_st = verify_tectonic_pack(pdata)
+            if not ok_ct:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in ct_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (clockwork-tectonic): {ct_st['boards']}/{ct_st['boards']} Suguru boards proven unique (solutionCount=1)"
+                )
+
+        elif kind == "brass-hitori":
+            ok_bh, bh_errs, bh_st = verify_hitori_pack(pdata)
+            if not ok_bh:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in bh_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (brass-hitori): {bh_st['boards']}/{bh_st['boards']} Hitori boards proven unique (solutionCount=1)"
+                )
+
+        elif kind == "brass-nurikabe":
+            ok_bn, bn_errs, bn_st = verify_nurikabe_pack(pdata)
+            if not ok_bn:
+                errors.extend(f"[{puzzle_path.name}] {e}" for e in bn_errs)
+            else:
+                notes.append(
+                    f"[PASS] {puzzle_path.name} (brass-nurikabe): {bn_st['boards']}/{bn_st['boards']} Nurikabe boards proven unique (solutionCount=1)"
+                )
 
     # Check audio manifest if present
     audio_manifest_path = public_dir / "assets" / "audio" / "manifest.json"

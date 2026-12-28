@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 7,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Velvet Theater Music Box",
+  "bankPurpose": "Issue No. 7 Historic Milestone Replay Depth — 3 Theatrical-Musical 5x5 Mini Crosswords (396 unique CW words repo-wide), 3 Distinct Velvet Theater Murdles (Cases #18-#20 incl. Spicy 4x4 Grand Opening-Night Conspiracy), 3 Connections Boards (hitting 100/100 unique repo categories!), 5 Grayscale-Solvable Rebus Sight-Puns (50 unique repo-wide!), and 10 Fresh Hangman Idioms (65 unique repo-wide!).",
+  "bonusMiniCrosswords": [
+    {
+      "id": "v7-mini02-cello-balmy",
+      "type": "mini-crossword",
+      "shortTitle": "Velvet Cello 5×5",
+      "title": "Overture Bonus 5×5: Velvet Cello",
+      "authorNote": "180° symmetrical orchestra-pit sprint crossing CELLO and BALMY—ten bright everyday words.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##BOP",
+        "#HAIR",
+        "CELLO",
+        "ARMY#",
+        "BOY##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "BOP", "row": 0, "col": 2, "length": 3, "clue": "Lively jazz style—or a catchy pop tune you hum" },
+          { "number": 4, "answer": "HAIR", "row": 1, "col": 1, "length": 4, "clue": "Powdered wig stand-in—or bow horse-___ strung taut" },
+          { "number": 5, "answer": "CELLO", "row": 2, "col": 0, "length": 5, "clue": "Deep-voiced wooden string lead seated in the pit" },
+          { "number": 6, "answer": "ARMY", "row": 3, "col": 0, "length": 4, "clue": "Marching battalion—or a huge crowd of extras onstage" },
+          { "number": 7, "answer": "BOY", "row": 4, "col": 0, "length": 3, "clue": "Young choir soprano—or surprised shout 'Oh, ___!'" }
+        ],
+        "down": [
+          { "number": 1, "answer": "BALMY", "row": 0, "col": 2, "length": 5, "clue": "Mild and pleasantly warm, like a June gala evening" },
+          { "number": 2, "answer": "OILY", "row": 0, "col": 3, "length": 4, "clue": "Slick with brass gear lubricant—or rich vinaigrette" },
+          { "number": 3, "answer": "PRO", "row": 0, "col": 4, "length": 3, "clue": "Seasoned stage veteran—or a point in favor" },
+          { "number": 4, "answer": "HERO", "row": 1, "col": 1, "length": 4, "clue": "Valiant lead character—or stacked deli sandwich" },
+          { "number": 5, "answer": "CAB", "row": 2, "col": 0, "length": 3, "clue": "Yellow curb-side ride waiting outside the marquee" }
+        ]
+      }
+    },
+    {
+      "id": "v7-mini03-tiara-email",
+      "type": "mini-crossword",
+      "shortTitle": "Soprano Tiara 5×5",
+      "title": "Overture Bonus 5×5: Soprano Tiara",
+      "authorNote": "Mirror 180° symmetrical backstage sprint crossing TIARA and EMAIL—zero repeats vs Vols 1–6.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "AWE##",
+        "RAMP#",
+        "TIARA",
+        "#LIAR",
+        "##LYE"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "AWE", "row": 0, "col": 0, "length": 3, "clue": "Hushed wonder when the velvet curtains sweep wide" },
+          { "number": 4, "answer": "RAMP", "row": 1, "col": 0, "length": 4, "clue": "Sloped wooden runway rolling grand pianos backstage" },
+          { "number": 6, "answer": "TIARA", "row": 2, "col": 0, "length": 5, "clue": "Jeweled half-crown sparkling on our prima donna" },
+          { "number": 8, "answer": "LIAR", "row": 3, "col": 1, "length": 4, "clue": "Tall-tale spinner exposed by a sharp Murdle sleuth" },
+          { "number": 9, "answer": "LYE", "row": 4, "col": 2, "length": 3, "clue": "Strong alkaline bath used in traditional pretzel baking" }
+        ],
+        "down": [
+          { "number": 1, "answer": "ART", "row": 0, "col": 0, "length": 3, "clue": "Gouache, sculpture, or grand opera on the stage" },
+          { "number": 2, "answer": "WAIL", "row": 0, "col": 1, "length": 4, "clue": "Mournful tragic sob—or a soaring saxophone riff" },
+          { "number": 3, "answer": "EMAIL", "row": 0, "col": 2, "length": 5, "clue": "Electronic inbox dispatch replacing wax-sealed notes" },
+          { "number": 5, "answer": "PRAY", "row": 1, "col": 3, "length": 4, "clue": "Hope fervently—or old-time polite '___ tell!'" },
+          { "number": 7, "answer": "ARE", "row": 2, "col": 4, "length": 3, "clue": "Plural verb joining 'tickets ___ ready at will call'" }
+        ]
+      }
+    },
+    {
+      "id": "v7-mini04-farce-mercy",
+      "type": "mini-crossword",
+      "shortTitle": "Opera Farce 5×5",
+      "title": "Overture Bonus 5×5: Opera Farce",
+      "authorNote": "180° symmetrical comedy sprint crossing FARCE and MERCY—ten crisp everyday words.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##MID",
+        "#MENU",
+        "FARCE",
+        "ETCH#",
+        "WHY##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "MID", "row": 0, "col": 2, "length": 3, "clue": "Prefix for night, air, or a snappy intermission break" },
+          { "number": 4, "answer": "MENU", "row": 1, "col": 1, "length": 4, "clue": "Printed intermission pastry card—or app command list" },
+          { "number": 5, "answer": "FARCE", "row": 2, "col": 0, "length": 5, "clue": "Madcap slamming-door comedy packed with mix-ups" },
+          { "number": 6, "answer": "ETCH", "row": 3, "col": 0, "length": 4, "clue": "Carve crisp lines into a brass music-box lid" },
+          { "number": 7, "answer": "WHY", "row": 4, "col": 0, "length": 3, "clue": "Curious detective's favorite motive question" }
+        ],
+        "down": [
+          { "number": 1, "answer": "MERCY", "row": 0, "col": 2, "length": 5, "clue": "Gracious pardon—or shocked cry 'Oh, ___ me!'" },
+          { "number": 2, "answer": "INCH", "row": 0, "col": 3, "length": 4, "clue": "Twelfth of a foot—or edge slowly toward the wings" },
+          { "number": 3, "answer": "DUE", "row": 0, "col": 4, "length": 3, "clue": "Scheduled to arrive—like a crisp 8 p.m. curtain" },
+          { "number": 4, "answer": "MATH", "row": 1, "col": 1, "length": 4, "clue": "Subject powering Kakuro sums and exact beat counts" },
+          { "number": 5, "answer": "FEW", "row": 2, "col": 0, "length": 3, "clue": "Small handful—as in 'only a ___ balcony seats left'" }
+        ]
+      }
+    }
+  ],
+  "murdleReplayCases": [
+    {
+      "id": "v7-murdle02-missing-glasses",
+      "type": "murdle",
+      "shortTitle": "Case #18 · Glasses",
+      "title": "Case #18: The Missing Pearl Opera Glasses",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "pure-negative-elimination",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Backstage ledger stays sealed—recheck your exclusions and accuse again!",
+      "setupBlurb": "Minutes before Act Two, the Duchess's mother-of-pearl opera glasses vanished—leaving spilled velvet lint inside the East Wing and three poised denials.",
+      "suspects": [
+        {
+          "id": "rosina",
+          "name": "Rosina Silk",
+          "role": "Wardrobe Mistress",
+          "bio": "Pins satin pleats faster than an aria trill.",
+          "quote": "My hands held only stubs, no glasses!"
+        },
+        {
+          "id": "dante",
+          "name": "Dante Rosin",
+          "role": "Orchestra Tuner",
+          "bio": "Tests string tension strictly by ear alone.",
+          "quote": "Lint on my cuff? Mere velvet static!"
+        },
+        {
+          "id": "celeste",
+          "name": "Celeste Plume",
+          "role": "Ballet Soloist",
+          "bio": "Glides silently across backstage planks.",
+          "quote": "Drafty prompt booths chill satin toes!"
+        }
+      ],
+      "items": [
+        { "id": "glasses", "name": "Pearl Glasses" },
+        { "id": "fan", "name": "Lace Fan" },
+        { "id": "ticket", "name": "Gold Stub" }
+      ],
+      "locations": [
+        { "id": "wing", "name": "East Wing" },
+        { "id": "foyer", "name": "Velvet Foyer" },
+        { "id": "booth", "name": "Prompt Booth" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Neither Rosina Silk nor the Pearl Glasses ever stepped inside the Velvet Foyer."
+        },
+        {
+          "index": 2,
+          "text": "Dante Rosin avoided the Prompt Booth completely, and the Gold Stub never appeared in the Velvet Foyer."
+        },
+        {
+          "index": 3,
+          "text": "No trace of the Gold Stub entered the East Wing, and Dante Rosin skipped the Velvet Foyer."
+        }
+      ],
+      "finalQuestion": "Pearl-dust smudges marked the East Wing curtain rope. Who borrowed the glasses, and what item did they hold?",
+      "solution": {
+        "culprit": "dante",
+        "item": "glasses",
+        "location": "wing",
+        "assignments": {
+          "rosina": { "item": "ticket", "location": "booth" },
+          "dante": { "item": "glasses", "location": "wing" },
+          "celeste": { "item": "fan", "location": "foyer" }
+        }
+      },
+      "revealNote": "Caught spying on strings! Dante used the opera glasses to check a far harp peg.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 6, 6],
+        "atomicSubclauseDropCounts": [2, 2, 2, 3, 2, 3]
+      }
+    },
+    {
+      "id": "v7-murdle03-stolen-score",
+      "type": "murdle",
+      "shortTitle": "Case #19 · Score",
+      "title": "Case #19: The Swapped Finale Score",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "transitive-relational-chain",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Music stand stays sealed—trace the chain again and re-accuse!",
+      "setupBlurb": "At intermission, someone swapped the finale sheet music for a cheeky polka inside the Gilded Balcony—leaving three musical suspects with crisp alibis.",
+      "suspects": [
+        {
+          "id": "gideon",
+          "name": "Gideon Cello",
+          "role": "Principal Cellist",
+          "bio": "Guards his maple cello bow like royal gold.",
+          "quote": "Tuned right onstage all intermission!"
+        },
+        {
+          "id": "vivienne",
+          "name": "Vivienne Aria",
+          "role": "Mezzo-Soprano",
+          "bio": "Sips warm honey-lemon tea before Act Two.",
+          "quote": "Polkas ruin velvet tragic lighting!"
+        },
+        {
+          "id": "matteo",
+          "name": "Matteo Harp",
+          "role": "Pit Arranger",
+          "bio": "Tucks witty musical jokes into encores.",
+          "quote": "A lively rhythm wakes sleepy boxes!"
+        }
+      ],
+      "items": [
+        { "id": "score", "name": "Opera Score" },
+        { "id": "comb", "name": "Brass Comb" },
+        { "id": "bow", "name": "Violin Bow" }
+      ],
+      "locations": [
+        { "id": "balcony", "name": "Gilded Balcony" },
+        { "id": "greenroom", "name": "Green Room" },
+        { "id": "stage", "name": "Main Stage" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Gideon Cello carried only the Violin Bow throughout intermission."
+        },
+        {
+          "index": 2,
+          "text": "The Violin Bow stayed out on the Main Stage, while Vivienne Aria never touched the Opera Score."
+        },
+        {
+          "index": 3,
+          "text": "The person holding the Opera Score never stepped inside the Green Room."
+        }
+      ],
+      "finalQuestion": "Fresh penciled polka bars littered the Gilded Balcony railing. Who swapped the finale, and what item did they carry?",
+      "solution": {
+        "culprit": "matteo",
+        "item": "score",
+        "location": "balcony",
+        "assignments": {
+          "gideon": { "item": "bow", "location": "stage" },
+          "vivienne": { "item": "comb", "location": "greenroom" },
+          "matteo": { "item": "score", "location": "balcony" }
+        }
+      },
+      "revealNote": "Caught red-penciled! Matteo slipped in a cheerful polka for the director's birthday.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 8, 2],
+        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+      }
+    },
+    {
+      "id": "v7-murdle04-opening-night-4x4",
+      "type": "murdle",
+      "shortTitle": "Case #20 · 4×4",
+      "title": "Case #20: The Opening-Night Playbill Plot",
+      "gridSize": 4,
+      "difficulty": "spicy",
+      "deductionStyle": "anchor-pair-4x4-conspiracy",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Theater dossier stays sealed—recheck your 4×4 grid and accuse again!",
+      "setupBlurb": "Before curtain rise, someone printed a mischievous extra curtain-call bow into the Gilt Playbill in the Wardrobe Loft—leaving four suspects, four props, and four rooms.",
+      "suspects": [
+        {
+          "id": "octavia",
+          "name": "Octavia Velvet",
+          "role": "Opera Director",
+          "bio": "Runs opening night on pocket-watch precision.",
+          "quote": "Zero unauthorized bows on my stage!"
+        },
+        {
+          "id": "sebastian",
+          "name": "Sebastian Flute",
+          "role": "Solo Flautist",
+          "bio": "Admires gilded mirrors from the royal box.",
+          "quote": "Check the loge—I never touched ink!"
+        },
+        {
+          "id": "lucia",
+          "name": "Lucia Lace",
+          "role": "Playbill Printer",
+          "bio": "Sets tiny brass headlines with a sly wink.",
+          "quote": "Wardrobe earned an encore credit too!"
+        },
+        {
+          "id": "henri",
+          "name": "Henri Drum",
+          "role": "Timpani Keeper",
+          "bio": "Polishes copper kettles down in the pit.",
+          "quote": "Stayed strictly by my drums all hour."
+        }
+      ],
+      "items": [
+        { "id": "tiara", "name": "Ruby Tiara" },
+        { "id": "wand", "name": "Cue Wand" },
+        { "id": "cape", "name": "Silk Cape" },
+        { "id": "program", "name": "Gilt Playbill" }
+      ],
+      "locations": [
+        { "id": "wardrobe", "name": "Wardrobe Loft" },
+        { "id": "loge", "name": "Crown Loge" },
+        { "id": "pit", "name": "Brass Pit" },
+        { "id": "cellar", "name": "Trapdoor Cellar" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Gilt Playbill lay freshly inked atop the cutting table inside the Wardrobe Loft."
+        },
+        {
+          "index": 2,
+          "text": "The Ruby Tiara sparkled inside the Crown Loge, while Octavia Velvet never touched the Ruby Tiara."
+        },
+        {
+          "index": 3,
+          "text": "Henri Drum spent the entire hour down in the Brass Pit and never carried the Silk Cape."
+        },
+        {
+          "index": 4,
+          "text": "Octavia Velvet never climbed up into the Wardrobe Loft all evening."
+        },
+        {
+          "index": 5,
+          "text": "Sebastian Flute never laid a finger on the Gilt Playbill."
+        }
+      ],
+      "finalQuestion": "Fresh gold-foil ink smudged the Wardrobe Loft press. Who added the surprise bow, and what prop did they hold?",
+      "solution": {
+        "culprit": "lucia",
+        "item": "program",
+        "location": "wardrobe",
+        "assignments": {
+          "octavia": { "item": "cape", "location": "cellar" },
+          "sebastian": { "item": "tiara", "location": "loge" },
+          "lucia": { "item": "program", "location": "wardrobe" },
+          "henri": { "item": "wand", "location": "pit" }
+        }
+      },
+      "revealNote": "Caught in gold ink! Lucia gave the hardworking costume crew their own printed ovation.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 576,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [7, 8, 16, 3, 2],
+        "atomicSubclauseDropCounts": [7, 6, 2, 14, 2, 3, 2]
+      }
+    }
+  ],
+  "connectionsReplayBoards": [
+    {
+      "id": "v7-conn02-matinee-lobby",
+      "type": "connections",
+      "shortTitle": "Matinee Lobby",
+      "title": "Matinee Lobby Sort",
+      "subtitle": "Sort circus stars, artisan loaves, violin anatomy, and four spotlight stage terms.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Lobby board stays sealed—watch that theatrical decoy and try again!",
+      "shuffledTiles": [
+        "BACK", "CLOWN", "BRIOCHE", "SCROLL",
+        "BRIDGE", "CENTER", "BAGUETTE", "ACROBAT",
+        "JUGGLER", "MAIN", "PEG", "CIABATTA",
+        "SOURDOUGH", "UP", "RINGMASTER", "NECK"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Circus Performers",
+          "words": ["ACROBAT", "CLOWN", "JUGGLER", "RINGMASTER"],
+          "celebrationLine": "Big-top applause! Four classic ring performers lined up neat."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Types of Bread",
+          "words": ["BAGUETTE", "BRIOCHE", "CIABATTA", "SOURDOUGH"],
+          "celebrationLine": "Fresh from the oven! Four crusty bakery favorites sliced clean."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Parts of a Violin",
+          "words": ["BRIDGE", "NECK", "PEG", "SCROLL"],
+          "celebrationLine": "Luthier's bench spotless—every carved maple piece accounted for."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ STAGE",
+          "words": ["BACK", "CENTER", "MAIN", "UP"],
+          "celebrationLine": "Curtain up! BACKSTAGE, CENTER STAGE, MAIN STAGE, and UPSTAGE."
+        }
+      ],
+      "redHerrings": [
+        "RINGMASTER and CENTER flirt with the circus center ring before locking into Performers and ___ STAGE.",
+        "BACK and NECK echo body-part pairs, splitting cleanly between ___ STAGE and Parts of a Violin."
+      ]
+    },
+    {
+      "id": "v7-conn03-intermission-cafe",
+      "type": "connections",
+      "shortTitle": "Intermission Café",
+      "title": "Intermission Café Sort",
+      "subtitle": "Group orchard stone fruit, steeped teas, fine art media, and four bright ring phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Café tray stays covered—recheck that studio decoy and try again!",
+      "shuffledTiles": [
+        "KEY", "PEACH", "OOLONG", "GOUACHE",
+        "OIL", "MOOD", "MATCHA", "APRICOT",
+        "PLUM", "BOXING", "ACRYLIC", "CHAI",
+        "CHAMOMILE", "WEDDING", "NECTARINE", "WATERCOLOR"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Stone Fruits",
+          "words": ["APRICOT", "NECTARINE", "PEACH", "PLUM"],
+          "celebrationLine": "Orchard basket brimming! Four velvety summer fruits sorted."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Types of Tea",
+          "words": ["CHAI", "CHAMOMILE", "MATCHA", "OOLONG"],
+          "celebrationLine": "Kettle whistling! Four fragrant intermission brews steeped clean."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Classic Painting Media",
+          "words": ["ACRYLIC", "GOUACHE", "OIL", "WATERCOLOR"],
+          "celebrationLine": "Studio easel ready! Every Royal Press pigment medium matched."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ RING",
+          "words": ["BOXING", "KEY", "MOOD", "WEDDING"],
+          "celebrationLine": "Golden chime! BOXING, KEY, MOOD, and WEDDING RING unlocked."
+        }
+      ],
+      "redHerrings": [
+        "PLUM and PEACH sound like paint-tube color names right beside GOUACHE and WATERCOLOR before snapping into Stone Fruits.",
+        "KEY evokes music-box winding keys yet completes KEY RING cleanly."
+      ]
+    },
+    {
+      "id": "v7-conn04-grand-centennial",
+      "type": "connections",
+      "shortTitle": "Centennial Gala",
+      "title": "Centennial Gala Sort",
+      "subtitle": "Our 100th unique category board—savanna wildlife, sleek craft, applause verbs, and classic shows!",
+      "difficulty": "spicy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Gala marquee stays dark—rethink that broadcast decoy and deal again!",
+      "shuffledTiles": [
+        "GAME", "ZEBRA", "GONDOLA", "ACCLAIM",
+        "SALUTE", "LATE", "KAYAK", "CHEETAH",
+        "GIRAFFE", "SIDE", "CANOE", "CHEER",
+        "HAIL", "TALK", "IMPALA", "YACHT"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "African Savanna Animals",
+          "words": ["CHEETAH", "GIRAFFE", "IMPALA", "ZEBRA"],
+          "celebrationLine": "Golden plains spotted! Four iconic savanna runners grouped."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Types of Boat",
+          "words": ["CANOE", "GONDOLA", "KAYAK", "YACHT"],
+          "celebrationLine": "All four hulls launched smooth—from Venetian canals to open bays!"
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Verbs Meaning 'Applaud or Praise'",
+          "words": ["ACCLAIM", "CHEER", "HAIL", "SALUTE"],
+          "celebrationLine": "Roaring balcony! Four crisp verbs honoring a stellar encore."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ SHOW",
+          "words": ["GAME", "LATE", "SIDE", "TALK"],
+          "celebrationLine": "Category #100! GAME, LATE, SIDE, and TALK SHOW take a bow!"
+        }
+      ],
+      "redHerrings": [
+        "GAME tempts safari thoughts right beside IMPALA and ZEBRA before uniting strictly under ___ SHOW.",
+        "HAIL doubles as weather or cab-calling yet stands squarely among Verbs Meaning 'Applaud or Praise'."
+      ]
+    }
+  ],
+  "rebusReplayPuzzles": [
+    {
+      "id": "v7-rb06-pain-in-the-neck",
+      "order": 1,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "NESTED_WORD: Bold Press Charcoal (#1C1B19) 'NE' and 'CK' cleanly bracketing centered bold 'PAIN' (NE [PAIN] CK)",
+      "displaySpec": {
+        "primitive": "NESTED_WORD",
+        "outerLeft": "NE",
+        "inner": "PAIN",
+        "outerRight": "CK",
+        "outerHex": "#1C1B19",
+        "innerHex": "#C23B2B"
+      },
+      "acceptedAnswers": ["PAIN IN THE NECK", "A PAIN IN THE NECK"],
+      "hint": "Pesky nuisance—like a squeaky music-box hinge mid-solo.",
+      "lateralNudge": "Read the inner word first, then spot what four-letter word wraps around it!",
+      "revealNote": "Literally PAIN tucked right inside NECK!"
+    },
+    {
+      "id": "v7-rb07-travel-overseas",
+      "order": 2,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'TRAVEL' centered directly above a crisp hairline rule over spaced letters 'C  C  C  C'",
+      "displaySpec": {
+        "primitive": "STACKED_OVER",
+        "topText": "TRAVEL",
+        "bottomText": "C  C  C  C",
+        "dividerRule": true,
+        "inkHex": "#1C1B19",
+        "accentHex": "#1D4E89"
+      },
+      "acceptedAnswers": ["TRAVEL OVERSEAS", "TRAVELING OVERSEAS"],
+      "hint": "Pack a steamer trunk and cross the ocean for an international tour.",
+      "lateralNudge": "Read the top word, then say aloud what row of identical letters sits underneath!",
+      "revealNote": "TRAVEL perched cleanly OVER C's—bon voyage!"
+    },
+    {
+      "id": "v7-rb08-heart-to-heart",
+      "order": 3,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "ARROW_BETWEEN: Bold Press Charcoal (#1C1B19) 'HEART' joined by a crisp horizontal double-headed arrow to matching bold 'HEART'",
+      "displaySpec": {
+        "primitive": "ARROW_BETWEEN",
+        "leftText": "HEART",
+        "rightText": "HEART",
+        "arrowStyle": "DOUBLE",
+        "inkHex": "#1C1B19",
+        "accentHex": "#C23B2B"
+      },
+      "acceptedAnswers": ["HEART TO HEART", "A HEART TO HEART"],
+      "hint": "Sincere, candid conversation shared quietly backstage.",
+      "lateralNudge": "Read the left word, follow the connecting arrow, and read its twin!",
+      "revealNote": "Literally HEART pointing cleanly TO HEART!"
+    },
+    {
+      "id": "v7-rb09-good-afternoon",
+      "order": 4,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "HORIZONTAL_PAIR: Bold Press Charcoal (#1C1B19) 'NOON' on the left followed cleanly after a wide brass dash by bold 'GOOD' (NOON   GOOD)",
+      "displaySpec": {
+        "primitive": "HORIZONTAL_ORDER",
+        "firstText": "NOON",
+        "secondText": "GOOD",
+        "inkHex": "#1C1B19",
+        "accentHex": "#8F5E1E"
+      },
+      "acceptedAnswers": ["GOOD AFTERNOON"],
+      "hint": "Polite matinee greeting offered right after lunch.",
+      "lateralNudge": "Notice which word comes right AFTER the four-letter midday hour!",
+      "revealNote": "GOOD arriving straight AFTER NOON—warm matinee manners!"
+    },
+    {
+      "id": "v7-rb10-think-outside-the-box",
+      "order": 5,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "BOX_OUTSIDE: A crisp empty square Press Charcoal (#1C1B19) outline box on the left with bold 'THINK' standing cleanly outside its right edge",
+      "displaySpec": {
+        "primitive": "OUTSIDE_BOX",
+        "outsideText": "THINK",
+        "position": "RIGHT",
+        "inkHex": "#1C1B19",
+        "accentHex": "#653C78"
+      },
+      "acceptedAnswers": ["THINK OUTSIDE THE BOX", "THINKING OUTSIDE THE BOX"],
+      "hint": "Rebus #50's creative motto—solve cleverly past rigid walls!",
+      "lateralNudge": "Read the verb, then describe exactly where it stands relative to that empty square!",
+      "revealNote": "THINK standing bold OUTSIDE THE BOX—fifty classic rebuses strong!"
+    }
+  ],
+  "hangmanReplayRounds": [
+    {
+      "id": "v7-hm04-behind-the-scenes",
+      "order": 1,
+      "category": "Backstage View",
+      "phrase": "BEHIND THE SCENES",
+      "mobileWrapLines": ["BEHIND", "THE SCENES"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Out of audience sight where pulleys, cues, and magic happen.",
+      "flavorNote": "Named for painted canvas scenery flats concealing busy stagehands."
+    },
+    {
+      "id": "v7-hm05-center-stage",
+      "order": 2,
+      "category": "Lead Focus",
+      "phrase": "CENTER STAGE",
+      "mobileWrapLines": ["CENTER", "STAGE"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Commanding prime attention right in the middle of the action.",
+      "flavorNote": "Every prima donna's favorite chalk mark on the parquet floor."
+    },
+    {
+      "id": "v7-hm06-change-your-tune",
+      "order": 3,
+      "category": "Sudden Pivot",
+      "phrase": "CHANGE YOUR TUNE",
+      "mobileWrapLines": ["CHANGE", "YOUR TUNE"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Abruptly reverse your opinion once fresh evidence arrives.",
+      "flavorNote": "Popularized in sixteenth-century ballads—still fits every Murdle reveal!"
+    },
+    {
+      "id": "v7-hm07-music-to-my-ears",
+      "order": 4,
+      "category": "Sweet News",
+      "phrase": "MUSIC TO MY EARS",
+      "mobileWrapLines": ["MUSIC TO", "MY EARS"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Wonderful, welcome news sounding sweeter than a harp chord.",
+      "flavorNote": "What a crisp wax stamp sounds like after cracking a 4×4 case."
+    },
+    {
+      "id": "v7-hm08-swan-song",
+      "order": 5,
+      "category": "Grand Finale",
+      "phrase": "SWAN SONG",
+      "mobileWrapLines": ["SWAN", "SONG"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Poignant final performance capping an illustrious career.",
+      "flavorNote": "Rooted in ancient Greek lore about silent swans singing once at dusk."
+    },
+    {
+      "id": "v7-hm09-ring-a-bell",
+      "order": 6,
+      "category": "Familiar Spark",
+      "phrase": "RING A BELL",
+      "mobileWrapLines": ["RING", "A BELL"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Jog a faint memory—sounding unmistakably familiar right away.",
+      "flavorNote": "Echoes Pavlov's chimes and classic theater lobby intermission bells."
+    },
+    {
+      "id": "v7-hm10-play-second-fiddle",
+      "order": 7,
+      "category": "Supporting Role",
+      "phrase": "PLAY SECOND FIDDLE",
+      "mobileWrapLines": ["PLAY SECOND", "FIDDLE"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Take a quieter supporting part behind the star soloist.",
+      "flavorNote": "Orchestra veterans know second violins carry half the real harmony!"
+    },
+    {
+      "id": "v7-hm11-fine-tooth-comb",
+      "order": 8,
+      "category": "Close Scrutiny",
+      "phrase": "FINE TOOTH COMB",
+      "mobileWrapLines": ["FINE TOOTH", "COMB"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Inspect every last speck and clue with meticulous care.",
+      "flavorNote": "Also describes the gleaming tuned steel tines inside our music box!"
+    },
+    {
+      "id": "v7-hm12-hit-a-high-note",
+      "order": 9,
+      "category": "Peak Triumph",
+      "phrase": "HIT A HIGH NOTE",
+      "mobileWrapLines": ["HIT A", "HIGH NOTE"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Reach a thrilling triumphant crest right before the curtain falls.",
+      "flavorNote": "Our favorite way to close a historic 100-category Connections push."
+    },
+    {
+      "id": "v7-hm13-pull-some-strings",
+      "order": 10,
+      "category": "Backstage Clout",
+      "phrase": "PULL SOME STRINGS",
+      "mobileWrapLines": ["PULL SOME", "STRINGS"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—re-tie the fly-loft lines and guess again!",
+      "hint": "Use quiet backstage influence to open locked velvet doors.",
+      "flavorNote": "Borrowed straight from nineteenth-century marionette theaters."
+    }
+  ]
+}

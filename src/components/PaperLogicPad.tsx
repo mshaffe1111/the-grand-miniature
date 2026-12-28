@@ -19,9 +19,9 @@ export interface PaperLogicPadProps {
 
 export const PaperLogicPad: React.FC<PaperLogicPadProps> = ({
   spec,
-  canUndo,
+  canUndo: _canUndo,
   onEmit,
-  onUndo,
+  onUndo: _onUndo,
   onPlayFoley,
 }) => {
   const mode = spec.logicMode ?? 'nonogram';
@@ -37,14 +37,12 @@ export const PaperLogicPad: React.FC<PaperLogicPadProps> = ({
     onEmit({ type: 'logic-digit', value });
   };
 
-  const triggerUndo = () => {
-    if (!canUndo) return;
-    onPlayFoley('ui_click');
-    onUndo();
-  };
-
   if (mode === 'sudoku-9' || mode === 'sudoku-6') {
-    const digits = mode === 'sudoku-6' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const maxDigit = Math.max(
+      1,
+      Math.min(9, spec.maxDigit ?? (mode === 'sudoku-6' ? 6 : 9)),
+    );
+    const digits = Array.from({ length: maxDigit }, (_, i) => i + 1);
     const isPencil = activeTool === 'pencil';
 
     return (
@@ -80,25 +78,9 @@ export const PaperLogicPad: React.FC<PaperLogicPadProps> = ({
               Pencil
             </button>
           </div>
-
-          <button
-            type="button"
-            className="fb-btn fb-ribbon-tool-btn"
-            style={{ flex: '0 0 auto' }}
-            disabled={!canUndo}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              triggerUndo();
-            }}
-            onClick={(e) => {
-              if (e.detail === 0) triggerUndo();
-            }}
-          >
-            ↶ Undo
-          </button>
         </div>
 
-        <div className="fb-sudoku-grid" data-sudoku-mode={mode}>
+        <div className="fb-sudoku-grid" data-sudoku-mode={mode} data-max-digit={maxDigit}>
           {digits.map((digit) => (
             <button
               key={digit}

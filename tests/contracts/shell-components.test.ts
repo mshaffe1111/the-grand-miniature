@@ -9,6 +9,7 @@ import { PencilTray } from '../../src/components/PencilTray';
 import type {
   ColoringSwatch,
   KeyboardEventPayload,
+  PuzzleKind,
   SavedPuzzleEnvelope,
   VolumeManifest,
 } from '../../src/contracts/puzzle';
@@ -20,33 +21,61 @@ import {
   getMoodForPuzzleKind,
   canonicalizeCatalogType,
 } from '../../src/shell/gameModeCatalog';
-import { getGenreTheme, type Sprint3PuzzleKind } from '../../src/shell/genreTheme';
-import { HOW_TO_PLAY_GUIDES, getHowToPlayGuide } from '../../src/shell/howToPlayGuides';
+import { getGenreTheme } from '../../src/shell/genreTheme';
+import {
+  HOW_TO_PLAY_GUIDES,
+  findMenuSubtitle,
+  getHowToPlayGuide,
+} from '../../src/shell/howToPlayGuides';
 import { HowToPlaySheet } from '../../src/shell/HowToPlaySheet';
 import {
   KeepsakeDrawer,
+  buildAlmanacProgressLedger,
   buildPrintDownloadFilename,
+  inspectCrossVolumeStudioArtworks,
 } from '../../src/shell/KeepsakeDrawer';
 import { ISSUE_SHELF_COPY, getIssueShelfEntry } from '../../src/shell/issueShelfCopy';
 import {
+  ALL_COLLECTOR_STAMPS,
+  EXPANDED_COLLECTOR_AWARDS_CATALOG,
   KEEPSAKE_AWARDS_CATALOG,
+  evaluateAllCollectorAwards,
+  evaluateExpandedCollectorAwards,
   evaluateKeepsakeAwards,
 } from '../../src/shell/keepsakeAwards';
 import type { LibraryManifest } from '../../src/shell/libraryCatalog';
 import { PreferencesSheet } from '../../src/shell/PreferencesSheet';
 import {
   clearBookSave,
+  countSolvedPagesForVolume,
+  isPageStamped,
   loadBookSave,
+  saveBookSave,
   savePuzzleEnvelope,
 } from '../../src/shell/storage';
 import { TocSheet } from '../../src/shell/TocSheet';
 import { UpdateCheckControl } from '../../src/shell/UpdateCheckControl';
 import { resetUpdateCheckStateForTest } from '../../src/shell/updateCheck';
 import {
+  ARCADE_LIVING_WIT,
   VOL1_MARGINALIA_AND_VAULT,
+  VOL4_MARGINALIA_AND_VAULT,
+  VOL5_MARGINALIA_AND_VAULT,
+  VOL6_MARGINALIA_AND_VAULT,
+  VOL7_MARGINALIA_AND_VAULT,
   findPageForBrassSeal,
+  findPageMarginalia,
   formatFullIssueHonorsLabel,
+  getArcadeLivingWit,
 } from '../../src/shell/vaultContent';
+import {
+  SPRINT4_PRESTAGE_KINDS,
+  Sprint4HowToPlayDiagram,
+  getSprint4GenreTheme,
+  getSprint4LivingWit,
+  getSprint4PrestageGuide,
+  isSprint4PrestageKind,
+} from '../../src/shell/sprint4GuidesPrestage';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -898,9 +927,9 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(container.querySelector('.fb-howto-sheet')).toBeNull();
   });
 
-  it('HOW_TO_PLAY_GUIDES covers all 20 PuzzleKinds from official how-to-play-copy.json and renders visual diagrams cleanly', () => {
+  it('HOW_TO_PLAY_GUIDES covers all 26 canonical PuzzleKinds and renders visual diagrams cleanly', () => {
     const keys = Object.keys(HOW_TO_PLAY_GUIDES);
-    expect(keys.length).toBe(20);
+    expect(keys.length).toBe(26);
     for (const k of keys) {
       const g = HOW_TO_PLAY_GUIDES[k as keyof typeof HOW_TO_PLAY_GUIDES];
       expect(g.steps.length).toBe(3);
@@ -1162,26 +1191,26 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     const presetBtns = Array.from(
       container.querySelectorAll<HTMLButtonElement>('.fb-custom-preset-btn'),
     );
-    expect(presetBtns.length).toBe(5);
+    expect(presetBtns.length).toBeGreaterThanOrEqual(7);
     for (const btn of presetBtns) {
       act(() => {
         btn.click();
       });
-      // Every preset (using phase1FallbackTypes where needed) MUST yield >= 1 playable card!
+      // Every Curated Mini-Book MUST yield >= 1 playable card!
       expect(container.querySelectorAll('.fb-hub-card').length).toBeGreaterThanOrEqual(1);
     }
 
-    // Apply "5-Minute Espresso Break" specifically -> Crossword (2) + Wordle (1) + Rebus (1) = 4 cards
-    const espressoBtn = presetBtns.find((b) => b.textContent?.includes('Espresso Break'));
-    expect(espressoBtn).toBeDefined();
+    // Apply "Morning Coffee Sprint" -> mini-crossword + wordle + rebus = 3 matching Vol 1 cards
+    const sprintBtn = presetBtns.find((b) => b.textContent?.includes('Morning Coffee Sprint'));
+    expect(sprintBtn).toBeDefined();
     act(() => {
-      espressoBtn!.click();
+      sprintBtn!.click();
     });
-    expect(container.querySelectorAll('.fb-hub-card').length).toBe(4);
+    expect(container.querySelectorAll('.fb-hub-card').length).toBe(3);
     expect(onFolioFilterChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
         mode: 'custom',
-        activePresetId: 'preset-espresso-break',
+        activePresetId: 'playlist-morning-coffee-sprint',
       }),
     );
   });
@@ -2318,14 +2347,17 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(container.textContent).toContain('The Ship-in-a-Bottle Archipelago');
     expect(loadBookSave('vol2').muted).toBe(true);
 
-    // Open Keepsake on Vol 2 -> Vol 1 Watchmaker Vault is hidden, Royal Collector's Shelf has live Open Issue No. 01 button!
+    // Open Keepsake on Vol 2 -> mounts Vol 2 Bottle-Harbor Vault (NOT Vol 1 Watchmaker Vault!), and Royal Collector's Shelf has live Open Vol. 01 button!
     const keepsakeBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Keepsake'),
     )!;
     act(() => {
       keepsakeBtn.click();
     });
-    expect(container.querySelector('.fb-vault-box')).toBeNull();
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol2-bottle-harbor-vault',
+    );
+    expect(container.textContent).not.toContain('12:15');
     const openVol1Btn = container.querySelector<HTMLButtonElement>('[data-open-volume="vol1"]');
     expect(openVol1Btn).not.toBeNull();
     act(() => {
@@ -2334,9 +2366,9 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
     expect(container.textContent).toContain('Inside the Brass Pocket Watch');
   });
 
-  it('Sprint 3 shell prep: HowToPlaySheet & gameModeCatalog support all 5 Sprint 3 kinds with bespoke SVGs and zero dead Sprint 2 toggles', () => {
+  it('Sprint 3 canonical 26-game coverage: HowToPlaySheet & gameModeCatalog support all 6 new PuzzleKinds with bespoke SVGs and zero duplicate union types', () => {
     const sprint3Kinds: Array<{
-      kind: Sprint3PuzzleKind;
+      kind: PuzzleKind;
       expectedMood: string;
       expectedSvgText: string;
       alias: string;
@@ -2362,7 +2394,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       {
         kind: 'cross-wordle',
         expectedMood: 'ink-and-wit',
-        expectedSvgText: 'Shared Junction',
+        expectedSvgText: 'Swap Tiles',
         alias: 'waffle',
       },
       {
@@ -2379,7 +2411,7 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       },
     ];
 
-    // Sprint 2 manifest MUST NOT expose any unpublished Sprint 3 toggle chips (zero dead buttons!)
+    // Issue 01 manifest MUST NOT expose unpublished Arcade toggle chips (zero dead buttons!)
     const sprint2Avail = getAvailableCatalogTypesForPages(SAMPLE_MANIFEST.pages).map((t) => t.type);
     for (const item of sprint3Kinds) {
       expect(sprint2Avail).not.toContain(item.kind);
@@ -2404,11 +2436,11 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       expect(svgText).not.toContain('Tap square to focus word');
     }
 
-    // Once Sprint 3 adds pages into a manifest, getAvailableCatalogTypesForPages exposes them cleanly!
+    // Once Arcade/Vol 2 pages appear in a manifest, getAvailableCatalogTypesForPages exposes them cleanly!
     const sprint3Pages = sprint3Kinds.map((item, idx) => ({
       pageNumber: idx + 1,
-      puzzleId: `v3-p0${idx + 1}-${item.kind}`,
-      kind: item.kind as unknown as VolumeManifest['pages'][number]['kind'],
+      puzzleId: `arc-p0${idx + 1}-${item.kind}`,
+      kind: item.kind,
       title: item.kind,
       shortTitle: item.kind,
       subtitle: 'Sprint 3 test',
@@ -3214,9 +3246,12 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       act(() => {
         container.querySelector<HTMLButtonElement>('.r8-start-round3')!.click();
       });
-      // Saved progress MUST remain solved=true & 100% (NEVER reverted to 14% done!)
-      expect(loadBookSave('vol1').puzzles['p05-wordle']?.solved).toBe(true);
-      expect(loadBookSave('vol1').puzzles['p05-wordle']?.progressPercent).toBe(100);
+      // Pass 14 canonical split: live active-run solved=false (so reload NEVER resurrects fake SOLVED! stamp),
+      // while sticky everSolved=true keeps Gallery Stamped ✓ & Vault Seal UNLOCKED!
+      const savedR8 = loadBookSave('vol1').puzzles['p05-wordle'];
+      expect(savedR8?.solved).toBe(false);
+      expect(savedR8?.everSolved).toBe(true);
+      expect(isPageStamped(savedR8)).toBe(true);
       // Stage stamp clears cleanly during active Round 3 play so player isn't obstructed!
       expect(container.querySelector('.fb-solved-stamp')).toBeNull();
 
@@ -3278,6 +3313,3281 @@ describe('Book Shell & Input Kit DOM Contracts (Zero AI-Slop / Zero Native Input
       )!;
       expect(p12CardAfter.textContent).toContain('Stamped ✓');
       expect(p12CardAfter.textContent).not.toContain('99% done');
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 3 3-Volume Launch & Input Dock Routing: Vol 1/Vol 2/Arcade switch cleanly across Cover+Gallery+Keepsake, zero Vol 1 subtitle bleed, Hangman 9-9-8 + Jumble QWERTY + Calcudoku logic-pad + Undo strips verified', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('vol2');
+    clearBookSave('arcade');
+
+    // Verify Vol 1 menu subtitles NEVER bleed onto Vol 2 or Arcade Page 1!
+    expect(findMenuSubtitle('p01-mini-crossword', 1, 'vol1')).not.toBeNull();
+    expect(findMenuSubtitle('v2-p01-spot-diff', 1, 'vol2')).toBeNull();
+    expect(findMenuSubtitle('arc-p01-clockwork-bridges', 1, 'arcade')).toBeNull();
+
+    // Verify Brass Arcade bespoke marginalia & Vol 2 own nautical marginalia (zero Vol 1 bleed!)
+    const bridgesNote = findPageMarginalia('arc-p01-clockwork-bridges', 1, 'clockwork-bridges', 'arcade');
+    expect(bridgesNote?.stampLabel).toBe('LINKED');
+    const vol2DrydockNote = findPageMarginalia('v2-p01-spot-diff', 1, 'spot-the-difference', 'vol2');
+    expect(vol2DrydockNote?.stampLabel).toBe('SPOTTED');
+    expect(vol2DrydockNote?.reaction).toContain('regatta');
+
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 844 });
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    const threeVolLibrary: LibraryManifest = {
+      schemaVersion: 1,
+      defaultVolumeId: 'vol1',
+      volumes: [
+        {
+          volumeId: 'vol1',
+          issueNumber: 1,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'Inside the Brass Pocket Watch',
+          editionLabel: 'Pocket Almanac • Vol. 1',
+          manifestUrl: './puzzles/vol1/manifest.json',
+          coverArtUrl: './assets/art/vol1-cover.webp',
+          accentHex: '#C23B2B',
+          pageCount: 13,
+          shortBadge: 'Vol. 01',
+          published: true,
+        },
+        {
+          volumeId: 'vol2',
+          issueNumber: 2,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'The Ship-in-a-Bottle Archipelago',
+          editionLabel: 'Harbor Edition • Vol. 2',
+          manifestUrl: './puzzles/vol2/manifest.json',
+          coverArtUrl: './assets/art/vol2-cover.webp',
+          accentHex: '#1B6B6E',
+          pageCount: 11,
+          shortBadge: 'Vol. 02',
+          published: true,
+        },
+        {
+          volumeId: 'arcade',
+          issueNumber: 3,
+          title: 'THE BRASS ARCADE',
+          subtitle: 'Five New Clockwork Brain Games',
+          editionLabel: 'Arcade Edition • 40 Boards',
+          manifestUrl: './puzzles/arcade/manifest.json',
+          accentHex: '#8F5E1E',
+          pageCount: 5,
+          shortBadge: 'Arcade',
+          published: true,
+        },
+      ],
+    };
+
+    const vol2Manifest: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol2',
+      issueNumber: 2,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Ship-in-a-Bottle Archipelago',
+      editionLabel: 'Harbor Edition • Vol. 2',
+      coverArtUrl: './assets/art/vol2-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'v2-p01-spot-diff',
+          kind: 'spot-the-difference',
+          title: 'Harbor Master Drydock',
+          shortTitle: 'Drydock Diffs',
+          subtitle: 'Compare both bottle plates',
+          estimatedMinutes: 4,
+          difficulty: 'easy',
+          dataUrl: './p.json',
+        },
+        {
+          pageNumber: 2,
+          puzzleId: 'v2-p09-letter-wheel',
+          kind: 'letter-wheel',
+          title: 'Compass Letter Wheel',
+          shortTitle: 'Letter Wheel',
+          subtitle: 'Spin the 7-petal brass hive',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './p.json',
+        },
+      ],
+    };
+
+    const arcadeManifest: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'arcade',
+      issueNumber: 3,
+      title: 'THE BRASS ARCADE',
+      subtitle: 'Five New Clockwork Brain Games',
+      editionLabel: 'Arcade Edition • 40 Boards',
+      coverArtUrl: './assets/art/vol1-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'arc-p01-bridges',
+          kind: 'clockwork-bridges',
+          title: 'Clockwork Bridges',
+          shortTitle: 'Bridges',
+          subtitle: 'Span brass islands',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './p.json',
+        },
+        {
+          pageNumber: 2,
+          puzzleId: 'arc-p02-calcudoku',
+          kind: 'gilded-calcudoku',
+          title: 'Gilded Calcudoku',
+          shortTitle: 'Calcudoku',
+          subtitle: 'Solve math cages',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './p.json',
+        },
+        {
+          pageNumber: 3,
+          puzzleId: 'arc-p03-lantern',
+          kind: 'lantern-gallery',
+          title: 'Lantern Gallery',
+          shortTitle: 'Lanterns',
+          subtitle: 'Light every tile',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './p.json',
+        },
+        {
+          pageNumber: 4,
+          puzzleId: 'arc-p04-cross-wordle',
+          kind: 'cross-wordle',
+          title: 'Cross-Wordle',
+          shortTitle: 'Cross-Wordle',
+          subtitle: 'Swap crossing tiles',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './p.json',
+        },
+        {
+          pageNumber: 5,
+          puzzleId: 'arc-p05-jumble',
+          kind: 'clockwork-jumble',
+          title: 'Clockwork Jumble',
+          shortTitle: 'Jumble',
+          subtitle: 'Unscramble & crack pun',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p.json',
+        },
+      ],
+    };
+
+    const vol1WithHangman: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      pages: [
+        ...SAMPLE_MANIFEST.pages,
+        {
+          pageNumber: 6,
+          puzzleId: 'p07-hangman',
+          kind: 'hangman',
+          title: 'Vaudeville Hangman',
+          shortTitle: 'Hangman',
+          subtitle: 'Save the Ringmaster',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p.json',
+        },
+      ],
+    };
+
+    const emittedCalcDigits: number[] = [];
+    const StubHangman: React.FC<{
+      onKeyboardSpecChange: (s: { kind: 'qwerty' }) => void;
+    }> = ({ onKeyboardSpecChange }) => {
+      React.useEffect(() => {
+        onKeyboardSpecChange({ kind: 'qwerty' });
+      }, [onKeyboardSpecChange]);
+      return React.createElement('div', { className: 'stub-hangman' }, 'Hangman');
+    };
+    const StubJumble: React.FC<{
+      onKeyboardSpecChange: (s: { kind: 'qwerty'; primaryActionId: 'ENTER'; primaryActionLabel: string }) => void;
+    }> = ({ onKeyboardSpecChange }) => {
+      React.useEffect(() => {
+        onKeyboardSpecChange({ kind: 'qwerty', primaryActionId: 'ENTER', primaryActionLabel: 'CHECK' });
+      }, [onKeyboardSpecChange]);
+      return React.createElement('div', { className: 'stub-jumble' }, 'Jumble');
+    };
+    const StubCalcudoku: React.FC<{
+      keyboardChannel: { subscribe: (fn: (ev: KeyboardEventPayload) => void) => () => void };
+      onKeyboardSpecChange: (s: { kind: 'logic-pad'; logicMode: 'sudoku-6' }) => void;
+    }> = ({ keyboardChannel, onKeyboardSpecChange }) => {
+      React.useEffect(() => {
+        onKeyboardSpecChange({ kind: 'logic-pad', logicMode: 'sudoku-6' });
+        return keyboardChannel.subscribe((ev) => {
+          if (ev.type === 'logic-digit') emittedCalcDigits.push(ev.value);
+        });
+      }, [keyboardChannel, onKeyboardSpecChange]);
+      return React.createElement('div', { className: 'stub-calc' }, 'Calcudoku');
+    };
+    const StubDirectGrid: React.FC<{
+      onKeyboardSpecChange: (s: { kind: 'none' }) => void;
+    }> = ({ onKeyboardSpecChange }) => {
+      React.useEffect(() => {
+        onKeyboardSpecChange({ kind: 'none' });
+      }, [onKeyboardSpecChange]);
+      return React.createElement('div', { className: 'stub-direct' }, 'DirectGrid');
+    };
+
+    try {
+      renderInto(
+        React.createElement(BookShell, {
+          library: threeVolLibrary,
+          volumeManifests: {
+            vol1: vol1WithHangman,
+            vol2: vol2Manifest,
+            arcade: arcadeManifest,
+          },
+          preloadedPuzzles: {
+            'p07-hangman': {},
+            'v2-p09-letter-wheel': {},
+            'arc-p01-bridges': {},
+            'arc-p02-calcudoku': {},
+            'arc-p03-lantern': {},
+            'arc-p04-cross-wordle': {},
+            'arc-p05-jumble': {},
+          },
+          registry: {
+            hangman: StubHangman as never,
+            'letter-wheel': StubDirectGrid as never,
+            'clockwork-bridges': StubDirectGrid as never,
+            'gilded-calcudoku': StubCalcudoku as never,
+            'lantern-gallery': StubDirectGrid as never,
+            'cross-wordle': StubDirectGrid as never,
+            'clockwork-jumble': StubJumble as never,
+          },
+          audioEngine: mockAudio,
+          initialView: 'cover',
+        }),
+      );
+
+      // 1. Cover mounts 3-volume switcher (Vol. 01 · Vol. 02 · Arcade)
+      const coverVolTabs = container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab');
+      expect(coverVolTabs.length).toBe(3);
+
+      // Switch to Arcade on Cover -> shows "Bonus Volume" & "OPEN THE ARCADE" (never "Issue No. 03")
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-volume-id="arcade"]')!.click();
+      });
+      expect(container.textContent).toContain('Bonus Volume');
+      expect(container.textContent).toContain('OPEN THE ARCADE');
+
+      // Open Arcade Gallery (5-page isCompactFive!) -> 3-volume switcher stays accessible in Gallery!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
+      });
+      expect(container.querySelectorAll('.fb-toc-volume-switcher .fb-volume-tab').length).toBe(3);
+      expect(container.textContent).toContain('The Brass Arcade');
+
+      // Open Keepsake from Arcade -> ZERO collision with Issue 03 Gramophone, shows Bonus Volume & Vol 01/02 links
+      act(() => {
+        Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+          b.textContent?.trim() === 'Keepsake',
+        )!.click();
+      });
+      expect(container.textContent).toContain('Bonus Volume');
+      expect(container.textContent).toContain('Stamp all 5 games to earn The Brass Arcade');
+      expect(container.querySelector('[data-open-volume="vol1"]')).not.toBeNull();
+      expect(container.querySelector('[data-open-volume="vol2"]')).not.toBeNull();
+      act(() => {
+        container.querySelector<HTMLButtonElement>('button[aria-label="Close Keepsake"]')!.click();
+      });
+
+      // Test all 5 Arcade games' dock routing + Undo strip steady mount on Portrait!
+      const openArcadePage = (numStr: string) => {
+        const card = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
+          c.textContent?.includes(numStr),
+        )!;
+        act(() => {
+          card.click();
+        });
+      };
+      const backToGallery = () => {
+        act(() => {
+          container.querySelector<HTMLButtonElement>('.fb-folio button[aria-label="Table of Contents"]')!.click();
+        });
+      };
+
+      // p.01 clockwork-bridges: kind 'none' + Portrait Undo strip mounted!
+      openArcadePage('p.01');
+      expect(container.querySelector('.fb-dock-region')).toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
+      backToGallery();
+
+      // p.02 gilded-calcudoku: logic-pad sudoku-6 (digits 1-6) + Portrait Undo strip + physical '7' clamped!
+      openArcadePage('p.02');
+      expect(container.querySelector('.fb-sudoku-grid[data-sudoku-mode="sudoku-6"]')).not.toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '5', bubbles: true }));
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '7', bubbles: true }));
+      });
+      expect(emittedCalcDigits).toEqual([5]);
+      backToGallery();
+
+      // p.03 lantern-gallery: kind 'none' + Portrait Undo strip mounted!
+      openArcadePage('p.03');
+      expect(container.querySelector('.fb-dock-region')).toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
+      backToGallery();
+
+      // p.04 cross-wordle: kind 'none' + Portrait Undo strip mounted!
+      openArcadePage('p.04');
+      expect(container.querySelector('.fb-dock-region')).toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
+      backToGallery();
+
+      // p.05 clockwork-jumble: QWERTY keyboard + Portrait Undo strip mounted!
+      openArcadePage('p.05');
+      expect(container.querySelector('.fb-qwerty[data-layout="qwerty"]')).not.toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).not.toBeNull();
+      backToGallery();
+
+      // Switch directly from Arcade Gallery to Vol 2 -> open letter-wheel: kind 'none' & NO Undo strip!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-toc-volume-id="vol2"]')!.click();
+      });
+      openArcadePage('p.02');
+      expect(container.querySelector('.fb-dock-region')).toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).toBeNull();
+      backToGallery();
+
+      // Switch directly to Vol 1 -> open Hangman -> verifies layout="hangman-998" (0 Backspace)!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-toc-volume-id="vol1"]')!.click();
+      });
+      openArcadePage('p.06');
+      expect(container.querySelector('.fb-qwerty[data-layout="hangman-998"]')).not.toBeNull();
+      expect(container.querySelector('.fb-portrait-tools-strip')).toBeNull();
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('QA Round 10 [P0-BLOCKER-PROGRESS-WIPE & P1-MAJOR-P12-KEEPSAKE]: Wordle Round 2 CRANE (14%) NEVER revokes Stamped ✓, and p.12 Brass Airship framed artwork renders alongside p.03 in Your Hand-Colored Keepsakes', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    const r10Manifest: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      pages: [
+        {
+          pageNumber: 3,
+          puzzleId: 'p03-dot-to-dot-moth',
+          kind: 'dot-to-dot',
+          title: 'Clockwork Sun-Moth',
+          shortTitle: 'Sun-Moth',
+          subtitle: 'Connect and color',
+          estimatedMinutes: 5,
+          difficulty: 'easy',
+          dataUrl: './p03.json',
+        },
+        {
+          pageNumber: 5,
+          puzzleId: 'p05-wordle',
+          kind: 'wordle',
+          title: 'Clockmaker Wordle',
+          shortTitle: 'Wordle',
+          subtitle: 'Guess the 5-letter word',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p05.json',
+        },
+        {
+          pageNumber: 12,
+          puzzleId: 'p12-showcase-coloring',
+          kind: 'coloring',
+          title: 'The Nautilus Brass Airship',
+          shortTitle: 'Brass Airship',
+          subtitle: 'Paint the brass airship',
+          estimatedMinutes: 6,
+          difficulty: 'easy',
+          dataUrl: './p12.json',
+        },
+      ],
+    };
+
+    const StubWordleR10: React.FC<{
+      onStateChange: (s: unknown, p: number) => void;
+      onSolved: (p: { puzzleId: string; elapsedMs: number; hintsUsed: number; summaryLine: string }) => void;
+    }> = ({ onStateChange, onSolved }) =>
+      React.createElement(
+        'div',
+        null,
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'r10-win-r1',
+            onClick: () => {
+              onStateChange({ entryIndex: 0, guesses: ['CLOCK'], status: 'won' }, 100);
+              onSolved({ puzzleId: 'p05-wordle', elapsedMs: 12000, hintsUsed: 0, summaryLine: 'CLOCK' });
+            },
+          },
+          'Win Round 1',
+        ),
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'r10-next-word',
+            onClick: () => {
+              onStateChange({ entryIndex: 1, guesses: [], currentInput: '', status: 'playing' }, 0);
+            },
+          },
+          'Play Another Word',
+        ),
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'r10-guess-crane',
+            onClick: () => {
+              onStateChange({ entryIndex: 1, guesses: ['CRANE'], currentInput: '', status: 'playing' }, 14);
+            },
+          },
+          'Guess CRANE',
+        ),
+      );
+
+    const p03Art = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z1eUAAAAASUVORK5CYII=';
+    const p12Art = 'data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=';
+    window.localStorage.setItem('gm_artwork_p03-dot-to-dot-moth', p03Art);
+
+    const StubColoringR10: React.FC<{
+      onStateChange: (s: unknown, p: number) => void;
+      onSolved: (p: { puzzleId: string; elapsedMs: number; hintsUsed: number; summaryLine: string }) => void;
+    }> = ({ onStateChange, onSolved }) =>
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'r10-frame-p12',
+          onClick: () => {
+            onStateChange(
+              {
+                mode: 'free',
+                freeFramed: true,
+                freeCoveragePercent: 28,
+                coloring: { artworkDataUrl: p12Art },
+              },
+              28,
+            );
+            onSolved({
+              puzzleId: 'p12-showcase-coloring',
+              elapsedMs: 18000,
+              hintsUsed: 0,
+              summaryLine: 'Framed Brass Airship',
+            });
+          },
+        },
+        'Frame p12',
+      );
+
+    renderInto(
+      React.createElement(BookShell, {
+        manifest: r10Manifest,
+        preloadedPuzzles: {
+          'p03-dot-to-dot-moth': {},
+          'p05-wordle': {},
+          'p12-showcase-coloring': { id: 'p12-showcase-coloring' },
+        },
+        registry: {
+          wordle: StubWordleR10 as never,
+          coloring: StubColoringR10 as never,
+        },
+        audioEngine: mockAudio,
+        initialView: 5,
+      }),
+    );
+
+    // Exact WordleView Round 1 -> Play Another Word -> Guess CRANE (14%) sequence!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.r10-win-r1')!.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.r10-next-word')!.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.r10-guess-crane')!.click();
+    });
+
+    const savedAfterCrane = loadBookSave('vol1').puzzles['p05-wordle'];
+    expect(savedAfterCrane?.solved).toBe(false);
+    expect(savedAfterCrane?.everSolved).toBe(true);
+    expect(isPageStamped(savedAfterCrane)).toBe(true);
+
+    // Return to Gallery -> p.05 MUST show Stamped ✓ (NEVER 14% done!)
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="folio-toc-button"]')!.click();
+    });
+    const p05GalleryCard = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
+      c.textContent?.includes('p.05'),
+    )!;
+    expect(p05GalleryCard.textContent).toContain('Stamped ✓');
+    expect(p05GalleryCard.textContent).not.toContain('14% done');
+
+    // Open p.12 Brass Airship, frame artwork in Free Color, then verify BOTH Sun-Moth (p.03) AND Brass Airship (p.12) appear in Keepsake!
+    const p12GalleryCard = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
+      c.textContent?.includes('p.12'),
+    )!;
+    act(() => {
+      p12GalleryCard.click();
+    });
+    act(() => {
+      container.querySelector<HTMLButtonElement>('.r10-frame-p12')!.click();
+    });
+    expect(window.localStorage.getItem('gm_artwork_p12-showcase-coloring')).toBe(p12Art);
+
+    act(() => {
+      Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+        b.textContent?.trim() === 'Keepsake',
+      )!.click();
+    });
+    const keepsakeCards = Array.from(container.querySelectorAll('.fb-studio-masterpiece-card')).map(
+      (c) => c.textContent ?? '',
+    );
+    expect(keepsakeCards.some((t) => t.includes('Sun-Moth'))).toBe(true);
+    expect(keepsakeCards.some((t) => t.includes('Brass Airship'))).toBe(true);
+  });
+
+  it('Sprint 4 Cross-Volume Curated Mini-Books & Pick Your Genres navigate seamlessly across Vol 1, Vol 2, and Arcade with isolated saves, plus 5-volume shelf scaling', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('vol2');
+    clearBookSave('arcade');
+    clearBookSave('vol3');
+    clearBookSave('vol4');
+
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    const fiveVolLibrary: LibraryManifest = {
+      schemaVersion: 1,
+      defaultVolumeId: 'vol1',
+      volumes: [
+        {
+          volumeId: 'vol1',
+          issueNumber: 1,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'Inside the Brass Pocket Watch',
+          editionLabel: 'Pocket Almanac • Vol. 1',
+          manifestUrl: './puzzles/vol1/manifest.json',
+          coverArtUrl: './assets/art/vol1-cover.webp',
+          accentHex: '#C23B2B',
+          pageCount: 3,
+          shortBadge: 'Vol. 01',
+          published: true,
+        },
+        {
+          volumeId: 'vol2',
+          issueNumber: 2,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'The Ship-in-a-Bottle Archipelago',
+          editionLabel: 'Pocket Almanac • Vol. 2',
+          manifestUrl: './puzzles/vol2/manifest.json',
+          coverArtUrl: './assets/art/vol2-cover.webp',
+          accentHex: '#1B6B6E',
+          pageCount: 2,
+          shortBadge: 'Vol. 02',
+          published: true,
+        },
+        {
+          volumeId: 'arcade',
+          issueNumber: 3,
+          title: 'THE GRAND MINIATURE',
+          subtitle: "The Watchmaker's Brass Arcade",
+          editionLabel: 'Bonus Arcade • 5 Classics',
+          manifestUrl: './puzzles/arcade/manifest.json',
+          accentHex: '#8F5E1E',
+          pageCount: 2,
+          shortBadge: 'Arcade',
+          published: true,
+        },
+        {
+          volumeId: 'vol3',
+          issueNumber: 4,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'The Brass Gramophone Conservatory',
+          editionLabel: 'Encore Edition • Vol. 3',
+          manifestUrl: './puzzles/vol3/manifest.json',
+          accentHex: '#653C78',
+          pageCount: 1,
+          shortBadge: 'Vol. 03',
+          published: true,
+        },
+        {
+          volumeId: 'vol4',
+          issueNumber: 5,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'The Midnight Express Dining Car',
+          editionLabel: 'Nocturne Edition • Vol. 4',
+          manifestUrl: './puzzles/vol4/manifest.json',
+          accentHex: '#1D4E89',
+          pageCount: 1,
+          shortBadge: 'Vol. 04',
+          published: true,
+        },
+      ],
+    };
+
+    const mVol1: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      volumeId: 'vol1',
+      issueNumber: 1,
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'p01-mini-crossword',
+          kind: 'mini-crossword',
+          title: 'Mini Crossword',
+          shortTitle: 'Mini Crossword',
+          subtitle: '5x5 warm-up',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p01.json',
+        },
+        {
+          pageNumber: 5,
+          puzzleId: 'p05-wordle',
+          kind: 'wordle',
+          title: 'Wordle',
+          shortTitle: 'Wordle',
+          subtitle: '5-letter word',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p05.json',
+        },
+        {
+          pageNumber: 9,
+          puzzleId: 'p09-rebus',
+          kind: 'rebus',
+          title: 'Rebus Sight-Puns',
+          shortTitle: 'Rebus',
+          subtitle: 'Sight puns',
+          estimatedMinutes: 2,
+          difficulty: 'easy',
+          dataUrl: './p09.json',
+        },
+      ],
+    };
+
+    const mVol2: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol2',
+      issueNumber: 2,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Ship-in-a-Bottle Archipelago',
+      editionLabel: 'Pocket Almanac • Vol. 2',
+      coverArtUrl: './assets/art/vol2-cover.webp',
+      pages: [
+        {
+          pageNumber: 3,
+          puzzleId: 'v2-p03-sudoku',
+          kind: 'sudoku',
+          title: 'Compass Sudoku',
+          shortTitle: '6x6 Sudoku',
+          subtitle: 'Island logic',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './v2-p03.json',
+        },
+        {
+          pageNumber: 9,
+          puzzleId: 'v2-p09-letter-wheel',
+          kind: 'letter-wheel',
+          title: 'Letter Wheel',
+          shortTitle: 'Letter Wheel',
+          subtitle: '7-petal hive',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './v2-p09.json',
+        },
+      ],
+    };
+
+    const mArcade: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'arcade',
+      issueNumber: 3,
+      title: 'THE GRAND MINIATURE',
+      subtitle: "The Watchmaker's Brass Arcade",
+      editionLabel: 'Bonus Arcade • 5 Classics',
+      coverArtUrl: './assets/art/arcade-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'a01-bridges',
+          kind: 'clockwork-bridges',
+          title: 'Clockwork Bridges',
+          shortTitle: 'Clockwork Bridges',
+          subtitle: 'Span brass islands',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './a01.json',
+        },
+        {
+          pageNumber: 5,
+          puzzleId: 'a05-jumble',
+          kind: 'clockwork-jumble',
+          title: 'Clockwork Jumble',
+          shortTitle: 'Clockwork Jumble',
+          subtitle: 'Unscramble gears',
+          estimatedMinutes: 4,
+          difficulty: 'easy',
+          dataUrl: './a05.json',
+        },
+      ],
+    };
+
+    const mVol3: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol3',
+      issueNumber: 4,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Brass Gramophone Conservatory',
+      editionLabel: 'Encore Edition • Vol. 3',
+      coverArtUrl: './assets/art/vol1-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'v3-p01-queens',
+          kind: 'queens',
+          title: 'Concert Queens',
+          shortTitle: 'Queens',
+          subtitle: 'Crown logic',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './v3-p01.json',
+        },
+      ],
+    };
+
+    const mVol4: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol4',
+      issueNumber: 5,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Midnight Express Dining Car',
+      editionLabel: 'Nocturne Edition • Vol. 4',
+      coverArtUrl: './assets/art/vol2-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'v4-p01-murdle',
+          kind: 'murdle',
+          title: 'Sleeper Car Mystery',
+          shortTitle: 'Express Murdle',
+          subtitle: 'Deduce the culprit',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './v4-p01.json',
+        },
+      ],
+    };
+
+    const StubPage: React.FC<{ puzzle: { label?: string } }> = ({ puzzle }) =>
+      React.createElement('div', { className: 's4-stub-stage' }, puzzle?.label ?? 'Stub');
+
+    try {
+      renderInto(
+        React.createElement(BookShell, {
+          library: fiveVolLibrary,
+          volumeManifests: {
+            vol1: mVol1,
+            vol2: mVol2,
+            arcade: mArcade,
+            vol3: mVol3,
+            vol4: mVol4,
+          },
+          preloadedPuzzles: {
+            'p01-mini-crossword': { label: 'STAGE:VOL1_MINI' },
+            'p05-wordle': { label: 'STAGE:VOL1_WORDLE' },
+            'p09-rebus': { label: 'STAGE:VOL1_REBUS' },
+            'v2-p03-sudoku': { label: 'STAGE:VOL2_SUDOKU' },
+            'v2-p09-letter-wheel': { label: 'STAGE:VOL2_WHEEL' },
+            'a01-bridges': { label: 'STAGE:ARCADE_BRIDGES' },
+            'a05-jumble': { label: 'STAGE:ARCADE_JUMBLE' },
+            'v3-p01-queens': { label: 'STAGE:VOL3_QUEENS' },
+            'v4-p01-murdle': { label: 'STAGE:VOL4_MURDLE' },
+          },
+          registry: {
+            'mini-crossword': StubPage as never,
+            wordle: StubPage as never,
+            rebus: StubPage as never,
+            sudoku: StubPage as never,
+            'letter-wheel': StubPage as never,
+            'clockwork-bridges': StubPage as never,
+            'clockwork-jumble': StubPage as never,
+            queens: StubPage as never,
+            murdle: StubPage as never,
+          },
+          audioEngine: mockAudio,
+          initialView: 'cover',
+        }),
+      );
+
+      // 1. 5-Volume Cover Bookshelf mounts scrollable shell + all 5 single-line tabs!
+      expect(container.querySelector('.fb-volume-switcher-shell')?.getAttribute('data-scrollable')).toBe('true');
+      expect(container.querySelectorAll('.fb-cover-volume-switcher .fb-volume-tab').length).toBe(5);
+      expect(container.querySelector('[data-volume-id="vol4"]')).not.toBeNull();
+
+      // 2. Open Gallery -> 5-Volume Gallery switcher mounts cleanly -> Open Pick ▾ Cross-Volume Launcher
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.fb-cover-open-blade')!.click();
+      });
+      expect(container.querySelectorAll('.fb-toc-volume-switcher .fb-volume-tab').length).toBe(5);
+
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.fb-hub-filter-tab--custom')!.click();
+      });
+      expect(container.querySelector('[data-testid="folio-scope-all"]')?.getAttribute('data-active')).toBe('true');
+
+      // 3. Select "Morning Coffee Sprint" -> resolves 4 cross-volume cards in exact curated order (Vol 1 Mini -> Vol 1 Wordle -> Arcade Jumble -> Vol 1 Rebus)!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-playlist-id="playlist-morning-coffee-sprint"]')!.click();
+      });
+      const sprintCards = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card'));
+      expect(sprintCards.length).toBe(4);
+      expect(sprintCards.map((c) => c.getAttribute('data-volume-id'))).toEqual([
+        'vol1',
+        'vol1',
+        'arcade',
+        'vol1',
+      ]);
+      // Multi-volume badge renders cleanly on cards
+      expect(sprintCards[2]?.textContent).toContain('Arcade · p.05');
+
+      // 4. Launch "Play My Folio ▸" -> Next › seamlessly hops Vol 1 -> Vol 1 -> Arcade -> Vol 1!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="play-my-folio-btn"]')!.click();
+      });
+      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_MINI');
+
+      const clickNext = () => {
+        const nextBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+          (b) => b.textContent?.includes('Next ›'),
+        )!;
+        act(() => {
+          nextBtn.click();
+        });
+      };
+
+      clickNext();
+      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_WORDLE');
+
+      // Hop right across volume boundary into Arcade Jumble!
+      clickNext();
+      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:ARCADE_JUMBLE');
+
+      // Hop cleanly back across volume boundary into Vol 1 Rebus!
+      clickNext();
+      expect(container.querySelector('.s4-stub-stage')?.textContent).toBe('STAGE:VOL1_REBUS');
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });
+    }
+  });
+
+  it('Sprint 4 Collector Keepsake Portfolio: aggregates cross-volume framed artworks (Vol 1 p.03/p.12 + Vol 2 p.13), exports Save Print, 1-tap Reopen Plate across volumes, and navigates Almanac Progress Ledger', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('vol2');
+    clearBookSave('arcade');
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    const lib: LibraryManifest = {
+      schemaVersion: 1,
+      defaultVolumeId: 'vol1',
+      volumes: [
+        {
+          volumeId: 'vol1',
+          issueNumber: 1,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'Inside the Brass Pocket Watch',
+          editionLabel: 'Pocket Almanac • Vol. 1',
+          manifestUrl: './puzzles/vol1/manifest.json',
+          accentHex: '#C23B2B',
+          pageCount: 3,
+          shortBadge: 'Vol. 01',
+          published: true,
+        },
+        {
+          volumeId: 'vol2',
+          issueNumber: 2,
+          title: 'THE GRAND MINIATURE',
+          subtitle: 'The Ship-in-a-Bottle Archipelago',
+          editionLabel: 'Pocket Almanac • Vol. 2',
+          manifestUrl: './puzzles/vol2/manifest.json',
+          accentHex: '#205B7A',
+          pageCount: 2,
+          shortBadge: 'Vol. 02',
+          published: true,
+        },
+        {
+          volumeId: 'arcade',
+          issueNumber: 3,
+          title: 'THE GRAND MINIATURE',
+          subtitle: "The Watchmaker's Brass Arcade",
+          editionLabel: 'Bonus Arcade • 5 Classics',
+          manifestUrl: './puzzles/arcade/manifest.json',
+          accentHex: '#B87A1F',
+          pageCount: 1,
+          shortBadge: 'Arcade',
+          published: true,
+        },
+      ],
+    };
+
+    const vol1Man: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol1',
+      issueNumber: 1,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'Inside the Brass Pocket Watch',
+      editionLabel: 'Pocket Almanac • Vol. 1',
+      coverArtUrl: './assets/art/vol1-cover.webp',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'p01-mini-crossword',
+          kind: 'mini-crossword',
+          title: 'Pocket-Press 5x5',
+          shortTitle: 'Mini Crossword',
+          subtitle: 'Warm-up',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p01.json',
+        },
+        {
+          pageNumber: 3,
+          puzzleId: 'p03-dot-to-dot-moth',
+          kind: 'dot-to-dot',
+          title: 'The Clockwork Sun-Moth',
+          shortTitle: 'Sun-Moth',
+          subtitle: 'Connect and paint',
+          estimatedMinutes: 6,
+          difficulty: 'easy',
+          dataUrl: './p03.json',
+        },
+        {
+          pageNumber: 12,
+          puzzleId: 'p12-showcase-coloring',
+          kind: 'coloring',
+          title: 'The Nautilus Brass Airship',
+          shortTitle: 'Brass Airship',
+          subtitle: 'Paint the brass airship',
+          estimatedMinutes: 7,
+          difficulty: 'easy',
+          dataUrl: './p12.json',
+        },
+      ],
+    };
+
+    const vol2Man: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol2',
+      issueNumber: 2,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Ship-in-a-Bottle Archipelago',
+      editionLabel: 'Pocket Almanac • Vol. 2',
+      coverArtUrl: './assets/art/vol2-cover.webp',
+      pages: [
+        {
+          pageNumber: 3,
+          puzzleId: 'v2-p03-sudoku-6x6',
+          kind: 'sudoku',
+          title: 'Compass-Rose 6x6',
+          shortTitle: '6x6 Sudoku',
+          subtitle: 'Island logic',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './v2-p03.json',
+        },
+        {
+          pageNumber: 13,
+          puzzleId: 'v2-p11-coloring-jellyfish',
+          kind: 'coloring',
+          title: 'The Clockwork Glass Jellyfish',
+          shortTitle: 'Glass Jellyfish',
+          subtitle: 'Deep-sea plate',
+          estimatedMinutes: 7,
+          difficulty: 'easy',
+          dataUrl: './v2-p11.json',
+        },
+      ],
+    };
+
+    const arcadeMan: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'arcade',
+      issueNumber: 3,
+      title: 'THE GRAND MINIATURE',
+      subtitle: "The Watchmaker's Brass Arcade",
+      editionLabel: 'Bonus Arcade • 5 Classics',
+      coverArtUrl: './assets/art/arcade-cover.webp',
+      pages: [
+        {
+          pageNumber: 5,
+          puzzleId: 'arc-p05-clockwork-jumble',
+          kind: 'clockwork-jumble',
+          title: 'Clockwork Jumble',
+          shortTitle: 'Clockwork Jumble',
+          subtitle: 'Unscramble gears',
+          estimatedMinutes: 4,
+          difficulty: 'easy',
+          dataUrl: './arc-p05.json',
+        },
+      ],
+    };
+
+    // Seed solves across Vol 1 (2/3), Vol 2 (1/2), Arcade (1/1) -> Grand Total 4/6 (67%)!
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'p01-mini-crossword',
+        kind: 'mini-crossword',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 12000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+      'vol1',
+    );
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'p03-dot-to-dot-moth',
+        kind: 'dot-to-dot',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 42000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+      'vol1',
+    );
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'v2-p11-coloring-jellyfish',
+        kind: 'coloring',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 55000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+      'vol2',
+    );
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'arc-p05-clockwork-jumble',
+        kind: 'clockwork-jumble',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 18000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+      'arcade',
+    );
+
+    // Seed hand-colored prints across Vol 1 (p03, p12) AND Vol 2 (v2-p11)!
+    const mothPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z1eUAAAAASUVORK5CYII=';
+    const airshipWebp = 'data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=';
+    const jellyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    window.localStorage.setItem('gm_artwork_p03-dot-to-dot-moth', mothPng);
+    window.localStorage.setItem('gm_artwork_p12-showcase-coloring', airshipWebp);
+    window.localStorage.setItem('gm_artwork_v2-p11-coloring-jellyfish', jellyPng);
+
+    // Unit-check pure helpers directly first
+    const ledgerCheck = buildAlmanacProgressLedger({
+      publishedVolumes: lib.volumes,
+      loadedVolumeManifests: { vol1: vol1Man, vol2: vol2Man, arcade: arcadeMan },
+      currentVolumeId: 'vol1',
+      currentManifest: vol1Man,
+      currentPuzzles: loadBookSave('vol1').puzzles,
+    });
+    expect(ledgerCheck).not.toBeNull();
+    expect(ledgerCheck?.grandSolved).toBe(4);
+    expect(ledgerCheck?.grandTotal).toBe(6);
+    expect(ledgerCheck?.grandPct).toBe(67);
+    expect(ledgerCheck?.volumes.map((v) => `${v.shortBadge}:${v.shortSubtitle}:${v.solvedCount}/${v.totalPages}`)).toEqual([
+      'Vol. 01:Pocket Watch:2/3',
+      'Vol. 02:Archipelago:1/2',
+      'Arcade:Brass Arcade:1/1',
+    ]);
+
+    const crossArt = inspectCrossVolumeStudioArtworks({
+      currentVolumeId: 'vol1',
+      currentManifest: vol1Man,
+      currentPuzzles: loadBookSave('vol1').puzzles,
+      publishedVolumes: lib.volumes,
+      allVolumeEntries: [
+        ...vol1Man.pages.map((page) => ({ volumeId: 'vol1', volumeBadge: 'Vol. 01', page })),
+        ...vol2Man.pages.map((page) => ({ volumeId: 'vol2', volumeBadge: 'Vol. 02', page })),
+      ],
+    });
+    expect(crossArt.map((a) => `${a.volumeId}:${a.page.puzzleId}`)).toEqual([
+      'vol1:p03-dot-to-dot-moth',
+      'vol1:p12-showcase-coloring',
+      'vol2:v2-p11-coloring-jellyfish',
+    ]);
+
+    const StubPage: React.FC<{ puzzle: { tag: string } }> = ({ puzzle }) =>
+      React.createElement('div', { className: 's4-portfolio-stage' }, `PLATE:${puzzle.tag}`);
+
+    const clickedDownloads: Array<{ href: string; download: string }> = [];
+    const origCreate = document.createElement.bind(document);
+    const createSpy = vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
+      const el = origCreate(tagName);
+      if (tagName.toLowerCase() === 'a') {
+        vi.spyOn(el as HTMLAnchorElement, 'click').mockImplementation(() => {
+          clickedDownloads.push({
+            href: (el as HTMLAnchorElement).getAttribute('href') ?? '',
+            download: (el as HTMLAnchorElement).getAttribute('download') ?? '',
+          });
+        });
+      }
+      return el;
+    });
+
+    try {
+      renderInto(
+        React.createElement(BookShell, {
+          library: lib,
+          volumeManifests: { vol1: vol1Man, vol2: vol2Man, arcade: arcadeMan },
+          preloadedPuzzles: {
+            'p01-mini-crossword': { tag: 'VOL1_MINI' },
+            'p03-dot-to-dot-moth': { tag: 'VOL1_MOTH' },
+            'p12-showcase-coloring': { tag: 'VOL1_AIRSHIP' },
+            'v2-p03-sudoku-6x6': { tag: 'VOL2_SUDOKU' },
+            'v2-p11-coloring-jellyfish': { tag: 'VOL2_JELLYFISH' },
+            'arc-p05-clockwork-jumble': { tag: 'ARCADE_JUMBLE' },
+          },
+          registry: {
+            'mini-crossword': StubPage as never,
+            'dot-to-dot': StubPage as never,
+            coloring: StubPage as never,
+            sudoku: StubPage as never,
+            'clockwork-jumble': StubPage as never,
+          },
+          audioEngine: mockAudio,
+          initialView: 'toc',
+        }),
+      );
+
+      // 1. Open Keepsake while on Vol 1 -> Almanac Progress Ledger shows all 3 volumes + Grand Total 4 / 6 (67%)
+      const openKeepsake = () => {
+        const btn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+          (b) => b.textContent?.trim() === 'Keepsake',
+        )!;
+        act(() => {
+          btn.click();
+        });
+      };
+      openKeepsake();
+      assertZeroNativeInputs(container);
+
+      expect(container.querySelector('[data-testid="almanac-grand-total"]')?.textContent).toContain('4 / 6 (67%)');
+      expect(container.querySelectorAll('.fb-almanac-row').length).toBe(3);
+      expect(container.querySelector('[data-almanac-volume="vol2"]')?.textContent).toContain('Archipelago');
+      expect(container.querySelector('[data-almanac-volume="vol2"]')?.textContent).toContain('1/2');
+
+      // 2. All 3 Cross-Volume Hand-Colored Keepsakes appear while viewing Vol 1, with zero nested buttons!
+      expect(container.querySelector('[data-testid="keepsake-artworks-count"]')?.textContent).toContain('3 Framed Prints');
+      expect(container.querySelector('.fb-studio-masterpiece-btn button')).toBeNull();
+      const jellyCard = container.querySelector<HTMLElement>(
+        '[data-artwork-volume="vol2"][data-artwork-puzzle="v2-p11-coloring-jellyfish"]',
+      );
+      expect(jellyCard).not.toBeNull();
+      expect(jellyCard?.textContent).toContain('Vol. 02 · p. 13');
+      expect(jellyCard?.textContent).toContain('Glass Jellyfish');
+
+      // 3. Save Print on Vol 2's Glass Jellyfish downloads local PNG cleanly
+      act(() => {
+        jellyCard!.querySelector<HTMLButtonElement>('.fb-save-print-btn')!.click();
+      });
+      expect(clickedDownloads.length).toBe(1);
+      expect(clickedDownloads[0]).toEqual({
+        href: jellyPng,
+        download: 'the-grand-miniature-glass-jellyfish.png',
+      });
+
+      // 4. 1-tap Reopen Plate on Vol 2 Glass Jellyfish jumps straight across volumes into Vol 2 Page 13!
+      act(() => {
+        jellyCard!.querySelector<HTMLButtonElement>('[data-reopen-volume="vol2"]')!.click();
+      });
+      expect(container.querySelector('.fb-keepsake-sheet')).toBeNull();
+      expect(container.querySelector('.s4-portfolio-stage')?.textContent).toBe('PLATE:VOL2_JELLYFISH');
+
+      // 5. Re-open Keepsake from Vol 2 and tap Vol 1 row in Almanac Progress Ledger -> switches cleanly to Vol 1 Gallery!
+      openKeepsake();
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-almanac-volume="vol1"]')!.click();
+      });
+      expect(container.querySelector('.fb-keepsake-sheet')).toBeNull();
+      expect(container.querySelector('.fb-toc-title')?.textContent).toBe('Puzzle Gallery');
+      expect(container.querySelector('.fb-toc-tally')?.textContent).toContain('2 / 3 Stamped');
+    } finally {
+      createSpy.mockRestore();
+    }
+  });
+
+  it('Sprint 4 Casual Adult Next Unsolved Launcher: jumps to next unsolved in active volume, honors Cross-Volume Curated Folio, and shows disabled All Stamped celebration at 100%', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('arcade');
+
+    const vol1Man: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      volumeId: 'vol1',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'p01-mini-crossword',
+          kind: 'mini-crossword',
+          title: 'Mini Crossword',
+          shortTitle: 'Mini Crossword',
+          subtitle: 'Warm-up',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p01.json',
+        },
+        {
+          pageNumber: 5,
+          puzzleId: 'p05-wordle',
+          kind: 'wordle',
+          title: 'Wordle',
+          shortTitle: 'Wordle',
+          subtitle: '5 letters',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p05.json',
+        },
+      ],
+    };
+
+    const arcadeMan: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'arcade',
+      issueNumber: 3,
+      title: 'THE GRAND MINIATURE',
+      subtitle: "The Watchmaker's Brass Arcade",
+      editionLabel: 'Bonus Arcade • 5 Classics',
+      coverArtUrl: './assets/art/arcade-cover.webp',
+      pages: [
+        {
+          pageNumber: 5,
+          puzzleId: 'arc-p05-clockwork-jumble',
+          kind: 'clockwork-jumble',
+          title: 'Clockwork Jumble',
+          shortTitle: 'Clockwork Jumble',
+          subtitle: 'Unscramble',
+          estimatedMinutes: 4,
+          difficulty: 'easy',
+          dataUrl: './arc-p05.json',
+        },
+      ],
+    };
+
+    const pubVols = [
+      {
+        volumeId: 'vol1',
+        issueNumber: 1,
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'Inside the Brass Pocket Watch',
+        editionLabel: 'Pocket Almanac • Vol. 1',
+        manifestUrl: './puzzles/vol1/manifest.json',
+        accentHex: '#C23B2B',
+        pageCount: 2,
+        shortBadge: 'Vol. 01',
+        published: true,
+      },
+      {
+        volumeId: 'arcade',
+        issueNumber: 3,
+        title: 'THE GRAND MINIATURE',
+        subtitle: "The Watchmaker's Brass Arcade",
+        editionLabel: 'Bonus Arcade • 5 Classics',
+        manifestUrl: './puzzles/arcade/manifest.json',
+        accentHex: '#B87A1F',
+        pageCount: 1,
+        shortBadge: 'Arcade',
+        published: true,
+      },
+    ];
+
+    const allEntries = [
+      ...vol1Man.pages.map((page) => ({ volumeId: 'vol1', volumeBadge: 'Vol. 01', page })),
+      ...arcadeMan.pages.map((page) => ({ volumeId: 'arcade', volumeBadge: 'Arcade', page })),
+    ];
+
+    // 1. Page 1 solved, Page 5 unsolved -> Next Unsolved ▸ jumps straight to Page 5 (Wordle)!
+    const onSelectPage = vi.fn();
+    const onLaunchFolio = vi.fn();
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: vol1Man,
+        puzzles: {
+          'p01-mini-crossword': {
+            stateVersion: 1,
+            puzzleId: 'p01-mini-crossword',
+            kind: 'mini-crossword',
+            solved: true,
+            bookmarked: false,
+            elapsedMs: 10000,
+            hintsUsed: 0,
+            progressPercent: 100,
+            data: {},
+          },
+        },
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: pubVols,
+        allVolumeEntries: allEntries,
+        activeVolumeId: 'vol1',
+        onSelectVolume: vi.fn(),
+        onLaunchFolio,
+        onSelectPage,
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+
+    assertZeroNativeInputs(container);
+    const nextBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-next-unsolved-btn"]')!;
+    expect(nextBtn).not.toBeNull();
+    expect(nextBtn.disabled).toBe(false);
+    expect(nextBtn.textContent).toContain('Next Unsolved ▸');
+    expect(nextBtn.getAttribute('data-next-puzzle')).toBe('p05-wordle');
+    act(() => {
+      nextBtn.click();
+    });
+    expect(onSelectPage).toHaveBeenCalledWith(vol1Man.pages[1], 'vol1');
+
+    // 2. When Vol 1 is 100% solved AND Morning Coffee Sprint Curated Folio is active -> Next Unsolved ▸ jumps across into Arcade Jumble!
+    const allVol1SolvedPuzzles: Record<string, SavedPuzzleEnvelope<unknown>> = {
+      'p01-mini-crossword': {
+        stateVersion: 1,
+        puzzleId: 'p01-mini-crossword',
+        kind: 'mini-crossword',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 10000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+      'p05-wordle': {
+        stateVersion: 1,
+        puzzleId: 'p05-wordle',
+        kind: 'wordle',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 15000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      },
+    };
+
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: vol1Man,
+        puzzles: allVol1SolvedPuzzles,
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: pubVols,
+        allVolumeEntries: allEntries,
+        activeVolumeId: 'vol1',
+        folioFilter: {
+          mode: 'custom',
+          customTypes: ['mini-crossword', 'wordle', 'clockwork-jumble'],
+          activePresetId: 'playlist-morning-coffee-sprint',
+          scope: 'all-volumes',
+        },
+        onSelectVolume: vi.fn(),
+        onLaunchFolio,
+        onSelectPage,
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+
+    const folioNextBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-next-unsolved-btn"]')!;
+    expect(folioNextBtn.disabled).toBe(false);
+    expect(folioNextBtn.getAttribute('data-next-volume')).toBe('arcade');
+    expect(folioNextBtn.getAttribute('data-next-puzzle')).toBe('arc-p05-clockwork-jumble');
+    act(() => {
+      folioNextBtn.click();
+    });
+    expect(onLaunchFolio).toHaveBeenCalledWith(arcadeMan.pages[0], 'arcade');
+
+    // 3. When 100% solved in All mode -> disabled celebration state "✦ All Stamped" (zero dead interactive click!)
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: vol1Man,
+        puzzles: allVol1SolvedPuzzles,
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: pubVols,
+        allVolumeEntries: allEntries,
+        activeVolumeId: 'vol1',
+        folioFilter: {
+          mode: 'all',
+          customTypes: [],
+          activePresetId: null,
+        },
+        onSelectVolume: vi.fn(),
+        onLaunchFolio,
+        onSelectPage,
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+
+    const completeBtn = container.querySelector<HTMLButtonElement>('[data-testid="toc-next-unsolved-btn"]')!;
+    expect(completeBtn.disabled).toBe(true);
+    expect(completeBtn.getAttribute('data-complete')).toBe('true');
+    expect(completeBtn.textContent).toContain('All Stamped');
+  });
+
+  it('Round 12 [P0-BLOCKER-VOL-COUNTER & P1-MAJOR-NUMPAD & P0-BLOCKER-ARC04-RESET/V1P13-RELOAD]: seals impossible 15/13 volume tally, PaperLogicPad maxDigit 5 + zero duplicate Undo, guide copy, and Play Again reload reset', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('vol2');
+
+    // 1. [P0-BLOCKER-VOL-COUNTER]: Seed 2 real Vol 1 solves + 5 legacy/stale phantom solves (= 7 keys inside a 3-page volume!)
+    const vol1MiniMan: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      volumeId: 'vol1',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'p01-mini-crossword',
+          kind: 'mini-crossword',
+          title: 'Mini Crossword',
+          shortTitle: 'Mini Crossword',
+          subtitle: 'Warm-up',
+          estimatedMinutes: 3,
+          difficulty: 'easy',
+          dataUrl: './p01.json',
+        },
+        {
+          pageNumber: 2,
+          puzzleId: 'p02-whats-wrong',
+          kind: 'whats-wrong',
+          title: 'Grand Piano',
+          shortTitle: 'Grand Piano',
+          subtitle: 'Spot 10 shifts',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './p02.json',
+        },
+        {
+          pageNumber: 13,
+          puzzleId: 'p13-spot-diff',
+          kind: 'spot-the-difference',
+          title: "The Watchmaker's Observatory Desk",
+          shortTitle: 'Observatory Desk',
+          subtitle: 'Spot 8 differences',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './p13.json',
+        },
+      ],
+    };
+    const vol2MiniMan: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      volumeId: 'vol2',
+      issueNumber: 2,
+      subtitle: 'The Ship-in-a-Bottle Archipelago',
+      editionLabel: 'Pocket Almanac • Vol. 2',
+      pages: [
+        {
+          pageNumber: 1,
+          puzzleId: 'v2-p01-spot-diff',
+          kind: 'spot-the-difference',
+          title: 'Bottle Drydock',
+          shortTitle: 'Bottle Drydock',
+          subtitle: 'Spot 7 shifts',
+          estimatedMinutes: 5,
+          difficulty: 'medium',
+          dataUrl: './v2-p01.json',
+        },
+      ],
+    };
+
+    const seedSolved = (id: string, kind: PuzzleKind = 'mini-crossword') =>
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: id,
+          kind,
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 10000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: {},
+        },
+        'vol1',
+      );
+    seedSolved('p01-mini-crossword', 'mini-crossword');
+    seedSolved('p13-spot-diff', 'spot-the-difference');
+    // 5 stale/legacy keys that do NOT belong to vol1MiniMan.pages:
+    seedSolved('legacy-p04-old-clock');
+    seedSolved('legacy-v2-leak-1');
+    seedSolved('legacy-v2-leak-2');
+    seedSolved('legacy-v2-leak-3');
+    seedSolved('legacy-v2-leak-4');
+
+    // Without manifest: clamped strictly <= fallbackPageCount (3, NEVER 7/3!)
+    expect(countSolvedPagesForVolume({ volumeId: 'vol1', fallbackPageCount: 3 })).toBe(3);
+    // With manifest: exact intersection (2, NEVER 7/3!)
+    expect(
+      countSolvedPagesForVolume({ volumeId: 'vol1', manifest: vol1MiniMan, fallbackPageCount: 3 }),
+    ).toBe(2);
+
+    const pubVols = [
+      {
+        volumeId: 'vol1',
+        issueNumber: 1,
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'Inside the Brass Pocket Watch',
+        editionLabel: 'Pocket Almanac • Vol. 1',
+        manifestUrl: './puzzles/vol1/manifest.json',
+        accentHex: '#C23B2B',
+        pageCount: 3,
+        shortBadge: 'Vol. 01',
+        published: true,
+      },
+      {
+        volumeId: 'vol2',
+        issueNumber: 2,
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'The Ship-in-a-Bottle Archipelago',
+        editionLabel: 'Pocket Almanac • Vol. 2',
+        manifestUrl: './puzzles/vol2/manifest.json',
+        accentHex: '#205B7A',
+        pageCount: 1,
+        shortBadge: 'Vol. 02',
+        published: true,
+      },
+    ];
+
+    // Viewing Vol 2 Cover & TOC switcher must show Vol. 01 as 2/3 (NEVER 7/3!)
+    renderInto(
+      React.createElement(CoverView, {
+        manifest: vol2MiniMan,
+        solvedCount: 0,
+        resumePage: null,
+        muted: false,
+        publishedVolumes: pubVols,
+        loadedVolumeManifests: { vol1: vol1MiniMan, vol2: vol2MiniMan },
+        activeVolumeId: 'vol2',
+        onSelectVolume: vi.fn(),
+        onOpenPrimary: vi.fn(),
+        onOpenToc: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    expect(container.querySelector('.fb-cover')?.getAttribute('data-has-volume-switcher')).toBe('true');
+    expect(container.querySelector('[data-volume-id="vol1"]')?.textContent).toContain('2/3');
+    expect(container.querySelector('[data-volume-id="vol1"]')?.textContent).not.toContain('7/3');
+
+    renderInto(
+      React.createElement(TocSheet, {
+        manifest: vol2MiniMan,
+        puzzles: {},
+        bookmarks: {},
+        muted: false,
+        publishedVolumes: pubVols,
+        loadedVolumeManifests: { vol1: vol1MiniMan, vol2: vol2MiniMan },
+        activeVolumeId: 'vol2',
+        onSelectVolume: vi.fn(),
+        onSelectPage: vi.fn(),
+        onBackToCover: vi.fn(),
+        onOpenKeepsake: vi.fn(),
+        onOpenPreferences: vi.fn(),
+        onToggleMute: vi.fn(),
+      }),
+    );
+    expect(container.querySelector('[data-toc-volume-id="vol1"]')?.textContent).toContain('2/3');
+    expect(container.querySelector('[data-open-volume="vol1"]')?.textContent).toContain('2/3');
+
+    // 2. [P1-MAJOR-NUMPAD]: PaperLogicPad honors maxDigit: 5 (1..5 + Erase, zero dead '6') and removes duplicate Undo!
+    renderInto(
+      React.createElement(PaperLogicPad, {
+        spec: { kind: 'logic-pad', logicMode: 'sudoku-6', maxDigit: 5, activeLogicTool: 'fill' },
+        canUndo: true,
+        onEmit: vi.fn(),
+        onUndo: vi.fn(),
+        onPlayFoley: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    const padKeys = Array.from(container.querySelectorAll('.fb-digit-key')).map((b) =>
+      b.textContent?.trim(),
+    );
+    expect(padKeys).toEqual(['1', '2', '3', '4', '5', '⌫']);
+    expect(container.querySelector('.fb-sudoku-grid')?.getAttribute('data-max-digit')).toBe('5');
+    expect(container.textContent).not.toContain('Undo');
+
+    // Verify updated How-to-Play copy for gilded-calcudoku & word-ladder
+    expect(getHowToPlayGuide('gilded-calcudoku').touchTip).toContain('1–5 or 1–6');
+    expect(getHowToPlayGuide('word-ladder').touchTip).toContain('next word');
+    expect(getHowToPlayGuide('word-ladder').touchTip).not.toContain('five-letter');
+
+    // 3. [P0-BLOCKER-ARC04-RESET & P0-BLOCKER-V1P13-RELOAD]: Play Again on a solved page whose reset()
+    // synchronously calls onStateChange(empty, 0) MUST wipe solved: false in localStorage and NEVER resurrect
+    // solved: true after spotting 1 item + hard reloading!
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    const StubSyncResetSpotDiff: React.FC<{
+      savedState: { found: number } | null;
+      solved: boolean;
+      onStateChange: (s: { found: number }, pct: number) => void;
+      onCapabilitiesChange: (c: { canUndo: boolean; canRedo: boolean; canHint: boolean; isZoomed: boolean }) => void;
+      registerHandle: (h: {
+        requestHint(): void;
+        undo(): void;
+        redo(): void;
+        reset(): void;
+        zoomReset(): void;
+      } | null) => void;
+    }> = ({ savedState, solved, onStateChange, onCapabilitiesChange, registerHandle }) => {
+      const [found, setFound] = React.useState<number>(() => savedState?.found ?? 0);
+      React.useEffect(() => {
+        onCapabilitiesChange({ canUndo: found > 0, canRedo: false, canHint: !solved, isZoomed: false });
+      }, [found, solved, onCapabilitiesChange]);
+      React.useEffect(() => {
+        registerHandle({
+          requestHint() {},
+          undo() {},
+          redo() {},
+          reset() {
+            // Exact SpotDiffView / CrossWordleView pattern: calls onStateChange(empty, 0) synchronously!
+            setFound(0);
+            onStateChange({ found: 0 }, 0);
+          },
+          zoomReset() {},
+        });
+        return () => registerHandle(null);
+      }, [onStateChange, registerHandle]);
+      return React.createElement(
+        'div',
+        { className: 'r12-spot-stage', 'data-solved-prop': solved ? 'true' : 'false' },
+        React.createElement('span', { className: 'r12-found-count' }, `${found} / 8 Found`),
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'r12-spot-one',
+            onClick: () => {
+              setFound(1);
+              onStateChange({ found: 1 }, 13);
+            },
+          },
+          'Spot 1',
+        ),
+      );
+    };
+
+    vi.useFakeTimers();
+    try {
+      const mountShell = () =>
+        renderInto(
+          React.createElement(BookShell, {
+            manifest: vol1MiniMan,
+            preloadedPuzzles: { 'p13-spot-diff': { id: 'p13-spot-diff' } },
+            registry: { 'spot-the-difference': StubSyncResetSpotDiff as never },
+            audioEngine: mockAudio,
+            initialView: 13,
+          }),
+        );
+
+      mountShell();
+      // Initially solved (seeded above) -> Admire bar & Play Again present
+      expect(container.querySelector('.r12-spot-stage')?.getAttribute('data-solved-prop')).toBe('true');
+      const playAgainBtn = container.querySelector<HTMLButtonElement>('.fb-admire-btn--reset')!;
+      expect(playAgainBtn.textContent).toBe('Play Again');
+
+      // 1st tap arms confirm visibly
+      act(() => {
+        playAgainBtn.click();
+      });
+      expect(playAgainBtn.getAttribute('data-armed')).toBe('true');
+      expect(playAgainBtn.textContent).toBe('Tap again to reset');
+
+      // 2nd tap resets active run cleanly (solved: false, progressPercent: 0, data: null) while preserving sticky everSolved: true!
+      act(() => {
+        playAgainBtn.click();
+      });
+      expect(container.querySelector('.fb-admire-bar')).toBeNull();
+      expect(container.querySelector('.r12-spot-stage')?.getAttribute('data-solved-prop')).toBe('false');
+      const postResetEnv = loadBookSave('vol1').puzzles['p13-spot-diff'];
+      expect(postResetEnv?.solved).toBe(false);
+      expect(postResetEnv?.everSolved).toBe(true);
+      expect(postResetEnv?.progressPercent).toBe(0);
+      expect(postResetEnv?.data).toBeNull();
+
+      // Spot 1 difference & flush throttled save -> reload fresh BookShell instance!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('.r12-spot-one')!.click();
+      });
+      act(() => {
+        vi.advanceTimersByTime(350);
+      });
+      const reloadedEnv = loadBookSave('vol1').puzzles['p13-spot-diff'];
+      expect(reloadedEnv?.solved).toBe(false);
+      expect(reloadedEnv?.everSolved).toBe(true);
+      expect(reloadedEnv?.progressPercent).toBe(13);
+
+      // Simulate hard browser reload by remounting BookShell from localStorage!
+      mountShell();
+      expect(container.querySelector('.r12-found-count')?.textContent).toBe('1 / 8 Found');
+      expect(container.querySelector('.r12-spot-stage')?.getAttribute('data-solved-prop')).toBe('false');
+      expect(container.querySelector('.fb-admire-bar')).toBeNull();
+      expect(container.textContent).not.toContain('8/8 SPOTTED');
+    } finally {
+      vi.useRealTimers();
+    }
+
+    // 4. [P1-2] Desktop Hidden Pictures Curio Checklist NEVER spoils unfound object clues,
+    // revealing clue text ONLY after found OR when focused/hinted!
+    const origW = window.innerWidth;
+    const origH = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+    try {
+      clearBookSave('vol2');
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'v2-p02-hidden-pictures',
+          kind: 'hidden-pictures',
+          solved: false,
+          bookmarked: false,
+          elapsedMs: 5000,
+          hintsUsed: 0,
+          progressPercent: 33,
+          data: {
+            foundIds: ['curio-found'],
+            focusedObjectId: null,
+            activeHintObjectId: 'curio-hinted',
+          },
+        },
+        'vol2',
+      );
+      const hpManifest: VolumeManifest = {
+        ...SAMPLE_MANIFEST,
+        volumeId: 'vol2',
+        issueNumber: 2,
+        pages: [
+          {
+            pageNumber: 2,
+            puzzleId: 'v2-p02-hidden-pictures',
+            kind: 'hidden-pictures',
+            title: 'Coral Reef Bazaar',
+            shortTitle: 'Coral Reef Hunt',
+            subtitle: 'Find 3 hidden curios',
+            estimatedMinutes: 5,
+            difficulty: 'medium',
+            dataUrl: './v2-p02.json',
+          },
+        ],
+      };
+      const StubHidden: React.FC = () => React.createElement('div', null, 'Hidden Plate');
+      renderInto(
+        React.createElement(BookShell, {
+          key: 'r12-hidden-pictures-no-spoiler',
+          initialVolumeId: 'vol2',
+          manifest: hpManifest,
+          preloadedPuzzles: {
+            'v2-p02-hidden-pictures': {
+              id: 'v2-p02-hidden-pictures',
+              objects: [
+                { id: 'curio-found', name: 'Brass Thimble', clue: 'Tucked inside the sea fan.' },
+                { id: 'curio-hinted', name: 'Tin Compass', clue: 'Resting beside the coral arch.' },
+                { id: 'curio-secret', name: 'Glass Key', clue: 'SECRET SPOILER UNDER ANCHOR!' },
+              ],
+            },
+          },
+          registry: { 'hidden-pictures': StubHidden as never },
+          audioEngine: mockAudio,
+          initialView: 2,
+        }),
+      );
+      const checklist = container.querySelector('[aria-label="Curio Field Notes"]');
+      expect(checklist).not.toBeNull();
+      expect(checklist?.textContent).toContain('Brass Thimble');
+      expect(checklist?.textContent).toContain('Tucked inside the sea fan.');
+      expect(checklist?.textContent).toContain('Tin Compass');
+      expect(checklist?.textContent).toContain('Resting beside the coral arch.');
+      expect(checklist?.textContent).toContain('Glass Key');
+      expect(checklist?.textContent).not.toContain('SECRET SPOILER UNDER ANCHOR!');
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: origW });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: origH });
+    }
+  });
+
+  it('Round 13A [P1-MAJOR-RESET-PARITY & Per-Volume Vaults]: Play Again keeps sticky everSolved Gallery/Vault/Tally stamps across p.04/p.06/p.08, AND wires live Vol. 2 CHART & Vol. 3 TEMPO Back-Cover Vaults + nautical/conservatory marginalia', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('vol2');
+    clearBookSave('vol3');
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    // 1. Unified everSolved sticky stamps on Play Again across Nonogram (p04), Word Search (p06), Connections (p08)
+    const parityManifest: VolumeManifest = {
+      ...SAMPLE_MANIFEST,
+      volumeId: 'vol1',
+      pages: [
+        {
+          pageNumber: 4,
+          puzzleId: 'p04-nonogram-watch',
+          kind: 'nonogram',
+          title: 'The Grand Pocket Watch',
+          shortTitle: '8x8 Nonogram',
+          subtitle: 'Inlay watch',
+          estimatedMinutes: 4,
+          difficulty: 'medium',
+          dataUrl: './p04.json',
+        },
+        {
+          pageNumber: 6,
+          puzzleId: 'p06-word-search',
+          kind: 'word-search',
+          title: 'Apron Pockets',
+          shortTitle: 'Word Search',
+          subtitle: 'Find 10 tools',
+          estimatedMinutes: 4,
+          difficulty: 'easy',
+          dataUrl: './p06.json',
+        },
+        {
+          pageNumber: 8,
+          puzzleId: 'p08-connections',
+          kind: 'connections',
+          title: 'Four-Way Press Sort',
+          shortTitle: 'Connections',
+          subtitle: 'Sort 16 tiles',
+          estimatedMinutes: 5,
+          difficulty: 'spicy',
+          dataUrl: './p08.json',
+        },
+      ],
+    };
+
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'p04-nonogram-watch',
+        kind: 'nonogram',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 18000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: { filled: [1, 2, 3] },
+      },
+      'vol1',
+    );
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'p06-word-search',
+        kind: 'word-search',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 22000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: { found: ['GEAR'] },
+      },
+      'vol1',
+    );
+    savePuzzleEnvelope(
+      {
+        stateVersion: 1,
+        puzzleId: 'p08-connections',
+        kind: 'connections',
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 31000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: { solvedGroups: 4 },
+      },
+      'vol1',
+    );
+
+    const StubReplayable: React.FC<{
+      solved: boolean;
+      savedState: unknown;
+      onStateChange: (s: unknown, pct: number) => void;
+      registerHandle: (h: {
+        requestHint(): void;
+        undo(): void;
+        redo(): void;
+        reset(): void;
+        zoomReset(): void;
+      } | null) => void;
+    }> = ({ solved, savedState, onStateChange, registerHandle }) => {
+      React.useEffect(() => {
+        registerHandle({
+          requestHint() {},
+          undo() {},
+          redo() {},
+          reset() {
+            onStateChange({ fresh: true }, 0);
+          },
+          zoomReset() {},
+        });
+        return () => registerHandle(null);
+      }, [onStateChange, registerHandle]);
+      return React.createElement(
+        'div',
+        {
+          className: 'r13-stage',
+          'data-solved': solved ? 'true' : 'false',
+          'data-has-saved': savedState ? 'true' : 'false',
+        },
+        'Parity Stage',
+      );
+    };
+
+    renderInto(
+      React.createElement(BookShell, {
+        key: 'r13-parity',
+        manifest: parityManifest,
+        preloadedPuzzles: {
+          'p04-nonogram-watch': { id: 'p04' },
+          'p06-word-search': { id: 'p06' },
+          'p08-connections': { id: 'p08' },
+        },
+        registry: {
+          nonogram: StubReplayable as never,
+          'word-search': StubReplayable as never,
+          connections: StubReplayable as never,
+        },
+        audioEngine: mockAudio,
+        initialView: 4,
+      }),
+    );
+
+    // 2-tap Play Again on p.04 Nonogram -> board becomes fresh unsolved, YET Gallery keeps Stamped ✓ & 3/3 tally!
+    const resetBtn = container.querySelector<HTMLButtonElement>('.fb-admire-btn--reset')!;
+    act(() => {
+      resetBtn.click();
+    });
+    act(() => {
+      resetBtn.click();
+    });
+    expect(container.querySelector('.r13-stage')?.getAttribute('data-solved')).toBe('false');
+    expect(container.querySelector('.r13-stage')?.getAttribute('data-has-saved')).toBe('false');
+    expect(loadBookSave('vol1').puzzles['p04-nonogram-watch']?.solved).toBe(false);
+    expect(loadBookSave('vol1').puzzles['p04-nonogram-watch']?.everSolved).toBe(true);
+
+    // Navigate back to Gallery -> p.04 STILL displays Stamped ✓ and issue tally stays 3 / 3 Stamped!
+    act(() => {
+      container.querySelector<HTMLButtonElement>('[data-testid="folio-toc-button"], button[aria-label="Table of Contents"]')!.click();
+    });
+    expect(container.querySelector('.fb-toc-tally')?.textContent).toContain('3 / 3 Stamped');
+    const cards = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card'));
+    expect(cards.every((c) => c.getAttribute('data-solved') === 'true')).toBe(true);
+    expect(cards[0]?.textContent).toContain('Stamped ✓');
+
+    // Open Keepsake -> Brass Seal from p.04 stays unlocked across Play Again!
+    act(() => {
+      Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+        (b) => b.textContent?.trim() === 'Keepsake',
+      )!.click();
+    });
+    const unlockedSeals = container.querySelectorAll('.fb-vault-slot[data-unlocked="true"]');
+    expect(unlockedSeals.length).toBeGreaterThanOrEqual(1);
+
+    // 2. Vol. 2 Nautical Marginalia aliases + Interactive Back-Cover Vault (R·C·T·A·H -> CHART -> GOLDEN ASTROLABE!)
+    expect(findPageMarginalia('v2-p03-sudoku-6x6', 3, 'sudoku', 'vol2')?.stampLabel).toBe('BALANCED');
+    expect(findPageMarginalia('v2-p04-sudoku-9x9', 4, 'sudoku', 'vol2')?.stampLabel).toBe('NAVIGATED');
+    expect(findPageMarginalia('v2-p05-queens-6x6', 5, 'queens', 'vol2')?.stampLabel).toBe('CROWNED');
+    expect(findPageMarginalia('v2-p10-maze', 11, 'maze-zip', 'vol2')?.stampLabel).toBe('TRACED');
+    expect(findPageMarginalia('v2-p11-coloring-jellyfish', 13, 'coloring', 'vol2')?.stampLabel).toBe('GLAZED');
+
+    const vol2VaultManifest: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol2',
+      issueNumber: 2,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Ship-in-a-Bottle Archipelago',
+      editionLabel: 'Pocket Almanac • Vol. 2',
+      coverArtUrl: './assets/art/vol2-cover.webp',
+      pages: [
+        { pageNumber: 1, puzzleId: 'v2-p01-spot-diff', kind: 'spot-the-difference', title: 'Drydock', shortTitle: 'Drydock', subtitle: 'Spot', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v2-p01.json' },
+        { pageNumber: 2, puzzleId: 'v2-p02-hidden-pictures', kind: 'hidden-pictures', title: 'Reef', shortTitle: 'Reef', subtitle: 'Find', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v2-p02.json' },
+        { pageNumber: 3, puzzleId: 'v2-p03-sudoku-6x6', kind: 'sudoku', title: '6x6', shortTitle: '6x6', subtitle: 'Logic', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v2-p03.json' },
+        { pageNumber: 4, puzzleId: 'v2-p04-sudoku-9x9', kind: 'sudoku', title: '9x9', shortTitle: '9x9', subtitle: 'Logic', estimatedMinutes: 7, difficulty: 'medium', dataUrl: './v2-p04.json' },
+        { pageNumber: 5, puzzleId: 'v2-p05-queens-6x6', kind: 'queens', title: 'Queens', shortTitle: 'Queens', subtitle: 'Crowns', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './v2-p05.json' },
+      ],
+    };
+
+    const vol2SolvedPuzzles: Record<string, SavedPuzzleEnvelope<unknown>> = {};
+    for (const p of vol2VaultManifest.pages) {
+      vol2SolvedPuzzles[p.puzzleId] = {
+        stateVersion: 1,
+        puzzleId: p.puzzleId,
+        kind: p.kind,
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 12000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      };
+    }
+
+    const onVol2Cracked = vi.fn();
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol2VaultManifest,
+        puzzles: vol2SolvedPuzzles,
+        bookmarks: {},
+        activeVolumeId: 'vol2',
+        vaultCracked: false,
+        onVaultCracked: onVol2Cracked,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol2-bottle-harbor-vault',
+    );
+    expect(container.textContent).toContain('The Bottle-Harbor Back-Cover Vault');
+    expect(container.textContent).not.toContain('12:15');
+    // Scrambled dial order: R · C · T · A · H
+    const dialLettersVol2 = Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+      el.getAttribute('data-seal-letter'),
+    );
+    expect(dialLettersVol2).toEqual(['R', 'C', 'T', 'A', 'H']);
+
+    // Wrong order (R-C-T-A-H) shows bespoke nautical dialNudge feedback without spoiling CHART
+    for (const ltr of ['R', 'C', 'T', 'A', 'H']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol2Cracked).toHaveBeenCalledTimes(0);
+    expect(container.querySelector('.fb-vault-feedback')?.textContent).toContain('RCTAH');
+    expect(container.querySelector('.fb-vault-feedback')?.textContent).not.toContain('CHART');
+
+    // Dial C -> H -> A -> R -> T -> unlocks GOLDEN ASTROLABE & THE BOTTLE HARBOR SALUTES!
+    for (const ltr of ['C', 'H', 'A', 'R', 'T']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol2Cracked).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-cracked')).toBe('true');
+    expect(container.textContent).toContain('THE BOTTLE HARBOR SALUTES!');
+    expect(container.textContent).toContain('GOLDEN ASTROLABE');
+
+    // 3. Vol. 3 Conservatory Vault (O·M·T·E·P -> TEMPO -> GOLDEN NEEDLE!)
+    expect(findPageMarginalia('v3-p01-mini-crossword', 1, 'mini-crossword', 'vol3')?.stampLabel).toBe('TUNED UP');
+    const vol3VaultManifest: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol3',
+      issueNumber: 3,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Brass Gramophone Conservatory',
+      editionLabel: 'Pocket Almanac • Vol. 3',
+      coverArtUrl: './assets/art/vol3-cover.webp',
+      pages: [
+        { pageNumber: 1, puzzleId: 'v3-p01-mini-crossword', kind: 'mini-crossword', title: 'Tuned Up', shortTitle: 'Mini', subtitle: 'Warm-up', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v3-p01.json' },
+        { pageNumber: 2, puzzleId: 'v3-p02-whats-wrong', kind: 'whats-wrong', title: 'Newsroom', shortTitle: 'Newsroom', subtitle: 'Hunt', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v3-p02.json' },
+        { pageNumber: 3, puzzleId: 'v3-p03-dot-to-dot-dragonfly', kind: 'dot-to-dot', title: 'Dragonfly', shortTitle: 'Dragonfly', subtitle: 'Trace', estimatedMinutes: 6, difficulty: 'easy', dataUrl: './v3-p03.json' },
+        { pageNumber: 4, puzzleId: 'v3-p04-nonogram', kind: 'nonogram', title: 'Horn', shortTitle: 'Nonogram', subtitle: 'Ink', estimatedMinutes: 4, difficulty: 'medium', dataUrl: './v3-p04.json' },
+        { pageNumber: 5, puzzleId: 'v3-p05-wordle', kind: 'wordle', title: 'Wordle', shortTitle: 'Wordle', subtitle: '5 letters', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v3-p05.json' },
+      ],
+    };
+    const vol3SolvedPuzzles: Record<string, SavedPuzzleEnvelope<unknown>> = {};
+    for (const p of vol3VaultManifest.pages) {
+      vol3SolvedPuzzles[p.puzzleId] = {
+        stateVersion: 1,
+        puzzleId: p.puzzleId,
+        kind: p.kind,
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 10000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      };
+    }
+
+    const onVol3Cracked = vi.fn();
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol3VaultManifest,
+        puzzles: vol3SolvedPuzzles,
+        bookmarks: {},
+        activeVolumeId: 'vol3',
+        vaultCracked: false,
+        onVaultCracked: onVol3Cracked,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol3-gramophone-vault',
+    );
+    expect(
+      Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+        el.getAttribute('data-seal-letter'),
+      ),
+    ).toEqual(['O', 'M', 'T', 'E', 'P']);
+    for (const ltr of ['T', 'E', 'M', 'P', 'O']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol3Cracked).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain('THE BRASS HORN SINGS ENCORE!');
+    expect(container.textContent).toContain('GOLDEN NEEDLE');
+  });
+
+  it('Sprint 4 Collector Expansion: 24 Brass Stamps (award-13..24 + 2-tab Folio), Vol. 4 RAILS & Vol. 5 PETAL Vaults, and Brass Arcade Living Wit', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    for (const vid of ['vol1', 'vol2', 'vol3', 'vol4', 'vol5', 'arcade']) {
+      clearBookSave(vid);
+    }
+
+    const mkEnvelope = (
+      puzzleId: string,
+      kind: PuzzleKind,
+      opts?: { hintsUsed?: number; data?: Record<string, unknown> },
+    ): SavedPuzzleEnvelope<unknown> => ({
+      stateVersion: 1,
+      puzzleId,
+      kind,
+      solved: true,
+      bookmarked: false,
+      elapsedMs: 14000,
+      hintsUsed: opts?.hintsUsed ?? 0,
+      progressPercent: 100,
+      data: opts?.data ?? {},
+    });
+
+    const mkVolManifest = (
+      volumeId: string,
+      issueNumber: number,
+      subtitle: string,
+      pages: Array<{ pageNumber: number; puzzleId: string; kind: PuzzleKind; title: string }>,
+    ): VolumeManifest => ({
+      schemaVersion: 1,
+      volumeId,
+      issueNumber,
+      title: 'THE GRAND MINIATURE',
+      subtitle,
+      editionLabel: `Pocket Almanac • Vol. ${issueNumber}`,
+      coverArtUrl: `./assets/art/${volumeId}-cover.webp`,
+      pages: pages.map((p) => ({
+        ...p,
+        shortTitle: p.title,
+        subtitle: p.title,
+        estimatedMinutes: 4,
+        difficulty: 'medium',
+        dataUrl: `./${p.puzzleId}.json`,
+      })),
+    });
+
+    // 1. Canonical 24-stamp catalog integrity (order 1..24, zero duplicate IDs)
+    expect(KEEPSAKE_AWARDS_CATALOG.stamps.length).toBe(12);
+    expect(EXPANDED_COLLECTOR_AWARDS_CATALOG.stamps.length).toBe(12);
+    expect(ALL_COLLECTOR_STAMPS.length).toBe(24);
+    expect(ALL_COLLECTOR_STAMPS.map((s) => s.order)).toEqual(
+      Array.from({ length: 24 }, (_, idx) => idx + 1),
+    );
+
+    // 2. Empty saves start 0/12 unlocked; guarded rules reject hinted Calcudoku & over-par Cross-Wordle!
+    const vol1Man = mkVolManifest('vol1', 1, 'Inside the Brass Pocket Watch', [
+      { pageNumber: 1, puzzleId: 'p01-mini-crossword', kind: 'mini-crossword', title: 'Mini' },
+      { pageNumber: 5, puzzleId: 'p05-wordle', kind: 'wordle', title: 'Wordle' },
+      { pageNumber: 9, puzzleId: 'p09-rebus', kind: 'rebus', title: 'Rebus' },
+    ]);
+    const vol2Man = mkVolManifest('vol2', 2, 'The Ship-in-a-Bottle Archipelago', [
+      { pageNumber: 1, puzzleId: 'v2-p01-spot-diff', kind: 'spot-the-difference', title: 'Drydock' },
+      { pageNumber: 2, puzzleId: 'v2-p02-hidden-pictures', kind: 'hidden-pictures', title: 'Reef' },
+    ]);
+    const vol3Man = mkVolManifest('vol3', 3, 'The Brass Gramophone Conservatory', [
+      { pageNumber: 1, puzzleId: 'v3-p01-mini-crossword', kind: 'mini-crossword', title: 'Tuned Up' },
+    ]);
+    const vol4Man = mkVolManifest('vol4', 4, 'The Midnight Express Dining Car', [
+      { pageNumber: 1, puzzleId: 'v4-p01-mini-crossword', kind: 'mini-crossword', title: 'Departure' },
+      { pageNumber: 3, puzzleId: 'v4-p03-clockwork-bridges', kind: 'clockwork-bridges', title: 'Viaduct' },
+      { pageNumber: 4, puzzleId: 'v4-p04-nonogram', kind: 'nonogram', title: 'Locomotive' },
+      { pageNumber: 5, puzzleId: 'v4-p05-wordle', kind: 'wordle', title: 'Ticket' },
+      { pageNumber: 6, puzzleId: 'v4-p06-connections', kind: 'connections', title: 'Salon' },
+    ]);
+    const vol5Man = mkVolManifest('vol5', 5, 'The Cloud-Top Botanical Observatory', [
+      { pageNumber: 1, puzzleId: 'v5-p01-mini-crossword', kind: 'mini-crossword', title: 'Starlight' },
+      { pageNumber: 2, puzzleId: 'v5-p02-whats-wrong', kind: 'whats-wrong', title: 'Glasshouse' },
+      { pageNumber: 4, puzzleId: 'v5-p04-nonogram', kind: 'nonogram', title: 'Refractor' },
+      { pageNumber: 5, puzzleId: 'v5-p05-wordle', kind: 'wordle', title: 'Atrium' },
+      { pageNumber: 6, puzzleId: 'v5-p06-word-search', kind: 'word-search', title: 'Bench' },
+    ]);
+    const arcadeMan = mkVolManifest('arcade', 99, "The Watchmaker's Brass Arcade", [
+      { pageNumber: 1, puzzleId: 'a01-clockwork-bridges', kind: 'clockwork-bridges', title: 'Bridges' },
+      { pageNumber: 2, puzzleId: 'a02-gilded-calcudoku', kind: 'gilded-calcudoku', title: 'Calcudoku' },
+      { pageNumber: 3, puzzleId: 'a03-lantern-gallery', kind: 'lantern-gallery', title: 'Lantern' },
+      { pageNumber: 4, puzzleId: 'a04-cross-wordle', kind: 'cross-wordle', title: 'Cross-Wordle' },
+      { pageNumber: 5, puzzleId: 'a05-clockwork-jumble', kind: 'clockwork-jumble', title: 'Jumble' },
+    ]);
+    arcadeMan.editionLabel = 'Bonus Volume • Brass Arcade';
+
+    const loadedVolumeManifests: Record<string, VolumeManifest> = {
+      vol1: vol1Man,
+      vol2: vol2Man,
+      vol3: vol3Man,
+      vol4: vol4Man,
+      vol5: vol5Man,
+      arcade: arcadeMan,
+    };
+
+    const baseline = evaluateExpandedCollectorAwards({
+      activeVolumeId: 'vol1',
+      activeManifest: vol1Man,
+      activePuzzles: {},
+      loadedVolumeManifests,
+    });
+    expect(baseline.length).toBe(12);
+    expect(baseline.every((a) => !a.unlocked)).toBe(true);
+
+    // Seed hinted Calcudoku (hintsUsed: 1), over-par Cross-Wordle (swapsUsed: 18, parSwaps: 15, swapsRemaining: 0), and 2/3 Jumble puns -> all 3 MUST stay locked!
+    savePuzzleEnvelope(mkEnvelope('a02-gilded-calcudoku', 'gilded-calcudoku', { hintsUsed: 1 }), 'arcade');
+    savePuzzleEnvelope(
+      mkEnvelope('a04-cross-wordle', 'cross-wordle', {
+        data: { swapsUsed: 18, parSwaps: 15, swapsRemaining: 0 },
+      }),
+      'arcade',
+    );
+    savePuzzleEnvelope(
+      mkEnvelope('a05-clockwork-jumble', 'clockwork-jumble', {
+        data: { completedBoardIds: ['cj-01', 'cj-02'] },
+      }),
+      'arcade',
+    );
+    const partial = evaluateExpandedCollectorAwards({
+      activeVolumeId: 'arcade',
+      activeManifest: arcadeMan,
+      loadedVolumeManifests,
+    });
+    const byId = (list: typeof partial, id: string) => list.find((a) => a.stamp.id === id)!;
+    expect(byId(partial, 'award-15-gilded-arithmetist').unlocked).toBe(false);
+    expect(byId(partial, 'award-17-cross-wordle-ace').unlocked).toBe(false);
+    expect(byId(partial, 'award-18-jumble-wit').unlocked).toBe(false);
+    expect(byId(partial, 'award-18-jumble-wit').progressLabel).toBe('2/3');
+
+    // Now seed clean unlocks for ALL 12 expanded stamps across Vol 1..5 + Arcade + Curated Playlist!
+    for (const p of vol1Man.pages) savePuzzleEnvelope(mkEnvelope(p.puzzleId, p.kind), 'vol1');
+    for (const p of vol2Man.pages) savePuzzleEnvelope(mkEnvelope(p.puzzleId, p.kind), 'vol2');
+    for (const p of vol3Man.pages) savePuzzleEnvelope(mkEnvelope(p.puzzleId, p.kind), 'vol3');
+    for (const p of vol4Man.pages) savePuzzleEnvelope(mkEnvelope(p.puzzleId, p.kind), 'vol4');
+    for (const p of vol5Man.pages) savePuzzleEnvelope(mkEnvelope(p.puzzleId, p.kind), 'vol5');
+    savePuzzleEnvelope(mkEnvelope('a01-clockwork-bridges', 'clockwork-bridges'), 'arcade');
+    savePuzzleEnvelope(mkEnvelope('a02-gilded-calcudoku', 'gilded-calcudoku', { hintsUsed: 0 }), 'arcade');
+    savePuzzleEnvelope(mkEnvelope('a03-lantern-gallery', 'lantern-gallery'), 'arcade');
+    savePuzzleEnvelope(
+      mkEnvelope('a04-cross-wordle', 'cross-wordle', {
+        data: { swapsUsed: 11, parSwaps: 15, swapsRemaining: 4 },
+      }),
+      'arcade',
+    );
+    savePuzzleEnvelope(
+      mkEnvelope('a05-clockwork-jumble', 'clockwork-jumble', {
+        data: { completedBoardIds: ['cj-01', 'cj-02', 'cj-03'] },
+      }),
+      'arcade',
+    );
+    savePuzzleEnvelope(mkEnvelope('a06-brass-filigree', 'brass-filigree' as PuzzleKind), 'arcade');
+    savePuzzleEnvelope(
+      mkEnvelope('a07-golden-thread', 'golden-thread' as PuzzleKind, {
+        data: { spangramFoundFirst: true },
+      }),
+      'arcade',
+    );
+    savePuzzleEnvelope(
+      mkEnvelope('a08-brass-kakuro', 'brass-kakuro' as PuzzleKind, { hintsUsed: 0 }),
+      'arcade',
+    );
+    for (const vid of ['vol1', 'vol2', 'vol3']) {
+      const s = loadBookSave(vid);
+      s.vaultCracked = true;
+      saveBookSave(s, vid);
+    }
+
+    // Build allVolumeEntries covering Morning Coffee Sprint (mini-crossword, wordle, clockwork-jumble, rebus)
+    const allVolumeEntries = [
+      ...vol1Man.pages.map((page) => ({ volumeId: 'vol1', volumeBadge: 'Vol. 01', page })),
+      ...arcadeMan.pages.map((page) => ({ volumeId: 'arcade', volumeBadge: 'Arcade', page })),
+    ];
+
+    const all24 = evaluateAllCollectorAwards(
+      { pages: vol1Man.pages, puzzles: loadBookSave('vol1').puzzles, vaultCracked: true },
+      {
+        activeVolumeId: 'vol1',
+        activeManifest: vol1Man,
+        activePuzzles: loadBookSave('vol1').puzzles,
+        activeVaultCracked: true,
+        loadedVolumeManifests,
+        allVolumeEntries,
+      },
+    );
+    expect(all24.length).toBe(24);
+    const expanded12 = all24.slice(12);
+    expect(expanded12.every((a) => a.unlocked)).toBe(true);
+    expect(expanded12.every((a) => a.progressLabel === 'Earned')).toBe(true);
+
+    // 3. KeepsakeDrawer 2-Tab Collector's Stamp Folio (Issue No. 01 default on vol1; Almanac & Arcade default on arcade)
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol1Man,
+        puzzles: loadBookSave('vol1').puzzles,
+        bookmarks: {},
+        activeVolumeId: 'vol1',
+        loadedVolumeManifests,
+        allVolumeEntries,
+        vaultCracked: true,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    const tabIssue1 = container.querySelector<HTMLButtonElement>('[data-testid="awards-tab-issue1"]')!;
+    const tabOmnibus = container.querySelector<HTMLButtonElement>('[data-testid="awards-tab-omnibus"]')!;
+    expect(tabIssue1.getAttribute('aria-selected')).toBe('true');
+    expect(tabOmnibus.getAttribute('aria-selected')).toBe('false');
+    expect(tabOmnibus.textContent).toContain('Almanac & Arcade (12/12)');
+    expect(container.querySelectorAll('.fb-award-plaque').length).toBe(12);
+
+    // Click Almanac & Arcade tab -> switches cleanly to award-13..24 & detail slip renders ribbonQuip
+    act(() => {
+      tabOmnibus.click();
+    });
+    expect(tabOmnibus.getAttribute('aria-selected')).toBe('true');
+    expect(container.textContent).toContain('Grand Omnibus Collector Stamps');
+    expect(container.querySelector('[data-testid="awards-earned-count"]')?.textContent).toContain('12 / 12 Earned');
+    const grandOmnibusPlaque = container.querySelector<HTMLButtonElement>(
+      '[data-award-id="award-24-grand-omnibus"]',
+    )!;
+    expect(grandOmnibusPlaque.getAttribute('data-unlocked')).toBe('true');
+    act(() => {
+      grandOmnibusPlaque.click();
+    });
+    expect(container.querySelector('.fb-award-detail-slip')?.textContent).toContain(
+      'Watch, harbor, parlor, express, and dome—all yours!',
+    );
+
+    // Opening KeepsakeDrawer on Brass Arcade defaults straight to Almanac & Arcade tab (no 5-letter riddle vault)
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: arcadeMan,
+        puzzles: loadBookSave('arcade').puzzles,
+        bookmarks: {},
+        activeVolumeId: 'arcade',
+        loadedVolumeManifests,
+        allVolumeEntries,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('.fb-vault-box')).toBeNull();
+    expect(
+      container.querySelector('[data-testid="awards-tab-omnibus"]')?.getAttribute('aria-selected'),
+    ).toBe('true');
+
+    // 4. Vol. 4 Midnight Express Vault (L·S·R·A·I -> RAILS -> GOLDEN TICKET!) & Marginalia
+    expect(VOL4_MARGINALIA_AND_VAULT.backCoverMetaVault.finalRiddle.answer).toBe('RAILS');
+    expect(findPageMarginalia('v4-p01-mini-crossword', 1, 'mini-crossword', 'vol4')?.stampLabel).toBe('BOARDED');
+    expect(findPageMarginalia('v4-p02-spot-diff', 2, 'spot-the-difference', 'vol4')?.stampLabel).toBe('SPOTTED');
+
+    const onVol4Cracked = vi.fn();
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol4Man,
+        puzzles: loadBookSave('vol4').puzzles,
+        bookmarks: {},
+        activeVolumeId: 'vol4',
+        vaultCracked: false,
+        onVaultCracked: onVol4Cracked,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol4-midnight-express-vault',
+    );
+    expect(
+      Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+        el.getAttribute('data-seal-letter'),
+      ),
+    ).toEqual(['L', 'S', 'R', 'A', 'I']);
+
+    // Wrong order never spoils RAILS (No-Spoiler-On-Loss Law!)
+    for (const ltr of ['L', 'S', 'R', 'A', 'I']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol4Cracked).toHaveBeenCalledTimes(0);
+    expect(container.querySelector('.fb-vault-feedback')?.textContent).not.toContain('RAILS');
+
+    // Dial R-A-I-L-S -> cracks Vol. 4 vault & stamps GOLDEN TICKET!
+    for (const ltr of ['R', 'A', 'I', 'L', 'S']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol4Cracked).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain('ALL ABOARD FOR THE SUMMIT!');
+    expect(container.textContent).toContain('GOLDEN TICKET');
+
+    // 5. Vol. 5 Cloud-Top Observatory Vault (A·L·P·E·T -> PETAL -> MOON-ORCHID SEAL!) & Marginalia
+    expect(VOL5_MARGINALIA_AND_VAULT.backCoverMetaVault.finalRiddle.answer).toBe('PETAL');
+    expect(findPageMarginalia('v5-p01-mini-crossword', 1, 'mini-crossword', 'vol5')?.stampLabel).toBe('ALIGNED');
+    expect(findPageMarginalia('v5-bonus-murdle', undefined, 'murdle', 'vol5')?.stampLabel).toBe('SOLVED');
+
+    const onVol5Cracked = vi.fn();
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol5Man,
+        puzzles: loadBookSave('vol5').puzzles,
+        bookmarks: {},
+        activeVolumeId: 'vol5',
+        vaultCracked: false,
+        onVaultCracked: onVol5Cracked,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol5-cloud-observatory-vault',
+    );
+    expect(
+      Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+        el.getAttribute('data-seal-letter'),
+      ),
+    ).toEqual(['A', 'L', 'P', 'E', 'T']);
+
+    for (const ltr of ['A', 'L', 'P', 'E', 'T']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol5Cracked).toHaveBeenCalledTimes(0);
+    expect(container.querySelector('.fb-vault-feedback')?.textContent).not.toContain('PETAL');
+
+    for (const ltr of ['P', 'E', 'T', 'A', 'L']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol5Cracked).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain('THE STARLIGHT DOME UNLOCKS!');
+    expect(container.textContent).toContain('MOON-ORCHID SEAL');
+
+    // 6. All 5 Brass Arcade Living Wit entries wired via content/arcade/arcade-living-wit.json
+    expect(ARCADE_LIVING_WIT.length).toBe(5);
+    const expectedArcadeStamps: Array<[PuzzleKind, string, string]> = [
+      ['clockwork-bridges', 'a01-clockwork-bridges', 'LINKED'],
+      ['gilded-calcudoku', 'a02-gilded-calcudoku', 'BALANCED'],
+      ['lantern-gallery', 'a03-lantern-gallery', 'LIT'],
+      ['cross-wordle', 'a04-cross-wordle', 'ALIGNED'],
+      ['clockwork-jumble', 'a05-clockwork-jumble', 'PUNNED'],
+    ];
+    for (const [kind, pageId, expectedStamp] of expectedArcadeStamps) {
+      const wit = getArcadeLivingWit(kind);
+      expect(wit).not.toBeNull();
+      expect(wit!.stampLabel).toBe(expectedStamp);
+      expect(wit!.tieredSolveReactions.fastSolve.length).toBeGreaterThan(10);
+      expect(wit!.nonSpoilerRetryLine.length).toBeGreaterThan(10);
+      expect(wit!.streakQuips.streak3.length).toBeGreaterThan(10);
+      expect(wit!.idleDeskNudge.length).toBeGreaterThan(10);
+
+      const resolved = findPageMarginalia(pageId, undefined, kind, 'arcade');
+      expect(resolved?.stampLabel).toBe(expectedStamp);
+      expect(resolved?.reaction).toBe(wit!.primaryMarginReaction);
+    }
+  });
+
+  it('Vol. 6 FLARE Vault, Round 13B Vault Copy Polish, and Sprint 4 Games #27-#34 Pre-Staged Bespoke SVG Field Guides & Themes', () => {
+    // 1. Vol. 6 Sunken Lighthouse Library Vault (A·R·E·F·L -> FLARE -> GOLDEN FRESNEL!) + Marginalia
+    expect(VOL6_MARGINALIA_AND_VAULT.backCoverMetaVault.finalRiddle.answer).toBe('FLARE');
+    expect(findPageMarginalia('v6-p01-mini-crossword', 1, 'mini-crossword', 'vol6')?.stampLabel).toBe(
+      'SOUNDED',
+    );
+    expect(findPageMarginalia('v6-bonus-murdle', undefined, 'murdle', 'vol6')?.stampLabel).toBe(
+      'SOLVED',
+    );
+
+    const vol6Man: VolumeManifest = {
+      schemaVersion: 1,
+      volumeId: 'vol6',
+      issueNumber: 6,
+      title: 'THE GRAND MINIATURE',
+      subtitle: 'The Sunken Lighthouse Library',
+      editionLabel: 'Pocket Almanac • Vol. 6',
+      coverArtUrl: './assets/art/vol6-cover.webp',
+      pages: [
+        { pageNumber: 1, puzzleId: 'v6-p01-mini-crossword', kind: 'mini-crossword', title: 'Nautilus', shortTitle: 'Mini', subtitle: 'Warm-up', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v6-p01.json' },
+        { pageNumber: 2, puzzleId: 'v6-p02-whats-wrong', kind: 'whats-wrong', title: 'Study', shortTitle: 'Study', subtitle: 'Spot', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v6-p02.json' },
+        { pageNumber: 4, puzzleId: 'v6-p04-nonogram', kind: 'nonogram', title: 'Shell', shortTitle: 'Nonogram', subtitle: 'Ink', estimatedMinutes: 4, difficulty: 'medium', dataUrl: './v6-p04.json' },
+        { pageNumber: 5, puzzleId: 'v6-p05-wordle', kind: 'wordle', title: 'Abyssal', shortTitle: 'Wordle', subtitle: '5 letters', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v6-p05.json' },
+        { pageNumber: 6, puzzleId: 'v6-p06-word-search', kind: 'word-search', title: 'Curios', shortTitle: 'Word Search', subtitle: 'Scan', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './v6-p06.json' },
+      ],
+    };
+    const vol6Solved: Record<string, SavedPuzzleEnvelope<unknown>> = {};
+    for (const p of vol6Man.pages) {
+      vol6Solved[p.puzzleId] = {
+        stateVersion: 1,
+        puzzleId: p.puzzleId,
+        kind: p.kind,
+        solved: true,
+        bookmarked: false,
+        elapsedMs: 11000,
+        hintsUsed: 0,
+        progressPercent: 100,
+        data: {},
+      };
+    }
+
+    const onVol6Cracked = vi.fn();
+    renderInto(
+      React.createElement(KeepsakeDrawer, {
+        manifest: vol6Man,
+        puzzles: vol6Solved,
+        bookmarks: {},
+        activeVolumeId: 'vol6',
+        vaultCracked: false,
+        onVaultCracked: onVol6Cracked,
+        onPlayFoley: vi.fn(),
+        onSelectPage: vi.fn(),
+        onClose: vi.fn(),
+      }),
+    );
+    assertZeroNativeInputs(container);
+    expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+      'vol6-sunken-lighthouse-vault',
+    );
+    expect(
+      Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+        el.getAttribute('data-seal-letter'),
+      ),
+    ).toEqual(['A', 'R', 'E', 'F', 'L']);
+
+    // Round 13B [P1-MAJOR-VAULT-COPY]: Accurate anthology copy under Grand Omnibus Collector Stamps
+    expect(container.querySelector('.fb-awards-subtitle')?.textContent).toContain(
+      'every volume in the anthology',
+    );
+    expect(container.querySelector('.fb-awards-subtitle')?.textContent).not.toContain(
+      'all five issues',
+    );
+
+    // Wrong dial order never spoils FLARE
+    for (const ltr of ['A', 'R', 'E', 'F', 'L']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol6Cracked).toHaveBeenCalledTimes(0);
+    expect(container.querySelector('.fb-vault-feedback')?.textContent).not.toContain('FLARE');
+
+    // Dial F-L-A-R-E -> cracks Vol. 6 vault, stamps GOLDEN FRESNEL + compact single-line F·L·A·R·E kicker!
+    for (const ltr of ['F', 'L', 'A', 'R', 'E']) {
+      act(() => {
+        container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+      });
+    }
+    expect(onVol6Cracked).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain('THE SUNKEN CUPOLA BLAZES!');
+    expect(container.textContent).toContain('GOLDEN FRESNEL');
+    expect(container.querySelector('.fb-escapement-kicker-word')?.textContent).toBe('F·L·A·R·E');
+    expect(container.querySelector('.fb-escapement-stamp-svg')?.textContent).toContain('PRISM');
+
+    // 2. All 9 Sprint 4 Games (#27-#35) isolated drop-in Genre Themes, Field Guides, Living Wit, & Bespoke Engraved SVGs
+    expect(SPRINT4_PRESTAGE_KINDS.length).toBe(9);
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+    const expectedDiagramSnippets: Record<(typeof SPRINT4_PRESTAGE_KINDS)[number], string> = {
+      'brass-filigree': 'unbroken brass loop',
+      'golden-thread': 'Gold Spangram',
+      'brass-kakuro': 'Top-right = Across',
+      'lantern-tents': 'Tent Beside Each Tree',
+      'clockwork-skyscrapers': 'Taller spires block shorter',
+      'starlight-battle': 'Exact Quota Per Chamber',
+      'clockwork-tectonic': '5-Cell = 1–5',
+      'brass-hitori': 'Shade Duplicate Digits',
+      'brass-nurikabe': 'One Sea · Zero 2×2 Pools',
+    };
+
+    const expectedStampByKind: Record<(typeof SPRINT4_PRESTAGE_KINDS)[number], string> = {
+      'brass-filigree': 'LOOPED',
+      'golden-thread': 'WOVEN',
+      'brass-kakuro': 'BALANCED',
+      'lantern-tents': 'PITCHED',
+      'clockwork-skyscrapers': 'TOWERED',
+      'starlight-battle': 'STARRED',
+      'clockwork-tectonic': 'CHAMBERED',
+      'brass-hitori': 'ETCHED',
+      'brass-nurikabe': 'STREAMED',
+    };
+
+    for (const kind of SPRINT4_PRESTAGE_KINDS) {
+      expect(isSprint4PrestageKind(kind)).toBe(true);
+      const theme = getSprint4GenreTheme(kind);
+      expect(theme.primary).toMatch(/^#[0-9A-Fa-f]{6}$/);
+      expect(theme.secondary).toMatch(/^#[0-9A-Fa-f]{6}$/);
+      expect(theme.badge.length).toBeGreaterThanOrEqual(4);
+      expect(theme.sealMotto).toBe(expectedStampByKind[kind]);
+
+      const guide = getSprint4PrestageGuide(kind);
+      expect(guide.steps.length).toBe(3);
+      expect(guide.proTip.length).toBeGreaterThan(10);
+      expect(guide.touchTip.length).toBeGreaterThan(10);
+      expect(guide.desktopTip.length).toBeGreaterThan(10);
+      expect(emojiRegex.test(guide.title + guide.body + guide.steps.join(' ') + guide.proTip)).toBe(
+        false,
+      );
+
+      const wit = getSprint4LivingWit(kind);
+      expect(wit.stampLabel).toBe(expectedStampByKind[kind]);
+      expect(wit.nonSpoilerRetryLine.length).toBeGreaterThan(10);
+
+      renderInto(
+        React.createElement(Sprint4HowToPlayDiagram, {
+          kind,
+          primaryHex: theme.primary,
+        }),
+      );
+      assertZeroNativeInputs(container);
+      const svgEl = container.querySelector(`[data-sprint4-diagram="${kind}"]`);
+      expect(svgEl).not.toBeNull();
+      const svgText = svgEl?.textContent ?? '';
+      expect(svgText).toContain(expectedDiagramSnippets[kind]);
+      expect(emojiRegex.test(svgText)).toBe(false);
+    }
+  });
+
+  it('Pass 14 P0 [STALE-SOLVED-AND-SPOILERS], Desktop 10/10 Curio Peek, PC Gallery Subtitles, and Vol. 7 WALTZ Vault', () => {
+    const store = new Map<string, string>();
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        get length() {
+          return store.size;
+        },
+        clear: () => store.clear(),
+        getItem: (k: string) => (store.has(k) ? (store.get(k) ?? null) : null),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        removeItem: (k: string) => store.delete(k),
+        setItem: (k: string, v: string) => store.set(String(k), String(v)),
+      },
+    });
+    clearBookSave('vol1');
+    clearBookSave('arcade');
+
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+
+    const mockAudio = {
+      unlock: vi.fn(),
+      play: vi.fn(),
+      setMuted: vi.fn(),
+      setVolume: vi.fn(),
+      isMuted: () => false,
+      getState: () => ({ muted: false, volume: 0.8, unlocked: true }),
+    };
+
+    try {
+      // 1. Pass 14 [P0-BLOCKER-STALE-SOLVED-AND-SPOILERS]: Play Again on solved Grand Piano clears SOLVED! stamp,
+      //    victory toast, AND Desktop Watchmaker's Field Notes (zero spoiled absurdities at 0/2!) while Gallery keeps Stamped ✓!
+      const p02Data = {
+        id: 'p02-whats-wrong',
+        targets: [
+          { id: 't1', label: 'Upside-Down Metronome', caption: 'Ticking straight toward the ceiling.' },
+          { id: 't2', label: 'Octopus Conductor', caption: 'Eight batons waving out of tempo.' },
+        ],
+      };
+      const p12Data = { id: 'p12-showcase-coloring' };
+      const p06Data = { id: 'p06-word-search' };
+      const hp10Data = {
+        id: 'v2-p02-hidden-pictures',
+        objects: Array.from({ length: 10 }, (_, idx) => ({
+          id: `curio-${idx + 1}`,
+          name: `Reef Curio ${idx + 1}`,
+          clue: `Tucked neatly inside coral cove #${idx + 1}.`,
+        })),
+      };
+
+      const StubArtStage: React.FC<{
+        savedState: unknown;
+        solved: boolean;
+        registerHandle: (h: { reset: () => void; undo: () => void; redo: () => void; hint: () => void }) => void;
+      }> = ({ solved, registerHandle }) => {
+        React.useEffect(() => {
+          registerHandle({ reset: () => {}, undo: () => {}, redo: () => {}, hint: () => {} });
+        }, [registerHandle]);
+        return React.createElement('div', { className: 'p14-stage', 'data-solved': String(solved) });
+      };
+
+      const p14Manifest: VolumeManifest = {
+        ...SAMPLE_MANIFEST,
+        pages: [
+          { pageNumber: 2, puzzleId: 'p02-whats-wrong', kind: 'whats-wrong', title: 'Grand Piano', shortTitle: 'Grand Piano', subtitle: 'Spot absurdities.', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './p02.json' },
+          { pageNumber: 6, puzzleId: 'p06-word-search', kind: 'word-search', title: 'Word Search', shortTitle: 'Word Search', subtitle: 'Sweep words.', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './p06.json' },
+          { pageNumber: 12, puzzleId: 'p12-showcase-coloring', kind: 'coloring', title: 'Brass Airship', shortTitle: 'Brass Airship', subtitle: 'Color & frame.', estimatedMinutes: 7, difficulty: 'easy', dataUrl: './p12.json' },
+          { pageNumber: 13, puzzleId: 'v2-p02-hidden-pictures', kind: 'hidden-pictures', title: 'Coral Reef Hunt', shortTitle: 'Coral Reef', subtitle: 'Find ten reef curios.', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v2-p02.json' },
+        ],
+      };
+
+      // Seed solved p.02 (with both targets found) and solved p.12 + solved p.06
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'p02-whats-wrong',
+          kind: 'whats-wrong',
+          solved: true,
+          everSolved: true,
+          bookmarked: false,
+          elapsedMs: 30000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: { foundIds: ['t1', 't2'] },
+        },
+        'vol1',
+      );
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'p12-showcase-coloring',
+          kind: 'coloring',
+          solved: true,
+          everSolved: true,
+          bookmarked: false,
+          elapsedMs: 25000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: { freeFramed: true },
+        },
+        'vol1',
+      );
+      savePuzzleEnvelope(
+        {
+          stateVersion: 1,
+          puzzleId: 'p06-word-search',
+          kind: 'word-search',
+          solved: true,
+          everSolved: true,
+          bookmarked: false,
+          elapsedMs: 22000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: {},
+        },
+        'vol1',
+      );
+
+      renderInto(
+        React.createElement(BookShell, {
+          key: 'p14-piano',
+          manifest: p14Manifest,
+          preloadedPuzzles: {
+            'p02-whats-wrong': p02Data,
+            'p06-word-search': p06Data,
+            'p12-showcase-coloring': p12Data,
+            'v2-p02-hidden-pictures': hp10Data,
+          },
+          registry: {
+            'whats-wrong': StubArtStage as never,
+            'word-search': StubArtStage as never,
+            coloring: StubArtStage as never,
+            'hidden-pictures': StubArtStage as never,
+          },
+          audioEngine: mockAudio,
+          initialView: 2,
+        }),
+      );
+
+      // Initially solved -> 2 discovered notes visible, SOLVED! stamp & MarginNote visible
+      expect(container.querySelectorAll('.fb-field-ledger-item').length).toBe(2);
+      expect(container.querySelector('.fb-solved-stamp')).not.toBeNull();
+      expect(container.querySelector('.fb-margin-note')).not.toBeNull();
+
+      // 2-tap Play Again -> clears SOLVED! stamp, clears victory toast, clears Admire bar,
+      // AND clears Desktop Watchmaker's Field Notes completely (0 spoiled absurdities!)
+      const resetBtn = container.querySelector<HTMLButtonElement>('.fb-admire-btn--reset')!;
+      act(() => {
+        resetBtn.click();
+      });
+      act(() => {
+        resetBtn.click();
+      });
+      expect(container.querySelector('.fb-solved-stamp')).toBeNull();
+      expect(container.querySelector('.fb-margin-note')).toBeNull();
+      expect(container.querySelector('.fb-admire-bar')).toBeNull();
+      expect(container.querySelectorAll('.fb-field-ledger-item').length).toBe(0);
+      expect(container.textContent).not.toContain('Upside-Down Metronome');
+      expect(loadBookSave('vol1').puzzles['p02-whats-wrong']?.solved).toBe(false);
+      expect(loadBookSave('vol1').puzzles['p02-whats-wrong']?.everSolved).toBe(true);
+
+      // Gallery STILL keeps Stamped ✓ via everSolved!
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="folio-toc-button"]')!.click();
+      });
+      const p02Card = Array.from(container.querySelectorAll('.fb-hub-card')).find((c) =>
+        c.textContent?.includes('Grand Piano'),
+      )!;
+      expect(p02Card.textContent).toContain('Stamped ✓');
+
+      // 2. Pass 14 Zero Floating Stamp Overlap on Desktop p.12 Coloring (NEVER overlaps Wash/Eraser!)
+      const p12Card = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
+        c.textContent?.includes('Brass Airship'),
+      )!;
+      act(() => {
+        p12Card.click();
+      });
+      expect(container.querySelector('.fb-solved-stamp')).toBeNull();
+      expect(container.querySelector('.fb-admire-framed-seal')).not.toBeNull();
+
+      // 3. Desktop 10/10 Curio Checklist + Interactive Clue Peek (0 initial spoilers -> click toggles clue!)
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="folio-toc-button"]')!.click();
+      });
+      const hpCard = Array.from(container.querySelectorAll<HTMLButtonElement>('.fb-hub-card')).find((c) =>
+        c.textContent?.includes('Coral Reef'),
+      )!;
+      act(() => {
+        hpCard.click();
+      });
+      const curioBtns = container.querySelectorAll<HTMLButtonElement>('.fb-field-ledger-curio-btn');
+      expect(curioBtns.length).toBe(10);
+      expect(container.querySelector('[data-testid="curio-clue-peek"]')).toBeNull();
+      expect(container.querySelectorAll('.fb-field-ledger-caption').length).toBe(0);
+
+      // Click Curio 1 -> reveals clue cleanly; click again -> hides it back to 0 spoilers!
+      act(() => {
+        curioBtns[0]!.click();
+      });
+      expect(curioBtns[0]!.getAttribute('aria-expanded')).toBe('true');
+      expect(container.querySelector('[data-testid="curio-clue-peek"]')?.textContent).toContain(
+        'Tucked neatly inside coral cove #1.',
+      );
+      act(() => {
+        curioBtns[0]!.click();
+      });
+      expect(container.querySelector('[data-testid="curio-clue-peek"]')).toBeNull();
+
+      // 4. Pass 14 Zero Floating Stamp Overlap on Landscape 844x390 Word Search (p.06)
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 844 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 390 });
+      renderInto(
+        React.createElement(BookShell, {
+          key: 'p14-ws-landscape',
+          manifest: p14Manifest,
+          preloadedPuzzles: { 'p06-word-search': p06Data },
+          registry: { 'word-search': StubArtStage as never },
+          audioEngine: mockAudio,
+          initialView: 6,
+        }),
+      );
+      expect(container.querySelector('.fb-solved-stamp')).toBeNull();
+      expect(container.querySelector('.fb-admire-framed-seal')).not.toBeNull();
+
+      // 5. Pass 14 Multi-Board Switch (Arcade Clockwork Bridges Board #1 -> Board #2/8 clears active SOLVED! stamp while preserving everSolved!)
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+      const arcadeMan: VolumeManifest = {
+        schemaVersion: 1,
+        volumeId: 'arcade',
+        issueNumber: 99,
+        title: 'THE GRAND MINIATURE',
+        subtitle: "The Watchmaker's Brass Arcade",
+        editionLabel: 'Bonus Volume • Brass Arcade',
+        coverArtUrl: './assets/art/arcade-cover.webp',
+        pages: [
+          { pageNumber: 1, puzzleId: 'a01-clockwork-bridges', kind: 'clockwork-bridges', title: 'Clockwork Bridges', shortTitle: 'Clockwork Bridges', subtitle: 'Link numbered brass hubs with clean struts.', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './a01.json' },
+          { pageNumber: 2, puzzleId: 'a02-gilded-calcudoku', kind: 'gilded-calcudoku', title: 'Gilded Calcudoku', shortTitle: 'Gilded Calcudoku', subtitle: 'Balance every bronze math cage.', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './a02.json' },
+          { pageNumber: 3, puzzleId: 'a03-lantern-gallery', kind: 'lantern-gallery', title: 'Lantern Gallery', shortTitle: 'Lantern Gallery', subtitle: 'Light every hallway without glare.', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './a03.json' },
+          { pageNumber: 4, puzzleId: 'a04-cross-wordle', kind: 'cross-wordle', title: 'Brass Cross-Wordle', shortTitle: 'Cross-Wordle', subtitle: 'Swap tiles into six emerald words.', estimatedMinutes: 4, difficulty: 'medium', dataUrl: './a04.json' },
+          { pageNumber: 5, puzzleId: 'a05-clockwork-jumble', kind: 'clockwork-jumble', title: 'Clockwork Jumble', shortTitle: 'Jumble', subtitle: 'Unscramble four gears and the pun.', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './a05.json' },
+        ],
+      };
+
+      const StubBridgesMultiBoard: React.FC<{
+        onStateChange: (s: unknown, pct: number) => void;
+        onSolved: (p: unknown) => void;
+      }> = ({ onStateChange, onSolved }) =>
+        React.createElement(
+          'div',
+          null,
+          React.createElement(
+            'button',
+            {
+              type: 'button',
+              className: 'p14-win-b1',
+              onClick: () => {
+                onStateChange({ boardIndex: 0, bridges: { a: 2 } }, 100);
+                onSolved({ puzzleId: 'a01-clockwork-bridges', elapsedMs: 9000, hintsUsed: 0, summaryLine: 'Linked!' });
+              },
+            },
+            'Win Board 1',
+          ),
+          React.createElement(
+            'button',
+            {
+              type: 'button',
+              className: 'p14-next-b2',
+              onClick: () => {
+                onStateChange({ boardIndex: 1, bridges: {} }, 0);
+              },
+            },
+            'Board 2/8',
+          ),
+        );
+
+      renderInto(
+        React.createElement(BookShell, {
+          key: 'p14-arcade-b2',
+          manifest: arcadeMan,
+          initialVolumeId: 'arcade',
+          preloadedPuzzles: { 'a01-clockwork-bridges': { id: 'a01-clockwork-bridges' } },
+          registry: { 'clockwork-bridges': StubBridgesMultiBoard as never },
+          audioEngine: mockAudio,
+          initialView: 1,
+        }),
+      );
+
+      vi.useFakeTimers();
+      try {
+        act(() => {
+          container.querySelector<HTMLButtonElement>('.p14-win-b1')!.click();
+        });
+        act(() => {
+          vi.advanceTimersByTime(700);
+        });
+        expect(container.querySelector('.fb-solved-stamp')).not.toBeNull();
+        expect(container.querySelector('.fb-margin-note')).not.toBeNull();
+        expect(loadBookSave('arcade').puzzles['a01-clockwork-bridges']?.solved).toBe(true);
+
+        // Advance to Board #2/8 -> active solved=false, ZERO SOLVED! stamp, ZERO victory toast, everSolved=true!
+        act(() => {
+          container.querySelector<HTMLButtonElement>('.p14-next-b2')!.click();
+        });
+        expect(container.querySelector('.fb-solved-stamp')).toBeNull();
+        expect(container.querySelector('.fb-margin-note')).toBeNull();
+        expect(loadBookSave('arcade').puzzles['a01-clockwork-bridges']?.solved).toBe(false);
+        expect(loadBookSave('arcade').puzzles['a01-clockwork-bridges']?.everSolved).toBe(true);
+      } finally {
+        vi.useRealTimers();
+      }
+
+      // 6. PC Gallery Subtitles + Arcade p.01 Spotlight Callout
+      act(() => {
+        container.querySelector<HTMLButtonElement>('[data-testid="folio-toc-button"]')!.click();
+      });
+      const arcadeSpotlight = container.querySelector('.fb-hub-card[data-spotlight="true"]')!;
+      expect(arcadeSpotlight.textContent).toContain('Stamped ✓');
+      expect(arcadeSpotlight.textContent).toContain('Link numbered brass hubs with clean struts.');
+      expect(arcadeSpotlight.textContent).toContain('8 Solver-Proven Boards');
+
+      // 7. Vol. 7 Velvet Theater Music Box Vault (L·Z·W·A·T -> WALTZ -> GOLDEN BATON!) & Marginalia
+      expect(VOL7_MARGINALIA_AND_VAULT.backCoverMetaVault.finalRiddle.answer).toBe('WALTZ');
+      expect(findPageMarginalia('v7-p01-mini-crossword', 1, 'mini-crossword', 'vol7')?.stampLabel).toBe('CUED');
+      expect(findPageMarginalia('v7-bonus-murdle', undefined, 'murdle', 'vol7')?.stampLabel).toBe('CURTAINED');
+
+      const vol7Man: VolumeManifest = {
+        schemaVersion: 1,
+        volumeId: 'vol7',
+        issueNumber: 7,
+        title: 'THE GRAND MINIATURE',
+        subtitle: 'The Velvet Theater Music Box',
+        editionLabel: 'Pocket Almanac • Vol. 7',
+        coverArtUrl: './assets/art/vol7-cover.webp',
+        pages: [
+          { pageNumber: 1, puzzleId: 'v7-p01-mini-crossword', kind: 'mini-crossword', title: 'Overture', shortTitle: 'Mini', subtitle: 'Warm-up', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v7-p01.json' },
+          { pageNumber: 2, puzzleId: 'v7-p02-whats-wrong', kind: 'whats-wrong', title: 'Backstage', shortTitle: 'Backstage', subtitle: 'Spot', estimatedMinutes: 5, difficulty: 'medium', dataUrl: './v7-p02.json' },
+          { pageNumber: 4, puzzleId: 'v7-p04-nonogram', kind: 'nonogram', title: 'Violin', shortTitle: 'Nonogram', subtitle: 'Ink', estimatedMinutes: 4, difficulty: 'medium', dataUrl: './v7-p04.json' },
+          { pageNumber: 5, puzzleId: 'v7-p05-wordle', kind: 'wordle', title: 'Playbill', shortTitle: 'Wordle', subtitle: '5 letters', estimatedMinutes: 3, difficulty: 'easy', dataUrl: './v7-p05.json' },
+          { pageNumber: 6, puzzleId: 'v7-p06-word-search', kind: 'word-search', title: 'Props', shortTitle: 'Word Search', subtitle: 'Scan', estimatedMinutes: 4, difficulty: 'easy', dataUrl: './v7-p06.json' },
+        ],
+      };
+      const vol7Solved: Record<string, SavedPuzzleEnvelope<unknown>> = {};
+      for (const p of vol7Man.pages) {
+        vol7Solved[p.puzzleId] = {
+          stateVersion: 1,
+          puzzleId: p.puzzleId,
+          kind: p.kind,
+          solved: true,
+          bookmarked: false,
+          elapsedMs: 12000,
+          hintsUsed: 0,
+          progressPercent: 100,
+          data: {},
+        };
+      }
+      const onVol7Cracked = vi.fn();
+      renderInto(
+        React.createElement(KeepsakeDrawer, {
+          manifest: vol7Man,
+          puzzles: vol7Solved,
+          bookmarks: {},
+          activeVolumeId: 'vol7',
+          vaultCracked: false,
+          onVaultCracked: onVol7Cracked,
+          onPlayFoley: vi.fn(),
+          onSelectPage: vi.fn(),
+          onClose: vi.fn(),
+        }),
+      );
+      assertZeroNativeInputs(container);
+      expect(container.querySelector('.fb-vault-box')?.getAttribute('data-vault-id')).toBe(
+        'vol7-velvet-theater-vault',
+      );
+      expect(
+        Array.from(container.querySelectorAll('.fb-vault-slot')).map((el) =>
+          el.getAttribute('data-seal-letter'),
+        ),
+      ).toEqual(['L', 'Z', 'W', 'A', 'T']);
+
+      for (const ltr of ['L', 'Z', 'W', 'A', 'T']) {
+        act(() => {
+          container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+        });
+      }
+      expect(onVol7Cracked).toHaveBeenCalledTimes(0);
+      expect(container.querySelector('.fb-vault-feedback')?.textContent).not.toContain('WALTZ');
+
+      for (const ltr of ['W', 'A', 'L', 'T', 'Z']) {
+        act(() => {
+          container.querySelector<HTMLButtonElement>(`.fb-vault-slot[data-seal-letter="${ltr}"]`)!.click();
+        });
+      }
+      expect(onVol7Cracked).toHaveBeenCalledTimes(1);
+      expect(container.textContent).toContain('STANDING OVATION IN VELVET!');
+      expect(container.textContent).toContain('GOLDEN BATON');
+      expect(container.querySelector('.fb-escapement-kicker-word')?.textContent).toBe('W·A·L·T·Z');
+      expect(container.querySelector('.fb-escapement-stamp-svg')?.textContent).toContain('3 / 4');
     } finally {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: origWidth });
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: origHeight });

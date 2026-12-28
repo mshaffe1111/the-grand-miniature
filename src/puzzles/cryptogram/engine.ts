@@ -260,9 +260,10 @@ export function clearActiveCryptogramLetter(
   puzzle: CryptogramData,
 ): CryptogramState {
   const active = state.activeCipherLetter;
-  if (!active || state.lockedCipherLetters.includes(active)) return state;
+  if (!active) return state;
 
-  if (state.mappings[active]) {
+  // 1. If the currently selected unlocked cipher letter has a mapping, erase it in place
+  if (!state.lockedCipherLetters.includes(active) && state.mappings[active]) {
     const nextMappings = { ...state.mappings };
     delete nextMappings[active];
     return {
@@ -273,14 +274,40 @@ export function clearActiveCryptogramLetter(
     };
   }
 
-  // If active already empty, step backward to previous unlocked cipher letter
+  // 2. Smart Backspace: when active cell is empty (e.g. after auto-advance), step backward
+  // to the previous FILLED unlocked cipher letter and erase its assignment in one press!
   const entry = getActiveCryptogramEntry(puzzle, state.entryIndex);
   const { orderedCipherLetters } = buildTruthCipherMaps(entry);
+  if (orderedCipherLetters.length === 0) return state;
   const idx = orderedCipherLetters.indexOf(active);
+  const startIdx = idx >= 0 ? idx : 0;
+
   for (let offset = 1; offset <= orderedCipherLetters.length; offset++) {
-    const prev = orderedCipherLetters[(idx - offset + orderedCipherLetters.length) % orderedCipherLetters.length];
+    const prev =
+      orderedCipherLetters[
+        (startIdx - offset + orderedCipherLetters.length) % orderedCipherLetters.length
+      ];
+    if (!state.lockedCipherLetters.includes(prev) && state.mappings[prev]) {
+      const nextMappings = { ...state.mappings };
+      delete nextMappings[prev];
+      return {
+        ...state,
+        mappings: nextMappings,
+        activeCipherLetter: prev,
+        undoStack: [...state.undoStack, { ...state.mappings }].slice(-MAX_UNDO_HISTORY),
+        redoStack: [],
+      };
+    }
+  }
+
+  // 3. Fallback when nothing unlocked is filled: move focus back to previous unlocked cipher letter
+  for (let offset = 1; offset <= orderedCipherLetters.length; offset++) {
+    const prev =
+      orderedCipherLetters[
+        (startIdx - offset + orderedCipherLetters.length) % orderedCipherLetters.length
+      ];
     if (!state.lockedCipherLetters.includes(prev)) {
-      return { ...state, activeCipherLetter: prev };
+      return prev === active ? state : { ...state, activeCipherLetter: prev };
     }
   }
   return state;

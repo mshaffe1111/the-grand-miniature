@@ -392,7 +392,7 @@
       "type": "murdle",
       "shortTitle": "Mini Murdle",
       "title": "Case #02: The Sabotaged Vinyl Record",
-      "setupBlurb": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl went missing—leaving three orchid petals and three suspects.",
+      "setupBlurb": "Seconds before the midnight jazz encore, the Conservatory's prized golden vinyl vanished—leaving clipped orchid petals inside the Turntable Pit and three suspects.",
       "suspects": [
         { "id": "finnegan", "name": "Maestro Finnegan", "role": "Jazz Trumpeter", "iconHint": "Mini brass mute" },
         { "id": "ivy", "name": "Duchess Ivy", "role": "Head Botanist", "iconHint": "Pressed fern brooch" },

@@ -6,26 +6,13 @@
  * non-spoiler single-step hints, and full multi-step Undo/Redo (including post-solve).
  */
 
+import type { LanternGalleryData } from '../../contracts';
 import bonusGamesSeed from '../../../content/shared/bonus-games-seed.json';
+
+export type { LanternGalleryData };
 
 export type LanternCellMark = 'empty' | 'lantern' | 'mark-dark';
 export type LanternToolMode = 'lantern' | 'mark-dark';
-
-export interface LanternGalleryData {
-  id: string;
-  kind?: 'lantern-gallery';
-  order?: number;
-  difficulty?: string;
-  title: string;
-  subtitle: string;
-  rows: number;
-  cols: number;
-  /** '.' = open floor, '#' = unnumbered stone pillar, '0'..'4' = numbered pillar */
-  grid: string[];
-  /** Canonical unique solution coordinates: [row, col] */
-  solutionLanterns: [number, number][];
-  revealToast?: string;
-}
 
 export interface LanternGalleryState {
   cells: LanternCellMark[][];
@@ -120,12 +107,22 @@ export function getLanternGallerySeedPool(primary?: LanternGalleryData): Lantern
     }),
   );
   if (!primary) return seeded;
-  const existsIdx = seeded.findIndex((p) => p.id === primary.id);
-  if (existsIdx === 0) return seeded;
-  if (existsIdx > 0) {
-    return [primary, ...seeded.filter((p) => p.id !== primary.id)];
+  const combined: LanternGalleryData[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (board: LanternGalleryData) => {
+    if (!board || !board.id || !Array.isArray(board.grid) || board.grid.length === 0) return;
+    if (seen.has(board.id)) return;
+    seen.add(board.id);
+    const { boards: _ignored, ...rest } = board;
+    combined.push({ ...rest, kind: 'lantern-gallery' });
+  };
+  if (Array.isArray(primary.boards) && primary.boards.length > 0) {
+    for (const b of primary.boards) pushUnique({ ...b, kind: 'lantern-gallery' });
+  } else {
+    pushUnique(primary);
   }
-  return [primary, ...seeded];
+  for (const b of seeded) pushUnique(b);
+  return combined;
 }
 
 export function isPillarChar(ch: string | undefined): boolean {

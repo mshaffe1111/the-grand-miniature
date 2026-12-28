@@ -309,6 +309,7 @@ export const InteractivePaperViewport = forwardRef<
   });
 
   const animFrameRef = useRef<number | null>(null);
+  const animTargetScaleRef = useRef<number | null>(null);
   const pointersRef = useRef<Map<number, ActivePointer>>(new Map());
   const gestureRef = useRef<{
     mode: 'idle' | 'single-pending' | 'single-draw' | 'pan' | 'pinch' | 'loupe-hold';
@@ -473,13 +474,14 @@ export const InteractivePaperViewport = forwardRef<
         notify &&
         (lastZoomNotifyRef.current.isZoomed !== isZoomed ||
           Math.abs(lastZoomNotifyRef.current.scale - clamped.scale) > 0.005 ||
-          (clamped.scale === minZoom && lastZoomNotifyRef.current.scale !== minZoom))
+          (clamped.scale === minZoom && lastZoomNotifyRef.current.scale !== minZoom) ||
+          (clamped.scale === maxZoom && lastZoomNotifyRef.current.scale !== maxZoom))
       ) {
         lastZoomNotifyRef.current = { isZoomed, scale: clamped.scale };
         notify(isZoomed, clamped.scale);
       }
     },
-    [clampCamera],
+    [clampCamera, maxZoom, minZoom],
   );
 
   // Re-clamp camera on container resize (e.g. Portrait <-> Landscape rotation)
@@ -492,12 +494,14 @@ export const InteractivePaperViewport = forwardRef<
       cancelAnimationFrame(animFrameRef.current);
       animFrameRef.current = null;
     }
+    animTargetScaleRef.current = null;
   }, []);
 
   const animateCameraTo = useCallback(
     (target: CameraState, durationMs = 240) => {
       stopAnim();
       const clampedTarget = clampCamera(target);
+      animTargetScaleRef.current = clampedTarget.scale;
       const start = { ...cameraRef.current };
       const t0 = performance.now();
 
@@ -513,6 +517,7 @@ export const InteractivePaperViewport = forwardRef<
           animFrameRef.current = requestAnimationFrame(step);
         } else {
           animFrameRef.current = null;
+          animTargetScaleRef.current = null;
         }
       };
 
@@ -556,8 +561,9 @@ export const InteractivePaperViewport = forwardRef<
     (deltaScale: number) => {
       const b = boxRef.current;
       const c = cameraRef.current;
-      const nextScale = clamp(c.scale + deltaScale, minZoom, maxZoom);
-      if (Math.abs(nextScale - c.scale) < 0.005) return;
+      const baseScale = animTargetScaleRef.current ?? c.scale;
+      const nextScale = clamp(Math.round((baseScale + deltaScale) * 10) / 10, minZoom, maxZoom);
+      if (Math.abs(nextScale - baseScale) < 0.005) return;
       if (nextScale <= minZoom + 0.02) {
         animateCameraTo({ scale: minZoom, tx: 0, ty: 0 }, 220);
         return;

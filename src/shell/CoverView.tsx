@@ -7,9 +7,9 @@
 import React, { useRef, useState } from 'react';
 import type { VolumeManifest, VolumePageRef } from '../contracts/puzzle';
 import { resolveAssetUrl } from '../contracts/puzzle';
-import { getIssueRomanNumeral } from './issueShelfCopy';
+import { getIssueRomanNumeral, isArcadeVolume } from './issueShelfCopy';
 import type { LibraryVolumeRef } from './libraryCatalog';
-import { loadBookSave } from './storage';
+import { countSolvedPagesForVolume } from './storage';
 import { UpdateCheckControl } from './UpdateCheckControl';
 
 export interface CoverViewProps {
@@ -19,6 +19,8 @@ export interface CoverViewProps {
   muted: boolean;
   /** Published anthology volumes from library.json (switcher appears only when >1 volume is published) */
   publishedVolumes?: LibraryVolumeRef[];
+  /** Loaded manifests keyed by volumeId so switcher tallies strictly intersect each volume's real pages */
+  loadedVolumeManifests?: Record<string, VolumeManifest>;
   activeVolumeId?: string;
   onSelectVolume?: (volumeId: string) => void;
   onOpenPrimary: () => void;
@@ -35,6 +37,7 @@ export const CoverView: React.FC<CoverViewProps> = ({
   resumePage,
   muted,
   publishedVolumes,
+  loadedVolumeManifests,
   activeVolumeId,
   onSelectVolume,
   onOpenPrimary,
@@ -56,9 +59,13 @@ export const CoverView: React.FC<CoverViewProps> = ({
   const allSolved = totalPages > 0 && solvedCount >= totalPages;
   const coverSrc = manifest.coverArtUrl ? resolveAssetUrl(manifest.coverArtUrl) : '';
   const issuePadded = String(manifest.issueNumber).padStart(2, '0');
+  const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
+  const issueKickerLabel = isArcade ? 'Bonus Volume' : `Issue No. ${issuePadded}`;
   const resumeLabel = resumePage
     ? `RESUME · p. ${String(resumePage.pageNumber).padStart(2, '0')}`
-    : `OPEN ISSUE No. ${issuePadded}`;
+    : isArcade
+      ? 'OPEN THE ARCADE'
+      : `OPEN ISSUE No. ${issuePadded}`;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     swipeStartXRef.current = e.clientX;
@@ -77,6 +84,7 @@ export const CoverView: React.FC<CoverViewProps> = ({
   return (
     <section
       className="fb-cover fb-paper-surface"
+      data-has-volume-switcher={showVolumeSwitcher ? 'true' : 'false'}
       aria-label={`${manifest.title} Issue Cover`}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
@@ -85,66 +93,82 @@ export const CoverView: React.FC<CoverViewProps> = ({
 
       <div className="fb-cover-body">
         <div className="fb-cover-meta-row">
-          <span className="fb-cover-issue fb-tabular">Issue No. {issuePadded}</span>
+          <span className="fb-cover-issue fb-tabular">{issueKickerLabel}</span>
           <span>{manifest.editionLabel}</span>
         </div>
 
         {showVolumeSwitcher && publishedVolumes && onSelectVolume && (
-          <nav className="fb-cover-volume-switcher" aria-label="Published Anthology Volumes">
-            {publishedVolumes.map((vol) => {
-              const isActive = vol.volumeId === currentVolId;
-              const numLabel = String(vol.issueNumber).padStart(2, '0');
-              const badgeLabel = vol.shortBadge ?? `Vol. ${numLabel}`;
-              const volSolved = isActive
-                ? solvedCount
-                : Object.values(loadBookSave(vol.volumeId).puzzles).filter((p) => p?.solved).length;
-              const volTotal = isActive ? totalPages : (vol.pageCount ?? 0);
-              const tallyText = volTotal > 0 ? `${volSolved}/${volTotal}` : `${volSolved}`;
-              const showThumb = Boolean(vol.coverArtUrl && !failedTabThumbs[vol.volumeId]);
-              return (
-                <button
-                  key={vol.volumeId}
-                  type="button"
-                  className="fb-btn fb-volume-tab fb-tabular"
-                  data-volume-id={vol.volumeId}
-                  data-active={isActive ? 'true' : 'false'}
-                  style={
-                    vol.accentHex
-                      ? ({ '--vol-accent': vol.accentHex } as React.CSSProperties)
-                      : undefined
-                  }
-                  aria-current={isActive ? 'true' : undefined}
-                  aria-label={`${badgeLabel}: ${vol.subtitle || vol.title} (${tallyText} solved)`}
-                  onClick={() => onSelectVolume(vol.volumeId)}
-                >
-                  <span
-                    className="fb-volume-tab-thumb"
-                    style={{ backgroundColor: vol.accentHex ?? '#1B6B6E' }}
-                    aria-hidden="true"
+          <div
+            className="fb-volume-switcher-shell"
+            data-scrollable={publishedVolumes.length >= 4 ? 'true' : 'false'}
+          >
+            <nav
+              className="fb-cover-volume-switcher"
+              data-vol-count={publishedVolumes.length}
+              data-overflow-shelf={publishedVolumes.length >= 4 ? 'true' : 'false'}
+              aria-label="Published Anthology Volumes"
+            >
+              {publishedVolumes.map((vol) => {
+                const isActive = vol.volumeId === currentVolId;
+                const isVolArcade = isArcadeVolume(vol.volumeId, vol.editionLabel);
+                const numLabel = String(vol.issueNumber).padStart(2, '0');
+                const badgeLabel = vol.shortBadge ?? (isVolArcade ? 'Arcade' : `Vol. ${numLabel}`);
+                const volManifest = isActive ? manifest : loadedVolumeManifests?.[vol.volumeId];
+                const volTotal = isActive ? totalPages : (volManifest?.pages.length ?? vol.pageCount ?? 0);
+                const volSolved = isActive
+                  ? Math.min(volTotal || solvedCount, solvedCount)
+                  : countSolvedPagesForVolume({
+                      volumeId: vol.volumeId,
+                      manifest: volManifest,
+                      fallbackPageCount: volTotal,
+                    });
+                const tallyText = volTotal > 0 ? `${volSolved}/${volTotal}` : `${volSolved}`;
+                const showThumb = Boolean(vol.coverArtUrl && !failedTabThumbs[vol.volumeId]);
+                return (
+                  <button
+                    key={vol.volumeId}
+                    type="button"
+                    className="fb-btn fb-volume-tab fb-tabular"
+                    data-volume-id={vol.volumeId}
+                    data-active={isActive ? 'true' : 'false'}
+                    style={
+                      vol.accentHex
+                        ? ({ '--vol-accent': vol.accentHex } as React.CSSProperties)
+                        : undefined
+                    }
+                    aria-current={isActive ? 'true' : undefined}
+                    aria-label={`${badgeLabel}: ${vol.subtitle || vol.title} (${tallyText} solved)`}
+                    onClick={() => onSelectVolume(vol.volumeId)}
                   >
-                    {showThumb && vol.coverArtUrl ? (
-                      <img
-                        src={resolveAssetUrl(vol.coverArtUrl)}
-                        alt=""
-                        className="fb-volume-tab-thumb-img"
-                        onError={() =>
-                          setFailedTabThumbs((prev) => ({ ...prev, [vol.volumeId]: true }))
-                        }
-                      />
-                    ) : (
-                      <span className="fb-volume-tab-monogram">
-                        {getIssueRomanNumeral(vol.issueNumber)}
-                      </span>
-                    )}
-                  </span>
-                  <span className="fb-volume-tab-copy">
-                    <span className="fb-volume-tab-label">{badgeLabel}</span>
-                    <span className="fb-volume-tab-tally">{tallyText}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+                    <span
+                      className="fb-volume-tab-thumb"
+                      style={{ backgroundColor: vol.accentHex ?? '#1B6B6E' }}
+                      aria-hidden="true"
+                    >
+                      {showThumb && vol.coverArtUrl ? (
+                        <img
+                          src={resolveAssetUrl(vol.coverArtUrl)}
+                          alt=""
+                          className="fb-volume-tab-thumb-img"
+                          onError={() =>
+                            setFailedTabThumbs((prev) => ({ ...prev, [vol.volumeId]: true }))
+                          }
+                        />
+                      ) : (
+                        <span className="fb-volume-tab-monogram">
+                          {isVolArcade ? '★' : getIssueRomanNumeral(vol.issueNumber)}
+                        </span>
+                      )}
+                    </span>
+                    <span className="fb-volume-tab-copy">
+                      <span className="fb-volume-tab-label">{badgeLabel}</span>
+                      <span className="fb-volume-tab-tally">{tallyText}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
         )}
 
         <header className="fb-cover-masthead-wrap">

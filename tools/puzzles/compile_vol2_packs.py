@@ -29,6 +29,7 @@ SOLVER_DIR = REPO_ROOT / "tools" / "solvers"
 if str(SOLVER_DIR) not in sys.path:
     sys.path.insert(0, str(SOLVER_DIR))
 
+from solve_maze_zip import generate_perfect_maze, verify_perfect_maze  # noqa: E402
 from solve_word_ladder import load_dictionary  # noqa: E402
 from validate_cryptogram import validate_cryptogram_data  # noqa: E402
 
@@ -240,11 +241,23 @@ def main() -> int:
     }
     (vol2_dir / "v2-p08-word-ladder.json").write_text(json.dumps(p08, indent=2) + "\n", encoding="utf-8")
 
-    # 8. Maze (`v2-p10-maze.json`) & Zip (`v2-p10b-zip.json`)
+    # 8. Maze (`v2-p10-maze.json`) — [P0-SLOP-V2P11-MAZE] Crisp winding 8x8 Bottle-Harbor Reef Labyrinth!
+    # Wide adult-finger corridors (>= 38-44px on 360x660 Portrait AND 844x390 Landscape),
+    # strict spanning-tree uniqueness (solutionCount=1), tortuous >= 26-step route + dead-end coves!
     mz_bank = json.loads((bank_dir / "v2-maze-zip.json").read_text(encoding="utf-8"))
     mz_spec = pages_by_id["v2-p10-maze-zip"]
 
-    maze0 = mz_bank["mazes"][0]
+    maze0 = None
+    for cand_seed in range(202610, 202700):
+        try:
+            cand = generate_perfect_maze(8, 8, seed=cand_seed, river_bias=0.74)
+            steps = cand["metrics"]["solutionSteps"]
+            if 26 <= steps <= 32 and cand["metrics"]["deadEndRatio"] >= 0.20:
+                maze0 = cand
+                break
+        except RuntimeError:
+            continue
+    assert maze0 is not None, "Failed to generate qualifying 8x8 wide-corridor Bottle-Harbor Maze!"
     m_meta = mz_spec["puzzles"][0]
     walls_grid = _passages_to_wall_bitmasks(maze0["rows"], maze0["cols"], maze0["passages"])
     p10_maze = {
@@ -264,6 +277,7 @@ def main() -> int:
         "flavorNote": m_meta["completionToast"],
     }
     (vol2_dir / "v2-p10-maze.json").write_text(json.dumps(p10_maze, indent=2) + "\n", encoding="utf-8")
+    print(f"[PASS] v2-p10-maze (8x8 wide-corridor spanning tree): {maze0['metrics']}")
 
     zip0 = mz_bank["zips"][0]
     z_meta = mz_spec["puzzles"][1]

@@ -62,7 +62,7 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
   stateRef.current = state;
   const viewportRef = useRef<InteractivePaperViewportHandle | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isWhatsWrongSolved(state, puzzle));
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<WhatsWrongState | null | undefined>(savedState);
   const puffIdRef = useRef(1);
@@ -76,7 +76,7 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
     const next = hydrateWhatsWrongState(puzzle, savedState);
     setState(next);
     stateRef.current = next;
-    solvedFiredRef.current = externalSolved || isWhatsWrongSolved(next, puzzle);
+    solvedFiredRef.current = isWhatsWrongSolved(next, puzzle);
     setMissPuffs([]);
     setPulseTargetId(null);
     setCooldownRemainingMs(0);
@@ -96,7 +96,6 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
     if (
       prevSaved != null &&
       savedState == null &&
-      !externalSolved &&
       (stateRef.current.foundIds.length > 0 || solvedFiredRef.current)
     ) {
       solvedFiredRef.current = false;
@@ -157,7 +156,7 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
     return () => window.clearInterval(timer);
   }, [cooldownRemainingMs > 0]);
 
-  const isSolvedNow = externalSolved || isWhatsWrongSolved(state, puzzle);
+  const isSolvedNow = isWhatsWrongSolved(state, puzzle);
   const { found, total } = computeWhatsWrongProgress(state, puzzle);
 
   const lastFoundTarget: WhatsWrongTarget | null = useMemo(
@@ -243,7 +242,7 @@ export const WhatsWrongView: React.FC<PuzzlePageProps<WhatsWrongData, WhatsWrong
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
+        if (isWhatsWrongSolved(stateRef.current, puzzle)) return;
         const { state: next, target } = requestWhatsWrongHint(stateRef.current, puzzle);
         if (target) {
           onPlayFoley('hint_rustle');

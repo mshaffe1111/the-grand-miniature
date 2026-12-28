@@ -2,7 +2,7 @@
   "id": "v2-p06-cryptogram",
   "kind": "cryptogram",
   "title": "Message-in-a-Bottle Ciphers",
-  "subtitle": "Every letter stands consistently for one other letter (never itself)\u2014decode five pocket-press dispatches.",
+  "subtitle": "Monoalphabetic ciphers (no letter encodes itself)\u2014crack five dispatches.",
   "entries": [
     {
       "id": "cr01-pencil",
@@ -13,7 +13,7 @@
         "E",
         "T"
       ],
-      "hint": "Start with the two single-letter words, then spot a four-letter word hiding inside a five-letter word."
+      "hint": "Pin the two single-letter words first, then spot a 4-letter stem inside a 5-letter cousin."
     },
     {
       "id": "cr02-map",

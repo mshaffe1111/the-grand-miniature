@@ -49,6 +49,12 @@ const BOOKBINDER_CLOTH_BY_KIND: Record<PuzzleKind, string> = {
   codeword: 'linear-gradient(145deg, #3C2E24 0%, #5F4938 100%)',
   'word-ladder': 'linear-gradient(145deg, #5B3318 0%, #894E25 100%)',
   'maze-zip': 'linear-gradient(145deg, #1F4138 0%, #316456 100%)',
+  'letter-wheel': 'linear-gradient(145deg, #42254F 0%, #653C78 100%)',
+  'clockwork-bridges': 'linear-gradient(145deg, #123B40 0%, #1E5B63 100%)',
+  'gilded-calcudoku': 'linear-gradient(145deg, #4D310D 0%, #734B16 100%)',
+  'lantern-gallery': 'linear-gradient(145deg, #5C2C0A 0%, #8B4513 100%)',
+  'cross-wordle': 'linear-gradient(145deg, #19452C 0%, #266541 100%)',
+  'clockwork-jumble': 'linear-gradient(145deg, #632016 0%, #9A3424 100%)',
 };
 
 interface ResolvedArtCandidate {
@@ -80,6 +86,8 @@ function buildArtCandidates(
     const obj = cachedPuzzleData as Record<string, unknown>;
     if (typeof obj.imageUrl === 'string' && obj.imageUrl.trim()) {
       candidates.push({ src: resolveAssetUrl(obj.imageUrl.trim()) });
+    } else if (typeof obj.imageAUrl === 'string' && obj.imageAUrl.trim()) {
+      candidates.push({ src: resolveAssetUrl(obj.imageAUrl.trim()) });
     } else if (typeof obj.underlayUrl === 'string' && obj.underlayUrl.trim()) {
       candidates.push({
         src: resolveAssetUrl(obj.underlayUrl.trim()),

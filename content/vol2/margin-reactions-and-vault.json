@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 2,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Ship-in-a-Bottle Archipelago",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Peacock Teal (#1B6B6E) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v2-p01-spot-diff",
+      "pageNumber": 1,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "SPOTTED",
+      "reaction": "Every shifted pennant and regatta hull caught across both lenses."
+    },
+    {
+      "pageId": "v2-p02-hidden-pictures",
+      "pageNumber": 2,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "FOUND",
+      "reaction": "Telescope optics swept spotless—not one brass curio slipped past."
+    },
+    {
+      "pageId": "v2-p03-sudoku-mini",
+      "pageNumber": 3,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "BALANCED",
+      "reaction": "Compass-rose 6×6 locked clean—smooth water for your pencil."
+    },
+    {
+      "pageId": "v2-p04-sudoku-classic",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "NAVIGATED",
+      "reaction": "All eighty-one harbor squares tallied with zero wild guesses."
+    },
+    {
+      "pageId": "v2-p05-queens",
+      "pageNumber": 5,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "CROWNED",
+      "reaction": "Every island crowned cleanly—zero clashing diagonals on the reef."
+    },
+    {
+      "pageId": "v2-p06-cryptogram",
+      "pageNumber": 6,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "UNCORKED",
+      "reaction": "Bottle dispatch decoded—our harbor master tips his cap."
+    },
+    {
+      "pageId": "v2-p07-codeword",
+      "pageNumber": 7,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "DECODED",
+      "reaction": "Eighteen numbered letters cracked cold with zero written clues."
+    },
+    {
+      "pageId": "v2-p08-word-ladder",
+      "pageNumber": 8,
+      "inkAccentHex": "#266541",
+      "stampLabel": "DOCKED",
+      "reaction": "Island-hopping rungs bridged cleanly—one crisp swap per step."
+    },
+    {
+      "pageId": "v2-p09-letter-wheel",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "PANGRAMMED",
+      "reaction": "Brass astrolabe spun to perfection—pangram stamped in gold."
+    },
+    {
+      "pageId": "v2-p10-maze-zip",
+      "pageNumber": 10,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "TRACED",
+      "reaction": "Unbroken ink line threaded past every harbor buoy and channel."
+    },
+    {
+      "pageId": "v2-p11-coloring-jellyfish",
+      "pageNumber": 11,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "GLAZED",
+      "reaction": "Luminous glass jellyfish shaded clean—ready for the bottle shelf."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v2-bonus-classic-crossword",
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "TYPESET",
+      "reaction": "Seven-by-seven harbor bonus inked spotless from bow to stern."
+    },
+    {
+      "pageId": "v2-bonus-codeword",
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "CRACKED",
+      "reaction": "Bonus nautical cipher decoded—pure pattern instinct at work."
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol2-bottle-harbor-vault",
+    "vaultTitle": "The Bottle-Harbor Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five compass letters—then turn the cork lock.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["R", "C", "T", "A", "H"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v2-p01-spot-diff",
+        "dialPosition": 2,
+        "engravedLetter": "C",
+        "clueLine": "First letter of the glass-bottle Cork sealing the miniature tide."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v2-p02-hidden-pictures",
+        "dialPosition": 5,
+        "engravedLetter": "H",
+        "clueLine": "First letter of the sunlit Harbor glowing inside the brass tube."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v2-p03-sudoku-mini",
+        "dialPosition": 4,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the six-by-six Archipelago of numbered islets."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v2-p04-sudoku-classic",
+        "dialPosition": 1,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the miniature Regatta racing past the reef."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v2-p05-queens",
+        "dialPosition": 3,
+        "engravedLetter": "T",
+        "clueLine": "First letter of the rising Tide lapping around six crowned coves."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass rings sit in their home notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two gears clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches humming true—only one sly swap remains on the rim!",
+      "wrongWord": "Cork clasp holds tight—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what rolled nautical map guides every bottle-harbor skipper safely past the reef?",
+      "answer": "CHART",
+      "acceptedAnswers": ["CHART", "SEA CHART", "THE CHART"],
+      "hint": "Arrange R, C, T, A, H into a crisp five-letter navigator's map."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN ASTROLABE",
+      "headline": "THE BOTTLE HARBOR SALUTES!",
+      "epilogueNote": "The brass cork clicks free as every tiny clipper hoists golden pennants—your name is inked into the Royal Navigators' Ledger!",
+      "fullIssueHonors": {
+        "requiredPages": 11,
+        "stampLabel": "MASTER NAVIGATOR 11/11",
+        "note": "Every reef, crown, ladder, and bottle cipher in Issue No. 2 mastered—set course for the Brass Gramophone!"
+      }
+    }
+  }
+}

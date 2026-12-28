@@ -1,0 +1,131 @@
+{
+  "id": "v8-p11-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Montmartre Finale 7\u00d77: Salon Dessert",
+  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing DESSERT, CRESS, and EASEL\u2014fourteen crisp everyday words, zero repeats vs Vols 1\u20137.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "ARC####",
+    "MORE###",
+    "IDEAL##",
+    "DESSERT",
+    "##SEGUE",
+    "###LASS",
+    "####LET"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "ARC",
+      "clue": "Graceful curved ribbon of caramel spun from a fork"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "MORE",
+      "clue": "Polite salon request when a second brioche passes by"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "IDEAL",
+      "clue": "Spotless and perfectly suited\u2014like a 375\u00b0F pastry hearth"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "DESSERT",
+      "clue": "Sweet final course crowned by macarons and custard tarts"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "SEGUE",
+      "clue": "Smooth unhurried shift from dinner straight to espresso"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "LASS",
+      "clue": "Poetic Scottish word for a young woman"
+    },
+    {
+      "number": 13,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "LET",
+      "clue": "Permit graciously\u2014or a replayed tennis net serve"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "AMID",
+      "clue": "Surrounded warmly by\u2014as in '___ copper pots and steam'"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "RODE",
+      "clue": "Bicycled down Montmartre cobbles for dawn croissants"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CRESS",
+      "clue": "Peppery water-___ tucked into crisp afternoon tea sandwiches"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "EASEL",
+      "clue": "Wooden tripod frame favored by Parisian street painters"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "LEGAL",
+      "clue": "Authorized by the rulebook\u2014or classic yellow writing pad"
+    },
+    {
+      "number": 9,
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "RUSE",
+      "clue": "Clever decoy trick planted inside a Connections board"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "TEST",
+      "clue": "Taste-___ a fresh custard batch before afternoon service"
+    }
+  ]
+}

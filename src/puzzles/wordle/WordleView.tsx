@@ -6,6 +6,7 @@ import {
   type WordleData,
 } from '../../contracts';
 import { getWordleRankReaction, VOL1_LIVING_WORLD_WIT } from '../shared/livingWorldWit';
+import { getVol3WordleData } from '../shared/vol3ReplayBank';
 import {
   appendWordleChar,
   applyWordleHint,
@@ -44,7 +45,7 @@ const TILE_COLORS: Record<WordleTileEval, { bg: string; fg: string; border: stri
 };
 
 export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
-  puzzle,
+  puzzle: rawPuzzle,
   savedState,
   solved: externalSolved,
   viewportMode,
@@ -57,6 +58,7 @@ export const WordleView: React.FC<PuzzlePageProps<WordleData, WordleState>> = ({
   onSolved,
   registerHandle,
 }) => {
+  const puzzle = useMemo(() => getVol3WordleData(rawPuzzle), [rawPuzzle]);
   const [state, setState] = useState<WordleState>(() => hydrateWordleState(puzzle, savedState));
   // Tracks how many rows have fully finished flipping so keyboard keyStates update strictly AFTER tile #5!
   const [revealedRowCount, setRevealedRowCount] = useState<number>(() =>

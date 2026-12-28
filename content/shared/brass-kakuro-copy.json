@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumber": 29,
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "gameNumber": 29,
+  "type": "brass-kakuro",
+  "displayName": "Brass Kakuro",
+  "genreAnchor": "Kakuro / Cross-Sums",
+  "catalogEntry": {
+    "moodId": "clockwork-logic",
+    "hook": "Crack numeric crosswords with zero repeats",
+    "durationTag": "5–7 min",
+    "difficultyRange": "Clever–Master",
+    "tactileVerb": "Sum & Lock",
+    "touchMode": "custom-numpad"
+  },
+  "fieldGuide": {
+    "title": "How to Play Brass Kakuro",
+    "body": "Think crossword meets Sudoku: fill each white run with digits 1–9 totaling its angled brass clue, never repeating a digit in a run.",
+    "steps": [
+      "Read each diagonal brass clue: top-right sums Across, bottom-left sums Down.",
+      "Fill white cells with digits 1–9 totaling that clue with zero repeats.",
+      "Use crossing sums to narrow choices until every brass ledger balances."
+    ],
+    "proTip": "Memorize unique pairs: 3 is always 1+2, 4 is 1+3, and 17 is 8+9."
+  },
+  "livingWorldWit": {
+    "stampLabel": "BALANCED",
+    "inkAccentHex": "#1D4E89",
+    "textOnAccentHex": "#F7F3E9",
+    "noSpoilerOnLoss": true,
+    "startQuip": "Angled brass clues wait—time to balance every cross-sum.",
+    "halfwayQuip": "Half the cross-sums locked—watch those twin-cell intersections.",
+    "duplicateWarnQuip": "Same digit twice in one run—each brass lane stays unique.",
+    "sumWarnQuip": "That lane's total misses its brass clue—recheck the pairing.",
+    "nonSpoilerRetryLine": "One ledger run still disagrees—clear a cell and re-tally fresh."
+  },
+  "boardTitlesAndQuips": [
+    {
+      "id": "bk-01-escapement-tally",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "The Escapement Tally",
+      "solveQuip": "Every starter pair locked—1+2 and 8+9 never lie."
+    },
+    {
+      "id": "bk-02-spring-ledger",
+      "order": 2,
+      "difficulty": "breezy",
+      "title": "Mainspring Ledger",
+      "solveQuip": "Crisp crossing sums—every coil tallied to the exact digit."
+    },
+    {
+      "id": "bk-03-jewel-bearings",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Ruby Bearing Matrix",
+      "solveQuip": "Zero duplicate digits—balanced smooth as a ruby pivot."
+    },
+    {
+      "id": "bk-04-pendulum-sums",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Pendulum Cross-Sums",
+      "solveQuip": "Swings dead even across every row and column lane."
+    },
+    {
+      "id": "bk-05-caliper-grid",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Brass Caliper Grid",
+      "solveQuip": "Measured to the hairline—pure arithmetic deduction!"
+    },
+    {
+      "id": "bk-06-chronometer-vault",
+      "order": 6,
+      "difficulty": "spicy",
+      "title": "Chronometer Tally",
+      "solveQuip": "Long five-cell runs tamed without a single wild guess."
+    },
+    {
+      "id": "bk-07-gearbox-audit",
+      "order": 7,
+      "difficulty": "spicy",
+      "title": "The Gearbox Audit",
+      "solveQuip": "Every interlocking sum reconciled—the Chief Horologist bows."
+    },
+    {
+      "id": "bk-08-grand-horology",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Grand Horology Ledger",
+      "solveQuip": "Master cross-sum sheet balanced cold—stamp it in brass!"
+    }
+  ]
+}

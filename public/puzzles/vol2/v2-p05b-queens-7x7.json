@@ -2,7 +2,7 @@
   "id": "v2-p05b-queens-7x7",
   "kind": "queens",
   "title": "Seven-Reef Regatta (7\u00d77)",
-  "subtitle": "Meaty seven-region deduction\u2014spot the narrow single-row sandbar to unlock the whole chart.",
+  "subtitle": "Seven-region deduction\u2014spot the narrow row lock to crack the chart.",
   "size": 7,
   "regions": [
     [
@@ -87,5 +87,5 @@
     2,
     4
   ],
-  "flavorNote": "All seven islands crowned cleanly. Royal harbor etiquette preserved."
+  "flavorNote": "Seven islands crowned without a single diplomatic incident."
 }

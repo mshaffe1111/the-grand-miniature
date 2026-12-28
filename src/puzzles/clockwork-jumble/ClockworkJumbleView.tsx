@@ -9,6 +9,7 @@ import {
   applyJumbleHint,
   backspaceJumble,
   CLOCKWORK_JUMBLE_WIT,
+  computeJumbleKeyboardStates,
   computeJumbleProgressPercent,
   createInitialJumbleState,
   evaluateFocusedJumbleEntry,
@@ -30,7 +31,7 @@ export const ClockworkJumbleView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -49,7 +50,7 @@ export const ClockworkJumbleView: React.FC<
 
   const replayIndex = Math.min(Math.max(0, state.replayIndex ?? 0), Math.max(0, seedPool.length - 1));
   const activePuzzle = seedPool[replayIndex] ?? puzzle;
-  const isSolvedNow = state.solved || (replayIndex === 0 && externalSolved && state.undoStack.length === 0);
+  const isSolvedNow = state.solved;
   const isLostNow = !isSolvedNow && state.status === 'lost';
   const allWordsSolved = state.solvedWordIndices.length >= activePuzzle.words.length;
 
@@ -62,7 +63,11 @@ export const ClockworkJumbleView: React.FC<
   activePuzzleRef.current = activePuzzle;
   const solvedFiredRef = useRef(isSolvedNow);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<ClockworkJumbleState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
+  const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const punchlineCardRef = useRef<HTMLDivElement | null>(null);
+  const prevFocusKeyRef = useRef<string>('word:0');
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) window.clearTimeout(id);
@@ -87,10 +92,42 @@ export const ClockworkJumbleView: React.FC<
     activePuzzleRef.current = targetBoard;
     setShakingTarget(null);
     setNoticeText('');
-    solvedFiredRef.current = next.solved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = next.solved;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.solved ||
+      stateRef.current.status !== 'playing' ||
+      stateRef.current.solvedWordIndices.length > 0 ||
+      stateRef.current.wordInputs.some((w) => w.length > 0) ||
+      stateRef.current.lockedWordSlots.some((arr) => arr.length > 0) ||
+      stateRef.current.punchlineInput.length > 0 ||
+      stateRef.current.lockedPunchlineSlots.length > 0 ||
+      stateRef.current.hintsUsed > 0 ||
+      stateRef.current.undoStack.length > 0 ||
+      stateRef.current.replayIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      setShakingTarget(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      const firstBoard = seedPool[0] ?? puzzle;
+      const fresh = createInitialJumbleState(firstBoard, 0);
+      stateRef.current = fresh;
+      activePuzzleRef.current = firstBoard;
+      setState(fresh);
+      onStateChange(fresh, 0);
+    }
+  }, [clearTimers, onStateChange, puzzle, savedState, seedPool]);
 
   const showNotice = useCallback(
     (msg: string, ms = 2200) => {
@@ -132,7 +169,23 @@ export const ClockworkJumbleView: React.FC<
   const processOutcome = useCallback(
     (outcome: JumbleSubmitOutcome | null, nextState: ClockworkJumbleState) => {
       if (!outcome) {
-        persistState(nextState);
+        if (nextState !== stateRef.current) {
+          persistState(nextState);
+        }
+        return;
+      }
+      if (outcome.kind === 'ignored') {
+        if (nextState !== stateRef.current) {
+          stateRef.current = nextState;
+          setState(nextState);
+        }
+        return;
+      }
+      if (outcome.kind === 'invalid-letter') {
+        onPlayFoley('error_thud', { volume: 0.55 });
+        setShakingTarget(outcome.target);
+        schedule(() => setShakingTarget(null), 320);
+        showNotice(`"${outcome.char}" isn't in the remaining tiles.`, 1600);
         return;
       }
       if (outcome.kind === 'word-solved') {
@@ -168,14 +221,20 @@ export const ClockworkJumbleView: React.FC<
     [onPlayFoley, persistState, schedule, showNotice],
   );
 
-  // Publish Shell PaperKeyboard QWERTY spec (zero native <input>!)
+  const keyStates = useMemo(
+    () => computeJumbleKeyboardStates(state, activePuzzle),
+    [activePuzzle, state],
+  );
+
+  // Publish Shell PaperKeyboard QWERTY spec with live remaining-pool letter filtering (zero native <input>!)
   useEffect(() => {
     onKeyboardSpecChange({
       kind: isSolvedNow || isLostNow ? 'none' : 'qwerty',
+      keyStates,
       primaryActionLabel: 'ENTER',
       primaryActionId: 'ENTER',
     });
-  }, [isLostNow, isSolvedNow, onKeyboardSpecChange]);
+  }, [isLostNow, isSolvedNow, keyStates, onKeyboardSpecChange]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -231,8 +290,10 @@ export const ClockworkJumbleView: React.FC<
       if (stateRef.current.status !== 'playing') return;
       const puz = activePuzzleRef.current;
       if (ev.type === 'char') {
-        onPlayFoley('key_tap');
         const { state: next, outcome } = appendJumbleChar(stateRef.current, puz, ev.value);
+        if (next !== stateRef.current && outcome?.kind !== 'ignored') {
+          onPlayFoley('key_tap');
+        }
         processOutcome(outcome, next);
       } else if (ev.type === 'backspace') {
         const next = backspaceJumble(stateRef.current, ev.clearWord);
@@ -247,6 +308,66 @@ export const ClockworkJumbleView: React.FC<
     });
   }, [keyboardChannel, onPlayFoley, persistState, processOutcome]);
 
+  // Desktop PC keyboard ergonomics: Tab/Arrows switch Word 1..4 <-> Punchline, Space shuffles bank, A-Z/Backspace/Enter fallback outside BookShell
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (stateRef.current.status !== 'playing') return;
+      const puz = activePuzzleRef.current;
+
+      if (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey) ? -1 : 1;
+        const targets: Array<{ kind: 'word'; wordIndex: number } | { kind: 'punchline' }> = [
+          ...puz.words
+            .map((_, idx) => ({ kind: 'word' as const, wordIndex: idx }))
+            .filter((t) => !stateRef.current.solvedWordIndices.includes(t.wordIndex)),
+          { kind: 'punchline' as const },
+        ];
+        if (targets.length === 0) return;
+        const curIdx = targets.findIndex((t) =>
+          t.kind === 'punchline'
+            ? stateRef.current.focus.kind === 'punchline'
+            : stateRef.current.focus.kind === 'word' &&
+              stateRef.current.focus.wordIndex === t.wordIndex,
+        );
+        const nextFocus = targets[(curIdx + dir + targets.length) % targets.length];
+        onPlayFoley('ui_click');
+        persistState(setJumbleFocus(stateRef.current, puz, nextFocus));
+        return;
+      }
+
+      if (e.key === ' ' && stateRef.current.focus.kind === 'punchline') {
+        e.preventDefault();
+        onPlayFoley('page_flip');
+        persistState(shuffleJumbleBank(stateRef.current));
+        return;
+      }
+
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        const { state: next, outcome } = appendJumbleChar(stateRef.current, puz, e.key);
+        if (next !== stateRef.current && outcome?.kind !== 'ignored') {
+          onPlayFoley('key_tap');
+        }
+        processOutcome(outcome, next);
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        const next = backspaceJumble(stateRef.current, false);
+        if (next !== stateRef.current) {
+          onPlayFoley('key_backspace');
+          persistState(next);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const { state: next, outcome } = evaluateFocusedJumbleEntry(stateRef.current, puz);
+        processOutcome(outcome, next);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onPlayFoley, persistState, processOutcome]);
+
   const handleRetrySet = useCallback(() => {
     clearTimers();
     solvedFiredRef.current = false;
@@ -254,8 +375,13 @@ export const ClockworkJumbleView: React.FC<
     setNoticeText('');
     startedAtRef.current = Date.now();
     onPlayFoley('page_flip');
-    persistState(createInitialJumbleState(activePuzzleRef.current, replayIndex), activePuzzleRef.current);
-  }, [clearTimers, onPlayFoley, persistState, replayIndex]);
+    const targetBoard = activePuzzleRef.current;
+    const targetIdx = Math.min(
+      Math.max(0, stateRef.current.replayIndex ?? 0),
+      Math.max(0, seedPool.length - 1),
+    );
+    persistState(createInitialJumbleState(targetBoard, targetIdx), targetBoard);
+  }, [clearTimers, onPlayFoley, persistState, seedPool.length]);
 
   const handlePlayNextJumble = useCallback(() => {
     if (seedPool.length <= 1) return;
@@ -322,27 +448,51 @@ export const ClockworkJumbleView: React.FC<
     return used;
   }, [orderedBankGears, state.punchlineInput]);
 
+  // Auto-scroll focused word row or final punchline card into view when focus transitions
+  useEffect(() => {
+    const focusKey =
+      state.focus.kind === 'punchline' ? 'punchline' : `word:${state.focus.wordIndex}`;
+    if (focusKey === prevFocusKeyRef.current) return;
+    prevFocusKeyRef.current = focusKey;
+    const targetEl =
+      state.focus.kind === 'punchline'
+        ? punchlineCardRef.current
+        : rowRefs.current[state.focus.wordIndex] ?? null;
+    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [state.focus]);
+
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const punchTotalLen = getCanonicalPunchlineLetters(activePuzzle).length;
+  const tileSizeW = isTight ? 40 : 44;
+  const tileSizeH = 40;
+  const slotSizeW = isTight ? 36 : 38;
+  const slotSizeH = isTight || isLandscape ? 32 : 34;
 
   return (
     <div
+      data-jumble-stage="true"
       style={{
         display: 'flex',
-        flexDirection: isLandscape ? 'row' : 'column',
-        alignItems: isLandscape ? 'stretch' : 'center',
-        justifyContent: isLandscape ? 'center' : 'flex-start',
-        gap: isLandscape ? '10px' : isTight ? '5px' : '7px',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        gap: isTight || isLandscape ? '6px' : '8px',
         width: '100%',
         height: '100%',
-        padding: isTight ? '3px 6px' : '6px 8px',
+        paddingTop: isTight || isLandscape ? '4px' : '6px',
+        paddingBottom: '12px',
+        paddingLeft: isTight ? '5px' : '8px',
+        paddingRight: isTight ? '5px' : '8px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
-        overflow: 'hidden',
+        overflowY: 'auto',
+        overflowX: 'hidden',
       }}
     >
       <style>{`
@@ -354,12 +504,12 @@ export const ClockworkJumbleView: React.FC<
         }
       `}</style>
 
-      {/* Top/Left: 4 Scrambled Brass-Gear Word Rows inside Walnut & Brass Collector Tray */}
+      {/* Top: 4 Stacked Scrambled Brass-Gear Word Cards inside Walnut & Brass Collector Tray */}
       <div
         data-bezel="walnut-brass"
         style={{
-          width: isLandscape ? '52%' : '100%',
-          maxWidth: isLandscape ? '380px' : '420px',
+          width: '100%',
+          maxWidth: '420px',
           padding: isTight || isLandscape ? '4px' : '6px',
           boxSizing: 'border-box',
           background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
@@ -377,10 +527,11 @@ export const ClockworkJumbleView: React.FC<
             borderWidth: '1px',
             borderStyle: 'solid',
             borderColor: '#9B7426',
-            padding: isTight || isLandscape ? '4px 6px' : '6px 8px',
+            padding: isTight || isLandscape ? '4px 5px' : '6px 7px',
+            boxSizing: 'border-box',
             display: 'flex',
             flexDirection: 'column',
-            gap: isTight || isLandscape ? '4px' : '6px',
+            gap: isTight || isLandscape ? '5px' : '6px',
           }}
         >
           {activePuzzle.words.map((item, wIdx) => {
@@ -388,6 +539,7 @@ export const ClockworkJumbleView: React.FC<
             const isActive =
               state.status === 'playing' && state.focus.kind === 'word' && state.focus.wordIndex === wIdx;
             const inputStr = wordSolved ? item.word.toUpperCase() : state.wordInputs[wIdx] ?? '';
+            const lockedSlots = state.lockedWordSlots[wIdx] ?? [];
             const isShaking = shakingTarget === wIdx;
 
             // Compute used letter counts so tapping scrambled brass tiles dims used tiles cleanly
@@ -403,6 +555,9 @@ export const ClockworkJumbleView: React.FC<
             return (
               <div
                 key={wIdx}
+                ref={(el) => {
+                  rowRefs.current[wIdx] = el;
+                }}
                 data-jumble-row={wIdx}
                 data-jumble-word-solved={wordSolved ? 'true' : 'false'}
                 onClick={() => {
@@ -413,10 +568,13 @@ export const ClockworkJumbleView: React.FC<
                 }}
                 style={{
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '6px',
-                  padding: '3px 5px',
+                  justifyContent: 'center',
+                  gap: isTight || isLandscape ? '4px' : '5px',
+                  padding: isTight || isLandscape ? '4px 4px' : '5px 6px',
+                  boxSizing: 'border-box',
+                  width: '100%',
                   backgroundColor: wordSolved
                     ? '#E6F3EB'
                     : isActive
@@ -433,8 +591,17 @@ export const ClockworkJumbleView: React.FC<
                   animation: isShaking ? 'fb-cj-shake 340ms ease-in-out' : 'none',
                 }}
               >
-                {/* Scrambled Brass Clue Tiles (1-tap direct letter drop!) */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}>
+                {/* Line 1: Scrambled Brass Clue Tiles (stacked cleanly ABOVE answer slots — >= 40px finger targets!) */}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: isTight ? '4px' : '5px',
+                    width: '100%',
+                    flexWrap: 'nowrap',
+                  }}
+                >
                   {item.scrambled.toUpperCase().split('').map((ch, sIdx) => {
                     const consumed = wordSolved || usedScramblePositions.has(sIdx);
                     return (
@@ -446,26 +613,33 @@ export const ClockworkJumbleView: React.FC<
                         onClick={(e) => {
                           e.stopPropagation();
                           if (consumed || state.status !== 'playing') return;
-                          onPlayFoley('key_tap');
                           const focused = setJumbleFocus(stateRef.current, activePuzzle, {
                             kind: 'word',
                             wordIndex: wIdx,
                           });
-                          const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, ch);
+                          const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, ch, true);
+                          if (next !== focused && outcome?.kind !== 'ignored') {
+                            onPlayFoley('key_tap');
+                          }
                           processOutcome(outcome, next);
                         }}
                         style={{
-                          minWidth: isTight ? '22px' : '24px',
-                          minHeight: '34px',
-                          padding: '0 2px',
-                          borderWidth: '1px',
+                          width: `${tileSizeW}px`,
+                          minWidth: `${tileSizeW}px`,
+                          height: `${tileSizeH}px`,
+                          minHeight: `${tileSizeH}px`,
+                          padding: 0,
+                          boxSizing: 'border-box',
+                          borderWidth: '1.5px',
                           borderStyle: 'solid',
                           borderColor: consumed ? '#D4CBB8' : '#9B7426',
+                          borderRadius: '3px',
                           backgroundColor: consumed ? '#EFE9DA' : '#F3E4BE',
                           color: consumed ? '#9A9182' : PRINT_PALETTE.ink,
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                          fontSize: '12.5px',
+                          fontSize: '16px',
                           fontWeight: 800,
+                          lineHeight: 1,
                           cursor: consumed ? 'default' : 'pointer',
                         }}
                       >
@@ -475,45 +649,66 @@ export const ClockworkJumbleView: React.FC<
                   })}
                 </div>
 
-                {/* Engraved Answer Slots with Circled Antique-Brass Gear Rings */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                {/* Line 2: Engraved Answer Slots with Circled Antique-Brass Gear Rings & Hint-Locked Gold */}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: isTight ? '5px' : '6px',
+                    width: '100%',
+                  }}
+                >
                   {Array.from({ length: item.word.length }, (_, cIdx) => {
                     const isCircled = item.circledIndices.includes(cIdx);
                     const ch = inputStr[cIdx] ?? '';
+                    const isHintLocked = !wordSolved && lockedSlots.includes(cIdx);
                     const isCaret = isActive && cIdx === inputStr.length;
                     return (
                       <span
                         key={cIdx}
+                        data-jumble-slot={`${wIdx}:${cIdx}`}
                         data-circled-slot={isCircled ? 'true' : undefined}
+                        data-hint-locked={isHintLocked ? 'true' : undefined}
                         style={{
-                          width: isTight ? '22px' : '25px',
-                          height: isTight ? '24px' : '26px',
-                          borderRadius: isCircled ? '50%' : '2px',
-                          borderWidth: isCircled ? '2px' : '1.5px',
+                          width: `${isCircled ? slotSizeH : slotSizeW}px`,
+                          height: `${slotSizeH}px`,
+                          boxSizing: 'border-box',
+                          borderRadius: isCircled ? '50%' : '3px',
+                          borderWidth: isHintLocked || isCircled ? '2px' : '1.5px',
                           borderStyle: 'solid',
                           borderColor: wordSolved
                             ? isCircled
                               ? '#C9A045'
                               : PRINT_PALETTE.pressGreen
-                            : isCaret
-                              ? PRINT_PALETTE.cobalt
-                              : isCircled
-                                ? '#9B7426'
-                                : '#ACA08C',
+                            : isHintLocked
+                              ? '#B8860B'
+                              : isCaret
+                                ? PRINT_PALETTE.cobalt
+                                : isCircled
+                                  ? '#9B7426'
+                                  : '#ACA08C',
                           backgroundColor: wordSolved
                             ? isCircled
                               ? '#F9E7B2'
                               : '#FFFFFF'
-                            : isCircled
-                              ? '#FBF4E2'
-                              : PRINT_PALETTE.paper,
+                            : isHintLocked
+                              ? '#FBF0CC'
+                              : isCircled
+                                ? '#FBF4E2'
+                                : PRINT_PALETTE.paper,
+                          boxShadow: isHintLocked ? 'inset 0 0 0 1px #EAD07E' : 'none',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                          fontSize: '13.5px',
+                          fontSize: '16px',
                           fontWeight: 800,
-                          color: wordSolved ? PRINT_PALETTE.pressGreen : PRINT_PALETTE.ink,
+                          color: wordSolved
+                            ? PRINT_PALETTE.pressGreen
+                            : isHintLocked
+                              ? '#5A3E10'
+                              : PRINT_PALETTE.ink,
                         }}
                       >
                         {ch}
@@ -527,12 +722,14 @@ export const ClockworkJumbleView: React.FC<
         </div>
       </div>
 
-      {/* Bottom/Right: Witty Pun Riddle Card & Circled Brass Gear Tray */}
+      {/* Bottom: Witty Pun Riddle Card & Circled Brass Gear Tray */}
       <div
+        ref={punchlineCardRef}
+        data-jumble-punchline-card="true"
         style={{
-          width: isLandscape ? '46%' : '100%',
-          maxWidth: isLandscape ? '360px' : '420px',
-          padding: isTight ? '6px 8px' : '8px 10px',
+          width: '100%',
+          maxWidth: '420px',
+          padding: isTight || isLandscape ? '6px 8px' : '8px 10px',
           boxSizing: 'border-box',
           backgroundColor: PRINT_PALETTE.paperWarm,
           borderWidth: '1.5px',
@@ -543,6 +740,7 @@ export const ClockworkJumbleView: React.FC<
           alignItems: 'center',
           justifyContent: 'center',
           gap: '5px',
+          flexShrink: 0,
         }}
       >
         <div
@@ -596,15 +794,17 @@ export const ClockworkJumbleView: React.FC<
               : isLostNow
                 ? ''
                 : state.punchlineInput;
-            const slotW = punchTotalLen >= 8 ? 24 : 27;
+            const slotW = punchTotalLen >= 8 ? 28 : 32;
             return activePuzzle.punchlinePattern.map((len, gIdx) => {
               const start = offset;
               offset += len;
               return (
-                <div key={gIdx} style={{ display: 'inline-flex', gap: '3px' }}>
+                <div key={gIdx} style={{ display: 'inline-flex', gap: '4px' }}>
                   {Array.from({ length: len }, (_, cIdx) => {
                     const globalIdx = start + cIdx;
                     const ch = visibleLetters[globalIdx] ?? '';
+                    const isHintLocked =
+                      !isSolvedNow && !isLostNow && state.lockedPunchlineSlots.includes(globalIdx);
                     const isCaret =
                       state.status === 'playing' &&
                       state.focus.kind === 'punchline' &&
@@ -612,23 +812,31 @@ export const ClockworkJumbleView: React.FC<
                     return (
                       <span
                         key={cIdx}
+                        data-hint-locked={isHintLocked ? 'true' : undefined}
                         style={{
                           width: `${slotW}px`,
-                          height: '28px',
+                          height: '30px',
                           borderBottomWidth: '2.5px',
                           borderBottomStyle: 'solid',
                           borderBottomColor: isSolvedNow
                             ? PRINT_PALETTE.pressGreen
-                            : isCaret
-                              ? PRINT_PALETTE.cobalt
-                              : '#735318',
+                            : isHintLocked
+                              ? '#B8860B'
+                              : isCaret
+                                ? PRINT_PALETTE.cobalt
+                                : '#735318',
+                          backgroundColor: isHintLocked ? '#FBF0CC' : 'transparent',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontFamily: PRINT_TYPOGRAPHY.displayFamily,
                           fontSize: '16px',
                           fontWeight: 900,
-                          color: isSolvedNow ? PRINT_PALETTE.pressGreen : PRINT_PALETTE.ink,
+                          color: isSolvedNow
+                            ? PRINT_PALETTE.pressGreen
+                            : isHintLocked
+                              ? '#5A3E10'
+                              : PRINT_PALETTE.ink,
                         }}
                       >
                         {ch}
@@ -649,7 +857,7 @@ export const ClockworkJumbleView: React.FC<
               alignItems: 'center',
               justifyContent: 'center',
               flexWrap: 'wrap',
-              gap: '4px',
+              gap: '5px',
               marginTop: '2px',
             }}
           >
@@ -663,14 +871,16 @@ export const ClockworkJumbleView: React.FC<
                   data-bank-gear={g.bankIdx}
                   onClick={() => {
                     if (!g.unlocked || isUsed) return;
-                    onPlayFoley('key_tap');
                     const focused = setJumbleFocus(stateRef.current, activePuzzle, { kind: 'punchline' });
-                    const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, g.letter);
+                    const { state: next, outcome } = appendJumbleChar(focused, activePuzzle, g.letter, true);
+                    if (next !== focused && outcome?.kind !== 'ignored') {
+                      onPlayFoley('key_tap');
+                    }
                     processOutcome(outcome, next);
                   }}
                   style={{
-                    minWidth: '30px',
-                    minHeight: '34px',
+                    minWidth: '38px',
+                    minHeight: '40px',
                     borderRadius: '50%',
                     borderWidth: '1.5px',
                     borderStyle: 'solid',
@@ -682,7 +892,7 @@ export const ClockworkJumbleView: React.FC<
                         : '#F9E7B2',
                     color: g.unlocked && !isUsed ? '#5A3E10' : '#9A9182',
                     fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                    fontSize: '13.5px',
+                    fontSize: '15px',
                     fontWeight: 900,
                     cursor: g.unlocked && !isUsed ? 'pointer' : 'default',
                   }}
@@ -782,7 +992,11 @@ export const ClockworkJumbleView: React.FC<
                   cursor: 'pointer',
                 }}
               >
-                {replayIndex + 1 < seedPool.length ? 'Next Jumble →' : 'Replay First Jumble →'}
+                {isLostNow
+                  ? 'Try Another Board →'
+                  : replayIndex + 1 < seedPool.length
+                    ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
+                    : `Replay Board (1/${seedPool.length}) →`}
               </button>
             )}
           </div>

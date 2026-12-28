@@ -223,4 +223,74 @@ describe('Word Search Engine (8-Way Magnetic Snap & Hysteresis)', () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it('locks [P1-MAJOR-P06-LANDSCAPE]: folds title & found counter into right WORDS | CLUES column and expands 10x10 cells to >=32px', () => {
+    const noopChannel: KeyboardInputChannel = {
+      subscribe: () => () => undefined,
+      emit: () => undefined,
+    };
+    const tenByTen: WordSearchData = {
+      id: 'p06-word-search-apron',
+      kind: 'word-search',
+      title: "Watchmaker's Apron Pockets",
+      theme: "Watchmaker's Apron Pockets",
+      editorialIntro: 'Find all hidden brass bench tools.',
+      revealToast: 'All tools located!',
+      rows: 10,
+      cols: 10,
+      grid: Array.from({ length: 10 }, () => 'ABCDEFGHIJ'),
+      words: [
+        { word: 'ABCDE', startRow: 0, startCol: 0, endRow: 0, endCol: 4, highlightHex: '#D49A2A' },
+      ],
+    };
+
+    const onContextStripChange = vi.fn();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(WordSearchView, {
+          puzzle: tenByTen,
+          savedState: null,
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    // Context strip suppressed in Landscape so Shell doesn't reserve a redundant floating right box
+    expect(onContextStripChange.mock.calls.at(-1)?.[0]).toBeNull();
+    // Title & found counter live right inside the top of the right-hand WORDS | CLUES ledger
+    const header = container.querySelector('[data-ws-landscape-header="true"]');
+    expect(header?.textContent).toContain("Watchmaker's Apron Pockets");
+    expect(header?.textContent).toContain('0 / 1');
+    // 10x10 grid cells render at >= 32px (fallback 33px -> 330px grid)
+    const grid = container.querySelector<HTMLElement>('[role="grid"]');
+    expect(grid).not.toBeNull();
+    expect(parseInt(grid!.style.width, 10)).toBeGreaterThanOrEqual(320);
+
+    // Pass 14 [P1-P06-LANDSCAPE]: Verify even when BookShell's 248px right workbench narrows
+    // stageBox to 528x356 on 844x390 landscape, 10x10 cells still reach 32x32px (320px grid) instead of 26px!
+    const stageEl = container.firstElementChild as HTMLElement;
+    Object.defineProperty(stageEl, 'clientWidth', { configurable: true, value: 528 });
+    Object.defineProperty(stageEl, 'clientHeight', { configurable: true, value: 356 });
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    const gridAfterResize = container.querySelector<HTMLElement>('[role="grid"]');
+    expect(parseInt(gridAfterResize!.style.width, 10)).toBeGreaterThanOrEqual(310);
+
+    act(() => root.unmount());
+    container.remove();
+  });
 });

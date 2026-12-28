@@ -6,17 +6,17 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import type { ViewportMode } from '../contracts/puzzle';
-import { getGenreTheme, type ShellPuzzleKind } from './genreTheme';
+import type { PuzzleKind, ViewportMode } from '../contracts/puzzle';
+import { getGenreTheme } from './genreTheme';
 import { getHowToPlayGuide } from './howToPlayGuides';
 
 export interface HowToPlaySheetProps {
-  puzzleKind: ShellPuzzleKind;
+  puzzleKind: PuzzleKind;
   viewportMode: ViewportMode;
   onClose: () => void;
 }
 
-const HowToPlayDiagram: React.FC<{ kind: ShellPuzzleKind; primaryHex: string }> = ({
+const HowToPlayDiagram: React.FC<{ kind: PuzzleKind; primaryHex: string }> = ({
   kind,
   primaryHex,
 }) => {
@@ -802,13 +802,13 @@ const HowToPlayDiagram: React.FC<{ kind: ShellPuzzleKind; primaryHex: string }> 
             </g>
           ))}
           <text x="214" y="28" textAnchor="middle" fill="#266541" fontSize="11.5" fontWeight="800">
-            ✓ Shared Junction
+            ⇄ Swap Tiles
           </text>
           <text x="214" y="47" textAnchor="middle" fill="#1C1B19" fontSize="11" fontWeight="700">
-            Across + Down
+            6 Crossing Words
           </text>
           <text x="140" y="81" textAnchor="middle" fill="#4A4E54" fontSize="11.2" fontWeight="700">
-            Lock crossing letters to crack both words!
+            Swap tiles to lock every crossing word in emerald!
           </text>
         </svg>
       );

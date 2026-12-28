@@ -47,7 +47,7 @@ export const ClockworkBridgesView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -93,9 +93,10 @@ export const ClockworkBridgesView: React.FC<
   activePuzzleRef.current = activePuzzle;
   const graphRef = useRef(graph);
   graphRef.current = graph;
-  const solvedFiredRef = useRef(externalSolved || evaluation.isSolved);
+  const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<ClockworkBridgesState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
 
   const dragRef = useRef<{
@@ -175,11 +176,39 @@ export const ClockworkBridgesView: React.FC<
     setBlockedFlashKeys([]);
     setHintPulseKey(null);
     setNoticeText('');
-    solvedFiredRef.current = evaluateClockworkBridges(next, targetBoard).isSolved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = evaluateClockworkBridges(next, targetBoard).isSolved;
     halfwayFiredRef.current = false;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      Object.keys(stateRef.current.bridges).length > 0 ||
+      stateRef.current.undoStack.length > 0 ||
+      stateRef.current.replayIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setSelectedIslandId(null);
+      setDragPreview(null);
+      setBlockedFlashKeys([]);
+      setHintPulseKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      const firstBoard = seedPool[0] ?? puzzle;
+      const fresh = createInitialClockworkState(0);
+      stateRef.current = fresh;
+      activePuzzleRef.current = firstBoard;
+      setState(fresh);
+    }
+  }, [clearTimers, puzzle, savedState, seedPool]);
 
   // Direct-grid manipulation — zero OS or bottom keyboard needed
   useEffect(() => {
@@ -920,7 +949,9 @@ export const ClockworkBridgesView: React.FC<
               cursor: 'pointer',
             }}
           >
-            {replayIndex + 1 < seedPool.length ? 'Next Escapement →' : 'Replay First Board →'}
+            {replayIndex + 1 < seedPool.length
+              ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
+              : `Replay Board (1/${seedPool.length}) →`}
           </button>
         )}
       </div>

@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import type { WhatsWrongData } from '../../src/contracts';
+// @vitest-environment jsdom
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { KeyboardInputChannel, PuzzleEngineHandle, WhatsWrongData } from '../../src/contracts';
+import { WhatsWrongView } from '../../src/puzzles/whats-wrong/WhatsWrongView';
 import {
   buildHandDrawnCirclePath,
   clampOverlayCircle,
@@ -10,6 +14,13 @@ import {
   requestWhatsWrongHint,
   WHATS_WRONG_ANTI_MASH,
 } from '../../src/puzzles/whats-wrong/engine';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const NOOP_CHANNEL: KeyboardInputChannel = {
+  subscribe: () => () => undefined,
+  emit: () => undefined,
+};
 
 const SAMPLE_SCENE: WhatsWrongData = {
   id: 'test-whats-wrong',
@@ -130,5 +141,103 @@ describe("What's Wrong With This Picture Engine", () => {
     expect(edge.cx + edge.r).toBeLessThanOrEqual(vbW * 0.98 + 0.01);
     expect(edge.cy - edge.r).toBeGreaterThanOrEqual(vbH * 0.02 - 0.01);
     expect(edge.cy + edge.r).toBeLessThanOrEqual(vbH * 0.98 + 0.01);
+  });
+});
+
+describe("WhatsWrongView Round 9 Regression Locks ([P0-BLOCKER-P02-HINTLOCK] & [P1-MAJOR-P02-HINTOFFSET])", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it('restores canHint: true immediately after Play Again (handle.reset() and savedState: null)', () => {
+    const onCapabilitiesChange = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+    const solvedState = {
+      ...createInitialWhatsWrongState(),
+      foundIds: ['toaster-ice', 'upside-clock'],
+      lastFoundId: 'upside-clock',
+    };
+
+    const renderView = (savedState: typeof solvedState | null, solved: boolean, key = 'p02-run-1') => {
+      act(() => {
+        root.render(
+          React.createElement(WhatsWrongView, {
+            key,
+            puzzle: SAMPLE_SCENE,
+            savedState,
+            solved,
+            viewportMode: 'portrait',
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange: vi.fn(),
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange,
+            onContextStripChange: vi.fn(),
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: (h) => {
+              handle = h;
+            },
+          }),
+        );
+      });
+    };
+
+    // 1. Mount already solved -> canHint should be false
+    renderView(solvedState, true, 'p02-run-1');
+    const initialCaps = onCapabilitiesChange.mock.calls.at(-1)?.[0];
+    expect(initialCaps?.canHint).toBe(false);
+
+    // 2. Shell calls Play Again (handle.reset()) -> canHint immediately flips back to true even while solved prop is true!
+    act(() => {
+      handle!.reset();
+    });
+    const afterResetCaps = onCapabilitiesChange.mock.calls.at(-1)?.[0];
+    expect(afterResetCaps?.canHint).toBe(true);
+
+    // 3. Fresh mount with solvedState -> canHint false, then Shell clears savedState to null on SAME mount -> canHint flips back to true!
+    renderView(solvedState, true, 'p02-run-2');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+    renderView(null, false, 'p02-run-2');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+
+    // 4. Requesting a Hint now succeeds cleanly and triggers hint_rustle
+    const onPlayFoley = vi.fn();
+    act(() => {
+      root.render(
+        React.createElement(WhatsWrongView, {
+          key: 'p02-run-2',
+          puzzle: SAMPLE_SCENE,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange,
+          onContextStripChange: vi.fn(),
+          onPlayFoley,
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+    act(() => {
+      handle!.requestHint();
+    });
+    expect(onPlayFoley).toHaveBeenCalledWith('hint_rustle');
   });
 });

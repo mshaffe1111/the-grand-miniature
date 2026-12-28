@@ -7,40 +7,14 @@
  * and full multi-step Undo/Redo (including post-solve).
  */
 
+import type { CrossWordleClueEntry, CrossWordleData } from '../../contracts';
 import bonusGamesSeed from '../../../content/shared/bonus-games-seed.json';
+import { getArcadeBonusCrossWordleBoards } from '../shared/arcadeExtraBank';
+
+export type { CrossWordleClueEntry, CrossWordleData };
 
 export type CrossWordleTileFeedback = '#' | 'G' | 'Y' | 'X';
 export type CrossWordleStatus = 'playing' | 'won' | 'lost';
-
-export interface CrossWordleClueEntry {
-  row?: number;
-  col?: number;
-  word: string;
-  clue: string;
-}
-
-export interface CrossWordleData {
-  id: string;
-  kind?: 'cross-wordle';
-  order?: number;
-  difficulty?: string;
-  title: string;
-  subtitle: string;
-  rows: number;
-  cols: number;
-  screwCells: [number, number][];
-  lockedAnchorCells?: [number, number][];
-  parSwaps: number;
-  minSwaps: number;
-  startGrid: string[];
-  initialFeedback?: string[];
-  solutionGrid: string[];
-  words: {
-    across: CrossWordleClueEntry[];
-    down: CrossWordleClueEntry[];
-  };
-  revealToast?: string;
-}
 
 export interface CrossWordleSnapshot {
   grid: string[][];
@@ -118,11 +92,26 @@ export function getCrossWordleSeedPool(primary?: CrossWordleData): CrossWordleDa
     ...raw,
     kind: 'cross-wordle',
   }));
-  if (!primary) return seeded;
-  const idx = seeded.findIndex((p) => p.id === primary.id);
-  if (idx === 0) return seeded;
-  if (idx > 0) return [primary, ...seeded.filter((p) => p.id !== primary.id)];
-  return [primary, ...seeded];
+  const extras = getArcadeBonusCrossWordleBoards();
+  const combined: CrossWordleData[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (board: CrossWordleData) => {
+    if (!board || !board.id || !Array.isArray(board.startGrid) || board.startGrid.length === 0) return;
+    if (seen.has(board.id)) return;
+    seen.add(board.id);
+    const { boards: _ignored, ...rest } = board;
+    combined.push({ ...rest, kind: 'cross-wordle' });
+  };
+  if (primary) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
+      for (const b of primary.boards) pushUnique({ ...b, kind: 'cross-wordle' });
+    } else {
+      pushUnique(primary);
+    }
+  }
+  for (const b of seeded) pushUnique(b);
+  for (const b of extras) pushUnique(b);
+  return combined;
 }
 
 function parseGrid(lines: string[]): string[][] {
@@ -400,7 +389,14 @@ export function computeCrossWordleProgressPercent(
 ): number {
   const ev = evaluateCrossWordle(state, puzzle);
   if (ev.isSolved) return 100;
-  const initialGreens = puzzle.lockedAnchorCells?.length ?? 5;
+  const startFb = computeCrossWordleFeedback(parseGrid(puzzle.startGrid), puzzle.solutionGrid);
+  let startGreens = 0;
+  for (const row of startFb) {
+    for (const cell of row) {
+      if (cell === 'G') startGreens++;
+    }
+  }
+  const initialGreens = Math.max(startGreens, puzzle.lockedAnchorCells?.length ?? 0);
   const denom = Math.max(1, ev.totalLetterTiles - initialGreens);
   const progress = Math.max(0, ev.greenCount - initialGreens) / denom;
   return Math.min(95, Math.round(progress * 100));

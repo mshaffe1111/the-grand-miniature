@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 9,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Snowglobe Clocktower Chalet",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Sapphire Night (#1D4E89) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v9-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "CHIMED",
+      "reaction": "Wooly chalet five-by-five squared crisp above the snowdrifts."
+    },
+    {
+      "pageId": "v9-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten snowglobe pranks caught before the cuckoo popped out!"
+    },
+    {
+      "pageId": "v9-p03-coloring-alpine-folk",
+      "pageNumber": 3,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CARVED",
+      "reaction": "Swiss folk-cut edelweiss shaded bright for the chalet wall."
+    },
+    {
+      "pageId": "v9-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "WOUND",
+      "reaction": "Carved cuckoo clock emerged sharp—zero wild taps, pure logic."
+    },
+    {
+      "pageId": "v9-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "LOGGED",
+      "reaction": "Five-letter winter folio stamped warm beside the copper kettle."
+    },
+    {
+      "pageId": "v9-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "TRACKED",
+      "reaction": "All eight alpine curios circled once through fresh snowfall."
+    },
+    {
+      "pageId": "v9-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "HAULED",
+      "reaction": "Brass funicular brakes held fast—smooth summit arrival!"
+    },
+    {
+      "pageId": "v9-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "Sixteen chalet tiles grouped spotless—zero wintry decoys won."
+    },
+    {
+      "pageId": "v9-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "CRACKED",
+      "reaction": "Five alpine sight-puns solved cold while snowflakes swirled."
+    },
+    {
+      "pageId": "v9-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "SOLVED",
+      "reaction": "Cuckoo cork removed—Lukas will have to buy brass earplugs!"
+    },
+    {
+      "pageId": "v9-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#266541",
+      "stampLabel": "SUMMITED",
+      "reaction": "Seven-by-seven Emerald Pines inked crisp beneath clear stars."
+    },
+    {
+      "pageId": "v9-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight carving-bench tweaks caught across both mirror views."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v9-bonus-mini-crossword",
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "TIMED",
+      "reaction": "Bonus alpine five-by-five squared clean before snow settled."
+    },
+    {
+      "pageId": "v9-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "SEALED",
+      "reaction": "Snowglobe case ledger closed—not one frosty alibi survived!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol9-snowglobe-chalet-vault",
+    "vaultTitle": "The Snowglobe Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five alpine letters—then wind the pedestal key.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["D", "A", "R", "C", "E"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v9-p01-mini-crossword",
+        "dialPosition": 4,
+        "engravedLetter": "C",
+        "clueLine": "First letter of the carved Cuckoo popping out at twelve sharp."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v9-p02-whats-wrong",
+        "dialPosition": 5,
+        "engravedLetter": "E",
+        "clueLine": "First letter of the white alpine Edelweiss blooming on snowy ledges."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v9-p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "D",
+        "clueLine": "First letter of the crystal Dome cradling our swirling winter chalet."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v9-p05-wordle",
+        "dialPosition": 2,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the steep Alpine funicular climbing to the tower."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v9-p06-word-search",
+        "dialPosition": 3,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the timber Roofline dusted crisp with snowflakes."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass cogs sit in their alpine notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two cuckoo gears clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches chiming true—only one sly swap remains on the rim!",
+      "wrongWord": "Pedestal key holds fast—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what fragrant alpine evergreen wood is hand-carved into Swiss cuckoo roofs and keepsake chests?",
+      "answer": "CEDAR",
+      "acceptedAnswers": ["CEDAR", "ALPINE CEDAR", "RED CEDAR"],
+      "hint": "Arrange D, A, R, C, E into a crisp five-letter fragrant carving wood."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "CRYSTAL SNOWGLOBE",
+      "headline": "TWELVE CHIMES ACROSS THE ALPS!",
+      "epilogueNote": "The walnut pedestal clicks open as golden snow swirls past the cuckoo eaves—your signature crowns the Swiss Master Horologists' Roll!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "ALPINE CLOCKMASTER 12/12",
+        "note": "Every cuckoo gear, scherenschnitte folk cut, and snowglobe mystery in Issue No. 9 mastered—nine unforgettable miniature worlds complete!"
+      }
+    }
+  }
+}

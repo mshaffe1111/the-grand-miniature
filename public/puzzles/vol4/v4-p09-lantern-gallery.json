@@ -1,0 +1,130 @@
+{
+  "id": "v4-p09-lantern-gallery",
+  "title": "Midnight Berth Lamps 7\u00d77",
+  "subtitle": "Light every darkened sleeper aisle with eleven Tiffany lamps\u2014zero glare allowed.",
+  "rows": 7,
+  "cols": 7,
+  "grid": [
+    "..#....",
+    ".#.....",
+    "1.0.2..",
+    ".......",
+    ".#.....",
+    ".2.3...",
+    ".##.#.0"
+  ],
+  "solutionLanterns": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "revealToast": "Eleven brass berth lamps lit cleanly\u2014not a dark step in the car!",
+  "kind": "lantern-gallery",
+  "boards": [
+    {
+      "id": "v4-p09-lantern-gallery",
+      "title": "Midnight Berth Lamps 7\u00d77",
+      "subtitle": "Light every darkened sleeper aisle with eleven Tiffany lamps\u2014zero glare allowed.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..#....",
+        ".#.....",
+        "1.0.2..",
+        ".......",
+        ".#.....",
+        ".2.3...",
+        ".##.#.0"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "revealToast": "Eleven brass berth lamps lit cleanly\u2014not a dark step in the car!",
+      "kind": "lantern-gallery"
+    }
+  ]
+}

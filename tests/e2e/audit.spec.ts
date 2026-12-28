@@ -188,11 +188,15 @@ async function collectViewportInvariants(
             btn.getAttribute('data-testid') ||
             btn.getAttribute('aria-label') ||
             (btn.textContent || '').trim().slice(0, 20);
+          const isMurdleMatrixCell = /^(suspect|location)-/i.test(label);
           const isDenseGridCell =
             btn.getAttribute('role') === 'gridcell' ||
-            /^(suspect|location)-/i.test(label) ||
+            isMurdleMatrixCell ||
             Boolean(btn.closest('[role="grid"]'));
-          const minTouchH = isDenseGridCell && (vh <= 420 || vw <= 365) ? 34 : 44;
+          // PM Ruling [PM-RULING-P10-40PX]: 6x6/8x8 Murdle logic-matrix buttons allow >=38px on 390x844
+          // to preserve zero-scroll Accusation ergonomics ([PASS7-LOCK]), while all non-grid action buttons stay >=44px.
+          const minTouchH =
+            isDenseGridCell && (vh <= 420 || vw <= 365) ? 34 : isMurdleMatrixCell ? 38 : 44;
           if (rect.height < minTouchH) {
             smallButtons.push(`${label} (${rect.width.toFixed(1)}x${rect.height.toFixed(1)} < ${minTouchH}px)`);
           }
@@ -746,8 +750,8 @@ async function navigateToPage(page: Page, pagePatterns: { testId: string; text: 
   const findEntry = async (): Promise<Locator | null> =>
     firstVisible([
       page.getByTestId(pagePatterns.testId),
-      page.getByRole('button', { name: pagePatterns.text }),
-      page.locator('[data-page-id], [data-puzzle-id]').filter({ hasText: pagePatterns.text }),
+      page.locator('ol button, li button, [data-page-id], [data-puzzle-id]').filter({ hasText: pagePatterns.text }),
+      page.locator('button:not([data-volume-id])').filter({ hasText: pagePatterns.text }),
     ]);
 
   let entry = await findEntry();
@@ -2852,7 +2856,11 @@ test.describe('Watchlist & GT-08 Anti-Slop Gates', () => {
         `[GT-10 ${vp.name}] Plate A & Plate B zoom must stay strictly synchronized (A=${zoomedScales.scaleA}, B=${zoomedScales.scaleB})`,
       ).toBeLessThan(0.02);
 
-      const zoomResetBtn = page.locator('[role="group"][aria-label="Zoom controls"] button[aria-label="Reset zoom to 1x"]').first();
+      const zoomResetBtn = page
+        .locator(
+          '[role="group"][aria-label="Zoom controls"] button[data-live-zoom], [role="group"][aria-label="Zoom controls"] button[aria-label*="reset to 1x" i]',
+        )
+        .first();
       await zoomResetBtn.click();
       await page.waitForTimeout(350);
       const resetScales = await readTwinScales();
@@ -3299,6 +3307,26 @@ test.describe('Watchlist & GT-08 Anti-Slop Gates', () => {
     expect(confirmResetBtn, '[PASS7-LOCK Page 12] Double-tap confirmation "Tap again to reset" must appear').not.toBeNull();
     await confirmResetBtn!.click();
     await page360.waitForTimeout(550);
+
+    // Play Again cleanly remounts Page 12 back to fresh 0% state (default By Number).
+    // Verify 0% immediately, then open Free Color (if not already active) to prove the transparent
+    // AdultColoringCanvas paint layer ALSO has 0 surviving paint pixels (zero ghost freePaintDataUrl!).
+    const immediateResetText = await page360.evaluate(() => document.body.innerText || '');
+    expect(
+      /(?:^|[\s·])0%(?:$|[\s·])/.test(immediateResetText),
+      '[PASS7-LOCK Page 12] Play Again reset must restore 0% progress immediately',
+    ).toBe(true);
+
+    const freeColorAfterReset = await firstVisible([
+      page360.getByRole('button', { name: /free color/i }),
+    ]);
+    if (freeColorAfterReset) {
+      const pressed = await freeColorAfterReset.getAttribute('aria-pressed');
+      if (pressed !== 'true') {
+        await freeColorAfterReset.click();
+        await page360.waitForTimeout(450);
+      }
+    }
 
     const afterReset = await page360.evaluate(() => {
       const bodyText = document.body.innerText || '';

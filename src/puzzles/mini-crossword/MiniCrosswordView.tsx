@@ -41,7 +41,7 @@ export const MiniCrosswordView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -77,7 +77,7 @@ export const MiniCrosswordView: React.FC<
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isMiniCrosswordSolved(state, activePuzzle));
   const startedAtRef = useRef(Date.now());
   const prevSavedStateRef = useRef<MiniCrosswordState | null | undefined>(savedState);
 
@@ -122,8 +122,7 @@ export const MiniCrosswordView: React.FC<
     setState(next);
     stateRef.current = next;
     activePuzzleRef.current = targetPuzzle;
-    const alreadySolved =
-      isMiniCrosswordSolved(next, targetPuzzle) || (idx === 0 && externalSolved);
+    const alreadySolved = isMiniCrosswordSolved(next, targetPuzzle);
     solvedFiredRef.current = alreadySolved;
     setCelebrating(alreadySolved);
     setCelebratePulse(false);
@@ -135,27 +134,51 @@ export const MiniCrosswordView: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  // Guard against external Shell Clear Page deleting savedState directly
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly ([P0-BLOCKER-P11-SOFTLOCK])
   useEffect(() => {
     const prevSaved = prevSavedStateRef.current;
     prevSavedStateRef.current = savedState;
     const hasAnyEntry =
       stateRef.current.entries.some((row) => row.some((ch) => ch !== '')) ||
       (stateRef.current.replayIndex ?? 0) > 0;
-    if (prevSaved != null && savedState == null && !externalSolved && hasAnyEntry) {
+    if (
+      prevSaved != null &&
+      savedState == null &&
+      (hasAnyEntry || solvedFiredRef.current || celebrating)
+    ) {
       solvedFiredRef.current = false;
       setCelebrating(false);
       setCelebratePulse(false);
       setAlmostNotice(false);
       setCheckToast('');
+      setCluesDrawerOpen(false);
       startedAtRef.current = Date.now();
       const fresh = resetMiniCrossword(puzzle);
       stateRef.current = fresh;
       activePuzzleRef.current = puzzle;
       setState(fresh);
+      onKeyboardSpecChange({
+        kind: 'qwerty',
+        primaryActionLabel: fresh.direction === 'across' ? 'Across ⇄' : 'Down ⇄',
+        primaryActionId: 'TOGGLE_DIR',
+      });
+      onCapabilitiesChange({
+        canUndo: false,
+        canRedo: false,
+        canHint: true,
+        isZoomed: false,
+      });
+      onContextStripChange(formatCrosswordContextStrip(fresh, puzzle));
       setShellSyncTick((t) => t + 1);
     }
-  }, [externalSolved, puzzle, savedState]);
+  }, [
+    celebrating,
+    onCapabilitiesChange,
+    onContextStripChange,
+    onKeyboardSpecChange,
+    puzzle,
+    savedState,
+  ]);
 
   const clueNumbers = useMemo(() => getClueNumberGrid(activePuzzle), [activePuzzle]);
   const orderedClues = useMemo(() => getOrderedClues(activePuzzle), [activePuzzle]);
@@ -168,12 +191,8 @@ export const MiniCrosswordView: React.FC<
     [orderedClues],
   );
 
-  const isSolvedNow =
-    isMiniCrosswordSolved(state, activePuzzle) ||
-    (replayIndex === 0 &&
-      externalSolved &&
-      state.undoStack.length === 0 &&
-      state.redoStack.length === 0);
+  // [P0-BLOCKER-P11-SOFTLOCK]: Derive solved strictly from live grid state so Play Again NEVER softlocks!
+  const isSolvedNow = isMiniCrosswordSolved(state, activePuzzle);
 
   const commitState = useCallback(
     (next: MiniCrosswordState, targetPuzzleOverride?: MiniCrosswordData) => {
@@ -426,14 +445,37 @@ export const MiniCrosswordView: React.FC<
         setCluesDrawerOpen(false);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        commitState(resetMiniCrossword(puzzle), puzzle);
+        const fresh = resetMiniCrossword(puzzle);
+        commitState(fresh, puzzle);
+        onKeyboardSpecChange({
+          kind: 'qwerty',
+          primaryActionLabel: fresh.direction === 'across' ? 'Across ⇄' : 'Down ⇄',
+          primaryActionId: 'TOGGLE_DIR',
+        });
+        onCapabilitiesChange({
+          canUndo: false,
+          canRedo: false,
+          canHint: true,
+          isZoomed: false,
+        });
+        onContextStripChange(formatCrosswordContextStrip(fresh, puzzle));
+        setShellSyncTick((t) => t + 1);
       },
       zoomReset() {
         // Crossword fits 100% natively without zoom
       },
     });
     return () => registerHandle(null);
-  }, [commitState, onPlayFoley, puzzle, registerHandle, shellSyncTick]);
+  }, [
+    commitState,
+    onCapabilitiesChange,
+    onContextStripChange,
+    onKeyboardSpecChange,
+    onPlayFoley,
+    puzzle,
+    registerHandle,
+    shellSyncTick,
+  ]);
 
   const activeWordSet = useMemo(() => {
     const cells = getWordCells(activePuzzle, state.activeRow, state.activeCol, state.direction);
@@ -1117,6 +1159,8 @@ export const MiniCrosswordView: React.FC<
               flex: '1 1 0',
               minHeight: 0,
               overflowY: 'auto',
+              scrollbarWidth: 'thin',
+              scrollbarColor: '#C9A045 transparent',
               display: 'grid',
               gridTemplateColumns: isLandscape ? '1fr 1fr' : '1fr',
               gap: '10px',
@@ -1201,6 +1245,8 @@ export const MiniCrosswordView: React.FC<
             minHeight: '120px',
             overflowY: 'auto',
             overflowX: 'hidden',
+            scrollbarWidth: 'thin',
+            scrollbarColor: '#C9A045 transparent',
             padding: '10px 8px 4px',
             boxSizing: 'border-box',
             borderTop: `1px solid ${PRINT_PALETTE.paperRule}`,

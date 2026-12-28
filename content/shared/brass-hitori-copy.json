@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumber": 34,
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "gameNumber": 34,
+  "type": "brass-hitori",
+  "displayName": "Brass Hitori",
+  "genreAnchor": "Hitori / Number Shading Logic",
+  "catalogEntry": {
+    "moodId": "clockwork-logic",
+    "hook": "Shade duplicate digits into one unbroken grid",
+    "durationTag": "4–6 min",
+    "difficultyRange": "Clever–Master",
+    "tactileVerb": "Shade & Link",
+    "touchMode": "tap-cycle-canvas"
+  },
+  "fieldGuide": {
+    "title": "How to Play Brass Hitori",
+    "body": "Shade duplicate ledger numbers so no digit repeats in any row or column. Never shade touching neighbors, and keep all white cells linked.",
+    "steps": [
+      "Tap duplicate numbers to shade them in charcoal ink until every lane stays unique.",
+      "Never shade two cells sharing a side—diagonal dark corners remain allowed.",
+      "Keep every unshaded white number connected in one single orthogonal island."
+    ],
+    "proTip": "Look for A-B-A triplets first—the center digit must stay white!"
+  },
+  "livingWorldWit": {
+    "stampLabel": "ETCHED",
+    "inkAccentHex": "#8F5E1E",
+    "textOnAccentHex": "#F7F3E9",
+    "noSpoilerOnLoss": true,
+    "startQuip": "Crowded brass digits wait—shade every stray repeat clean.",
+    "halfwayQuip": "Half the duplicates cleared—guard that unbroken white pathway.",
+    "duplicateWarnQuip": "A repeated digit still glows in that row or column—shade one.",
+    "touchWarnQuip": "Two shaded brass cells share a side—diagonals only for ink!",
+    "islandWarnQuip": "That shaded tile trapped a white island—keep white cells linked.",
+    "nonSpoilerRetryLine": "One ledger rule disagrees—unshade a tile and recheck your lanes."
+  },
+  "boardTitlesAndQuips": [
+    {
+      "id": "bh-01-brass-sandwich",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "The Triple Sandwich 5×5",
+      "solveQuip": "Spotted every A-B-A triplet cold—crisp starter etching!"
+    },
+    {
+      "id": "bh-02-mint-ledger",
+      "order": 2,
+      "difficulty": "breezy",
+      "title": "Mint Ledger Sheet 5×5",
+      "solveQuip": "Zero side-by-side ink blocks—one smooth sunlit island!"
+    },
+    {
+      "id": "bh-03-typeset-proof",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Typesetter's Galley 6×6",
+      "solveQuip": "Duplicate numerals pruned clean—fit for Royal Press ink."
+    },
+    {
+      "id": "bh-04-escapement-audit",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Escapement Audit 6×6",
+      "solveQuip": "Never pinched off a single white lane—flawless shading!"
+    },
+    {
+      "id": "bh-05-foundry-tally",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Foundry Stamp Tally 7×7",
+      "solveQuip": "Locked every twin-pair chain without one reckless tap."
+    },
+    {
+      "id": "bh-06-clockmaker-matrix",
+      "order": 6,
+      "difficulty": "spicy",
+      "title": "Watchmaker's Matrix 7×7",
+      "solveQuip": "Dodged the corner island trap like a veteran Hitori ace!"
+    },
+    {
+      "id": "bh-07-cathedral-plate",
+      "order": 7,
+      "difficulty": "spicy",
+      "title": "Cathedral Etching 8×8",
+      "solveQuip": "Sixty-four cells cleared spotless—every lane rings unique."
+    },
+    {
+      "id": "bh-08-grand-hitori",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Grand Brass Ledger 8×8",
+      "solveQuip": "Master shading proof balanced cold—stamp it in gold!"
+    }
+  ]
+}

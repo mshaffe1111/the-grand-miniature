@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 10,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Grand Carousel Clockwork Fair",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Ruby Escapement (#C23B2B) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v10-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "PUNCHED",
+      "reaction": "Fairground ticket five-by-five squared clean before first spin!"
+    },
+    {
+      "pageId": "v10-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten midway pranksters caught before the calliope finale!"
+    },
+    {
+      "pageId": "v10-p03-coloring-carousel-steed",
+      "pageNumber": 3,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "GILDED",
+      "reaction": "Victorian carousel steed painted bright for the grand pavilion."
+    },
+    {
+      "pageId": "v10-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "LIT UP",
+      "reaction": "Striped carousel pavilion inked sharp—pure logic, zero guesses."
+    },
+    {
+      "pageId": "v10-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "RINGED",
+      "reaction": "Five-letter fairground stamp caught clean off the brass arm!"
+    },
+    {
+      "pageId": "v10-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "CHARTED",
+      "reaction": "All eight midway wonders circled once beneath amber lanterns."
+    },
+    {
+      "pageId": "v10-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "STEADY",
+      "reaction": "High-wire balance held spotless—grand finale applause earned!"
+    },
+    {
+      "pageId": "v10-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "Sixteen midway tiles paired crisp—zero carnival decoys won."
+    },
+    {
+      "pageId": "v10-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "CRACKED",
+      "reaction": "Five brass sight-puns decoded bright while the organ played!"
+    },
+    {
+      "pageId": "v10-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "SOLVED",
+      "reaction": "Missing brass pipe restored—midnight waltz rings full pitch!"
+    },
+    {
+      "pageId": "v10-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "CROWNED",
+      "reaction": "Milestone seven-by-seven inked crisp beneath fairground stars."
+    },
+    {
+      "pageId": "v10-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight carver-booth tweaks spotted across both twin plates."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v10-bonus-mini-crossword",
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "ENCORE",
+      "reaction": "Bonus midway five-by-five squared clean on the brass deck."
+    },
+    {
+      "pageId": "v10-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "SEALED",
+      "reaction": "Carnival casebook closed—not one painted alibi slipped past!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol10-carousel-fair-vault",
+    "vaultTitle": "The Grand Carousel Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five fairground letters—then turn the mirror clasp.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["R", "T", "H", "M", "I"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v10-p01-mini-crossword",
+        "dialPosition": 4,
+        "engravedLetter": "M",
+        "clueLine": "First letter of the gilded Mirror-box framing our spinning fair."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v10-p02-whats-wrong",
+        "dialPosition": 5,
+        "engravedLetter": "I",
+        "clueLine": "First letter of the painted Ivory mane carved on the lead steed."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v10-p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the brass Ring riders reach for mid-gallop."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v10-p05-wordle",
+        "dialPosition": 2,
+        "engravedLetter": "T",
+        "clueLine": "First letter of the striped Tent canopy glowing over the fairground."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v10-p06-word-search",
+        "dialPosition": 3,
+        "engravedLetter": "H",
+        "clueLine": "First letter of the wooden Horse prancing up and down to the organ."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass rings sit in their fairground notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two calliope chimes rang softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches clicking true—only one sly swap remains on the rim!",
+      "wrongWord": "Mirror clasp holds fast—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what five-letter joyful fairground laughter fills the air whenever the carousel music plays?",
+      "answer": "MIRTH",
+      "acceptedAnswers": ["MIRTH", "FAIRGROUND MIRTH", "CARNIVAL MIRTH"],
+      "hint": "Arrange R, T, H, M, I into a classic five-letter word for cheerful laughter."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN CAROUSEL",
+      "headline": "TEN MINIATURE WORLDS IN FULL SPIN!",
+      "epilogueNote": "The gilded pocket-mirror clasp springs open to a full brass calliope fanfare—your signature crowns the Tenth-Issue Grand Fair Roll!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "GRAND RINGMASTER 12/12",
+        "note": "Every carved steed, calliope pipe, and fairground riddle in Milestone Issue No. 10 mastered—ten unforgettable miniature worlds complete!"
+      }
+    }
+  }
+}

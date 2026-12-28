@@ -29,7 +29,7 @@ export const LanternGalleryView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -64,9 +64,10 @@ export const LanternGalleryView: React.FC<
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved || evaluation.isSolved);
+  const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<LanternGalleryState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
   const longPressRef = useRef<{ timer: number | null; triggered: boolean }>({
     timer: null,
@@ -133,12 +134,37 @@ export const LanternGalleryView: React.FC<
     activePuzzleRef.current = targetBoard;
     setHintCellKey(null);
     setNoticeText('');
-    solvedFiredRef.current =
-      evaluateLanternGallery(next, targetBoard).isSolved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = evaluateLanternGallery(next, targetBoard).isSolved;
     halfwayFiredRef.current = false;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const puz = activePuzzleRef.current;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      evaluateLanternGallery(stateRef.current, puz).lanternCount > 0 ||
+      stateRef.current.replayIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setHintCellKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      const firstBoard = seedPool[0] ?? puzzle;
+      const fresh = createInitialLanternState(firstBoard, 0);
+      stateRef.current = fresh;
+      activePuzzleRef.current = firstBoard;
+      setState(fresh);
+    }
+  }, [clearTimers, puzzle, savedState, seedPool]);
 
   // Direct-grid optical tapping — zero OS or bottom keyboard needed
   useEffect(() => {
@@ -891,7 +917,9 @@ export const LanternGalleryView: React.FC<
               cursor: 'pointer',
             }}
           >
-            {replayIndex + 1 < seedPool.length ? 'Next Hall →' : 'Replay First Hall →'}
+            {replayIndex + 1 < seedPool.length
+              ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
+              : `Replay Board (1/${seedPool.length}) →`}
           </button>
         )}
       </div>

@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import type { MazeZipData } from '../../src/contracts';
+// @vitest-environment jsdom
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { describe, expect, it, vi } from 'vitest';
+import type { KeyboardInputChannel, MazeZipData } from '../../src/contracts';
+import { MazeZipView } from '../../src/puzzles/maze-zip/MazeZipView';
 import {
   advanceMazeZipToCell,
   applyMazeZipHint,
@@ -10,6 +14,13 @@ import {
   redoMazeZip,
   undoMazeZip,
 } from '../../src/puzzles/maze-zip/engine';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const NOOP_CHANNEL: KeyboardInputChannel = {
+  subscribe: () => () => undefined,
+  emit: () => undefined,
+};
 
 // 2x3 Zip puzzle: 1 at (0,0), 2 at (1,1), 3 at (0,2), covering all 6 cells
 const SAMPLE_ZIP: MazeZipData = {
@@ -132,5 +143,136 @@ describe('Maze & Zip Engine (Walls, Diagonal L-Elbow Assist, Backtrack & Waypoin
     s = applyMazeZipHint(s, VALID_ZIP).state; // 6 cells -> SOLVED!
     expect(isMazeZipSolved(s, VALID_ZIP)).toBe(true);
     expect(computeMazeZipProgressPercent(s, VALID_ZIP)).toBe(100);
+  });
+
+  it('MazeZipView renders Maritime Reef-Chart SVG landmarks, beveled walls, generous >=36px 8x8/9x8 corridors, and legible buttons', () => {
+    const maze9x8: MazeZipData = {
+      id: 'test-bottle-maze-9x8',
+      kind: 'maze-zip',
+      title: 'Coral-Arch 9x8',
+      subtitle: 'Sail from harbor to lighthouse.',
+      mode: 'maze',
+      rows: 9,
+      cols: 8,
+      waypoints: [
+        { number: 1, row: 0, col: 0 },
+        { number: 2, row: 8, col: 7 },
+      ],
+      walls: Array.from({ length: 9 }, () => Array.from({ length: 8 }, () => 0)),
+      solutionPath: [
+        [0, 0],
+        [0, 1],
+        [8, 7],
+      ],
+      flavorNote: 'Anchored safely.',
+    };
+
+    for (const vp of ['portrait-tight', 'portrait', 'landscape'] as const) {
+      const container = document.createElement('div');
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      const onContextStripChange = vi.fn();
+
+      act(() => {
+        root.render(
+          React.createElement(MazeZipView, {
+            puzzle: maze9x8,
+            savedState: null,
+            solved: false,
+            viewportMode: vp,
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange: vi.fn(),
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange: vi.fn(),
+            onContextStripChange,
+            onPlayFoley: vi.fn(),
+            onSolved: vi.fn(),
+            registerHandle: vi.fn(),
+          }),
+        );
+      });
+
+      expect(container.querySelector('[data-maze-theme="maritime-reef-chart"]')).not.toBeNull();
+      expect(container.querySelector('[data-maze-walls="beveled-reef"]')).not.toBeNull();
+      expect(container.querySelector('[data-maze-landmark="start-harbor"]')).not.toBeNull();
+      expect(container.querySelector('[data-maze-landmark="goal-beacon"]')).not.toBeNull();
+      // Zero plain "1"/"2" text circles on 2-waypoint maritime maze!
+      expect(container.querySelectorAll('svg[data-maze-board] text')).toHaveLength(0);
+
+      const cellPx = Number(container.querySelector('[role="application"]')?.getAttribute('data-cell-px') ?? '0');
+      expect(cellPx).toBeGreaterThanOrEqual(38);
+
+      const stepBtn = container.querySelector<HTMLButtonElement>('[data-maze-step-back="true"]')!;
+      const clearBtn = container.querySelector<HTMLButtonElement>('[data-maze-clear="true"]')!;
+      expect(stepBtn.disabled).toBe(true);
+      expect(clearBtn.disabled).toBe(true);
+      // High-legibility warm slate disabled contrast (#6E6354 -> rgb(110, 99, 84))
+      expect(stepBtn.style.color).toBe('rgb(110, 99, 84)');
+      expect(clearBtn.style.color).toBe('rgb(110, 99, 84)');
+
+      if (vp === 'landscape') {
+        expect(onContextStripChange).toHaveBeenCalledWith(null);
+        expect(container.querySelector('[data-maze-landscape-panel="true"]')).not.toBeNull();
+      }
+
+      // Stepping forward with ArrowRight spawns the rotated Miniature Brass Clipper tip & enables Step Back
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+      });
+      expect(container.querySelector('[data-maze-ship="true"]')).not.toBeNull();
+      expect(stepBtn.disabled).toBe(false);
+
+      act(() => stepBtn.click());
+      expect(container.querySelector('[data-maze-ship="true"]')).toBeNull();
+      expect(stepBtn.disabled).toBe(true);
+
+      act(() => root.unmount());
+      container.remove();
+    }
+  });
+
+  it('MazeZipView Landscape solved state deduplicates flavorNote, avoids redundant SOLVED counter, and scales cleanly inside a narrowed 528px stage', () => {
+    const solvedState = {
+      ...createInitialMazeZipState(SAMPLE_MAZE),
+      path: SAMPLE_MAZE.solutionPath.map(([row, col]) => ({ row, col })),
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(MazeZipView, {
+          puzzle: SAMPLE_MAZE,
+          savedState: solvedState,
+          solved: true,
+          viewportMode: 'landscape',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const panel = container.querySelector('[data-maze-landscape-panel="true"]');
+    expect(panel).not.toBeNull();
+    const text = panel?.textContent ?? '';
+    // Must show numeric 2/2 completion counter instead of "MAZE SOLVED SOLVED"
+    expect(text).toContain('2/2');
+    expect(text).not.toMatch(/MAZE SOLVED\s*SOLVED/);
+    // Flavor note must appear ONCE, never duplicated verbatim
+    const matches = text.match(/Out of the labyrinth\./g) ?? [];
+    expect(matches).toHaveLength(1);
+    // Active Brass Clipper disappears once solved
+    expect(container.querySelector('[data-maze-ship="true"]')).toBeNull();
+
+    act(() => root.unmount());
+    container.remove();
   });
 });

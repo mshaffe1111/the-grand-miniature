@@ -1,0 +1,616 @@
+{
+  "id": "a03-lantern-gallery",
+  "order": 1,
+  "difficulty": "medium",
+  "title": "The East Cloister Walk",
+  "subtitle": "Six numbered pillars and six blind stones guard ten brass lamps.",
+  "rows": 7,
+  "cols": 7,
+  "grid": [
+    "..1.#0.",
+    ".......",
+    "..#....",
+    ".......",
+    "...3.2.",
+    "..3.#.#",
+    "#2...#."
+  ],
+  "solutionLanterns": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      6
+    ]
+  ],
+  "revealToast": "East Cloister glowing wall to wall\u2014not a glare in sight.",
+  "kind": "lantern-gallery",
+  "boards": [
+    {
+      "id": "lg-01-cloister",
+      "order": 1,
+      "difficulty": "medium",
+      "title": "The East Cloister Walk",
+      "subtitle": "Six numbered pillars and six blind stones guard ten brass lamps.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..1.#0.",
+        ".......",
+        "..#....",
+        ".......",
+        "...3.2.",
+        "..3.#.#",
+        "#2...#."
+      ],
+      "solutionLanterns": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "revealToast": "East Cloister glowing wall to wall\u2014not a glare in sight.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-02-cathedral",
+      "order": 2,
+      "difficulty": "spicy",
+      "title": "Midnight Rotunda 8\u00d78",
+      "subtitle": "Only six numbered pillars control an entire darkened rotunda.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        "......##",
+        "....1..#",
+        ".3.2..3.",
+        ".#......",
+        ".#...3..",
+        "........",
+        "......##",
+        "0.#..#.#"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "revealToast": "Thirteen Tiffany lanterns lit\u2014every blind corner solved cold.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-03-atrium",
+      "order": 3,
+      "difficulty": "sharp",
+      "title": "The Glasshouse Atrium",
+      "subtitle": "Three zero-pillars carve dark shadows across ten bright lanes.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "..0..1.",
+        ".....0#",
+        ".0.....",
+        ".......",
+        "..2##1.",
+        ".3...#.",
+        "..#1..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Glasshouse Atrium blazing clean\u2014zero shadow corners left.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-04-observatory",
+      "order": 4,
+      "difficulty": "master",
+      "title": "The Upper Observatory 8\u00d78",
+      "subtitle": "Five lone 1-pillars and seven blind piers test every sightline.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".#.3.#1.",
+        ".1....#.",
+        "....0...",
+        "1..#....",
+        "........",
+        "...02.1.",
+        ".1...##.",
+        ".#..3..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "revealToast": "Twelve Tiffany lamps aligned\u2014the whole observatory glows.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-05-west-wing",
+      "order": 5,
+      "difficulty": "breezy",
+      "title": "The West Wing Walk",
+      "subtitle": "Eight numbered pillars guide eleven warm Tiffany brass lamps.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "...#0..",
+        ".1#....",
+        ".2.....",
+        "..2..3.",
+        "....2.3",
+        ".....#.",
+        "..0.#.."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "revealToast": "West Wing glowing wall to wall\u2014zero glare down every aisle.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-06-sun-loggia",
+      "order": 6,
+      "difficulty": "medium",
+      "title": "The Sunlit Loggia",
+      "subtitle": "Seven unnumbered stone piers test your line-of-sight deductions.",
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "#....2.",
+        "#0..#..",
+        ".#....#",
+        "....0..",
+        "..3#...",
+        "#.....1",
+        "...1..."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "revealToast": "Eleven Tiffany lamps blazing\u2014every dark alcove accounted for.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-07-star-vault",
+      "order": 7,
+      "difficulty": "sharp",
+      "title": "The Starlight Vault 8\u00d78",
+      "subtitle": "Nine blind stone piers guard thirteen brass lamps across the floor.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        "#..3...#",
+        ".#......",
+        "..#.....",
+        "0.......",
+        ".2..##2.",
+        "........",
+        ".2.#...1",
+        ".....0##"
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "revealToast": "Starlight Vault illuminated clean\u2014pure optical clockwork logic.",
+      "kind": "lantern-gallery"
+    },
+    {
+      "id": "lg-08-grand-hall",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "The Watchmaker's Hall 8\u00d78",
+      "subtitle": "Seventeen pillars and thirteen lamps crown the Lantern Gallery.",
+      "rows": 8,
+      "cols": 8,
+      "grid": [
+        ".0.#1..0",
+        "........",
+        "........",
+        ".1..3.1.",
+        "...#....",
+        "2.3.....",
+        "..#.##..",
+        ".##0..#."
+      ],
+      "solutionLanterns": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "revealToast": "Every gallery corner bathed in gold\u2014all eight halls glowing!",
+      "kind": "lantern-gallery"
+    }
+  ]
+}

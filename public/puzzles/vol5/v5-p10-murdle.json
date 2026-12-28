@@ -1,0 +1,76 @@
+{
+  "id": "v5-p10-murdle",
+  "kind": "murdle",
+  "title": "Case #09: The Missing Moon-Orchid Bulb",
+  "caseNumber": "CASE #09",
+  "intro": "Right before dusk bloom, the prized glowing Moon-Orchid bulb vanished from the Orchid Terrace\u2014leaving crushed glass grit and three airy alibis.",
+  "suspects": [
+    {
+      "id": "linnea",
+      "name": "Linnea Fern",
+      "bio": "Mists rare petals strictly with rainwater.",
+      "quote": "Glasshouse stairs ruin my silk hem!"
+    },
+    {
+      "id": "galileo",
+      "name": "Galileo Brass",
+      "bio": "Polishes starlight lenses until dawn breaks.",
+      "quote": "Just checking refractors\u2014zero dirt!"
+    },
+    {
+      "id": "iris",
+      "name": "Iris Cloud",
+      "bio": "Measures high-altitude gusts with silk kites.",
+      "quote": "Spotting comets beats digging soil!"
+    }
+  ],
+  "items": [
+    {
+      "id": "trowel",
+      "name": "Glass Trowel"
+    },
+    {
+      "id": "eyepiece",
+      "name": "Brass Eyepiece"
+    },
+    {
+      "id": "reel",
+      "name": "Silk Kite-Reel"
+    }
+  ],
+  "locations": [
+    {
+      "id": "terrace",
+      "name": "Orchid Terrace"
+    },
+    {
+      "id": "dome",
+      "name": "Telescope Dome"
+    },
+    {
+      "id": "deck",
+      "name": "Cloud Deck"
+    }
+  ],
+  "clues": [
+    "The Brass Eyepiece stayed mounted inside the Telescope Dome all evening.",
+    "The Silk Kite-Reel spun on the Cloud Deck, and Linnea Fern skipped the Telescope Dome.",
+    "Galileo Brass never handled the Brass Eyepiece, and Linnea Fern avoided the Glass Trowel."
+  ],
+  "solution": {
+    "linnea": {
+      "itemId": "reel",
+      "locationId": "deck"
+    },
+    "galileo": {
+      "itemId": "trowel",
+      "locationId": "terrace"
+    },
+    "iris": {
+      "itemId": "eyepiece",
+      "locationId": "dome"
+    }
+  },
+  "culpritSuspectId": "galileo",
+  "epilogue": "Soil on his lens cloth! Galileo moved the bulb to test moonlit optics."
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 5,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Cloud-Top Botanical Observatory",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Emerald Leaf (#266541) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v5-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "ALIGNED",
+      "reaction": "Cloud-deck five-by-five squared clean—starlight fills the dome."
+    },
+    {
+      "pageId": "v5-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten glasshouse blunders caught before the telescope rotated!"
+    },
+    {
+      "pageId": "v5-p03-coloring-star-chart",
+      "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "INKED",
+      "reaction": "Woodblock star chart shaded luminous—worthy of the dome gallery."
+    },
+    {
+      "pageId": "v5-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "FOCUSED",
+      "reaction": "Brass refractor lens emerged sharp—zero smudged grid squares."
+    },
+    {
+      "pageId": "v5-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "LOGGED",
+      "reaction": "Five-letter sky ledger stamped clean under steady cloud-top wind."
+    },
+    {
+      "pageId": "v5-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "CATALOGED",
+      "reaction": "Every greenhouse instrument circled crisp across the brass bench."
+    },
+    {
+      "pageId": "v5-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "HAULED",
+      "reaction": "Sky-rope pulley locked tight—observatory lantern stays aloft!"
+    },
+    {
+      "pageId": "v5-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "Sixteen conservatory tiles grouped spotless—zero cloudy decoys."
+    },
+    {
+      "pageId": "v5-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SOLVED",
+      "reaction": "Five clever sky sight-puns cracked cold without a single squint."
+    },
+    {
+      "pageId": "v5-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CRACKED",
+      "reaction": "Moon-orchid bulb recovered—not a speck of pollen escaped notice!"
+    },
+    {
+      "pageId": "v5-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "CHARTED",
+      "reaction": "Seven-by-seven Starlit Bloom inked spotless across the meridian."
+    },
+    {
+      "pageId": "v5-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight cloud-deck bench swaps caught across both frames."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v5-bonus-mini-crossword",
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "PRISMED",
+      "reaction": "Bonus cloud-top mini cleared crisp—brass orrery spins smooth."
+    },
+    {
+      "pageId": "v5-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "SOLVED",
+      "reaction": "Observatory dossier closed tight—not one glasshouse alibi held!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol5-cloud-observatory-vault",
+    "vaultTitle": "The Glasshouse Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five celestial letters—then unlock the dome dial.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["A", "L", "P", "E", "T"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v5-p01-mini-crossword",
+        "dialPosition": 3,
+        "engravedLetter": "P",
+        "clueLine": "First letter of the glass Prism splitting starlight across the dome."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v5-p02-whats-wrong",
+        "dialPosition": 4,
+        "engravedLetter": "E",
+        "clueLine": "First letter of the gleaming Eyepiece aimed past the cloud deck."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v5-p04-nonogram",
+        "dialPosition": 5,
+        "engravedLetter": "T",
+        "clueLine": "First letter of the brass Telescope mounted on the oak tripod."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v5-p05-wordle",
+        "dialPosition": 1,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the vaulted Atrium blooming above the clouds."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v5-p06-word-search",
+        "dialPosition": 2,
+        "engravedLetter": "L",
+        "clueLine": "First letter of the convex Lens focusing faint moonlight below."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass rings line up with their star notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass stops clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches humming true—only one sly swap remains on the rim!",
+      "wrongWord": "Dome latch holds fast—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what delicate colored leaf unfurls around the heart of every glasshouse orchid?",
+      "answer": "PETAL",
+      "acceptedAnswers": ["PETAL", "ORCHID PETAL", "THE PETAL"],
+      "hint": "Arrange A, L, P, E, T into a crisp five-letter blossom part."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "MOON-ORCHID SEAL",
+      "headline": "THE STARLIGHT DOME UNLOCKS!",
+      "epilogueNote": "The brass skylight parts overhead as midnight moon-orchids open in silver light—your signature crowns the Grand Observatory Herbarium!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "ROYAL BOTANIST 12/12",
+        "note": "Every telescope, star chart, cipher, and greenhouse mystery in Issue No. 5 mastered—the full five-volume Omnibus stands complete!"
+      }
+    }
+  }
+}

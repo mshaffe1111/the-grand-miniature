@@ -712,7 +712,7 @@ const SynchronizedDiffPlate: React.FC<TwinPlateProps> = ({
 export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -738,7 +738,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
   stateRef.current = state;
   const cameraRef = useRef(camera);
   cameraRef.current = camera;
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isSpotDiffSolved(state, puzzle));
   const startedAtRef = useRef(Date.now());
   const puffIdRef = useRef(1);
   const prevSavedStateRef = useRef<SpotDiffState | null | undefined>(savedState);
@@ -759,22 +759,28 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
     setCooldownRemainingMs(0);
     setWarningNotice(null);
     setMilestoneNotice(null);
-    solvedFiredRef.current = externalSolved || isSpotDiffSolved(next, puzzle);
+    solvedFiredRef.current = isSpotDiffSolved(next, puzzle);
     startedAtRef.current = Date.now();
     prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  // Guard against external Shell Clear Page deleting savedState directly
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
   useEffect(() => {
     const prevSaved = prevSavedStateRef.current;
     prevSavedStateRef.current = savedState;
     const hasProgress =
-      stateRef.current.foundIds.length > 0 || stateRef.current.redoIds.length > 0;
-    if (prevSaved != null && savedState == null && !externalSolved && hasProgress) {
+      stateRef.current.foundIds.length > 0 ||
+      stateRef.current.redoIds.length > 0 ||
+      stateRef.current.hintsUsed > 0 ||
+      stateRef.current.activeHintTargetId !== null ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
       solvedFiredRef.current = false;
       updateCamera(INITIAL_TWIN_CAMERA, true);
+      setHoverReticle(null);
       setMissPuffs([]);
+      setPulseTargetId(null);
       setCooldownRemainingMs(0);
       setWarningNotice(null);
       setMilestoneNotice(null);
@@ -782,8 +788,9 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
       const fresh = createInitialSpotDiffState();
       stateRef.current = fresh;
       setState(fresh);
+      onStateChange(fresh, 0);
     }
-  }, [externalSolved, savedState, updateCamera]);
+  }, [onStateChange, savedState, updateCamera]);
 
   useEffect(() => {
     if (cooldownRemainingMs <= 0) return;
@@ -795,9 +802,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
     return () => window.clearInterval(timer);
   }, [cooldownRemainingMs > 0]);
 
-  const isSolvedNow =
-    isSpotDiffSolved(state, puzzle) ||
-    (externalSolved && state.foundIds.length === 0 && state.redoIds.length === 0);
+  const isSolvedNow = isSpotDiffSolved(state, puzzle);
   const { found, total } = computeSpotDiffProgress(state, puzzle);
   const isZoomed = camera.scale > 1.03;
 
@@ -910,7 +915,9 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
   const handleResetGame = useCallback(() => {
     solvedFiredRef.current = false;
     updateCamera(INITIAL_TWIN_CAMERA, true);
+    setHoverReticle(null);
     setMissPuffs([]);
+    setPulseTargetId(null);
     setCooldownRemainingMs(0);
     setWarningNotice(null);
     setMilestoneNotice(null);
@@ -922,7 +929,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
+        if (isSpotDiffSolved(stateRef.current, puzzle)) return;
         const { state: next, target } = requestSpotDiffHint(stateRef.current, puzzle);
         if (target) {
           onPlayFoley('hint_rustle');
@@ -1022,6 +1029,7 @@ export const SpotDiffView: React.FC<PuzzlePageProps<SpotDiffData, SpotDiffState>
             hintsUsed: next.hintsUsed,
             summaryLine:
               getObservatorySpotDiffLine(puzzle.id, 'allFound') ??
+              getVol2SpotDiffLine(puzzle.id, 'allFound') ??
               `All ${puzzle.targets.length} differences spotted across both plates!`,
           });
         } else {

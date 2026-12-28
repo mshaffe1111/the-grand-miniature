@@ -6,6 +6,7 @@ import {
   type PuzzlePageProps,
 } from '../../contracts';
 import { getCryptogramSolvedLine, getCryptogramWitLine } from '../shared/livingWorldWit';
+import { getVol2CryptogramData } from '../shared/vol2ReplayBank';
 import {
   advanceCryptogramEntry,
   applyCryptogramHint,
@@ -25,9 +26,9 @@ import {
 } from './engine';
 
 export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, CryptogramState>> = ({
-  puzzle,
+  puzzle: rawPuzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -38,6 +39,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
   onSolved,
   registerHandle,
 }) => {
+  const puzzle = useMemo(() => getVol2CryptogramData(rawPuzzle), [rawPuzzle]);
   const [state, setState] = useState<CryptogramState>(() =>
     hydrateCryptogramState(puzzle, savedState),
   );
@@ -45,20 +47,46 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
 
   const stateRef = useRef(state);
   stateRef.current = state;
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isCryptogramEntrySolved(state, puzzle));
   const halfwayShownRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const prevSavedStateRef = useRef<CryptogramState | null | undefined>(savedState);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [puzzle.id, state.entryIndex]);
 
   useEffect(() => {
     const next = hydrateCryptogramState(puzzle, savedState);
     setState(next);
     stateRef.current = next;
     setWitToast('');
-    solvedFiredRef.current = externalSolved || isCryptogramEntrySolved(next, puzzle);
+    solvedFiredRef.current = isCryptogramEntrySolved(next, puzzle);
     halfwayShownRef.current = computeCryptogramProgressPercent(next, puzzle) >= 50;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      isCryptogramEntrySolved(stateRef.current, puzzle) ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      solvedFiredRef.current = false;
+      halfwayShownRef.current = false;
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      const fresh = createInitialCryptogramState(puzzle, 0);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [puzzle, savedState]);
 
   const entry = useMemo(
     () => getActiveCryptogramEntry(puzzle, state.entryIndex),
@@ -182,6 +210,47 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
     });
   }, [keyboardChannel, onPlayFoley, persistState, puzzle]);
 
+  // Desktop PC keyboard navigation (ArrowLeft/Right/Tab step cipher letters; A-Z/Backspace fallback when outside BookShell)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isCryptogramEntrySolved(stateRef.current, puzzle)) return;
+      const curEntry = getActiveCryptogramEntry(puzzle, stateRef.current.entryIndex);
+      const cipherOrder: string[] = [];
+      for (const ch of curEntry.ciphertext.toUpperCase()) {
+        if (/^[A-Z]$/.test(ch) && !cipherOrder.includes(ch)) cipherOrder.push(ch);
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Tab') {
+        if (cipherOrder.length === 0) return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey) ? -1 : 1;
+        const curIdx = stateRef.current.activeCipherLetter
+          ? cipherOrder.indexOf(stateRef.current.activeCipherLetter)
+          : -1;
+        const nextCh = cipherOrder[(curIdx + dir + cipherOrder.length) % cipherOrder.length];
+        onPlayFoley('ui_click');
+        persistState(selectCipherLetter(stateRef.current, puzzle, nextCh));
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        const next = assignCryptogramLetter(stateRef.current, puzzle, e.key);
+        if (next !== stateRef.current) {
+          const nextDupes = findDuplicatePlainMappings(next.mappings);
+          onPlayFoley(nextDupes.has(e.key.toUpperCase()) ? 'error_thud' : 'key_tap', { volume: 0.75 });
+          persistState(next);
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        const next = clearActiveCryptogramLetter(stateRef.current, puzzle);
+        if (next !== stateRef.current) {
+          onPlayFoley('key_backspace');
+          persistState(next);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onPlayFoley, persistState, puzzle]);
+
   useEffect(() => {
     registerHandle({
       requestHint() {
@@ -226,35 +295,81 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
 
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
-  const tileW = isTight || isLandscape ? 24 : 28;
-  const tileH = isTight || isLandscape ? 42 : 46;
+  const isDesktop = viewportMode === 'desktop';
+  const maxWordLen = useMemo(
+    () =>
+      Math.max(
+        1,
+        ...cipherWords.map((w) => w.replace(/[^A-Z]/g, '').length),
+      ),
+    [cipherWords],
+  );
+  const wordTileGapPx = maxWordLen >= 9 ? 2 : 3;
+  const wordTileGap = `${wordTileGapPx}px`;
+  // Generous >= 30-34px tiles for standard quotes, while dynamically fitting 9-11 letter + punctuation words
+  // cleanly inside the exact inner walnut-brass tray width on 360x660 / 390x844 / 844x390 / 1280x800 (zero horiz overflow!)
+  const innerTrayBudgetPx = isDesktop ? 420 : isLandscape ? 362 : isTight ? 294 : 312;
+  const baseTileW = isTight ? 30 : isLandscape ? 32 : 34;
+  const fitTileW = useMemo(() => {
+    let best = baseTileW;
+    for (const w of cipherWords) {
+      const letters = w.replace(/[^A-Z]/g, '').length;
+      if (letters <= 0) continue;
+      const punctCount = w.length - letters;
+      const totalItems = letters + punctCount;
+      const reservedPx = punctCount * 12 + Math.max(0, totalItems - 1) * wordTileGapPx;
+      const maxForWord = Math.floor((innerTrayBudgetPx - reservedPx) / letters);
+      if (maxForWord < best) best = maxForWord;
+    }
+    return Math.max(24, best);
+  }, [baseTileW, cipherWords, innerTrayBudgetPx, wordTileGapPx]);
+  const tileW = fitTileW;
+  const tileH = isLandscape ? 40 : isTight ? 42 : 46;
 
   return (
     <div
+      ref={scrollRef}
+      data-cryptogram-scroll="true"
       style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
-        gap: isTight ? '8px' : '12px',
+        justifyContent: 'flex-start',
         width: '100%',
         height: '100%',
-        padding: isTight ? '6px 8px' : '10px 14px',
+        paddingTop: isLandscape ? '4px' : isTight ? '6px' : '8px',
+        paddingBottom: isLandscape ? '8px' : '12px',
+        paddingLeft: isLandscape || isTight ? '6px' : '8px',
+        paddingRight: isLandscape || isTight ? '6px' : '8px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
         fontFamily: PRINT_TYPOGRAPHY.uiFamily,
         userSelect: 'none',
         overflowY: 'auto',
+        overflowX: 'hidden',
       }}
     >
+      {/* Safe auto-margin inner column: centers when space permits, pins flush to top (y >= 0) when overflowing! */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: isLandscape ? '5px' : isTight ? '6px' : '10px',
+          width: '100%',
+          marginTop: 'auto',
+          marginBottom: 'auto',
+          flexShrink: 0,
+        }}
+      >
       {/* Sculpted Collector's Dark-Walnut & Burnished-Brass Quote Tray (Word-boundary safe!) */}
       <div
         data-bezel="walnut-brass"
         style={{
           width: '100%',
-          maxWidth: '466px',
-          padding: isTight || isLandscape ? '4px' : '7px',
+          maxWidth: isLandscape ? '444px' : '466px',
+          padding: isTight || isLandscape ? '4px' : '6px',
           boxSizing: 'border-box',
           background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
           borderWidth: isTight || isLandscape ? '1.5px' : '2px',
@@ -270,9 +385,10 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
           flexWrap: 'wrap',
           alignItems: 'flex-end',
           justifyContent: 'center',
-          rowGap: isTight ? '8px' : '12px',
-          columnGap: isTight ? '12px' : '16px',
-          padding: isTight ? '8px' : '12px',
+          rowGap: isLandscape ? '6px' : isTight ? '7px' : '10px',
+          columnGap: isLandscape || isTight ? '12px' : '15px',
+          padding: isLandscape ? '6px 8px' : isTight ? '7px 6px' : '10px 8px',
+          boxSizing: 'border-box',
           backgroundColor: '#FAF6EC',
           borderWidth: '1.5px',
           borderStyle: 'solid',
@@ -287,7 +403,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
               display: 'inline-flex',
               flexWrap: 'nowrap',
               alignItems: 'flex-end',
-              gap: '3px',
+              gap: wordTileGap,
               whiteSpace: 'nowrap',
             }}
           >
@@ -319,6 +435,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                 <button
                   key={cIdx}
                   type="button"
+                  data-cryptogram-tile={ch}
                   onClick={() => {
                     if (isEntrySolved) return;
                     onPlayFoley('ui_click');
@@ -327,8 +444,10 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
                   aria-label={`Cipher ${ch}, decoded ${mapped || 'blank'}`}
                   style={{
                     width: `${tileW}px`,
+                    minWidth: `${tileW}px`,
                     minHeight: `${tileH}px`,
                     padding: '2px 0',
+                    boxSizing: 'border-box',
                     borderWidth: isActive ? '2px' : '1px',
                     borderStyle: 'solid',
                     borderColor: isConflict
@@ -420,7 +539,12 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
           {puzzle.entries.length > 1 && (
             <button
               type="button"
+              data-cryptogram-next="true"
               onClick={() => {
+                solvedFiredRef.current = false;
+                halfwayShownRef.current = false;
+                setWitToast('');
+                startedAtRef.current = Date.now();
                 onPlayFoley('page_flip');
                 persistState(advanceCryptogramEntry(stateRef.current, puzzle));
               }}
@@ -457,6 +581,7 @@ export const CryptogramView: React.FC<PuzzlePageProps<CryptogramData, Cryptogram
           Clue: {entry.hint}
         </div>
       )}
+      </div>
     </div>
   );
 };

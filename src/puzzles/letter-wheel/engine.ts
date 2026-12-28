@@ -6,37 +6,20 @@
  * outer-petal Shuffle, non-spoiler prefix Hint, and full Vol. 2 hive & wit integration.
  */
 
+import type {
+  LetterWheelData,
+  LetterWheelHive,
+  LetterWheelRankDef,
+} from '../../contracts';
 import vol2Manifest from '../../../content/vol2/grand-miniature-vol2.json';
 import vol2Wit from '../../../content/vol2/living-world-wit-vol2.json';
 import vol2ReplayBank from '../../../content/vol2/vol2-replay-bank.json';
 
-export interface LetterWheelRankDef {
-  id: string;
-  label: string;
-  /** Fraction of max hive score required (0..1) */
-  thresholdRatio: number;
-}
+export type { LetterWheelData, LetterWheelHive, LetterWheelRankDef };
 
-export interface LetterWheelHive {
-  id: string;
-  order?: number;
-  title: string;
-  center: string;
-  outer: string[];
-  featuredPangrams: string[];
-  flavorNote?: string;
+export type SanitizedLetterWheelHive = LetterWheelHive & {
   validWords: string[];
-}
-
-export interface LetterWheelData {
-  id: string;
-  kind?: 'letter-wheel';
-  title: string;
-  subtitle?: string;
-  ranks?: Array<{ id: string; label: string; thresholdRatio?: number }>;
-  pangramToast?: string;
-  hives: LetterWheelHive[];
-}
+};
 
 export interface LetterWheelState {
   hiveIndex: number;
@@ -128,7 +111,9 @@ export const LETTER_WHEEL_WIT: LetterWheelWitCopy = (() => {
   };
 })();
 
-function sanitizeHive(raw: Partial<LetterWheelHive> & { id: string; center: string; outer: string[] }): LetterWheelHive {
+function sanitizeHive(
+  raw: Partial<LetterWheelHive> & { id: string; center: string; outer: string[] },
+): SanitizedLetterWheelHive {
   const center = raw.center.toUpperCase();
   const outer = raw.outer.map((c) => c.toUpperCase()).slice(0, 6);
   const allowed = new Set([center, ...outer]);
@@ -161,7 +146,9 @@ function sanitizeHive(raw: Partial<LetterWheelHive> & { id: string; center: stri
 /**
  * Loads all official Volume 2 hives (grand-miniature-vol2.json + vol2-replay-bank.json).
  */
-export function getLetterWheelSeedData(primary?: LetterWheelData): LetterWheelData {
+export function getLetterWheelSeedData(
+  primary?: LetterWheelData,
+): LetterWheelData & { hives: SanitizedLetterWheelHive[] } {
   const page = (vol2Manifest.pages as Array<Record<string, unknown>>).find(
     (p) => p.type === 'letter-wheel',
   );
@@ -180,9 +167,9 @@ export function getLetterWheelSeedData(primary?: LetterWheelData): LetterWheelDa
       ).map(sanitizeHive)
     : [];
 
-  const combined: LetterWheelHive[] = [];
+  const combined: SanitizedLetterWheelHive[] = [];
   const seen = new Set<string>();
-  const addHive = (h: LetterWheelHive) => {
+  const addHive = (h: SanitizedLetterWheelHive) => {
     if (!seen.has(h.id)) {
       seen.add(h.id);
       combined.push(h);
@@ -230,7 +217,7 @@ export function scoreLetterWheelWord(word: string, hive: LetterWheelHive): numbe
   return base + (isLetterWheelPangram(word, hive) ? 7 : 0);
 }
 
-export function getActiveHive(puzzle: LetterWheelData, hiveIndex: number): LetterWheelHive {
+export function getActiveHive(puzzle: LetterWheelData, hiveIndex: number): SanitizedLetterWheelHive {
   const safeIdx = Math.min(Math.max(0, hiveIndex), Math.max(0, puzzle.hives.length - 1));
   return sanitizeHive(puzzle.hives[safeIdx]);
 }

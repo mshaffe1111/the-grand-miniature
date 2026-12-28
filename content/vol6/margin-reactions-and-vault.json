@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 6,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Sunken Lighthouse Library",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Peacock Teal (#1B6B6E) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v6-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "SOUNDED",
+      "reaction": "Nautilus warm-up five-by-five squared clean above the coral shelf."
+    },
+    {
+      "pageId": "v6-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten underwater study pranks caught before the tide turned!"
+    },
+    {
+      "pageId": "v6-p03-coloring-nautilus-sextant",
+      "pageNumber": 3,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "ENGRAVED",
+      "reaction": "Copperplate nautilus shaded luminous—fit for the keeper's desk."
+    },
+    {
+      "pageId": "v6-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "SPIRALED",
+      "reaction": "Chambered shell emerged sharp—five crisp passes, zero guesswork."
+    },
+    {
+      "pageId": "v6-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "LOGGED",
+      "reaction": "Five-letter abyssal press stamped dry beneath the Fresnel cupola."
+    },
+    {
+      "pageId": "v6-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "INDEXED",
+      "reaction": "All eight maritime curios circled once in every compass bearing."
+    },
+    {
+      "pageId": "v6-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "HOISTED",
+      "reaction": "Bronze diving-bell cable held tight—not one damp parchment!"
+    },
+    {
+      "pageId": "v6-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SHELVED",
+      "reaction": "Sixteen archive tiles sorted crisp—zero salty decoys swallowed."
+    },
+    {
+      "pageId": "v6-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "DECIPHERED",
+      "reaction": "Five lighthouse sight-puns cracked cold without blinking once."
+    },
+    {
+      "pageId": "v6-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CLOSED",
+      "reaction": "Waterlogged First Folio solved—Captain Verne owes us dry linen!"
+    },
+    {
+      "pageId": "v6-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "BOUND",
+      "reaction": "Seven-by-seven Tidal Edition inked spotless across every seam."
+    },
+    {
+      "pageId": "v6-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight spiral-desk tweaks caught across both brass lenses."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v6-bonus-mini-crossword",
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "TYPESET",
+      "reaction": "Bonus abyssal five-by-five inked crisp beneath twilight waves."
+    },
+    {
+      "pageId": "v6-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "SOLVED",
+      "reaction": "Sunken library dossier sealed—not one damp alibi held water!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol6-sunken-lighthouse-vault",
+    "vaultTitle": "The Fresnel Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five lighthouse letters—then unlock the prism clasp.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["A", "R", "E", "F", "L"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v6-p01-mini-crossword",
+        "dialPosition": 4,
+        "engravedLetter": "F",
+        "clueLine": "First letter of the cut-glass Fresnel lens spinning atop the cupola."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v6-p02-whats-wrong",
+        "dialPosition": 5,
+        "engravedLetter": "L",
+        "clueLine": "First letter of the mahogany Library tucked inside the giant shell."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v6-p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the iron Anchor holding fast along the coral shelf."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v6-p05-wordle",
+        "dialPosition": 2,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the twilight Reef glowing beneath calm indigo waves."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v6-p06-word-search",
+        "dialPosition": 3,
+        "engravedLetter": "E",
+        "clueLine": "First letter of the leather Edition bound in brass-cornered oak."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass lenses catch the prism notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass stops clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches glowing warm—only one sly swap remains on the rim!",
+      "wrongWord": "Porthole clasp holds tight—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what bright golden signal light blazes across midnight fog to guide ships safely past rocky reefs?",
+      "answer": "FLARE",
+      "acceptedAnswers": ["FLARE", "SIGNAL FLARE", "THE FLARE"],
+      "hint": "Arrange A, R, E, F, L into a crisp five-letter blazing sea signal."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN FRESNEL",
+      "headline": "THE SUNKEN CUPOLA BLAZES!",
+      "epilogueNote": "The cut-glass prism sweeps warm gold across the twilight kelp forest as leather folios open dry—your seal crowns the Abyssal Archive!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "ABYSSAL KEEPER 12/12",
+        "note": "Every spiral shelf, cipher, prism, and deep-sea mystery in Issue No. 6 mastered—our six-volume Grand Miniature library stands timeless!"
+      }
+    }
+  }
+}

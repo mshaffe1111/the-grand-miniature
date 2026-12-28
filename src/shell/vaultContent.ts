@@ -1,17 +1,47 @@
 /**
- * Canonical Issue No. 1 Royal Pocket Press Marginalia & Back-Cover Meta-Vault loader.
- * Consumes content/vol1/margin-reactions-and-vault.json as single source of truth.
+ * Canonical Multi-Volume Royal Pocket Press Marginalia, Brass Arcade Living Wit & Back-Cover Meta-Vaults loader.
+ * Consumes content/vol1..vol7 margin-reactions-and-vault.json + content/arcade/arcade-living-wit.json +
+ * content/shared/issue-shelf-copy.json as single source of truth (CHIME / CHART / TEMPO / RAILS / PETAL / FLARE / WALTZ).
  */
 
+import rawArcadeWit from '../../content/arcade/arcade-living-wit.json';
 import rawVol1Content from '../../content/vol1/margin-reactions-and-vault.json';
-import type { VolumePageRef } from '../contracts/puzzle';
+import rawVol2Content from '../../content/vol2/margin-reactions-and-vault.json';
+import rawVol3Content from '../../content/vol3/margin-reactions-and-vault.json';
+import rawVol4Content from '../../content/vol4/margin-reactions-and-vault.json';
+import rawVol5Content from '../../content/vol5/margin-reactions-and-vault.json';
+import rawVol6Content from '../../content/vol6/margin-reactions-and-vault.json';
+import rawVol7Content from '../../content/vol7/margin-reactions-and-vault.json';
+import type { PuzzleKind, VolumePageRef } from '../contracts/puzzle';
+import { getArcadeMarginReaction, isArcadeVolume } from './issueShelfCopy';
 
 export interface PageMarginaliaEntry {
   pageId: string;
-  pageNumber: number;
+  pageNumber?: number;
   inkAccentHex: string;
   stampLabel: string;
   reaction: string;
+}
+
+export interface ArcadeLivingWitEntry {
+  gameNumber: number;
+  type: PuzzleKind;
+  displayName: string;
+  stampLabel: string;
+  inkAccentHex: string;
+  textOnAccentHex: string;
+  primaryMarginReaction: string;
+  tieredSolveReactions: {
+    fastSolve: string;
+    cleanSolve: string;
+    grittySolve: string;
+  };
+  nonSpoilerRetryLine: string;
+  streakQuips: {
+    streak3: string;
+    streak5: string;
+  };
+  idleDeskNudge: string;
 }
 
 export interface BrassSealEntry {
@@ -21,6 +51,13 @@ export interface BrassSealEntry {
   dialPosition: number;
   engravedLetter: string;
   clueLine: string;
+}
+
+export interface VaultDialNudges {
+  zeroAligned: string;
+  oneOrTwoAligned: string;
+  threeAligned: string;
+  wrongWord: string;
 }
 
 export interface VaultFinalRiddle {
@@ -48,53 +85,240 @@ export interface BackCoverMetaVaultConfig {
   requiredSealsCount: number;
   scrambledDialOrder: string[];
   brassSeals: BrassSealEntry[];
+  dialNudges?: VaultDialNudges;
   finalRiddle: VaultFinalRiddle;
   collectorEpilogue: VaultCollectorEpilogue;
 }
 
-export interface Vol1MarginaliaAndVault {
+export interface VolumeMarginaliaAndVault {
   schemaVersion: string;
   volume: number;
   brandIdentity: string;
   issueTitle: string;
   pageMarginalia: PageMarginaliaEntry[];
+  bonusReplayMarginalia?: PageMarginaliaEntry[];
   backCoverMetaVault: BackCoverMetaVaultConfig;
 }
 
-export const VOL1_MARGINALIA_AND_VAULT: Vol1MarginaliaAndVault =
-  rawVol1Content as Vol1MarginaliaAndVault;
+/** Backward-compatible alias for Issue No. 1 bundle type */
+export type Vol1MarginaliaAndVault = VolumeMarginaliaAndVault;
 
-/** Canonical pageId aliases so renamed Issue No. 1 plates (e.g. p04-nonogram-watch) always map cleanly */
-const PAGE_ID_ALIASES: Record<string, string> = {
-  'p04-nonogram-watch': 'p04-nonogram',
-  'p04-nonogram': 'p04-nonogram-watch',
+export const VOL1_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol1Content as VolumeMarginaliaAndVault;
+export const VOL2_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol2Content as VolumeMarginaliaAndVault;
+export const VOL3_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol3Content as VolumeMarginaliaAndVault;
+export const VOL4_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol4Content as VolumeMarginaliaAndVault;
+export const VOL5_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol5Content as VolumeMarginaliaAndVault;
+export const VOL6_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol6Content as VolumeMarginaliaAndVault;
+export const VOL7_MARGINALIA_AND_VAULT: VolumeMarginaliaAndVault =
+  rawVol7Content as VolumeMarginaliaAndVault;
+
+export const VOLUME_MARGINALIA_AND_VAULTS: Record<number, VolumeMarginaliaAndVault> = {
+  1: VOL1_MARGINALIA_AND_VAULT,
+  2: VOL2_MARGINALIA_AND_VAULT,
+  3: VOL3_MARGINALIA_AND_VAULT,
+  4: VOL4_MARGINALIA_AND_VAULT,
+  5: VOL5_MARGINALIA_AND_VAULT,
+  6: VOL6_MARGINALIA_AND_VAULT,
+  7: VOL7_MARGINALIA_AND_VAULT,
 };
 
+export const ARCADE_LIVING_WIT: ArcadeLivingWitEntry[] = Array.isArray(
+  (rawArcadeWit as { arcadeGameWit?: unknown }).arcadeGameWit,
+)
+  ? ((rawArcadeWit as { arcadeGameWit: ArcadeLivingWitEntry[] }).arcadeGameWit)
+  : [];
+
+export function getArcadeLivingWit(kind: PuzzleKind): ArcadeLivingWitEntry | null {
+  return ARCADE_LIVING_WIT.find((entry) => entry.type === kind) ?? null;
+}
+
 /**
- * Look up a page's Royal Pocket Press marginalia reaction by exact pageId first,
- * checking canonical aliases and falling back cleanly to pageNumber.
+ * Resolve the canonical marginalia + Back-Cover Vault bundle for a published volume (Issues 1..7).
+ * Returns null for Brass Arcade (which uses bespoke Arcade living-wit honors instead of a 5-letter riddle vault)
+ * and for unauthored future issues.
+ */
+export function getVolumeMarginaliaAndVault(
+  issueNumber: number,
+  volumeId?: string | null,
+  editionLabel?: string | null,
+): VolumeMarginaliaAndVault | null {
+  if (isArcadeVolume(volumeId, editionLabel)) return null;
+  if (volumeId === 'vol1') return VOL1_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol2') return VOL2_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol3') return VOL3_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol4') return VOL4_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol5') return VOL5_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol6') return VOL6_MARGINALIA_AND_VAULT;
+  if (volumeId === 'vol7') return VOL7_MARGINALIA_AND_VAULT;
+  return VOLUME_MARGINALIA_AND_VAULTS[issueNumber] ?? null;
+}
+
+/** Canonical pageId aliases bridging manifest puzzleIds <-> vault JSON pageIds cleanly */
+const PAGE_ID_ALIASES: Record<string, string> = {
+  // Vol 1
+  'p04-nonogram-watch': 'p04-nonogram',
+  'p04-nonogram': 'p04-nonogram-watch',
+  // Vol 2 (13-page manifest <-> 11-entry margin/vault JSON)
+  'v2-p03-sudoku-6x6': 'v2-p03-sudoku-mini',
+  'v2-p03-sudoku-mini': 'v2-p03-sudoku-6x6',
+  'v2-p04-sudoku-9x9': 'v2-p04-sudoku-classic',
+  'v2-p04-sudoku-classic': 'v2-p04-sudoku-9x9',
+  'v2-p05-queens-6x6': 'v2-p05-queens',
+  'v2-p05b-queens-7x7': 'v2-p05-queens',
+  'v2-p05-queens': 'v2-p05-queens-6x6',
+  'v2-p10-maze': 'v2-p10-maze-zip',
+  'v2-p10b-zip': 'v2-p10-maze-zip',
+  'v2-p10-maze-zip': 'v2-p10-maze',
+};
+
+function findEntryInBundle(
+  bundle: VolumeMarginaliaAndVault,
+  pageId: string,
+): PageMarginaliaEntry | null {
+  const combined = bundle.bonusReplayMarginalia
+    ? [...bundle.pageMarginalia, ...bundle.bonusReplayMarginalia]
+    : bundle.pageMarginalia;
+  const exact = combined.find((m) => m.pageId === pageId);
+  if (exact) return exact;
+  const aliasedId = PAGE_ID_ALIASES[pageId];
+  if (aliasedId) {
+    const aliased = combined.find((m) => m.pageId === aliasedId);
+    if (aliased) return aliased;
+  }
+  return null;
+}
+
+/**
+ * Look up a page's Royal Pocket Press marginalia reaction:
+ *  1. Brass Arcade mechanics resolve bespoke living wit from content/arcade/arcade-living-wit.json
+ *     (with fallback to issue-shelf-copy.json arcadeVolumeMeta.marginReactions)
+ *  2. Exact/aliased pageId lookup inside the active volume's bundle (Vol 1..5, including bonusReplayMarginalia)
+ *  3. Exact/aliased pageId lookup across all 5 bundled volumes (zero cross-volume pageNumber bleed!)
+ *  4. Page-number fallback runs strictly inside its own matching volume context
  */
 export function findPageMarginalia(
   pageId: string,
   pageNumber?: number,
+  kind?: PuzzleKind,
+  volumeId?: string,
 ): PageMarginaliaEntry | null {
-  const entries = VOL1_MARGINALIA_AND_VAULT.pageMarginalia;
-  const exact = entries.find((m) => m.pageId === pageId);
-  if (exact) return exact;
-  const aliasedId = PAGE_ID_ALIASES[pageId];
-  if (aliasedId) {
-    const aliased = entries.find((m) => m.pageId === aliasedId);
-    if (aliased) return aliased;
+  if (kind) {
+    const livingWit = getArcadeLivingWit(kind);
+    if (livingWit && (isArcadeVolume(volumeId) || /^a\d+-|^arc-/i.test(pageId) || !volumeId)) {
+      return {
+        pageId,
+        pageNumber: pageNumber ?? livingWit.gameNumber,
+        inkAccentHex: livingWit.inkAccentHex,
+        stampLabel: livingWit.stampLabel,
+        reaction: livingWit.primaryMarginReaction,
+      };
+    }
+    const arcadeReaction = getArcadeMarginReaction(kind);
+    if (arcadeReaction && (isArcadeVolume(volumeId) || /^a\d+-|^arc-/i.test(pageId) || !volumeId)) {
+      return {
+        pageId,
+        pageNumber: pageNumber ?? arcadeReaction.gameNumber,
+        inkAccentHex: arcadeReaction.inkAccentHex,
+        stampLabel: arcadeReaction.stampLabel,
+        reaction: arcadeReaction.reaction,
+      };
+    }
   }
-  if (typeof pageNumber === 'number') {
-    return entries.find((m) => m.pageNumber === pageNumber) ?? null;
+
+  if (isArcadeVolume(volumeId)) {
+    if (kind) {
+      const livingWit = getArcadeLivingWit(kind);
+      if (livingWit) {
+        return {
+          pageId,
+          pageNumber: pageNumber ?? livingWit.gameNumber,
+          inkAccentHex: livingWit.inkAccentHex,
+          stampLabel: livingWit.stampLabel,
+          reaction: livingWit.primaryMarginReaction,
+        };
+      }
+    }
+    return null;
+  }
+
+  const targetBundle =
+    volumeId === 'vol1'
+      ? VOL1_MARGINALIA_AND_VAULT
+      : volumeId === 'vol2'
+        ? VOL2_MARGINALIA_AND_VAULT
+        : volumeId === 'vol3'
+          ? VOL3_MARGINALIA_AND_VAULT
+          : volumeId === 'vol4'
+            ? VOL4_MARGINALIA_AND_VAULT
+            : volumeId === 'vol5'
+              ? VOL5_MARGINALIA_AND_VAULT
+              : volumeId === 'vol6'
+                ? VOL6_MARGINALIA_AND_VAULT
+                : volumeId === 'vol7'
+                  ? VOL7_MARGINALIA_AND_VAULT
+                  : /^v2-/i.test(pageId)
+                    ? VOL2_MARGINALIA_AND_VAULT
+                    : /^v3-/i.test(pageId)
+                      ? VOL3_MARGINALIA_AND_VAULT
+                      : /^v4-/i.test(pageId)
+                        ? VOL4_MARGINALIA_AND_VAULT
+                        : /^v5-/i.test(pageId)
+                          ? VOL5_MARGINALIA_AND_VAULT
+                          : /^v6-/i.test(pageId)
+                            ? VOL6_MARGINALIA_AND_VAULT
+                            : /^v7-/i.test(pageId)
+                              ? VOL7_MARGINALIA_AND_VAULT
+                              : /^p\d+/i.test(pageId)
+                                ? VOL1_MARGINALIA_AND_VAULT
+                                : null;
+
+  if (targetBundle) {
+    const hit = findEntryInBundle(targetBundle, pageId);
+    if (hit) return hit;
+    if (typeof pageNumber === 'number') {
+      const byNum = targetBundle.pageMarginalia.find((m) => m.pageNumber === pageNumber);
+      if (byNum) return byNum;
+    }
+    // If an Arcade mechanic appears inside Vol 4/5 without a custom pageId match, fall back gracefully to its Arcade Living Wit
+    if (kind) {
+      const livingWit = getArcadeLivingWit(kind);
+      if (livingWit) {
+        return {
+          pageId,
+          pageNumber: pageNumber ?? livingWit.gameNumber,
+          inkAccentHex: livingWit.inkAccentHex,
+          stampLabel: livingWit.stampLabel,
+          reaction: livingWit.primaryMarginReaction,
+        };
+      }
+    }
+    return null;
+  }
+
+  for (const bundle of [
+    VOL1_MARGINALIA_AND_VAULT,
+    VOL2_MARGINALIA_AND_VAULT,
+    VOL3_MARGINALIA_AND_VAULT,
+    VOL4_MARGINALIA_AND_VAULT,
+    VOL5_MARGINALIA_AND_VAULT,
+    VOL6_MARGINALIA_AND_VAULT,
+    VOL7_MARGINALIA_AND_VAULT,
+  ]) {
+    const hit = findEntryInBundle(bundle, pageId);
+    if (hit) return hit;
   }
   return null;
 }
 
 /**
  * Return the 5 Brass Seals ordered strictly by their dialPosition (1..5),
- * yielding the canonical scrambled dial sequence (M · C · E · I · H).
+ * yielding the canonical scrambled dial sequence (M·C·E·I·H, R·C·T·A·H, O·M·T·E·P, L·S·R·A·I, A·L·P·E·T, A·R·E·F·L, L·Z·W·A·T).
  */
 export function getOrderedDialSeals(
   vault: BackCoverMetaVaultConfig = VOL1_MARGINALIA_AND_VAULT.backCoverMetaVault,
@@ -104,7 +328,8 @@ export function getOrderedDialSeals(
 
 /**
  * Resolve which VolumePageRef unlocks a given Brass Seal (by exact sourcePageId,
- * canonical alias such as p04-nonogram <-> p04-nonogram-watch, or sealIndex === pageNumber).
+ * canonical alias such as p04-nonogram <-> p04-nonogram-watch or v2-p03-sudoku-mini <-> v2-p03-sudoku-6x6,
+ * or sealIndex === pageNumber).
  */
 export function findPageForBrassSeal(
   seal: BrassSealEntry,
@@ -120,8 +345,8 @@ export function findPageForBrassSeal(
 }
 
 /**
- * Derive dynamic full-issue page count from manifest.pages.length so Issue No. 1 displays
- * 11/11 when 11 pages are bound and seamlessly becomes 12/12 the instant Page 12 ships.
+ * Derive dynamic full-issue page count from manifest.pages.length so every issue displays
+ * its live total (e.g. 13/13 on Vol 1 & Vol 2, 10/10 on Vol 3, 12/12 on Vol 4 & Vol 5) dynamically.
  */
 export function getDynamicIssuePageCount(
   manifestPageCount: number,
@@ -132,7 +357,7 @@ export function getDynamicIssuePageCount(
     : vault.collectorEpilogue.fullIssueHonors.requiredPages;
 }
 
-/** Format full-issue honors stamp label dynamically against live manifest page count (e.g. 11/11 or 12/12). */
+/** Format full-issue honors stamp label dynamically against live manifest page count (e.g. 13/13). */
 export function formatFullIssueHonorsLabel(
   manifestPageCount: number,
   vault: BackCoverMetaVaultConfig = VOL1_MARGINALIA_AND_VAULT.backCoverMetaVault,

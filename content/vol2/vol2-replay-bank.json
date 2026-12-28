@@ -3,7 +3,7 @@
   "volume": 2,
   "brandIdentity": "THE GRAND MINIATURE",
   "issueTitle": "The Ship-in-a-Bottle Archipelago",
-  "bankPurpose": "Issue No. 2 High-Craft Replayability — 3 6x6 Sudokus, 2 9x9 Sudokus, 3 6x6 Queens, 2 7x7 Queens, 2 Zip Hamiltonian Paths, 2 7x7 Classic Crosswords, 3 Cryptograms, 3 Word Ladders, and 2 Letter Wheels.",
+  "bankPurpose": "Issue No. 2 High-Craft Replayability — 3 6x6 Sudokus, 2 9x9 Sudokus, 3 6x6 Queens, 2 7x7 Queens, 2 Zip Hamiltonian Paths, 2 7x7 Classic Crosswords, 2 7x7 Nautical Codewords, 6 Cryptograms, 5 Word Ladders, and 2 Letter Wheels.",
   "sudoku6x6ReplayBoards": [
     {
       "id": "sd6-01-calm-lagoon",
@@ -731,6 +731,33 @@
       "ciphertext": "XUUW NPU DGPO NP RDU DUVC GPO RDU NRDUJ NP RDU KNJX; ZNRRVU RHOUA PUYUJ AUPO FGJPHPEA.",
       "attribution": "Bottle-Harbor Almanac, Issue No. 2",
       "hint": "Spot the three-letter word appearing three times—and the shorter two-letter word twice."
+    },
+    {
+      "id": "cr09-anchor",
+      "order": 9,
+      "difficulty": "breezy",
+      "plaintext": "A HEAVY ANCHOR NEVER FEARS A ROUGH TIDE; IT SIMPLY DIGS IN AND WAITS OUT THE SQUALL.",
+      "ciphertext": "B RABWG BZHRPE ZAWAE LABEU B EPFXR DKMA; KD UKSVQG MKXU KZ BZM OBKDU PFD DRA UIFBQQ.",
+      "attribution": "Admiralty Ironworks Ledger, Issue No. 2",
+      "hint": "Pin the single-letter word first, then test two-letter pairs."
+    },
+    {
+      "id": "cr10-spyglass",
+      "order": 10,
+      "difficulty": "clever",
+      "plaintext": "A POLISHED BRASS SPYGLASS SPOTS DISTANT HARBORS, YET STILL CANNOT SEE PAST A STUBBORN CLOUD.",
+      "ciphertext": "O LMAJVUHK PYOVV VLSRAOVV VLMBV KJVBOZB UOYPMYV, SHB VBJAA DOZZMB VHH LOVB O VBWPPMYZ DAMWK.",
+      "attribution": "Crow's-Nest Almanac, Issue No. 2",
+      "hint": "Track the doubled consonants across the middle words first."
+    },
+    {
+      "id": "cr11-clocktower",
+      "order": 11,
+      "difficulty": "sharp",
+      "plaintext": "GOOD WATCHMAKERS NEVER RUSH A CHIME; EVERY TINY SPRING EARNS ITS MOMENT ON THE DIAL.",
+      "ciphertext": "CJJP ABQOFEBZNHL GNINH HKLF B OFDEN; NINHW QDGW LSHDGC NBHGL DQL EJENGQ JG QFN PDBY.",
+      "attribution": "Pocket-Watch Horology Guild, Issue No. 2",
+      "hint": "Spot the double-vowel opener and the lone single-letter word."
     }
   ],
   "wordLadderReplayPuzzles": [
@@ -838,6 +865,72 @@
         }
       ],
       "revealToast": "Squall settled! Five smooth rungs from gusty wind to flat calm."
+    },
+    {
+      "id": "wl08-surf-cove",
+      "order": 8,
+      "title": "Reef to Harbor Cove",
+      "startWord": "SURF",
+      "endWord": "COVE",
+      "stepCount": 4,
+      "rungs": [
+        {
+          "word": "SURF",
+          "clue": "Foaming coastal breakers curling along the glass reef"
+        },
+        {
+          "word": "SURE",
+          "clue": "Dead certain—not a shred of navigational doubt left"
+        },
+        {
+          "word": "CURE",
+          "clue": "Salt-preserve catch at sea, or mend an old ailment"
+        },
+        {
+          "word": "CORE",
+          "clue": "Apple's seedy center, or the iron heart of a planet"
+        },
+        {
+          "word": "COVE",
+          "clue": "Sheltered pocket bay tucked cleanly out of the gale"
+        }
+      ],
+      "revealToast": "Four crisp swaps from breaking surf straight into calm cove!"
+    },
+    {
+      "id": "wl09-hull-deck",
+      "order": 9,
+      "title": "Keel to Topside",
+      "startWord": "HULL",
+      "endWord": "DECK",
+      "stepCount": 5,
+      "rungs": [
+        {
+          "word": "HULL",
+          "clue": "Watertight walnut belly carrying a miniature clipper"
+        },
+        {
+          "word": "BULL",
+          "clue": "Charging horned beast, or a confident market optimist"
+        },
+        {
+          "word": "BULK",
+          "clue": "Lion's share of the cargo stowed cleanly below"
+        },
+        {
+          "word": "BUCK",
+          "clue": "Antlered forest stag, or a crisp single dollar bill"
+        },
+        {
+          "word": "DUCK",
+          "clue": "Bob quickly beneath a swinging boom, or a pond paddler"
+        },
+        {
+          "word": "DECK",
+          "clue": "Scrubbed teak planks underfoot, or fifty-two parlor cards"
+        }
+      ],
+      "revealToast": "Five watertight rungs climbed from lower hull up to sunny deck!"
     }
   ],
   "letterWheelReplayHives": [
@@ -2356,6 +2449,113 @@
         "connected": true,
         "allCellsChecked": true,
         "wordCount": 14
+      }
+    }
+  ],
+  "codewordReplayBoards": [
+    {
+      "id": "cw-v2-01-seaport-chart",
+      "type": "codeword",
+      "difficulty": "medium",
+      "shortTitle": "Seaport 7×7",
+      "title": "Seaport Cipher 7×7",
+      "editorialIntro": "Zero written clues—decode all 17 numbered letters across twenty-two interlocking harbor words.",
+      "strategyTips": [
+        "Begin with your three brass-stamped letters (E, S, R) and spot the twin 7-letter S-openers.",
+        "Check the doubled E in the bottom-right three-letter fish word to unlock its crossing neighbor.",
+        "Assign any code number once and every matching square fills live across the chart."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "HAS#CAN",
+        "ICE#LIE",
+        "SEAPORT",
+        "##BET##",
+        "FRIGHTS",
+        "EAR#EEL",
+        "END#SAY"
+      ],
+      "letterToCode": {
+        "A": 6,
+        "B": 12,
+        "C": 3,
+        "D": 17,
+        "E": 8,
+        "F": 4,
+        "G": 15,
+        "H": 1,
+        "I": 16,
+        "L": 7,
+        "N": 13,
+        "O": 10,
+        "P": 2,
+        "R": 5,
+        "S": 11,
+        "T": 9,
+        "Y": 14
+      },
+      "starterLetters": ["E", "S", "R"],
+      "distinctLetterCount": 17,
+      "marqueeWords": ["SEAPORT", "SEABIRD", "CLOTHES", "FRIGHTS"],
+      "completionStamp": "DECODED",
+      "completionToast": "All seventeen seaport cipher numbers cracked—zero clues needed!",
+      "verification": {
+        "allCellsChecked": true,
+        "wordCount": 22,
+        "bijectiveLetterToCode": true,
+        "zeroOverlapWithV2P07": true
+      }
+    },
+    {
+      "id": "cw-v2-02-sailors-pilot",
+      "type": "codeword",
+      "difficulty": "spicy",
+      "shortTitle": "Sailor Log 7×7",
+      "title": "Sailor's Logbook Cipher 7×7",
+      "editorialIntro": "Staircase symmetry with zero clues—decode 14 letters across fourteen crisp nautical and café words.",
+      "strategyTips": [
+        "Start from O, D, and S—the alternating five-letter row below the center marquee pops fast.",
+        "Look for the doubled D in both the left-edge column and bottom-right three-letter word.",
+        "The seven-letter central spine opens and closes with the exact same starter letter."
+      ],
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "OAT####",
+        "DROP###",
+        "DENIM##",
+        "SAILORS",
+        "##COCOA",
+        "###THAN",
+        "####ADD"
+      ],
+      "letterToCode": {
+        "A": 11,
+        "C": 5,
+        "D": 10,
+        "E": 12,
+        "H": 4,
+        "I": 9,
+        "L": 6,
+        "M": 2,
+        "N": 3,
+        "O": 14,
+        "P": 1,
+        "R": 7,
+        "S": 13,
+        "T": 8
+      },
+      "starterLetters": ["O", "D", "S"],
+      "distinctLetterCount": 14,
+      "marqueeWords": ["SAILORS", "PILOT", "COCOA", "MOCHA"],
+      "completionStamp": "DECODED",
+      "completionToast": "Sailor's Logbook decoded spotless—fourteen letters locked in brass!",
+      "verification": {
+        "allCellsChecked": true,
+        "wordCount": 14,
+        "bijectiveLetterToCode": true,
+        "zeroOverlapWithV2P07": true
       }
     }
   ]

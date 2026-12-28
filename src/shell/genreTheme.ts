@@ -1,22 +1,11 @@
 /**
- * Canonical Mid-Century Risograph & Editorial Print Color Signatures for ALL 20 PuzzleKinds
- * across Volume 1, Volume 2, and Volume 3.
+ * Canonical Mid-Century Risograph & Editorial Print Color Signatures for ALL 26 PuzzleKinds
+ * across Issue No. 01, Issue No. 02, and The Brass Arcade.
  * All primary ink hues meet WCAG AA (>= 4.5:1) against warm cotton rag (#F7F3E9)
  * and paper-white (#FAF7F0) for joyful, color-coded magazine variety with zero blank defaults.
  */
 
 import type { PuzzleKind } from '../contracts/puzzle';
-
-/** Upcoming Sprint 3 anthology mechanics pre-wired in shell guides, themes, and mood filters (zero dead buttons until published!) */
-export type Sprint3PuzzleKind =
-  | 'clockwork-bridges'
-  | 'gilded-calcudoku'
-  | 'lantern-gallery'
-  | 'cross-wordle'
-  | 'letter-wheel'
-  | 'clockwork-jumble';
-
-export type ShellPuzzleKind = PuzzleKind | Sprint3PuzzleKind;
 
 export type GenreIconKey =
   | 'grid'
@@ -155,7 +144,7 @@ export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
     icon: 'eye',
   },
   sudoku: {
-    badge: '9×9 NUMBERS',
+    badge: 'SUDOKU',
     sealMotto: 'NUMBER SAGE',
     primary: '#24536E',
     secondary: '#C23B2B',
@@ -196,9 +185,13 @@ export const GENRE_THEMES: Record<PuzzleKind, GenreThemeMeta> = {
     secondary: '#C23B2B',
     icon: 'maze',
   },
-};
-
-export const SPRINT3_GENRE_THEMES: Record<Sprint3PuzzleKind, GenreThemeMeta> = {
+  'letter-wheel': {
+    badge: 'LETTER WHEEL',
+    sealMotto: 'PANGRAM ACE',
+    primary: '#653C78',
+    secondary: '#D49A2A',
+    icon: 'wheel',
+  },
   'clockwork-bridges': {
     badge: 'BRIDGES',
     sealMotto: 'SPAN MASTER',
@@ -227,13 +220,6 @@ export const SPRINT3_GENRE_THEMES: Record<Sprint3PuzzleKind, GenreThemeMeta> = {
     secondary: '#D49A2A',
     icon: 'tiles',
   },
-  'letter-wheel': {
-    badge: 'LETTER WHEEL',
-    sealMotto: 'PANGRAM ACE',
-    primary: '#653C78',
-    secondary: '#D49A2A',
-    icon: 'wheel',
-  },
   'clockwork-jumble': {
     badge: 'JUMBLE',
     sealMotto: 'UNSCRAMBLED',
@@ -243,12 +229,9 @@ export const SPRINT3_GENRE_THEMES: Record<Sprint3PuzzleKind, GenreThemeMeta> = {
   },
 };
 
-export function getGenreTheme(kind: ShellPuzzleKind | string): GenreThemeMeta {
+export function getGenreTheme(kind: PuzzleKind | string): GenreThemeMeta {
   if (kind in GENRE_THEMES) {
     return GENRE_THEMES[kind as PuzzleKind];
-  }
-  if (kind in SPRINT3_GENRE_THEMES) {
-    return SPRINT3_GENRE_THEMES[kind as Sprint3PuzzleKind];
   }
   return GENRE_THEMES['mini-crossword'];
 }

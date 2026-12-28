@@ -19,6 +19,31 @@ export interface ColoringState {
   freeCoveragePercent?: number;
   /** True once player explicitly frames or completes their Free Color masterpiece */
   freeFramed?: boolean;
+  /** Canonical plate geometry signature so rebuilt artwork plates never smear stale localStorage paint */
+  plateSignature?: string;
+}
+
+export function computeColoringPlateSignature(puzzle: ColoringPlateData): string {
+  return `${puzzle.id}::${puzzle.regions.length}::${puzzle.inkOverlayUrl}::${puzzle.width}x${puzzle.height}`;
+}
+
+export function hasStaleColoringPlateSignature(
+  puzzle: ColoringPlateData,
+  saved: ColoringState | null | undefined,
+): boolean {
+  if (!saved || typeof saved !== 'object') return false;
+  const expected = computeColoringPlateSignature(puzzle);
+  if (typeof saved.plateSignature === 'string' && saved.plateSignature === expected) {
+    return false;
+  }
+  const hasSavedFreePaint =
+    (typeof saved.freePaintDataUrl === 'string' && saved.freePaintDataUrl.startsWith('data:image/')) ||
+    (typeof saved.artworkDataUrl === 'string' && saved.artworkDataUrl.startsWith('data:image/')) ||
+    Boolean(saved.freeFramed) ||
+    (typeof saved.freeCoveragePercent === 'number' && saved.freeCoveragePercent > 0);
+  const hasMismatchedSignature =
+    typeof saved.plateSignature === 'string' && saved.plateSignature.length > 0 && saved.plateSignature !== expected;
+  return hasSavedFreePaint || hasMismatchedSignature;
 }
 
 export type ColoringFillOutcome =
@@ -59,6 +84,7 @@ export function createInitialColoringState(
     artworkDataUrl: null,
     freeCoveragePercent: 0,
     freeFramed: false,
+    plateSignature: computeColoringPlateSignature(puzzle),
   };
 }
 
@@ -70,15 +96,25 @@ export function hydrateColoringState(
   if (!saved || typeof saved.filledRegions !== 'object' || saved.filledRegions === null) {
     return base;
   }
+  const expectedSignature = computeColoringPlateSignature(puzzle);
+  const hasMatchingSignature =
+    typeof saved.plateSignature === 'string' && saved.plateSignature === expectedSignature;
+  const hasExplicitMismatch =
+    typeof saved.plateSignature === 'string' &&
+    saved.plateSignature.length > 0 &&
+    saved.plateSignature !== expectedSignature;
+
   const validRegionIds = new Set(puzzle.regions.map((r) => r.id));
   const studioPalette = buildStudioArtistPalette(puzzle.palette);
   const validColorIndices = new Set(studioPalette.map((s) => s.index));
   const filledRegions: Record<number, number> = {};
 
-  for (const [key, val] of Object.entries(saved.filledRegions)) {
-    const rid = Number(key);
-    if (validRegionIds.has(rid) && typeof val === 'number' && validColorIndices.has(val)) {
-      filledRegions[rid] = val;
+  if (!hasExplicitMismatch) {
+    for (const [key, val] of Object.entries(saved.filledRegions)) {
+      const rid = Number(key);
+      if (validRegionIds.has(rid) && typeof val === 'number' && validColorIndices.has(val)) {
+        filledRegions[rid] = val;
+      }
     }
   }
 
@@ -90,22 +126,34 @@ export function hydrateColoringState(
     filledRegions,
     mode: saved.mode === 'free' ? 'free' : 'by-number',
     activeColorIndex,
-    hintsUsed: typeof saved.hintsUsed === 'number' ? saved.hintsUsed : 0,
-    undoStack: Array.isArray(saved.undoStack) ? saved.undoStack.slice(-MAX_UNDO_HISTORY) : [],
-    redoStack: Array.isArray(saved.redoStack) ? saved.redoStack.slice(-MAX_UNDO_HISTORY) : [],
+    hintsUsed: hasExplicitMismatch ? 0 : typeof saved.hintsUsed === 'number' ? saved.hintsUsed : 0,
+    undoStack:
+      !hasExplicitMismatch && Array.isArray(saved.undoStack)
+        ? saved.undoStack.slice(-MAX_UNDO_HISTORY)
+        : [],
+    redoStack:
+      !hasExplicitMismatch && Array.isArray(saved.redoStack)
+        ? saved.redoStack.slice(-MAX_UNDO_HISTORY)
+        : [],
+    // [P0-BLOCKER-P12-STALESAVE]: Never smear old Free Color paint from a rebuilt/older plate!
     freePaintDataUrl:
-      typeof saved.freePaintDataUrl === 'string' && saved.freePaintDataUrl.startsWith('data:image/')
+      hasMatchingSignature &&
+      typeof saved.freePaintDataUrl === 'string' &&
+      saved.freePaintDataUrl.startsWith('data:image/')
         ? saved.freePaintDataUrl
         : null,
     artworkDataUrl:
-      typeof saved.artworkDataUrl === 'string' && saved.artworkDataUrl.startsWith('data:image/')
+      hasMatchingSignature &&
+      typeof saved.artworkDataUrl === 'string' &&
+      saved.artworkDataUrl.startsWith('data:image/')
         ? saved.artworkDataUrl
         : null,
     freeCoveragePercent:
-      typeof saved.freeCoveragePercent === 'number'
+      hasMatchingSignature && typeof saved.freeCoveragePercent === 'number'
         ? Math.max(0, Math.min(100, Math.round(saved.freeCoveragePercent)))
         : 0,
-    freeFramed: Boolean(saved.freeFramed),
+    freeFramed: hasMatchingSignature ? Boolean(saved.freeFramed) : false,
+    plateSignature: expectedSignature,
   };
 }
 

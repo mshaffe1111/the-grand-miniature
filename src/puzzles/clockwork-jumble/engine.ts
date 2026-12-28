@@ -7,43 +7,36 @@
  * and full multi-step Undo/Redo (including post-solve).
  */
 
+import type { ClockworkJumbleData, JumbleWordItem, LetterKeyState } from '../../contracts';
 import bonusGamesSeed from '../../../content/shared/bonus-games-seed.json';
+import { getArcadeBonusClockworkJumbleBoards } from '../shared/arcadeExtraBank';
 
-export interface JumbleWordItem {
-  word: string;
-  scrambled: string;
-  circledIndices: number[];
-}
-
-export interface ClockworkJumbleData {
-  id: string;
-  kind?: 'clockwork-jumble';
-  order?: number;
-  difficulty?: string;
-  title: string;
-  riddleSetup: string;
-  punchlinePrompt: string;
-  punchlineAnswer: string;
-  punchlinePattern: number[];
-  words: JumbleWordItem[];
-  circledLetterBank: string;
-  revealToast?: string;
-}
+export type { ClockworkJumbleData, JumbleWordItem };
 
 export type JumbleFocusTarget = { kind: 'word'; wordIndex: number } | { kind: 'punchline' };
 
 export interface JumbleSnapshot {
   wordInputs: string[];
+  lockedWordSlots: number[][];
   solvedWordIndices: number[];
   punchlineInput: string;
+  lockedPunchlineSlots: number[];
   solved: boolean;
   focus: JumbleFocusTarget;
 }
 
 export interface ClockworkJumbleState {
   wordInputs: string[];
+  /** Per-word sorted slot indices locked by Hint (cannot be erased by Backspace or overwritten) */
+  lockedWordSlots: number[][];
+  /** Per-word cursor tracking how many contiguous hint-locked prefix chars were already skipped on keyboard re-type */
+  wordHintSkipPos?: number[];
   solvedWordIndices: number[];
   punchlineInput: string;
+  /** Punchline slot indices locked by Hint */
+  lockedPunchlineSlots: number[];
+  /** Cursor tracking contiguous hint-locked punchline prefix chars already skipped on keyboard re-type */
+  punchlineHintSkipPos?: number;
   /** Permuted display order of circled bank indices for Shuffle */
   bankOrder: number[];
   focus: JumbleFocusTarget;
@@ -60,6 +53,7 @@ export type JumbleSubmitOutcome =
   | { kind: 'word-wrong'; wordIndex: number }
   | { kind: 'punchline-solved' }
   | { kind: 'punchline-wrong' }
+  | { kind: 'invalid-letter'; char: string; target: 'punchline' | number }
   | { kind: 'incomplete' }
   | { kind: 'ignored' };
 
@@ -101,11 +95,26 @@ export function getClockworkJumbleSeedPool(primary?: ClockworkJumbleData): Clock
     ...raw,
     kind: 'clockwork-jumble',
   }));
-  if (!primary) return seeded;
-  const idx = seeded.findIndex((p) => p.id === primary.id);
-  if (idx === 0) return seeded;
-  if (idx > 0) return [primary, ...seeded.filter((p) => p.id !== primary.id)];
-  return [primary, ...seeded];
+  const extras = getArcadeBonusClockworkJumbleBoards();
+  const combined: ClockworkJumbleData[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (board: ClockworkJumbleData) => {
+    if (!board || !board.id || !Array.isArray(board.words) || board.words.length === 0) return;
+    if (seen.has(board.id)) return;
+    seen.add(board.id);
+    const { boards: _ignored, ...rest } = board;
+    combined.push({ ...rest, kind: 'clockwork-jumble' });
+  };
+  if (primary) {
+    if (Array.isArray(primary.boards) && primary.boards.length > 0) {
+      for (const b of primary.boards) pushUnique({ ...b, kind: 'clockwork-jumble' });
+    } else {
+      pushUnique(primary);
+    }
+  }
+  for (const b of seeded) pushUnique(b);
+  for (const b of extras) pushUnique(b);
+  return combined;
 }
 
 export function normalizeJumbleLetters(raw: string): string {
@@ -141,11 +150,96 @@ export function getUnlockedCircledGears(
   return items;
 }
 
+const ALL_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/**
+ * Computes remaining available scrambled letter counts for a given word row
+ * after subtracting characters currently placed in state.wordInputs[wordIndex].
+ */
+export function getRemainingWordLetterCounts(
+  state: ClockworkJumbleState,
+  puzzle: ClockworkJumbleData,
+  wordIndex: number,
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  const item = puzzle.words[wordIndex];
+  if (!item || state.solvedWordIndices.includes(wordIndex)) return counts;
+  for (const ch of normalizeJumbleLetters(item.scrambled)) {
+    counts[ch] = (counts[ch] ?? 0) + 1;
+  }
+  const typed = normalizeJumbleLetters(state.wordInputs[wordIndex] ?? '');
+  for (const ch of typed) {
+    if ((counts[ch] ?? 0) > 0) {
+      counts[ch] -= 1;
+    }
+  }
+  return counts;
+}
+
+/**
+ * Computes remaining available circled-gear letter counts for the final punchline
+ * once all 4 clue words are solved.
+ */
+export function getRemainingPunchlineLetterCounts(
+  state: ClockworkJumbleState,
+  puzzle: ClockworkJumbleData,
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  const gears = getUnlockedCircledGears(state, puzzle);
+  for (const g of gears) {
+    if (g.unlocked && g.letter) {
+      counts[g.letter] = (counts[g.letter] ?? 0) + 1;
+    }
+  }
+  const typed = normalizeJumbleLetters(state.punchlineInput);
+  for (const ch of typed) {
+    if ((counts[ch] ?? 0) > 0) {
+      counts[ch] -= 1;
+    }
+  }
+  return counts;
+}
+
+/**
+ * Computes Shell QWERTY keyStates for the active word or unlocked final punchline:
+ * marks every letter NOT available in the remaining scrambled pool as 'absent' (dimmed).
+ */
+export function computeJumbleKeyboardStates(
+  state: ClockworkJumbleState,
+  puzzle: ClockworkJumbleData,
+): Record<string, LetterKeyState> {
+  if (state.status !== 'playing') return {};
+  const keyStates: Record<string, LetterKeyState> = {};
+
+  if (state.focus.kind === 'word') {
+    const remaining = getRemainingWordLetterCounts(state, puzzle, state.focus.wordIndex);
+    for (const ch of ALL_LETTERS) {
+      if ((remaining[ch] ?? 0) <= 0) {
+        keyStates[ch] = 'absent';
+      }
+    }
+    return keyStates;
+  }
+
+  // Final punchline: only dim unavailable keys once all 4 words are solved (zero spoilers while gears are locked!)
+  if (state.solvedWordIndices.length >= puzzle.words.length) {
+    const remaining = getRemainingPunchlineLetterCounts(state, puzzle);
+    for (const ch of ALL_LETTERS) {
+      if ((remaining[ch] ?? 0) <= 0) {
+        keyStates[ch] = 'absent';
+      }
+    }
+  }
+  return keyStates;
+}
+
 function makeSnapshot(state: ClockworkJumbleState): JumbleSnapshot {
   return {
     wordInputs: [...state.wordInputs],
+    lockedWordSlots: state.lockedWordSlots.map((arr) => [...arr]),
     solvedWordIndices: [...state.solvedWordIndices],
     punchlineInput: state.punchlineInput,
+    lockedPunchlineSlots: [...state.lockedPunchlineSlots],
     solved: state.solved,
     focus: { ...state.focus },
   };
@@ -158,8 +252,12 @@ export function createInitialJumbleState(
   const totalCircled = puzzle.words.reduce((acc, w) => acc + w.circledIndices.length, 0);
   return {
     wordInputs: puzzle.words.map(() => ''),
+    lockedWordSlots: puzzle.words.map(() => []),
+    wordHintSkipPos: puzzle.words.map(() => 0),
     solvedWordIndices: [],
     punchlineInput: '',
+    lockedPunchlineSlots: [],
+    punchlineHintSkipPos: 0,
     bankOrder: Array.from({ length: totalCircled }, (_, i) => i),
     focus: { kind: 'word', wordIndex: 0 },
     solved: false,
@@ -183,6 +281,13 @@ export function hydrateJumbleState(
   const wordInputs = puzzle.words.map((w, i) =>
     normalizeJumbleLetters(saved.wordInputs[i] ?? '').slice(0, w.word.length),
   );
+  const lockedWordSlots = puzzle.words.map((w, i) => {
+    const raw = Array.isArray(saved.lockedWordSlots?.[i]) ? saved.lockedWordSlots[i] : [];
+    const maxLen = wordInputs[i].length;
+    return Array.from(
+      new Set(raw.filter((idx) => typeof idx === 'number' && idx >= 0 && idx < maxLen && idx < w.word.length)),
+    ).sort((a, b) => a - b);
+  });
   const solvedWordIndices = Array.isArray(saved.solvedWordIndices)
     ? Array.from(
         new Set(
@@ -197,6 +302,15 @@ export function hydrateJumbleState(
   }
   const punchLen = getCanonicalPunchlineLetters(puzzle).length;
   const punchlineInput = normalizeJumbleLetters(saved.punchlineInput ?? '').slice(0, punchLen);
+  const lockedPunchlineSlots = Array.isArray(saved.lockedPunchlineSlots)
+    ? Array.from(
+        new Set(
+          saved.lockedPunchlineSlots.filter(
+            (idx) => typeof idx === 'number' && idx >= 0 && idx < punchlineInput.length && idx < punchLen,
+          ),
+        ),
+      ).sort((a, b) => a - b)
+    : [];
   const solved =
     Boolean(saved.solved) ||
     (solvedWordIndices.length === puzzle.words.length &&
@@ -216,16 +330,36 @@ export function hydrateJumbleState(
         ? { kind: 'word', wordIndex: saved.focus.wordIndex }
         : { kind: 'word', wordIndex: 0 };
 
+  const normalizeSnapshot = (snap: JumbleSnapshot): JumbleSnapshot => ({
+    wordInputs: Array.isArray(snap.wordInputs) ? [...snap.wordInputs] : puzzle.words.map(() => ''),
+    lockedWordSlots: Array.isArray(snap.lockedWordSlots)
+      ? snap.lockedWordSlots.map((arr) => (Array.isArray(arr) ? [...arr] : []))
+      : puzzle.words.map(() => []),
+    solvedWordIndices: Array.isArray(snap.solvedWordIndices) ? [...snap.solvedWordIndices] : [],
+    punchlineInput: typeof snap.punchlineInput === 'string' ? snap.punchlineInput : '',
+    lockedPunchlineSlots: Array.isArray(snap.lockedPunchlineSlots) ? [...snap.lockedPunchlineSlots] : [],
+    solved: Boolean(snap.solved),
+    focus: snap.focus ? { ...snap.focus } : { kind: 'word', wordIndex: 0 },
+  });
+
   return {
     wordInputs,
+    lockedWordSlots,
+    wordHintSkipPos: puzzle.words.map(() => 0),
     solvedWordIndices,
     punchlineInput,
+    lockedPunchlineSlots,
+    punchlineHintSkipPos: 0,
     bankOrder: validBankOrder,
     focus,
     solved,
     status: solved ? 'won' : saved.status === 'lost' ? 'lost' : 'playing',
-    undoStack: Array.isArray(saved.undoStack) ? saved.undoStack.slice(-MAX_UNDO_DEPTH) : [],
-    redoStack: Array.isArray(saved.redoStack) ? saved.redoStack.slice(-MAX_UNDO_DEPTH) : [],
+    undoStack: Array.isArray(saved.undoStack)
+      ? saved.undoStack.slice(-MAX_UNDO_DEPTH).map(normalizeSnapshot)
+      : [],
+    redoStack: Array.isArray(saved.redoStack)
+      ? saved.redoStack.slice(-MAX_UNDO_DEPTH).map(normalizeSnapshot)
+      : [],
     hintsUsed: typeof saved.hintsUsed === 'number' && saved.hintsUsed >= 0 ? saved.hintsUsed : 0,
     replayIndex:
       typeof saved.replayIndex === 'number' && saved.replayIndex >= 0
@@ -254,10 +388,17 @@ function findNextUnsolvedWordIndex(solvedIndices: number[], total: number, after
   return null;
 }
 
+function getContiguousLockedPrefixLen(lockedSlots: number[]): number {
+  let len = 0;
+  while (lockedSlots.includes(len)) len++;
+  return len;
+}
+
 export function appendJumbleChar(
   state: ClockworkJumbleState,
   puzzle: ClockworkJumbleData,
   rawChar: string,
+  fromTileTap = false,
 ): { state: ClockworkJumbleState; outcome: JumbleSubmitOutcome | null } {
   if (state.status !== 'playing') return { state, outcome: null };
   const ch = normalizeJumbleLetters(rawChar).slice(0, 1);
@@ -272,14 +413,45 @@ export function appendJumbleChar(
     const curInput = state.wordInputs[wIdx] ?? '';
     if (curInput.length >= targetItem.word.length) return { state, outcome: null };
 
+    // Smart Hint-locked prefix skip (works even for duplicate-letter words like PAPER, MEMORY, SCENE!):
+    // When the player types the full word from letter 1 on keyboard after Hint revealed prefix slots 0..k-1,
+    // skip each redundant locked prefix char in sequence; if they start at slot k directly, append immediately.
+    const locked = state.lockedWordSlots[wIdx] ?? [];
+    const lockedPrefixLen = getContiguousLockedPrefixLen(locked);
+    const curSkipArr =
+      state.wordHintSkipPos && state.wordHintSkipPos.length === puzzle.words.length
+        ? state.wordHintSkipPos
+        : puzzle.words.map(() => 0);
+    const skipPos = curSkipArr[wIdx] ?? 0;
+
+    if (!fromTileTap && lockedPrefixLen > 0 && curInput.length === lockedPrefixLen && skipPos < lockedPrefixLen) {
+      if (curInput[skipPos] === ch) {
+        const nextSkipArr = [...curSkipArr];
+        nextSkipArr[wIdx] = skipPos + 1;
+        return {
+          state: { ...state, wordHintSkipPos: nextSkipArr },
+          outcome: { kind: 'ignored' },
+        };
+      }
+    }
+
+    // Enforce remaining scrambled letter pool!
+    const remaining = getRemainingWordLetterCounts(state, puzzle, wIdx);
+    if ((remaining[ch] ?? 0) <= 0) {
+      return { state, outcome: { kind: 'invalid-letter', char: ch, target: wIdx } };
+    }
+
     const nextInput = curInput + ch;
     const nextWordInputs = [...state.wordInputs];
     nextWordInputs[wIdx] = nextInput;
+    const nextSkipArr = [...curSkipArr];
+    nextSkipArr[wIdx] = lockedPrefixLen;
 
     const prevSnap = makeSnapshot(state);
     const updated: ClockworkJumbleState = {
       ...state,
       wordInputs: nextWordInputs,
+      wordHintSkipPos: nextSkipArr,
       undoStack: [...state.undoStack, prevSnap].slice(-MAX_UNDO_DEPTH),
       redoStack: [],
     };
@@ -295,11 +467,35 @@ export function appendJumbleChar(
   const targetLen = getCanonicalPunchlineLetters(puzzle).length;
   if (state.punchlineInput.length >= targetLen) return { state, outcome: null };
 
+  const punchLockedPrefixLen = getContiguousLockedPrefixLen(state.lockedPunchlineSlots);
+  const punchSkipPos = state.punchlineHintSkipPos ?? 0;
+  if (
+    !fromTileTap &&
+    punchLockedPrefixLen > 0 &&
+    state.punchlineInput.length === punchLockedPrefixLen &&
+    punchSkipPos < punchLockedPrefixLen &&
+    state.punchlineInput[punchSkipPos] === ch
+  ) {
+    return {
+      state: { ...state, punchlineHintSkipPos: punchSkipPos + 1 },
+      outcome: { kind: 'ignored' },
+    };
+  }
+
+  // Enforce remaining circled-gear letter pool once all 4 words are unlocked
+  if (state.solvedWordIndices.length >= puzzle.words.length) {
+    const remaining = getRemainingPunchlineLetterCounts(state, puzzle);
+    if ((remaining[ch] ?? 0) <= 0) {
+      return { state, outcome: { kind: 'invalid-letter', char: ch, target: 'punchline' } };
+    }
+  }
+
   const prevSnap = makeSnapshot(state);
   const nextPunch = state.punchlineInput + ch;
   const updated: ClockworkJumbleState = {
     ...state,
     punchlineInput: nextPunch,
+    punchlineHintSkipPos: punchLockedPrefixLen,
     undoStack: [...state.undoStack, prevSnap].slice(-MAX_UNDO_DEPTH),
     redoStack: [],
   };
@@ -320,19 +516,34 @@ export function backspaceJumble(
     if (state.solvedWordIndices.includes(wIdx)) return state;
     const cur = state.wordInputs[wIdx] ?? '';
     if (cur.length === 0) return state;
+    const locked = state.lockedWordSlots[wIdx] ?? [];
+    const lockedFloor = locked.length > 0 ? Math.max(...locked) + 1 : 0;
+    if (cur.length <= lockedFloor) return state;
     const nextInputs = [...state.wordInputs];
-    nextInputs[wIdx] = clearWord ? '' : cur.slice(0, -1);
+    const trimmed = clearWord ? cur.slice(0, lockedFloor) : cur.slice(0, -1);
+    nextInputs[wIdx] = trimmed;
+    const nextSkipPos = state.wordInputs.map((_, idx) =>
+      idx === wIdx && trimmed.length <= lockedFloor ? 0 : state.wordHintSkipPos?.[idx] ?? 0,
+    );
     return {
       ...state,
       wordInputs: nextInputs,
+      wordHintSkipPos: nextSkipPos,
       undoStack: [...state.undoStack, makeSnapshot(state)].slice(-MAX_UNDO_DEPTH),
       redoStack: [],
     };
   }
   if (state.punchlineInput.length === 0) return state;
+  const punchFloor =
+    state.lockedPunchlineSlots.length > 0 ? Math.max(...state.lockedPunchlineSlots) + 1 : 0;
+  if (state.punchlineInput.length <= punchFloor) return state;
+  const trimmedPunch = clearWord
+    ? state.punchlineInput.slice(0, punchFloor)
+    : state.punchlineInput.slice(0, -1);
   return {
     ...state,
-    punchlineInput: clearWord ? '' : state.punchlineInput.slice(0, -1),
+    punchlineInput: trimmedPunch,
+    punchlineHintSkipPos: trimmedPunch.length <= punchFloor ? 0 : state.punchlineHintSkipPos ?? 0,
     undoStack: [...state.undoStack, makeSnapshot(state)].slice(-MAX_UNDO_DEPTH),
     redoStack: [],
   };
@@ -424,8 +635,10 @@ export function undoJumble(state: ClockworkJumbleState): ClockworkJumbleState {
   return {
     ...state,
     wordInputs: [...prev.wordInputs],
+    lockedWordSlots: prev.lockedWordSlots.map((arr) => [...arr]),
     solvedWordIndices: [...prev.solvedWordIndices],
     punchlineInput: prev.punchlineInput,
+    lockedPunchlineSlots: [...prev.lockedPunchlineSlots],
     solved: prev.solved,
     status: prev.solved ? 'won' : 'playing',
     focus: { ...prev.focus },
@@ -440,8 +653,10 @@ export function redoJumble(state: ClockworkJumbleState): ClockworkJumbleState {
   return {
     ...state,
     wordInputs: [...next.wordInputs],
+    lockedWordSlots: next.lockedWordSlots.map((arr) => [...arr]),
     solvedWordIndices: [...next.solvedWordIndices],
     punchlineInput: next.punchlineInput,
+    lockedPunchlineSlots: [...next.lockedPunchlineSlots],
     solved: next.solved,
     status: next.solved ? 'won' : 'playing',
     focus: { ...next.focus },
@@ -492,10 +707,21 @@ export function applyJumbleHint(
     const prevSnap = makeSnapshot(state);
     const nextWordInputs = [...state.wordInputs];
     nextWordInputs[wIdx] = nextInput;
+    const nextLockedWordSlots = state.lockedWordSlots.map((arr) => [...arr]);
+    const lockedSet = new Set(nextLockedWordSlots[wIdx] ?? []);
+    for (let i = 0; i < nextInput.length; i++) lockedSet.add(i);
+    nextLockedWordSlots[wIdx] = Array.from(lockedSet).sort((a, b) => a - b);
+
+    const nextWordSkipPos = puzzle.words.map((_, idx) =>
+      idx === wIdx ? 0 : state.wordHintSkipPos?.[idx] ?? 0,
+    );
+
     const candidate: ClockworkJumbleState = {
       ...state,
       focus: targetFocus,
       wordInputs: nextWordInputs,
+      lockedWordSlots: nextLockedWordSlots,
+      wordHintSkipPos: nextWordSkipPos,
       undoStack: [...state.undoStack, prevSnap].slice(-MAX_UNDO_DEPTH),
       redoStack: [],
       hintsUsed: state.hintsUsed + 1,
@@ -515,10 +741,15 @@ export function applyJumbleHint(
   }
   const nextPunch = targetPunch.slice(0, Math.min(targetPunch.length, prefixLen + 1));
   const revealedChar = targetPunch[prefixLen] ?? null;
+  const punchLockedSet = new Set(state.lockedPunchlineSlots);
+  for (let i = 0; i < nextPunch.length; i++) punchLockedSet.add(i);
+
   const candidate: ClockworkJumbleState = {
     ...state,
     focus: { kind: 'punchline' },
     punchlineInput: nextPunch,
+    lockedPunchlineSlots: Array.from(punchLockedSet).sort((a, b) => a - b),
+    punchlineHintSkipPos: 0,
     undoStack: [...state.undoStack, makeSnapshot(state)].slice(-MAX_UNDO_DEPTH),
     redoStack: [],
     hintsUsed: state.hintsUsed + 1,

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumbers": [27, 28],
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "strandsGridDims": [6, 8],
+    "strandsExactLetterTotal": 48,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "games": [
+    {
+      "gameNumber": 27,
+      "type": "brass-filigree",
+      "displayName": "Brass Filigree",
+      "genreAnchor": "Slitherlink",
+      "catalogEntry": {
+        "moodId": "clockwork-logic",
+        "hook": "Trace one unbroken brass loop by numbers",
+        "durationTag": "4–6 min",
+        "difficultyRange": "Clever–Sharp",
+        "tactileVerb": "Trace Loop",
+        "touchMode": "direct-grid"
+      },
+      "fieldGuide": {
+        "title": "How to Play Brass Filigree",
+        "body": "Link dots into one unbroken brass loop. Each numbered tile tells how many of its four sides touch the wire—no branches, no loose ends.",
+        "steps": [
+          "Tap between dots to lay wire, or tap twice to mark an × gap.",
+          "Match every numbered cell's exact count of surrounding brass edges.",
+          "Close one single continuous loop with zero crossings or stray islands."
+        ],
+        "proTip": "Mark × around every 0 first, then lock corner 3s and 3-3 pairs."
+      },
+      "livingWorldWit": {
+        "stampLabel": "LOOPED",
+        "inkAccentHex": "#8F5E1E",
+        "textOnAccentHex": "#F7F3E9",
+        "noSpoilerOnLoss": true,
+        "startQuip": "Cold brass pins wait—trace one unbroken filigree wire.",
+        "halfwayQuip": "Half the circuit gleaming; watch for sneaky closed mini-loops.",
+        "branchWarnQuip": "Brass wire cannot fork—prune that three-way junction clean.",
+        "shortLoopWarnQuip": "Careful! That tiny closed loop strands the rest of the board.",
+        "nonSpoilerRetryLine": "One count still disagrees—tap any edge to re-bend the wire."
+      },
+      "boardTitlesAndQuips": [
+        {
+          "id": "bf-01-escapement-ring",
+          "order": 1,
+          "difficulty": "breezy",
+          "title": "The Escapement Ring",
+          "solveQuip": "One clean golden circuit—the watchmaker's loupe approves."
+        },
+        {
+          "id": "bf-02-orchid-trellis",
+          "order": 2,
+          "difficulty": "breezy",
+          "title": "Orchid Trellis Wire",
+          "solveQuip": "Woven neatly around every blossom—zero loose ends left."
+        },
+        {
+          "id": "bf-03-pendulum-scroll",
+          "order": 3,
+          "difficulty": "medium",
+          "title": "Pendulum Scrollwork",
+          "solveQuip": "Balanced to the millimeter—swings cleanly without a snag."
+        },
+        {
+          "id": "bf-04-fern-border",
+          "order": 4,
+          "difficulty": "medium",
+          "title": "Glasshouse Fern Frame",
+          "solveQuip": "Crisp botanical scrollwork—worthy of a Royal Press plate."
+        },
+        {
+          "id": "bf-05-twin-threes",
+          "order": 5,
+          "difficulty": "medium",
+          "title": "Twin-Three Hairpin",
+          "solveQuip": "Spotted the S-bend cold—textbook filigree deduction!"
+        },
+        {
+          "id": "bf-06-sundial-rim",
+          "order": 6,
+          "difficulty": "spicy",
+          "title": "Cloud-Deck Sundial",
+          "solveQuip": "Every shadow pin encircled—pure brass precision."
+        },
+        {
+          "id": "bf-07-compass-coil",
+          "order": 7,
+          "difficulty": "spicy",
+          "title": "Navigator's Brass Coil",
+          "solveQuip": "Not one wasted bend—charted cleanly around every zero."
+        },
+        {
+          "id": "bf-08-royal-monogram",
+          "order": 8,
+          "difficulty": "spicy",
+          "title": "The Royal Filigree Seal",
+          "solveQuip": "Master-jeweler circuit closed—stamp it in molten gold!"
+        }
+      ]
+    },
+    {
+      "gameNumber": 28,
+      "type": "golden-thread",
+      "displayName": "The Golden Thread",
+      "genreAnchor": "Strands",
+      "catalogEntry": {
+        "moodId": "ink-and-wit",
+        "hook": "Weave 8-way words and the Golden Spangram",
+        "durationTag": "4 min",
+        "difficultyRange": "Breezy–Spicy",
+        "tactileVerb": "Weave & Span",
+        "touchMode": "direct-grid"
+      },
+      "fieldGuide": {
+        "title": "How to Play The Golden Thread",
+        "body": "Trace twisting 8-way paths across the 6×8 letter cloth to claim every theme word. Find the Golden Spangram stretching edge to edge.",
+        "steps": [
+          "Drag across touching letters in any of eight directions to weave words.",
+          "Use every single tile once—zero letters stay loose on the 6×8 cloth.",
+          "Spot the Golden Spangram spanning opposite sides to name the theme."
+        ],
+        "proTip": "Spot three bonus words anytime to unlock one gentle stitch nudge."
+      },
+      "livingWorldWit": {
+        "stampLabel": "WOVEN",
+        "inkAccentHex": "#8F5E1E",
+        "textOnAccentHex": "#F7F3E9",
+        "noSpoilerOnLoss": true,
+        "startQuip": "Forty-eight stitched letters—hunt the golden seam first.",
+        "spangramFoundQuip": "Golden Thread pulled edge to edge! Now stitch the rest home.",
+        "hintEarnedQuip": "Three side words banked—one gentle blue stitch is ready.",
+        "nonSpoilerRetryLine": "Every thread stays secret—clear your trace and weave fresh.",
+        "winQuip": "All forty-eight letters stitched spotless—not a loose thread!"
+      },
+      "curatedThemes": [
+        {
+          "id": "gt-01-clockmaker-bench",
+          "order": 1,
+          "difficulty": "breezy",
+          "title": "Tick-Tock Workbench",
+          "themeClue": "Inside the pocket watch",
+          "spangram": "TIMEPIECE",
+          "themeWords": ["SPRING", "BEZEL", "CHIME", "CLASP", "JEWEL", "CROWN", "PENDULUM"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Every watch part woven tight—ticks dead on twelve-fifteen!"
+        },
+        {
+          "id": "gt-02-night-observatory",
+          "order": 2,
+          "difficulty": "breezy",
+          "title": "After Dusk Overhead",
+          "themeClue": "Peering through the brass dome",
+          "spangram": "STARGAZER",
+          "themeWords": ["COMET", "ECLIPSE", "GALAXY", "METEOR", "NEBULA", "ORBIT", "MOON"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Full sky atlas stitched in gold—clear viewing all night!"
+        },
+        {
+          "id": "gt-03-bakery-morning",
+          "order": 3,
+          "difficulty": "breezy",
+          "title": "Warm From the Oven",
+          "themeClue": "Gear Bakery sunrise tray",
+          "spangram": "BAKEHOUSE",
+          "themeWords": ["BRIOCHE", "CROISSANT", "DANISH", "ECLAIR", "MUFFIN", "SCONE"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Every warm pastry accounted for—pass the clotted cream!"
+        },
+        {
+          "id": "gt-04-botanical-dome",
+          "order": 4,
+          "difficulty": "medium",
+          "title": "Under the Glass Roof",
+          "themeClue": "Tended with a copper watering can",
+          "spangram": "GREENHOUSE",
+          "themeWords": ["ORCHID", "FERN", "CACTUS", "BONSAI", "JASMINE", "MOSS", "TULIP"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Every conservatory bed blooming—zero weeds left behind."
+        },
+        {
+          "id": "gt-05-grand-orchestra",
+          "order": 5,
+          "difficulty": "medium",
+          "title": "Strike Up the Hall",
+          "themeClue": "Tuning up before the downbeat",
+          "spangram": "ORCHESTRA",
+          "themeWords": ["VIOLIN", "CELLO", "FLUTE", "OBOE", "TRUMPET", "TIMPANI", "VIOLA"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Full symphony stitched in tempo—standing ovation earned!"
+        },
+        {
+          "id": "gt-06-sleeper-express",
+          "order": 6,
+          "difficulty": "medium",
+          "title": "All Aboard Track Four",
+          "themeClue": "Riding the Midnight Express",
+          "spangram": "RAILROAD",
+          "themeWords": ["CABOOSE", "CONDUCTOR", "SLEEPER", "TICKET", "WHISTLE", "FARE"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Tickets punched edge to edge—smooth ride past the Alps!"
+        },
+        {
+          "id": "gt-07-tabletop-parlor",
+          "order": 7,
+          "difficulty": "spicy",
+          "title": "Sunday Game Table",
+          "themeClue": "Rainy-day felt classics",
+          "spangram": "BOARDGAME",
+          "themeWords": ["CHESS", "CHECKERS", "DOMINO", "BRIDGE", "RUMMY", "POKER", "DICE"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Parlor shelf swept clean—shuffle up for a rematch!"
+        },
+        {
+          "id": "gt-08-collector-folio",
+          "order": 8,
+          "difficulty": "spicy",
+          "title": "Collector's Reading Desk",
+          "themeClue": "Between two cloth-bound covers",
+          "spangram": "BOOKLOVER",
+          "themeWords": ["CHAPTER", "MARGIN", "SPINE", "PREFACE", "INDEX", "FOLIO", "PAGE"],
+          "gridDims": [6, 8],
+          "totalLetters": 48,
+          "noSpoilerOnLoss": true,
+          "solveQuip": "Bound and gilded cleanly—every last page stitched true."
+        }
+      ]
+    }
+  ]
+}

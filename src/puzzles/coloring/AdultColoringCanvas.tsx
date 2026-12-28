@@ -84,6 +84,8 @@ export interface AdultColoringCanvasProps {
   assetsError: boolean;
   /** Saved transparent hand-paint layer restored on reload */
   initialPaintDataUrl?: string | null;
+  /** Canonical plate geometry signature paired with Studio Keepsake localStorage entries */
+  plateSignature?: string;
   /** Already framed/solved state (NEVER freezes the canvas — players can always keep painting!) */
   isFramed: boolean;
   /** Optional embedded alternate mode toggle (e.g. '← Dots' / 'Ink Lines') */
@@ -96,6 +98,8 @@ export interface AdultColoringCanvasProps {
   onSwitchToByNumber: () => void;
   onZoomChange: (isZoomed: boolean, scale: number) => void;
   onUndoRedoChange: (canUndo: boolean, canRedo: boolean) => void;
+  /** Single-source-of-truth honest pixel-area coverage sync (hydration, stroke, clear, undo/redo) */
+  onCoverageChange?: (coverage: PaintedCoverageSummary) => void;
   onStrokePersist: (payload: {
     paintDataUrl: string;
     artworkDataUrl: string;
@@ -138,10 +142,14 @@ function formatStudioZoomLabel(scale: number): string {
 function saveKeepsakeArtworkToLocalStorage(
   keepsakePageId: string,
   artworkDataUrl: string,
+  plateSignature?: string,
 ): void {
   if (!artworkDataUrl || typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(`gm_artwork_${keepsakePageId}`, artworkDataUrl);
+    if (plateSignature) {
+      window.localStorage.setItem(`gm_artwork_sig_${keepsakePageId}`, plateSignature);
+    }
   } catch {
     // Ignore storage quota errors gracefully
   }
@@ -154,12 +162,40 @@ export function clearKeepsakeArtworkFromLocalStorage(
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(`gm_artwork_${keepsakePageId}`);
+    window.localStorage.removeItem(`gm_artwork_sig_${keepsakePageId}`);
     if (plateId && plateId !== keepsakePageId) {
       window.localStorage.removeItem(`gm_artwork_${plateId}`);
+      window.localStorage.removeItem(`gm_artwork_sig_${plateId}`);
     }
   } catch {
     // Ignore storage errors gracefully
   }
+}
+
+export function purgeStaleKeepsakeArtworkFromLocalStorage(
+  keepsakePageId: string,
+  plateId: string,
+  expectedSignature: string,
+): boolean {
+  if (typeof window === 'undefined' || !expectedSignature) return false;
+  let purged = false;
+  const ids = plateId && plateId !== keepsakePageId ? [keepsakePageId, plateId] : [keepsakePageId];
+  try {
+    for (const id of ids) {
+      const artKey = `gm_artwork_${id}`;
+      const sigKey = `gm_artwork_sig_${id}`;
+      const hasArt = window.localStorage.getItem(artKey) !== null;
+      const savedSig = window.localStorage.getItem(sigKey);
+      if (hasArt && savedSig !== expectedSignature) {
+        window.localStorage.removeItem(artKey);
+        window.localStorage.removeItem(sigKey);
+        purged = true;
+      }
+    }
+  } catch {
+    // Ignore storage errors gracefully
+  }
+  return purged;
 }
 
 const ToolIcon: React.FC<{ id: BrushMedium; activeColor: string }> = ({ id, activeColor }) => {
@@ -282,6 +318,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       assetsReady,
       assetsError,
       initialPaintDataUrl,
+      plateSignature,
       isFramed,
       alternateModeLabel,
       onAlternateModeRequest,
@@ -291,6 +328,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       onSwitchToByNumber,
       onZoomChange,
       onUndoRedoChange,
+      onCoverageChange,
       onStrokePersist,
       onFrameArtwork,
       onPlayFoley,
@@ -369,6 +407,14 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       },
       [onUndoRedoChange],
     );
+
+    const onCoverageChangeRef = useRef(onCoverageChange);
+    onCoverageChangeRef.current = onCoverageChange;
+
+    const updateCoverage = useCallback((nextCov: PaintedCoverageSummary) => {
+      setCoverage(nextCov);
+      onCoverageChangeRef.current?.(nextCov);
+    }, []);
 
     const flushSurfaceToCanvas = useCallback((dirty?: DirtyRect | null) => {
       const surface = surfaceRef.current;
@@ -459,10 +505,10 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       }
       const artworkDataUrl = exportStudioCanvasDataUrl(comp, 0.82);
       if (cov.hasAnyPaint && artworkDataUrl) {
-        saveKeepsakeArtworkToLocalStorage(keepsakePageId, artworkDataUrl);
+        saveKeepsakeArtworkToLocalStorage(keepsakePageId, artworkDataUrl, plateSignature);
       }
       return { paintDataUrl, artworkDataUrl, coverage: cov };
-    }, [inkImg, keepsakePageId, puzzle.regions]);
+    }, [inkImg, keepsakePageId, plateSignature, puzzle.regions]);
 
     // Initialize / resize BrushStudioSurface once regionMap dimensions are ready.
     // CRITICAL P0-1 GUARD: ONLY hydrate initialPaintDataUrl on initial mount / plate switch / explicit clear!
@@ -490,14 +536,15 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       prevInitialPaintUrlRef.current = initialPaintDataUrl;
 
       // [P0-BLOCKER-P12-01] If parent explicitly cleared initialPaintDataUrl (non-null -> null),
-      // unconditionally wipe surface pixels, undo/redo stacks, and coverage back to 0%!
-      if (prevInitialUrl && !initialPaintDataUrl && activeSurface) {
+      // wipe surface pixels, undo/redo stacks, and coverage back to 0% — EXCEPT when
+      // [P0-STUDIO-REDO-01] activeSurface.canRedo is true (user just undid Stroke #1 to blank canvas!).
+      if (prevInitialUrl && !initialPaintDataUrl && activeSurface && !activeSurface.canRedo) {
         activeSurface.clear();
         restoredUrlRef.current = null;
         hasHydratedRef.current = false;
         setFrameSavedToast(false);
         flushSurfaceToCanvas(null);
-        setCoverage({
+        updateCoverage({
           paintedRegions: 0,
           totalRegions: puzzle.regions.length,
           percent: 0,
@@ -539,14 +586,14 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
           const restored = octx.getImageData(0, 0, surface.width, surface.height).data;
           surface.loadPixels(restored);
           flushSurfaceToCanvas(null);
-          setCoverage(surface.computeCoverage(puzzle.regions));
+          updateCoverage(surface.computeCoverage(puzzle.regions));
           syncUndoRedoFlags(surface.canUndo, surface.canRedo);
         };
         img.src = initialPaintDataUrl;
       } else {
         flushSurfaceToCanvas(null);
         if (activeSurface) {
-          setCoverage(activeSurface.computeCoverage(puzzle.regions));
+          updateCoverage(activeSurface.computeCoverage(puzzle.regions));
           syncUndoRedoFlags(activeSurface.canUndo, activeSurface.canRedo);
         }
       }
@@ -563,6 +610,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       puzzle.regions,
       regionIdBuf,
       syncUndoRedoFlags,
+      updateCoverage,
     ]);
 
     const finalizeAndNotify = useCallback(
@@ -574,11 +622,11 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         // React prop feedback NEVER triggers surface.loadPixels() or clears Undo/Redo!
         restoredUrlRef.current = snap.paintDataUrl;
         hasHydratedRef.current = true;
-        setCoverage(snap.coverage);
+        updateCoverage(snap.coverage);
         syncUndoRedoFlags(surface.canUndo, surface.canRedo);
         onStrokePersist({ ...snap, fromUndoRedo });
       },
-      [buildExports, onStrokePersist, syncUndoRedoFlags],
+      [buildExports, onStrokePersist, syncUndoRedoFlags, updateCoverage],
     );
 
     const runUndo = useCallback((): boolean => {
@@ -619,7 +667,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
           }
           flushSurfaceToCanvas(null);
           clearKeepsakeArtworkFromLocalStorage(keepsakePageId, puzzle.id);
-          setCoverage({
+          updateCoverage({
             paintedRegions: 0,
             totalRegions: puzzle.regions.length,
             percent: 0,
@@ -644,6 +692,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         runRedo,
         runUndo,
         syncUndoRedoFlags,
+        updateCoverage,
       ],
     );
 
@@ -931,7 +980,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
       const snap = buildExports();
       restoredUrlRef.current = snap.paintDataUrl;
       hasHydratedRef.current = true;
-      setCoverage(snap.coverage);
+      updateCoverage(snap.coverage);
       onPlayFoley(isFramed ? 'stamp_slam' : 'success_chime');
       setFrameSavedToast(true);
       if (frameToastTimerRef.current !== null) {
@@ -1031,7 +1080,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
               onClick={() => handleSelectMedium(item.id)}
               style={{
                 flex: isCompactLandscapeDock ? undefined : '1 1 0',
-                minWidth: isWideLandscapeDock ? '44px' : '46px',
+                minWidth: isNarrowPhone || isWideLandscapeDock ? '44px' : '46px',
                 minHeight: '44px',
                 paddingTop: '2px',
                 paddingBottom: '2px',
@@ -1070,7 +1119,11 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
         {(!isHorizontalSplitStudio || isWideLandscapeDock) && (
           <div
             aria-hidden="true"
-            style={{ width: isWideLandscapeDock ? '44px' : '50px', flexShrink: 0, height: '44px' }}
+            style={{
+              width: isWideLandscapeDock ? '44px' : isNarrowPhone ? '46px' : '50px',
+              flexShrink: 0,
+              height: '44px',
+            }}
           />
         )}
       </div>
@@ -1654,6 +1707,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
                 onSwitchToByNumber();
               }}
               style={{
+                minWidth: '44px',
                 minHeight: '44px',
                 paddingTop: '0px',
                 paddingBottom: '0px',
@@ -1679,6 +1733,7 @@ export const AdultColoringCanvas = forwardRef<AdultColoringCanvasHandle, AdultCo
               aria-label="Free Color Studio mode"
               aria-pressed={true}
               style={{
+                minWidth: '44px',
                 minHeight: '44px',
                 paddingTop: '0px',
                 paddingBottom: '0px',

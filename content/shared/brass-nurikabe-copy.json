@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumber": 35,
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "gameNumber": 35,
+  "type": "brass-nurikabe",
+  "displayName": "Brass Nurikabe",
+  "genreAnchor": "Nurikabe / Islands in the Stream",
+  "catalogEntry": {
+    "moodId": "clockwork-logic",
+    "hook": "Carve one ink river around numbered islands",
+    "durationTag": "5–7 min",
+    "difficultyRange": "Clever–Master",
+    "tactileVerb": "Flood & Dot",
+    "touchMode": "tap-cycle-canvas"
+  },
+  "fieldGuide": {
+    "title": "How to Play Brass Nurikabe",
+    "body": "Carve one linked ink stream separating numbered white islands of exact cell size—never touching two islands or forming a 2×2 pool.",
+    "steps": [
+      "Grow each numbered tile into a white island matching its exact cell count.",
+      "Keep separate islands apart—never merging two numbers sideways or vertically.",
+      "Link every dark stream cell into one continuous river with zero 2×2 pools."
+    ],
+    "proTip": "Wall off every 1-island first and block cells between clues."
+  },
+  "livingWorldWit": {
+    "stampLabel": "STREAMED",
+    "inkAccentHex": "#1B6B6E",
+    "textOnAccentHex": "#F7F3E9",
+    "noSpoilerOnLoss": true,
+    "startQuip": "Numbered brass islets wait—carve one continuous ink river.",
+    "halfwayQuip": "Half the archipelago dry—guard against sneaky 2×2 ink pools.",
+    "poolWarnQuip": "A 2×2 dark ink pool flooded there—turn one square dry white!",
+    "streamWarnQuip": "Your dark ink river split into pieces—link every stream cell.",
+    "islandWarnQuip": "One white island misses its number or merges a neighbor—recheck.",
+    "nonSpoilerRetryLine": "One river law still disagrees—dot a square dry and reroute."
+  },
+  "boardTitlesAndQuips": [
+    {
+      "id": "bn-01-stepping-stones",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "Brass Stepping Stones 5×5",
+      "solveQuip": "Every lone 1 walled off clean—smooth starter current!"
+    },
+    {
+      "id": "bn-02-canal-locks",
+      "order": 2,
+      "difficulty": "breezy",
+      "title": "The Canal Locks 5×5",
+      "solveQuip": "Zero 2×2 ink puddles—every islet sits high and dry!"
+    },
+    {
+      "id": "bn-03-archipelago-map",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Clockwork Archipelago 6×6",
+      "solveQuip": "One winding teal stream framing every numbered cove."
+    },
+    {
+      "id": "bn-04-bridge-headwaters",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Headwaters Channel 6×6",
+      "solveQuip": "Never let two islands touch—textbook Nurikabe craft!"
+    },
+    {
+      "id": "bn-05-tidal-atolls",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Tidal Brass Atolls 7×7",
+      "solveQuip": "Tricky diagonal dividers spotted cold—river runs true."
+    },
+    {
+      "id": "bn-06-delta-estuary",
+      "order": 6,
+      "difficulty": "spicy",
+      "title": "The Delta Estuary 7×7",
+      "solveQuip": "Escaped every dead-end stream trap without one wild tap."
+    },
+    {
+      "id": "bn-07-grand-fjord",
+      "order": 7,
+      "difficulty": "spicy",
+      "title": "Grand Fjord Basin 8×8",
+      "solveQuip": "Long winding islets shaped cleanly around zero dark pools."
+    },
+    {
+      "id": "bn-08-royal-waterway",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Royal Press Waterway 8×8",
+      "solveQuip": "Master stream-and-island sheet solved cold—stamp it teal!"
+    }
+  ]
+}

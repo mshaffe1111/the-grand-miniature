@@ -1,0 +1,76 @@
+{
+  "id": "v4-p07-murdle",
+  "kind": "murdle",
+  "title": "Case #05: The Vanished Express Timetable",
+  "caseNumber": "CASE #05",
+  "intro": "Halfway across the Alpine viaduct, the master brass timetable vanished from the cab\u2014leaving a punched ticket confetti dot in the Sleeper Berth.",
+  "suspects": [
+    {
+      "id": "vera",
+      "name": "Countess Vera",
+      "bio": "First-Class Passenger (Opera binoculars).",
+      "quote": "Check the timetable \u2014 Countess Vera stays on schedule."
+    },
+    {
+      "id": "henri",
+      "name": "Chef Henri",
+      "bio": "Dining-Car Chef (Tall pleated toque).",
+      "quote": "Check the timetable \u2014 Chef Henri stays on schedule."
+    },
+    {
+      "id": "miles",
+      "name": "Porter Miles",
+      "bio": "Night Attendant (Brass luggage key).",
+      "quote": "Check the timetable \u2014 Porter Miles stays on schedule."
+    }
+  ],
+  "items": [
+    {
+      "id": "punch",
+      "name": "Brass Punch"
+    },
+    {
+      "id": "cloche",
+      "name": "Silver Cloche"
+    },
+    {
+      "id": "scarf",
+      "name": "Silk Scarf"
+    }
+  ],
+  "locations": [
+    {
+      "id": "dining",
+      "name": "Dining Car"
+    },
+    {
+      "id": "berth",
+      "name": "Sleeper Berth"
+    },
+    {
+      "id": "deck",
+      "name": "Observation Deck"
+    }
+  ],
+  "clues": [
+    "Whoever stood inside the Dining Car was carrying the Silver Cloche.",
+    "Countess Vera stood on the Observation Deck\u2014and never touched the Brass Punch.",
+    "Chef Henri stayed completely clear of the Sleeper Berth all night."
+  ],
+  "solution": {
+    "vera": {
+      "itemId": "scarf",
+      "locationId": "deck"
+    },
+    "henri": {
+      "itemId": "cloche",
+      "locationId": "dining"
+    },
+    "miles": {
+      "itemId": "punch",
+      "locationId": "berth"
+    }
+  },
+  "culpritSuspectId": "miles",
+  "epilogue": "Caught red-handed! Porter Miles delayed departure by ten minutes so the souffl\u00e9s wouldn't fall."
+}

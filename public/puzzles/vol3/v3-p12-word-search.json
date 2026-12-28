@@ -1,0 +1,104 @@
+{
+  "id": "v3-p12-word-search",
+  "kind": "word-search",
+  "title": "Orchestra Pit Treasures",
+  "theme": "Orchestra Pit Treasures",
+  "editorialIntro": "Ten backstage Conservatory orchestra treasures hidden across all eight directions.",
+  "revealToast": "Curtain call! Every baton, reed, and brass stand accounted for.",
+  "rows": 10,
+  "cols": 10,
+  "grid": [
+    "FLUTECZOYL",
+    "IRWMOMHBLR",
+    "XVBMVILOTF",
+    "CFICNDOERX",
+    "IWIOILLRUD",
+    "CCTTLAEEMM",
+    "XANEBIWCPY",
+    "BVCMBHNOEU",
+    "EMYBEBDRTW",
+    "CCORCHIDLV"
+  ],
+  "words": [
+    {
+      "word": "TRUMPET",
+      "startRow": 2,
+      "startCol": 8,
+      "endRow": 8,
+      "endCol": 8,
+      "highlightHex": "#E5BE67"
+    },
+    {
+      "word": "VIOLIN",
+      "startRow": 2,
+      "startCol": 1,
+      "endRow": 7,
+      "endCol": 6,
+      "highlightHex": "#E39684"
+    },
+    {
+      "word": "CYMBAL",
+      "startRow": 9,
+      "startCol": 1,
+      "endRow": 4,
+      "endCol": 6,
+      "highlightHex": "#9AC29D"
+    },
+    {
+      "word": "CELLO",
+      "startRow": 7,
+      "startCol": 2,
+      "endRow": 3,
+      "endCol": 6,
+      "highlightHex": "#8BB7D4"
+    },
+    {
+      "word": "BATON",
+      "startRow": 7,
+      "startCol": 0,
+      "endRow": 3,
+      "endCol": 4,
+      "highlightHex": "#D9A875"
+    },
+    {
+      "word": "FLUTE",
+      "startRow": 0,
+      "startCol": 0,
+      "endRow": 0,
+      "endCol": 4,
+      "highlightHex": "#B5A6CE"
+    },
+    {
+      "word": "CHORD",
+      "startRow": 0,
+      "startCol": 5,
+      "endRow": 4,
+      "endCol": 9,
+      "highlightHex": "#8CC2B4"
+    },
+    {
+      "word": "OBOE",
+      "startRow": 0,
+      "startCol": 7,
+      "endRow": 3,
+      "endCol": 7,
+      "highlightHex": "#DF94A2"
+    },
+    {
+      "word": "ORCHID",
+      "startRow": 9,
+      "startCol": 2,
+      "endRow": 9,
+      "endCol": 7,
+      "highlightHex": "#C0C684"
+    },
+    {
+      "word": "RECORD",
+      "startRow": 4,
+      "startCol": 7,
+      "endRow": 9,
+      "endCol": 7,
+      "highlightHex": "#A6B5C9"
+    }
+  ]
+}

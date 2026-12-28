@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "galleryTitle": "Grand Omnibus Collector Stamps",
+  "gallerySubtitle": "Twelve cross-volume and Brass Arcade folio seals honoring sharp logic, curated mini-books, and all five issues.",
+  "designContract": {
+    "totalStamps": 12,
+    "maxTitleChars": 24,
+    "maxCriteriaChars": 42,
+    "maxRibbonQuipChars": 58,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "presentation": "Engraved circular brass wax-and-ink seals paired with narrow cloth ribbons—zero bubbly trophy badges or boxy SaaS cards."
+  },
+  "stamps": [
+    {
+      "id": "award-13-harbor-skipper",
+      "order": 13,
+      "title": "Bottle-Harbor Skipper",
+      "criteria": "Stamp every page in Issue No. 2",
+      "ribbonQuip": "Every reef, crown, and bottle cipher mastered cleanly!",
+      "motif": "Brass compass rose cradling a miniature three-masted bottle clipper",
+      "accentHex": "#1B6B6E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-14-bridge-builder",
+      "order": 14,
+      "title": "Viaduct Bridge Builder",
+      "criteria": "Solve a Clockwork Bridges grid cleanly",
+      "ribbonQuip": "Every island linked tight—zero crossed brass cables!",
+      "motif": "Arched Alpine railway truss linking twin numbered brass medallions",
+      "accentHex": "#8F5E1E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-15-gilded-arithmetist",
+      "order": 15,
+      "title": "Gilded Cage Arithmetist",
+      "criteria": "Clear a Gilded Calcudoku without hints",
+      "ribbonQuip": "Every brass cage balanced—pure mental arithmetic gold!",
+      "motif": "Engraved brass balance scale framed by crisp plus and times glyphs",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-16-lantern-keeper",
+      "order": 16,
+      "title": "Lantern Gallery Keeper",
+      "criteria": "Illuminate a Lantern Gallery board",
+      "ribbonQuip": "Warm amber in every hall—not one bulb glares back!",
+      "motif": "Faceted brass corridor lantern radiating four crisp golden beams",
+      "accentHex": "#F0B841",
+      "textOnAccentHex": "#1C1B19"
+    },
+    {
+      "id": "award-17-cross-wordle-ace",
+      "order": 17,
+      "title": "Brass Tray Swap Ace",
+      "criteria": "Finish a Brass Cross-Wordle under par",
+      "ribbonQuip": "Six intersecting words snapped green with swaps left!",
+      "motif": "Silver waffle-grid serving tray with crossed emerald letterpress tiles",
+      "accentHex": "#266541",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-18-jumble-wit",
+      "order": 18,
+      "title": "Clockwork Jumble Wit",
+      "criteria": "Crack three Clockwork Jumble puns",
+      "ribbonQuip": "Circled brass tiles aligned—punchline landed spotless!",
+      "motif": "Four rotating brass letter tumblers linked to a smiling wax seal",
+      "accentHex": "#C23B2B",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-19-filigree-smith",
+      "order": 19,
+      "title": "Brass Filigree Smith",
+      "criteria": "Close a Brass Filigree loop cleanly",
+      "ribbonQuip": "One unbroken golden ring—every numbered face satisfied!",
+      "motif": "Continuous gold-wire filigree knot encircling four watchmaker pins",
+      "accentHex": "#8F5E1E",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-20-golden-weaver",
+      "order": 20,
+      "title": "Golden Thread Weaver",
+      "criteria": "Find a Golden Thread Spangram first",
+      "ribbonQuip": "Stitched the main theme straight across the silk board!",
+      "motif": "Gilded embroidery needle trailing a glowing silk thread across six dots",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-21-kakuro-treasurer",
+      "order": 21,
+      "title": "Brass Kakuro Treasurer",
+      "criteria": "Balance a Brass Kakuro ledger spotless",
+      "ribbonQuip": "Every diagonal sum squared—not a single duplicate digit!",
+      "motif": "Diagonal-split brass ledger square stamped with paired Roman numerals",
+      "accentHex": "#1D4E89",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-22-playlist-curator",
+      "order": 22,
+      "title": "Mini-Book Connoisseur",
+      "criteria": "Complete any Curated Mini-Book playlist",
+      "ribbonQuip": "Hand-picked folio tour cleared from first stamp to last!",
+      "motif": "Silk-ribbon bookmark emerging from a gilt-edged pocket anthology",
+      "accentHex": "#E8833A",
+      "textOnAccentHex": "#1C1B19"
+    },
+    {
+      "id": "award-23-folio-antiquarian",
+      "order": 23,
+      "title": "Three-Issue Antiquarian",
+      "criteria": "Unlock back-cover vaults in 3 volumes",
+      "ribbonQuip": "Three brass vaults sprung—your pocket shelf gleams!",
+      "motif": "Trio of interlocking brass skeleton keys bound by a royal ribbon",
+      "accentHex": "#653C78",
+      "textOnAccentHex": "#F7F3E9"
+    },
+    {
+      "id": "award-24-grand-omnibus",
+      "order": 24,
+      "title": "Grand Omnibus Laureate",
+      "criteria": "Complete all five Grand Miniature issues",
+      "ribbonQuip": "Watch, harbor, parlor, express, and dome—all yours!",
+      "motif": "Five laurel-crowned gold folio spines fan-spread beneath a pocket star",
+      "accentHex": "#F0B841",
+      "textOnAccentHex": "#1C1B19"
+    }
+  ]
+}

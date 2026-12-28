@@ -149,18 +149,27 @@ export function deselectConnectionsWords(state: ConnectionsState): ConnectionsSt
 export function shuffleConnectionsBoard(
   state: ConnectionsState,
   rng: () => number = Math.random,
+  pinnedWords: string[] = [],
 ): ConnectionsState {
   if (state.boardOrder.length <= 1) return state;
-  const next = [...state.boardOrder];
-  for (let i = next.length - 1; i > 0; i--) {
+  const pinnedSet = new Set(pinnedWords);
+  const pinnedOnBoard = state.boardOrder.filter((w) => pinnedSet.has(w));
+  const unpinnedOnBoard = state.boardOrder.filter((w) => !pinnedSet.has(w));
+
+  if (unpinnedOnBoard.length <= 1) {
+    return { ...state, boardOrder: [...pinnedOnBoard, ...unpinnedOnBoard] };
+  }
+
+  const shuffledUnpinned = [...unpinnedOnBoard];
+  for (let i = shuffledUnpinned.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
-    [next[i], next[j]] = [next[j], next[i]];
+    [shuffledUnpinned[i], shuffledUnpinned[j]] = [shuffledUnpinned[j], shuffledUnpinned[i]];
   }
-  // Guarantee visual shuffle if RNG accidentally reproduced identical order
-  if (next.every((w, i) => w === state.boardOrder[i]) && next.length >= 2) {
-    [next[0], next[1]] = [next[1], next[0]];
+  // Guarantee visual shuffle if RNG accidentally reproduced identical unpinned order
+  if (shuffledUnpinned.every((w, i) => w === unpinnedOnBoard[i]) && shuffledUnpinned.length >= 2) {
+    [shuffledUnpinned[0], shuffledUnpinned[1]] = [shuffledUnpinned[1], shuffledUnpinned[0]];
   }
-  return { ...state, boardOrder: next };
+  return { ...state, boardOrder: [...pinnedOnBoard, ...shuffledUnpinned] };
 }
 
 export function submitConnectionsSelection(

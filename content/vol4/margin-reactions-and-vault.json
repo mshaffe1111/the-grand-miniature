@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 4,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Midnight Express Dining Car",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Burnished Brass (#8F5E1E) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v4-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "BOARDED",
+      "reaction": "Departure board five-by-five cleared—all passengers on board."
+    },
+    {
+      "pageId": "v4-p03-clockwork-bridges",
+      "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "SPANNED",
+      "reaction": "Alpine viaduct struts locked tight—zero crossing cables snagged."
+    },
+    {
+      "pageId": "v4-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "STEAMED",
+      "reaction": "Eight-by-eight brass locomotive inked sharp—whistle sounds clear!"
+    },
+    {
+      "pageId": "v4-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "PUNCHED",
+      "reaction": "Five-letter express tickets stamped clean before the tunnel."
+    },
+    {
+      "pageId": "v4-p06-connections",
+      "pageNumber": 6,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SORTED",
+      "reaction": "First-class salon sets grouped spotless—zero decoy passes bought."
+    },
+    {
+      "pageId": "v4-p07-murdle",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "CLEARED",
+      "reaction": "Timetable mystery cracked cold—our conductor tips his cap."
+    },
+    {
+      "pageId": "v4-p08-word-search",
+      "pageNumber": 8,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "INSPECTED",
+      "reaction": "Every sleeper-car curio circled neat along the velvet corridor."
+    },
+    {
+      "pageId": "v4-p09-lantern-gallery",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "ILLUMINED",
+      "reaction": "Every sleeper hallway bathed in warm amber—zero clashing beams."
+    },
+    {
+      "pageId": "v4-p10a-cross-wordle-dining",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "PLATED",
+      "reaction": "Dining-car menu tray snapped into place with swaps to spare."
+    },
+    {
+      "pageId": "v4-p10b-cross-wordle-sleeper",
+      "pageNumber": 10,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "CURTAINED",
+      "reaction": "Second observation tray squared clean beneath the alpine stars."
+    },
+    {
+      "pageId": "v4-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "ARRIVED",
+      "reaction": "Trans-Alpine seven-by-seven finished crisp right at the summit."
+    },
+    {
+      "pageId": "v4-p12-clockwork-jumble",
+      "pageNumber": 12,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SERVED",
+      "reaction": "Silver dining pun unscrambled sharp—dessert trolley rolls in!"
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v4-p02-spot-diff",
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "SPOTTED",
+      "reaction": "Every dining-car swap caught across both mirrored brass views."
+    },
+    {
+      "pageId": "v4-p12-coloring-route-plate",
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "GLAZED",
+      "reaction": "Art-Deco Alpine route plate shaded crisp for the parlor wall."
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol4-midnight-express-vault",
+    "vaultTitle": "The Conductor's Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five express letters—then throw the switch lock.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["L", "S", "R", "A", "I"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v4-p01-mini-crossword",
+        "dialPosition": 3,
+        "engravedLetter": "R",
+        "clueLine": "First letter of the snow-dusted Route crossing the Alpine pass."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v4-p03-clockwork-bridges",
+        "dialPosition": 4,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the tall Alpine viaduct spanning the midnight gorge."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v4-p04-nonogram",
+        "dialPosition": 5,
+        "engravedLetter": "I",
+        "clueLine": "First letter of the gleaming Iron locomotive pulling the dining car."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v4-p05-wordle",
+        "dialPosition": 1,
+        "engravedLetter": "L",
+        "clueLine": "First letter of the brass Lantern swinging beside the sleeper doors."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v4-p06-connections",
+        "dialPosition": 2,
+        "engravedLetter": "S",
+        "clueLine": "First letter of the velvet Sleeper car gliding past glacier peaks."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass tumblers sit on their station notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass stops clicked softly—rearrange the rest and test again.",
+      "threeAligned": "Three switches humming true—only one sly swap remains on the rim!",
+      "wrongWord": "Brake clasp holds fast—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what twin steel tracks carry the Midnight Express safely across every Alpine pass?",
+      "answer": "RAILS",
+      "acceptedAnswers": ["RAILS", "STEEL RAILS", "THE RAILS"],
+      "hint": "Arrange L, S, R, A, I into a crisp five-letter pair of steel train tracks."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN TICKET",
+      "headline": "ALL ABOARD FOR THE SUMMIT!",
+      "epilogueNote": "The brass brake clasp springs open as the Midnight Express crests the pass—your gold ticket is stamped in the Alpine Dispatch Ledger!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "CHIEF CONDUCTOR 12/12",
+        "note": "Every timetable, bridge, lamp, and mystery in Issue No. 4 mastered—ascend next to the Cloud-Top Botanical Observatory!"
+      }
+    }
+  }
+}

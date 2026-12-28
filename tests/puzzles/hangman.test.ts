@@ -266,9 +266,22 @@ describe("Hangman Engine (Don't Drop the Ringmaster)", () => {
     expect(afterMiss.wrongGuesses).toBe(1);
     expect(afterMiss.status).toBe('playing');
 
-    // Exact Call It! solve ("DONTCRY" matches "DON'T CRY!") wins immediately
+    // Exact Call It! solve with Backspace typo correction (button + physical key!)
     act(() => {
-      for (const ch of 'DONTCRY') liveChannel.emit({ type: 'char', value: ch });
+      callItBtn!.click();
+    });
+    act(() => {
+      for (const ch of 'DONTCRYZQ') liveChannel.emit({ type: 'char', value: ch });
+    });
+    const backBtn = container.querySelector<HTMLButtonElement>('[data-hangman-callit-backspace="true"]');
+    expect(backBtn).not.toBeNull();
+    // Click ⌫ button to erase 'Q'
+    act(() => {
+      backBtn!.click();
+    });
+    // Press physical Backspace to erase 'Z' -> leaves exact "DONTCRY"
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' }));
     });
     act(() => {
       liveChannel.emit({ type: 'action', id: 'ENTER' });
@@ -276,6 +289,30 @@ describe("Hangman Engine (Don't Drop the Ringmaster)", () => {
     const [afterWin] = onStateChange.mock.calls[onStateChange.mock.calls.length - 1];
     expect(afterWin.status).toBe('won');
     expect(onSolved).toHaveBeenCalledTimes(1);
+
+    // [P1-MAJOR-P07-CALLIT]: Vol. 1 win copy reflects exact remaining bolts (wrongGuesses=1 -> "Five bolts held")
+    const vol1Puzzle: HangmanData = { ...SAMPLE_HANGMAN, id: 'p07-hangman-ringmaster' };
+    act(() => {
+      root.render(
+        React.createElement(HangmanView, {
+          key: 'vol1-5-bolts',
+          puzzle: vol1Puzzle,
+          savedState: { ...afterWin, wrongGuesses: 1, status: 'won' },
+          solved: true,
+          viewportMode: 'portrait',
+          keyboardChannel: liveChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+    expect(container.textContent).toContain('Five bolts held');
+    expect(container.textContent).not.toContain('All six bolts held');
 
     act(() => root.unmount());
     container.remove();

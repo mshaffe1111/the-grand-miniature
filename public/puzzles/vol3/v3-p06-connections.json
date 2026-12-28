@@ -1,0 +1,83 @@
+{
+  "id": "v3-p06-connections",
+  "kind": "connections",
+  "title": "Conservatory Four-Way Sort",
+  "subtitle": "Sort 16 letterpress tiles into four hidden sets\u2014watch closely where DASH and DART truly belong.",
+  "maxMistakes": 4,
+  "initialOrder": [
+    "BOLT",
+    "COLON",
+    "HEEL",
+    "BILL",
+    "COMMA",
+    "LACE",
+    "CARD",
+    "DART",
+    "SOLE",
+    "KEY",
+    "SPRINT",
+    "DASH",
+    "STORY",
+    "ZIP",
+    "HYPHEN",
+    "TONGUE"
+  ],
+  "groups": [
+    {
+      "id": "v3c-tier1",
+      "category": "Move at Full Tilt",
+      "difficulty": 1,
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "BOLT",
+        "DART",
+        "SPRINT",
+        "ZIP"
+      ],
+      "explanation": "Four brisk verbs for clearing out\u2014DASH belongs down in Punctuation."
+    },
+    {
+      "id": "v3c-tier2",
+      "category": "Punctuation Marks",
+      "difficulty": 2,
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "COLON",
+        "COMMA",
+        "DASH",
+        "HYPHEN"
+      ],
+      "explanation": "The Royal Pocket Press typesetters' favorite pausing and joining marks."
+    },
+    {
+      "id": "v3c-tier3",
+      "category": "Parts of a Shoe",
+      "difficulty": 3,
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "HEEL",
+        "LACE",
+        "SOLE",
+        "TONGUE"
+      ],
+      "explanation": "Parts holding a well-cobbled oxford together from tread to knot."
+    },
+    {
+      "id": "v3c-tier4",
+      "category": "___ BOARD",
+      "difficulty": 4,
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BILL",
+        "CARD",
+        "KEY",
+        "STORY"
+      ],
+      "explanation": "Billboard, cardboard, keyboard, and storyboard\u2014with DART and DASH trying to crash the set."
+    }
+  ]
+}

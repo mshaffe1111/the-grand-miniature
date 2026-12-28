@@ -1,0 +1,83 @@
+{
+  "id": "v4-p06-connections",
+  "kind": "connections",
+  "title": "First-Class Four-Way Sort",
+  "subtitle": "Sort 16 express tiles into four crisp sets\u2014watch where CABLE and POLES truly ride.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v4-g1",
+      "difficulty": 1,
+      "category": "Along a Railway Line",
+      "explanation": "Four classic trackside landmarks passed between every mountain station.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "BRIDGE",
+        "DEPOT",
+        "SIGNAL",
+        "TUNNEL"
+      ]
+    },
+    {
+      "id": "v4-g2",
+      "difficulty": 2,
+      "category": "Dining-Car Tableware",
+      "explanation": "Polished silver and crystal balanced effortlessly around Alpine curves.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CARAFE",
+        "CLOCHE",
+        "GOBLET",
+        "SAUCER"
+      ]
+    },
+    {
+      "id": "v4-g3",
+      "difficulty": 3,
+      "category": "Alpine Ski Gear",
+      "explanation": "Everything stowed in the luggage rack before stepping onto fresh snow.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "GOGGLES",
+        "PARKA",
+        "POLES",
+        "SKIS"
+      ]
+    },
+    {
+      "id": "v4-g4",
+      "difficulty": 4,
+      "category": "___ CAR",
+      "explanation": "Bumper car, cable car, clown car, and sidecar\u2014with CABLE tempting rail fans!",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BUMPER",
+        "CABLE",
+        "CLOWN",
+        "SIDE"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "BRIDGE",
+    "CLOCHE",
+    "POLES",
+    "SIDE",
+    "GOBLET",
+    "TUNNEL",
+    "BUMPER",
+    "PARKA",
+    "SKIS",
+    "CLOWN",
+    "DEPOT",
+    "CARAFE",
+    "CABLE",
+    "GOGGLES",
+    "SAUCER",
+    "SIGNAL"
+  ]
+}

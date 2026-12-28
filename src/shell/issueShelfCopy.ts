@@ -1,9 +1,10 @@
 /**
- * Canonical Anthology Collector's Shelf & Grand Complete Postscript loader.
+ * Canonical Anthology Collector's Shelf, Brass Arcade Metadata & Grand Complete Postscript loader.
  * Consumes content/shared/issue-shelf-copy.json as single source of truth (zero hardcoded shelf strings!).
  */
 
 import rawShelfJson from '../../content/shared/issue-shelf-copy.json';
+import type { PuzzleKind } from '../contracts/puzzle';
 
 export interface IssueShelfEntry {
   issueNumber: number;
@@ -32,6 +33,33 @@ export interface CustomFolioShelfCard {
   textOnAccentHex: string;
 }
 
+export interface ArcadeMarginReaction {
+  gameNumber: number;
+  type: PuzzleKind;
+  stampLabel: string;
+  inkAccentHex: string;
+  reaction: string;
+}
+
+export interface ArcadeVolumeMeta {
+  id: string;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  editionStamp: string;
+  teaserNote: string;
+  grandCompletePostscript: string;
+  totalGames: number;
+  totalBoards: number;
+  gameNumbers: number[];
+  availability: string;
+  accentHex: string;
+  textOnAccentHex: string;
+  coverAssetSlug: string;
+  marginReactions: ArcadeMarginReaction[];
+}
+
 export interface IssueShelfCopy {
   schemaVersion: string;
   brandIdentity: string;
@@ -39,15 +67,32 @@ export interface IssueShelfCopy {
   shelfSubtitle: string;
   issues: IssueShelfEntry[];
   customFolioShelfCard: CustomFolioShelfCard;
+  arcadeVolumeMeta?: ArcadeVolumeMeta;
 }
 
-export const ISSUE_SHELF_COPY: IssueShelfCopy = rawShelfJson as IssueShelfCopy;
+export const ISSUE_SHELF_COPY: IssueShelfCopy = rawShelfJson as unknown as IssueShelfCopy;
 
 /** Known bundled cover art plates mapped strictly by canonical coverAssetSlug (zero speculative 404 probes!) */
 const VERIFIED_SHELF_COVERS: Record<string, string> = {
   'vol1-cover-pocket-watch': './assets/art/vol1-cover.webp',
   'vol2-cover-ship-bottle': './assets/art/vol2-cover.webp',
 };
+
+export function isArcadeVolume(volumeId?: string | null, editionLabel?: string | null): boolean {
+  if (volumeId && /arcade|bonus/i.test(volumeId)) return true;
+  if (editionLabel && /arcade/i.test(editionLabel)) return true;
+  return false;
+}
+
+export function getArcadeVolumeMeta(): ArcadeVolumeMeta | null {
+  return ISSUE_SHELF_COPY.arcadeVolumeMeta ?? null;
+}
+
+export function getArcadeMarginReaction(kind: PuzzleKind): ArcadeMarginReaction | null {
+  const reactions = ISSUE_SHELF_COPY.arcadeVolumeMeta?.marginReactions;
+  if (!reactions) return null;
+  return reactions.find((r) => r.type === kind) ?? null;
+}
 
 export function getIssueShelfEntry(issueNumber: number): IssueShelfEntry | null {
   return ISSUE_SHELF_COPY.issues.find((i) => i.issueNumber === issueNumber) ?? null;
@@ -64,7 +109,7 @@ export function getVerifiedShelfCoverUrl(coverAssetSlug: string): string | null 
   return VERIFIED_SHELF_COVERS[coverAssetSlug] ?? null;
 }
 
-const ROMAN_ISSUE_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const ROMAN_ISSUE_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
 export function getIssueRomanNumeral(issueNumber: number): string {
   return ROMAN_ISSUE_NUMERALS[issueNumber - 1] ?? String(issueNumber);

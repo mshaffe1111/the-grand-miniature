@@ -1,0 +1,97 @@
+{
+  "id": "v7-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Overture Warm-Up 5\u00d75",
+  "authorNote": "180\u00b0 symmetrical opening-night sprint crossing ACTOR, ALTER, and MOOD\u2014100% fresh vs Vols 1\u20136.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##AMP",
+    "#ALOE",
+    "ACTOR",
+    "SHED#",
+    "HER##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "AMP",
+      "clue": "Backstage sound booster\u2014or electrical current unit"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "ALOE",
+      "clue": "Soothing potted succulent kept on dressing-room sills"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ACTOR",
+      "clue": "Costumed performer stepping smoothly into the limelight"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "SHED",
+      "clue": "Backyard tool shelter\u2014or cast off heavy winter coats"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "HER",
+      "clue": "Possessive pronoun for our star soprano's tiara"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "ALTER",
+      "clue": "Tailor a velvet cape hem before opening night"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "MOOD",
+      "clue": "Emotional tone set softly by warm amber footlights"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "PER",
+      "clue": "For each\u2014as in 'two complimentary tickets ___ guest'"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "ACHE",
+      "clue": "Dull post-rehearsal soreness cured by warm tea"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "ASH",
+      "clue": "Pale grey residue left in a cooled hearth grate"
+    }
+  ]
+}

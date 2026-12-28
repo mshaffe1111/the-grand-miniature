@@ -30,7 +30,7 @@ const PETAL_ANGLES_DEG = [-90, -30, 30, 90, 150, 210] as const;
 export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWheelState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -56,12 +56,15 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   const [toastTone, setToastTone] = useState<'gold' | 'emerald' | 'crimson'>('gold');
   const [shaking, setShaking] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [containerHeight, setContainerHeight] = useState<number>(0);
   const stateRef = useRef(state);
   stateRef.current = state;
   const fullDataRef = useRef(fullData);
   fullDataRef.current = fullData;
-  const solvedFiredRef = useRef(externalSolved || progress.isMastered);
+  const solvedFiredRef = useRef(progress.isMastered);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<LetterWheelState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -85,12 +88,32 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
     fullDataRef.current = fullData;
     setToastText('');
     setShaking(false);
-    solvedFiredRef.current =
-      evaluateLetterWheelProgress(next, fullData).isMastered ||
-      (next.hiveIndex === 0 && externalSolved);
+    solvedFiredRef.current = evaluateLetterWheelProgress(next, fullData).isMastered;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.foundWords.length > 0 ||
+      stateRef.current.currentInput.length > 0 ||
+      stateRef.current.hiveIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      setToastText('');
+      setShaking(false);
+      startedAtRef.current = Date.now();
+      const fresh = createInitialLetterWheelState(fullDataRef.current, 0);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [clearTimers, savedState]);
 
   // Tactile 7-tile honeycomb wheel — zero OS keyboard needed!
   useEffect(() => {
@@ -172,7 +195,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   // Physical PC keyboard support (A-Z wheel letters, Backspace, Enter, Space to shuffle!)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       if (/^[a-zA-Z]$/.test(e.key)) {
         const next = appendLetterWheelChar(stateRef.current, fullDataRef.current, e.key);
         if (next !== stateRef.current) {
@@ -180,7 +203,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           onPlayFoley('key_tap');
           persistState(next);
         }
-      } else if (e.key === 'Backspace') {
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
         const next = backspaceLetterWheel(stateRef.current);
         if (next !== stateRef.current) {
           e.preventDefault();
@@ -212,23 +235,50 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
   }, [onCapabilitiesChange, progress.isCompleteHive]);
 
   useEffect(() => {
-    const wheelTag = fullData.hives.length > 1 ? ` · #${state.hiveIndex + 1}/${fullData.hives.length}` : '';
+    const el = rootRef.current;
+    if (!el) return;
+    const sync = () => {
+      const h = Math.floor(el.getBoundingClientRect().height);
+      if (h > 0) {
+        setContainerHeight((prev) => (prev === h ? prev : h));
+      }
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const isTight = viewportMode === 'portrait-tight';
+  const isLandscape = viewportMode === 'landscape';
+  const isCompactVertical =
+    !isLandscape &&
+    ((containerHeight > 0 && containerHeight < 465) || (isTight && progress.isMastered));
+  const wheelTag = fullData.hives.length > 1 ? ` · #${state.hiveIndex + 1}/${fullData.hives.length}` : '';
+  const rankHeaderLabel = `${progress.rank.label.toUpperCase()}${wheelTag}`;
+  const hiveInstructionText = progress.isMastered
+    ? `${activeHive.title} mastered! Keep hunting or switch hives.`
+    : `Build 4+ letter words using "${activeHive.center}" every time.`;
+
+  // In Landscape (844x390), integrate the APPRENTICE · #1/5 rank/progress header cleanly into the
+  // right-hand workbench panel and suppress the detached Shell context column so there is zero floating box!
+  useEffect(() => {
+    if (isLandscape) {
+      onContextStripChange(null);
+      return;
+    }
     onContextStripChange({
-      label: `${progress.rank.label.toUpperCase()}${wheelTag}`,
-      text: progress.isMastered
-        ? `${activeHive.title} mastered! Keep hunting or switch hives.`
-        : `Build 4+ letter words using "${activeHive.center}" every time.`,
+      label: rankHeaderLabel,
+      text: hiveInstructionText,
       counter: `${progress.score} pts`,
     });
   }, [
-    activeHive.center,
-    activeHive.title,
-    fullData.hives.length,
+    hiveInstructionText,
+    isLandscape,
     onContextStripChange,
-    progress.isMastered,
-    progress.rank.label,
     progress.score,
-    state.hiveIndex,
+    rankHeaderLabel,
   ]);
 
   const handlePlayNextHive = useCallback(() => {
@@ -277,13 +327,10 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
     return () => registerHandle(null);
   }, [clearTimers, onPlayFoley, persistState, registerHandle, showToast]);
 
-  const isTight = viewportMode === 'portrait-tight';
-  const isLandscape = viewportMode === 'landscape';
-
-  const hexW = isLandscape ? 54 : isTight ? 54 : 62;
-  const hexH = Math.round(hexW * 0.88);
-  const orbitR = Math.round(hexW * 0.94);
-  const wheelBox = orbitR * 2 + hexW + 10;
+  const hexW = isCompactVertical ? 50 : isLandscape ? 54 : isTight ? 54 : 62;
+  const hexH = isCompactVertical ? 44 : Math.round(hexW * 0.88);
+  const orbitR = isCompactVertical ? 45 : Math.round(hexW * 0.94);
+  const wheelBox = orbitR * 2 + hexW + (isCompactVertical ? 6 : 10);
   const centerXY = wheelBox / 2;
 
   const tapLetter = (letter: string) => {
@@ -296,12 +343,13 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
 
   return (
     <div
+      ref={rootRef}
       style={{
         display: 'flex',
         flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: isLandscape ? 'center' : 'flex-start',
-        gap: isLandscape ? '14px' : isTight ? '5px' : '8px',
+        gap: isLandscape ? '14px' : isCompactVertical ? '4px' : isTight ? '5px' : '8px',
         width: '100%',
         height: '100%',
         padding: isTight ? '3px 6px' : '6px 10px',
@@ -328,7 +376,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: isTight || isLandscape ? '4px' : '6px',
+          gap: isCompactVertical ? '3px' : isTight || isLandscape ? '4px' : '6px',
           flexShrink: 0,
         }}
       >
@@ -337,9 +385,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           aria-live="polite"
           data-wheel-input="true"
           style={{
-            minHeight: '34px',
+            minHeight: isCompactVertical ? '28px' : '34px',
             minWidth: '210px',
-            padding: '2px 12px',
+            padding: isCompactVertical ? '1px 10px' : '2px 12px',
             borderBottomWidth: '2px',
             borderBottomStyle: 'solid',
             borderBottomColor: shaking ? PRINT_PALETTE.vermilion : '#9B7426',
@@ -347,7 +395,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
             alignItems: 'center',
             justifyContent: 'center',
             fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-            fontSize: '22px',
+            fontSize: isCompactVertical ? '19px' : '22px',
             fontWeight: 900,
             letterSpacing: '0.12em',
             animation: shaking ? 'fb-lw-shake 320ms ease-in-out' : 'none',
@@ -384,8 +432,8 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           aria-live="polite"
           data-wheel-toast="true"
           style={{
-            minHeight: '20px',
-            fontSize: '12px',
+            minHeight: isCompactVertical ? (toastText ? '16px' : '2px') : '20px',
+            fontSize: isCompactVertical ? '11.5px' : '12px',
             fontWeight: 700,
             textAlign: 'center',
             color:
@@ -403,7 +451,7 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
         <div
           data-bezel="walnut-brass"
           style={{
-            padding: isTight || isLandscape ? '6px' : '9px',
+            padding: isCompactVertical ? '4px' : isTight || isLandscape ? '6px' : '9px',
             borderRadius: '50%',
             background: 'linear-gradient(155deg, #3D2B1F 0%, #2A1D15 55%, #37261A 100%)',
             borderWidth: '2px',
@@ -583,17 +631,24 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
         </div>
       </div>
 
-      {/* Right / Bottom: Stepped 4-Tier Rank Meter + Live Found Word-Bank Ledger */}
+      {/* Right / Bottom: Integrated Rank/Progress Header + Stepped 4-Tier Rank Meter + Found Words Collector Ledger */}
       <div
+        data-wheel-workbench-panel="true"
         style={{
           flex: '1 1 0',
           minWidth: 0,
           minHeight: 0,
           width: isLandscape ? 'auto' : '100%',
-          maxWidth: isLandscape ? '340px' : '400px',
+          maxWidth: isLandscape ? '416px' : '400px',
+          height: isLandscape ? '100%' : 'auto',
+          maxHeight: isLandscape
+            ? containerHeight > 0
+              ? `${Math.max(240, containerHeight - 12)}px`
+              : '352px'
+            : 'none',
           display: 'flex',
           flexDirection: 'column',
-          gap: '6px',
+          gap: isLandscape ? '8px' : isCompactVertical ? '4px' : '6px',
           borderTopWidth: isLandscape ? '0px' : '1.5px',
           borderLeftWidth: isLandscape ? '1.5px' : '0px',
           borderRightWidth: '0px',
@@ -603,12 +658,71 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           borderLeftColor: '#C9A045',
           borderRightColor: 'transparent',
           borderBottomColor: 'transparent',
-          paddingTop: isLandscape ? '0px' : '6px',
-          paddingLeft: isLandscape ? '12px' : '2px',
+          paddingTop: isLandscape ? '2px' : isCompactVertical ? '4px' : '6px',
+          paddingLeft: isLandscape ? '14px' : '2px',
           boxSizing: 'border-box',
         }}
       >
-        {/* Stepped Rank Meter (Novice -> Tinkerer -> Artisan -> Watchmaker) */}
+        {/* Landscape Integrated Editorial Header (replaces awkward detached Shell floating box!) */}
+        {isLandscape && (
+          <div
+            data-wheel-landscape-header="true"
+            style={{
+              flexShrink: 0,
+              borderLeftWidth: '2.5px',
+              borderLeftStyle: 'solid',
+              borderLeftColor: '#9B7426',
+              backgroundColor: '#F1E9D8',
+              padding: '6px 10px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '2px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                justifyContent: 'space-between',
+                gap: '8px',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                  fontSize: '12.5px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  color: '#5A3E10',
+                }}
+              >
+                {rankHeaderLabel}
+              </span>
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  color: PRINT_PALETTE.ink,
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {progress.score} pts
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: '12px',
+                lineHeight: 1.3,
+                color: '#463F34',
+                fontWeight: 500,
+              }}
+            >
+              {hiveInstructionText}
+            </span>
+          </div>
+        )}
+
+        {/* Stepped Rank Meter (Apprentice -> Cartographer -> Clockmaster -> Grand Architect) */}
         <div
           data-wheel-rank={progress.rank.label}
           style={{ display: 'flex', flexDirection: 'column', gap: '4px', flexShrink: 0 }}
@@ -624,12 +738,14 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
             <span
               style={{
                 fontFamily: PRINT_TYPOGRAPHY.displayFamily,
-                fontSize: '13.5px',
+                fontSize: isLandscape ? '12.5px' : '13.5px',
                 fontWeight: 800,
                 color: '#5A3E10',
               }}
             >
-              {progress.rank.label} · {progress.score} pts
+              {isLandscape
+                ? activeHive.title
+                : `${progress.rank.label} · ${progress.score} pts`}
             </span>
             <span
               style={{
@@ -641,7 +757,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
             >
               {progress.nextRank
                 ? `${progress.pointsToNextRank} to ${progress.nextRank.label}`
-                : `${state.foundWords.length}/${activeHive.validWords.length} words`}
+                : progress.totalPangrams > 0
+                  ? `★ ${progress.pangramsFound.length}/${progress.totalPangrams} pangrams`
+                  : `${state.foundWords.length}/${activeHive.validWords.length} words`}
             </span>
           </div>
 
@@ -666,12 +784,52 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
           </div>
         </div>
 
+        {/* Crisp Editorial "Found Words (N)" Collector Header Strip */}
+        <div
+          data-wheel-found-header="true"
+          style={{
+            flexShrink: 0,
+            display: 'flex',
+            alignItems: 'baseline',
+            justifyContent: 'space-between',
+            gap: '8px',
+            borderBottomWidth: '1px',
+            borderBottomStyle: 'solid',
+            borderBottomColor: '#D4C7AC',
+            paddingBottom: '3px',
+            marginTop: '1px',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              color: '#4F3913',
+            }}
+          >
+            Found Words ({state.foundWords.length})
+          </span>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 600,
+              color: PRINT_PALETTE.graphite,
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {state.foundWords.length}/{activeHive.validWords.length} in hive
+          </span>
+        </div>
+
         {/* Scrollable Found Word-Bank Tags (Pangrams highlighted with ★ gold rule!) */}
         <div
           data-wheel-wordbank="true"
           style={{
             flex: '1 1 0',
-            minHeight: '44px',
+            minHeight: isCompactVertical ? '32px' : '44px',
             overflowY: 'auto',
             display: 'flex',
             flexWrap: 'wrap',
@@ -743,7 +901,9 @@ export const LetterWheelView: React.FC<PuzzlePageProps<LetterWheelData, LetterWh
                 cursor: 'pointer',
               }}
             >
-              {state.hiveIndex + 1 < fullData.hives.length ? 'Next Letter Wheel →' : 'Replay First Wheel →'}
+              {state.hiveIndex + 1 < fullData.hives.length
+                ? `Next Hive (${state.hiveIndex + 2}/${fullData.hives.length}) →`
+                : `Replay Hive (1/${fullData.hives.length}) →`}
             </button>
           </div>
         )}

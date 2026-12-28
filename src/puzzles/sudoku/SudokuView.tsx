@@ -7,6 +7,7 @@ import {
   type SudokuData,
 } from '../../contracts';
 import { getSudokuWitLine } from '../shared/livingWorldWit';
+import { getVol2SudokuReplayPool } from '../shared/vol2ReplayBank';
 import {
   applySudokuHint,
   computeRemainingDigitCounts,
@@ -30,7 +31,7 @@ import {
 export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -41,61 +42,115 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const [state, setState] = useState<SudokuState>(() => hydrateSudokuState(puzzle, savedState));
+  const replayPool = useMemo(() => getVol2SudokuReplayPool(puzzle), [puzzle]);
+  const [replayIndex, setReplayIndex] = useState<number>(() => {
+    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+  });
+  const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const [state, setState] = useState<SudokuState>(() =>
+    hydrateSudokuState(activePuzzle, savedState),
+  );
   const [hintBanner, setHintBanner] = useState<string>('');
   const [witToast, setWitToast] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
-  const solvedFiredRef = useRef(externalSolved);
+  const activePuzzleRef = useRef(activePuzzle);
+  activePuzzleRef.current = activePuzzle;
+  const replayIndexRef = useRef(replayIndex);
+  replayIndexRef.current = replayIndex;
+  const solvedFiredRef = useRef(isSudokuSolved(state, activePuzzle));
   const halfwayShownRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const hintTimerRef = useRef<number | null>(null);
+  const prevSavedStateRef = useRef<SudokuState | null | undefined>(savedState);
 
   useEffect(() => {
-    const next = hydrateSudokuState(puzzle, savedState);
+    const savedIdx = (savedState as (SudokuState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    const targetBoard = replayPool[clampedIdx] ?? puzzle;
+    setReplayIndex(clampedIdx);
+    replayIndexRef.current = clampedIdx;
+    activePuzzleRef.current = targetBoard;
+    const next = hydrateSudokuState(targetBoard, savedState);
     setState(next);
     stateRef.current = next;
     setHintBanner('');
     setWitToast('');
     setCelebrating(false);
-    solvedFiredRef.current = externalSolved || isSudokuSolved(next, puzzle);
-    halfwayShownRef.current = computeSudokuProgressPercent(next, puzzle) >= 50;
+    solvedFiredRef.current = isSudokuSolved(next, targetBoard);
+    halfwayShownRef.current = computeSudokuProgressPercent(next, targetBoard) >= 50;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  const isSolvedNow = externalSolved || isSudokuSolved(state, puzzle);
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const puz = activePuzzleRef.current;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      isSudokuSolved(stateRef.current, puz) ||
+      solvedFiredRef.current ||
+      replayIndexRef.current > 0;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      solvedFiredRef.current = false;
+      halfwayShownRef.current = false;
+      setCelebrating(false);
+      setHintBanner('');
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      setReplayIndex(0);
+      replayIndexRef.current = 0;
+      activePuzzleRef.current = puzzle;
+      const fresh = createInitialSudokuState(puzzle);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [puzzle, savedState]);
+
+  const isSolvedNow = isSudokuSolved(state, activePuzzle);
   const conflicts = useMemo(
-    () => findSudokuConflicts(state.values, puzzle),
-    [puzzle, state.values],
+    () => findSudokuConflicts(state.values, activePuzzle),
+    [activePuzzle, state.values],
   );
   const remainingCounts = useMemo(
-    () => computeRemainingDigitCounts(state.values, puzzle),
-    [puzzle, state.values],
+    () => computeRemainingDigitCounts(state.values, activePuzzle),
+    [activePuzzle, state.values],
   );
 
   const persistState = useCallback(
-    (next: SudokuState) => {
+    (next: SudokuState, boardOverride?: SudokuData, idxOverride?: number) => {
+      const targetBoard = boardOverride ?? activePuzzleRef.current;
+      const targetIdx = idxOverride ?? replayIndexRef.current;
+      const envelope =
+        targetIdx > 0
+          ? ({ ...next, replayIndex: targetIdx } as SudokuState)
+          : next;
       stateRef.current = next;
       setState(next);
-      const pct = computeSudokuProgressPercent(next, puzzle);
-      onStateChange(next, pct);
+      const pct = computeSudokuProgressPercent(next, targetBoard);
+      onStateChange(envelope, pct);
 
-      if (isSudokuSolved(next, puzzle)) {
+      if (isSudokuSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           setCelebrating(true);
           onPlayFoley('success_chime');
           const solvedWit = getSudokuWitLine(
-            puzzle.id,
-            puzzle.size === 6 ? 'solved6x6' : 'solved9x9',
+            targetBoard.id,
+            targetBoard.size === 6 ? 'solved6x6' : 'solved9x9',
           );
           onSolved({
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: solvedWit ?? puzzle.flavorNote,
+            summaryLine: solvedWit ?? targetBoard.flavorNote,
           });
         }
       } else {
@@ -104,8 +159,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         if (pct >= 50 && !halfwayShownRef.current) {
           halfwayShownRef.current = true;
           const halfWit = getSudokuWitLine(
-            puzzle.id,
-            puzzle.size === 6 ? 'halfway6x6' : 'halfway9x9',
+            targetBoard.id,
+            targetBoard.size === 6 ? 'halfway6x6' : 'halfway9x9',
           );
           if (halfWit) {
             setWitToast(halfWit);
@@ -114,17 +169,34 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         }
       }
     },
-    [onPlayFoley, onSolved, onStateChange, puzzle],
+    [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
+
+  const handlePlayBonusBoard = useCallback(() => {
+    if (replayPool.length <= 1) return;
+    const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
+    const nextBoard = replayPool[nextIdx] ?? puzzle;
+    solvedFiredRef.current = false;
+    halfwayShownRef.current = false;
+    setCelebrating(false);
+    setHintBanner('');
+    setWitToast('');
+    startedAtRef.current = Date.now();
+    setReplayIndex(nextIdx);
+    replayIndexRef.current = nextIdx;
+    activePuzzleRef.current = nextBoard;
+    onPlayFoley('page_flip');
+    persistState(createInitialSudokuState(nextBoard), nextBoard, nextIdx);
+  }, [onPlayFoley, persistState, puzzle, replayPool]);
 
   // Publish Shell PaperLogicPad spec (sudoku-6 or sudoku-9)
   useEffect(() => {
     onKeyboardSpecChange({
       kind: isSolvedNow ? 'none' : 'logic-pad',
-      logicMode: puzzle.size === 6 ? 'sudoku-6' : 'sudoku-9',
+      logicMode: activePuzzle.size === 6 ? 'sudoku-6' : 'sudoku-9',
       activeLogicTool: state.tool,
     });
-  }, [isSolvedNow, onKeyboardSpecChange, puzzle.size, state.tool]);
+  }, [activePuzzle.size, isSolvedNow, onKeyboardSpecChange, state.tool]);
 
   useEffect(() => {
     onCapabilitiesChange({
@@ -137,15 +209,16 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
 
   // Crisp <= 65 char Context Strip (wired with Vol. 2 nautical wit + clean fallback!)
   useEffect(() => {
-    const pct = computeSudokuProgressPercent(state, puzzle);
+    const pct = computeSudokuProgressPercent(state, activePuzzle);
+    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
     if (isSolvedNow) {
       const solvedWit = getSudokuWitLine(
-        puzzle.id,
-        puzzle.size === 6 ? 'solved6x6' : 'solved9x9',
+        activePuzzle.id,
+        activePuzzle.size === 6 ? 'solved6x6' : 'solved9x9',
       );
       onContextStripChange({
-        label: `${puzzle.size}×${puzzle.size} SUDOKU`,
-        text: solvedWit ?? 'Every row, column, and box balanced cleanly!',
+        label: `${activePuzzle.size}×${activePuzzle.size} SUDOKU${boardTag}`,
+        text: solvedWit ?? activePuzzle.flavorNote ?? 'Every row, column, and box balanced cleanly!',
         counter: 'SOLVED',
       });
     } else if (hintBanner) {
@@ -158,13 +231,13 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       onContextStripChange({
         label: 'CONFLICT',
         text:
-          getSudokuWitLine(puzzle.id, 'conflictNudge') ??
+          getSudokuWitLine(activePuzzle.id, 'conflictNudge') ??
           'Duplicate digits spotted — check the highlighted row or box.',
         counter: `${pct}%`,
       });
     } else if (witToast) {
       onContextStripChange({
-        label: `${puzzle.size}×${puzzle.size} SUDOKU`,
+        label: `${activePuzzle.size}×${activePuzzle.size} SUDOKU${boardTag}`,
         text: witToast,
         counter: `${pct}%`,
       });
@@ -176,23 +249,24 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       });
     } else {
       onContextStripChange({
-        label: `${puzzle.size}×${puzzle.size} SUDOKU`,
-        text: `Fill each row, col & box with 1–${puzzle.size}.`,
+        label: `${activePuzzle.size}×${activePuzzle.size} SUDOKU${boardTag}`,
+        text: `Fill each row, col & box with 1–${activePuzzle.size}.`,
         counter: `${pct}%`,
       });
     }
-  }, [conflicts.size, hintBanner, isSolvedNow, onContextStripChange, puzzle, state, witToast]);
+  }, [activePuzzle, conflicts.size, hintBanner, isSolvedNow, onContextStripChange, replayIndex, replayPool.length, state, witToast]);
 
   // Subscribe cleanly to PaperLogicPad events (zero <input> tags!)
   useEffect(() => {
     return keyboardChannel.subscribe((ev) => {
       if (solvedFiredRef.current) return;
       const cur = stateRef.current;
+      const puz = activePuzzleRef.current;
       if (ev.type === 'logic-digit') {
         setHintBanner('');
-        const next = inputSudokuDigit(cur, puzzle, ev.value);
+        const next = inputSudokuDigit(cur, puz, ev.value);
         if (next !== cur) {
-          const nextConflicts = findSudokuConflicts(next.values, puzzle);
+          const nextConflicts = findSudokuConflicts(next.values, puz);
           if (nextConflicts.has(`${next.selectedRow},${next.selectedCol}`)) {
             onPlayFoley('error_thud', { volume: 0.7 });
           } else {
@@ -204,7 +278,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         if (ev.tool === 'fill' || ev.tool === 'pencil') {
           onPlayFoley('ui_click');
           if (ev.tool === 'pencil') {
-            const pWit = getSudokuWitLine(puzzle.id, 'pencilModeOn');
+            const pWit = getSudokuWitLine(puz.id, 'pencilModeOn');
             if (pWit) {
               setWitToast(pWit);
               window.setTimeout(() => setWitToast((c) => (c === pWit ? '' : c)), 2400);
@@ -212,7 +286,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
           }
           persistState(setSudokuTool(cur, ev.tool));
         } else if (ev.tool === 'erase') {
-          const next = eraseSudokuCell(cur, puzzle);
+          const next = eraseSudokuCell(cur, puz);
           if (next !== cur) {
             onPlayFoley('key_backspace');
             persistState(next);
@@ -220,19 +294,20 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         }
       }
     });
-  }, [keyboardChannel, onPlayFoley, persistState, puzzle]);
+  }, [keyboardChannel, onPlayFoley, persistState]);
 
-  // Physical PC keyboard convenience (1-9, Backspace/Delete, Arrow keys, N for Pencil toggle)
+  // Physical PC keyboard convenience (1-9, Backspace/Delete, Arrow keys, N for Pencil toggle; avoids double-fire with BookShell)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (solvedFiredRef.current) return;
+      if (e.defaultPrevented || solvedFiredRef.current) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const cur = stateRef.current;
+      const puz = activePuzzleRef.current;
       if (/^[1-9]$/.test(e.key)) {
         const d = Number(e.key);
-        if (d <= puzzle.size) {
+        if (d <= puz.size) {
           e.preventDefault();
-          const next = inputSudokuDigit(cur, puzzle, d);
+          const next = inputSudokuDigit(cur, puz, d);
           if (next !== cur) {
             onPlayFoley('pencil_tap');
             persistState(next);
@@ -240,23 +315,23 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         }
       } else if (e.key === 'Backspace' || e.key === 'Delete') {
         e.preventDefault();
-        const next = eraseSudokuCell(cur, puzzle);
+        const next = eraseSudokuCell(cur, puz);
         if (next !== cur) {
           onPlayFoley('key_backspace');
           persistState(next);
         }
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        persistState(moveSudokuSelection(cur, puzzle, 'up'));
+        persistState(moveSudokuSelection(cur, puz, 'up'));
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        persistState(moveSudokuSelection(cur, puzzle, 'down'));
+        persistState(moveSudokuSelection(cur, puz, 'down'));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        persistState(moveSudokuSelection(cur, puzzle, 'left'));
+        persistState(moveSudokuSelection(cur, puz, 'left'));
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        persistState(moveSudokuSelection(cur, puzzle, 'right'));
+        persistState(moveSudokuSelection(cur, puz, 'right'));
       } else if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
         onPlayFoley('ui_click');
@@ -265,17 +340,19 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onPlayFoley, persistState, puzzle]);
+  }, [onPlayFoley, persistState]);
 
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
-        const res = applySudokuHint(stateRef.current, puzzle);
+        const puz = activePuzzleRef.current;
+        if (isSudokuSolved(stateRef.current, puz)) return;
+        const res = applySudokuHint(stateRef.current, puz);
         if (res.cell && res.explanation) {
           onPlayFoley('hint_rustle');
+          if (hintTimerRef.current !== null) window.clearTimeout(hintTimerRef.current);
           setHintBanner(res.explanation);
-          window.setTimeout(() => setHintBanner(''), 3400);
+          hintTimerRef.current = window.setTimeout(() => setHintBanner(''), 5200);
           persistState(res.state);
         }
       },
@@ -294,59 +371,60 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
         }
       },
       reset() {
+        const puz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setCelebrating(false);
         setHintBanner('');
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialSudokuState(puzzle));
+        persistState(createInitialSudokuState(puz), puz, replayIndexRef.current);
       },
       zoomReset() {
         // Fits natively without zoom
       },
     });
     return () => registerHandle(null);
-  }, [onPlayFoley, persistState, puzzle, registerHandle]);
+  }, [onPlayFoley, persistState, registerHandle]);
 
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const isDesktop = viewportMode === 'desktop';
 
-  const bezelPadPx = isDesktop ? 7 : isTight || isLandscape ? 3 : 5;
+  const bezelPadPx = isDesktop ? 7 : isLandscape || isTight ? 2 : 4;
   const cellPx =
-    puzzle.size === 6
+    activePuzzle.size === 6
       ? isDesktop
         ? 58
         : isLandscape
-          ? 42
+          ? 44
           : isTight
             ? 48
             : 54
       : isDesktop
         ? 44
         : isLandscape
-          ? 30
+          ? 33
           : isTight
-            ? 33
-            : 38;
+            ? 36
+            : 40;
 
   const selectedValue = state.values[state.selectedRow]?.[state.selectedCol] ?? 0;
   const highlightDigit = state.lockedDigit ?? (selectedValue > 0 ? selectedValue : null);
-  const selBoxR = Math.floor(state.selectedRow / puzzle.boxRows);
-  const selBoxC = Math.floor(state.selectedCol / puzzle.boxCols);
-  const noteCols = puzzle.boxCols;
+  const selBoxR = Math.floor(state.selectedRow / activePuzzle.boxRows);
+  const selBoxC = Math.floor(state.selectedCol / activePuzzle.boxCols);
+  const noteCols = activePuzzle.boxCols;
 
   return (
     <div
       style={{
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isTight ? '6px' : '8px',
+        gap: isLandscape ? '10px' : isTight ? '6px' : '8px',
         width: '100%',
         height: '100%',
-        padding: isTight ? '4px' : '8px',
+        padding: isLandscape ? '2px 6px' : isTight ? '2px' : '6px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -367,10 +445,10 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
             gap: '4px',
             flexWrap: 'nowrap',
             width: '100%',
-            maxWidth: `${cellPx * puzzle.size + 8}px`,
+            maxWidth: `${cellPx * activePuzzle.size + 8}px`,
           }}
         >
-          {Array.from({ length: puzzle.size }, (_, idx) => {
+          {Array.from({ length: activePuzzle.size }, (_, idx) => {
             const d = idx + 1;
             const left = remainingCounts[d] ?? 0;
             const pinned = state.lockedDigit === d;
@@ -382,7 +460,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                 aria-label={`Pin ${d}, ${left} left`}
                 onClick={() => {
                   onPlayFoley('ui_click');
-                  persistState(toggleSudokuLockedDigit(stateRef.current, puzzle, d));
+                  persistState(toggleSudokuLockedDigit(stateRef.current, activePuzzleRef.current, d));
                 }}
                 style={{
                   flex: '1 1 0',
@@ -437,11 +515,11 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       >
       <div
         role="grid"
-        aria-label={puzzle.title}
+        aria-label={activePuzzle.title}
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${puzzle.size}, ${cellPx}px)`,
-          gridTemplateRows: `repeat(${puzzle.size}, ${cellPx}px)`,
+          gridTemplateColumns: `repeat(${activePuzzle.size}, ${cellPx}px)`,
+          gridTemplateRows: `repeat(${activePuzzle.size}, ${cellPx}px)`,
           width: 'fit-content',
           borderWidth: '2px',
           borderStyle: 'solid',
@@ -451,11 +529,11 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       >
         {state.values.map((rowArr, r) =>
           rowArr.map((val, c) => {
-            const given = isGivenCell(puzzle, r, c);
+            const given = isGivenCell(activePuzzle, r, c);
             const isSel = !isSolvedNow && r === state.selectedRow && c === state.selectedCol;
             const inSameBox =
-              Math.floor(r / puzzle.boxRows) === selBoxR &&
-              Math.floor(c / puzzle.boxCols) === selBoxC;
+              Math.floor(r / activePuzzle.boxRows) === selBoxR &&
+              Math.floor(c / activePuzzle.boxCols) === selBoxC;
             const isPeer =
               !isSolvedNow &&
               !isSel &&
@@ -463,8 +541,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
             const isSameDigit = !isSolvedNow && !isSel && highlightDigit !== null && val === highlightDigit;
             const hasConflict = conflicts.has(`${r},${c}`);
             const cellNotes = state.notes[r][c];
-            const thickRight = (c + 1) % puzzle.boxCols === 0 && c !== puzzle.size - 1;
-            const thickBottom = (r + 1) % puzzle.boxRows === 0 && r !== puzzle.size - 1;
+            const thickRight = (c + 1) % activePuzzle.boxCols === 0 && c !== activePuzzle.size - 1;
+            const thickBottom = (r + 1) % activePuzzle.boxRows === 0 && r !== activePuzzle.size - 1;
             const delayMs = celebrating ? (r + c) * 28 : 0;
 
             const bg = celebrating
@@ -491,7 +569,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   e.preventDefault();
                   if (isSolvedNow) return;
                   onPlayFoley('ui_click');
-                  persistState(selectSudokuCell(stateRef.current, puzzle, r, c));
+                  persistState(selectSudokuCell(stateRef.current, activePuzzleRef.current, r, c));
                 }}
                 style={{
                   position: 'relative',
@@ -502,8 +580,8 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                   margin: 0,
                   borderTopWidth: '0px',
                   borderLeftWidth: '0px',
-                  borderRightWidth: c === puzzle.size - 1 ? '0px' : thickRight ? '2px' : '1px',
-                  borderBottomWidth: r === puzzle.size - 1 ? '0px' : thickBottom ? '2px' : '1px',
+                  borderRightWidth: c === activePuzzle.size - 1 ? '0px' : thickRight ? '2px' : '1px',
+                  borderBottomWidth: r === activePuzzle.size - 1 ? '0px' : thickBottom ? '2px' : '1px',
                   borderStyle: 'solid',
                   borderTopColor: 'transparent',
                   borderLeftColor: 'transparent',
@@ -547,7 +625,7 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
                       justifyItems: 'center',
                     }}
                   >
-                    {Array.from({ length: puzzle.size }, (_, idx) => {
+                    {Array.from({ length: activePuzzle.size }, (_, idx) => {
                       const d = idx + 1;
                       const present = cellNotes.includes(d);
                       return (
@@ -580,14 +658,54 @@ export const SudokuView: React.FC<PuzzlePageProps<SudokuData, SudokuState>> = ({
       {isSolvedNow && (
         <div
           style={{
-            fontSize: '13px',
-            fontWeight: 600,
-            color: PRINT_PALETTE.pressGreen,
-            textAlign: 'center',
-            maxWidth: '340px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px',
+            maxWidth: isLandscape ? '156px' : '340px',
           }}
         >
-          {puzzle.flavorNote}
+          <div
+            style={{
+              fontSize: '13px',
+              fontWeight: 600,
+              color: PRINT_PALETTE.pressGreen,
+              textAlign: 'center',
+            }}
+          >
+            {activePuzzle.flavorNote}
+          </div>
+          {replayPool.length > 1 && (
+            <button
+              type="button"
+              data-sudoku-next="true"
+              onClick={handlePlayBonusBoard}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PRINT_PALETTE.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {replayIndex + 1 < replayPool.length
+                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay Board (1/${replayPool.length}) →`}
+            </button>
+          )}
         </div>
       )}
     </div>

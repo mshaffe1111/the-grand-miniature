@@ -15,6 +15,7 @@ import {
 import {
   AdultColoringCanvas,
   clearKeepsakeArtworkFromLocalStorage,
+  purgeStaleKeepsakeArtworkFromLocalStorage,
   type AdultColoringCanvasHandle,
 } from './AdultColoringCanvas';
 import {
@@ -25,11 +26,13 @@ import {
 } from './brushEngine';
 import {
   computeColorProgress,
+  computeColoringPlateSignature,
   computeColoringProgressPercent,
   decodeRegionIdFromRgb,
   fillColoringRegion,
   findRemainingColoringRegion,
   getSwatchByIndex,
+  hasStaleColoringPlateSignature,
   hydrateColoringState,
   isColoringSolved,
   redoColoring,
@@ -121,6 +124,9 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   const [bloomTick, setBloomTick] = useState(0);
   const [shellSyncTick, setShellSyncTick] = useState(0);
   const [studioUndoRedo, setStudioUndoRedo] = useState({ canUndo: false, canRedo: false });
+  const [liveFreeCoveragePercent, setLiveFreeCoveragePercent] = useState<number>(
+    () => hydrateColoringState(puzzle, savedState).freeCoveragePercent ?? 0,
+  );
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -132,6 +138,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   const prevSavedStateRef = useRef<ColoringState | null | undefined>(savedState);
 
   const effectiveKeepsakePageId = keepsakePageId ?? puzzle.id;
+  const plateSignature = useMemo(() => computeColoringPlateSignature(puzzle), [puzzle]);
   const studioPalette = useMemo(() => buildStudioArtistPalette(puzzle.palette), [puzzle.palette]);
 
   useEffect(() => {
@@ -153,18 +160,40 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   const animRafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const staleDetected = hasStaleColoringPlateSignature(puzzle, savedState);
+    const purgedKeepsake = purgeStaleKeepsakeArtworkFromLocalStorage(
+      effectiveKeepsakePageId,
+      puzzle.id,
+      plateSignature,
+    );
+    if (staleDetected) {
+      clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
+    }
     const next = hydrateColoringState(puzzle, savedState);
     setState(next);
     stateRef.current = next;
-    solvedFiredRef.current = externalSolved || isColoringSolved(next, puzzle);
+    setLiveFreeCoveragePercent(next.freeCoveragePercent ?? 0);
+    setIsZoomed(false);
+    setZoomScale(1);
+    solvedFiredRef.current = staleDetected ? false : externalSolved || isColoringSolved(next, puzzle);
     setPulseRegion(null);
     setWrongFlashRegionId(null);
     setWrongColorGuidance(null);
     setShakingPlate(false);
     startedAtRef.current = Date.now();
     prevSavedStateRef.current = savedState;
+    if (staleDetected || purgedKeepsake) {
+      // [P0-BLOCKER-P12-STALESAVE]: Replace stale pre-rebuild paint in Shell save cleanly so old artwork never smears or stays solved!
+      onStateChange(next, computeColoringProgressPercent(next, puzzle));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [puzzle.id]);
+  }, [puzzle.id, plateSignature]);
+
+  // Reset live zoom readout whenever switching between Free Color & By Number (each mode mounts its own 1x viewport!)
+  useEffect(() => {
+    setIsZoomed(false);
+    setZoomScale(1);
+  }, [state.mode]);
 
   // [P0-BLOCKER-P12-01] Guard standalone Coloring page against Shell Play Again / Clear Page deleting savedState directly:
   // Unconditionally wipe surface pixels, freePaintDataUrl, gm_artwork_<pageId>, isFramed, solvedFiredRef, and notify onStateChange(fresh, 0)!
@@ -180,6 +209,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
       setShakingPlate(false);
       setIsZoomed(false);
       setZoomScale(1);
+      setLiveFreeCoveragePercent(0);
       startedAtRef.current = Date.now();
       viewportRef.current?.resetZoom();
       studioRef.current?.resetZoom();
@@ -663,6 +693,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
   ]);
 
   // Publish Shell contextStrip (P0-PASS4: crisp single-line strings so canvas NEVER shifts by 22px!)
+  // [P0-BLOCKER-P12-STALESAVE]: Top strip % uses liveFreeCoveragePercent so top strip & "16 Pigments · X%" share 1 single source of truth!
   useEffect(() => {
     const percent = computeColoringProgressPercent(state, puzzle);
     const activeSwatch = getSwatchByIndex(puzzle, state.activeColorIndex);
@@ -670,7 +701,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
       onContextStripChange({
         label: activeSwatch ? activeSwatch.name.toUpperCase() : 'STUDIO',
         text: 'Shade freely — ink stays crisp.',
-        counter: `${state.freeCoveragePercent ?? 0}%`,
+        counter: `${liveFreeCoveragePercent}%`,
       });
     } else if (isSolvedNow) {
       onContextStripChange({
@@ -685,7 +716,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         counter: `${percent}%`,
       });
     }
-  }, [isSolvedNow, onContextStripChange, puzzle, shellSyncTick, state]);
+  }, [isSolvedNow, liveFreeCoveragePercent, onContextStripChange, puzzle, shellSyncTick, state]);
 
   const commitState = useCallback(
     (next: ColoringState) => {
@@ -793,6 +824,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         setShakingPlate(false);
         setIsZoomed(false);
         setZoomScale(1);
+        setLiveFreeCoveragePercent(0);
         startedAtRef.current = Date.now();
         studioRef.current?.resetZoom();
         viewportRef.current?.resetZoom();
@@ -1013,16 +1045,29 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
     setWrongFlashRegionId(null);
     setWrongColorGuidance(null);
     setShakingPlate(false);
+    setIsZoomed(false);
+    setZoomScale(1);
+    setLiveFreeCoveragePercent(0);
     viewportRef.current?.resetZoom();
+    studioRef.current?.resetZoom();
     studioRef.current?.clearPaint();
     clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
+    const fresh = resetColoring(puzzle, stateRef.current.mode);
+    stateRef.current = fresh;
+    setState(fresh);
+    setShellSyncTick((t) => t + 1);
     if (onResetColoringOnly) {
       onResetColoringOnly();
       return;
     }
     onPlayFoley('page_flip');
-    commitState(resetColoring(puzzle, stateRef.current.mode));
-  }, [commitState, effectiveKeepsakePageId, onPlayFoley, onResetColoringOnly, puzzle]);
+    onStateChange(fresh, 0);
+  }, [effectiveKeepsakePageId, onPlayFoley, onResetColoringOnly, onStateChange, puzzle]);
+
+  const handleStudioCoverageChange = useCallback((cov: PaintedCoverageSummary) => {
+    const nextPct = cov.hasAnyPaint ? cov.percent : 0;
+    setLiveFreeCoveragePercent((prev) => (prev === nextPct ? prev : nextPct));
+  }, []);
 
   const handleStudioStrokePersist = useCallback(
     (payload: {
@@ -1032,6 +1077,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
       fromUndoRedo?: boolean;
     }) => {
       const hasPaint = payload.coverage.hasAnyPaint;
+      const pct = hasPaint ? payload.coverage.percent : 0;
+      setLiveFreeCoveragePercent(pct);
       if (!hasPaint) {
         clearKeepsakeArtworkFromLocalStorage(effectiveKeepsakePageId, puzzle.id);
       }
@@ -1039,25 +1086,29 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         ...stateRef.current,
         freePaintDataUrl: hasPaint ? payload.paintDataUrl || stateRef.current.freePaintDataUrl : null,
         artworkDataUrl: hasPaint ? payload.artworkDataUrl || stateRef.current.artworkDataUrl : null,
-        freeCoveragePercent: hasPaint ? payload.coverage.percent : 0,
+        freeCoveragePercent: pct,
         freeFramed: !hasPaint || payload.fromUndoRedo ? false : stateRef.current.freeFramed,
+        plateSignature,
       };
       if (!hasPaint || (payload.fromUndoRedo && !isColoringSolved(next, puzzle))) {
         solvedFiredRef.current = false;
       }
       commitState(next);
     },
-    [commitState, effectiveKeepsakePageId, puzzle],
+    [commitState, effectiveKeepsakePageId, plateSignature, puzzle],
   );
 
   const handleStudioFrameArtwork = useCallback(
     (payload: { paintDataUrl: string; artworkDataUrl: string; coverage: PaintedCoverageSummary }) => {
+      const pct = payload.coverage.hasAnyPaint ? payload.coverage.percent : 0;
+      setLiveFreeCoveragePercent(pct);
       const next: ColoringState = {
         ...stateRef.current,
         freePaintDataUrl: payload.paintDataUrl || stateRef.current.freePaintDataUrl,
         artworkDataUrl: payload.artworkDataUrl || stateRef.current.artworkDataUrl,
-        freeCoveragePercent: payload.coverage.percent,
+        freeCoveragePercent: pct,
         freeFramed: true,
+        plateSignature,
       };
       commitState(next);
       if (!solvedFiredRef.current) {
@@ -1070,7 +1121,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         });
       }
     },
-    [commitState, onSolved, puzzle.id, puzzle.title],
+    [commitState, onSolved, plateSignature, puzzle.id, puzzle.title],
   );
 
   // TRUE ADULT COLORING BOOK STUDIO in Free Color mode (real hand-drawn brush + Smudger + Blender!)
@@ -1092,7 +1143,8 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         assetsReady={assetsReady}
         assetsError={assetsError}
         initialPaintDataUrl={state.freePaintDataUrl}
-        isFramed={Boolean(state.freeFramed) || externalSolved}
+        plateSignature={plateSignature}
+        isFramed={Boolean(state.freeFramed)}
         alternateModeLabel={alternateModeLabel}
         onAlternateModeRequest={onAlternateModeRequest}
         onResetColoringOnly={onResetColoringOnly ? handleResetColoringOnlyInternal : undefined}
@@ -1101,6 +1153,7 @@ export const ColoringView: React.FC<ColoringViewProps> = ({
         onSwitchToByNumber={handleStudioSwitchToByNumber}
         onZoomChange={handleZoomChange}
         onUndoRedoChange={handleStudioUndoRedoChange}
+        onCoverageChange={handleStudioCoverageChange}
         onStrokePersist={handleStudioStrokePersist}
         onFrameArtwork={handleStudioFrameArtwork}
         onPlayFoley={onPlayFoley}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 4,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Midnight Express Dining Car",
+  "editorialContract": {
+    "voice": "NYT Mon–Wed x New Yorker x Agatha Christie-Light — warm golden-age rail charm, playful dry wit, zero spoilers on loss.",
+    "maxStandardQuipChars": 65,
+    "maxDiscoveryCaptionChars": 62,
+    "maxMurdleVoiceChars": 68,
+    "zeroSpoilersOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "diningCarSpotDiffPunchlines": {
+    "pageId": "v4-p02-spot-diff",
+    "items": [
+      {
+        "id": "train-lamp-tassel",
+        "shortLabel": "Wall-Lamp Tassel",
+        "punchline": "Missing silk tassel—either turbulence or a souvenir hunter."
+      },
+      {
+        "id": "train-moon-phase",
+        "shortLabel": "Alpine Moon Phase",
+        "punchline": "Full moon arrived ahead of schedule through the Alps."
+      },
+      {
+        "id": "train-cloche-knob",
+        "shortLabel": "Cloche Finial",
+        "punchline": "Teapot finial on the dinner cloche—subtle menu hint."
+      },
+      {
+        "id": "train-waiter-tray",
+        "shortLabel": "Waiter's Flutes",
+        "punchline": "Bonus flute appeared mid-turn—impressive railway balance."
+      },
+      {
+        "id": "train-luggage-strap",
+        "shortLabel": "Valise Straps",
+        "punchline": "Single luggage strap now—hope the conductor brakes gently."
+      },
+      {
+        "id": "train-napkin-fold",
+        "shortLabel": "Linen Napkin Fold",
+        "punchline": "Waitstaff downgraded the napkin fold between courses."
+      },
+      {
+        "id": "train-flower-vase",
+        "shortLabel": "Table Bud Vase",
+        "punchline": "Table centerpiece swapped from rose to mimosa mid-tunnel."
+      },
+      {
+        "id": "train-pocket-chain",
+        "shortLabel": "Waistcoat Chain",
+        "punchline": "Missing pocket-watch chain—alert the dining-car sleuth!"
+      },
+      {
+        "id": "train-curtain-tie",
+        "shortLabel": "Velvet Drape Tie",
+        "punchline": "Velvet drape unfastened—somebody wanted less mountain view."
+      },
+      {
+        "id": "train-carpet-border",
+        "shortLabel": "Aisle Runner Tile",
+        "punchline": "Hidden compass medallion woven right into the carpet border."
+      }
+    ],
+    "halfwayToast": "Five dining-car tweaks spotted—the conductor checks his watch.",
+    "completeToast": "All ten express shifts flagged before dessert cleared the aisle!"
+  },
+  "connectionsWit": {
+    "pageId": "v4-p06-connections",
+    "oneAway": "Three cars coupled clean—just one tile rides the wrong line.",
+    "alreadyGuessed": "Already punched that four-tile ticket—try a fresh combo.",
+    "lossNoSpoiler": "Out of punches! Reset the dining car and sort all four fresh.",
+    "redHerrings": [
+      {
+        "id": "rh-cable-rail-trap",
+        "triggerTiles": ["BRIDGE", "DEPOT", "SIGNAL", "CABLE"],
+        "taunt": "CABLE looks trackside, yet rides strictly with ___ CAR!"
+      },
+      {
+        "id": "rh-poles-signal-trap",
+        "triggerTiles": ["BRIDGE", "DEPOT", "TUNNEL", "POLES"],
+        "taunt": "Not telegraph poles—stash POLES back with the Alpine ski gear!"
+      }
+    ],
+    "tierCelebrations": [
+      {
+        "tier": 1,
+        "category": "Along a Railway Line",
+        "line": "Clear track ahead—four classic railway landmarks stamped!"
+      },
+      {
+        "tier": 2,
+        "category": "Dining-Car Tableware",
+        "line": "Polished silver and crystal—not a goblet rattled around the bend."
+      },
+      {
+        "tier": 3,
+        "category": "Alpine Ski Gear",
+        "line": "Stowed in the brass rack—ready for fresh morning powder!"
+      },
+      {
+        "tier": 4,
+        "category": "___ CAR",
+        "line": "All aboard! You spotted CABLE and nailed every ___ CAR pair."
+      }
+    ]
+  },
+  "wordleReactions": {
+    "pageId": "v4-p05-wordle",
+    "byGuessCount": {
+      "1": {
+        "rankTitle": "Nonstop Express",
+        "line": "Nonstop Express! First-row bullseye before leaving the depot."
+      },
+      "2": {
+        "rankTitle": "First-Class Ace",
+        "line": "Two clean stamps—the dining-car chef sends over champagne!"
+      },
+      "3": {
+        "rankTitle": "Right on Time",
+        "line": "Three crisp rows—punctual to the second by Swiss pocket watch."
+      },
+      "4": {
+        "rankTitle": "Steady Steam",
+        "line": "Four neat lines—gliding smoothly across the Alpine viaduct."
+      },
+      "5": {
+        "rankTitle": "Last Call Save",
+        "line": "Made the fifth-row boarding call with suitcases intact!"
+      },
+      "6": {
+        "rankTitle": "Caught the Caboose",
+        "line": "Leapt onto the caboose step on Row Six—bravo!"
+      }
+    },
+    "loss": "That five-letter train left the station—reset and catch it fresh!"
+  },
+  "murdleSuspectVoices": {
+    "pageId": "v4-p07-murdle",
+    "caseTitle": "Case #05: The Vanished Express Timetable",
+    "suspects": [
+      {
+        "id": "vera",
+        "name": "Countess Vera",
+        "alibiQuip": "I watched the snowy viaduct from the deck—check my opera glasses.",
+        "accusedWrong": "Me, touch a greasy brass punch? Perish the thought—try again!",
+        "accusedRight": "Impossible—I never left the Observation Deck!"
+      },
+      {
+        "id": "henri",
+        "name": "Chef Henri",
+        "alibiQuip": "My soufflés collapse if I stray ten feet from the Dining Car!",
+        "accusedWrong": "Accusing the chef before dessert? Check your deductions again.",
+        "accusedRight": "My toque is innocent—check the Sleeper Berth!"
+      },
+      {
+        "id": "miles",
+        "name": "Porter Miles",
+        "alibiQuip": "Just tidying the sleeper berths and punching late tickets, sir.",
+        "accusedWrong": "Hold on—re-check which tool went with the Sleeper Berth!",
+        "accusedRight": "Guilty! I only delayed the train ten minutes to save the soufflé!"
+      }
+    ],
+    "wrongAccusationNoSpoiler": "That suspect's alibi holds water—recheck the clues and retry!"
+  },
+  "nonogramMilestones": {
+    "pageId": "v4-p04-nonogram",
+    "quarterDone": "Smoke-box and cab taking shape—keep stoking the boiler!",
+    "halfway": "Half the brass locomotive inked—drive wheels clicking into view.",
+    "complete": "Full steam ahead! Your Brass Locomotive rolls off the press."
+  },
+  "arcadeExpressReactions": {
+    "bridgesPageId": "v4-p03-clockwork-bridges",
+    "bridgesWin": "Alpine viaduct locked solid—ready for the midnight express!",
+    "lanternsPageId": "v4-p09-lantern-gallery",
+    "lanternsWin": "Every sleeper corridor glowing warm gold—zero glare on deck!",
+    "crossWordlePageId": "v4-p10-cross-wordle",
+    "crossWordleLossNoSpoiler": "Out of swaps! Reset the tray and crack those six words fresh.",
+    "crossWordleWin": "Six express words aligned in emerald—clean dining-car finish!",
+    "jumblePageId": "v4-p12-clockwork-jumble",
+    "jumbleLossNoSpoiler": "Not quite that pun—shuffle the circled gears and try again.",
+    "jumbleWin": "Right ON TRACK—our express cartoonist salutes with a silver tray!"
+  },
+  "crosswordAndSearchToasts": {
+    "miniComplete": "Departure Board 5×5 stamped—boarding bell ringing on Track Four!",
+    "classicComplete": "Trans-Alpine 7×7 solved cold—every crossing word smooth as silk.",
+    "wordSearchHalfway": "Four sleeper cars inspected—four more tucked along the rails.",
+    "wordSearchComplete": "All eight express cars cleared—green lantern waving ahead!"
+  },
+  "issueCompleteEpilogue": {
+    "stampLabel": "ALL ABOARD",
+    "epilogue": "As dawn crests the compass-lid Alps, the Midnight Express pulls gently into the brass terminal with every souffle tall and every puzzle stamped clean. Tuck this folio beside Issues One through Three—your pocket library now spans gears, seas, horns, and rails!"
+  }
+}

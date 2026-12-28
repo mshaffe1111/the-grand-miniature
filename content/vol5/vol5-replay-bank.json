@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 5,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Cloud-Top Botanical Observatory",
+  "bankPurpose": "Issue No. 5 Casual-Smart Adult Replay Depth — 3 Celestial/Botanical 5x5 Mini Crosswords, 3 Distinct Observatory Murdles (incl. Spicy 4x4 Dome Conspiracy), 3 Connections Boards, 5 Grayscale-Solvable Rebus Sight-Puns, and 10 Fresh Hangman Idioms.",
+  "bonusMiniCrosswords": [
+    {
+      "id": "v5-mini02-prism-bride",
+      "type": "mini-crossword",
+      "shortTitle": "Star Prism 5×5",
+      "title": "Observatory Bonus 5×5: Star Prism",
+      "authorNote": "180° symmetrical glasshouse sprint crossing PRISM and BRIDE—ten crisp everyday words.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##BEG",
+        "#TRAY",
+        "PRISM",
+        "AIDE#",
+        "TOE##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "BEG", "row": 0, "col": 2, "length": 3, "clue": "Plead shamelessly—like a terrier eyeing a pastry" },
+          { "number": 4, "answer": "TRAY", "row": 1, "col": 1, "length": 4, "clue": "Flat brass platter carrying teacups across the dome" },
+          { "number": 5, "answer": "PRISM", "row": 2, "col": 0, "length": 5, "clue": "Crystal wedge splitting sunlight into seven bands" },
+          { "number": 6, "answer": "AIDE", "row": 3, "col": 0, "length": 4, "clue": "Trusted helper assisting the head astronomer" },
+          { "number": 7, "answer": "TOE", "row": 4, "col": 0, "length": 3, "clue": "Smallest digit stubbed on a dark brass stair" }
+        ],
+        "down": [
+          { "number": 1, "answer": "BRIDE", "row": 0, "col": 2, "length": 5, "clue": "Veiled central figure tossing a garden bouquet" },
+          { "number": 2, "answer": "EASE", "row": 0, "col": 3, "length": 4, "clue": "Unstrained grace—or soothe a squeaky lens mount" },
+          { "number": 3, "answer": "GYM", "row": 0, "col": 4, "length": 3, "clue": "Workout hall full of mats, rings, and kettlebells" },
+          { "number": 4, "answer": "TRIO", "row": 1, "col": 1, "length": 4, "clue": "Chamber-music group of violin, cello, and piano" },
+          { "number": 5, "answer": "PAT", "row": 2, "col": 0, "length": 3, "clue": "Gentle tap on the back—or a square of butter" }
+        ]
+      }
+    },
+    {
+      "id": "v5-mini03-lunar-tonal",
+      "type": "mini-crossword",
+      "shortTitle": "Lunar Note 5×5",
+      "title": "Observatory Bonus 5×5: Lunar Note",
+      "authorNote": "Mirror 180° symmetrical sky-deck grid crossing LUNAR and TONAL—zero obscure fill.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "ACT##",
+        "LOOT#",
+        "LUNAR",
+        "#PAPA",
+        "##LEG"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "ACT", "row": 0, "col": 0, "length": 3, "clue": "Major division of a play—or take decisive steps" },
+          { "number": 4, "answer": "LOOT", "row": 1, "col": 0, "length": 4, "clue": "Pirate's glittering chest of pilfered coins" },
+          { "number": 6, "answer": "LUNAR", "row": 2, "col": 0, "length": 5, "clue": "Of the moon—like a midnight eclipse or tide" },
+          { "number": 8, "answer": "PAPA", "row": 3, "col": 1, "length": 4, "clue": "Affectionate word for dad—or aviation's letter P" },
+          { "number": 9, "answer": "LEG", "row": 4, "col": 2, "length": 3, "clue": "One brass tripod support—or a relay segment" }
+        ],
+        "down": [
+          { "number": 1, "answer": "ALL", "row": 0, "col": 0, "length": 3, "clue": "Every single star in the dome—the whole lot" },
+          { "number": 2, "answer": "COUP", "row": 0, "col": 1, "length": 4, "clue": "Dazzling strategic triumph—or palace takeover" },
+          { "number": 3, "answer": "TONAL", "row": 0, "col": 2, "length": 5, "clue": "Centered on a musical key—or pitched by inflection" },
+          { "number": 5, "answer": "TAPE", "row": 1, "col": 3, "length": 4, "clue": "Adhesive ribbon mending a torn star-chart edge" },
+          { "number": 7, "answer": "RAG", "row": 2, "col": 4, "length": 3, "clue": "Polishing cloth for brass—or a lively Joplin tune" }
+        ]
+      }
+    },
+    {
+      "id": "v5-mini04-orbit-bible",
+      "type": "mini-crossword",
+      "shortTitle": "High Orbit 5×5",
+      "title": "Observatory Bonus 5×5: High Orbit",
+      "authorNote": "180° symmetrical stargazer sprint crossing ORBIT and BIBLE—ten bright everyday words.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##BUG",
+        "#FINE",
+        "ORBIT",
+        "FELT#",
+        "FEE##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "BUG", "row": 0, "col": 2, "length": 3, "clue": "Spotted garden beetle—or a sneaky software glitch" },
+          { "number": 4, "answer": "FINE", "row": 1, "col": 1, "length": 4, "clue": "Delicate as mist—or an overdue library charge" },
+          { "number": 5, "answer": "ORBIT", "row": 2, "col": 0, "length": 5, "clue": "Curved elliptical path traced by a circling moon" },
+          { "number": 6, "answer": "FELT", "row": 3, "col": 0, "length": 4, "clue": "Soft green wool lining a classic poker table" },
+          { "number": 7, "answer": "FEE", "row": 4, "col": 0, "length": 3, "clue": "Modest admission charge at the observatory gate" }
+        ],
+        "down": [
+          { "number": 1, "answer": "BIBLE", "row": 0, "col": 2, "length": 5, "clue": "Authoritative guidebook—or Gutenberg's first print" },
+          { "number": 2, "answer": "UNIT", "row": 0, "col": 3, "length": 4, "clue": "Single measured standard like an inch or meter" },
+          { "number": 3, "answer": "GET", "row": 0, "col": 4, "length": 3, "clue": "Grasp a clever joke—or fetch fresh rain water" },
+          { "number": 4, "answer": "FREE", "row": 1, "col": 1, "length": 4, "clue": "Complimentary—at zero cost to dome visitors" },
+          { "number": 5, "answer": "OFF", "row": 2, "col": 0, "length": 3, "clue": "Switched dark—or slightly past its prime" }
+        ]
+      }
+    }
+  ],
+  "murdleReplayCases": [
+    {
+      "id": "v5-murdle02-missing-pruner",
+      "type": "murdle",
+      "shortTitle": "Case #10 · Pruner",
+      "title": "Case #10: The Missing Brass Pruner",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "pure-negative-elimination",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Observatory log stays sealed—recheck your exclusions and accuse again!",
+      "setupBlurb": "Minutes before the midnight bloom, the head botanist's gold-riveted pruner vanished—leaving snipped moon-fern fronds in the Wind Belfry and three smooth alibis.",
+      "suspects": [
+        {
+          "id": "orion",
+          "name": "Orion Vance",
+          "role": "Starlight Archivist",
+          "bio": "Logs every comet transit in fountain ink.",
+          "quote": "My hands only touch glass plates!"
+        },
+        {
+          "id": "violet",
+          "name": "Violet Moss",
+          "role": "Orchid Grafter",
+          "bio": "Coaxes stubborn cloud-blooms open by hand.",
+          "quote": "Those clipped fronds? Pure wind shear!"
+        },
+        {
+          "id": "cedric",
+          "name": "Cedric Gale",
+          "role": "Barometer Keeper",
+          "bio": "Reads cloud pressure strictly from brass.",
+          "quote": "Breezy gusts beat humid fern corners!"
+        }
+      ],
+      "items": [
+        { "id": "pruner", "name": "Brass Pruner" },
+        { "id": "sextant", "name": "Pocket Sextant" },
+        { "id": "flask", "name": "Dew Flask" }
+      ],
+      "locations": [
+        { "id": "belfry", "name": "Wind Belfry" },
+        { "id": "arbor", "name": "Fern Arbor" },
+        { "id": "catwalk", "name": "Glass Catwalk" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Neither Orion Vance nor the Brass Pruner ever stepped inside the Fern Arbor."
+        },
+        {
+          "index": 2,
+          "text": "Violet Moss avoided the Glass Catwalk completely, and the Dew Flask never appeared inside the Fern Arbor."
+        },
+        {
+          "index": 3,
+          "text": "No trace of the Dew Flask entered the Wind Belfry, and Violet Moss skipped the Fern Arbor."
+        }
+      ],
+      "finalQuestion": "Fresh fern clippings carpeted the Wind Belfry floor. Who borrowed the pruner, and what tool did they hold?",
+      "solution": {
+        "culprit": "violet",
+        "item": "pruner",
+        "location": "belfry",
+        "assignments": {
+          "orion": { "item": "flask", "location": "catwalk" },
+          "violet": { "item": "pruner", "location": "belfry" },
+          "cedric": { "item": "sextant", "location": "arbor" }
+        }
+      },
+      "revealNote": "Caught shear-handed! Violet snipped rare fronds to graft a prize cloud-orchid.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 6, 6],
+        "atomicSubclauseDropCounts": [2, 2, 2, 3, 2, 3]
+      }
+    },
+    {
+      "id": "v5-murdle03-prism-heist",
+      "type": "murdle",
+      "shortTitle": "Case #11 · Prism",
+      "title": "Case #11: The Swiped Starlight Prism",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "transitive-relational-chain",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Dome dossier stays sealed—trace the chain again and re-accuse!",
+      "setupBlurb": "At twilight, the dome's rainbow crystal prism disappeared from its cradle—casting stray violet beams inside the Brass Cupola past three poised suspects.",
+      "suspects": [
+        {
+          "id": "stella",
+          "name": "Stella Reed",
+          "role": "Dome Lensmaker",
+          "bio": "Grinds quartz eyepieces to mirror clarity.",
+          "quote": "I only charted orbits on the deck!"
+        },
+        {
+          "id": "jasper",
+          "name": "Jasper Clay",
+          "role": "Greenhouse Potter",
+          "bio": "Turns terracotta orchid bowls by lantern.",
+          "quote": "My apron holds clay, not crystal!"
+        },
+        {
+          "id": "wren",
+          "name": "Wren Quill",
+          "role": "Cloud Cartographer",
+          "bio": "Paints watercolor squalls from high ledges.",
+          "quote": "Rainbows simply follow good light!"
+        }
+      ],
+      "items": [
+        { "id": "prism", "name": "Crystal Prism" },
+        { "id": "trowel", "name": "Copper Trowel" },
+        { "id": "map", "name": "Star Map" }
+      ],
+      "locations": [
+        { "id": "cupola", "name": "Brass Cupola" },
+        { "id": "nursery", "name": "Seed Nursery" },
+        { "id": "veranda", "name": "Cloud Veranda" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Stella Reed carried only the Star Map throughout the twilight watch."
+        },
+        {
+          "index": 2,
+          "text": "The Star Map was unrolled out on the Cloud Veranda, while Jasper Clay never touched the Crystal Prism."
+        },
+        {
+          "index": 3,
+          "text": "The person holding the Crystal Prism never stepped inside the Seed Nursery."
+        }
+      ],
+      "finalQuestion": "Seven-color rainbows danced across the Brass Cupola rafters. Who took the prism, and what did they carry?",
+      "solution": {
+        "culprit": "wren",
+        "item": "prism",
+        "location": "cupola",
+        "assignments": {
+          "stella": { "item": "map", "location": "veranda" },
+          "jasper": { "item": "trowel", "location": "nursery" },
+          "wren": { "item": "prism", "location": "cupola" }
+        }
+      },
+      "revealNote": "Spectrum exposed! Wren borrowed the prism to match twilight hues for a sketch.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 8, 2],
+        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+      }
+    },
+    {
+      "id": "v5-murdle04-dome-conspiracy-4x4",
+      "type": "murdle",
+      "shortTitle": "Case #12 · 4×4",
+      "title": "Case #12: The Starlight Dome Conspiracy",
+      "gridSize": 4,
+      "difficulty": "spicy",
+      "deductionStyle": "anchor-pair-4x4-conspiracy",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Observatory vault stays sealed—recheck your 4×4 grid and accuse again!",
+      "setupBlurb": "Before dawn, someone dusted the Star Atrium's prize comet-lily with glowing golden pollen—leaving four suspects, four tools, and four dome chambers to untangle.",
+      "suspects": [
+        {
+          "id": "astrid",
+          "name": "Astrid Vale",
+          "role": "Chief Astronomer",
+          "bio": "Times solar eclipses down to half a beat.",
+          "quote": "Check the loft—my gears stayed clean!"
+        },
+        {
+          "id": "bernard",
+          "name": "Bernard Sprout",
+          "role": "Fern Curator",
+          "bio": "Catalogs cloud-forest spores in silk ink.",
+          "quote": "Not one grain of gold on my cuff!"
+        },
+        {
+          "id": "celia",
+          "name": "Celia Spark",
+          "role": "Optics Apprentice",
+          "bio": "Polishes brass mirrors faster than sparks.",
+          "quote": "Glowing lilies? Simply bright stars!"
+        },
+        {
+          "id": "darius",
+          "name": "Darius Frost",
+          "role": "Night Watchman",
+          "bio": "Patrols every walkway with silent boots.",
+          "quote": "Watched the skyline—no vials here!"
+        }
+      ],
+      "items": [
+        { "id": "lens", "name": "Amber Lens" },
+        { "id": "shears", "name": "Hedge Shears" },
+        { "id": "compass", "name": "Brass Compass" },
+        { "id": "vial", "name": "Pollen Vial" }
+      ],
+      "locations": [
+        { "id": "atrium", "name": "Star Atrium" },
+        { "id": "rotunda", "name": "Glass Rotunda" },
+        { "id": "balcony", "name": "Sunset Balcony" },
+        { "id": "loft", "name": "Orrery Loft" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Pollen Vial rested beside the marble planter inside the Star Atrium."
+        },
+        {
+          "index": 2,
+          "text": "The Amber Lens gleamed inside the Glass Rotunda, while Astrid Vale never touched the Amber Lens."
+        },
+        {
+          "index": 3,
+          "text": "Darius Frost spent the entire watch on the Sunset Balcony and never carried the Brass Compass."
+        },
+        {
+          "index": 4,
+          "text": "Astrid Vale never set foot inside the Star Atrium all night."
+        },
+        {
+          "index": 5,
+          "text": "Bernard Sprout never laid a finger on the Pollen Vial."
+        }
+      ],
+      "finalQuestion": "Golden pollen shimmered across the Star Atrium tilework. Who dusted the comet-lily, and what prop did they bring?",
+      "solution": {
+        "culprit": "celia",
+        "item": "vial",
+        "location": "atrium",
+        "assignments": {
+          "astrid": { "item": "compass", "location": "loft" },
+          "bernard": { "item": "lens", "location": "rotunda" },
+          "celia": { "item": "vial", "location": "atrium" },
+          "darius": { "item": "shears", "location": "balcony" }
+        }
+      },
+      "revealNote": "Caught in golden dust! Celia cross-pollinated the lily to win the dome's spring ribbon.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 576,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [7, 8, 16, 3, 2],
+        "atomicSubclauseDropCounts": [7, 6, 2, 14, 2, 3, 2]
+      }
+    }
+  ],
+  "connectionsReplayBoards": [
+    {
+      "id": "v5-conn02-stargazer-desk",
+      "type": "connections",
+      "shortTitle": "Stargazer Desk",
+      "title": "Stargazer's Desk Sort",
+      "subtitle": "Sort woodland trees, night constellations, bright citrus, and four shining star phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Star ledger stays closed—recheck your celestial pairs and try again!",
+      "shuffledTiles": [
+        "NORTH", "ORION", "LEMON", "BIRCH",
+        "PEGASUS", "GOLD", "MAPLE", "LIME",
+        "ORANGE", "ROCK", "CEDAR", "GEMINI",
+        "TAURUS", "LUCKY", "WILLOW", "TANGERINE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Trees in a Woodland",
+          "words": ["BIRCH", "CEDAR", "MAPLE", "WILLOW"],
+          "celebrationLine": "Forest canopy sorted! Four unmistakable woodland timbers grouped."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Famous Constellations",
+          "words": ["GEMINI", "ORION", "PEGASUS", "TAURUS"],
+          "celebrationLine": "Dome sky charted! All four classic night constellations linked."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Citrus Fruits",
+          "words": ["LEMON", "LIME", "ORANGE", "TANGERINE"],
+          "celebrationLine": "Orangerie harvest complete! Four bright orchard fruits boxed."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ STAR",
+          "words": ["GOLD", "LUCKY", "NORTH", "ROCK"],
+          "celebrationLine": "Shining bright! GOLD, LUCKY, NORTH, and ROCK STAR unlocked."
+        }
+      ],
+      "redHerrings": [
+        "NORTH orbits right next to Famous Constellations, yet completes ___ STAR (NORTH STAR) alongside GOLD, LUCKY, and ROCK.",
+        "ORANGE and GOLD pair warmly by color, splitting cleanly between Citrus Fruits and ___ STAR."
+      ]
+    },
+    {
+      "id": "v5-conn03-botanist-pantry",
+      "type": "connections",
+      "shortTitle": "Botanist Pantry",
+      "title": "Botanist's Pantry Sort",
+      "subtitle": "Group backyard songbirds, potting tools, breakfast eggs, and four glowing light compounds.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Conservatory rack stays sealed—rethink those sky decoys and try again!",
+      "shuffledTiles": [
+        "MOON", "ROBIN", "SPADE", "POACHED",
+        "FRIED", "SPOT", "HOE", "FINCH",
+        "WREN", "DAY", "TROWEL", "BOILED",
+        "SCRAMBLED", "FLASH", "SPARROW", "RAKE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Backyard Songbirds",
+          "words": ["FINCH", "ROBIN", "SPARROW", "WREN"],
+          "celebrationLine": "Dawn chorus logged! Four classic garden flyers perched clean."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Garden Hand Tools",
+          "words": ["HOE", "RAKE", "SPADE", "TROWEL"],
+          "celebrationLine": "Potting bench tidy! Every copper-handled greenhouse tool racked."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Ways to Cook Eggs",
+          "words": ["BOILED", "FRIED", "POACHED", "SCRAMBLED"],
+          "celebrationLine": "Morning griddle cleared! Four breakfast egg classics plated."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ LIGHT",
+          "words": ["DAY", "FLASH", "MOON", "SPOT"],
+          "celebrationLine": "Dome illuminated! DAYLIGHT, FLASHLIGHT, MOONLIGHT, and SPOTLIGHT."
+        }
+      ],
+      "redHerrings": [
+        "DAY and MOON naturally evoke sky-watching, snapping straight into ___ LIGHT once paired with FLASH and SPOT.",
+        "SPOT sounds like a bird-watching verb, yet completes SPOTLIGHT cleanly."
+      ]
+    },
+    {
+      "id": "v5-conn04-high-altitude-salon",
+      "type": "connections",
+      "shortTitle": "Cloud-Top Salon",
+      "title": "Cloud-Top Salon Sort",
+      "subtitle": "Four crisp adult quartets—orchestral strings, Italian pasta, bicycle parts, and lunar idioms.",
+      "difficulty": "spicy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Salon doors stay closed—watch that lunar decoy and deal again!",
+      "shuffledTiles": [
+        "HONEY", "VIOLA", "PENNE", "PEDAL",
+        "SPOKE", "BLUE", "ORZO", "CELLO",
+        "HARP", "HARVEST", "CHAIN", "RAVIOLI",
+        "FUSILLI", "FULL", "SADDLE", "VIOLIN"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Orchestral String Instruments",
+          "words": ["CELLO", "HARP", "VIOLA", "VIOLIN"],
+          "celebrationLine": "Tuned to concert pitch! Four golden-voiced string classics."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Types of Pasta",
+          "words": ["FUSILLI", "ORZO", "PENNE", "RAVIOLI"],
+          "celebrationLine": "Al dente perfection! Four Italian supper staples sorted."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Parts of a Bicycle",
+          "words": ["CHAIN", "PEDAL", "SADDLE", "SPOKE"],
+          "celebrationLine": "Two wheels rolling true! Every courier-cycle piece accounted for."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ MOON",
+          "words": ["BLUE", "FULL", "HARVEST", "HONEY"],
+          "celebrationLine": "Lunar calendar nailed! BLUE, FULL, HARVEST, and HONEY MOON."
+        }
+      ],
+      "redHerrings": [
+        "HONEY sits tantalizingly close to kitchen staples like pasta, yet locks squarely into HONEY MOON.",
+        "HARVEST feels botanical in a glasshouse, pairing smoothly with BLUE, FULL, and HONEY for ___ MOON."
+      ]
+    }
+  ],
+  "rebusReplayPuzzles": [
+    {
+      "id": "v5-rb06-back-to-square-one",
+      "order": 1,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "BOXED_ARROW: Bold Press Charcoal (#1C1B19) 'BACK' followed by a crisp rightward arrow pointing directly into a drawn square frame enclosing bold numeral '1'",
+      "displaySpec": {
+        "primitive": "ARROW_INTO_SQUARE",
+        "leftText": "BACK",
+        "arrowDirection": "RIGHT",
+        "boxedText": "1",
+        "inkHex": "#1C1B19",
+        "accentHex": "#8F5E1E"
+      },
+      "acceptedAnswers": ["BACK TO SQUARE ONE", "BACK TO SQUARE 1"],
+      "hint": "Starting a plan all over from the very beginning after a snag.",
+      "lateralNudge": "Read the left word, follow the arrow, and name the exact shape holding the numeral!",
+      "revealNote": "Literally BACK pointing right TO a SQUARE holding ONE!"
+    },
+    {
+      "id": "v5-rb07-down-to-earth",
+      "order": 2,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "VERTICAL_TO_BASE: Bold Press Charcoal (#1C1B19) letters 'D / O / W / N' stacked vertically downward ending straight atop bold horizontal 'EARTH'",
+      "displaySpec": {
+        "primitive": "VERTICAL_TO_BASE",
+        "verticalWord": "DOWN",
+        "baseWord": "EARTH",
+        "inkHex": "#1C1B19",
+        "accentHex": "#266541"
+      },
+      "acceptedAnswers": ["DOWN TO EARTH"],
+      "hint": "Practical, sensible, and wonderfully unpretentious.",
+      "lateralNudge": "Follow the vertical word's direction straight onto the horizontal word below!",
+      "revealNote": "DOWN plunging straight TO EARTH—grounded adult common sense!"
+    },
+    {
+      "id": "v5-rb08-mind-over-matter",
+      "order": 3,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'MIND' centered directly above a crisp hairline rule over 'MATTER'",
+      "displaySpec": {
+        "primitive": "STACKED_OVER",
+        "topText": "MIND",
+        "bottomText": "MATTER",
+        "dividerRule": true,
+        "inkHex": "#1C1B19",
+        "accentHex": "#1D4E89"
+      },
+      "acceptedAnswers": ["MIND OVER MATTER"],
+      "hint": "Classic motto for conquering physical fatigue through sheer willpower.",
+      "lateralNudge": "Read the top word first, then name where it rests relative to the bottom word!",
+      "revealNote": "MIND perched squarely OVER MATTER—willpower wins every climb!"
+    },
+    {
+      "id": "v5-rb09-misunderstanding",
+      "order": 4,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'STANDING' centered directly above a hairline rule over bold 'MISS'",
+      "displaySpec": {
+        "primitive": "STACKED_OVER",
+        "topText": "STANDING",
+        "bottomText": "MISS",
+        "dividerRule": true,
+        "inkHex": "#1C1B19",
+        "accentHex": "#653C78"
+      },
+      "acceptedAnswers": ["MISUNDERSTANDING", "A MISUNDERSTANDING"],
+      "hint": "A polite little mix-up caused by crossed signals or misread notes.",
+      "lateralNudge": "Start with the bottom word, then describe where it sits relative to the top word!",
+      "revealNote": "MISS sitting directly UNDER STANDING—one word, zero confusion now!"
+    },
+    {
+      "id": "v5-rb10-forecast",
+      "order": 5,
+      "grayscaleSolvable": true,
+      "noSpoilerOnLoss": true,
+      "layoutCue": "REPEATED_ROW: Four identical bold Press Charcoal (#1C1B19) words 'CAST  CAST  CAST  CAST' spaced cleanly across one horizontal brass-framed row",
+      "displaySpec": {
+        "primitive": "REPEATED_WORD",
+        "word": "CAST",
+        "count": 4,
+        "inkHex": "#1C1B19",
+        "accentHex": "#1B6B6E"
+      },
+      "acceptedAnswers": ["FORECAST", "WEATHER FORECAST", "A FORECAST"],
+      "hint": "Tomorrow's rain-or-shine prediction posted on the observatory barometer.",
+      "lateralNudge": "Count exactly how many times that single four-letter word repeats!",
+      "revealNote": "Four CASTs in a row—clear skies in tonight's FORECAST!"
+    }
+  ],
+  "hangmanReplayRounds": [
+    {
+      "id": "v5-hm04-silver-lining",
+      "order": 1,
+      "category": "Sky Optimism",
+      "phrase": "SILVER LINING",
+      "mobileWrapLines": ["SILVER", "LINING"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Bright gleam of hope hiding along the rim of a dark storm cloud.",
+      "flavorNote": "First penned by John Milton in 1634 while watching moonlit clouds."
+    },
+    {
+      "id": "v5-hm05-out-of-the-blue",
+      "order": 2,
+      "category": "Sudden Surprise",
+      "phrase": "OUT OF THE BLUE",
+      "mobileWrapLines": ["OUT OF", "THE BLUE"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Completely unexpected—like a bolt arriving from a spotless sky.",
+      "flavorNote": "Shortened from the Victorian phrase 'a bolt out of the blue.'"
+    },
+    {
+      "id": "v5-hm06-head-in-the-clouds",
+      "order": 3,
+      "category": "High Daydream",
+      "phrase": "HEAD IN THE CLOUDS",
+      "mobileWrapLines": ["HEAD IN", "THE CLOUDS"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Dreamily distracted—or literally working at our observatory deck.",
+      "flavorNote": "In print since the 1600s for philosophers drifting past small talk."
+    },
+    {
+      "id": "v5-hm07-weather-the-storm",
+      "order": 4,
+      "category": "Steady Nerve",
+      "phrase": "WEATHER THE STORM",
+      "mobileWrapLines": ["WEATHER", "THE STORM"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Hold calm through rough squalls until clear starlight returns.",
+      "flavorNote": "Old sailing term for guiding a stout hull safely upwind past gales."
+    },
+    {
+      "id": "v5-hm08-walk-on-air",
+      "order": 5,
+      "category": "Pure Elation",
+      "phrase": "WALK ON AIR",
+      "mobileWrapLines": ["WALK", "ON AIR"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Float two inches off the marble floor after marvelous good news.",
+      "flavorNote": "How every solver feels after cracking a tough 4×4 Murdle cold."
+    },
+    {
+      "id": "v5-hm09-stars-align",
+      "order": 6,
+      "category": "Lucky Timing",
+      "phrase": "STARS ALIGN",
+      "mobileWrapLines": ["STARS", "ALIGN"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Everything falls into place at the exact ideal moment.",
+      "flavorNote": "Borrowed from ancient stargazers awaiting rare planetary conjunctions."
+    },
+    {
+      "id": "v5-hm10-clear-the-air",
+      "order": 7,
+      "category": "Candid Talk",
+      "phrase": "CLEAR THE AIR",
+      "mobileWrapLines": ["CLEAR", "THE AIR"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Speak honestly to sweep away lingering tension or guesswork.",
+      "flavorNote": "Just like cracking open a high glasshouse vent after summer rain."
+    },
+    {
+      "id": "v5-hm11-bright-idea",
+      "order": 8,
+      "category": "Spark of Wit",
+      "phrase": "BRIGHT IDEA",
+      "mobileWrapLines": ["BRIGHT", "IDEA"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Sudden flash of clever inspiration lighting up the notebook.",
+      "flavorNote": "Why inventors and puzzle setters alike keep pencils sharp beside bed."
+    },
+    {
+      "id": "v5-hm12-blue-sky-thinking",
+      "order": 9,
+      "category": "Open Horizon",
+      "phrase": "BLUE SKY THINKING",
+      "mobileWrapLines": ["BLUE SKY", "THINKING"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Imaginative brainstorming freed from narrow, predictable walls.",
+      "flavorNote": "An everyday motto inside our cloud-top conservatory studio."
+    },
+    {
+      "id": "v5-hm13-save-for-a-rainy-day",
+      "order": 10,
+      "category": "Wise Reserve",
+      "phrase": "SAVE FOR A RAINY DAY",
+      "mobileWrapLines": ["SAVE FOR A", "RAINY DAY"],
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Phrase stays sealed—reset the sky-rope cleats and guess again!",
+      "hint": "Tuck a little extra away now for calmer comfort when clouds roll in.",
+      "flavorNote": "Coined in sixteenth-century England and still sound advice today."
+    }
+  ]
+}

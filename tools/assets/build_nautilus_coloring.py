@@ -82,13 +82,17 @@ def _dilate_regions_under_ink(region_map: np.ndarray, ink_mask: np.ndarray, dila
 # ---------------------------------------------------------------------------
 # Art-Directed Semantic Mapping (from qa-nautilus-v3-raw-labels.png @ 1536x2048)
 # ---------------------------------------------------------------------------
-# Tiny sub-12px celestial accents & hardware pre-jeweled cleanly inside `nautilus-ink.png` (ZERO mobile slivers!)
-PRE_GOLD_STARS_IDS = {4, 10, 23, 31, 77, 99}                 # 6 sparkling five-pointed astronomical stars
-PRE_TEAL_SWALLOWS_IDS = {11, 18, 181, 188, 214, 227, 230}    # 3 sleek gliding clockwork swallows
-PRE_BRASS_HARDWARE_IDS = {141, 143, 148, 149, 248}           # Right mini-propeller + hanging iron anchor
+# [P12-PRETINT-01] ZERO colored pre-tints in `nautilus-ink.png`! Every small celestial star,
+# gliding swallow, anchor & micro-propeller folds cleanly into its matching semantic region
+# so a fresh uncolored page starts 100.000% pure cream parchment + pure charcoal ink!
+PRE_GOLD_STARS_IDS = {4, 10, 23, 31, 77, 99}                 # Folded into crescent-moon-and-stars (1)
+PRE_TEAL_SWALLOWS_IDS = {11, 18, 181, 188, 214, 227, 230}    # Folded into breeze-ribbon-swallows (3)
+PRE_BRASS_HARDWARE_IDS = {141, 143, 148, 149, 248}           # Folded into gondola-hull (8)
 
 # Planned bold fat-finger storybook clusters: (name, raw_ids, swatch_idx, bridge_px)
 SEMANTIC_CLUSTERS: list[tuple[str, set[int], int, int]] = [
+    # Crescent Moon + 6 twinkling astronomical stars (all fill Sunburst Gold together, zero blank-page pre-tint!)
+    ("crescent-moon-and-stars", {9} | PRE_GOLD_STARS_IDS, 1, 15),
     # 3 Floating Brass Sky-Lantern Balloons
     ("balloon-left", {30, 32, 33, 34, 35, 38, 39, 40, 41, 42, 49, 60}, 2, 17),
     ("balloon-top-right", {3, 5, 6, 7, 8, 13, 14, 15, 16, 17, 21, 27}, 6, 17),
@@ -116,7 +120,7 @@ SEMANTIC_CLUSTERS: list[tuple[str, set[int], int, int]] = [
 
     # Suspended Victorian Ship-Hull Observation Gondola (2 bold zones!)
     ("gondola-cabin", {182, 183, 184, 186, 189, 190, 192, 198, 200, 202, 203, 206, 208, 210, 211, 212, 215, 221, 222, 224}, 2, 17),
-    ("gondola-hull", {225, 228, 229, 231, 233, 234, 235, 238, 239, 240, 241, 242, 243, 244, 245, 247}, 8, 17),
+    ("gondola-hull", {225, 228, 229, 231, 233, 234, 235, 238, 239, 240, 241, 242, 243, 244, 245, 247} | PRE_BRASS_HARDWARE_IDS, 8, 17),
 
     # Left Floating Sky-Island: Lighthouse, Trees, Meadow & Faceted Cliffs
     ("lighthouse-lantern", {249, 250, 251, 252, 258, 268}, 1, 17),
@@ -137,8 +141,8 @@ SEMANTIC_CLUSTERS: list[tuple[str, set[int], int, int]] = [
     ("right-cliff-lit", {351, 352, 355, 362, 367, 374, 376, 380, 385, 386}, 8, 17),
     ("right-cliff-shadow", {323, 327, 349, 353, 363, 370, 373, 377, 379, 390}, 7, 17),
 
-    # Lower-left sky ribbon sliver fused smoothly
-    ("lower-ribbon-left", {185, 219}, 3, 15),
+    # Lower-left sky ribbon sliver + gliding swallows fused cleanly (zero blank-page pre-tint!)
+    ("lower-ribbon-left", {185, 219} | PRE_TEAL_SWALLOWS_IDS, 3, 15),
 ]
 
 # Standalone large storybook shapes
@@ -151,8 +155,6 @@ SINGLE_PANE_SWATCH: dict[int, int] = {
     20: 7,    # Royal Amethyst mid-twilight sky around dirigible
     150: 3,   # Peacock Teal lower breeze ribbon R
     165: 4,   # Sapphire Night horizon twilight sky
-    # Crescent Moon (NO cartoon face!)
-    9: 1,     # Sunburst Gold astronomical crescent moon
     # Individual Large Dirigible Fabric Gore Panels
     48: 1,    # Sunburst Gold upper gore 1
     46: 2,    # Ruby Escapement upper gore 2
@@ -217,12 +219,8 @@ def build_nautilus_plate(
     for bl in border_labels:
         work[work == bl] = 0
 
-    # Extract pre-jeweled tiny celestial stars, clockwork swallows & hardware
-    gold_star_mask = np.isin(work, list(PRE_GOLD_STARS_IDS))
-    teal_swallow_mask = np.isin(work, list(PRE_TEAL_SWALLOWS_IDS))
-    brass_hw_mask = np.isin(work, list(PRE_BRASS_HARDWARE_IDS))
-    prejeweled_mask = gold_star_mask | teal_swallow_mask | brass_hw_mask
-    work[prejeweled_mask] = 0
+    # [P12-PRETINT-01] Zero pre-tinted pixels — all accents participate cleanly in fillable regions!
+    prejeweled_mask = np.zeros_like(work, dtype=bool)
 
     # Auto-collect ALL tiny masonry bridge stones along the arched viaduct (x=635..945, y=1480..1620, area < 4500)
     bridge_ids: set[int] = {326, 356, 360, 361}
@@ -373,17 +371,7 @@ def build_nautilus_plate(
     alpha_u8[:, -12:] = 0
 
     ink_rgba = np.zeros((h_tgt, w_tgt, 4), dtype=np.uint8)
-    # Sparkling Sunburst Gold stars
-    gs = ndimage.binary_dilation(gold_star_mask, iterations=2) & (alpha_u8 < 40)
-    ink_rgba[gs] = [0xF0, 0xB8, 0x41, 245]
-    # Gleaming Peacock Teal clockwork swallows
-    ts = ndimage.binary_dilation(teal_swallow_mask, iterations=2) & (alpha_u8 < 40)
-    ink_rgba[ts] = [0x1B, 0x6B, 0x6E, 235]
-    # Burnished Brass anchor & micro-propeller
-    bh = ndimage.binary_dilation(brass_hw_mask, iterations=2) & (alpha_u8 < 40)
-    ink_rgba[bh] = [0x8F, 0x5E, 0x1E, 235]
-
-    # Crisp Press Charcoal (#1C1B19) hand-inked contours on top
+    # [P12-PRETINT-01] Strictly pure Press Charcoal (#1C1B19) hand-inked contours ONLY — zero pre-tinted spots!
     lead = alpha_u8 >= 40
     ink_rgba[lead, 0] = 0x1C
     ink_rgba[lead, 1] = 0x1B
@@ -397,6 +385,12 @@ def build_nautilus_plate(
 
     ink_path = out_art_dir / "nautilus-ink.png"
     Image.fromarray(ink_rgba, mode="RGBA").save(ink_path, format="PNG", optimize=True)
+
+    # Render fresh blank-plate proof (`assets-raw/art/qa-nautilus-blank.png`) verifying 100% pure cream parchment!
+    blank_paper = Image.new("RGBA", (w_tgt, h_tgt), _hex_to_rgb("#F7F3E9") + (255,))
+    Image.alpha_composite(blank_paper, Image.fromarray(ink_rgba, mode="RGBA")).convert("RGB").save(
+        Path("assets-raw/art/qa-nautilus-blank.png"), format="PNG", optimize=True
+    )
 
     # 6. 2px dilation + Red-Team P2 0.0000% acute-corner interior void closure
     dilated = _dilate_regions_under_ink(reindexed, sealed_ink, dilation_px=2)

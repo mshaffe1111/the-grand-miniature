@@ -1,0 +1,334 @@
+{
+  "id": "v4-p03-clockwork-bridges",
+  "title": "Alpine Viaduct Truss 7\u00d77",
+  "subtitle": "Span single and double brass girders across thirteen mountain bridge piers.",
+  "rows": 7,
+  "cols": 7,
+  "islands": [
+    {
+      "id": 0,
+      "r": 0,
+      "c": 0,
+      "target": 4
+    },
+    {
+      "id": 1,
+      "r": 0,
+      "c": 2,
+      "target": 3
+    },
+    {
+      "id": 2,
+      "r": 0,
+      "c": 4,
+      "target": 3
+    },
+    {
+      "id": 3,
+      "r": 0,
+      "c": 6,
+      "target": 3
+    },
+    {
+      "id": 4,
+      "r": 2,
+      "c": 0,
+      "target": 4
+    },
+    {
+      "id": 5,
+      "r": 2,
+      "c": 3,
+      "target": 2
+    },
+    {
+      "id": 6,
+      "r": 2,
+      "c": 6,
+      "target": 4
+    },
+    {
+      "id": 7,
+      "r": 4,
+      "c": 0,
+      "target": 5
+    },
+    {
+      "id": 8,
+      "r": 4,
+      "c": 4,
+      "target": 4
+    },
+    {
+      "id": 9,
+      "r": 6,
+      "c": 0,
+      "target": 4
+    },
+    {
+      "id": 10,
+      "r": 6,
+      "c": 2,
+      "target": 4
+    },
+    {
+      "id": 11,
+      "r": 6,
+      "c": 4,
+      "target": 5
+    },
+    {
+      "id": 12,
+      "r": 6,
+      "c": 6,
+      "target": 3
+    }
+  ],
+  "solutionBridges": [
+    {
+      "from": 0,
+      "to": 1,
+      "count": 2
+    },
+    {
+      "from": 0,
+      "to": 4,
+      "count": 2
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "count": 1
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "count": 2
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "count": 1
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "count": 1
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "count": 1
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "count": 1
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "count": 2
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "count": 2
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "count": 2
+    },
+    {
+      "from": 8,
+      "to": 11,
+      "count": 2
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "count": 2
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "count": 2
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "count": 1
+    }
+  ],
+  "revealToast": "All thirteen viaduct piers braced solid\u2014full steam across the gorge!",
+  "kind": "clockwork-bridges",
+  "boards": [
+    {
+      "id": "v4-p03-clockwork-bridges",
+      "title": "Alpine Viaduct Truss 7\u00d77",
+      "subtitle": "Span single and double brass girders across thirteen mountain bridge piers.",
+      "rows": 7,
+      "cols": 7,
+      "islands": [
+        {
+          "id": 0,
+          "r": 0,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 1,
+          "r": 0,
+          "c": 2,
+          "target": 3
+        },
+        {
+          "id": 2,
+          "r": 0,
+          "c": 4,
+          "target": 3
+        },
+        {
+          "id": 3,
+          "r": 0,
+          "c": 6,
+          "target": 3
+        },
+        {
+          "id": 4,
+          "r": 2,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 5,
+          "r": 2,
+          "c": 3,
+          "target": 2
+        },
+        {
+          "id": 6,
+          "r": 2,
+          "c": 6,
+          "target": 4
+        },
+        {
+          "id": 7,
+          "r": 4,
+          "c": 0,
+          "target": 5
+        },
+        {
+          "id": 8,
+          "r": 4,
+          "c": 4,
+          "target": 4
+        },
+        {
+          "id": 9,
+          "r": 6,
+          "c": 0,
+          "target": 4
+        },
+        {
+          "id": 10,
+          "r": 6,
+          "c": 2,
+          "target": 4
+        },
+        {
+          "id": 11,
+          "r": 6,
+          "c": 4,
+          "target": 5
+        },
+        {
+          "id": 12,
+          "r": 6,
+          "c": 6,
+          "target": 3
+        }
+      ],
+      "solutionBridges": [
+        {
+          "from": 0,
+          "to": 1,
+          "count": 2
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "count": 2
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "count": 1
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "count": 2
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "count": 1
+        },
+        {
+          "from": 4,
+          "to": 7,
+          "count": 1
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "count": 2
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "count": 2
+        },
+        {
+          "from": 8,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "count": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "count": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "count": 1
+        }
+      ],
+      "revealToast": "All thirteen viaduct piers braced solid\u2014full steam across the gorge!",
+      "kind": "clockwork-bridges"
+    }
+  ]
+}

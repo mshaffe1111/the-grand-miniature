@@ -1,0 +1,83 @@
+{
+  "id": "v8-p08-connections",
+  "kind": "connections",
+  "title": "Montmartre Salon Sort",
+  "subtitle": "Group French pastries, baking staples, European capitals, and four bakery cake phrases.",
+  "maxMistakes": 4,
+  "groups": [
+    {
+      "id": "v8-g1",
+      "difficulty": 1,
+      "category": "French Pastries & Desserts",
+      "explanation": "Magnifique! Four prized patisserie classics plated spotless.",
+      "bandHex": "#F0B841",
+      "textHex": "#1C1B19",
+      "words": [
+        "CROISSANT",
+        "ECLAIR",
+        "MACARON",
+        "SOUFFLE"
+      ]
+    },
+    {
+      "id": "v8-g2",
+      "difficulty": 2,
+      "category": "Baking Ingredients",
+      "explanation": "Pantry measured to the gram\u2014four foundational staples boxed.",
+      "bandHex": "#266541",
+      "textHex": "#F7F3E9",
+      "words": [
+        "BUTTER",
+        "FLOUR",
+        "SUGAR",
+        "YEAST"
+      ]
+    },
+    {
+      "id": "v8-g3",
+      "difficulty": 3,
+      "category": "World Capital Cities",
+      "explanation": "Grand Continental tour! Four iconic European capitals stamped.",
+      "bandHex": "#1D4E89",
+      "textHex": "#F7F3E9",
+      "words": [
+        "ATHENS",
+        "LISBON",
+        "PARIS",
+        "VIENNA"
+      ]
+    },
+    {
+      "id": "v8-g4",
+      "difficulty": 4,
+      "category": "___ CAKE",
+      "explanation": "Fresh from the tin! CHEESE, CUP, PAN, and POUND CAKE nailed.",
+      "bandHex": "#653C78",
+      "textHex": "#F7F3E9",
+      "words": [
+        "CHEESE",
+        "CUP",
+        "PAN",
+        "POUND"
+      ]
+    }
+  ],
+  "initialOrder": [
+    "CROISSANT",
+    "FLOUR",
+    "PARIS",
+    "POUND",
+    "SUGAR",
+    "SOUFFLE",
+    "CHEESE",
+    "LISBON",
+    "VIENNA",
+    "PAN",
+    "ECLAIR",
+    "BUTTER",
+    "CUP",
+    "ATHENS",
+    "YEAST",
+    "MACARON"
+  ]
+}

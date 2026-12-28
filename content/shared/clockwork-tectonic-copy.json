@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumber": 33,
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "gameNumber": 33,
+  "type": "clockwork-tectonic",
+  "displayName": "Clockwork Tectonic",
+  "genreAnchor": "Suguru / Tectonic Chambers",
+  "catalogEntry": {
+    "moodId": "clockwork-logic",
+    "hook": "Pack brass chambers 1–N with zero touching twins",
+    "durationTag": "4–6 min",
+    "difficultyRange": "Breezy–Master",
+    "tactileVerb": "Chamber & Separate",
+    "touchMode": "custom-numpad"
+  },
+  "fieldGuide": {
+    "title": "How to Play Clockwork Tectonic",
+    "body": "Fill every bold brass chamber of N cells with digits 1–N once—and never let two matching digits touch sideways, vertically, or diagonally.",
+    "steps": [
+      "Count the cells inside each bold chamber to learn its digit set 1–N.",
+      "Fill every chamber with each digit from 1 up to its size once.",
+      "Keep matching numbers apart—never touching sideways, up, down, or across corners."
+    ],
+    "proTip": "Clear tiny 1- and 2-cell pockets first to block neighbors fast."
+  },
+  "livingWorldWit": {
+    "stampLabel": "CHAMBERED",
+    "inkAccentHex": "#C23B2B",
+    "textOnAccentHex": "#F7F3E9",
+    "noSpoilerOnLoss": true,
+    "startQuip": "Segmented brass chambers wait—keep every twin digit apart.",
+    "halfwayQuip": "Half the clockwork plates locked—watch those diagonal corners.",
+    "chamberClashQuip": "That brass chamber already holds that digit—each takes 1–N once.",
+    "neighborClashQuip": "Matching digits touch—even a diagonal kiss breaks gear spacing.",
+    "nonSpoilerRetryLine": "One brass plate still clashes—clear a cell and re-pack fresh."
+  },
+  "boardTitlesAndQuips": [
+    {
+      "id": "ct-01-watch-jewels",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "Ruby Jewel Pockets",
+      "solveQuip": "Tiny pockets cleared first—zero touching twins on deck!"
+    },
+    {
+      "id": "ct-02-spring-plates",
+      "order": 2,
+      "difficulty": "breezy",
+      "title": "Brass Spring Plates",
+      "solveQuip": "Every chamber packed clean from one to five—smooth ticks!"
+    },
+    {
+      "id": "ct-03-gear-chambers",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Escapement Chambers",
+      "solveQuip": "Diagonal corners respected—not a single digit rubbed elbows."
+    },
+    {
+      "id": "ct-04-ratchet-vault",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "The Ratchet Vault",
+      "solveQuip": "Tight interlocking L-chambers snapped shut without a guess."
+    },
+    {
+      "id": "ct-05-pendulum-bay",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Pendulum Gear Bay",
+      "solveQuip": "Five-cell brass pockets balanced clean across every wall."
+    },
+    {
+      "id": "ct-06-mainspring-core",
+      "order": 6,
+      "difficulty": "spicy",
+      "title": "Mainspring Core 6×6",
+      "solveQuip": "Spotted the hidden corner exclusion like a master horologist."
+    },
+    {
+      "id": "ct-07-carillon-case",
+      "order": 7,
+      "difficulty": "spicy",
+      "title": "Carillon Bell Case",
+      "solveQuip": "Every tectonic plate seated tight—rings clear and true!"
+    },
+    {
+      "id": "ct-08-grand-tectonic",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Grand Tectonic Calibre",
+      "solveQuip": "Master chamber sheet solved cold—stamp it in crimson wax!"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "v7-p06-word-search",
+  "kind": "word-search",
+  "title": "Velvet Theater Prop Bench",
+  "theme": "Velvet Theater Prop Bench",
+  "editorialIntro": "Eight opening-night essentials tucked once in every compass bearing\u2014flip to Clues for adult mode!",
+  "revealToast": "Backstage prop table verified! Every baton, violin, and velvet drape logged.",
+  "rows": 9,
+  "cols": 9,
+  "grid": [
+    "KHDXBDAKI",
+    "NWVENCORE",
+    "EMIVTUPRN",
+    "AOOELRUOQ",
+    "BALLETTZP",
+    "EGIVRAQWB",
+    "MENEBIRVB",
+    "CWVTYNBIT",
+    "SOZWOQVDA"
+  ],
+  "words": [
+    {
+      "word": "OVERTURE",
+      "startRow": 8,
+      "startCol": 1,
+      "endRow": 1,
+      "endCol": 8,
+      "highlightHex": "#E5BE67",
+      "clue": "Orchestral curtain-raiser piece"
+    },
+    {
+      "word": "CURTAIN",
+      "startRow": 1,
+      "startCol": 5,
+      "endRow": 7,
+      "endCol": 5,
+      "highlightHex": "#E39684",
+      "clue": "Crimson plush drape framing the act"
+    },
+    {
+      "word": "VIOLIN",
+      "startRow": 1,
+      "startCol": 2,
+      "endRow": 6,
+      "endCol": 2,
+      "highlightHex": "#9AC29D",
+      "clue": "Four-stringed wooden pit lead"
+    },
+    {
+      "word": "ENCORE",
+      "startRow": 1,
+      "startCol": 3,
+      "endRow": 1,
+      "endCol": 8,
+      "highlightHex": "#8BB7D4",
+      "clue": "Earned bonus piece after applause"
+    },
+    {
+      "word": "VELVET",
+      "startRow": 2,
+      "startCol": 3,
+      "endRow": 7,
+      "endCol": 3,
+      "highlightHex": "#D9A875",
+      "clue": "Plush crimson opera-box fabric"
+    },
+    {
+      "word": "BALLET",
+      "startRow": 4,
+      "startCol": 0,
+      "endRow": 4,
+      "endCol": 5,
+      "highlightHex": "#B5A6CE",
+      "clue": "Classical dance on satin slippers"
+    },
+    {
+      "word": "BATON",
+      "startRow": 6,
+      "startCol": 4,
+      "endRow": 2,
+      "endCol": 8,
+      "highlightHex": "#8CC2B4",
+      "clue": "Slender wand guiding the pit beat"
+    },
+    {
+      "word": "ARIA",
+      "startRow": 5,
+      "startCol": 5,
+      "endRow": 8,
+      "endCol": 8,
+      "highlightHex": "#DF94A2",
+      "clue": "Showstopping solo vocal showcase"
+    }
+  ]
+}

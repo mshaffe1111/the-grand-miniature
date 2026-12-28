@@ -6,37 +6,16 @@
  * and full multi-step Undo/Redo (including post-solve).
  */
 
+import type {
+  ClockworkBridgesData,
+  ClockworkIsland,
+  ClockworkSolutionBridge,
+} from '../../contracts';
 import bonusGamesSeed from '../../../content/shared/bonus-games-seed.json';
 
+export type { ClockworkBridgesData, ClockworkIsland, ClockworkSolutionBridge };
+
 export type CardinalDirection = 'N' | 'E' | 'S' | 'W';
-
-export interface ClockworkIsland {
-  id: number;
-  r: number;
-  c: number;
-  /** Required brass strut count (1..8) */
-  target: number;
-}
-
-export interface ClockworkSolutionBridge {
-  from: number;
-  to: number;
-  count: 1 | 2;
-}
-
-export interface ClockworkBridgesData {
-  id: string;
-  kind?: 'clockwork-bridges';
-  order?: number;
-  difficulty?: string;
-  title: string;
-  subtitle: string;
-  rows: number;
-  cols: number;
-  islands: ClockworkIsland[];
-  solutionBridges: ClockworkSolutionBridge[];
-  revealToast?: string;
-}
 
 export interface ClockworkCorridor {
   key: string;
@@ -144,12 +123,22 @@ export function getClockworkBridgesSeedPool(primary?: ClockworkBridgesData): Clo
     }),
   );
   if (!primary) return seeded;
-  const existsIdx = seeded.findIndex((p) => p.id === primary.id);
-  if (existsIdx === 0) return seeded;
-  if (existsIdx > 0) {
-    return [primary, ...seeded.filter((p) => p.id !== primary.id)];
+  const combined: ClockworkBridgesData[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (board: ClockworkBridgesData) => {
+    if (!board || !board.id || !Array.isArray(board.islands) || board.islands.length === 0) return;
+    if (seen.has(board.id)) return;
+    seen.add(board.id);
+    const { boards: _ignored, ...rest } = board;
+    combined.push({ ...rest, kind: 'clockwork-bridges' });
+  };
+  if (Array.isArray(primary.boards) && primary.boards.length > 0) {
+    for (const b of primary.boards) pushUnique({ ...b, kind: 'clockwork-bridges' });
+  } else {
+    pushUnique(primary);
   }
-  return [primary, ...seeded];
+  for (const b of seeded) pushUnique(b);
+  return combined;
 }
 
 export function makeCorridorKey(aId: number, bId: number): string {

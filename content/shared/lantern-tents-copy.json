@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "2.0.0",
+  "brandIdentity": "THE GRAND MINIATURE",
+  "releasePhase": "sprint4-expansion",
+  "designContract": {
+    "gameNumber": 30,
+    "maxFieldGuideBodyChars": 140,
+    "maxGuideSteps": 3,
+    "maxGuideWordsPerStep": 14,
+    "maxProTipChars": 68,
+    "maxMarginQuipChars": 64,
+    "maxStampLabelChars": 12,
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true
+  },
+  "gameNumber": 30,
+  "type": "lantern-tents",
+  "displayName": "Lantern Tents",
+  "genreAnchor": "Tents & Trees",
+  "catalogEntry": {
+    "moodId": "clockwork-logic",
+    "hook": "Pitch warm lantern tents beside every orchard tree",
+    "durationTag": "4–6 min",
+    "difficultyRange": "Breezy–Master",
+    "tactileVerb": "Pitch & Clear",
+    "touchMode": "tap-cycle-canvas"
+  },
+  "fieldGuide": {
+    "title": "How to Play Lantern Tents",
+    "body": "Pitch one glowing tent beside each orchard tree (up, down, left, or right) matching row and column counts—no two tents may ever touch.",
+    "steps": [
+      "Pair every miniature orchard tree with one orthogonally adjacent brass lantern tent.",
+      "Match the printed tent count along each row and column edge exactly.",
+      "Keep every tent separated—never touching another tent sideways or diagonally."
+    ],
+    "proTip": "Grass out every zero-count lane first to expose forced tent spots."
+  },
+  "livingWorldWit": {
+    "stampLabel": "PITCHED",
+    "inkAccentHex": "#266541",
+    "textOnAccentHex": "#F7F3E9",
+    "noSpoilerOnLoss": true,
+    "startQuip": "Dewy orchard turf awaits—time to pitch every warm brass tent.",
+    "halfwayQuip": "Half the orchard glowing—watch diagonal corners between tents.",
+    "clashWarnQuip": "Two tents touch—even a diagonal corner breaks orchard spacing.",
+    "countWarnQuip": "That orchard lane exceeds its printed tent count—recheck it.",
+    "orphanWarnQuip": "Every tent needs its own neighboring tree—none may stand alone.",
+    "nonSpoilerRetryLine": "One orchard rule still disagrees—fold a tent and recheck counts."
+  },
+  "boardTitlesAndQuips": [
+    {
+      "id": "lt-01-apple-meadow",
+      "order": 1,
+      "difficulty": "breezy",
+      "title": "Apple-Blossom Meadow",
+      "solveQuip": "Zero-row sweeps nailed—every starter lantern pitched crisp!"
+    },
+    {
+      "id": "lt-02-cider-grove",
+      "order": 2,
+      "difficulty": "breezy",
+      "title": "The Cider Press Grove",
+      "solveQuip": "Warm lanterns glowing beneath every bough with elbow room."
+    },
+    {
+      "id": "lt-03-pear-terrace",
+      "order": 3,
+      "difficulty": "medium",
+      "title": "Espalier Pear Terrace",
+      "solveQuip": "Not one diagonal tent clash across the terraced orchard!"
+    },
+    {
+      "id": "lt-04-plum-hedgerow",
+      "order": 4,
+      "difficulty": "medium",
+      "title": "Twilight Plum Hedgerow",
+      "solveQuip": "Every tree paired clean—zero stray pegs left in the grass."
+    },
+    {
+      "id": "lt-05-walnut-clearing",
+      "order": 5,
+      "difficulty": "medium",
+      "title": "Walnut Arbor Clearing",
+      "solveQuip": "Sharp edge-count deduction—the whole clearing shines golden."
+    },
+    {
+      "id": "lt-06-fig-courtyard",
+      "order": 6,
+      "difficulty": "spicy",
+      "title": "Sunken Fig Courtyard",
+      "solveQuip": "Tight stone lanes untangled without a single wild guess."
+    },
+    {
+      "id": "lt-07-quince-labyrinth",
+      "order": 7,
+      "difficulty": "spicy",
+      "title": "The Quince Labyrinth",
+      "solveQuip": "Interlocking corner clusters solved clean—master camp craft!"
+    },
+    {
+      "id": "lt-08-royal-orchard",
+      "order": 8,
+      "difficulty": "spicy",
+      "title": "Grand Royal Orchard",
+      "solveQuip": "Every lantern glowing under twilight leaves—stamp it green!"
+    }
+  ]
+}

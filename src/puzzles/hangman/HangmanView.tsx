@@ -401,6 +401,23 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
     });
   }, [handleLetterGuess, handleSubmitCallIt, keyboardChannel, onPlayFoley]);
 
+  // Physical Backspace/Delete support while Call It! mode is open (BookShell suppresses Backspace for Hangman)
+  useEffect(() => {
+    if (!callItMode || isRoundOver) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        if (callItInputRef.current.length > 0) {
+          onPlayFoley('key_backspace');
+          setCallItInput((prev) => prev.slice(0, -1));
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [callItMode, isRoundOver, onPlayFoley]);
+
   // Register imperative Shell handle
   useEffect(() => {
     registerHandle({
@@ -784,27 +801,57 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
                 {callItInput || 'Type letters below…'}
               </div>
             </div>
-            <button
-              type="button"
-              disabled={callItInput.length === 0}
-              onClick={handleSubmitCallIt}
-              style={{
-                minHeight: '44px',
-                padding: '0 12px',
-                flexShrink: 0,
-                borderWidth: '1.5px',
-                borderStyle: 'solid',
-                borderColor: callItInput.length > 0 ? PRINT_PALETTE.pressGreen : '#C9A045',
-                backgroundColor: callItInput.length > 0 ? PRINT_PALETTE.pressGreen : '#EFE4CE',
-                color: callItInput.length > 0 ? PRINT_PALETTE.inkOnAccent : '#5A3E10',
-                fontFamily: PRINT_TYPOGRAPHY.uiFamily,
-                fontSize: '12.5px',
-                fontWeight: 800,
-                cursor: callItInput.length > 0 ? 'pointer' : 'default',
-              }}
-            >
-              Submit
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+              <button
+                type="button"
+                data-hangman-callit-backspace="true"
+                aria-label="Backspace letter"
+                disabled={callItInput.length === 0}
+                onClick={() => {
+                  if (callItInput.length === 0) return;
+                  onPlayFoley('key_backspace');
+                  setCallItInput((prev) => prev.slice(0, -1));
+                }}
+                style={{
+                  minWidth: '44px',
+                  minHeight: '44px',
+                  padding: '0 10px',
+                  borderWidth: '1.5px',
+                  borderStyle: 'solid',
+                  borderColor: callItInput.length > 0 ? '#735318' : '#D5CCB8',
+                  backgroundColor: callItInput.length > 0 ? '#EFE4CE' : PRINT_PALETTE.paperWarm,
+                  color: callItInput.length > 0 ? PRINT_PALETTE.ink : PRINT_PALETTE.graphite,
+                  opacity: callItInput.length > 0 ? 1 : 0.55,
+                  fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+                  fontSize: '16px',
+                  fontWeight: 800,
+                  cursor: callItInput.length > 0 ? 'pointer' : 'default',
+                }}
+              >
+                ⌫
+              </button>
+              <button
+                type="button"
+                disabled={callItInput.length === 0}
+                onClick={handleSubmitCallIt}
+                style={{
+                  minHeight: '44px',
+                  padding: '0 12px',
+                  flexShrink: 0,
+                  borderWidth: '1.5px',
+                  borderStyle: 'solid',
+                  borderColor: callItInput.length > 0 ? PRINT_PALETTE.pressGreen : '#C9A045',
+                  backgroundColor: callItInput.length > 0 ? PRINT_PALETTE.pressGreen : '#EFE4CE',
+                  color: callItInput.length > 0 ? PRINT_PALETTE.inkOnAccent : '#5A3E10',
+                  fontFamily: PRINT_TYPOGRAPHY.uiFamily,
+                  fontSize: '12.5px',
+                  fontWeight: 800,
+                  cursor: callItInput.length > 0 ? 'pointer' : 'default',
+                }}
+              >
+                Submit
+              </button>
+            </div>
           </div>
         )}
 
@@ -1034,7 +1081,14 @@ export const HangmanView: React.FC<PuzzlePageProps<HangmanData, HangmanState>> =
             >
               {isVol1Ringmaster
                 ? state.status === 'won'
-                  ? VOL1_LIVING_WORLD_WIT.ringmasterQuips.win
+                  ? state.wrongGuesses === 0
+                    ? VOL1_LIVING_WORLD_WIT.ringmasterQuips.win
+                    : (() => {
+                        const wordCount =
+                          (['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][remainingTries] ??
+                            String(remainingTries));
+                        return `${wordCount} ${remainingTries === 1 ? 'bolt' : 'bolts'} held — take a bow!`;
+                      })()
                   : VOL1_LIVING_WORLD_WIT.ringmasterQuips.splash
                 : state.status === 'won'
                   ? 'Crisply Solved!'

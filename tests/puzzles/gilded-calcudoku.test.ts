@@ -206,4 +206,71 @@ describe('Game #22: Gilded Calcudoku (Brass-Caged KenKen)', () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it('[P1-MAJOR-NUMPAD] publishes exact maxDigit matching board size (5 for 5×5, 6 for 6×6) so 5×5 renders zero dead 6 key', () => {
+    const pool = getGildedCalcudokuSeedPool();
+    const board5 = pool.find((b) => b.size === 5)!;
+    const board6 = pool.find((b) => b.size === 6)!;
+    expect(board5).toBeDefined();
+    expect(board6).toBeDefined();
+
+    const channel: KeyboardInputChannel = {
+      subscribe: () => () => undefined,
+      emit: () => undefined,
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onKeyboardSpecChange = vi.fn();
+
+    act(() => {
+      root.render(
+        React.createElement(GildedCalcudokuView, {
+          puzzle: board5,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: channel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange,
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]).toEqual(
+      expect.objectContaining({ kind: 'logic-pad', logicMode: 'sudoku-6', maxDigit: 5 }),
+    );
+
+    act(() => {
+      root.render(
+        React.createElement(GildedCalcudokuView, {
+          puzzle: board6,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: channel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange,
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]).toEqual(
+      expect.objectContaining({ kind: 'logic-pad', logicMode: 'sudoku-6', maxDigit: 6 }),
+    );
+
+    act(() => root.unmount());
+    container.remove();
+  });
 });

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 7,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Velvet Theater Music Box",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Ruby Escapement (#C23B2B) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v7-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "CUED",
+      "reaction": "Overture five-by-five squared sharp—footlights glow on cue."
+    },
+    {
+      "pageId": "v7-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SPOTTED",
+      "reaction": "All ten backstage pranks caught before the velvet curtain rose!"
+    },
+    {
+      "pageId": "v7-p03-coloring-masquerade-box",
+      "pageNumber": 3,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "MARBLED",
+      "reaction": "Venetian mask and silk ribbons shaded lush for opening night."
+    },
+    {
+      "pageId": "v7-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "TUNED",
+      "reaction": "Concert violin inked spotless—six crisp passes, zero guesswork."
+    },
+    {
+      "pageId": "v7-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "ENCORED",
+      "reaction": "Five-letter playbill stamped clean to warm velvet-box applause."
+    },
+    {
+      "pageId": "v7-p06-word-search",
+      "pageNumber": 6,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "PROPPED",
+      "reaction": "All eight backstage treasures circled once across every bearing."
+    },
+    {
+      "pageId": "v7-p07-hangman",
+      "pageNumber": 7,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "RIGGED",
+      "reaction": "Fly-loft sandbags held steady—crescent moon glides right on cue!"
+    },
+    {
+      "pageId": "v7-p08-connections",
+      "pageNumber": 8,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "SEATED",
+      "reaction": "Sixteen playbill tiles sorted crisp—zero theatrical decoys won."
+    },
+    {
+      "pageId": "v7-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "CLAPPED",
+      "reaction": "Five backstage sight-puns cracked cold without missing a beat."
+    },
+    {
+      "pageId": "v7-p10-murdle",
+      "pageNumber": 10,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CAST",
+      "reaction": "Ivory baton recovered—Lorenzo drops his loft conducting dream!"
+    },
+    {
+      "pageId": "v7-p11-classic-crossword",
+      "pageNumber": 11,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "BRAVO",
+      "reaction": "Seven-by-seven Golden Prelude inked spotless for the finale."
+    },
+    {
+      "pageId": "v7-p12-spot-diff",
+      "pageNumber": 12,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "VERIFIED",
+      "reaction": "All eight backstage vanity tweaks caught across both mirrors."
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v7-bonus-mini-crossword",
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "REPRIZED",
+      "reaction": "Encore five-by-five cleared crisp while the brass comb chimes."
+    },
+    {
+      "pageId": "v7-bonus-murdle",
+      "inkAccentHex": "#266541",
+      "stampLabel": "CURTAINED",
+      "reaction": "Backstage case file closed tight—zero dramatic alibis survived!"
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol7-velvet-theater-vault",
+    "vaultTitle": "The Music-Box Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five theatrical letters—then turn the walnut key.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["L", "Z", "W", "A", "T"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v7-p01-mini-crossword",
+        "dialPosition": 3,
+        "engravedLetter": "W",
+        "clueLine": "First letter of the polished Walnut lid cradling our miniature stage."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v7-p02-whats-wrong",
+        "dialPosition": 4,
+        "engravedLetter": "A",
+        "clueLine": "First letter of the golden Applause echoing through velvet boxes."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v7-p04-nonogram",
+        "dialPosition": 1,
+        "engravedLetter": "L",
+        "clueLine": "First letter of the warm Limelight brightening the painted flats."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v7-p05-wordle",
+        "dialPosition": 5,
+        "engravedLetter": "T",
+        "clueLine": "First letter of the crimson Theater curtain parting for Act One."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v7-p06-word-search",
+        "dialPosition": 2,
+        "engravedLetter": "Z",
+        "clueLine": "First letter of the carved Zither strings humming in the pit."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass pins strike their home note yet—spin fresh!",
+      "oneOrTwoAligned": "One or two brass teeth chimed softly—rearrange the rest and test again.",
+      "threeAligned": "Three notches singing true—only one sly swap remains on the comb!",
+      "wrongWord": "Walnut clasp holds tight—check your five letters and try another order."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what graceful three-quarter ballroom dance spins across the miniature stage whenever you wind the key?",
+      "answer": "WALTZ",
+      "acceptedAnswers": ["WALTZ", "THE WALTZ", "VIENNESE WALTZ"],
+      "hint": "Arrange L, Z, W, A, T into a crisp five-letter classic ballroom dance."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN BATON",
+      "headline": "STANDING OVATION IN VELVET!",
+      "epilogueNote": "The walnut clasp clicks free as the brass comb rings a soaring golden melody—your name tops the Royal Opera Playbill!",
+      "fullIssueHonors": {
+        "requiredPages": 12,
+        "stampLabel": "GRAND IMPRESARIO 12/12",
+        "note": "Every violin, playbill, cipher, and backstage mystery in Issue No. 7 mastered—seven unforgettable miniature worlds complete!"
+      }
+    }
+  }
+}

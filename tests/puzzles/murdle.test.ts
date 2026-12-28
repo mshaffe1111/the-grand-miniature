@@ -137,13 +137,14 @@ describe('Mini Murdle Deduction Engine', () => {
     expect(computeMurdleProgressPercent(win.state, SAMPLE_MURDLE)).toBe(100);
   });
 
-  it('ZERO-SPOILER LAW: MurdleView wrong accusation never reveals culprit or epilogue', () => {
+  it('ZERO-SPOILER + [P0-VETO4-ELLIPSIS]: wrong accusation shows full message in Context Strip with zero inline drawer bar and zero quote ellipsis', () => {
     const wrongPrepared = {
       ...createInitialMurdleState(SAMPLE_MURDLE),
       accusedSuspectId: 's1',
       accusedItemId: 'i1',
       accusedLocationId: 'l3',
     };
+    const onContextStripChange = vi.fn();
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -159,7 +160,7 @@ describe('Mini Murdle Deduction Engine', () => {
           onStateChange: vi.fn(),
           onKeyboardSpecChange: vi.fn(),
           onCapabilitiesChange: vi.fn(),
-          onContextStripChange: vi.fn(),
+          onContextStripChange,
           onPlayFoley: vi.fn(),
           onSolved: vi.fn(),
           registerHandle: vi.fn(),
@@ -181,8 +182,19 @@ describe('Mini Murdle Deduction Engine', () => {
       submitBtn!.click();
     });
 
-    expect(container.textContent).toContain("doesn't hold up");
+    // Full untruncated feedback goes cleanly to top Shell Context Strip; zero redundant truncated inline bar inside drawer!
+    const lastStrip = onContextStripChange.mock.calls.at(-1)?.[0];
+    expect(lastStrip?.text).toContain("doesn't hold up");
+    expect(container.querySelector('[data-murdle-feedback]')).toBeNull();
     expect(container.textContent).not.toContain('Dr. Slate confessed');
+    expect(lastStrip?.text).not.toContain('Dr. Slate confessed');
+
+    // Suspect quote wraps cleanly without ellipsis if rendered
+    const voiceEl = container.querySelector<HTMLElement>('[data-murdle-voice]');
+    if (voiceEl) {
+      expect(voiceEl.style.textOverflow).not.toBe('ellipsis');
+      expect(voiceEl.style.whiteSpace).toBe('normal');
+    }
 
     act(() => root.unmount());
     container.remove();

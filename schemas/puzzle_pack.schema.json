@@ -22,7 +22,22 @@
     { "$ref": "#/$defs/CryptogramData" },
     { "$ref": "#/$defs/CodewordData" },
     { "$ref": "#/$defs/WordLadderData" },
-    { "$ref": "#/$defs/MazeZipData" }
+    { "$ref": "#/$defs/MazeZipData" },
+    { "$ref": "#/$defs/LetterWheelData" },
+    { "$ref": "#/$defs/ClockworkBridgesData" },
+    { "$ref": "#/$defs/GildedCalcudokuData" },
+    { "$ref": "#/$defs/LanternGalleryData" },
+    { "$ref": "#/$defs/CrossWordleData" },
+    { "$ref": "#/$defs/ClockworkJumbleData" },
+    { "$ref": "#/$defs/BrassFiligreeData" },
+    { "$ref": "#/$defs/GoldenThreadData" },
+    { "$ref": "#/$defs/BrassKakuroData" },
+    { "$ref": "#/$defs/LanternTentsData" },
+    { "$ref": "#/$defs/ClockworkSkyscrapersData" },
+    { "$ref": "#/$defs/StarlightBattleData" },
+    { "$ref": "#/$defs/ClockworkTectonicData" },
+    { "$ref": "#/$defs/BrassHitoriData" },
+    { "$ref": "#/$defs/BrassNurikabeData" }
   ],
   "$defs": {
     "VolumeManifest": {
@@ -608,6 +623,484 @@
           }
         },
         "flavorNote": { "type": "string" }
+      }
+    },
+    "LetterWheelData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "hives"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "letter-wheel" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "pangramToast": { "type": "string" },
+        "ranks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "thresholdRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "hives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "center", "outer", "featuredPangrams"],
+            "properties": {
+              "id": { "type": "string" },
+              "order": { "type": "integer", "minimum": 1 },
+              "title": { "type": "string" },
+              "center": { "type": "string", "pattern": "^[A-Z]$" },
+              "outer": {
+                "type": "array",
+                "minItems": 6,
+                "maxItems": 6,
+                "items": { "type": "string", "pattern": "^[A-Z]$" }
+              },
+              "featuredPangrams": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "pattern": "^[A-Z]{7,}$" }
+              },
+              "flavorNote": { "type": "string" },
+              "validWords": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[A-Z]{4,}$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ClockworkBridgesData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "rows", "cols", "islands", "solutionBridges"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "clockwork-bridges" },
+        "order": { "type": "integer", "minimum": 1 },
+        "difficulty": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 15 },
+        "cols": { "type": "integer", "minimum": 5, "maximum": 15 },
+        "islands": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "r", "c", "target"],
+            "properties": {
+              "id": { "type": "integer", "minimum": 0 },
+              "r": { "type": "integer", "minimum": 0 },
+              "c": { "type": "integer", "minimum": 0 },
+              "target": { "type": "integer", "minimum": 1, "maximum": 8 }
+            }
+          }
+        },
+        "solutionBridges": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "count"],
+            "properties": {
+              "from": { "type": "integer", "minimum": 0 },
+              "to": { "type": "integer", "minimum": 0 },
+              "count": { "enum": [1, 2] }
+            }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "GildedCalcudokuData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "size", "cages", "solution"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "gilded-calcudoku" },
+        "order": { "type": "integer", "minimum": 1 },
+        "difficulty": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "enum": [4, 5, 6] },
+        "cages": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "op", "target", "cells"],
+            "properties": {
+              "id": { "type": "string" },
+              "op": { "type": "string" },
+              "target": { "type": "integer", "minimum": 1 },
+              "cells": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "integer", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "solution": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 6 } }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "LanternGalleryData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "rows", "cols", "grid", "solutionLanterns"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "lantern-gallery" },
+        "order": { "type": "integer", "minimum": 1 },
+        "difficulty": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 12 },
+        "cols": { "type": "integer", "minimum": 5, "maximum": 12 },
+        "grid": { "type": "array", "items": { "type": "string" } },
+        "solutionLanterns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "CrossWordleData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "subtitle", "rows", "cols", "screwCells", "parSwaps", "minSwaps", "startGrid", "solutionGrid", "words"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "cross-wordle" },
+        "order": { "type": "integer", "minimum": 1 },
+        "difficulty": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "const": 5 },
+        "cols": { "const": 5 },
+        "screwCells": { "type": "array" },
+        "lockedAnchorCells": { "type": "array" },
+        "parSwaps": { "type": "integer", "minimum": 1 },
+        "minSwaps": { "type": "integer", "minimum": 1 },
+        "startGrid": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "string" } },
+        "initialFeedback": { "type": "array", "items": { "type": "string" } },
+        "solutionGrid": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "string" } },
+        "words": {
+          "type": "object",
+          "required": ["across", "down"],
+          "properties": {
+            "across": { "type": "array", "minItems": 3 },
+            "down": { "type": "array", "minItems": 3 }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "ClockworkJumbleData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "riddleSetup", "punchlinePrompt", "punchlineAnswer", "punchlinePattern", "words", "circledLetterBank"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "clockwork-jumble" },
+        "order": { "type": "integer", "minimum": 1 },
+        "difficulty": { "type": "string" },
+        "title": { "type": "string" },
+        "riddleSetup": { "type": "string" },
+        "punchlinePrompt": { "type": "string" },
+        "punchlineAnswer": { "type": "string" },
+        "punchlinePattern": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "words": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["word", "scrambled", "circledIndices"],
+            "properties": {
+              "word": { "type": "string", "pattern": "^[A-Z]{3,}$" },
+              "scrambled": { "type": "string", "pattern": "^[A-Z]{3,}$" },
+              "circledIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+            }
+          }
+        },
+        "circledLetterBank": { "type": "string", "pattern": "^[A-Z]{4,}$" },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "BrassFiligreeData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "rows", "cols", "clues"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["brass-filigree", "slitherlink"] },
+        "difficulty": { "enum": ["easy", "medium", "spicy", "breezy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 3, "maximum": 12 },
+        "cols": { "type": "integer", "minimum": 3, "maximum": 12 },
+        "clues": { "type": "array", "minItems": 3 },
+        "solutionH": { "type": "array" },
+        "solutionV": { "type": "array" },
+        "solutionEdges": {},
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "GoldenThreadData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "themeClue", "rows", "cols", "grid", "spangram", "themeWords"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "golden-thread" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "themeClue": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 6, "maximum": 8 },
+        "cols": { "type": "integer", "minimum": 6, "maximum": 8 },
+        "grid": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]+$" } },
+        "spangram": {
+          "type": "object",
+          "required": ["word", "path"],
+          "properties": {
+            "word": { "type": "string", "pattern": "^[A-Z]{4,}$" },
+            "path": { "type": "array", "minItems": 4 }
+          }
+        },
+        "themeWords": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["word", "path"],
+            "properties": {
+              "word": { "type": "string", "pattern": "^[A-Z]{4,}$" },
+              "path": { "type": "array", "minItems": 4 }
+            }
+          }
+        },
+        "bonusLexicon": { "type": "array", "items": { "type": "string" } },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "BrassKakuroData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "rows", "cols", "cells"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "brass-kakuro" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 3, "maximum": 12 },
+        "cols": { "type": "integer", "minimum": 3, "maximum": 12 },
+        "cells": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "enum": ["solid", "clue", "open"] },
+                "across": { "type": "integer", "minimum": 3, "maximum": 45 },
+                "down": { "type": "integer", "minimum": 3, "maximum": 45 },
+                "solution": { "type": "integer", "minimum": 1, "maximum": 9 }
+              }
+            }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "LanternTentsData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "rows", "cols", "rowClues", "colClues", "trees"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "lantern-tents" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 4, "maximum": 12 },
+        "cols": { "type": "integer", "minimum": 4, "maximum": 12 },
+        "rowClues": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+        "colClues": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+        "trees": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "solutionTents": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "ClockworkSkyscrapersData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "size", "top", "bottom", "left", "right"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "clockwork-skyscrapers" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "enum": [4, 5, 6] },
+        "top": { "type": "array", "items": { "type": ["integer", "null"] } },
+        "bottom": { "type": "array", "items": { "type": ["integer", "null"] } },
+        "left": { "type": "array", "items": { "type": ["integer", "null"] } },
+        "right": { "type": "array", "items": { "type": ["integer", "null"] } },
+        "solution": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 6 } }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "StarlightBattleData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "size", "starsPerUnit", "regions"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "starlight-battle" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "type": "integer", "minimum": 5, "maximum": 10 },
+        "starsPerUnit": { "enum": [1, 2] },
+        "regions": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+        },
+        "solutionStars": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "ClockworkTectonicData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "rows", "cols", "regions", "givens"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "clockwork-tectonic" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "cols": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "maxRegionSize": { "type": "integer", "minimum": 2, "maximum": 9 },
+        "regions": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+        },
+        "givens": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 9 } }
+        },
+        "solution": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 9 } }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "BrassHitoriData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "size", "numbers"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "brass-hitori" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "numbers": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 10 } }
+        },
+        "solutionShaded": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "BrassNurikabeData": {
+      "type": "object",
+      "required": ["id", "kind", "title", "clues"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "brass-nurikabe" },
+        "difficulty": { "enum": ["easy", "medium", "spicy"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "size": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "rows": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "cols": { "type": "integer", "minimum": 4, "maximum": 10 },
+        "clues": { "type": "array" },
+        "solutionWater": { "type": "array" },
+        "solutionShaded": { "type": "array" },
+        "solutionSea": { "type": "array" },
+        "solution": { "type": "array" },
+        "revealToast": { "type": "string" },
+        "boards": { "type": "array", "items": { "type": "object" } }
       }
     }
   }

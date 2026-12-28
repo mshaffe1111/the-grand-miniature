@@ -1,0 +1,70 @@
+{
+  "id": "v8-p09-rebus",
+  "kind": "rebus",
+  "title": "Patisserie Brass Sight-Puns",
+  "subtitle": "Five grayscale-solvable typographic riddles\u2014say what you literally see!",
+  "items": [
+    {
+      "id": "v8-rb01-coffee-break",
+      "layoutType": "split",
+      "primaryText": "COF",
+      "secondaryText": "FEE",
+      "accentHex": "#8F5E1E",
+      "acceptedAnswers": [
+        "COFFEE BREAK",
+        "A COFFEE BREAK"
+      ],
+      "hint": "Welcome mid-morning pause for espresso and a warm pastry.",
+      "revealNote": "Literally a clean BREAK straight through COFFEE!"
+    },
+    {
+      "id": "v8-rb02-one-in-a-million",
+      "layoutType": "inside",
+      "primaryText": "A MILLION",
+      "secondaryText": "1",
+      "accentHex": "#C23B2B",
+      "acceptedAnswers": [
+        "ONE IN A MILLION"
+      ],
+      "hint": "Extraordinarily rare treasure\u2014like an uncracked macaron dome.",
+      "revealNote": "A single 1 tucked neatly inside A MILLION\u2014truly rare!"
+    },
+    {
+      "id": "v8-rb03-history-repeats-itself",
+      "layoutType": "repeat",
+      "primaryText": "HISTORY",
+      "secondaryText": "2",
+      "accentHex": "#1D4E89",
+      "acceptedAnswers": [
+        "HISTORY REPEATS ITSELF"
+      ],
+      "hint": "Famous proverb whenever old cycles return right on schedule.",
+      "revealNote": "HISTORY literally repeating itself right before our eyes!"
+    },
+    {
+      "id": "v8-rb04-right-on-time",
+      "layoutType": "stack",
+      "primaryText": "RIGHT",
+      "secondaryText": "TIME",
+      "accentHex": "#653C78",
+      "acceptedAnswers": [
+        "RIGHT ON TIME"
+      ],
+      "hint": "Punctual to the exact second\u2014when the brass oven bell chimes.",
+      "revealNote": "RIGHT perched squarely ON TIME\u2014never late for tea!"
+    },
+    {
+      "id": "v8-rb05-a-cut-above-the-rest",
+      "layoutType": "stack",
+      "primaryText": "CUT",
+      "secondaryText": "THE REST",
+      "accentHex": "#266541",
+      "acceptedAnswers": [
+        "A CUT ABOVE THE REST",
+        "CUT ABOVE THE REST"
+      ],
+      "hint": "Gold-standard compliment for standout Parisian craft.",
+      "revealNote": "Literally CUT sitting proudly ABOVE THE REST!"
+    }
+  ]
+}

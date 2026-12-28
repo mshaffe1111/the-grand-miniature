@@ -1,0 +1,97 @@
+{
+  "id": "v8-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Morning Patisserie Warm-Up 5\u00d75",
+  "authorNote": "180\u00b0 symmetrical cafe sprint crossing SCONE, WHOLE, and KALE\u2014100% fresh vs Vols 1\u20137.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##WHO",
+    "#SHOW",
+    "SCONE",
+    "KALE#",
+    "IRE##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "WHO",
+      "clue": "Classic whodunit pronoun opening every Murdle inquiry"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SHOW",
+      "clue": "Present proudly in a glass pastry case\u2014or stage hit"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "SCONE",
+      "clue": "Tender tea-time biscuit split warm for clotted cream"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "KALE",
+      "clue": "Curly dark leafy green massaged into crisp bistro salads"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "IRE",
+      "clue": "Spark of indignation when someone takes the last \u00e9clair"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "WHOLE",
+      "clue": "Undivided\u2014like rich full-fat milk steamed for lattes"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "HONE",
+      "clue": "Sharpen a pastry knife\u2014or polish deductive instincts"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "OWE",
+      "clue": "Still carry a cafe tab to settle after dessert"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "SCAR",
+      "clue": "Faint baker's badge earned brushing a hot copper rim"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "SKI",
+      "clue": "Glide cleanly down snowy Alpine pistes before hot cocoa"
+    }
+  ]
+}

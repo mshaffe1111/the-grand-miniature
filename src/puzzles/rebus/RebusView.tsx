@@ -819,9 +819,7 @@ export const RebusView: React.FC<PuzzlePageProps<RebusData, RebusState>> = ({
 
   const activeItem = activePuzzle.items[state.activeIndex] ?? activePuzzle.items[0];
   const isCardSolved = activeItem ? state.solvedIds.includes(activeItem.id) : false;
-  const isAllSolved =
-    isRebusGallerySolved(state, activePuzzle) ||
-    (replayIndex === 0 && externalSolved && state.solvedIds.length === 0);
+  const isAllSolved = isRebusGallerySolved(state, activePuzzle);
   const isHintShown = activeItem ? state.hintShownIds.includes(activeItem.id) : false;
 
   const persistState = useCallback(

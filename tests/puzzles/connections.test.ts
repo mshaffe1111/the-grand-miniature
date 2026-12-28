@@ -256,7 +256,19 @@ describe('Connections Engine', () => {
     expect(bondTile?.getAttribute('data-pinned')).toBe('true');
     expect(bondTile?.getAttribute('aria-pressed')).toBe('false');
 
-    // 2. Solved state: mount fresh with wonState -> engraved Tier Emblems (I..IV) render and Mistakes left tracker hides cleanly
+    // [P1-MAJOR-P08-PIN-SYM]: Shuffle keeps pinned tiles locked at the front while shuffling unpinned tiles!
+    const shuffleBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => b.textContent?.trim() === 'Shuffle',
+    );
+    expect(shuffleBtn).not.toBeUndefined();
+    act(() => {
+      shuffleBtn!.click();
+    });
+    const tilesAfterShuffle = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="gridcell"]'));
+    expect(tilesAfterShuffle[0]?.textContent).toContain('BOND');
+    expect(tilesAfterShuffle[0]?.getAttribute('data-pinned')).toBe('true');
+
+    // 2. Solved state: mount fresh with wonState -> 4 distinct grayscale Tier Emblems (I ●, II ✦, III ◆, IV ★)
     const wonState = {
       ...createInitialConnectionsState(SAMPLE_CONN),
       solvedGroupIds: ['g1', 'g2', 'g3', 'g4'],
@@ -283,8 +295,10 @@ describe('Connections Engine', () => {
       );
     });
 
-    expect(container.querySelector('[data-tier-emblem="1"]')?.textContent).toContain('I');
-    expect(container.querySelector('[data-tier-emblem="4"]')?.textContent).toContain('IV');
+    expect(container.querySelector('[data-tier-emblem="1"]')?.textContent).toBe('I●');
+    expect(container.querySelector('[data-tier-emblem="2"]')?.textContent).toBe('II✦');
+    expect(container.querySelector('[data-tier-emblem="3"]')?.textContent).toBe('III◆');
+    expect(container.querySelector('[data-tier-emblem="4"]')?.textContent).toBe('IV★');
     expect(container.textContent).not.toContain('Mistakes left');
 
     act(() => root.unmount());

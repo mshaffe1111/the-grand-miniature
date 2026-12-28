@@ -1,0 +1,131 @@
+{
+  "id": "v5-p11-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Cloud-Top Finale 7\u00d77: Starlit Bloom",
+  "authorNote": "180\u00b0 symmetrical 7\u00d77 crossing STARLIT and BLOOM\u2014fourteen fresh everyday words, zero repeats vs Vols 1\u20134.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "EMU####",
+    "BASE###",
+    "BLURB##",
+    "STARLIT",
+    "##LOOSE",
+    "###ROLE",
+    "####MEN"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "EMU",
+      "clue": "Fleet-footed Australian bird taller than a gardener"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "BASE",
+      "clue": "Sturdy pedestal supporting our brass telescope tripod"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "BLURB",
+      "clue": "Crisp back-cover praise on a collector's folio"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "STARLIT",
+      "clue": "Aglow strictly under twinkling twilight constellations"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "LOOSE",
+      "clue": "Unfastened\u2014like a fluttering kite string or brass bolt"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ROLE",
+      "clue": "Part played on stage\u2014or an astronomer's night duty"
+    },
+    {
+      "number": 13,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "MEN",
+      "clue": "Gentlemen\u2014or carved pieces arranged across a chessboard"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "EBBS",
+      "clue": "Recedes gently, like a twilight harbor tide"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "MALT",
+      "clue": "Toasted barley grain giving fountain shakes classic snap"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "USUAL",
+      "clue": "Customary order\u2014as in 'I'll have the ___, please'"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "ERROR",
+      "clue": "Slip of the pencil\u2014easily cleared with an ink eraser"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "BLOOM",
+      "clue": "Unfurl bright moon-orchid petals at golden hour"
+    },
+    {
+      "number": 9,
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "ISLE",
+      "clue": "Pocket-sized land mass surrounded by calm water"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "TEEN",
+      "clue": "High-schooler navigating driver's ed and algebra"
+    }
+  ]
+}

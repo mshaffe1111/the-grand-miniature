@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 3,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueTitle": "The Brass Gramophone Conservatory",
+  "uiStyleContract": {
+    "zeroSpeechBubbles": true,
+    "zeroBoxyCards": true,
+    "maxStampLabelChars": 12,
+    "maxReactionChars": 66,
+    "noSpoilerOnLoss": true,
+    "presentation": "Frameless hand-inked Royal Pocket Press marginalia tucked along the bottom/margin hairline in Press Charcoal (#1C1B19) or Royal Amethyst (#653C78) italic serif—never inside cartoon speech bubbles or pill badges."
+  },
+  "pageMarginalia": [
+    {
+      "pageId": "v3-p01-mini-crossword",
+      "pageNumber": 1,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "TUNED UP",
+      "reaction": "Conservatory 5×5 inked spotless—strings tuned and ready to swing."
+    },
+    {
+      "pageId": "v3-p02-whats-wrong",
+      "pageNumber": 2,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "10/10 CAUGHT",
+      "reaction": "Every typewriter deadline gag flagged before the final bell rang."
+    },
+    {
+      "pageId": "v3-p03-dot-to-dot-dragonfly",
+      "pageNumber": 3,
+      "inkAccentHex": "#1B6B6E",
+      "stampLabel": "GLAZED",
+      "reaction": "Clockwork dragonfly wings shimmering—pinned to the glass dome."
+    },
+    {
+      "pageId": "v3-p04-nonogram",
+      "pageNumber": 4,
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "STAMPED",
+      "reaction": "Brass gramophone horn inked clean—drop the needle and spin!"
+    },
+    {
+      "pageId": "v3-p05-wordle",
+      "pageNumber": 5,
+      "inkAccentHex": "#266541",
+      "stampLabel": "IN KEY",
+      "reaction": "Five conservatory targets nailed cleanly—zero flat notes left."
+    },
+    {
+      "pageId": "v3-p06-connections",
+      "pageNumber": 6,
+      "inkAccentHex": "#653C78",
+      "stampLabel": "HARMONIZED",
+      "reaction": "Sorted past every jazz-and-foliage decoy without missing a beat."
+    },
+    {
+      "pageId": "v3-p07-murdle",
+      "pageNumber": 7,
+      "inkAccentHex": "#266541",
+      "stampLabel": "CASE CLOSED",
+      "reaction": "Sabotaged vinyl mystery solved cold—the brass horn plays on!"
+    },
+    {
+      "pageId": "v3-p08-hangman",
+      "pageNumber": 8,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "SAVED",
+      "reaction": "Turntable held steady! The Maestra takes an unruffled encore."
+    },
+    {
+      "pageId": "v3-p09-rebus",
+      "pageNumber": 9,
+      "inkAccentHex": "#C23B2B",
+      "stampLabel": "CRACKED",
+      "reaction": "Every glasshouse sight-pun decoded—sharp ears and sharper eyes."
+    },
+    {
+      "pageId": "v3-p10-classic-crossword",
+      "pageNumber": 10,
+      "inkAccentHex": "#1D4E89",
+      "stampLabel": "ENCORE",
+      "reaction": "Seven-by-seven finale inked clean—standing ovation from the pit!"
+    }
+  ],
+  "bonusReplayMarginalia": [
+    {
+      "pageId": "v3-bonus-word-search",
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "SWEPT",
+      "reaction": "Every backstage instrument and orchid swept clean off the grid."
+    },
+    {
+      "pageId": "v3-bonus-nonogram",
+      "inkAccentHex": "#8F5E1E",
+      "stampLabel": "INKED",
+      "reaction": "Bonus horn-and-violin silhouettes emerged with zero guesswork."
+    }
+  ],
+  "backCoverMetaVault": {
+    "vaultId": "vol3-gramophone-vault",
+    "vaultTitle": "The Gramophone Back-Cover Vault",
+    "vaultSubtitle": "Solve the five brass-seal pages to stamp five musical letters—then wind the horn lock.",
+    "requiredSealsCount": 5,
+    "noSpoilerOnLoss": true,
+    "scrambledDialOrder": ["O", "M", "T", "E", "P"],
+    "brassSeals": [
+      {
+        "sealIndex": 1,
+        "romanNumeral": "I",
+        "sourcePageId": "v3-p01-mini-crossword",
+        "dialPosition": 3,
+        "engravedLetter": "T",
+        "clueLine": "First letter of the spinning Turntable beneath the brass horn."
+      },
+      {
+        "sealIndex": 2,
+        "romanNumeral": "II",
+        "sourcePageId": "v3-p02-whats-wrong",
+        "dialPosition": 4,
+        "engravedLetter": "E",
+        "clueLine": "First letter of the roaring Encore echoing across the glasshouse."
+      },
+      {
+        "sealIndex": 3,
+        "romanNumeral": "III",
+        "sourcePageId": "v3-p03-dot-to-dot-dragonfly",
+        "dialPosition": 2,
+        "engravedLetter": "M",
+        "clueLine": "First letter of the swaying Melody lifting stained-glass wings."
+      },
+      {
+        "sealIndex": 4,
+        "romanNumeral": "IV",
+        "sourcePageId": "v3-p04-nonogram",
+        "dialPosition": 5,
+        "engravedLetter": "P",
+        "clueLine": "First letter of the brass Phonograph inked cleanly square by square."
+      },
+      {
+        "sealIndex": 5,
+        "romanNumeral": "V",
+        "sourcePageId": "v3-p05-wordle",
+        "dialPosition": 1,
+        "engravedLetter": "O",
+        "clueLine": "First letter of the blooming Orchid beside the conservatory stage."
+      }
+    ],
+    "dialNudges": {
+      "zeroAligned": "None of those brass rings match their home notch yet—spin fresh!",
+      "oneOrTwoAligned": "One or two notes rang true—shuffle the rest and test the horn.",
+      "threeAligned": "Three notches singing in harmony—just one slick swap left!",
+      "wrongWord": "Horn latch stays closed—recheck your five letters and try again."
+    },
+    "finalRiddle": {
+      "prompt": "Order the five brass seals: what steady musical pace keeps every gramophone record swinging cleanly in time?",
+      "answer": "TEMPO",
+      "acceptedAnswers": ["TEMPO", "THE TEMPO"],
+      "hint": "Arrange O, M, T, E, P into a five-letter Italian term for musical speed."
+    },
+    "collectorEpilogue": {
+      "keepsakeStampLabel": "GOLDEN NEEDLE",
+      "headline": "THE BRASS HORN SINGS ENCORE!",
+      "epilogueNote": "A warm jazz chord blooms through the glass canopy as petals drift across the turntable—your name shines in the Royal Conservatory Ledger!",
+      "fullIssueHonors": {
+        "requiredPages": 10,
+        "stampLabel": "MASTER MAESTRO 10/10",
+        "note": "Every chord, clue, dragonfly wing, and turntable case in Issue No. 3 cleared—all aboard the Midnight Express!"
+      }
+    }
+  }
+}

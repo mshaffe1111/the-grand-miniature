@@ -2,7 +2,7 @@
   "schemaVersion": "2.0.0",
   "volume": 1,
   "brandIdentity": "THE GRAND MINIATURE",
-  "bankPurpose": "Issue No. 1 Replayability Depth — 25 Extra Wordles (30 total w/ p05), 8 Extra Hangmans (11 total), 4 Bonus 5x5 Minis, 1 Bonus 7x7 Classic Crossword, 2 Connections Boards, 2 Murdle Micro-Cases, 2 Rebus Sight-Puns, 2 Bonus 8x8 Nonograms, and 2 Bonus 9x9 Word Searches.",
+  "bankPurpose": "Issue No. 1 Replayability Depth — 25 Extra Wordles (30 total w/ p05), 8 Extra Hangmans (11 total), 4 Bonus 5x5 Minis, 1 Bonus 7x7 Classic Crossword, 4 Connections Boards (incl. Parlor & Sunday Gazette), 3 Murdle Cases (incl. Spicy 4x4 Case #04), 2 Rebus Sight-Puns, 2 Bonus 8x8 Nonograms, and 2 Bonus 9x9 Word Searches.",
   "wordleReplayTargets": [
     {
       "id": "w06-spark",
@@ -824,6 +824,116 @@
         "DASH tempts players into Printed-Page Typography Terms (em-dash), forcing them to spot SERIF and place DASH with Small Units of Measure.",
         "GRAPH looks like a page layout element alongside FONT, HEADER, and MARGIN, but belongs strictly in ___ PAPER."
       ]
+    },
+    {
+      "id": "conn04-parlor-table",
+      "type": "connections",
+      "shortTitle": "Parlor Sort",
+      "title": "Afternoon in the Brass Parlor",
+      "subtitle": "Four crisp parlor quartets—watch out for that sly poker-night trap.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Board stays sealed—reshuffle your hunch and take another crack!",
+      "shuffledTiles": [
+        "POKER", "HEARTH", "BERET", "FULL",
+        "FEDORA", "SAFE", "CHIMNEY", "BRIDGE",
+        "WHITE", "RUMMY", "PANAMA", "FLUE",
+        "MANTEL", "BOWLER", "OPEN", "HEARTS"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Card Games",
+          "words": ["BRIDGE", "HEARTS", "POKER", "RUMMY"],
+          "celebrationLine": "Shuffle up! Four timeless parlor card games cleanly dealt."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Classic Styles of Hat",
+          "words": ["BERET", "BOWLER", "FEDORA", "PANAMA"],
+          "celebrationLine": "Hats off! Four dapper silhouettes straight from the coat rack."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Parts of a Fireplace",
+          "words": ["CHIMNEY", "FLUE", "HEARTH", "MANTEL"],
+          "celebrationLine": "Fireside warm! Every brick, flue, and mantel accounted for."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ HOUSE",
+          "words": ["FULL", "OPEN", "SAFE", "WHITE"],
+          "celebrationLine": "Bringing down the house—FULL, OPEN, SAFE, and WHITE cracked!"
+        }
+      ],
+      "redHerrings": [
+        "POKER tempts players into Parts of a Fireplace (fireplace poker), yet BRIDGE, HEARTS, and RUMMY strictly need POKER to complete Classic Card Games.",
+        "FULL and POKER flirt as a classic card-table pairing, while FULL actually belongs in ___ HOUSE alongside OPEN, SAFE, and WHITE."
+      ]
+    },
+    {
+      "id": "conn05-sunday-gazette",
+      "type": "connections",
+      "shortTitle": "Sunday Gazette",
+      "title": "Morning Edition Desk Sort",
+      "subtitle": "Sort chessmen, warm pastries, winds, and one sly four-word phrase trap.",
+      "difficulty": "spicy",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Headline stays under wraps—rethink those red herrings and try again!",
+      "shuffledTiles": [
+        "RAIN", "BREEZE", "BISHOP", "SCONE",
+        "DANISH", "FACT", "SQUALL", "PAWN",
+        "ROOK", "COAT", "MUFFIN", "GALE",
+        "GUST", "KNIGHT", "BLANK", "BRIOCHE"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Classic Chess Pieces",
+          "words": ["BISHOP", "KNIGHT", "PAWN", "ROOK"],
+          "celebrationLine": "Checkmate! All four carved wooden chessmen marched into rank."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Bakery Breakfast Pastries",
+          "words": ["BRIOCHE", "DANISH", "MUFFIN", "SCONE"],
+          "celebrationLine": "Fresh from the Gear Bakery—four golden morning pastries plated!"
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Types of Wind",
+          "words": ["BREEZE", "GALE", "GUST", "SQUALL"],
+          "celebrationLine": "Breezy work! Four gusts and squalls pinned cleanly to the map."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ CHECK",
+          "words": ["BLANK", "COAT", "FACT", "RAIN"],
+          "celebrationLine": "Double-checked! BLANK, COAT, FACT, and RAIN all precede CHECK."
+        }
+      ],
+      "redHerrings": [
+        "RAIN sits right beside BREEZE, GALE, GUST, and SQUALL as a weather decoy, but belongs strictly in ___ CHECK (RAIN CHECK).",
+        "COAT and RAIN hint at rainy-day gear, splitting neatly into ___ CHECK once you spot BLANK and FACT."
+      ]
     }
   ],
   "murdleReplayCases": [
@@ -832,25 +942,33 @@
       "type": "murdle",
       "shortTitle": "Murdle Case #02",
       "title": "Case #02: The Vanished Brass Monocle",
-      "setupBlurb": "Right before the 3:00 chime, the Chief Architect's brass monocle vanished—leaving tiny silver pinch-marks and three suspects.",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "pure-negative-elimination",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Case file stays sealed—recheck your exclusions and accuse again!",
+      "setupBlurb": "Right before the 3:00 chime, the Chief Architect's brass monocle vanished—leaving silver pinch-marks and three airtight denials.",
       "suspects": [
         {
           "id": "gideon",
           "name": "Gideon Tick",
           "role": "Head Bell-Ringer",
-          "quote": "Merely checking the clapper pitch—the watchmaker's lens stayed put!"
+          "bio": "Tunes brass bells strictly by ear at dawn.",
+          "quote": "Just tuning the bells—the lens stayed!"
         },
         {
           "id": "clara",
           "name": "Clara Spindle",
           "role": "Paper-Wing Tailor",
-          "quote": "Heights make my thimble wobble—keep me near the floor."
+          "bio": "Stitches silk glider wings with steady hands.",
+          "quote": "Heights make my tiny thimble wobble!"
         },
         {
           "id": "barnaby",
           "name": "Chef Barnaby",
           "role": "Gear Bakery Baker",
-          "quote": "Smell that soup? I never stepped past the canteen door."
+          "bio": "Bakes golden gear tarts before sunrise.",
+          "quote": "Saffron broth's on—my hands were full!"
         }
       ],
       "items": [
@@ -866,15 +984,15 @@
       "clues": [
         {
           "index": 1,
-          "text": "The Silver Tweezers were spotted inside the Escapement Belfry—and Clara Spindle hates heights."
+          "text": "Neither Gideon Tick nor the Crimson Thread Spool ever crossed the Mainspring Canteen threshold."
         },
         {
           "index": 2,
-          "text": "Whoever stood inside the Mainspring Canteen was stirring with the Brass Soup Ladle."
+          "text": "Clara Spindle refuses to step inside the Escapement Belfry—and the Silver Tweezers stayed miles away from the Mainspring Canteen."
         },
         {
           "index": 3,
-          "text": "Chef Barnaby never left the Mainspring Canteen all afternoon."
+          "text": "No trace of the Crimson Thread Spool turned up in the Escapement Belfry, and Clara Spindle skipped the Mainspring Canteen altogether."
         }
       ],
       "finalQuestion": "Silver pinch-marks gleamed inside the Escapement Belfry. Who took the monocle, and with what tool?",
@@ -891,7 +1009,10 @@
       "revealNote": "Caught on the chimes! Gideon borrowed it to inspect a loose gear.",
       "verification": {
         "solutionCount": 1,
-        "minimalClueDropCounts": [4, 2, 4]
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [6, 4, 6],
+        "atomicSubclauseDropCounts": [2, 3, 2, 2, 2, 3]
       }
     },
     {
@@ -899,25 +1020,33 @@
       "type": "murdle",
       "shortTitle": "Murdle Case #03",
       "title": "Case #03: The Missing Apricot Tart",
-      "setupBlurb": "Fresh off the Gear Bakery rack, the prize apricot tart vanished—leaving golden crumbs and three suspiciously cheerful alibis.",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "transitive-relational-chain",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Tart case stays sealed—trace the chain again and re-accuse!",
+      "setupBlurb": "Fresh off the Gear Bakery rack, the prize apricot tart vanished—leaving golden crumbs and one tangled chain of swapped props.",
       "suspects": [
         {
           "id": "otto",
           "name": "Otto Cog",
           "role": "Tramway Conductor",
-          "quote": "Check my dusty tram boots—zero velvet lint on these soles."
+          "bio": "Runs miniature trams down to the half-tick.",
+          "quote": "Check my boots—zero velvet lint here!"
         },
         {
           "id": "margo",
           "name": "Margo Quirk",
           "role": "Press-Room Typesetter",
-          "quote": "Apricot glaze on my cuffs? Pure editorial sunset ink, darling!"
+          "bio": "Sets royal headlines faster than ink dries.",
+          "quote": "Apricot glaze? Pure sunset ink, dear!"
         },
         {
           "id": "felix",
           "name": "Felix Plume",
           "role": "Stage Illusionist",
-          "quote": "Ask the commuters—I practiced card fans by the pendulum all noon."
+          "bio": "Shuffles brass-edged cards mid-somersault.",
+          "quote": "Ask the front row—my hands held aces!"
         }
       ],
       "items": [
@@ -933,15 +1062,15 @@
       "clues": [
         {
           "index": 1,
-          "text": "The Brass Ticket Punch sat in the Velvet Greenroom—far from Otto Cog's dusty boots."
+          "text": "Otto Cog traded away his ticket punch and carried only the Silk Kerchief."
         },
         {
           "index": 2,
-          "text": "Whoever waited on the Pendulum Platform was gripping the Emerald Inkpot."
+          "text": "The Silk Kerchief was spotted inside the Pocket Pressroom, and Felix Plume never touched the Brass Ticket Punch."
         },
         {
           "index": 3,
-          "text": "Felix Plume spent all noon rehearsing card tricks on the Pendulum Platform."
+          "text": "The holder of the Brass Ticket Punch stayed completely clear of the Pendulum Platform."
         }
       ],
       "finalQuestion": "Sticky apricot glaze marked the Velvet Greenroom. Who swiped the tart, and what did they carry?",
@@ -958,7 +1087,105 @@
       "revealNote": "Glaze on the punch! Margo snuck the tart backstage before Act Two.",
       "verification": {
         "solutionCount": 1,
-        "minimalClueDropCounts": [4, 2, 4]
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 8, 2],
+        "atomicSubclauseDropCounts": [4, 4, 2, 2]
+      }
+    },
+    {
+      "id": "murdle04-grand-chime-4x4",
+      "type": "murdle",
+      "shortTitle": "Case #04 · 4×4",
+      "title": "Case #04: The Midnight Escapement Conspiracy",
+      "gridSize": 4,
+      "difficulty": "spicy",
+      "deductionStyle": "cross-grid-4x4-conspiracy",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Case file stays sealed—recheck your marks and accuse again!",
+      "setupBlurb": "At the stroke of twelve, the Grand Chime's ruby escapement pin vanished—leaving four lively suspects, four tools, and four locked rooms.",
+      "suspects": [
+        {
+          "id": "barnabas",
+          "name": "Barnabas Gear",
+          "role": "Chief Horologist",
+          "bio": "Polishes brass cogs faster than he blinks.",
+          "quote": "My bench stayed ticking—ask the owl!"
+        },
+        {
+          "id": "celeste",
+          "name": "Lady Celeste",
+          "role": "Stained-Glass Artist",
+          "bio": "Never leaves her studio without ruby paint.",
+          "quote": "Moonlight on glass beats gear drama."
+        },
+        {
+          "id": "monty",
+          "name": "Monty Quip",
+          "role": "Pocket-Press Editor",
+          "bio": "Hoards fountain nibs and front-page scoops.",
+          "quote": "Chasing a scoop—proofs need fresh ink!"
+        },
+        {
+          "id": "pippa",
+          "name": "Pippa Spring",
+          "role": "Vaudeville Acrobat",
+          "bio": "Swings between rafters on velvet curtains.",
+          "quote": "A vault? I only leap for a crowd!"
+        }
+      ],
+      "items": [
+        { "id": "loupe", "name": "Brass Loupe" },
+        { "id": "quill", "name": "Emerald Quill" },
+        { "id": "pliers", "name": "Jeweler's Pliers" },
+        { "id": "monocle", "name": "Crystal Monocle" }
+      ],
+      "locations": [
+        { "id": "belfry", "name": "Clockwork Belfry" },
+        { "id": "pressroom", "name": "Royal Pressroom" },
+        { "id": "skylight", "name": "Tiffany Skylight" },
+        { "id": "mainspring", "name": "Mainspring Vault" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Whoever slipped inside the Mainspring Vault was clutching the Emerald Quill."
+        },
+        {
+          "index": 2,
+          "text": "Lady Celeste spent the evening beneath the Tiffany Skylight, leaving the Jeweler's Pliers untouched."
+        },
+        {
+          "index": 3,
+          "text": "The Brass Loupe stayed inside the Royal Pressroom all midnight."
+        },
+        {
+          "index": 4,
+          "text": "Barnabas Gear never entered the Mainspring Vault—nor did he carry the Brass Loupe."
+        },
+        {
+          "index": 5,
+          "text": "Monty Quip never laid a finger on the Emerald Quill."
+        }
+      ],
+      "finalQuestion": "Emerald ink smudges ringed the Mainspring Vault lock. Who swiped the ruby pin, and what did they carry?",
+      "solution": {
+        "culprit": "pippa",
+        "item": "quill",
+        "location": "mainspring",
+        "assignments": {
+          "barnabas": { "item": "pliers", "location": "belfry" },
+          "celeste": { "item": "monocle", "location": "skylight" },
+          "monty": { "item": "loupe", "location": "pressroom" },
+          "pippa": { "item": "quill", "location": "mainspring" }
+        }
+      },
+      "revealNote": "Acrobat in the vault! Pippa pried the pin loose with an emerald quill.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 576,
+        "minimalClueDropCounts": [7, 16, 6, 4, 2],
+        "atomicSubclauseDropCounts": [7, 14, 2, 6, 3, 2, 2]
       }
     }
   ],

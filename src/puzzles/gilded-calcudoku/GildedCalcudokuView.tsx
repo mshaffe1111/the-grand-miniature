@@ -30,7 +30,7 @@ export const GildedCalcudokuView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -64,9 +64,10 @@ export const GildedCalcudokuView: React.FC<
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved || evaluation.isSolved);
+  const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<GildedCalcudokuState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -125,12 +126,36 @@ export const GildedCalcudokuView: React.FC<
     stateRef.current = next;
     activePuzzleRef.current = targetBoard;
     setNoticeText('');
-    solvedFiredRef.current =
-      evaluateCalcudoku(next, targetBoard).isSolved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = evaluateCalcudoku(next, targetBoard).isSolved;
     halfwayFiredRef.current = false;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const puz = activePuzzleRef.current;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      evaluateCalcudoku(stateRef.current, puz).filledCells > 0 ||
+      stateRef.current.replayIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      const firstBoard = seedPool[0] ?? puzzle;
+      const fresh = createInitialCalcudokuState(firstBoard, 0);
+      stateRef.current = fresh;
+      activePuzzleRef.current = firstBoard;
+      setState(fresh);
+    }
+  }, [clearTimers, puzzle, savedState, seedPool]);
 
   const showNotice = useCallback(
     (msg: string, ms = 2200) => {
@@ -179,14 +204,15 @@ export const GildedCalcudokuView: React.FC<
     [onPlayFoley, onSolved, onStateChange, puzzle.id, showNotice],
   );
 
-  // Publish Shell PaperLogicPad spec (zero OS keyboard popups!)
+  // Publish Shell PaperLogicPad spec (exact maxDigit so 5×5 renders ONLY 1–5 + ⌫, zero dead '6'!)
   useEffect(() => {
     onKeyboardSpecChange({
       kind: evaluation.isSolved ? 'none' : 'logic-pad',
-      logicMode: 'sudoku-6',
+      logicMode: activePuzzle.size <= 6 ? 'sudoku-6' : 'sudoku-9',
+      maxDigit: activePuzzle.size,
       activeLogicTool: state.tool,
     });
-  }, [evaluation.isSolved, onKeyboardSpecChange, state.tool]);
+  }, [activePuzzle.size, evaluation.isSolved, onKeyboardSpecChange, state.tool]);
 
   // Full multi-step Undo & Redo (even post-solve!)
   useEffect(() => {
@@ -289,12 +315,12 @@ export const GildedCalcudokuView: React.FC<
     });
   }, [handleDigitEntry, keyboardChannel, onPlayFoley, persistState]);
 
-  // Desktop physical keyboard arrows & 1-6 + Backspace + 'p' (Pencil toggle)
+  // Desktop physical keyboard arrows & 1-N + Backspace + 'p'/'n' (Graphite Pencil toggle; zero double-fire with BookShell)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       const puz = activePuzzleRef.current;
-      if (e.key >= '1' && e.key <= '6') {
+      if (e.key >= '1' && e.key <= String(puz.size)) {
         e.preventDefault();
         handleDigitEntry(Number(e.key));
       } else if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -304,7 +330,7 @@ export const GildedCalcudokuView: React.FC<
           onPlayFoley('key_backspace');
           persistState(erased);
         }
-      } else if (e.key === 'p' || e.key === 'P') {
+      } else if (e.key === 'p' || e.key === 'P' || e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         onPlayFoley('ui_click');
         const nextTool = stateRef.current.tool === 'pencil' ? 'fill' : 'pencil';
@@ -489,13 +515,13 @@ export const GildedCalcudokuView: React.FC<
               const leftWall = c === 0 || cageIndex.cageIdGrid[r][c - 1] !== cageId;
               const rightWall = c === n - 1 || cageIndex.cageIdGrid[r][c + 1] !== cageId;
 
-              const val = state.values[r][c];
-              const cellNotes = state.notes[r][c];
+              const val = state.values[r]?.[c] ?? 0;
+              const cellNotes = state.notes[r]?.[c] ?? [];
               const isSelected = !evaluation.isSolved && r === state.selectedRow && c === state.selectedCol;
               const inSelectedCage = !evaluation.isSolved && cageId === selectedCageId;
               const isDuplicate = evaluation.duplicateCells.has(key);
               const isCageMismatch = cageStatus === 'mismatch';
-              const isHinted = state.revealed[r][c];
+              const isHinted = Boolean(state.revealed[r]?.[c]);
 
               const bg = evaluation.isSolved
                 ? '#E3F2E8'
@@ -694,7 +720,9 @@ export const GildedCalcudokuView: React.FC<
               cursor: 'pointer',
             }}
           >
-            {replayIndex + 1 < seedPool.length ? 'Next Brass Ledger →' : 'Replay First Ledger →'}
+            {replayIndex + 1 < seedPool.length
+              ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
+              : `Replay Board (1/${seedPool.length}) →`}
           </button>
         )}
       </div>

@@ -242,4 +242,138 @@ describe('SpotDiffView AAA Observatory Twin-Plate UI & Interactions', () => {
     expect(container.querySelectorAll('[data-diff-ring="obs-clock-hands"]')).toHaveLength(2);
     expect(onPlayFoley).toHaveBeenCalledWith('dot_snap');
   });
+
+  it('locks Round 9 fixes: zero duplicate Play Again button, live center zoom readout, unclipped Desktop plates, and Play Again Hint unlock', () => {
+    const onCapabilitiesChange = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+    const solvedState = {
+      ...createInitialSpotDiffState(),
+      foundIds: ['obs-clock-hands', 'obs-brass-owl'],
+      lastFoundId: 'obs-brass-owl',
+    };
+
+    act(() => {
+      root.render(
+        React.createElement(SpotDiffView, {
+          puzzle: OBSERVATORY_PUZZLE,
+          savedState: solvedState,
+          solved: true,
+          viewportMode: 'desktop',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange,
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+
+    // [P0-VETO4-P13-COLLISION]: No duplicate Play Again button in the bottom zoom bar
+    const buttons = Array.from(container.querySelectorAll('button'));
+    expect(buttons.some((b) => /play again/i.test(b.textContent ?? ''))).toBe(false);
+
+    // [P1-MAJOR-P13-DESKTOP]: Desktop twin-plate container overrides CSS 332px max-height clamp
+    const twinEl = container.querySelector<HTMLElement>('.fb-spot-diff-twin');
+    expect(twinEl).not.toBeNull();
+    expect(twinEl!.style.maxHeight).toBe('none');
+    expect(twinEl!.style.height).toBe('100%');
+
+    // [P1-MAJOR-ZOOM-STALE]: Center zoom indicator reflects live scale and resets to 1.0x when tapped
+    const liveZoomBtn = container.querySelector<HTMLButtonElement>('button[data-live-zoom]');
+    const zoomInBtn = container.querySelector<HTMLButtonElement>('button[aria-label="Zoom in"]');
+    expect(liveZoomBtn?.textContent).toBe('1.0×');
+    expect(liveZoomBtn?.disabled).toBe(true);
+
+    act(() => {
+      zoomInBtn!.click();
+    });
+    expect(liveZoomBtn?.textContent).toBe('1.6×');
+    expect(liveZoomBtn?.disabled).toBe(false);
+
+    act(() => {
+      liveZoomBtn!.click();
+    });
+    expect(liveZoomBtn?.textContent).toBe('1.0×');
+    expect(liveZoomBtn?.disabled).toBe(true);
+
+    // Play Again (handle.reset()) unlocks canHint: true immediately even if solved prop hasn't flipped yet
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+    act(() => {
+      handle!.reset();
+    });
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+  });
+
+  it('[P0-BLOCKER-V1P13-RELOAD] never leaks externalSolved when live foundIds < total, and cleanly emits progressPercent: 0 with empty foundIds on handle.reset() and savedState->null', () => {
+    const onStateChange = vi.fn();
+    const onCapabilitiesChange = vi.fn();
+    const onSolved = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+
+    // Simulate reload after Play Again -> spot 1 difference, even if stale externalSolved=true was passed!
+    const partialState = {
+      ...createInitialSpotDiffState(),
+      foundIds: ['obs-clock-hands'],
+      lastFoundId: 'obs-clock-hands',
+    };
+
+    const renderView = (saved: typeof partialState | null, externalSolved: boolean, mountKey = 'pathA') => {
+      act(() => {
+        root.render(
+          React.createElement(SpotDiffView, {
+            key: mountKey,
+            puzzle: OBSERVATORY_PUZZLE,
+            savedState: saved,
+            solved: externalSolved,
+            viewportMode: 'portrait',
+            keyboardChannel: NOOP_CHANNEL,
+            onStateChange,
+            onKeyboardSpecChange: vi.fn(),
+            onCapabilitiesChange,
+            onContextStripChange: vi.fn(),
+            onPlayFoley: vi.fn(),
+            onSolved,
+            registerHandle: (h) => {
+              handle = h;
+            },
+          }),
+        );
+      });
+    };
+
+    renderView(partialState, true);
+
+    // Must NOT treat partial 1/2 state as solved!
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+    expect(container.textContent).toContain('1 / 2 Spotted');
+    expect(container.textContent).not.toContain('2 / 2 Spotted');
+
+    // handle.reset() emits progressPercent: 0 with empty foundIds
+    act(() => handle!.reset());
+    const [resetState, resetPct] = onStateChange.mock.calls.at(-1)!;
+    expect(resetPct).toBe(0);
+    expect(resetState.foundIds).toEqual([]);
+    expect(container.querySelectorAll('[data-diff-ring]')).toHaveLength(0);
+
+    // savedState: solved -> null while solved={true} also resets and emits progressPercent: 0 with empty foundIds
+    const solvedState = {
+      ...createInitialSpotDiffState(),
+      foundIds: ['obs-clock-hands', 'obs-brass-owl'],
+      lastFoundId: 'obs-brass-owl',
+    };
+    renderView(solvedState, true, 'pathB');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+
+    renderView(null, true, 'pathB');
+    const [nullResetState, nullResetPct] = onStateChange.mock.calls.at(-1)!;
+    expect(nullResetPct).toBe(0);
+    expect(nullResetState.foundIds).toEqual([]);
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+    expect(container.querySelectorAll('[data-diff-ring]')).toHaveLength(0);
+  });
 });

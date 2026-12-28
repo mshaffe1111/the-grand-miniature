@@ -22,22 +22,28 @@ export type {
   CatalogPuzzleType,
   FolioFilterPreference,
   FolioPreset,
+  FolioScope,
   GalleryFilterMode,
   GameModeCatalog,
   MoodId,
 } from './gameModeCatalog';
-export { GENRE_THEMES, SPRINT3_GENRE_THEMES, getGenreTheme } from './genreTheme';
-export type {
-  GenreIconKey,
-  GenreThemeMeta,
-  ShellPuzzleKind,
-  Sprint3PuzzleKind,
-} from './genreTheme';
 export {
-  HOW_TO_PLAY_GUIDES,
-  SPRINT3_HOW_TO_PLAY_GUIDES,
-  getHowToPlayGuide,
-} from './howToPlayGuides';
+  CURATED_PLAYLISTS,
+  CURATED_PLAYLIST_CATALOG,
+  buildCrossVolumeEntries,
+  filterCrossVolumeEntriesByFolio,
+  getCuratedPlaylistById,
+  normalizePlaylistKind,
+  resolveCuratedPlaylistEntries,
+} from './curatedPlaylists';
+export type {
+  CrossVolumePageEntry,
+  CuratedPlaylist,
+  CuratedPlaylistCatalog,
+} from './curatedPlaylists';
+export { GENRE_THEMES, getGenreTheme } from './genreTheme';
+export type { GenreIconKey, GenreThemeMeta } from './genreTheme';
+export { HOW_TO_PLAY_GUIDES, getHowToPlayGuide } from './howToPlayGuides';
 export type { HowToPlayGuide } from './howToPlayGuides';
 export { HowToPlaySheet } from './HowToPlaySheet';
 export type { HowToPlaySheetProps } from './HowToPlaySheet';
@@ -45,30 +51,49 @@ export { PuzzleStagePreview } from './puzzleArtwork';
 export { registerProductionServiceWorker } from './registerSw';
 export {
   KeepsakeDrawer,
+  buildAlmanacProgressLedger,
   buildPrintDownloadFilename,
+  formatAlmanacShortSubtitle,
+  inspectCrossVolumeStudioArtworks,
   triggerLocalPrintDownload,
 } from './KeepsakeDrawer';
-export type { KeepsakeDrawerProps, MetaVaultSymbol } from './KeepsakeDrawer';
+export type {
+  AlmanacProgressLedger,
+  AlmanacVolumeSummary,
+  CrossVolumeStudioArtwork,
+  KeepsakeDrawerProps,
+  MetaVaultSymbol,
+} from './KeepsakeDrawer';
 export {
   ISSUE_SHELF_COPY,
+  getArcadeMarginReaction,
+  getArcadeVolumeMeta,
   getIssueRomanNumeral,
   getIssueShelfEntry,
   getUpcomingShelfIssues,
   getVerifiedShelfCoverUrl,
+  isArcadeVolume,
 } from './issueShelfCopy';
 export type {
+  ArcadeMarginReaction,
+  ArcadeVolumeMeta,
   CustomFolioShelfCard,
   IssueShelfCopy,
   IssueShelfEntry,
 } from './issueShelfCopy';
 export {
+  ALL_COLLECTOR_STAMPS,
   BLENDER_TOOL_STORAGE_KEY,
+  EXPANDED_COLLECTOR_AWARDS_CATALOG,
   KEEPSAKE_AWARDS_CATALOG,
+  evaluateAllCollectorAwards,
+  evaluateExpandedCollectorAwards,
   evaluateKeepsakeAwards,
   markBlenderToolUsed,
 } from './keepsakeAwards';
 export type {
   EvaluatedKeepsakeAward,
+  ExpandedAwardEvalContext,
   KeepsakeAwardDefinition,
   KeepsakeAwardEvalContext,
   KeepsakeAwardsCatalog,
@@ -108,12 +133,14 @@ export {
   BOOK_STORAGE_KEY,
   DEFAULT_VOLUME_ID,
   clearBookSave,
+  countSolvedPagesForVolume,
   createDefaultBookSave,
   getActiveVolumeId,
   getBookStorageKey,
   getLastActivePage,
   getMutedPreference,
   isPageBookmarked,
+  isPageStamped,
   loadBookSave,
   loadPuzzleEnvelope,
   saveBookSave,
@@ -124,18 +151,52 @@ export {
   setVaultCrackedPreference,
   togglePageBookmark,
 } from './storage';
-export type { BookSaveState, MotionPreference } from './storage';
+export type { BookSaveState, MotionPreference, PageSaveRecord } from './storage';
 export {
+  ARCADE_LIVING_WIT,
   VOL1_MARGINALIA_AND_VAULT,
+  VOL2_MARGINALIA_AND_VAULT,
+  VOL3_MARGINALIA_AND_VAULT,
+  VOL4_MARGINALIA_AND_VAULT,
+  VOL5_MARGINALIA_AND_VAULT,
+  VOL6_MARGINALIA_AND_VAULT,
+  VOL7_MARGINALIA_AND_VAULT,
+  VOLUME_MARGINALIA_AND_VAULTS,
   findPageForBrassSeal,
   findPageMarginalia,
+  formatFullIssueHonorsLabel,
+  getArcadeLivingWit,
+  getDynamicIssuePageCount,
   getOrderedDialSeals,
+  getVolumeMarginaliaAndVault,
 } from './vaultContent';
 export type {
+  ArcadeLivingWitEntry,
   BackCoverMetaVaultConfig,
   BrassSealEntry,
   PageMarginaliaEntry,
   VaultCollectorEpilogue,
+  VaultDialNudges,
   VaultFinalRiddle,
   Vol1MarginaliaAndVault,
+  VolumeMarginaliaAndVault,
 } from './vaultContent';
+export {
+  SPRINT4_GENRE_THEMES,
+  SPRINT4_HOW_TO_PLAY_GUIDES,
+  SPRINT4_LIVING_WIT,
+  SPRINT4_PRESTAGE_KINDS,
+  Sprint4HowToPlayDiagram,
+  getSprint4GenreTheme,
+  getSprint4LivingWit,
+  getSprint4PrestageGuide,
+  isSprint4PrestageKind,
+} from './sprint4GuidesPrestage';
+export type {
+  Sprint4GenreThemeMeta,
+  Sprint4HowToPlayDiagramProps,
+  Sprint4LivingWitMeta,
+  Sprint4PrestageGuide,
+  Sprint4PrestageIconKey,
+  Sprint4PrestageKind,
+} from './sprint4GuidesPrestage';

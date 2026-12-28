@@ -1,0 +1,97 @@
+{
+  "id": "v4-p01-mini-crossword",
+  "kind": "mini-crossword",
+  "title": "Departure Board 5\u00d75",
+  "authorNote": "Ten crisp everyday words crossing SATIN and LATER\u2014tuned for a brisk platform sprint.",
+  "rows": 5,
+  "cols": 5,
+  "solutionGrid": [
+    "##LAY",
+    "#LAKE",
+    "SATIN",
+    "OVEN#",
+    "BAR##"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "LAY",
+      "clue": "Set down carefully\u2014or what hens do in a coop"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "LAKE",
+      "clue": "Alpine swimming basin ringed by snowy peaks"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "SATIN",
+      "clue": "Glossy evening fabric smoother than silk twill"
+    },
+    {
+      "number": 6,
+      "direction": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "OVEN",
+      "clue": "Warm dining-car baker turning out crisp rolls"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "BAR",
+      "clue": "Observation-car counter pouring sparkling sodas"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "LATER",
+      "clue": "Casual goodbye\u2014or behind the posted timetable"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "AKIN",
+      "clue": "Closely related in spirit or style"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "YEN",
+      "clue": "Japanese coin\u2014or a sudden midnight craving"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "LAVA",
+      "clue": "Glowing molten river flowing from a volcano"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "SOB",
+      "clue": "Tearful hiccup during a sad cinema finale"
+    }
+  ]
+}

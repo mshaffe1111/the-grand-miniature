@@ -40,7 +40,7 @@ export const HiddenPicturesView: React.FC<
 > = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -67,23 +67,48 @@ export const HiddenPicturesView: React.FC<
   stateRef.current = state;
   const viewportRef = useRef<InteractivePaperViewportHandle | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isHiddenPicturesSolved(state, puzzle));
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<HiddenPicturesState | null | undefined>(savedState);
   const puffIdRef = useRef(1);
 
   useEffect(() => {
     const next = hydrateHiddenPicturesState(puzzle, savedState);
     setState(next);
     stateRef.current = next;
-    solvedFiredRef.current = externalSolved || isHiddenPicturesSolved(next, puzzle);
+    solvedFiredRef.current = isHiddenPicturesSolved(next, puzzle);
     setMissPuffs([]);
     setPulseObjId(null);
     setCooldownRemainingMs(0);
     setWarningNotice(null);
     setMilestoneNotice(null);
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const hasProgress =
+      stateRef.current.foundIds.length > 0 ||
+      isHiddenPicturesSolved(stateRef.current, puzzle) ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      solvedFiredRef.current = false;
+      setMissPuffs([]);
+      setPulseObjId(null);
+      setCooldownRemainingMs(0);
+      setWarningNotice(null);
+      setMilestoneNotice(null);
+      startedAtRef.current = Date.now();
+      viewportRef.current?.resetZoom();
+      const fresh = createInitialHiddenPicturesState();
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [puzzle, savedState]);
 
   // Draw Ultra-HD scene onto canvas so Finger-Offset Loupe samples crisp live pixels
   useEffect(() => {
@@ -118,7 +143,7 @@ export const HiddenPicturesView: React.FC<
     return () => window.clearInterval(timer);
   }, [cooldownRemainingMs > 0]);
 
-  const isSolvedNow = externalSolved || isHiddenPicturesSolved(state, puzzle);
+  const isSolvedNow = isHiddenPicturesSolved(state, puzzle);
   const { found, total } = computeHiddenPicturesProgress(state, puzzle);
 
   const focusedObj = useMemo(
@@ -344,7 +369,9 @@ export const HiddenPicturesView: React.FC<
     if (typeof scale === 'number') setZoomScale(scale);
   }, []);
 
+  const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
+  const isDesktop = viewportMode === 'desktop';
   const vbW = puzzle.imageWidth || 1024;
   const vbH = puzzle.imageHeight || 1024;
   const minDim = Math.min(vbW, vbH);
@@ -577,7 +604,8 @@ export const HiddenPicturesView: React.FC<
         style={{
           flexShrink: 0,
           width: isLandscape ? '194px' : '100%',
-          maxHeight: isLandscape ? '100%' : '152px',
+          height: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '152px' : '234px',
+          maxHeight: isLandscape ? '100%' : isDesktop ? '50px' : isTight ? '152px' : '234px',
           display: 'flex',
           flexDirection: 'column',
           borderTopWidth: isLandscape ? '0px' : '1.5px',
@@ -718,12 +746,13 @@ export const HiddenPicturesView: React.FC<
           </div>
         </div>
 
+        {!isDesktop && (
         <div
           role="list"
           aria-label="Hidden objects checklist"
           style={{
             flex: '1 1 0',
-            minHeight: 0,
+            minHeight: isLandscape ? 0 : '96px',
             overflowY: 'auto',
             paddingTop: '4px',
             paddingBottom: '6px',
@@ -785,6 +814,7 @@ export const HiddenPicturesView: React.FC<
           );
         })}
         </div>
+        )}
       </div>
     </div>
   );

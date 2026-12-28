@@ -7,7 +7,7 @@
     "voice": "Professor Layton x You Don't Know Jack x Murdle — warm, dry, theatrical Royal Pocket-Press wit.",
     "maxStandardQuipChars": 65,
     "maxPianoPunchlineChars": 62,
-    "maxMurdleVoiceChars": 68,
+    "maxMurdleVoiceChars": 48,
     "zeroOSEmojis": true,
     "zeroBannedSlop": true
   },
@@ -237,17 +237,17 @@
       {
         "id": "bellini",
         "name": "Madame Bellini",
-        "quote": "Grease on my soprano gloves? Darling, I stayed high above."
+        "quote": "Grease on my gloves? Darling, never!"
       },
       {
         "id": "bramwell",
         "name": "Inspector Bramwell",
-        "quote": "My monocle merely inspected the coatroom—routine calibration!"
+        "quote": "Routine monocle check—nothing amiss!"
       },
       {
         "id": "pippa",
         "name": "Pippa Vance",
-        "quote": "I darted out of the Gear Bakery for a warm croissant, honest!"
+        "quote": "I popped out for a warm croissant!"
       }
     ],
     "caseClosedVerdict": "Oil-handed in the Coatroom! Bramwell folds—the Golden Gear ticks!"

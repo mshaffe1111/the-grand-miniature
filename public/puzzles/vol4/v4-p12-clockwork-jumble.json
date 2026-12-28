@@ -1,0 +1,96 @@
+{
+  "id": "v4-p12-clockwork-jumble",
+  "title": "Dining-Car Order Pun",
+  "riddleSetup": "Why did the miniature dining-car waiter never forget a single Alpine table order?",
+  "punchlinePrompt": "His memory always stayed \u2014",
+  "punchlineAnswer": "ON TRACK",
+  "punchlinePattern": [
+    2,
+    5
+  ],
+  "words": [
+    {
+      "word": "WAGON",
+      "scrambled": "ANOGW",
+      "circledIndices": [
+        3
+      ]
+    },
+    {
+      "word": "TWANG",
+      "scrambled": "GAWTN",
+      "circledIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "word": "PARLOR",
+      "scrambled": "ORLRAP",
+      "circledIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "word": "ROCKET",
+      "scrambled": "CEORTK",
+      "circledIndices": [
+        2,
+        3
+      ]
+    }
+  ],
+  "circledLetterBank": "OTNARCK",
+  "revealToast": "Right ON TRACK\u2014every espresso and souffl\u00e9 served piping hot!",
+  "kind": "clockwork-jumble",
+  "boards": [
+    {
+      "id": "v4-p12-clockwork-jumble",
+      "title": "Dining-Car Order Pun",
+      "riddleSetup": "Why did the miniature dining-car waiter never forget a single Alpine table order?",
+      "punchlinePrompt": "His memory always stayed \u2014",
+      "punchlineAnswer": "ON TRACK",
+      "punchlinePattern": [
+        2,
+        5
+      ],
+      "words": [
+        {
+          "word": "WAGON",
+          "scrambled": "ANOGW",
+          "circledIndices": [
+            3
+          ]
+        },
+        {
+          "word": "TWANG",
+          "scrambled": "GAWTN",
+          "circledIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "word": "PARLOR",
+          "scrambled": "ORLRAP",
+          "circledIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word": "ROCKET",
+          "scrambled": "CEORTK",
+          "circledIndices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "circledLetterBank": "OTNARCK",
+      "revealToast": "Right ON TRACK\u2014every espresso and souffl\u00e9 served piping hot!",
+      "kind": "clockwork-jumble"
+    }
+  ]
+}

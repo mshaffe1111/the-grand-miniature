@@ -97,7 +97,9 @@ export function hydrateHangmanState(
     if (!targetLetters.has(ch)) wrongGuesses++;
   }
 
-  const clampedWrong = Math.min(puzzle.maxWrongGuesses, wrongGuesses);
+  const savedWrong =
+    typeof saved.wrongGuesses === 'number' && saved.wrongGuesses > 0 ? saved.wrongGuesses : 0;
+  const clampedWrong = Math.min(puzzle.maxWrongGuesses, Math.max(wrongGuesses, savedWrong));
   const won = Array.from(targetLetters).every((ch) => seen.has(ch));
   const lost = !won && clampedWrong >= puzzle.maxWrongGuesses;
 

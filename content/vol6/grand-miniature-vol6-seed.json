@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 6,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueNumber": 6,
+  "issueId": "issue-06-sunken-lighthouse",
+  "shortLabel": "Issue No. 06",
+  "title": "The Sunken Lighthouse Library",
+  "tagline": "Nautilus shelves, Fresnel optics, and abyssal ink.",
+  "editionStamp": "ABYSSAL EDITION · NO. 06",
+  "coverAssetSlug": "vol6-cover-sunken-lighthouse",
+  "accentHex": "#1B6B6E",
+  "textOnAccentHex": "#F7F3E9",
+  "pageCount": 12,
+  "editorialContract": {
+    "audience": "Casual Smart Adults (NYT Mon-Wed x New Yorker x Agatha Christie-Light)",
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroRecycledColoringWindows": true
+  },
+  "pages": [
+    {
+      "id": "v6-p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Coral Mini 5×5",
+      "title": "Nautilus Study Warm-Up 5×5",
+      "authorNote": "180° symmetrical deep-sea sprint crossing CORAL, WORLD, and EEL—100% fresh vs Vols 1–5.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##WOE",
+        "#POKE",
+        "CORAL",
+        "ONLY#",
+        "ODD##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "WOE", "row": 0, "col": 2, "length": 3, "clue": "Deep sorrow—paired famously with '___ is me'" },
+          { "number": 4, "answer": "POKE", "row": 1, "col": 1, "length": 4, "clue": "Nudge playfully—or Hawaiian cubed raw-fish bowl" },
+          { "number": 5, "answer": "CORAL", "row": 2, "col": 0, "length": 5, "clue": "Warm pink reef builder cradling our sunken study" },
+          { "number": 6, "answer": "ONLY", "row": 3, "col": 0, "length": 4, "clue": "Sole and exclusive—as in 'standing room ___'" },
+          { "number": 7, "answer": "ODD", "row": 4, "col": 0, "length": 3, "clue": "Quirky as a snorkeled fish—or indivisible by two" }
+        ],
+        "down": [
+          { "number": 1, "answer": "WORLD", "row": 0, "col": 2, "length": 5, "clue": "Whole globe charted on a brass library sphere" },
+          { "number": 2, "answer": "OKAY", "row": 0, "col": 3, "length": 4, "clue": "All clear—thumbs-up nod from the watch captain" },
+          { "number": 3, "answer": "EEL", "row": 0, "col": 4, "length": 3, "clue": "Ribbon-like reef swimmer peeking from kelp caves" },
+          { "number": 4, "answer": "POND", "row": 1, "col": 1, "length": 4, "clue": "Calm freshwater home for koi and lily pads" },
+          { "number": 5, "answer": "COO", "row": 2, "col": 0, "length": 3, "clue": "Soft murmuring call of a harbor dove" }
+        ]
+      }
+    },
+    {
+      "id": "v6-p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Nautilus Study",
+      "title": "Chaos Inside the Nautilus Study",
+      "subtitle": "Pinch, zoom, and circle ten sly underwater-library absurdities.",
+      "assetSlug": "vol6-p02-whats-wrong-study",
+      "targetCount": 10,
+      "items": [
+        { "id": "v6ww-snorkel-fish", "shortLabel": "Snorkel Angelfish", "punchline": "Cautious angelfish—double-checking its own oxygen supply." },
+        { "id": "v6ww-waffle-fresnel", "shortLabel": "Waffle Prism Lamp", "punchline": "Crisp waffle optics—casts warm syrup shadows across the reef." },
+        { "id": "v6ww-umbrella-crab", "shortLabel": "Umbrella Hermit Crab", "punchline": "Dry-shell policy—keeps stray kelp drips off his brass hat." },
+        { "id": "v6ww-bookshelf-cheese", "shortLabel": "Shelved Swiss Cheese", "punchline": "Shelved strictly under 'Holes in Historical Research.'" },
+        { "id": "v6ww-submarine-teapot", "shortLabel": "Periscope Teapot", "punchline": "Periscope teapot—spotting biscuit refills from ten fathoms." },
+        { "id": "v6ww-octopus-glasses", "shortLabel": "Four-Spectacle Octopus", "punchline": "Eight-armed speed reader—checks four footnotes simultaneously." },
+        { "id": "v6ww-bowling-buoy", "shortLabel": "Bowling-Ball Anchor", "punchline": "Strike-grade anchor—sinks straight down the harbor lane." },
+        { "id": "v6ww-seahorse-bookmark", "shortLabel": "Accordion Bookmark", "punchline": "Musical bookmark—plays a tiny chord whenever you resume." },
+        { "id": "v6ww-toaster-diver", "shortLabel": "Scroll-Drying Toaster", "punchline": "Lightly toasted parchment—medium-rare ink preservation." },
+        { "id": "v6ww-bathtub-rowboat", "shortLabel": "Claw-Foot Skiff", "punchline": "Claw-foot courier skiff—comes with its own brass drain plug." }
+      ],
+      "allFoundToast": "Ten for ten! Every deep-sea prankster in the stacks caught cold."
+    },
+    {
+      "id": "v6-p03-coloring-nautilus-sextant",
+      "pageNumber": 3,
+      "type": "coloring",
+      "shortTitle": "Nautilus Copperplate",
+      "title": "Copperplate Nautilus & Brass Sextant Folio",
+      "subtitle": "16th-century engraved marine cartography & Fibonacci spiral—zero window frames.",
+      "artisticTradition": "16th-Century Copperplate Marine Cartography x Illuminated Fibonacci Nautilus & Brass Sextant Folio",
+      "nonWindowPlate": true,
+      "assetSlug": "vol6-p03-coloring-nautilus-sextant",
+      "regionBudget": [58, 66],
+      "recommendedPairingTip": "Sweep Peacock Teal into Sunburst Gold across the coiled chambers with Gouache Brush and Blender Marker.",
+      "collectorPlaque": "Sunken Nautilus & Sextant—Copperplate Folio."
+    },
+    {
+      "id": "v6-p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "Nautilus Spiral 8×8",
+      "title": "The Chambered Nautilus Shell",
+      "subtitle": "Pure five-pass line-logic deduction—zero guessing needed to ink our spiral study.",
+      "revealTitle": "Chambered Nautilus Shell",
+      "flavorNote": "Nature's own golden spiral—protecting twelve shelves of dry brass folios!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [1, 1, 1, 0, 0, 1, 1, 1],
+        [1, 1, 0, 1, 1, 0, 1, 1],
+        [1, 1, 0, 1, 0, 0, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1, 0],
+        [0, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 0, 0, 0]
+      ],
+      "rowClues": [[4], [6], [3, 3], [2, 2, 2], [2, 1, 2], [3, 2], [5], [3]],
+      "colClues": [[4], [6], [3, 3], [2, 2, 2], [2, 1, 2], [3, 2], [5], [3]],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 5,
+        "filledCells": 40
+      }
+    },
+    {
+      "id": "v6-p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Abyssal Wordle",
+      "title": "Lighthouse Five-Letter Press",
+      "subtitle": "Five fresh sea-and-study targets—zero overlap with Issues 1 through 5.",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Secret stamp stays locked—crank the Fresnel wheel and try again!",
+      "targets": [
+        {
+          "id": "v6-w01-whale",
+          "order": 1,
+          "word": "WHALE",
+          "hint": "Gentle giant singing low melodies past our porthole glass.",
+          "revealNote": "A polite humpback neighbor gliding clear of the kelp stacks."
+        },
+        {
+          "id": "v6-w02-quill",
+          "order": 2,
+          "word": "QUILL",
+          "hint": "Carved gull-feather pen dipped cleanly into iron-gall ink.",
+          "revealNote": "Feather nib sharpened fresh for midnight logbook entries."
+        },
+        {
+          "id": "v6-w03-conch",
+          "order": 3,
+          "word": "CONCH",
+          "hint": "Rose-lipped spiral sea shell famously sounded like a horn.",
+          "revealNote": "One crisp blast calls every archivist back to the reading desk."
+        },
+        {
+          "id": "v6-w04-shoal",
+          "order": 4,
+          "word": "SHOAL",
+          "hint": "Shallow sandbar or glittering school of darting silver fish.",
+          "revealNote": "Our rotating Fresnel lens keeps every schooner well clear!"
+        },
+        {
+          "id": "v6-w05-shelf",
+          "order": 5,
+          "word": "SHELF",
+          "hint": "Mahogany ledge holding leather folios—or a submerged reef lip.",
+          "revealNote": "Curved cleanly inside the nautilus wall without a drop of damp."
+        }
+      ]
+    },
+    {
+      "id": "v6-p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Abyssal Search",
+      "title": "Sunken Lighthouse Reading Bench",
+      "editorialIntro": "Eight maritime-study treasures hidden once in every compass direction—flip to Clues for adult mode!",
+      "revealToast": "Reading bench logged spotless! All eight deep-sea curios cataloged.",
+      "recommendedGridSize": 9,
+      "words": ["NAUTILUS", "LANTERN", "ANCHOR", "CORAL", "FOLIO", "PEARL", "SQUID", "BRINE"],
+      "adultClues": [
+        { "word": "NAUTILUS", "clue": "Spiral chambered deep-sea shell" },
+        { "word": "LANTERN", "clue": "Brass lighthouse reading lamp" },
+        { "word": "ANCHOR", "clue": "Heavy iron hook holding a hull steady" },
+        { "word": "CORAL", "clue": "Branching rose-pink reef skeleton" },
+        { "word": "FOLIO", "clue": "Large collector's bound edition" },
+        { "word": "PEARL", "clue": "Lustrous gem formed inside an oyster" },
+        { "word": "SQUID", "clue": "Ten-armed ink-squirting swimmer" },
+        { "word": "BRINE", "clue": "Salty sea water—or pickle bath" }
+      ],
+      "grid": [
+        "EKPNNKVJN",
+        "RNRETNALF",
+        "OIITAIEFT",
+        "HWBRBROCD",
+        "CCTHBLLIC",
+        "NAUTILUSO",
+        "ABEOCQWMR",
+        "NBDSSYBGA",
+        "PKTUGBMAL"
+      ],
+      "placements": [
+        { "word": "NAUTILUS", "start": [5, 0], "end": [5, 7] },
+        { "word": "LANTERN", "start": [1, 7], "end": [1, 1] },
+        { "word": "ANCHOR", "start": [6, 0], "end": [1, 0] },
+        { "word": "CORAL", "start": [4, 8], "end": [8, 8] },
+        { "word": "FOLIO", "start": [2, 7], "end": [6, 3] },
+        { "word": "PEARL", "start": [0, 2], "end": [4, 6] },
+        { "word": "SQUID", "start": [7, 4], "end": [3, 8] },
+        { "word": "BRINE", "start": [4, 4], "end": [0, 0] }
+      ]
+    },
+    {
+      "id": "v6-p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Diving-Bell Hangman",
+      "title": "Diving-Bell Brass Cable Rescue",
+      "subtitle": "Keep the brass folio basket dry before six bronze dive-bolts unlatch.",
+      "noSpoilerOnLoss": true,
+      "rounds": [
+        {
+          "id": "v6-hm01-smooth-sailing",
+          "order": 1,
+          "category": "Calm Passage",
+          "phrase": "SMOOTH SAILING",
+          "mobileWrapLines": ["SMOOTH", "SAILING"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
+          "hint": "Effortless progress across flat water with zero snags ahead.",
+          "flavorNote": "Every keeper's favorite sign-off when the Fresnel clock runs true."
+        },
+        {
+          "id": "v6-hm02-turn-the-page",
+          "order": 2,
+          "category": "Fresh Chapter",
+          "phrase": "TURN THE PAGE",
+          "mobileWrapLines": ["TURN", "THE PAGE"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
+          "hint": "Move crisply past yesterday's mishap into a bright new chapter.",
+          "flavorNote": "Sounds twice as satisfying on heavy cotton-rag library stock."
+        },
+        {
+          "id": "v6-hm03-all-hands-on-deck",
+          "order": 3,
+          "category": "Full Crew",
+          "phrase": "ALL HANDS ON DECK",
+          "mobileWrapLines": ["ALL HANDS", "ON DECK"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—tighten the bronze bolts and guess again!",
+          "hint": "Every single crew member needed right now for a big push.",
+          "flavorNote": "Classic maritime whistle call borrowed by busy publishing houses."
+        }
+      ]
+    },
+    {
+      "id": "v6-p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Nautilus Sort",
+      "title": "Sunken Lighthouse Archive Sort",
+      "subtitle": "Group shelled sea life, classic book genres, sailing timber, and four liquid phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Archive ledger stays sealed—watch that salty decoy and try again!",
+      "shuffledTiles": [
+        "DEEP", "CLAM", "SATIRE", "MAST",
+        "HULL", "FRESH", "FABLE", "CRAB",
+        "MUSSEL", "SALT", "BOW", "MEMOIR",
+        "DRAMA", "STILL", "OYSTER", "KEEL"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "Ocean Creatures with Shells",
+          "words": ["CLAM", "CRAB", "MUSSEL", "OYSTER"],
+          "celebrationLine": "Reef cataloged! Four armored coastal neighbors sorted neat."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Classic Literary Genres",
+          "words": ["DRAMA", "FABLE", "MEMOIR", "SATIRE"],
+          "celebrationLine": "Mahogany shelves indexed! Four sharp book categories shelved."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "Parts of a Sailing Ship",
+          "words": ["BOW", "HULL", "KEEL", "MAST"],
+          "celebrationLine": "Shipshape timber! Every classic vessel section accounted for."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ WATER",
+          "words": ["DEEP", "FRESH", "SALT", "STILL"],
+          "celebrationLine": "Crystal clear! DEEP, FRESH, SALT, and STILL WATER unlocked."
+        }
+      ],
+      "redHerrings": [
+        "SALT and DEEP echo ocean life around CLAM and HULL, uniting cleanly with FRESH and STILL under ___ WATER.",
+        "STILL feels calm like a quiet reading study, snapping cleanly into STILL WATER."
+      ]
+    },
+    {
+      "id": "v6-p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Abyssal Rebuses",
+      "title": "Lighthouse Brass Sight-Puns",
+      "subtitle": "Five grayscale-solvable typographic riddles—say what you literally see!",
+      "noSpoilerOnLoss": true,
+      "frames": [
+        {
+          "id": "v6-rb01-water-under-the-bridge",
+          "order": 1,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'BRIDGE' resting cleanly above a crisp hairline rule over 'WATER'",
+          "displaySpec": {
+            "primitive": "STACKED_OVER",
+            "topText": "BRIDGE",
+            "bottomText": "WATER",
+            "dividerRule": true,
+            "inkHex": "#1C1B19",
+            "accentHex": "#1B6B6E"
+          },
+          "acceptedAnswers": ["WATER UNDER THE BRIDGE"],
+          "hint": "Past slip-ups gracefully forgiven and floated downstream.",
+          "lateralNudge": "Start with the bottom word, then name where it rests relative to the top word!",
+          "revealNote": "WATER sitting cleanly UNDER the BRIDGE—all forgiven!"
+        },
+        {
+          "id": "v6-rb02-up-in-the-air",
+          "order": 2,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "NESTED_WORD: Bold 'A' and 'IR' bracketing bold 'UP' tucked squarely inside (A [UP] IR)",
+          "displaySpec": {
+            "primitive": "NESTED_WORD",
+            "outerLeft": "A",
+            "inner": "UP",
+            "outerRight": "IR",
+            "outerHex": "#1C1B19",
+            "innerHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["UP IN THE AIR"],
+          "hint": "Undecided—waiting cleanly until the wind settles on a plan.",
+          "lateralNudge": "Read the small centered word first, then spot what three-letter word wraps around it!",
+          "revealNote": "UP tucked squarely IN AIR—still open to debate!"
+        },
+        {
+          "id": "v6-rb03-once-upon-a-time",
+          "order": 3,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'ONCE' centered directly above a hairline rule over 'A TIME'",
+          "displaySpec": {
+            "primitive": "STACKED_OVER",
+            "topText": "ONCE",
+            "bottomText": "A TIME",
+            "dividerRule": true,
+            "inkHex": "#1C1B19",
+            "accentHex": "#8F5E1E"
+          },
+          "acceptedAnswers": ["ONCE UPON A TIME"],
+          "hint": "Classic fairy-tale opener stamped on the first page of a folio.",
+          "lateralNudge": "Read the top word, then choose a storybook preposition for sitting on top of the bottom line!",
+          "revealNote": "ONCE perched squarely UPON A TIME—let the story begin!"
+        },
+        {
+          "id": "v6-rb04-right-between-the-eyes",
+          "order": 4,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "BRACKETED_PAIR: Two bold Press Charcoal (#1C1B19) capital 'I's framing centered bold 'RIGHT' (I   RIGHT   I)",
+          "displaySpec": {
+            "primitive": "BRACKETED_PAIR",
+            "leftToken": "I",
+            "centerText": "RIGHT",
+            "rightToken": "I",
+            "inkHex": "#1C1B19",
+            "accentHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["RIGHT BETWEEN THE EYES"],
+          "hint": "Hitting a sudden revelation—or an unmistakable truth—dead center.",
+          "lateralNudge": "Read the center word, then say aloud what twin letters stand on either side!",
+          "revealNote": "RIGHT wedged cleanly BETWEEN twin I's—bullseye insight!"
+        },
+        {
+          "id": "v6-rb05-once-in-a-lifetime",
+          "order": 5,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "NESTED_WORD: Bold 'LIFE' and 'TIME' cleanly bracketing 'ONCE' tucked right in the middle (LIFE [ONCE] TIME)",
+          "displaySpec": {
+            "primitive": "NESTED_WORD",
+            "outerLeft": "LIFE",
+            "inner": "ONCE",
+            "outerRight": "TIME",
+            "outerHex": "#1C1B19",
+            "innerHex": "#653C78"
+          },
+          "acceptedAnswers": ["ONCE IN A LIFETIME"],
+          "hint": "An unforgettable rare chance that arrives only once.",
+          "lateralNudge": "Read the inner word first, then join the two halves framing it!",
+          "revealNote": "ONCE tucked snugly inside LIFETIME—treasure the moment!"
+        }
+      ]
+    },
+    {
+      "id": "v6-p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Case #13 · Folio",
+      "title": "Case #13: The Waterlogged First Folio",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "dual-positive-anchor-plus-negative-pin",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Tide ledger stays sealed—recheck your marks and accuse again!",
+      "setupBlurb": "At midnight tide, someone left a porthole cracked inside the Fresnel Cupola—splashing salt spray onto the prized First Folio past three poised suspects.",
+      "suspects": [
+        {
+          "id": "marina",
+          "name": "Marina Shell",
+          "role": "Deep-Sea Archivist",
+          "bio": "Catalogs damp sea-charts by lantern light.",
+          "quote": "My shelves stayed bone-dry all watch!"
+        },
+        {
+          "id": "captain",
+          "name": "Captain Verne",
+          "role": "Lighthouse Keeper",
+          "bio": "Polishes cut-glass prisms to diamond shine.",
+          "quote": "Salt mist? Mere reef breeze, surely!"
+        },
+        {
+          "id": "theo",
+          "name": "Theo Ink",
+          "role": "Royal Bookbinder",
+          "bio": "Stitches gold spines tighter than sailcloth.",
+          "quote": "Too many stairs up to that cupola!"
+        }
+      ],
+      "items": [
+        { "id": "astrolabe", "name": "Brass Astrolabe" },
+        { "id": "nib", "name": "Gold Fountain Nib" },
+        { "id": "lens", "name": "Prism Lens" }
+      ],
+      "locations": [
+        { "id": "cupola", "name": "Fresnel Cupola" },
+        { "id": "stacks", "name": "Spiral Stacks" },
+        { "id": "quay", "name": "Tidal Quay" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "Marina Shell spent the entire twilight watch cataloging leather volumes inside the Spiral Stacks."
+        },
+        {
+          "index": 2,
+          "text": "Theo Ink carried only the Brass Astrolabe throughout the evening."
+        },
+        {
+          "index": 3,
+          "text": "Neither Theo Ink nor the Gold Fountain Nib ever climbed up into the Fresnel Cupola."
+        }
+      ],
+      "finalQuestion": "Salty sea spray glistened across the Fresnel Cupola floorboards. Who cracked the porthole, and what tool did they hold?",
+      "solution": {
+        "culprit": "captain",
+        "item": "lens",
+        "location": "cupola",
+        "assignments": {
+          "marina": { "item": "nib", "location": "stacks" },
+          "captain": { "item": "lens", "location": "cupola" },
+          "theo": { "item": "astrolabe", "location": "quay" }
+        }
+      },
+      "revealNote": "Sea-salt on his sleeve! Captain Verne aired out the prism lamp to clear lens fog.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [4, 4, 4],
+        "atomicSubclauseDropCounts": [4, 4, 3, 2]
+      }
+    },
+    {
+      "id": "v6-p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Edition 7×7",
+      "title": "Abyssal Finale 7×7: Tidal Edition",
+      "authorNote": "180° symmetrical 7×7 crossing EDITION and TIDAL—fourteen crisp everyday words, zero repeats vs Vols 1–5.",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "DAD####",
+        "ICED###",
+        "RIVET##",
+        "EDITION",
+        "##LEDGE",
+        "###RARE",
+        "####LED"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "DAD", "row": 0, "col": 0, "length": 3, "clue": "Master of bad puns and stubborn map-folding" },
+          { "number": 4, "answer": "ICED", "row": 1, "col": 0, "length": 4, "clue": "Chilled with cubes—like summer tea or espresso" },
+          { "number": 6, "answer": "RIVET", "row": 2, "col": 0, "length": 5, "clue": "Hammered brass bolt fastening our porthole bezel" },
+          { "number": 8, "answer": "EDITION", "row": 3, "col": 0, "length": 7, "clue": "Collector's numbered printing of a prized folio" },
+          { "number": 11, "answer": "LEDGE", "row": 4, "col": 2, "length": 5, "clue": "Narrow stone shelf where harbor gulls perch" },
+          { "number": 12, "answer": "RARE", "row": 5, "col": 3, "length": 4, "clue": "Prized by book hunters—or lightly seared steak" },
+          { "number": 13, "answer": "LED", "row": 6, "col": 4, "length": 3, "clue": "Guided ships safely past twilight reefs" }
+        ],
+        "down": [
+          { "number": 1, "answer": "DIRE", "row": 0, "col": 0, "length": 4, "clue": "Urgent and perilous—as in '___ straits'" },
+          { "number": 2, "answer": "ACID", "row": 0, "col": 1, "length": 4, "clue": "Sharp citrus tang—or classic copperplate etcher" },
+          { "number": 3, "answer": "DEVIL", "row": 0, "col": 2, "length": 5, "clue": "Mischievous imp—as in 'speak of the ___'" },
+          { "number": 5, "answer": "DETER", "row": 1, "col": 3, "length": 5, "clue": "Discourage rash ships from hugging rocky cliffs" },
+          { "number": 7, "answer": "TIDAL", "row": 2, "col": 4, "length": 5, "clue": "Driven rhythmically by the moon's ocean pull" },
+          { "number": 9, "answer": "OGRE", "row": 3, "col": 5, "length": 4, "clue": "Gruff fairy-tale giant guarding a bridge toll" },
+          { "number": 10, "answer": "NEED", "row": 3, "col": 6, "length": 4, "clue": "Genuine necessity—as in 'a friend in ___'" }
+        ]
+      }
+    },
+    {
+      "id": "v6-p12-spot-diff",
+      "pageNumber": 12,
+      "type": "spot-the-difference",
+      "shortTitle": "Keeper's Desk",
+      "title": "The Keeper's Spiral Reading Desk",
+      "subtitle": "Lockstep twin-zoom hunt for eight sly brass-and-folio tweaks.",
+      "plateASlug": "vol6-p12-spot-diff-a",
+      "plateBSlug": "vol6-p12-spot-diff-b",
+      "targetCount": 8,
+      "differences": [
+        { "id": "v6sd-porthole-bolts", "shortLabel": "Six Porthole Rivets", "punchline": "Missing two brass porthole rivets—mind the deep tide!" },
+        { "id": "v6sd-seahorse-swim", "shortLabel": "Reversed Seahorse", "punchline": "Seahorse reversed course outside the reading glass." },
+        { "id": "v6sd-lantern-flame", "shortLabel": "Twin Lamp Flames", "punchline": "Double-wick lamp trim—extra glow for late footnotes." },
+        { "id": "v6sd-hourglass-sand", "shortLabel": "Drained Hourglass", "punchline": "Hourglass ran dry while you hunted maritime swaps!" },
+        { "id": "v6sd-quill-notch", "shortLabel": "Left-Leaning Quill", "punchline": "Left-handed archivist borrowed the tide-ledger quill." },
+        { "id": "v6sd-folio-ribbon", "shortLabel": "Second Gold Ribbon", "punchline": "Second gold ribbon slipped in to save the sea-chart page." },
+        { "id": "v6sd-rope-coils", "shortLabel": "Four Rope Loops", "punchline": "Keeper wound an extra fathom onto the brass line." },
+        { "id": "v6sd-shell-clasp", "shortLabel": "Nautilus Drawer Knob", "punchline": "Swapped the brass ring pull for a carved nautilus knob." }
+      ],
+      "allFoundToast": "Eight for eight! Not one shifted porthole rivet slipped past your loupe."
+    }
+  ]
+}

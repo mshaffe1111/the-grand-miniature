@@ -7,6 +7,7 @@ import {
   type PuzzlePageProps,
 } from '../../contracts';
 import { getCodewordWitLine } from '../shared/livingWorldWit';
+import { getVol2CodewordReplayPool } from '../shared/vol2ReplayBank';
 import {
   applyCodewordHint,
   assignCodewordLetter,
@@ -29,7 +30,7 @@ import {
 export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -40,46 +41,94 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   onSolved,
   registerHandle,
 }) => {
+  const replayPool = useMemo(() => getVol2CodewordReplayPool(puzzle), [puzzle]);
+  const [replayIndex, setReplayIndex] = useState<number>(() => {
+    const savedIdx = (savedState as (CodewordState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+  });
+  const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
   const [state, setState] = useState<CodewordState>(() =>
-    hydrateCodewordState(puzzle, savedState),
+    hydrateCodewordState(activePuzzle, savedState),
   );
   const [witToast, setWitToast] = useState<string>('');
   const [celebrating, setCelebrating] = useState(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
-  const solvedFiredRef = useRef(externalSolved);
+  const activePuzzleRef = useRef(activePuzzle);
+  activePuzzleRef.current = activePuzzle;
+  const replayIndexRef = useRef(replayIndex);
+  replayIndexRef.current = replayIndex;
+  const solvedFiredRef = useRef(isCodewordSolved(state, activePuzzle));
   const milestoneRef = useRef<number>(0);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<CodewordState | null | undefined>(savedState);
 
   useEffect(() => {
-    const next = hydrateCodewordState(puzzle, savedState);
+    const savedIdx = (savedState as (CodewordState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    const targetBoard = replayPool[clampedIdx] ?? puzzle;
+    setReplayIndex(clampedIdx);
+    replayIndexRef.current = clampedIdx;
+    activePuzzleRef.current = targetBoard;
+    const next = hydrateCodewordState(targetBoard, savedState);
     setState(next);
     stateRef.current = next;
     setWitToast('');
     setCelebrating(false);
-    solvedFiredRef.current = externalSolved || isCodewordSolved(next, puzzle);
+    solvedFiredRef.current = isCodewordSolved(next, targetBoard);
     milestoneRef.current = 0;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
-  const codeGrid = useMemo(() => getCodeGrid(puzzle), [puzzle]);
-  const presentCodes = useMemo(() => getPresentCodesSorted(puzzle), [puzzle]);
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const puz = activePuzzleRef.current;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      isCodewordSolved(stateRef.current, puz) ||
+      solvedFiredRef.current ||
+      replayIndexRef.current > 0;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      solvedFiredRef.current = false;
+      milestoneRef.current = 0;
+      setWitToast('');
+      setCelebrating(false);
+      startedAtRef.current = Date.now();
+      setReplayIndex(0);
+      replayIndexRef.current = 0;
+      activePuzzleRef.current = puzzle;
+      const fresh = createInitialCodewordState(puzzle);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [puzzle, savedState]);
+
+  const codeGrid = useMemo(() => getCodeGrid(activePuzzle), [activePuzzle]);
+  const presentCodes = useMemo(() => getPresentCodesSorted(activePuzzle), [activePuzzle]);
   const dupes = useMemo(
     () => findDuplicateCodewordLetters(state.assignments),
     [state.assignments],
   );
   const keyStates = useMemo(() => computeCodewordKeyboardStates(state), [state]);
-  const isSolvedNow = externalSolved || isCodewordSolved(state, puzzle);
+  const isSolvedNow = isCodewordSolved(state, activePuzzle);
 
   const persistState = useCallback(
-    (next: CodewordState) => {
+    (next: CodewordState, boardOverride?: CodewordData, idxOverride?: number) => {
+      const targetBoard = boardOverride ?? activePuzzleRef.current;
+      const targetIdx = idxOverride ?? replayIndexRef.current;
+      const envelope =
+        targetIdx > 0 ? ({ ...next, replayIndex: targetIdx } as CodewordState) : next;
       stateRef.current = next;
       setState(next);
-      onStateChange(next, computeCodewordProgressPercent(next, puzzle));
+      onStateChange(envelope, computeCodewordProgressPercent(next, targetBoard));
 
-      if (isCodewordSolved(next, puzzle)) {
+      if (isCodewordSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           setCelebrating(true);
@@ -88,23 +137,24 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: getCodewordWitLine(puzzle.id, 'solved') ?? puzzle.flavorNote,
+            summaryLine: getCodewordWitLine(targetBoard.id, 'solved') ?? targetBoard.flavorNote,
           });
         }
       } else {
         solvedFiredRef.current = false;
         setCelebrating(false);
-        const cracked = presentCodes.filter((c) => Boolean(next.assignments[c])).length;
+        const codes = getPresentCodesSorted(targetBoard);
+        const cracked = codes.filter((c) => Boolean(next.assignments[c])).length;
         if (cracked >= 12 && milestoneRef.current < 12) {
           milestoneRef.current = 12;
-          const line = getCodewordWitLine(puzzle.id, 'milestone12');
+          const line = getCodewordWitLine(targetBoard.id, 'milestone12');
           if (line) {
             setWitToast(line);
             window.setTimeout(() => setWitToast((c) => (c === line ? '' : c)), 3000);
           }
         } else if (cracked >= 6 && milestoneRef.current < 6) {
           milestoneRef.current = 6;
-          const line = getCodewordWitLine(puzzle.id, 'milestone6');
+          const line = getCodewordWitLine(targetBoard.id, 'milestone6');
           if (line) {
             setWitToast(line);
             window.setTimeout(() => setWitToast((c) => (c === line ? '' : c)), 3000);
@@ -112,8 +162,24 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
         }
       }
     },
-    [onPlayFoley, onSolved, onStateChange, presentCodes, puzzle],
+    [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
+
+  const handlePlayBonusBoard = useCallback(() => {
+    if (replayPool.length <= 1) return;
+    const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
+    const nextBoard = replayPool[nextIdx] ?? puzzle;
+    solvedFiredRef.current = false;
+    milestoneRef.current = 0;
+    setWitToast('');
+    setCelebrating(false);
+    startedAtRef.current = Date.now();
+    setReplayIndex(nextIdx);
+    replayIndexRef.current = nextIdx;
+    activePuzzleRef.current = nextBoard;
+    onPlayFoley('page_flip');
+    persistState(createInitialCodewordState(nextBoard), nextBoard, nextIdx);
+  }, [onPlayFoley, persistState, puzzle, replayPool]);
 
   // Publish Shell PaperKeyboard spec (zero <input> tags!)
   useEffect(() => {
@@ -134,41 +200,54 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
 
   // Crisp <= 65 char Context Strip (wired with Vol. 2 Bottle-Chart cipher wit!)
   useEffect(() => {
-    const crackedCount = presentCodes.filter((c) => Boolean(state.assignments[c])).length;
+    const uniqueAssigned = new Set<string>();
+    for (const c of presentCodes) {
+      const ch = state.assignments[c];
+      if (ch) uniqueAssigned.add(ch);
+    }
+    const crackedCount = uniqueAssigned.size;
     const counter = `${crackedCount}/${presentCodes.length}`;
+    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
     if (isSolvedNow) {
       onContextStripChange({
-        label: 'CIPHER CRACKED',
-        text: getCodewordWitLine(puzzle.id, 'solved') ?? 'Every numbered square decoded cleanly!',
+        label: `CIPHER CRACKED${boardTag}`,
+        text: getCodewordWitLine(activePuzzle.id, 'solved') ?? activePuzzle.flavorNote ?? 'Every numbered square decoded cleanly!',
         counter: 'SOLVED',
       });
     } else if (dupes.size > 0) {
       onContextStripChange({
         label: 'DUPLICATE',
         text:
-          getCodewordWitLine(puzzle.id, 'duplicateLetter') ??
+          getCodewordWitLine(activePuzzle.id, 'duplicateLetter') ??
           'Red letters are assigned to two different codes.',
         counter,
       });
     } else if (witToast) {
       onContextStripChange({
-        label: state.activeCode !== null ? `CODE #${state.activeCode}` : 'CODEWORD',
+        label: witToast.includes('already owns #')
+          ? 'DUPLICATE'
+          : state.activeCode !== null
+            ? `CODE #${state.activeCode}${boardTag}`
+            : `CODEWORD${boardTag}`,
         text: witToast,
         counter,
       });
     } else {
       onContextStripChange({
-        label: state.activeCode !== null ? `CODE #${state.activeCode}` : 'CODEWORD',
+        label: state.activeCode !== null ? `CODE #${state.activeCode}${boardTag}` : `CODEWORD${boardTag}`,
         text: 'Each number 1–26 stands for one unique letter.',
         counter,
       });
     }
   }, [
+    activePuzzle.flavorNote,
+    activePuzzle.id,
     dupes.size,
     isSolvedNow,
     onContextStripChange,
     presentCodes,
-    puzzle.id,
+    replayIndex,
+    replayPool.length,
     state.activeCode,
     state.assignments,
     witToast,
@@ -177,31 +256,89 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
   // Subscribe cleanly to Shell PaperKeyboard
   useEffect(() => {
     return keyboardChannel.subscribe((ev) => {
-      if (solvedFiredRef.current) return;
+      const puz = activePuzzleRef.current;
+      if (isCodewordSolved(stateRef.current, puz)) return;
       if (ev.type === 'char') {
-        const next = assignCodewordLetter(stateRef.current, puzzle, ev.value);
+        const ch = ev.value.trim().toUpperCase();
+        const activeCode = stateRef.current.activeCode;
+        const ownerEntry = Object.entries(stateRef.current.assignments).find(
+          ([k, v]) => Number(k) !== activeCode && v === ch,
+        );
+        if (ownerEntry) {
+          onPlayFoley('error_thud', { volume: 0.78 });
+          const dupMsg = `${ch} already owns #${ownerEntry[0]} — clear #${ownerEntry[0]} first or pick another letter.`;
+          setWitToast(dupMsg);
+          window.setTimeout(() => setWitToast((c) => (c === dupMsg ? '' : c)), 2800);
+          return;
+        }
+        const next = assignCodewordLetter(stateRef.current, puz, ev.value);
         if (next !== stateRef.current) {
-          const nextDupes = findDuplicateCodewordLetters(next.assignments);
-          onPlayFoley(nextDupes.has(ev.value.toUpperCase()) ? 'error_thud' : 'key_tap', {
-            volume: 0.78,
-          });
+          onPlayFoley('key_tap', { volume: 0.78 });
           persistState(next);
         }
       } else if (ev.type === 'backspace') {
-        const next = clearActiveCodewordCode(stateRef.current, puzzle);
+        const next = clearActiveCodewordCode(stateRef.current, puz);
         if (next !== stateRef.current) {
           onPlayFoley('key_backspace');
           persistState(next);
         }
       }
     });
-  }, [keyboardChannel, onPlayFoley, persistState, puzzle]);
+  }, [keyboardChannel, onPlayFoley, persistState]);
+
+  // Desktop PC keyboard navigation (ArrowLeft/Right/Tab step cipher codes; A-Z/Backspace fallback outside BookShell)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const puz = activePuzzleRef.current;
+      if (isCodewordSolved(stateRef.current, puz)) return;
+      const codes = getPresentCodesSorted(puz);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Tab') {
+        if (codes.length === 0) return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey) ? -1 : 1;
+        const curIdx = stateRef.current.activeCode !== null ? codes.indexOf(stateRef.current.activeCode) : -1;
+        const nextCode = codes[(curIdx + dir + codes.length) % codes.length];
+        onPlayFoley('ui_click');
+        persistState(selectCodewordCode(stateRef.current, puz, nextCode));
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        const ch = e.key.toUpperCase();
+        const activeCode = stateRef.current.activeCode;
+        const ownerEntry = Object.entries(stateRef.current.assignments).find(
+          ([k, v]) => Number(k) !== activeCode && v === ch,
+        );
+        if (ownerEntry) {
+          onPlayFoley('error_thud', { volume: 0.78 });
+          const dupMsg = `${ch} already owns #${ownerEntry[0]} — clear #${ownerEntry[0]} first or pick another letter.`;
+          setWitToast(dupMsg);
+          window.setTimeout(() => setWitToast((c) => (c === dupMsg ? '' : c)), 2800);
+          return;
+        }
+        const next = assignCodewordLetter(stateRef.current, puz, e.key);
+        if (next !== stateRef.current) {
+          onPlayFoley('key_tap', { volume: 0.78 });
+          persistState(next);
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        const next = clearActiveCodewordCode(stateRef.current, puz);
+        if (next !== stateRef.current) {
+          onPlayFoley('key_backspace');
+          persistState(next);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onPlayFoley, persistState]);
 
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
-        const { state: next, revealedCode } = applyCodewordHint(stateRef.current, puzzle);
+        const puz = activePuzzleRef.current;
+        if (isCodewordSolved(stateRef.current, puz)) return;
+        const { state: next, revealedCode } = applyCodewordHint(stateRef.current, puz);
         if (revealedCode !== null) {
           onPlayFoley('hint_rustle');
           persistState(next);
@@ -222,23 +359,24 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
         }
       },
       reset() {
+        const puz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setCelebrating(false);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialCodewordState(puzzle));
+        persistState(createInitialCodewordState(puz), puz, replayIndexRef.current);
       },
       zoomReset() {
         // Fits natively without zoom
       },
     });
     return () => registerHandle(null);
-  }, [onPlayFoley, persistState, puzzle, registerHandle]);
+  }, [onPlayFoley, persistState, registerHandle]);
 
   const isTight = viewportMode === 'portrait-tight';
   const isLandscape = viewportMode === 'landscape';
   const isDesktop = viewportMode === 'desktop';
-  const maxDim = Math.max(puzzle.rows, puzzle.cols);
+  const maxDim = Math.max(activePuzzle.rows, activePuzzle.cols);
 
   const bezelPadPx = isDesktop ? 7 : isTight || isLandscape ? 3 : 5;
   const cellPx =
@@ -253,24 +391,24 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
       : isDesktop
         ? 46
         : isLandscape
-          ? 36
+          ? 32
           : isTight
             ? 39
             : 45;
 
-  const gridOuterW = cellPx * puzzle.cols + (puzzle.cols - 1) + 4;
+  const gridOuterW = cellPx * activePuzzle.cols + (activePuzzle.cols - 1) + 4;
 
   return (
     <div
       style={{
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: isLandscape ? 'row' : 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: isTight ? '6px' : '8px',
+        gap: isLandscape ? '6px' : isTight ? '6px' : '8px',
         width: '100%',
         height: '100%',
-        padding: isTight ? '4px 6px' : '8px 10px',
+        padding: isLandscape ? '4px 4px' : isTight ? '4px 6px' : '8px 10px',
         boxSizing: 'border-box',
         backgroundColor: PRINT_PALETTE.paper,
         color: PRINT_PALETTE.ink,
@@ -294,11 +432,11 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
       >
       <div
         role="grid"
-        aria-label={puzzle.title}
+        aria-label={activePuzzle.title}
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${puzzle.cols}, ${cellPx}px)`,
-          gridTemplateRows: `repeat(${puzzle.rows}, ${cellPx}px)`,
+          gridTemplateColumns: `repeat(${activePuzzle.cols}, ${cellPx}px)`,
+          gridTemplateRows: `repeat(${activePuzzle.rows}, ${cellPx}px)`,
           width: 'fit-content',
           borderWidth: '2px',
           borderStyle: 'solid',
@@ -357,7 +495,7 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                   e.preventDefault();
                   if (isSolvedNow) return;
                   onPlayFoley('ui_click');
-                  persistState(selectCodewordCell(stateRef.current, puzzle, r, c));
+                  persistState(selectCodewordCell(stateRef.current, activePuzzleRef.current, r, c));
                 }}
                 style={{
                   position: 'relative',
@@ -417,24 +555,38 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
       </div>
       </div>
 
-      {/* Engraved Open-Paper 1–26 Cipher Legend Ribbon (>= 44px touch targets, zero bubbles/blocks!) */}
-      {!isLandscape && (
-        <div
-          aria-label="Cipher number legend"
-          style={{
-            width: '100%',
-            maxWidth: `${Math.max(344, gridOuterW + 24)}px`,
-            paddingTop: '4px',
-            borderTopWidth: '2px',
-            borderTopStyle: 'double',
-            borderTopColor: PRINT_PALETTE.ink,
-            display: 'flex',
-            flexWrap: 'nowrap',
-            overflowX: 'auto',
-            justifyContent: presentCodes.length <= 9 ? 'center' : 'flex-start',
-            gap: '4px',
-          }}
-        >
+      {/* Engraved Open-Paper 1–26 Cipher Legend Ribbon (visible on Portrait, Landscape, & Desktop!) */}
+      <div
+        aria-label="Cipher number legend"
+        style={
+          isLandscape
+            ? {
+                width: '132px',
+                maxHeight: '100%',
+                overflowY: 'auto',
+                paddingLeft: '6px',
+                borderLeftWidth: '2px',
+                borderLeftStyle: 'double',
+                borderLeftColor: PRINT_PALETTE.ink,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '3px',
+                alignContent: 'center',
+                flexShrink: 0,
+              }
+            : {
+                width: '100%',
+                maxWidth: `${Math.max(352, gridOuterW + 32)}px`,
+                paddingTop: '4px',
+                borderTopWidth: '2px',
+                borderTopStyle: 'double',
+                borderTopColor: PRINT_PALETTE.ink,
+                display: 'grid',
+                gridTemplateColumns: `repeat(${Math.min(9, Math.max(6, Math.ceil(presentCodes.length / 2)))}, minmax(0, 1fr))`,
+                gap: '4px',
+              }
+        }
+      >
           {presentCodes.map((code) => {
             const letter = state.assignments[code] ?? '';
             const isLocked = state.lockedCodes.includes(code);
@@ -447,13 +599,13 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
                 onClick={() => {
                   if (isSolvedNow) return;
                   onPlayFoley('ui_click');
-                  persistState(selectCodewordCode(stateRef.current, puzzle, code));
+                  persistState(selectCodewordCode(stateRef.current, activePuzzleRef.current, code));
                 }}
                 style={{
-                  flexShrink: 0,
-                  minWidth: '34px',
+                  width: '100%',
+                  minWidth: 0,
                   minHeight: '44px',
-                  padding: '2px 4px',
+                  padding: '2px 2px',
                   borderTopWidth: '0px',
                   borderLeftWidth: '0px',
                   borderRightWidth: '0px',
@@ -509,19 +661,58 @@ export const CodewordView: React.FC<PuzzlePageProps<CodewordData, CodewordState>
             );
           })}
         </div>
-      )}
 
       {isSolvedNow && (
         <div
           style={{
-            fontSize: '13px',
-            fontWeight: 600,
-            color: PRINT_PALETTE.pressGreen,
-            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px',
             maxWidth: '340px',
           }}
         >
-          {puzzle.flavorNote}
+          <div
+            style={{
+              fontSize: '13px',
+              fontWeight: 600,
+              color: PRINT_PALETTE.pressGreen,
+              textAlign: 'center',
+            }}
+          >
+            {activePuzzle.flavorNote}
+          </div>
+          {replayPool.length > 1 && (
+            <button
+              type="button"
+              data-codeword-next="true"
+              onClick={handlePlayBonusBoard}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PRINT_PALETTE.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {replayIndex + 1 < replayPool.length
+                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay Board (1/${replayPool.length}) →`}
+            </button>
+          )}
         </div>
       )}
     </div>

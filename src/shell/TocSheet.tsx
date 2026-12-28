@@ -15,43 +15,61 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   resolveAssetUrl,
-  type SavedPuzzleEnvelope,
   type VolumeManifest,
   type VolumePageRef,
 } from '../contracts/puzzle';
 import {
+  CURATED_PLAYLISTS,
+  filterCrossVolumeEntriesByFolio,
+  getCuratedPlaylistById,
+  resolveCuratedPlaylistEntries,
+  type CrossVolumePageEntry,
+  type CuratedPlaylist,
+} from './curatedPlaylists';
+import {
   DEFAULT_FOLIO_FILTER,
   GAME_MODE_CATALOG,
+  canonicalizeCatalogType,
   getAvailableCatalogTypesForPages,
   getMoodShortTabLabel,
   pageMatchesFolioFilter,
-  resolvePresetTypesForPages,
   type FolioFilterPreference,
-  type FolioPreset,
+  type FolioScope,
   type GalleryFilterMode,
 } from './gameModeCatalog';
 import { getGenreTheme } from './genreTheme';
 import { findMenuSubtitle } from './howToPlayGuides';
 import {
   ISSUE_SHELF_COPY,
+  getArcadeVolumeMeta,
   getIssueRomanNumeral,
   getUpcomingShelfIssues,
   getVerifiedShelfCoverUrl,
+  isArcadeVolume,
 } from './issueShelfCopy';
 import type { LibraryVolumeRef } from './libraryCatalog';
 import { PuzzleStagePreview } from './puzzleArtwork';
-import { loadBookSave } from './storage';
+import {
+  countSolvedPagesForVolume,
+  isPageStamped,
+  loadBookSave,
+  type PageSaveRecord,
+} from './storage';
 import { UpdateCheckControl } from './UpdateCheckControl';
 
 export interface TocSheetProps {
   manifest: VolumeManifest;
-  puzzles: Record<string, SavedPuzzleEnvelope<unknown>>;
+  puzzles: Record<string, PageSaveRecord<unknown>>;
   bookmarks: Record<string, boolean>;
   /** Optional loaded puzzle payload map used to resolve real page artwork when thumbnails are pending */
   puzzleCache?: Record<string, unknown>;
   muted: boolean;
   /** Published anthology volumes from library.json (activates shelf switcher buttons only when live!) */
   publishedVolumes?: LibraryVolumeRef[];
+  /** Loaded pages across all published volumes powering Cross-Volume Curated Folios & Pick Your Genres */
+  allVolumeEntries?: CrossVolumePageEntry[];
+  /** Loaded manifests keyed by volumeId so switcher & shelf tallies strictly intersect real page IDs */
+  loadedVolumeManifests?: Record<string, VolumeManifest>;
   activeVolumeId?: string;
   onSelectVolume?: (volumeId: string) => void;
   /** Persisted Mood / Custom Folio filter preference */
@@ -61,9 +79,9 @@ export interface TocSheetProps {
   onDismissFolioNotice?: () => void;
   /** Callback to persist updated Mood / Custom Folio filter */
   onFolioFilterChange?: (next: FolioFilterPreference) => void;
-  /** Optional callback to launch a filtered Custom Folio / Mood play session */
-  onLaunchFolio?: (startPage: VolumePageRef) => void;
-  onSelectPage: (page: VolumePageRef) => void;
+  /** Optional callback to launch a filtered Custom Folio / Mood play session (supports cross-volume jump!) */
+  onLaunchFolio?: (startPage: VolumePageRef, targetVolumeId?: string) => void;
+  onSelectPage: (page: VolumePageRef, targetVolumeId?: string) => void;
   onBackToCover: () => void;
   onOpenKeepsake: () => void;
   onOpenPreferences: () => void;
@@ -71,8 +89,8 @@ export interface TocSheetProps {
   onPlayClick?: () => void;
 }
 
-function isLostSavedPuzzle(saved: SavedPuzzleEnvelope<unknown> | undefined): boolean {
-  if (!saved || saved.solved) return false;
+function isLostSavedPuzzle(saved: PageSaveRecord<unknown> | undefined): boolean {
+  if (!saved || isPageStamped(saved)) return false;
   const raw = saved.data;
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
   return (raw as Record<string, unknown>).status === 'lost';
@@ -85,6 +103,8 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   puzzleCache,
   muted,
   publishedVolumes,
+  allVolumeEntries,
+  loadedVolumeManifests,
   activeVolumeId,
   onSelectVolume,
   folioFilter,
@@ -112,6 +132,10 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   const activeFilter = folioFilter ?? localFilter;
   const pages = manifest.pages;
   const currentVolId = activeVolumeId ?? manifest.volumeId;
+  const isArcade = isArcadeVolume(currentVolId, manifest.editionLabel);
+  const arcadeMeta = getArcadeVolumeMeta();
+  const hasMultipleVolumes = Boolean(publishedVolumes && publishedVolumes.length > 1);
+  const showVolumeSwitcher = Boolean(onSelectVolume) && hasMultipleVolumes;
   const upcomingIssues = useMemo(
     () => getUpcomingShelfIssues(manifest.issueNumber),
     [manifest.issueNumber],
@@ -123,10 +147,42 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   const nextIssue = upcomingIssues[0] ?? null;
   const nextIssueCover = nextIssue ? getVerifiedShelfCoverUrl(nextIssue.coverAssetSlug) : null;
   const thirdIssue = upcomingIssues[1] ?? null;
-  const solvedCount = pages.filter((p) => puzzles[p.puzzleId]?.solved).length;
+  const solvedCount = pages.filter((p) => isPageStamped(puzzles[p.puzzleId])).length;
   const issuePadded = String(manifest.issueNumber).padStart(2, '0');
 
-  const availableTypes = useMemo(() => getAvailableCatalogTypesForPages(pages), [pages]);
+  const currentVolEntries = useMemo<CrossVolumePageEntry[]>(() => {
+    const activeVolRef = publishedVolumes?.find((v) => v.volumeId === currentVolId);
+    const badge =
+      activeVolRef?.shortBadge ??
+      (isArcade ? 'Arcade' : `Vol. ${issuePadded}`);
+    return pages.map((page) => ({
+      volumeId: currentVolId,
+      volumeBadge: badge,
+      volumeAccentHex: activeVolRef?.accentHex,
+      page,
+    }));
+  }, [publishedVolumes, currentVolId, isArcade, issuePadded, pages]);
+
+  const effectiveAllEntries = useMemo<CrossVolumePageEntry[]>(
+    () =>
+      allVolumeEntries && allVolumeEntries.length > 0 ? allVolumeEntries : currentVolEntries,
+    [allVolumeEntries, currentVolEntries],
+  );
+
+  const customScope: FolioScope =
+    hasMultipleVolumes && activeFilter.scope !== 'current-volume'
+      ? 'all-volumes'
+      : 'current-volume';
+
+  const customScopeEntries = useMemo<CrossVolumePageEntry[]>(
+    () => (customScope === 'all-volumes' ? effectiveAllEntries : currentVolEntries),
+    [customScope, effectiveAllEntries, currentVolEntries],
+  );
+
+  const availableTypes = useMemo(
+    () => getAvailableCatalogTypesForPages(customScopeEntries.map((e) => e.page)),
+    [customScopeEntries],
+  );
 
   const updateFilter = (next: FolioFilterPreference) => {
     setLocalFilter(next);
@@ -136,14 +192,20 @@ export const TocSheet: React.FC<TocSheetProps> = ({
   const handleSelectMode = (mode: GalleryFilterMode) => {
     onPlayClick?.();
     if (mode === 'custom') {
+      const nextScope: FolioScope = hasMultipleVolumes
+        ? (activeFilter.scope ?? 'all-volumes')
+        : 'current-volume';
+      const scopePool = nextScope === 'all-volumes' ? effectiveAllEntries : currentVolEntries;
+      const scopeTypes = getAvailableCatalogTypesForPages(scopePool.map((e) => e.page)).map(
+        (t) => t.type,
+      );
       const seededTypes =
-        activeFilter.customTypes.length > 0
-          ? activeFilter.customTypes
-          : availableTypes.map((t) => t.type);
+        activeFilter.customTypes.length > 0 ? activeFilter.customTypes : scopeTypes;
       updateFilter({
         mode: 'custom',
         customTypes: seededTypes,
         activePresetId: activeFilter.activePresetId,
+        scope: nextScope,
       });
       setCustomDrawerOpen((prev) => (activeFilter.mode === 'custom' ? !prev : true));
       return;
@@ -152,16 +214,37 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     updateFilter({
       ...activeFilter,
       mode,
+      scope: 'current-volume',
     });
   };
 
-  const handleApplyPreset = (preset: FolioPreset) => {
+  const handleChangeCustomScope = (nextScope: FolioScope) => {
     onPlayClick?.();
-    const resolved = resolvePresetTypesForPages(preset, pages);
+    const scopePool = nextScope === 'all-volumes' ? effectiveAllEntries : currentVolEntries;
+    const scopeAvail = getAvailableCatalogTypesForPages(scopePool.map((e) => e.page)).map(
+      (t) => t.type,
+    );
+    const retained = activeFilter.customTypes.filter((t) => scopeAvail.includes(t));
     updateFilter({
       mode: 'custom',
-      customTypes: resolved,
-      activePresetId: preset.id,
+      customTypes: retained.length > 0 ? retained : scopeAvail,
+      activePresetId: activeFilter.activePresetId,
+      scope: nextScope,
+    });
+  };
+
+  const handleApplyCuratedPlaylist = (playlist: CuratedPlaylist) => {
+    onPlayClick?.();
+    const targetPool = hasMultipleVolumes ? effectiveAllEntries : currentVolEntries;
+    const matched = resolveCuratedPlaylistEntries(playlist, targetPool);
+    const matchedTypes = Array.from(
+      new Set(matched.map((e) => canonicalizeCatalogType(e.page.kind))),
+    );
+    updateFilter({
+      mode: 'custom',
+      customTypes: matchedTypes.length > 0 ? matchedTypes : availableTypes.map((t) => t.type),
+      activePresetId: playlist.id,
+      scope: hasMultipleVolumes ? 'all-volumes' : 'current-volume',
     });
   };
 
@@ -171,69 +254,147 @@ export const TocSheet: React.FC<TocSheetProps> = ({
     const nextTypes = exists
       ? activeFilter.customTypes.filter((t) => t !== catalogType)
       : [...activeFilter.customTypes, catalogType];
-    // Prevent dead-end 0-selection: keep at least one type active or reset cleanly to all available
+    // Prevent dead-end 0-selection: keep at least one type active
     const safeTypes = nextTypes.length > 0 ? nextTypes : [catalogType];
     updateFilter({
       mode: 'custom',
       customTypes: safeTypes,
       activePresetId: null,
+      scope: customScope,
     });
   };
 
-  // Only surface the Mood Filter & Custom Folio bar on multi-page issues (>5 pages) so 5-page views stay ultra-clean
-  const showFilterBar = pages.length > 5;
+  const handleSelectAllGenres = () => {
+    onPlayClick?.();
+    updateFilter({
+      mode: 'custom',
+      customTypes: availableTypes.map((t) => t.type),
+      activePresetId: null,
+      scope: customScope,
+    });
+  };
 
-  const rawFilteredPages = useMemo(
-    () => (showFilterBar ? pages.filter((p) => pageMatchesFolioFilter(p, activeFilter)) : pages),
-    [pages, activeFilter, showFilterBar],
+  // Surface Mood Filter & Cross-Volume Folio bar on multi-page issues (>5 pages) OR whenever >1 volume is published!
+  const showFilterBar = pages.length > 5 || hasMultipleVolumes;
+
+  const rawFilteredEntries = useMemo<CrossVolumePageEntry[]>(
+    () =>
+      showFilterBar
+        ? filterCrossVolumeEntriesByFolio(
+            effectiveAllEntries,
+            activeFilter,
+            currentVolId,
+            hasMultipleVolumes,
+          )
+        : currentVolEntries,
+    [
+      showFilterBar,
+      effectiveAllEntries,
+      activeFilter,
+      currentVolId,
+      hasMultipleVolumes,
+      currentVolEntries,
+    ],
   );
-  // Zero empty-gallery trap: if an active filter yields 0 cards on this issue, show all pages + subtle fallback notice!
+  // Zero empty-gallery trap: if an active filter yields 0 cards, fall back gracefully to current issue pages!
   const filterProducedEmpty =
-    showFilterBar && activeFilter.mode !== 'all' && rawFilteredPages.length === 0 && pages.length > 0;
-  const visiblePages = filterProducedEmpty ? pages : rawFilteredPages;
+    showFilterBar &&
+    activeFilter.mode !== 'all' &&
+    rawFilteredEntries.length === 0 &&
+    currentVolEntries.length > 0;
+  const visibleEntries = filterProducedEmpty ? currentVolEntries : rawFilteredEntries;
+  const visibleSpansMultipleVolumes = useMemo(() => {
+    const volSet = new Set(visibleEntries.map((e) => e.volumeId));
+    return volSet.size > 1;
+  }, [visibleEntries]);
   const effectiveFallbackNotice =
     folioFallbackNotice ??
     (filterProducedEmpty
       ? `Showing all ${pages.length} pages — no puzzles in this issue match that filter.`
       : null);
 
-  // Compact 5-card zero-scroll layout applies when showing 5 cards with Custom Picker closed
-  const isCompactFive = visiblePages.length === 5 && (!showFilterBar || !customDrawerOpen);
-  const isHorizontalShelf = visiblePages.length > 5;
+  // Compact 5-card zero-scroll layout applies when showing 5 cards with Custom Picker closed in All mode
+  const isCompactFive =
+    visibleEntries.length === 5 &&
+    activeFilter.mode === 'all' &&
+    (!showFilterBar || !customDrawerOpen);
+  const isHorizontalShelf = visibleEntries.length > 5;
   const activeMoodMeta =
     showFilterBar
       ? (GAME_MODE_CATALOG.moods.find((m) => m.id === activeFilter.mode) ?? null)
       : null;
-  const activePresetMeta =
-    showFilterBar && activeFilter.mode === 'custom' && activeFilter.activePresetId
+  const activeCuratedPlaylist =
+    showFilterBar && activeFilter.mode === 'custom'
+      ? getCuratedPlaylistById(activeFilter.activePresetId)
+      : null;
+  const activeLegacyPreset =
+    showFilterBar &&
+    activeFilter.mode === 'custom' &&
+    !activeCuratedPlaylist &&
+    activeFilter.activePresetId
       ? (GAME_MODE_CATALOG.folioPresets.find((p) => p.id === activeFilter.activePresetId) ?? null)
       : null;
   const activeFolioTitle =
     !showFilterBar || activeFilter.mode === 'all'
       ? null
-      : activePresetMeta
-        ? activePresetMeta.title
-        : activeMoodMeta
-          ? activeMoodMeta.title
-          : 'Custom Folio';
-  const folioSolvedCount = useMemo(
-    () => visiblePages.filter((p) => puzzles[p.puzzleId]?.solved).length,
-    [visiblePages, puzzles],
-  );
-  const folioStartPage = useMemo(
-    () =>
-      visiblePages.find((p) => !puzzles[p.puzzleId]?.solved) ??
-      visiblePages[0] ??
-      null,
-    [visiblePages, puzzles],
-  );
+      : activeCuratedPlaylist
+        ? activeCuratedPlaylist.title
+        : activeLegacyPreset
+          ? activeLegacyPreset.title
+          : activeMoodMeta
+            ? activeMoodMeta.title
+            : visibleSpansMultipleVolumes
+              ? 'Cross-Volume Folio'
+              : 'Custom Folio';
+
+  // Resolve per-entry solved state cleanly across active + sibling published volumes
+  const getSavedForEntry = (entry: CrossVolumePageEntry): PageSaveRecord<unknown> | undefined => {
+    if (entry.volumeId === currentVolId) {
+      return puzzles[entry.page.puzzleId];
+    }
+    return loadBookSave(entry.volumeId).puzzles[entry.page.puzzleId];
+  };
+
+  const getBookmarkedForEntry = (entry: CrossVolumePageEntry): boolean => {
+    if (entry.volumeId === currentVolId) {
+      return Boolean(bookmarks[entry.page.puzzleId] || puzzles[entry.page.puzzleId]?.bookmarked);
+    }
+    const volSave = loadBookSave(entry.volumeId);
+    return Boolean(
+      volSave.bookmarks[entry.page.puzzleId] || volSave.puzzles[entry.page.puzzleId]?.bookmarked,
+    );
+  };
+
+  const folioSolvedCount = visibleEntries.filter((e) => isPageStamped(getSavedForEntry(e))).length;
+  const unsolvedVisibleEntries = visibleEntries.filter((e) => !isPageStamped(getSavedForEntry(e)));
+  const nextUnsolvedEntry = unsolvedVisibleEntries[0] ?? null;
+  const allVisibleSolved = visibleEntries.length > 0 && unsolvedVisibleEntries.length === 0;
+  const folioStartEntry = nextUnsolvedEntry ?? visibleEntries[0] ?? null;
+  const nextUnsolvedAriaLabel = nextUnsolvedEntry
+    ? `Jump to next unsolved puzzle: ${nextUnsolvedEntry.page.shortTitle} (${
+        visibleSpansMultipleVolumes ? `${nextUnsolvedEntry.volumeBadge}, ` : ''
+      }page ${String(nextUnsolvedEntry.page.pageNumber).padStart(2, '0')})`
+    : activeFolioTitle
+      ? `All puzzles in ${activeFolioTitle} are stamped`
+      : 'All puzzles in this issue are stamped';
+
+  const handleJumpNextUnsolved = () => {
+    if (!nextUnsolvedEntry) return;
+    setCustomDrawerOpen(false);
+    if (activeFolioTitle && onLaunchFolio) {
+      onLaunchFolio(nextUnsolvedEntry.page, nextUnsolvedEntry.volumeId);
+    } else {
+      onSelectPage(nextUnsolvedEntry.page, nextUnsolvedEntry.volumeId);
+    }
+  };
+
   const handleLaunchFolioSession = () => {
-    if (!folioStartPage) return;
+    if (!folioStartEntry) return;
     setCustomDrawerOpen(false);
     if (onLaunchFolio) {
-      onLaunchFolio(folioStartPage);
+      onLaunchFolio(folioStartEntry.page, folioStartEntry.volumeId);
     } else {
-      onSelectPage(folioStartPage);
+      onSelectPage(folioStartEntry.page, folioStartEntry.volumeId);
     }
   };
 
@@ -263,11 +424,26 @@ export const TocSheet: React.FC<TocSheetProps> = ({
             <span>Cover</span>
           </button>
 
-          <div className="fb-hub-landscape-title" aria-hidden="true">
-            <span className="fb-hub-landscape-kicker fb-tabular">Issue {issuePadded}</span>
+          <div className="fb-hub-landscape-title">
+            <span className="fb-hub-landscape-kicker fb-tabular">
+              {isArcade ? 'Arcade' : `Issue ${issuePadded}`}
+            </span>
             <span className="fb-hub-landscape-tally fb-tabular">
               {solvedCount}/{pages.length} Stamped
             </span>
+            <button
+              type="button"
+              data-testid="toc-next-unsolved-landscape-btn"
+              className="fb-btn fb-toc-next-unsolved-btn fb-toc-next-unsolved-btn--landscape fb-tabular"
+              disabled={!nextUnsolvedEntry}
+              data-complete={allVisibleSolved ? 'true' : 'false'}
+              data-next-volume={nextUnsolvedEntry?.volumeId}
+              data-next-puzzle={nextUnsolvedEntry?.page.puzzleId}
+              aria-label={nextUnsolvedAriaLabel}
+              onClick={handleJumpNextUnsolved}
+            >
+              {allVisibleSolved ? '✦ All Stamped' : 'Next Unsolved ▸'}
+            </button>
           </div>
 
           <div className="fb-toc-topbar-actions">
@@ -299,17 +475,114 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
         <div className="fb-toc-heading-block">
           <div className="fb-hub-title-group">
-            <h1 className="fb-toc-title">Puzzle Gallery</h1>
-            <span className="fb-hub-issue-sub">
-              {activeMoodMeta
-                ? activeMoodMeta.tagline
-                : `Issue No. ${issuePadded} · ${manifest.subtitle}`}
-            </span>
+            <h1 className="fb-toc-title">{isArcade ? 'The Brass Arcade' : 'Puzzle Gallery'}</h1>
+            <div className="fb-hub-heading-meta">
+              <span className="fb-toc-tally fb-tabular">
+                {solvedCount} / {pages.length} Stamped
+              </span>
+              <span className="fb-hub-issue-sub">
+                {activeMoodMeta
+                  ? ` · ${activeMoodMeta.tagline}`
+                  : isArcade
+                    ? ` · Bonus Volume · ${manifest.subtitle || (arcadeMeta?.subtitle ?? 'Five Clockwork Games · 40 Boards')}`
+                    : ` · Issue No. ${issuePadded} · ${manifest.subtitle}`}
+              </span>
+            </div>
           </div>
-          <span className="fb-toc-tally fb-tabular">
-            {solvedCount} / {pages.length} Stamped
-          </span>
+          <button
+            type="button"
+            data-testid="toc-next-unsolved-btn"
+            className="fb-btn fb-toc-next-unsolved-btn fb-tabular"
+            disabled={!nextUnsolvedEntry}
+            data-complete={allVisibleSolved ? 'true' : 'false'}
+            data-next-volume={nextUnsolvedEntry?.volumeId}
+            data-next-puzzle={nextUnsolvedEntry?.page.puzzleId}
+            aria-label={nextUnsolvedAriaLabel}
+            onClick={handleJumpNextUnsolved}
+          >
+            {allVisibleSolved ? '✦ All Stamped' : 'Next Unsolved ▸'}
+          </button>
         </div>
+
+        {/* Multi-Volume Anthology Switcher Strip in Gallery (supports 2..6+ volumes with scroll-snap + right feather!) */}
+        {showVolumeSwitcher && publishedVolumes && onSelectVolume && (
+          <div
+            className="fb-volume-switcher-shell"
+            data-scrollable={publishedVolumes.length >= 4 ? 'true' : 'false'}
+          >
+            <nav
+              className="fb-toc-volume-switcher"
+              data-vol-count={publishedVolumes.length}
+              data-overflow-shelf={publishedVolumes.length >= 4 ? 'true' : 'false'}
+              aria-label="Switch Anthology Volume"
+            >
+              {publishedVolumes.map((vol) => {
+                const isActive = vol.volumeId === currentVolId;
+                const isVolArcade = isArcadeVolume(vol.volumeId, vol.editionLabel);
+                const numLabel = String(vol.issueNumber).padStart(2, '0');
+                const badgeLabel = vol.shortBadge ?? (isVolArcade ? 'Arcade' : `Vol. ${numLabel}`);
+                const volManifest = isActive ? manifest : loadedVolumeManifests?.[vol.volumeId];
+                const volTotal = isActive
+                  ? pages.length
+                  : (volManifest?.pages.length ?? vol.pageCount ?? 0);
+                const volSolved = isActive
+                  ? solvedCount
+                  : countSolvedPagesForVolume({
+                      volumeId: vol.volumeId,
+                      manifest: volManifest,
+                      fallbackPageCount: volTotal,
+                    });
+                const tallyText = volTotal > 0 ? `${volSolved}/${volTotal}` : `${volSolved}`;
+                const showThumb = Boolean(vol.coverArtUrl && !failedVolThumbs[`tab-${vol.volumeId}`]);
+                return (
+                  <button
+                    key={`toc-vol-${vol.volumeId}`}
+                    type="button"
+                    className="fb-btn fb-volume-tab fb-tabular"
+                    data-toc-volume-id={vol.volumeId}
+                    data-active={isActive ? 'true' : 'false'}
+                    style={
+                      vol.accentHex
+                        ? ({ '--vol-accent': vol.accentHex } as React.CSSProperties)
+                        : undefined
+                    }
+                    aria-current={isActive ? 'true' : undefined}
+                    aria-label={`Switch to ${badgeLabel}: ${vol.subtitle || vol.title} (${tallyText} solved)`}
+                    onClick={() => onSelectVolume(vol.volumeId)}
+                  >
+                    <span
+                      className="fb-volume-tab-thumb"
+                      style={{ backgroundColor: vol.accentHex ?? '#1B6B6E' }}
+                      aria-hidden="true"
+                    >
+                      {showThumb && vol.coverArtUrl ? (
+                        <img
+                          src={resolveAssetUrl(vol.coverArtUrl)}
+                          alt=""
+                          className="fb-volume-tab-thumb-img"
+                          onError={() =>
+                            setFailedVolThumbs((prev) => ({
+                              ...prev,
+                              [`tab-${vol.volumeId}`]: true,
+                            }))
+                          }
+                        />
+                      ) : (
+                        <span className="fb-volume-tab-monogram">
+                          {isVolArcade ? '★' : getIssueRomanNumeral(vol.issueNumber)}
+                        </span>
+                      )}
+                    </span>
+                    <span className="fb-volume-tab-copy">
+                      <span className="fb-volume-tab-label">{badgeLabel}</span>
+                      <span className="fb-volume-tab-tally">{tallyText}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        )}
 
         {/* Frameless Antique-Brass Hairline Mood Filter Bar (>5 pages only, 0px clipping at 360px/390px!) */}
         {showFilterBar && (
@@ -377,7 +650,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
           </div>
         )}
 
-        {/* Inline Collector's Custom Folio Selector (Presets + Per-Type Hairline Toggles, ZERO native text fields!) */}
+        {/* Inline Collector's Cross-Volume Folio Launcher (8 Curated Mini-Books + Pick Your Genres, ZERO native inputs!) */}
         {showFilterBar && customDrawerOpen && (
           <div
             className="fb-custom-folio-panel"
@@ -385,16 +658,42 @@ export const TocSheet: React.FC<TocSheetProps> = ({
             aria-label="Collector's Custom Folio Picker"
           >
             <div className="fb-custom-folio-header">
-              <span className="fb-custom-folio-label">
-                Curated Pocket Folios &amp; Press Toggles
-              </span>
+              <div className="fb-custom-folio-title-group">
+                <span className="fb-custom-folio-label">
+                  Curated Mini-Books &amp; Pick Your Genres
+                </span>
+                {hasMultipleVolumes && (
+                  <div className="fb-folio-scope-switch" role="group" aria-label="Folio Volume Scope">
+                    <button
+                      type="button"
+                      data-testid="folio-scope-all"
+                      className="fb-btn fb-folio-scope-btn fb-tabular"
+                      aria-pressed={customScope === 'all-volumes'}
+                      data-active={customScope === 'all-volumes' ? 'true' : 'false'}
+                      onClick={() => handleChangeCustomScope('all-volumes')}
+                    >
+                      All Issues ({effectiveAllEntries.length})
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="folio-scope-current"
+                      className="fb-btn fb-folio-scope-btn fb-tabular"
+                      aria-pressed={customScope === 'current-volume'}
+                      data-active={customScope === 'current-volume' ? 'true' : 'false'}
+                      onClick={() => handleChangeCustomScope('current-volume')}
+                    >
+                      This Issue ({currentVolEntries.length})
+                    </button>
+                  </div>
+                )}
+              </div>
               <div className="fb-custom-folio-head-actions">
-                {folioStartPage && (
+                {folioStartEntry && (
                   <button
                     type="button"
                     data-testid="play-my-folio-btn"
                     className="fb-btn fb-folio-play-btn fb-tabular"
-                    aria-label={`Play ${activeFolioTitle ?? 'Custom Folio'} (${visiblePages.length} ${visiblePages.length === 1 ? 'puzzle' : 'puzzles'})`}
+                    aria-label={`Play ${activeFolioTitle ?? 'Custom Folio'} (${visibleEntries.length} ${visibleEntries.length === 1 ? 'puzzle' : 'puzzles'})`}
                     onClick={handleLaunchFolioSession}
                   >
                     Play My Folio ▸
@@ -408,32 +707,62 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                     setCustomDrawerOpen(false);
                   }}
                 >
-                  Show {visiblePages.length} {visiblePages.length === 1 ? 'Puzzle' : 'Puzzles'} ▴
+                  Show {visibleEntries.length} {visibleEntries.length === 1 ? 'Puzzle' : 'Puzzles'} ▴
                 </button>
               </div>
             </div>
 
-            <div className="fb-custom-presets-row" role="group" aria-label="Pocket Folio Presets">
-              {GAME_MODE_CATALOG.folioPresets.map((preset) => {
-                const isSelected = activeFilter.activePresetId === preset.id;
+            <div className="fb-custom-presets-row" role="group" aria-label="Curated Mini-Book Folios">
+              {CURATED_PLAYLISTS.map((playlist) => {
+                const isSelected = activeFilter.activePresetId === playlist.id;
+                const matchedCount = resolveCuratedPlaylistEntries(
+                  playlist,
+                  hasMultipleVolumes ? effectiveAllEntries : currentVolEntries,
+                ).length;
+                if (matchedCount === 0) return null;
                 return (
                   <button
-                    key={preset.id}
+                    key={playlist.id}
                     type="button"
+                    data-playlist-id={playlist.id}
                     aria-pressed={isSelected}
                     className="fb-btn fb-custom-preset-btn"
                     data-active={isSelected ? 'true' : 'false'}
-                    style={{ '--preset-accent': preset.accentHex } as React.CSSProperties}
-                    onClick={() => handleApplyPreset(preset)}
+                    style={{ '--preset-accent': playlist.accentHex } as React.CSSProperties}
+                    onClick={() => handleApplyCuratedPlaylist(playlist)}
                   >
-                    <span className="fb-custom-preset-title">{preset.title}</span>
-                    <span className="fb-custom-preset-time fb-tabular">{preset.durationTag}</span>
+                    <span className="fb-custom-preset-title">{playlist.title}</span>
+                    <span className="fb-custom-preset-time fb-tabular">
+                      ~{playlist.estimatedMinutes}m · {matchedCount}p
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="fb-custom-types-row" role="group" aria-label="Toggle Puzzle Types">
+            {activeCuratedPlaylist && (
+              <p className="fb-curated-playlist-note" role="status">
+                ✦ <strong>{activeCuratedPlaylist.title}:</strong> {activeCuratedPlaylist.tagline}
+              </p>
+            )}
+
+            <div className="fb-custom-types-row" role="group" aria-label="Pick Your Puzzle Genres">
+              {availableTypes.length > 1 && (
+                <button
+                  type="button"
+                  className="fb-btn fb-custom-type-toggle fb-custom-type-toggle--all"
+                  data-checked={
+                    !activeFilter.activePresetId &&
+                    availableTypes.every((t) => activeFilter.customTypes.includes(t.type))
+                      ? 'true'
+                      : 'false'
+                  }
+                  onClick={handleSelectAllGenres}
+                >
+                  <span className="fb-custom-type-mark" aria-hidden="true">✦</span>
+                  <span>All Genres</span>
+                </button>
+              )}
               {availableTypes.map((item) => {
                 const checked = activeFilter.customTypes.includes(item.type);
                 return (
@@ -483,7 +812,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
         )}
 
         {/* Frameless Antique-Brass Hairline "Play My Folio" Launch Strip whenever a Mood or Custom Folio is active */}
-        {showFilterBar && !customDrawerOpen && !filterProducedEmpty && activeFolioTitle && folioStartPage && (
+        {showFilterBar && !customDrawerOpen && !filterProducedEmpty && activeFolioTitle && folioStartEntry && (
           <div
             className="fb-folio-session-bar"
             role="region"
@@ -493,14 +822,14 @@ export const TocSheet: React.FC<TocSheetProps> = ({
               <span className="fb-folio-session-ornament" aria-hidden="true">✦</span>
               <span className="fb-folio-session-name">{activeFolioTitle}</span>
               <span className="fb-folio-session-tally">
-                · {folioSolvedCount}/{visiblePages.length}
+                · {folioSolvedCount}/{visibleEntries.length}
               </span>
             </span>
             <button
               type="button"
               data-testid="play-my-folio-btn"
               className="fb-btn fb-folio-play-btn fb-tabular"
-              aria-label={`Play ${activeFolioTitle} (${visiblePages.length} ${visiblePages.length === 1 ? 'puzzle' : 'puzzles'})`}
+              aria-label={`Play ${activeFolioTitle} (${visibleEntries.length} ${visibleEntries.length === 1 ? 'puzzle' : 'puzzles'})`}
               onClick={handleLaunchFolioSession}
             >
               Play My Folio ▸
@@ -524,13 +853,14 @@ export const TocSheet: React.FC<TocSheetProps> = ({
           <ol
             ref={shelfRef}
             className="fb-toc-list fb-hub-grid"
-            data-count={visiblePages.length}
+            data-count={visibleEntries.length}
           >
-            {visiblePages.map((page, idx) => {
-              const saved = puzzles[page.puzzleId];
-              const isSolved = Boolean(saved?.solved);
+            {visibleEntries.map((entry, idx) => {
+              const page = entry.page;
+              const saved = getSavedForEntry(entry);
+              const isSolved = isPageStamped(saved);
               const isLost = isLostSavedPuzzle(saved);
-              const isBookmarked = Boolean(bookmarks[page.puzzleId] || saved?.bookmarked);
+              const isBookmarked = getBookmarkedForEntry(entry);
               // EXT-03: Never display a lost or unsolved game as 100% on the menu!
               const rawPct = saved?.progressPercent ?? 0;
               const displayPct = isSolved
@@ -541,30 +871,43 @@ export const TocSheet: React.FC<TocSheetProps> = ({
               const pageLabel = String(page.pageNumber).padStart(2, '0');
               const theme = getGenreTheme(page.kind);
               const isSpotlight = isCompactFive && idx === 0;
-              const menuHook = findMenuSubtitle(page.puzzleId, page.pageNumber);
+              const isEntryArcade = isArcadeVolume(
+                entry.volumeId,
+                entry.volumeId === currentVolId ? manifest.editionLabel : undefined,
+              );
+              const menuHook =
+                findMenuSubtitle(page.puzzleId, page.pageNumber, entry.volumeId) ??
+                (page.subtitle && page.subtitle.trim().length > 0 ? page.subtitle.trim() : null);
 
               return (
                 <li
-                  key={page.puzzleId}
+                  key={`${entry.volumeId}::${page.puzzleId}`}
                   className="fb-hub-grid-item"
                   data-spotlight={isSpotlight ? 'true' : 'false'}
                 >
                   <button
                     type="button"
                     className="fb-btn fb-hub-card"
+                    data-volume-id={entry.volumeId}
                     data-solved={isSolved ? 'true' : 'false'}
                     data-spotlight={isSpotlight ? 'true' : 'false'}
                     style={{ '--genre-primary': theme.primary } as React.CSSProperties}
-                    onClick={() => onSelectPage(page)}
+                    onClick={() => onSelectPage(page, entry.volumeId)}
                   >
                     <div className="fb-hub-card-visual">
                       <PuzzleStagePreview
                         page={page}
                         accentHex={theme.primary}
-                        cachedPuzzleData={puzzleCache?.[page.puzzleId]}
+                        cachedPuzzleData={
+                          entry.volumeId === currentVolId ? puzzleCache?.[page.puzzleId] : undefined
+                        }
                       />
 
-                      <span className="fb-hub-page-num fb-tabular">p.{pageLabel}</span>
+                      <span className="fb-hub-page-num fb-tabular">
+                        {visibleSpansMultipleVolumes
+                          ? `${entry.volumeBadge} · p.${pageLabel}`
+                          : `p.${pageLabel}`}
+                      </span>
 
                       {isBookmarked && (
                         <span
@@ -602,6 +945,12 @@ export const TocSheet: React.FC<TocSheetProps> = ({
 
                       {menuHook && <span className="fb-hub-card-hook">{menuHook}</span>}
 
+                      {isSpotlight && isEntryArcade && (
+                        <span className="fb-hub-card-arcade-callout">
+                          ✦ 8 Solver-Proven Boards · Breezy → Spicy
+                        </span>
+                      )}
+
                       <div className="fb-hub-card-meta">
                         {isSolved ? (
                           <span className="fb-hub-status-solved">Stamped ✓</span>
@@ -630,31 +979,54 @@ export const TocSheet: React.FC<TocSheetProps> = ({
               otherPublishedVolumes.length > 0 &&
               onSelectVolume &&
               otherPublishedVolumes.map((pubVol) => {
-                const matchedCopy = ISSUE_SHELF_COPY.issues.find(
-                  (i) => i.issueNumber === pubVol.issueNumber,
-                );
-                const shelfAccent = pubVol.accentHex ?? matchedCopy?.accentHex ?? '#1B6B6E';
-                const shelfTextOnAccent = matchedCopy?.textOnAccentHex ?? '#FAF7F0';
-                const shelfTitle = pubVol.subtitle || matchedCopy?.title || pubVol.title;
-                const shelfEdition = matchedCopy?.editionStamp ?? pubVol.editionLabel;
-                const shelfDesc = matchedCopy
-                  ? `${matchedCopy.tagline} ${matchedCopy.teaserNote}`
-                  : pubVol.editionLabel;
+                const isPubArcade = isArcadeVolume(pubVol.volumeId, pubVol.editionLabel);
+                const matchedCopy = isPubArcade
+                  ? null
+                  : ISSUE_SHELF_COPY.issues.find((i) => i.issueNumber === pubVol.issueNumber);
+                const shelfAccent =
+                  pubVol.accentHex ??
+                  (isPubArcade ? arcadeMeta?.accentHex : matchedCopy?.accentHex) ??
+                  '#1B6B6E';
+                const shelfTextOnAccent =
+                  (isPubArcade ? arcadeMeta?.textOnAccentHex : matchedCopy?.textOnAccentHex) ??
+                  '#FAF7F0';
+                const shelfTitle = isPubArcade
+                  ? pubVol.subtitle || arcadeMeta?.title || pubVol.title
+                  : pubVol.subtitle || matchedCopy?.title || pubVol.title;
+                const shelfEdition = isPubArcade
+                  ? arcadeMeta?.editionStamp ?? pubVol.editionLabel
+                  : matchedCopy?.editionStamp ?? pubVol.editionLabel;
+                const shelfDesc = isPubArcade
+                  ? arcadeMeta
+                    ? `${arcadeMeta.tagline} ${arcadeMeta.teaserNote}`
+                    : pubVol.subtitle || pubVol.editionLabel
+                  : matchedCopy
+                    ? `${matchedCopy.tagline} ${matchedCopy.teaserNote}`
+                    : pubVol.editionLabel;
                 const coverUrl =
                   pubVol.coverArtUrl ??
                   (matchedCopy ? getVerifiedShelfCoverUrl(matchedCopy.coverAssetSlug) : null);
                 const showCover = Boolean(coverUrl && !failedVolThumbs[pubVol.volumeId]);
-                const targetVolSolved = Object.values(loadBookSave(pubVol.volumeId).puzzles).filter(
-                  (p) => p?.solved,
-                ).length;
-                const targetVolTotal = pubVol.pageCount ?? matchedCopy?.pageCount ?? 0;
+                const pubManifest = loadedVolumeManifests?.[pubVol.volumeId];
+                const targetVolTotal =
+                  pubManifest?.pages.length ??
+                  pubVol.pageCount ??
+                  (isPubArcade ? arcadeMeta?.totalGames : matchedCopy?.pageCount) ??
+                  0;
+                const targetVolSolved = countSolvedPagesForVolume({
+                  volumeId: pubVol.volumeId,
+                  manifest: pubManifest,
+                  fallbackPageCount: targetVolTotal,
+                });
                 const tallyStr =
                   targetVolTotal > 0
                     ? `${targetVolSolved}/${targetVolTotal}`
                     : `${targetVolSolved} stamped`;
                 const openLabel =
                   pubVol.shortBadge ??
-                  `Issue No. ${String(pubVol.issueNumber).padStart(2, '0')}`;
+                  (isPubArcade
+                    ? 'Arcade'
+                    : `Issue No. ${String(pubVol.issueNumber).padStart(2, '0')}`);
 
                 return (
                   <li
@@ -688,7 +1060,7 @@ export const TocSheet: React.FC<TocSheetProps> = ({
                             className="fb-vol2-cover-fallback"
                             style={{ color: shelfTextOnAccent }}
                           >
-                            {getIssueRomanNumeral(pubVol.issueNumber)}
+                            {isPubArcade ? '★' : getIssueRomanNumeral(pubVol.issueNumber)}
                           </span>
                         )}
                       </div>

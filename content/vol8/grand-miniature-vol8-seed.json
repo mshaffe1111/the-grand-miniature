@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "2.0.0",
+  "volume": 8,
+  "brandIdentity": "THE GRAND MINIATURE",
+  "issueNumber": 8,
+  "issueId": "issue-08-parisian-patisserie",
+  "shortLabel": "Issue No. 08",
+  "title": "The Parisian Clockwork Patisserie",
+  "tagline": "Copper ovens, pastel macarons, and espresso wit.",
+  "editionStamp": "PATISSERIE EDITION · NO. 08",
+  "coverAssetSlug": "vol8-cover-parisian-patisserie",
+  "accentHex": "#8F5E1E",
+  "textOnAccentHex": "#F7F3E9",
+  "pageCount": 12,
+  "editorialContract": {
+    "audience": "Casual Smart Adults (NYT Mon-Wed x New Yorker x Agatha Christie-Light)",
+    "noSpoilerOnLoss": true,
+    "zeroOSEmojis": true,
+    "zeroBannedSlop": true,
+    "zeroRecycledColoringWindows": true
+  },
+  "pages": [
+    {
+      "id": "v8-p01-mini-crossword",
+      "pageNumber": 1,
+      "type": "mini-crossword",
+      "shortTitle": "Scone Mini 5×5",
+      "title": "Morning Patisserie Warm-Up 5×5",
+      "authorNote": "180° symmetrical cafe sprint crossing SCONE, WHOLE, and KALE—100% fresh vs Vols 1–7.",
+      "rotationalSymmetry": true,
+      "rows": 5,
+      "cols": 5,
+      "grid": [
+        "##WHO",
+        "#SHOW",
+        "SCONE",
+        "KALE#",
+        "IRE##"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "WHO", "row": 0, "col": 2, "length": 3, "clue": "Classic whodunit pronoun opening every Murdle inquiry" },
+          { "number": 4, "answer": "SHOW", "row": 1, "col": 1, "length": 4, "clue": "Present proudly in a glass pastry case—or stage hit" },
+          { "number": 5, "answer": "SCONE", "row": 2, "col": 0, "length": 5, "clue": "Tender tea-time biscuit split warm for clotted cream" },
+          { "number": 6, "answer": "KALE", "row": 3, "col": 0, "length": 4, "clue": "Curly dark leafy green massaged into crisp bistro salads" },
+          { "number": 7, "answer": "IRE", "row": 4, "col": 0, "length": 3, "clue": "Spark of indignation when someone takes the last éclair" }
+        ],
+        "down": [
+          { "number": 1, "answer": "WHOLE", "row": 0, "col": 2, "length": 5, "clue": "Undivided—like rich full-fat milk steamed for lattes" },
+          { "number": 2, "answer": "HONE", "row": 0, "col": 3, "length": 4, "clue": "Sharpen a pastry knife—or polish deductive instincts" },
+          { "number": 3, "answer": "OWE", "row": 0, "col": 4, "length": 3, "clue": "Still carry a cafe tab to settle after dessert" },
+          { "number": 4, "answer": "SCAR", "row": 1, "col": 1, "length": 4, "clue": "Faint baker's badge earned brushing a hot copper rim" },
+          { "number": 5, "answer": "SKI", "row": 2, "col": 0, "length": 3, "clue": "Glide cleanly down snowy Alpine pistes before hot cocoa" }
+        ]
+      }
+    },
+    {
+      "id": "v8-p02-whats-wrong",
+      "pageNumber": 2,
+      "type": "whats-wrong",
+      "shortTitle": "Clockwork Patisserie",
+      "title": "Chaos Inside the Clockwork Patisserie",
+      "subtitle": "Pinch, zoom, and circle ten sly Parisian bakery absurdities.",
+      "assetSlug": "vol8-p02-whats-wrong-patisserie",
+      "targetCount": 10,
+      "items": [
+        { "id": "v8ww-trombone-piping", "shortLabel": "Trombone Piping", "punchline": "Brass-band frosting—pipes éclairs strictly in B-flat." },
+        { "id": "v8ww-poodle-toque", "shortLabel": "Chef Poodle", "punchline": "Discerning pastry critic—insists on almond-flour pedigree." },
+        { "id": "v8ww-chess-tart", "shortLabel": "Chess-Piece Tart", "punchline": "Grandmaster tartlet—strictly checkmate on the first forkful." },
+        { "id": "v8ww-umbrella-oven", "shortLabel": "Oven Umbrella", "punchline": "Weatherproof baking—ready for sudden oven caramel showers." },
+        { "id": "v8ww-hourglass-espresso", "shortLabel": "Hourglass Espresso", "punchline": "Timed to the second—strictly a three-minute espresso pull." },
+        { "id": "v8ww-roller-skates", "shortLabel": "Skating Waiter", "punchline": "Express salon service—zero spilled saucers around sharp turns." },
+        { "id": "v8ww-typewriter-scale", "shortLabel": "Typewriter Scales", "punchline": "Weighed by keystroke—each macaron taps out a crisp sonnet." },
+        { "id": "v8ww-goldfish-teapot", "shortLabel": "Goldfish Teapot", "punchline": "Extra-lively herbal steep—mind the splash when pouring." },
+        { "id": "v8ww-violin-peel", "shortLabel": "Violin Rolling Pin", "punchline": "Stradivarius rolling pin—gives every croissant fine resonance." },
+        { "id": "v8ww-bicycle-whisk", "shortLabel": "Bicycle Whisk", "punchline": "Pedal-powered meringue—ten uphill miles for stiff peaks." }
+      ],
+      "allFoundToast": "Ten for ten! Every mischievous Montmartre baker caught red-handed!"
+    },
+    {
+      "id": "v8-p03-coloring-patisserie-porcelain",
+      "pageNumber": 3,
+      "type": "coloring",
+      "shortTitle": "Porcelain Patisserie",
+      "title": "Belle Époque Porcelain & Copper Pastry-Mold Print",
+      "subtitle": "Limoges macaron pedestal, fluted copper mold, and botanical tea sprigs—zero window frames.",
+      "artisticTradition": "Belle Epoque Limoges Porcelain x Fluted Copper Pastry-Mold, Macaron Tower & Botanical Tea-Tasting Print",
+      "nonWindowPlate": true,
+      "assetSlug": "vol8-p03-coloring-patisserie-porcelain",
+      "regionBudget": [58, 66],
+      "recommendedPairingTip": "Blend Coral Blush into Champagne Ivory on the macarons and glaze the copper mold with Apricot Lantern.",
+      "collectorPlaque": "Belle Époque Patisserie & Porcelain Tea Print."
+    },
+    {
+      "id": "v8-p04-nonogram",
+      "pageNumber": 4,
+      "type": "nonogram",
+      "shortTitle": "Silver Teapot 8×8",
+      "title": "The Belle Époque Silver Teapot",
+      "subtitle": "Pure line-logic deduction—zero guessing needed to ink our steaming salon pot.",
+      "revealTitle": "Belle Époque Silver Teapot",
+      "flavorNote": "Steeped four exact minutes—pour into Limoges porcelain right on cue!",
+      "rows": 8,
+      "cols": 8,
+      "matrix": [
+        [0, 0, 0, 1, 1, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [1, 0, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 0, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0]
+      ],
+      "rowClues": [[2], [4], [1, 6], [6, 1], [7], [4], [4], [6]],
+      "colClues": [[2], [2, 1], [7], [8], [8], [7], [1, 1, 1], [3]],
+      "verification": {
+        "solutionCount": 1,
+        "lineLogicSolvable": true,
+        "lineLogicPasses": 3,
+        "filledCells": 41
+      }
+    },
+    {
+      "id": "v8-p05-wordle",
+      "pageNumber": 5,
+      "type": "wordle",
+      "shortTitle": "Patisserie Wordle",
+      "title": "Montmartre Five-Letter Press",
+      "subtitle": "Five fresh bakery-and-cafe targets—zero overlap with Issues 1 through 7.",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Secret stamp stays locked—reset the brass timer and bake fresh!",
+      "targets": [
+        {
+          "id": "v8-w01-sugar",
+          "order": 1,
+          "word": "SUGAR",
+          "hint": "Fine sparkling crystals dusted softly atop warm fruit tarts.",
+          "revealNote": "Two tidy cubes dropped gently into steaming Earl Grey."
+        },
+        {
+          "id": "v8-w02-mocha",
+          "order": 2,
+          "word": "MOCHA",
+          "hint": "Velvety café blend marrying dark espresso with rich cocoa.",
+          "revealNote": "Pulled warm from our copper boiler with velvety foam."
+        },
+        {
+          "id": "v8-w03-glaze",
+          "order": 3,
+          "word": "GLAZE",
+          "hint": "Mirror-bright apricot or chocolate sheen brushed onto pastry.",
+          "revealNote": "Shines like polished brass beneath the salon globe lamps."
+        },
+        {
+          "id": "v8-w04-dough",
+          "order": 4,
+          "word": "DOUGH",
+          "hint": "Laminated butter-and-flour layers folded crisp before baking.",
+          "revealNote": "Twenty-seven flaky butter folds rested cold on marble!"
+        },
+        {
+          "id": "v8-w05-torte",
+          "order": 5,
+          "word": "TORTE",
+          "hint": "Rich multi-layered European nut-and-chocolate salon cake.",
+          "revealNote": "Sliced cleanly with a warm brass blade for two o'clock tea."
+        }
+      ]
+    },
+    {
+      "id": "v8-p06-word-search",
+      "pageNumber": 6,
+      "type": "word-search",
+      "shortTitle": "Patisserie Search",
+      "title": "Copper Pastry Bench",
+      "editorialIntro": "Eight Parisian bakery classics tucked once in every compass bearing—flip to Clues for adult mode!",
+      "revealToast": "Pastry case inventoried spotless! Every macaron, brioche, and éclair tallied.",
+      "recommendedGridSize": 9,
+      "words": ["MACARON", "BRIOCHE", "CARAMEL", "VANILLA", "ECLAIR", "PASTRY", "CREPE", "TARTE"],
+      "adultClues": [
+        { "word": "MACARON", "clue": "Pastel almond-meringue sandwich" },
+        { "word": "BRIOCHE", "clue": "Rich golden braided butter loaf" },
+        { "word": "CARAMEL", "clue": "Amber melted confection glaze" },
+        { "word": "VANILLA", "clue": "Fragrant orchid-pod custard bean" },
+        { "word": "ECLAIR", "clue": "Cream-filled choux baton" },
+        { "word": "PASTRY", "clue": "Flaky art of the French baker" },
+        { "word": "CREPE", "clue": "Paper-thin folded Paris pancake" },
+        { "word": "TARTE", "clue": "Open-faced French fruit pie" }
+      ],
+      "grid": [
+        "BALLINAVW",
+        "NRCREPESD",
+        "NAIGWTYCY",
+        "ORSORWPAJ",
+        "RWIACAARI",
+        "ANTASHAAB",
+        "CYSTLAEMV",
+        "ADRTGCKEF",
+        "MYJMYOELA"
+      ],
+      "placements": [
+        { "word": "MACARON", "start": [8, 0], "end": [2, 0] },
+        { "word": "BRIOCHE", "start": [0, 0], "end": [6, 6] },
+        { "word": "CARAMEL", "start": [2, 7], "end": [8, 7] },
+        { "word": "VANILLA", "start": [0, 7], "end": [0, 1] },
+        { "word": "ECLAIR", "start": [8, 6], "end": [3, 1] },
+        { "word": "PASTRY", "start": [3, 6], "end": [8, 1] },
+        { "word": "CREPE", "start": [1, 2], "end": [1, 6] },
+        { "word": "TARTE", "start": [5, 2], "end": [1, 6] }
+      ]
+    },
+    {
+      "id": "v8-p07-hangman",
+      "pageNumber": 7,
+      "type": "hangman",
+      "shortTitle": "Oven-Bell Hangman",
+      "title": "Copper Soufflé-Timer Rescue",
+      "subtitle": "Keep the soufflé rising tall before six brass oven vents pop open.",
+      "noSpoilerOnLoss": true,
+      "rounds": [
+        {
+          "id": "v8-hm01-the-upper-crust",
+          "order": 1,
+          "category": "Salon Society",
+          "phrase": "THE UPPER CRUST",
+          "mobileWrapLines": ["THE UPPER", "CRUST"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
+          "hint": "Refined high-society crowd sipping tea from Limoges porcelain.",
+          "flavorNote": "Medieval banquets served prized guests the crisp top loaf crust first!"
+        },
+        {
+          "id": "v8-hm02-sell-like-hotcakes",
+          "order": 2,
+          "category": "Morning Rush",
+          "phrase": "SELL LIKE HOTCAKES",
+          "mobileWrapLines": ["SELL LIKE", "HOTCAKES"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
+          "hint": "Vanish off the marble counter within minutes of opening doors.",
+          "flavorNote": "What happens every morning when fresh almond croissants hit our window!"
+        },
+        {
+          "id": "v8-hm03-a-sweet-tooth",
+          "order": 3,
+          "category": "Pastry Craving",
+          "phrase": "A SWEET TOOTH",
+          "mobileWrapLines": ["A SWEET", "TOOTH"],
+          "noSpoilerOnLoss": true,
+          "retryPrompt": "Phrase stays sealed—reset the copper oven vents and guess again!",
+          "hint": "Unmistakable fondness for éclairs, truffles, and warm tarts.",
+          "flavorNote": "In print since the 1300s—practically our salon's admission ticket!"
+        }
+      ]
+    },
+    {
+      "id": "v8-p08-connections",
+      "pageNumber": 8,
+      "type": "connections",
+      "shortTitle": "Patisserie Sort",
+      "title": "Montmartre Salon Sort",
+      "subtitle": "Group French pastries, baking staples, European capitals, and four bakery cake phrases.",
+      "difficulty": "medium",
+      "maxMistakes": 4,
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Pastry tray stays covered—watch that kitchen decoy and try again!",
+      "shuffledTiles": [
+        "CUP", "ECLAIR", "FLOUR", "PARIS",
+        "VIENNA", "CHEESE", "BUTTER", "MACARON",
+        "CROISSANT", "PAN", "ATHENS", "YEAST",
+        "SUGAR", "POUND", "SOUFFLE", "LISBON"
+      ],
+      "categories": [
+        {
+          "tier": 1,
+          "colorHex": "#F0B841",
+          "textHex": "#1C1B19",
+          "title": "French Pastries & Desserts",
+          "words": ["CROISSANT", "ECLAIR", "MACARON", "SOUFFLE"],
+          "celebrationLine": "Magnifique! Four prized patisserie classics plated spotless."
+        },
+        {
+          "tier": 2,
+          "colorHex": "#266541",
+          "textHex": "#F7F3E9",
+          "title": "Baking Ingredients",
+          "words": ["BUTTER", "FLOUR", "SUGAR", "YEAST"],
+          "celebrationLine": "Pantry measured to the gram—four foundational staples boxed."
+        },
+        {
+          "tier": 3,
+          "colorHex": "#1D4E89",
+          "textHex": "#F7F3E9",
+          "title": "World Capital Cities",
+          "words": ["ATHENS", "LISBON", "PARIS", "VIENNA"],
+          "celebrationLine": "Grand Continental tour! Four iconic European capitals stamped."
+        },
+        {
+          "tier": 4,
+          "colorHex": "#653C78",
+          "textHex": "#F7F3E9",
+          "title": "___ CAKE",
+          "words": ["CHEESE", "CUP", "PAN", "POUND"],
+          "celebrationLine": "Fresh from the tin! CHEESE, CUP, PAN, and POUND CAKE nailed."
+        }
+      ],
+      "redHerrings": [
+        "CUP and PAN sound like kitchen measuring gear right beside Baking Ingredients before locking into ___ CAKE.",
+        "PARIS sits naturally near French Pastries & Desserts yet pairs cleanly with ATHENS, LISBON, and VIENNA."
+      ]
+    },
+    {
+      "id": "v8-p09-rebus",
+      "pageNumber": 9,
+      "type": "rebus",
+      "shortTitle": "Salon Rebuses",
+      "title": "Patisserie Brass Sight-Puns",
+      "subtitle": "Five grayscale-solvable typographic riddles—say what you literally see!",
+      "noSpoilerOnLoss": true,
+      "frames": [
+        {
+          "id": "v8-rb01-coffee-break",
+          "order": 1,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "SPLIT_WORD: Bold Press Charcoal (#1C1B19) 'COF' and 'FEE' separated down the middle by a crisp wide vertical fracture gap (COF   FEE)",
+          "displaySpec": {
+            "primitive": "SPLIT_WORD",
+            "leftPart": "COF",
+            "rightPart": "FEE",
+            "inkHex": "#1C1B19",
+            "accentHex": "#8F5E1E"
+          },
+          "acceptedAnswers": ["COFFEE BREAK", "A COFFEE BREAK"],
+          "hint": "Welcome mid-morning pause for espresso and a warm pastry.",
+          "lateralNudge": "Read the six-letter beverage—and notice what visibly splits it right down the center!",
+          "revealNote": "Literally a clean BREAK straight through COFFEE!"
+        },
+        {
+          "id": "v8-rb02-one-in-a-million",
+          "order": 2,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "NESTED_WORD: Bold Press Charcoal (#1C1B19) 'MILL' and 'ION' cleanly bracketing centered bold numeral '1' (MILL [1] ION)",
+          "displaySpec": {
+            "primitive": "NESTED_WORD",
+            "outerLeft": "MILL",
+            "inner": "1",
+            "outerRight": "ION",
+            "outerHex": "#1C1B19",
+            "innerHex": "#C23B2B"
+          },
+          "acceptedAnswers": ["ONE IN A MILLION"],
+          "hint": "Extraordinarily rare treasure—like an uncracked macaron dome.",
+          "lateralNudge": "Read the single digit inside first, then join the two word halves wrapping around it!",
+          "revealNote": "A single 1 tucked neatly inside MILLION—truly rare!"
+        },
+        {
+          "id": "v8-rb03-history-repeats-itself",
+          "order": 3,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "REPEATED_WORD: Two identical bold Press Charcoal (#1C1B19) words 'HISTORY   HISTORY' printed cleanly side by side",
+          "displaySpec": {
+            "primitive": "REPEATED_WORD",
+            "word": "HISTORY",
+            "count": 2,
+            "inkHex": "#1C1B19",
+            "accentHex": "#1D4E89"
+          },
+          "acceptedAnswers": ["HISTORY REPEATS ITSELF"],
+          "hint": "Famous proverb whenever old cycles return right on schedule.",
+          "lateralNudge": "Say the seven-letter subject, then notice the exact action it is performing!",
+          "revealNote": "HISTORY literally repeating itself right before our eyes!"
+        },
+        {
+          "id": "v8-rb04-windfall",
+          "order": 4,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "VERTICAL_DESCEND: Bold Press Charcoal (#1C1B19) letters 'W / I / N / D' cascading straight downward one letter per line",
+          "displaySpec": {
+            "primitive": "VERTICAL_DESCEND",
+            "word": "WIND",
+            "inkHex": "#1C1B19",
+            "accentHex": "#266541"
+          },
+          "acceptedAnswers": ["WINDFALL", "A WINDFALL", "WIND FALL"],
+          "hint": "Unexpected lucky stroke of fortune—or apples blown from a bough.",
+          "lateralNudge": "Read the four-letter noun and notice which direction it is dropping!",
+          "revealNote": "WIND plunging straight down—a crisp one-word WINDFALL!"
+        },
+        {
+          "id": "v8-rb05-right-on-time",
+          "order": 5,
+          "grayscaleSolvable": true,
+          "noSpoilerOnLoss": true,
+          "layoutCue": "STACKED_OVER: Bold Press Charcoal (#1C1B19) 'RIGHT' resting directly atop a hairline rule over bold 'TIME'",
+          "displaySpec": {
+            "primitive": "STACKED_OVER",
+            "topText": "RIGHT",
+            "bottomText": "TIME",
+            "dividerRule": true,
+            "inkHex": "#1C1B19",
+            "accentHex": "#653C78"
+          },
+          "acceptedAnswers": ["RIGHT ON TIME"],
+          "hint": "Punctual to the exact second—when the brass oven bell chimes.",
+          "lateralNudge": "Read the top word first, then describe where it sits directly atop the bottom word!",
+          "revealNote": "RIGHT perched squarely ON TIME—never late for tea!"
+        }
+      ]
+    },
+    {
+      "id": "v8-p10-murdle",
+      "pageNumber": 10,
+      "type": "murdle",
+      "shortTitle": "Case #21 · Éclair",
+      "title": "Case #21: The Vanished Gold-Leaf Éclair",
+      "gridSize": 3,
+      "difficulty": "medium",
+      "deductionStyle": "double-anchor-plus-item-pin",
+      "noSpoilerOnLoss": true,
+      "retryPrompt": "Patisserie ledger stays sealed—recheck your marks and accuse again!",
+      "setupBlurb": "Minutes before four o'clock tea, the salon's showpiece gold-leaf éclair vanished—leaving warm caramel fingerprints by the Copper Oven and three velvety alibis.",
+      "suspects": [
+        {
+          "id": "colette",
+          "name": "Colette Glaze",
+          "role": "Head Confectioner",
+          "bio": "Tempers dark couverture to mirror perfection.",
+          "quote": "I sorted vanilla pods in the pantry!"
+        },
+        {
+          "id": "marcel",
+          "name": "Marcel Whisk",
+          "role": "Meringue Specialist",
+          "bio": "Pipes rosette peaks faster than clockwork.",
+          "quote": "Zero flour on my apron—check ovens!"
+        },
+        {
+          "id": "amelia",
+          "name": "Amelia Mint",
+          "role": "Tea Sommelier",
+          "bio": "Times silver infusions down to half a tick.",
+          "quote": "Silver tongs only touch dainty scones!"
+        }
+      ],
+      "items": [
+        { "id": "piping", "name": "Brass Piping Cone" },
+        { "id": "sifter", "name": "Flour Sifter" },
+        { "id": "tongs", "name": "Silver Tongs" }
+      ],
+      "locations": [
+        { "id": "counter", "name": "Marble Counter" },
+        { "id": "oven", "name": "Copper Oven" },
+        { "id": "pantry", "name": "Spice Pantry" }
+      ],
+      "clues": [
+        {
+          "index": 1,
+          "text": "The Silver Tongs rested atop the polished Marble Counter all afternoon."
+        },
+        {
+          "index": 2,
+          "text": "Colette Glaze spent the entire hour inside the Spice Pantry, while Marcel Whisk never touched the Flour Sifter."
+        },
+        {
+          "index": 3,
+          "text": "Amelia Mint carried strictly the Silver Tongs during four o'clock prep."
+        }
+      ],
+      "finalQuestion": "Glossy caramel smears marked the Copper Oven latch. Who sampled the showpiece éclair, and what tool did they hold?",
+      "solution": {
+        "culprit": "marcel",
+        "item": "piping",
+        "location": "oven",
+        "assignments": {
+          "colette": { "item": "sifter", "location": "pantry" },
+          "marcel": { "item": "piping", "location": "oven" },
+          "amelia": { "item": "tongs", "location": "counter" }
+        }
+      },
+      "revealNote": "Caught gold-leaf handed! Marcel taste-tested the warm custard right off the oven tray.",
+      "verification": {
+        "solutionCount": 1,
+        "stateSpace": 36,
+        "redundantClues": 0,
+        "minimalClueDropCounts": [2, 4, 3],
+        "atomicSubclauseDropCounts": [2, 2, 2, 3]
+      }
+    },
+    {
+      "id": "v8-p11-classic-crossword",
+      "pageNumber": 11,
+      "type": "classic-crossword",
+      "shortTitle": "Dessert 7×7",
+      "title": "Montmartre Finale 7×7: Salon Dessert",
+      "authorNote": "180° symmetrical 7×7 crossing DESSERT, CRESS, and EASEL—fourteen crisp everyday words, zero repeats vs Vols 1–7.",
+      "rotationalSymmetry": true,
+      "rows": 7,
+      "cols": 7,
+      "grid": [
+        "ARC####",
+        "MORE###",
+        "IDEAL##",
+        "DESSERT",
+        "##SEGUE",
+        "###LASS",
+        "####LET"
+      ],
+      "clues": {
+        "across": [
+          { "number": 1, "answer": "ARC", "row": 0, "col": 0, "length": 3, "clue": "Graceful curved ribbon of caramel spun from a fork" },
+          { "number": 4, "answer": "MORE", "row": 1, "col": 0, "length": 4, "clue": "Polite salon request when a second brioche passes by" },
+          { "number": 6, "answer": "IDEAL", "row": 2, "col": 0, "length": 5, "clue": "Spotless and perfectly suited—like a 375°F pastry hearth" },
+          { "number": 8, "answer": "DESSERT", "row": 3, "col": 0, "length": 7, "clue": "Sweet final course crowned by macarons and custard tarts" },
+          { "number": 11, "answer": "SEGUE", "row": 4, "col": 2, "length": 5, "clue": "Smooth unhurried shift from dinner straight to espresso" },
+          { "number": 12, "answer": "LASS", "row": 5, "col": 3, "length": 4, "clue": "Poetic Scottish word for a young woman" },
+          { "number": 13, "answer": "LET", "row": 6, "col": 4, "length": 3, "clue": "Permit graciously—or a replayed tennis net serve" }
+        ],
+        "down": [
+          { "number": 1, "answer": "AMID", "row": 0, "col": 0, "length": 4, "clue": "Surrounded warmly by—as in '___ copper pots and steam'" },
+          { "number": 2, "answer": "RODE", "row": 0, "col": 1, "length": 4, "clue": "Bicycled down Montmartre cobbles for dawn croissants" },
+          { "number": 3, "answer": "CRESS", "row": 0, "col": 2, "length": 5, "clue": "Peppery water-___ tucked into crisp afternoon tea sandwiches" },
+          { "number": 5, "answer": "EASEL", "row": 1, "col": 3, "length": 5, "clue": "Wooden tripod frame favored by Parisian street painters" },
+          { "number": 7, "answer": "LEGAL", "row": 2, "col": 4, "length": 5, "clue": "Authorized by the rulebook—or classic yellow writing pad" },
+          { "number": 9, "answer": "RUSE", "row": 3, "col": 5, "length": 4, "clue": "Clever decoy trick planted inside a Connections board" },
+          { "number": 10, "answer": "TEST", "row": 3, "col": 6, "length": 4, "clue": "Taste-___ a fresh custard batch before afternoon service" }
+        ]
+      }
+    },
+    {
+      "id": "v8-p12-spot-diff",
+      "pageNumber": 12,
+      "type": "spot-the-difference",
+      "shortTitle": "Espresso Counter",
+      "title": "The Belle Époque Espresso & Tea Counter",
+      "subtitle": "Lockstep twin-zoom hunt for eight sly patisserie-bar tweaks.",
+      "plateASlug": "vol8-p12-spot-diff-a",
+      "plateBSlug": "vol8-p12-spot-diff-b",
+      "targetCount": 8,
+      "differences": [
+        { "id": "v8sd-gauge-needle", "shortLabel": "Swung Pressure Dial", "punchline": "Boiler pressure climbed—next espresso pull runs bold!" },
+        { "id": "v8sd-pendant-flutes", "shortLabel": "Double Lamp Band", "punchline": "Double brass collar on the globe lamp—Belle Époque polish." },
+        { "id": "v8sd-macaron-top", "shortLabel": "Two Top Macarons", "punchline": "Someone sneaked a raspberry macaron off the top tier!" },
+        { "id": "v8sd-cloche-handle", "shortLabel": "Silver Dome Ring", "punchline": "Swapped the glass dome's brass knob for a silver ring." },
+        { "id": "v8sd-tongs-sugar", "shortLabel": "Three Sugar Cubes", "punchline": "Extra sugar cube slipped in—somebody has a sweet tooth!" },
+        { "id": "v8sd-spoon-saucer", "shortLabel": "Shifted Gold Spoon", "punchline": "Moved the porcelain demitasse spoon for a left-handed guest." },
+        { "id": "v8sd-mold-ribs", "shortLabel": "Flipped Copper Mold", "punchline": "Flipped the copper brioche mold—fresh loaf just unmolded!" },
+        { "id": "v8sd-apron-ribbon", "shortLabel": "Single Apron Stripe", "punchline": "Swapped twin chef stripes for a single apprentice linen hem." }
+      ],
+      "allFoundToast": "Eight for eight! Not one stolen macaron or flipped mold slipped past."
+    }
+  ]
+}

@@ -33,7 +33,7 @@ interface ClueBadgeMeta {
 export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWordleState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   onStateChange,
   onKeyboardSpecChange,
@@ -57,6 +57,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   );
 
   const [selectedTile, setSelectedTile] = useState<[number, number] | null>(null);
+  const [kbCursor, setKbCursor] = useState<[number, number] | null>(null);
   const [recentSwapKeys, setRecentSwapKeys] = useState<string[]>([]);
   const [activeClueKey, setActiveClueKey] = useState<ClueBadgeKey | null>(null);
   const [noticeText, setNoticeText] = useState<string>('');
@@ -70,9 +71,10 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
   stateRef.current = state;
   const activePuzzleRef = useRef(activePuzzle);
   activePuzzleRef.current = activePuzzle;
-  const solvedFiredRef = useRef(externalSolved || evaluation.isSolved);
+  const solvedFiredRef = useRef(evaluation.isSolved);
   const halfwayFiredRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<CrossWordleState | null | undefined>(savedState);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -134,12 +136,45 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     setRecentSwapKeys([]);
     setActiveClueKey(null);
     setNoticeText('');
-    solvedFiredRef.current =
-      evaluateCrossWordle(next, targetBoard).isSolved || (idx === 0 && externalSolved);
+    solvedFiredRef.current = evaluateCrossWordle(next, targetBoard).isSolved;
     halfwayFiredRef.current = false;
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
+
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const curEv = evaluateCrossWordle(stateRef.current, activePuzzleRef.current);
+    const hasProgress =
+      stateRef.current.swapsUsed > 0 ||
+      stateRef.current.hintsUsed > 0 ||
+      stateRef.current.undoStack.length > 0 ||
+      stateRef.current.status !== 'playing' ||
+      curEv.isSolved ||
+      curEv.isLost ||
+      stateRef.current.replayIndex > 0 ||
+      solvedFiredRef.current;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      clearTimers();
+      solvedFiredRef.current = false;
+      halfwayFiredRef.current = false;
+      setSelectedTile(null);
+      setKbCursor(null);
+      setRecentSwapKeys([]);
+      setActiveClueKey(null);
+      setNoticeText('');
+      startedAtRef.current = Date.now();
+      const firstBoard = seedPool[0] ?? puzzle;
+      const fresh = createInitialCrossWordleState(firstBoard, 0);
+      stateRef.current = fresh;
+      activePuzzleRef.current = firstBoard;
+      setState(fresh);
+      onStateChange(fresh, 0);
+    }
+  }, [clearTimers, onStateChange, puzzle, savedState, seedPool]);
 
   // Direct-grid tile swapping — zero OS or bottom keyboard needed!
   useEffect(() => {
@@ -282,12 +317,19 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     solvedFiredRef.current = false;
     halfwayFiredRef.current = false;
     setSelectedTile(null);
+    setKbCursor(null);
     setRecentSwapKeys([]);
+    setActiveClueKey(null);
     setNoticeText('');
     startedAtRef.current = Date.now();
     onPlayFoley('page_flip');
-    persistState(createInitialCrossWordleState(activePuzzleRef.current, replayIndex), activePuzzleRef.current);
-  }, [clearTimers, onPlayFoley, persistState, replayIndex]);
+    const targetBoard = activePuzzleRef.current;
+    const targetIdx = Math.min(
+      Math.max(0, stateRef.current.replayIndex ?? 0),
+      Math.max(0, seedPool.length - 1),
+    );
+    persistState(createInitialCrossWordleState(targetBoard, targetIdx), targetBoard);
+  }, [clearTimers, onPlayFoley, persistState, seedPool.length]);
 
   const handlePlayNextGalley = useCallback(() => {
     if (seedPool.length <= 1) return;
@@ -340,11 +382,13 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
     return () => registerHandle(null);
   }, [handleRetryBoard, onPlayFoley, persistState, registerHandle, schedule, showNotice]);
 
-  const handleTileTap = (r: number, c: number) => {
-    if (evaluation.status !== 'playing') return;
-    if (isScrewCell(activePuzzle, r, c)) return;
+  const handleTileTap = useCallback((r: number, c: number) => {
+    const puz = activePuzzleRef.current;
+    const ev = evaluateCrossWordle(stateRef.current, puz);
+    if (ev.status !== 'playing') return;
+    if (isScrewCell(puz, r, c)) return;
 
-    const fb = evaluation.feedback[r][c];
+    const fb = ev.feedback[r][c];
     if (fb === 'G') {
       onPlayFoley('pencil_tap', { volume: 0.4, pitchRate: 1.25 });
       showNotice('Emerald ✓ tiles are locked in exact position.', 1300);
@@ -364,7 +408,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       return;
     }
 
-    const res = swapCrossWordleTiles(stateRef.current, activePuzzleRef.current, [sr, sc], [r, c]);
+    const res = swapCrossWordleTiles(stateRef.current, puz, [sr, sc], [r, c]);
     setSelectedTile(null);
     if (res.outcome.kind === 'swapped') {
       setRecentSwapKeys([`${sr},${sc}`, `${r},${c}`]);
@@ -374,7 +418,64 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       });
       persistState(res.state);
     }
-  };
+  }, [onPlayFoley, persistState, schedule, selectedTile, showNotice]);
+
+  // Desktop PC keyboard navigation: Arrows move tile cursor, Enter/Space selects/swaps, Escape clears, 1-6 peeks clues!
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const puz = activePuzzleRef.current;
+      const ev = evaluateCrossWordle(stateRef.current, puz);
+      if (ev.status !== 'playing') return;
+
+      if (e.key === 'Escape') {
+        if (selectedTile || activeClueKey) {
+          e.preventDefault();
+          setSelectedTile(null);
+          setActiveClueKey(null);
+        }
+        return;
+      }
+
+      if (e.key >= '1' && e.key <= '6') {
+        const idx = Number(e.key) - 1;
+        const badge = clueBadges[idx];
+        if (badge) {
+          e.preventDefault();
+          onPlayFoley('ui_click');
+          setActiveClueKey((prev) => (prev === badge.key ? null : badge.key));
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const dr = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+        const dc = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        let [r, c] = kbCursor ?? selectedTile ?? [0, 0];
+        for (let step = 0; step < puz.rows * puz.cols; step++) {
+          r = (r + dr + puz.rows) % puz.rows;
+          c = (c + dc + puz.cols) % puz.cols;
+          if (!isScrewCell(puz, r, c)) {
+            setKbCursor([r, c]);
+            break;
+          }
+        }
+        return;
+      }
+
+      if (e.key === 'Enter' || e.key === ' ') {
+        const target = kbCursor ?? selectedTile ?? [0, 0];
+        if (!isScrewCell(puz, target[0], target[1])) {
+          e.preventDefault();
+          setKbCursor(target);
+          handleTileTap(target[0], target[1]);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeClueKey, clueBadges, handleTileTap, kbCursor, onPlayFoley, selectedTile]);
 
   // Responsive board sizing (Portrait FIRST -> Landscape -> PC)
   const isTight = viewportMode === 'portrait-tight';
@@ -383,7 +484,8 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
 
   const landscapeRailW = 216;
   const bezelPadPx = isTight || isLandscape ? 5 : 7;
-  const bezelChromePx = bezelPadPx * 2 + 12;
+  // Exact outer + inner chrome: bezelPad*2 + outer border 4px + inner pad 10px + inner border 2px = bezelPad*2 + 16
+  const bezelChromePx = bezelPadPx * 2 + 16;
   const gridGapPx = isTight || isLandscape ? 4 : 6;
   const availW = isLandscape
     ? stageBox.width - landscapeRailW - 22 - bezelChromePx
@@ -484,6 +586,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
             width: `${innerBoardPx}px`,
             height: `${innerBoardPx}px`,
             padding: '5px',
+            boxSizing: 'content-box',
             backgroundColor: '#EFE7D6',
             borderWidth: '1px',
             borderStyle: 'solid',
@@ -542,6 +645,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
 
               const letter = state.grid[r][c];
               const isSelected = selectedTile?.[0] === r && selectedTile?.[1] === c;
+              const isKbFocused = kbCursor?.[0] === r && kbCursor?.[1] === c;
               const isSwapped = recentSwapKeys.includes(key);
               const inClueLane = isInActiveClueLane(r, c);
 
@@ -564,6 +668,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                   role="gridcell"
                   data-cw-tile={key}
                   data-cw-feedback={fb}
+                  data-cw-kb-focus={isKbFocused ? 'true' : undefined}
                   aria-pressed={isSelected}
                   aria-label={`Row ${r + 1} Col ${c + 1}, letter ${letter}, ${
                     fb === 'G' ? 'locked correct' : fb === 'Y' ? 'in crossing word' : 'belongs elsewhere'
@@ -596,9 +701,11 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                     transform: isSelected ? 'translateY(-3px) scale(1.04)' : 'translateY(0)',
                     boxShadow: isSelected
                       ? '0 0 0 2px #EAD07E, 0 5px 12px rgba(29, 78, 137, 0.34)'
-                      : fb === 'G'
-                        ? 'inset 0 1px 0 rgba(255, 255, 255, 0.22)'
-                        : 'inset 0 -2px 0 rgba(42, 29, 21, 0.18), 0 1px 2px rgba(28, 27, 25, 0.1)',
+                      : isKbFocused
+                        ? `0 0 0 2.5px ${PRINT_PALETTE.cobalt}`
+                        : fb === 'G'
+                          ? 'inset 0 1px 0 rgba(255, 255, 255, 0.22)'
+                          : 'inset 0 -2px 0 rgba(42, 29, 21, 0.18), 0 1px 2px rgba(28, 27, 25, 0.1)',
                     cursor: evaluation.status !== 'playing' || fb === 'G' ? 'default' : 'pointer',
                     transition: 'transform 130ms ease, background-color 180ms ease',
                     animation: isSwapped ? 'fb-cw-swap-pop 280ms ease-out' : 'none',
@@ -642,7 +749,7 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
       {/* Swaps Tally, Optional Crossword Clue Peek Rail & Zero-Spoiler Try Again / Next Galley */}
       <div
         style={{
-          width: isLandscape ? `${landscapeRailW}px` : `${innerBoardPx + bezelPadPx * 2 + 12}px`,
+          width: isLandscape ? `${landscapeRailW}px` : `${innerBoardPx + bezelPadPx * 2 + 16}px`,
           maxWidth: '100%',
           display: 'flex',
           flexDirection: 'column',
@@ -852,7 +959,11 @@ export const CrossWordleView: React.FC<PuzzlePageProps<CrossWordleData, CrossWor
                   cursor: 'pointer',
                 }}
               >
-                {replayIndex + 1 < seedPool.length ? 'Next Galley →' : 'Replay First Galley →'}
+                {evaluation.isLost
+                  ? 'Try Another Board →'
+                  : replayIndex + 1 < seedPool.length
+                    ? `Next Board (${replayIndex + 2}/${seedPool.length}) →`
+                    : `Replay Board (1/${seedPool.length}) →`}
               </button>
             )}
           </div>

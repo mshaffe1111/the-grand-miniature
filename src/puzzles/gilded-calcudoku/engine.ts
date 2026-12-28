@@ -6,31 +6,13 @@
  * non-spoiler single-cell Hint, and full multi-step Undo/Redo (including post-solve).
  */
 
+import type { CalcudokuCage, GildedCalcudokuData } from '../../contracts';
 import bonusGamesSeed from '../../../content/shared/bonus-games-seed.json';
+
+export type { CalcudokuCage, GildedCalcudokuData };
 
 export type CalcudokuOp = '+' | '−' | '×' | '÷' | '=';
 export type CalcudokuTool = 'fill' | 'pencil' | 'erase';
-
-export interface CalcudokuCage {
-  id: string;
-  op: string;
-  target: number;
-  cells: [number, number][];
-}
-
-export interface GildedCalcudokuData {
-  id: string;
-  kind?: 'gilded-calcudoku';
-  order?: number;
-  difficulty?: string;
-  title: string;
-  subtitle: string;
-  /** 5 (5x5) or 6 (6x6) */
-  size: number;
-  cages: CalcudokuCage[];
-  solution: number[][];
-  revealToast?: string;
-}
 
 export interface CalcudokuSnapshot {
   values: number[][];
@@ -108,10 +90,22 @@ export function getGildedCalcudokuSeedPool(primary?: GildedCalcudokuData): Gilde
     kind: 'gilded-calcudoku',
   }));
   if (!primary) return seeded;
-  const idx = seeded.findIndex((p) => p.id === primary.id);
-  if (idx === 0) return seeded;
-  if (idx > 0) return [primary, ...seeded.filter((p) => p.id !== primary.id)];
-  return [primary, ...seeded];
+  const combined: GildedCalcudokuData[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (board: GildedCalcudokuData) => {
+    if (!board || !board.id || !Array.isArray(board.cages) || board.cages.length === 0) return;
+    if (seen.has(board.id)) return;
+    seen.add(board.id);
+    const { boards: _ignored, ...rest } = board;
+    combined.push({ ...rest, kind: 'gilded-calcudoku' });
+  };
+  if (Array.isArray(primary.boards) && primary.boards.length > 0) {
+    for (const b of primary.boards) pushUnique({ ...b, kind: 'gilded-calcudoku' });
+  } else {
+    pushUnique(primary);
+  }
+  for (const b of seeded) pushUnique(b);
+  return combined;
 }
 
 export function normalizeCalcudokuOp(op: string): CalcudokuOp {

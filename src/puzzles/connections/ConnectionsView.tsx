@@ -25,9 +25,9 @@ import {
 } from './engine';
 
 const TIER_EMBLEMS: Record<1 | 2 | 3 | 4, { roman: string; glyph: string; label: string }> = {
-  1: { roman: 'I', glyph: '◆', label: 'Tier I' },
+  1: { roman: 'I', glyph: '●', label: 'Tier I' },
   2: { roman: 'II', glyph: '✦', label: 'Tier II' },
-  3: { roman: 'III', glyph: '❖', label: 'Tier III' },
+  3: { roman: 'III', glyph: '◆', label: 'Tier III' },
   4: { roman: 'IV', glyph: '★', label: 'Tier IV' },
 };
 
@@ -767,7 +767,7 @@ export const ConnectionsView: React.FC<PuzzlePageProps<ConnectionsData, Connecti
               disabled={submitting}
               onClick={() => {
                 onPlayFoley('page_flip');
-                persistState(shuffleConnectionsBoard(stateRef.current));
+                persistState(shuffleConnectionsBoard(stateRef.current, Math.random, pinnedWords));
               }}
               style={{
                 minHeight: '44px',

@@ -58,10 +58,14 @@ export interface GameModeCatalog {
   folioPresets: FolioPreset[];
 }
 
+export type FolioScope = 'all-volumes' | 'current-volume';
+
 export interface FolioFilterPreference {
   mode: GalleryFilterMode;
   customTypes: string[];
   activePresetId: string | null;
+  /** Cross-volume folio scope when >1 anthology volume is published (defaults to 'all-volumes') */
+  scope?: FolioScope;
 }
 
 export const GAME_MODE_CATALOG: GameModeCatalog =

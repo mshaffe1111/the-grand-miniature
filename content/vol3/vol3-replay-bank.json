@@ -1162,7 +1162,7 @@
       "shortTitle": "Case #03: Baton",
       "title": "Case #03: The Vanishing Ivory Baton",
       "noSpoilerOnLoss": true,
-      "setupBlurb": "Five minutes before the Conservatory matinee, the Maestro's ivory baton vanished—leaving brass rosin dust beside the podium.",
+      "setupBlurb": "Five minutes before the Conservatory matinee, the Maestro's ivory baton vanished—leaving brass rosin dust inside the Orchestra Pit.",
       "suspects": [
         {
           "id": "clara",
@@ -1257,7 +1257,7 @@
       "shortTitle": "Case #04: Orchid",
       "title": "Case #04: The Swapped Prize Orchid",
       "noSpoilerOnLoss": true,
-      "setupBlurb": "At dawn, the Conservatory's blue ribbon sat on a painted turnip—someone swapped the prize orchid during the garden gala!",
+      "setupBlurb": "At dawn, the Conservatory's blue ribbon sat on a painted turnip—leaving fresh potting soil inside the Fern Atrium where the prize orchid was swapped!",
       "suspects": [
         {
           "id": "finch",

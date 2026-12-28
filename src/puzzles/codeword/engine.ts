@@ -349,8 +349,13 @@ export function computeCodewordProgressPercent(
   const presentCodes = getPresentCodesSorted(puzzle);
   if (presentCodes.length === 0) return 0;
   if (isCodewordSolved(state, puzzle)) return 100;
-  const filled = presentCodes.filter((c) => Boolean(state.assignments[c])).length;
-  return Math.min(95, Math.round((filled / presentCodes.length) * 100));
+  // Count distinct assigned letters so duplicate-letter mistakes NEVER credit bogus progress
+  const uniqueAssigned = new Set<string>();
+  for (const c of presentCodes) {
+    const ch = state.assignments[c];
+    if (ch) uniqueAssigned.add(ch);
+  }
+  return Math.min(95, Math.round((uniqueAssigned.size / presentCodes.length) * 100));
 }
 
 export function computeCodewordKeyboardStates(

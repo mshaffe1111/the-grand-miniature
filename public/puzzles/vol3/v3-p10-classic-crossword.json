@@ -1,0 +1,195 @@
+{
+  "id": "v3-p10-classic-crossword",
+  "kind": "classic-crossword",
+  "title": "Conservatory 7\u00d77 Finale",
+  "authorNote": "Four crisp seven-letter marquees closing the trilogy\u2014zero Vol 1 or Vol 2 repeats.",
+  "rows": 7,
+  "cols": 7,
+  "solutionGrid": [
+    "BOO#FAN",
+    "EAR#EGO",
+    "DRESSER",
+    "##GUT##",
+    "FRAMING",
+    "ION#VIA",
+    "TWO#EBB"
+  ],
+  "clues": [
+    {
+      "number": 1,
+      "direction": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "BOO",
+      "clue": "Gallery jeer from the cheap seats\u2014or a sudden fright"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "FAN",
+      "clue": "Pleated opera-box cooler, or a devoted regular"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "EAR",
+      "clue": "Husked sweet-corn cob, or a violinist's pitch sense"
+    },
+    {
+      "number": 8,
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "EGO",
+      "clue": "Backstage vanity that refuses to share top billing"
+    },
+    {
+      "number": 9,
+      "direction": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "DRESSER",
+      "clue": "Theater wardrobe attendant, or a walnut chest of drawers"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "GUT",
+      "clue": "Instinctive hunch trusted before running the numbers"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "FRAMING",
+      "clue": "Setting an etching under glass\u2014or pinning a felony on a patsy"
+    },
+    {
+      "number": 16,
+      "direction": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "ION",
+      "clue": "Atom short an electron\u2014or carrying a spare"
+    },
+    {
+      "number": 17,
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "VIA",
+      "clue": "By way of, on a stamped railway timetable"
+    },
+    {
+      "number": 18,
+      "direction": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "TWO",
+      "clue": "Minimum headcount for a tango or a conspiracy"
+    },
+    {
+      "number": 19,
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "EBB",
+      "clue": "Tidal retreat\u2014or what enthusiasm does by hour three"
+    },
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "BED",
+      "clue": "Oyster colony's floor, or a manicured tulip plot"
+    },
+    {
+      "number": 2,
+      "direction": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "OAR",
+      "clue": "Sculler's ash shaft resting in a brass lock"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "OREGANO",
+      "clue": "Pungent Aegean herb essential to Greek salads and pizza"
+    },
+    {
+      "number": 4,
+      "direction": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "FESTIVE",
+      "clue": "Strung with lanterns and champagne-ready for a gala"
+    },
+    {
+      "number": 5,
+      "direction": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "AGE",
+      "clue": "What Barolo, cheddar, and vintage vinyl all demand"
+    },
+    {
+      "number": 6,
+      "direction": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "NOR",
+      "clue": "Neither's non-negotiable partner in formal prose"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SUM",
+      "clue": "Bottom-line ledger tally\u2014or the whole of its parts"
+    },
+    {
+      "number": 12,
+      "direction": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "FIT",
+      "clue": "Mayfair tailoring standard, or an abrupt tantrum"
+    },
+    {
+      "number": 13,
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "ROW",
+      "clue": "Tier of balcony stalls, or a loud parlor quarrel"
+    },
+    {
+      "number": 14,
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "NIB",
+      "clue": "Split gold point at the business end of a fountain pen"
+    },
+    {
+      "number": 15,
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "GAB",
+      "clue": "Gift associated with the Blarney Stone and loquacious hosts"
+    }
+  ]
+}

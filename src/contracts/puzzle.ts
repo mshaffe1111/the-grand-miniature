@@ -25,7 +25,13 @@ export type PuzzleKind =
   | 'cryptogram'
   | 'codeword'
   | 'word-ladder'
-  | 'maze-zip';
+  | 'maze-zip'
+  | 'letter-wheel'
+  | 'clockwork-bridges'
+  | 'gilded-calcudoku'
+  | 'lantern-gallery'
+  | 'cross-wordle'
+  | 'clockwork-jumble';
 
 export type ViewportMode = 'portrait-tight' | 'portrait' | 'landscape' | 'desktop';
 
@@ -46,6 +52,8 @@ export interface ShellKeyboardSpec {
   primaryActionId?: 'ENTER' | 'TOGGLE_DIR' | 'NEXT_CLUE' | 'PREV_CLUE' | 'CHECK';
   /** Logic pad mode (e.g., Nonogram fill/cross or Sudoku 1-9) */
   logicMode?: 'nonogram' | 'sudoku-6' | 'sudoku-9' | 'queens' | 'murdle';
+  /** Optional exact maximum digit for PaperLogicPad (e.g., 5 for a 5×5 Calcudoku so no dead '6' renders) */
+  maxDigit?: number;
   activeLogicTool?: 'fill' | 'mark' | 'pencil' | 'erase';
   /** Coloring palette for pencil-tray mode */
   palette?: ColoringSwatch[];
@@ -555,6 +563,163 @@ export interface CodewordData {
   /** 2-3 starter letters revealed across the whole grid at start */
   starterLetters: string[];
   flavorNote: string;
+  /** Optional multi-board replay pack for Codeword */
+  boards?: Array<Omit<CodewordData, 'boards'>>;
+}
+
+export interface LetterWheelRankDef {
+  id: string;
+  label: string;
+  /** Fraction of max hive score required (0..1) */
+  thresholdRatio: number;
+}
+
+export interface LetterWheelHive {
+  id: string;
+  order?: number;
+  title: string;
+  center: string;
+  outer: string[];
+  featuredPangrams: string[];
+  flavorNote?: string;
+  /** Validated word list; optional in raw manifest JSON when hydrated from engine word bank */
+  validWords?: string[];
+}
+
+export interface LetterWheelData {
+  id: string;
+  kind: 'letter-wheel';
+  title: string;
+  subtitle?: string;
+  ranks?: Array<{ id: string; label: string; thresholdRatio?: number }>;
+  pangramToast?: string;
+  hives: LetterWheelHive[];
+}
+
+export interface ClockworkIsland {
+  id: number;
+  r: number;
+  c: number;
+  /** Required brass strut count (1..8) */
+  target: number;
+}
+
+export interface ClockworkSolutionBridge {
+  from: number;
+  to: number;
+  count: 1 | 2;
+}
+
+export interface ClockworkBridgesData {
+  id: string;
+  kind: 'clockwork-bridges';
+  order?: number;
+  difficulty?: string;
+  title: string;
+  subtitle: string;
+  rows: number;
+  cols: number;
+  islands: ClockworkIsland[];
+  solutionBridges: ClockworkSolutionBridge[];
+  revealToast?: string;
+  /** Optional multi-board seed pack (e.g. all 8 Brass Arcade boards) */
+  boards?: Array<Omit<ClockworkBridgesData, 'boards'>>;
+}
+
+export interface CalcudokuCage {
+  id: string;
+  op: string;
+  target: number;
+  cells: [number, number][];
+}
+
+export interface GildedCalcudokuData {
+  id: string;
+  kind: 'gilded-calcudoku';
+  order?: number;
+  difficulty?: string;
+  title: string;
+  subtitle: string;
+  /** 5 (5x5) or 6 (6x6) */
+  size: number;
+  cages: CalcudokuCage[];
+  solution: number[][];
+  revealToast?: string;
+  /** Optional multi-board seed pack (e.g. all 8 Brass Arcade boards) */
+  boards?: Array<Omit<GildedCalcudokuData, 'boards'>>;
+}
+
+export interface LanternGalleryData {
+  id: string;
+  kind: 'lantern-gallery';
+  order?: number;
+  difficulty?: string;
+  title: string;
+  subtitle: string;
+  rows: number;
+  cols: number;
+  /** '.' = open floor, '#' = unnumbered stone pillar, '0'..'4' = numbered pillar */
+  grid: string[];
+  /** Canonical unique solution coordinates: [row, col] */
+  solutionLanterns: [number, number][];
+  revealToast?: string;
+  /** Optional multi-board seed pack (e.g. all 8 Brass Arcade boards) */
+  boards?: Array<Omit<LanternGalleryData, 'boards'>>;
+}
+
+export interface CrossWordleClueEntry {
+  row?: number;
+  col?: number;
+  word: string;
+  clue: string;
+}
+
+export interface CrossWordleData {
+  id: string;
+  kind: 'cross-wordle';
+  order?: number;
+  difficulty?: string;
+  title: string;
+  subtitle: string;
+  rows: number;
+  cols: number;
+  screwCells: [number, number][];
+  lockedAnchorCells?: [number, number][];
+  parSwaps: number;
+  minSwaps: number;
+  startGrid: string[];
+  initialFeedback?: string[];
+  solutionGrid: string[];
+  words: {
+    across: CrossWordleClueEntry[];
+    down: CrossWordleClueEntry[];
+  };
+  revealToast?: string;
+  /** Optional multi-board seed pack (e.g. all 8 Brass Arcade boards) */
+  boards?: Array<Omit<CrossWordleData, 'boards'>>;
+}
+
+export interface JumbleWordItem {
+  word: string;
+  scrambled: string;
+  circledIndices: number[];
+}
+
+export interface ClockworkJumbleData {
+  id: string;
+  kind: 'clockwork-jumble';
+  order?: number;
+  difficulty?: string;
+  title: string;
+  riddleSetup: string;
+  punchlinePrompt: string;
+  punchlineAnswer: string;
+  punchlinePattern: number[];
+  words: JumbleWordItem[];
+  circledLetterBank: string;
+  revealToast?: string;
+  /** Optional multi-board seed pack (e.g. all 8 Brass Arcade boards) */
+  boards?: Array<Omit<ClockworkJumbleData, 'boards'>>;
 }
 
 /** Subpath-safe URL resolver (fixes GX-01 root-relative /assets bug for GitHub Pages) */

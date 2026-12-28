@@ -176,9 +176,15 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
     };
     const submitBtn = () => container.querySelector<HTMLButtonElement>('[data-wheel-submit="true"]')!;
 
-    // Tap RAINBOW -> Pangram celebration + success_chime!
+    // Portrait renders crisp editorial "Found Words (0)" collector header strip below rank bar
+    const foundHeader = container.querySelector('[data-wheel-found-header="true"]');
+    expect(foundHeader).not.toBeNull();
+    expect(foundHeader?.textContent).toContain('Found Words (0)');
+
+    // Tap RAINBOW -> Pangram celebration + success_chime + Found Words (1)!
     for (const ch of 'RAINBOW') clickLetter(ch);
     act(() => submitBtn().click());
+    expect(container.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain('Found Words (1)');
     expect(container.querySelector('[data-pangram-chip="true"]')?.textContent).toContain('RAINBOW');
     expect(onPlayFoley).toHaveBeenCalledWith('success_chime');
 
@@ -204,6 +210,94 @@ describe('Volume 2 Game: Letter Wheel / Beehive', () => {
     // Non-spoiler Hint works cleanly via Shell handle
     act(() => handle!.requestHint());
     expect(container.querySelector('[data-wheel-toast="true"]')?.textContent).toContain('Hint:');
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('LetterWheelView Landscape integrates rank/hive progress header into the right-hand panel and suppresses detached context strip', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const onContextStripChange = vi.fn();
+    const vol2Data = getLetterWheelSeedData();
+
+    act(() => {
+      root.render(
+        React.createElement(LetterWheelView, {
+          puzzle: vol2Data,
+          savedState: null,
+          solved: false,
+          viewportMode: 'landscape',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    // Detached Shell context strip MUST be suppressed in Landscape
+    expect(onContextStripChange).toHaveBeenCalledWith(null);
+    // Integrated rank/progress header lives cleanly inside the right-hand workbench panel
+    const panel = container.querySelector('[data-wheel-workbench-panel="true"]');
+    expect(panel).not.toBeNull();
+    const header = panel?.querySelector('[data-wheel-landscape-header="true"]');
+    expect(header).not.toBeNull();
+    expect(header?.textContent).toContain(`#1/${vol2Data.hives.length}`);
+    expect(panel?.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain('Found Words (0)');
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('LetterWheelView Portrait-Tight mastered state compacts wheel while keeping >=44px tap targets, renders Next Hive, and avoids duplicate word-count tallies', () => {
+    const vol2Data = getLetterWheelSeedData();
+    const hive0 = vol2Data.hives[0];
+    const masteredState = {
+      hiveIndex: 0,
+      outerOrder: [...hive0.outer],
+      currentInput: '',
+      foundWords: [...hive0.validWords].slice(0, 140),
+      hintsUsed: 0,
+      solvedNotified: true,
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(LetterWheelView, {
+          puzzle: vol2Data,
+          savedState: masteredState,
+          solved: true,
+          viewportMode: 'portrait-tight',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const centerBtn = container.querySelector<HTMLButtonElement>('[data-wheel-center]')!;
+    expect(parseInt(centerBtn.style.width, 10)).toBeGreaterThanOrEqual(44);
+    expect(parseInt(centerBtn.style.height, 10)).toBeGreaterThanOrEqual(44);
+    expect(container.querySelector('[data-wheel-next="true"]')?.textContent).toContain('Next Hive (2/');
+    expect(container.querySelector('[data-wheel-rank]')?.textContent).toContain('pangrams');
+    expect(container.querySelector('[data-wheel-found-header="true"]')?.textContent).toContain(
+      `Found Words (${masteredState.foundWords.length})`,
+    );
 
     act(() => root.unmount());
     container.remove();

@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import type { QueensData } from '../../src/contracts';
+// @vitest-environment jsdom
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { describe, expect, it, vi } from 'vitest';
+import type { KeyboardInputChannel, QueensData } from '../../src/contracts';
+import { QueensView } from '../../src/puzzles/queens/QueensView';
 import {
   applyQueensDragMark,
   applyQueensHint,
@@ -13,6 +17,13 @@ import {
   toggleQueensAutoCross,
   undoQueens,
 } from '../../src/puzzles/queens/engine';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const NOOP_CHANNEL: KeyboardInputChannel = {
+  subscribe: () => () => undefined,
+  emit: () => undefined,
+};
 
 // Valid 4x4 Queens board with 4 distinct regions and unique non-touching solution [1, 3, 0, 2]
 const SAMPLE_QUEENS: QueensData = {
@@ -91,5 +102,77 @@ describe('Queens Engine (×-First Cycle, Auto-×, Clashes & Drag Paint)', () => 
     }
     expect(isQueensSolved(s, SAMPLE_QUEENS)).toBe(true);
     expect(computeQueensProgressPercent(s, SAMPLE_QUEENS)).toBe(100);
+  });
+
+  it('[P1-MAJOR-V2P05] exposes explicit placed state in gridcell aria-label and distinct hue/pattern separation for pink vs peach regions', () => {
+    const SIX_REGION_QUEENS: QueensData = {
+      id: 'test-queens-6-regions',
+      kind: 'queens',
+      title: 'Six-Isle Atoll',
+      subtitle: 'Place 1 crown per row, col, and color.',
+      size: 6,
+      regions: [
+        [0, 0, 1, 1, 2, 2],
+        [0, 0, 1, 1, 2, 2],
+        [3, 3, 4, 4, 5, 5],
+        [3, 3, 4, 4, 5, 5],
+        [3, 3, 4, 4, 5, 5],
+        [0, 0, 1, 1, 2, 2],
+      ],
+      regionHexes: ['#F6E3B4', '#CEE6D7', '#CBE4E4', '#F3D3CE', '#E0D4EA', '#F8DEC9'],
+      solutionCols: [1, 3, 5, 0, 2, 4],
+      flavorNote: 'Crowned!',
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        React.createElement(QueensView, {
+          puzzle: SIX_REGION_QUEENS,
+          savedState: null,
+          solved: false,
+          viewportMode: 'portrait',
+          keyboardChannel: NOOP_CHANNEL,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange: vi.fn(),
+          onCapabilitiesChange: vi.fn(),
+          onContextStripChange: vi.fn(),
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: vi.fn(),
+        }),
+      );
+    });
+
+    const cell00 = container.querySelector<HTMLButtonElement>('[data-queens-cell="0:0"]')!;
+    expect(cell00.getAttribute('aria-label')).toContain(', empty');
+
+    // Tap 1 (pointerdown + pointerup) -> marked X
+    act(() => {
+      cell00.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+      window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    });
+    expect(cell00.getAttribute('aria-label')).toContain(', marked X');
+
+    // Tap 2 -> crown placed
+    act(() => {
+      cell00.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+      window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    });
+    expect(cell00.getAttribute('aria-label')).toContain(', crown placed');
+
+    // Pink (region 3) vs Peach (region 5) have clearly distinct background colors AND distinct engraving patterns!
+    const pinkCell = container.querySelector<HTMLButtonElement>('[data-queens-region="3"]')!;
+    const peachCell = container.querySelector<HTMLButtonElement>('[data-queens-region="5"]')!;
+    expect(pinkCell.style.backgroundColor).not.toBe(peachCell.style.backgroundColor);
+    expect(pinkCell.style.backgroundImage).not.toBe('none');
+    expect(peachCell.style.backgroundImage).not.toBe('none');
+    expect(pinkCell.style.backgroundImage).not.toBe(peachCell.style.backgroundImage);
+
+    act(() => root.unmount());
+    container.remove();
   });
 });

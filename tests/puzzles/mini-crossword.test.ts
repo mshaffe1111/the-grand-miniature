@@ -2,7 +2,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
-import type { KeyboardInputChannel, MiniCrosswordData } from '../../src/contracts';
+import type { KeyboardInputChannel, MiniCrosswordData, PuzzleEngineHandle } from '../../src/contracts';
 import { MiniCrosswordView } from '../../src/puzzles/mini-crossword/MiniCrosswordView';
 import {
   applyMiniCrosswordHint,
@@ -219,6 +219,115 @@ describe('Mini Crossword Engine', () => {
     expect(jumpedState.activeRow).toBe(0);
     expect(jumpedState.activeCol).toBe(2);
     expect(jumpedState.direction).toBe('down');
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('locks [P0-BLOCKER-P11-SOFTLOCK]: Play Again after solving restores QWERTY keyboard, non-green cells, active clue, and canHint: true', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const noopChannel: KeyboardInputChannel = {
+      subscribe: () => () => undefined,
+      emit: () => undefined,
+    };
+    const onKeyboardSpecChange = vi.fn();
+    const onCapabilitiesChange = vi.fn();
+    const onContextStripChange = vi.fn();
+    let handle: PuzzleEngineHandle | null = null;
+
+    const solvedEntries = SAMPLE_MINI.solutionGrid.map((row) =>
+      row.split('').map((ch) => (ch === '#' ? '' : ch)),
+    );
+    const solvedState = {
+      ...createInitialMiniCrosswordState(SAMPLE_MINI),
+      entries: solvedEntries,
+    };
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    // 1. Mount solved Classic/Mini Crossword -> QWERTY hidden, canHint false, cells green
+    act(() => {
+      root.render(
+        React.createElement(MiniCrosswordView, {
+          key: 'cw-softlock-1',
+          puzzle: SAMPLE_MINI,
+          savedState: solvedState,
+          solved: true,
+          viewportMode: 'portrait',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange,
+          onCapabilitiesChange,
+          onContextStripChange,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]?.kind).toBe('none');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(false);
+
+    // 2. Shell triggers Play Again (handle.reset()) while solved prop is STILL true -> ZERO softlock!
+    act(() => {
+      handle!.reset();
+    });
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]?.kind).toBe('qwerty');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
+    expect(onContextStripChange.mock.calls.at(-1)?.[0]?.label).toBe('1A');
+    const cellsAfterReset = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="gridcell"]'));
+    expect(cellsAfterReset.every((c) => c.style.backgroundColor !== 'rgb(214, 236, 223)')).toBe(true);
+
+    // 3. Also test Shell deleting savedState directly (solved -> null) on a fresh solved mount!
+    act(() => {
+      root.render(
+        React.createElement(MiniCrosswordView, {
+          key: 'cw-softlock-2',
+          puzzle: SAMPLE_MINI,
+          savedState: solvedState,
+          solved: true,
+          viewportMode: 'portrait',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange,
+          onCapabilitiesChange,
+          onContextStripChange,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]?.kind).toBe('none');
+    act(() => {
+      root.render(
+        React.createElement(MiniCrosswordView, {
+          key: 'cw-softlock-2',
+          puzzle: SAMPLE_MINI,
+          savedState: null,
+          solved: true,
+          viewportMode: 'portrait',
+          keyboardChannel: noopChannel,
+          onStateChange: vi.fn(),
+          onKeyboardSpecChange,
+          onCapabilitiesChange,
+          onContextStripChange,
+          onPlayFoley: vi.fn(),
+          onSolved: vi.fn(),
+          registerHandle: (h) => {
+            handle = h;
+          },
+        }),
+      );
+    });
+    expect(onKeyboardSpecChange.mock.calls.at(-1)?.[0]?.kind).toBe('qwerty');
+    expect(onCapabilitiesChange.mock.calls.at(-1)?.[0]?.canHint).toBe(true);
 
     act(() => root.unmount());
     container.remove();

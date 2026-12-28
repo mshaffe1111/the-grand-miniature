@@ -1,0 +1,982 @@
+/**
+ * Milestone Game #35: Brass Nurikabe (Classic Nikoli Islands in the Stream)
+ * Mathematically Proven Unique Seed Bank
+ *
+ * All 8 boards (3x 5x5 Breezy, 3x 6x6 Medium, 2x 7x7 Spicy) are double-certified
+ * via exact constraint-propagating Nikoli solver (forward + reverse branching) to
+ * have EXACTLY ONE valid solution (solutionCount === 1) under all 4 Nikoli laws:
+ *  1. Every island contains exactly 1 clue cell and has exact orthogonal area N.
+ *  2. Zero 2x2 water pools anywhere on the chart.
+ *  3. All water tiles form ONE single orthogonally connected stream.
+ *  4. Zero unnumbered orphan islands.
+ */
+
+export type NurikabeCoord = readonly [number, number];
+export type NurikabeClue = readonly [number, number, number]; // [row, col, islandArea]
+
+export interface BrassNurikabeBoard {
+  id: string;
+  difficulty: 'easy' | 'medium' | 'spicy';
+  title: string;
+  subtitle: string;
+  size: number;
+  /** Fixed island clues as [row, col, area] */
+  clues: NurikabeClue[];
+  /** Canonical unique solution water tile coordinates [row, col] */
+  solutionWater: NurikabeCoord[];
+  revealToast?: string;
+}
+
+export interface BrassNurikabeData extends BrassNurikabeBoard {
+  kind?: 'brass-nurikabe';
+  boards?: BrassNurikabeBoard[];
+}
+
+export const BRASS_NURIKABE_SEED_BOARDS: readonly BrassNurikabeBoard[] = [
+  {
+    "id": "bn-01-brass-atoll",
+    "difficulty": "easy",
+    "title": "The Brass Atoll",
+    "subtitle": "Breezy 5×5 Nurikabe—surround the center 1 with sea-glass stream, keep water 2×2-free.",
+    "size": 5,
+    "clues": [
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        4,
+        1,
+        3
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "revealToast": "First archipelago charted—every island exact and one unbroken stream!"
+  },
+  {
+    "id": "bn-02-tidal-ledger",
+    "difficulty": "easy",
+    "title": "Tidal Ledger",
+    "subtitle": "Four distinct islands (2–5) with zero 1-clues—separate neighboring clues with stream.",
+    "size": 5,
+    "clues": [
+      [
+        0,
+        3,
+        3
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        3,
+        5
+      ],
+      [
+        4,
+        0,
+        4
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "revealToast": "Tidal Ledger balanced—clean channels and zero pooled water!"
+  },
+  {
+    "id": "bn-03-lantern-shoals",
+    "difficulty": "easy",
+    "title": "Lantern Shoals",
+    "subtitle": "Carve three matching 3-tile islands without letting any stream corner pool into 2×2.",
+    "size": 5,
+    "clues": [
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        4,
+        3,
+        3
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "revealToast": "Lantern Shoals lit—every channel flowing smooth!"
+  },
+  {
+    "id": "bn-04-channel-chart",
+    "difficulty": "medium",
+    "title": "Channel Chart",
+    "subtitle": "Classic 6×6 Nurikabe—spot the narrow strait between twin 1-beacons first.",
+    "size": 6,
+    "clues": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        5,
+        1,
+        4
+      ],
+      [
+        5,
+        4,
+        4
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "revealToast": "Channel Chart verified—all seven islands cleanly ringed!"
+  },
+  {
+    "id": "bn-05-canal-folio",
+    "difficulty": "medium",
+    "title": "Canal Folio",
+    "subtitle": "Thread one sweeping central stream between northern headlands and a 3-tile cove.",
+    "size": 6,
+    "clues": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        4,
+        4
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        5,
+        2
+      ],
+      [
+        5,
+        1,
+        3
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "revealToast": "Canal Folio stamped—unbroken sea-glass tide across 36 squares!"
+  },
+  {
+    "id": "bn-06-brass-archipelago",
+    "difficulty": "medium",
+    "title": "Brass Archipelago",
+    "subtitle": "Pair twin center beacons to anchor the stream, then dot confirmed island extensions.",
+    "size": 6,
+    "clues": [
+      [
+        0,
+        4,
+        3
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        3,
+        0,
+        4
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        5,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "revealToast": "Brass Archipelago mapped—zero orphans, zero 2×2 pools!"
+  },
+  {
+    "id": "bn-07-grand-estuary",
+    "difficulty": "spicy",
+    "title": "Grand Estuary",
+    "subtitle": "Spicy 7×7 master chart—interlocking islands from 1 to 5 sharing one winding tide.",
+    "size": 7,
+    "clues": [
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        1,
+        5,
+        4
+      ],
+      [
+        2,
+        2,
+        5
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        6,
+        0,
+        2
+      ],
+      [
+        6,
+        2,
+        1
+      ],
+      [
+        6,
+        4,
+        2
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "revealToast": "Grand Estuary mastered—forty-nine chart squares in pure harmony!"
+  },
+  {
+    "id": "bn-08-royal-nurikabe",
+    "difficulty": "spicy",
+    "title": "The Royal Nurikabe",
+    "subtitle": "Our flagship 7×7 collector's archipelago—dual canals, three 4-islands, pure deduction.",
+    "size": 7,
+    "clues": [
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        3
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        5,
+        3
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        4,
+        6,
+        4
+      ],
+      [
+        5,
+        4,
+        4
+      ]
+    ],
+    "solutionWater": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "revealToast": "The Royal Nurikabe stands certified—master cartographer's seal!"
+  }
+];

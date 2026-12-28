@@ -7,6 +7,7 @@ import {
   type QueensData,
 } from '../../contracts';
 import { getQueensWitLine } from '../shared/livingWorldWit';
+import { getVol2QueensReplayPool } from '../shared/vol2ReplayBank';
 import {
   applyQueensDragMark,
   applyQueensHint,
@@ -28,10 +29,67 @@ import {
 
 const CLASH_GRACE_MS = 280;
 
+/**
+ * High-contrast, colorblind-safe editorial gouache region swatches & subtle engraving micro-patterns.
+ * Guarantees crisp hue separation (especially cool Rose Pink vs. warm Apricot Peach) AND >= 7:1
+ * WCAG AAA contrast under #1C1B19 brass-crown ink across every Queens 6×6 and 7×7 board.
+ */
+const QUEENS_DISTINCT_PALETTE: ReadonlyArray<{
+  bg: string;
+  pattern?: string;
+  patternSize?: string;
+}> = [
+  // 0: Warm Butter Gold
+  { bg: '#F6DE9B' },
+  // 1: Fresh Meadow Sage (diagonal hatch)
+  {
+    bg: '#BFE2C4',
+    pattern: 'repeating-linear-gradient(45deg, rgba(28, 72, 42, 0.08) 0 1.5px, transparent 1.5px 8px)',
+  },
+  // 2: Harbor Sky Blue (horizontal ledger rule)
+  {
+    bg: '#B7D9F2',
+    pattern: 'repeating-linear-gradient(0deg, rgba(24, 68, 114, 0.08) 0 1.5px, transparent 1.5px 8px)',
+  },
+  // 3: Cool Rose-Berry Pink (reverse diagonal hatch — unmistakably distinct from Apricot Peach!)
+  {
+    bg: '#F0B6C8',
+    pattern: 'repeating-linear-gradient(-45deg, rgba(134, 34, 72, 0.11) 0 1.5px, transparent 1.5px 7px)',
+  },
+  // 4: Wisteria Lavender (fine stipple dot grid)
+  {
+    bg: '#D5C2EC',
+    pattern: 'radial-gradient(rgba(74, 42, 118, 0.13) 1.2px, transparent 1.2px)',
+    patternSize: '8px 8px',
+  },
+  // 5: Warm Apricot-Terracotta Peach (vertical linen rule — warm orange vs. cool rose pink!)
+  {
+    bg: '#F8C99A',
+    pattern: 'repeating-linear-gradient(90deg, rgba(138, 66, 14, 0.11) 0 1.5px, transparent 1.5px 7px)',
+  },
+  // 6: Seafoam Aqua (spaced cross-stipple)
+  {
+    bg: '#B2E3DC',
+    pattern: 'radial-gradient(rgba(18, 92, 86, 0.12) 1.2px, transparent 1.2px)',
+    patternSize: '9px 9px',
+  },
+  // 7: Periwinkle Slate (diagonal weave)
+  {
+    bg: '#C8CEE8',
+    pattern: 'repeating-linear-gradient(135deg, rgba(44, 54, 108, 0.09) 0 1.5px, transparent 1.5px 8px)',
+  },
+  // 8: Warm Parchment Olive (horizontal dots)
+  {
+    bg: '#DDE2B5',
+    pattern: 'radial-gradient(rgba(78, 86, 26, 0.12) 1.1px, transparent 1.1px)',
+    patternSize: '7px 7px',
+  },
+];
+
 export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   puzzle,
   savedState,
-  solved: externalSolved,
+  solved: _externalSolved,
   viewportMode,
   keyboardChannel,
   onStateChange,
@@ -42,7 +100,14 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   onSolved,
   registerHandle,
 }) => {
-  const [state, setState] = useState<QueensState>(() => hydrateQueensState(puzzle, savedState));
+  const replayPool = useMemo(() => getVol2QueensReplayPool(puzzle), [puzzle]);
+  const [replayIndex, setReplayIndex] = useState<number>(() => {
+    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    return Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+  });
+  const activePuzzle = replayPool[replayIndex] ?? puzzle;
+
+  const [state, setState] = useState<QueensState>(() => hydrateQueensState(activePuzzle, savedState));
   const [liveGrid, setLiveGrid] = useState<QueensCell[][] | null>(null);
   const [visibleConflicts, setVisibleConflicts] = useState<Set<string>>(() => new Set());
   const [hintPulse, setHintPulse] = useState<{ row: number; col: number } | null>(null);
@@ -51,11 +116,16 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
 
   const stateRef = useRef(state);
   stateRef.current = state;
+  const activePuzzleRef = useRef(activePuzzle);
+  activePuzzleRef.current = activePuzzle;
+  const replayIndexRef = useRef(replayIndex);
+  replayIndexRef.current = replayIndex;
   const liveGridRef = useRef<QueensCell[][] | null>(null);
   const clashTimerRef = useRef<number | null>(null);
-  const solvedFiredRef = useRef(externalSolved);
+  const solvedFiredRef = useRef(isQueensSolved(state, activePuzzle));
   const milestoneFlagsRef = useRef({ first: false, half: false });
   const startedAtRef = useRef(Date.now());
+  const prevSavedStateRef = useRef<QueensState | null | undefined>(savedState);
 
   const dragRef = useRef<{
     active: boolean;
@@ -67,25 +137,61 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   } | null>(null);
 
   useEffect(() => {
-    const next = hydrateQueensState(puzzle, savedState);
+    const savedIdx = (savedState as (QueensState & { replayIndex?: number }) | null)?.replayIndex ?? 0;
+    const clampedIdx = Math.min(Math.max(0, savedIdx), Math.max(0, replayPool.length - 1));
+    const targetBoard = replayPool[clampedIdx] ?? puzzle;
+    setReplayIndex(clampedIdx);
+    replayIndexRef.current = clampedIdx;
+    activePuzzleRef.current = targetBoard;
+    const next = hydrateQueensState(targetBoard, savedState);
     setState(next);
     stateRef.current = next;
     setLiveGrid(null);
     liveGridRef.current = null;
-    setVisibleConflicts(findQueensConflicts(next.grid, puzzle));
+    setVisibleConflicts(findQueensConflicts(next.grid, targetBoard));
     setHintPulse(null);
     setWitToast('');
     setCelebrating(false);
-    solvedFiredRef.current = externalSolved || isQueensSolved(next, puzzle);
+    solvedFiredRef.current = isQueensSolved(next, targetBoard);
     milestoneFlagsRef.current = { first: false, half: false };
     startedAtRef.current = Date.now();
+    prevSavedStateRef.current = savedState;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.id]);
 
+  // Guard against external Shell Clear Page / Play Again deleting savedState directly
+  useEffect(() => {
+    const prevSaved = prevSavedStateRef.current;
+    prevSavedStateRef.current = savedState;
+    const puz = activePuzzleRef.current;
+    const hasProgress =
+      stateRef.current.undoStack.length > 0 ||
+      isQueensSolved(stateRef.current, puz) ||
+      solvedFiredRef.current ||
+      replayIndexRef.current > 0;
+    if (prevSaved != null && savedState == null && hasProgress) {
+      solvedFiredRef.current = false;
+      milestoneFlagsRef.current = { first: false, half: false };
+      setCelebrating(false);
+      setLiveGrid(null);
+      liveGridRef.current = null;
+      setVisibleConflicts(new Set());
+      setHintPulse(null);
+      setWitToast('');
+      startedAtRef.current = Date.now();
+      setReplayIndex(0);
+      replayIndexRef.current = 0;
+      activePuzzleRef.current = puzzle;
+      const fresh = createInitialQueensState(puzzle);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [puzzle, savedState]);
+
   // 280ms grace delay before displaying crown clash crosshatching (prevents flash mid double-tap!)
   const rawConflicts = useMemo(
-    () => findQueensConflicts(state.grid, puzzle),
-    [puzzle, state.grid],
+    () => findQueensConflicts(state.grid, activePuzzle),
+    [activePuzzle, state.grid],
   );
 
   useEffect(() => {
@@ -108,15 +214,21 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   }, [onPlayFoley, rawConflicts]);
 
   const activeGrid = liveGrid ?? state.grid;
-  const isSolvedNow = externalSolved || isQueensSolved(state, puzzle);
+  const isSolvedNow = isQueensSolved(state, activePuzzle);
 
   const persistState = useCallback(
-    (next: QueensState) => {
+    (next: QueensState, boardOverride?: QueensData, idxOverride?: number) => {
+      const targetBoard = boardOverride ?? activePuzzleRef.current;
+      const targetIdx = idxOverride ?? replayIndexRef.current;
+      const envelope =
+        targetIdx > 0
+          ? ({ ...next, replayIndex: targetIdx } as QueensState)
+          : next;
       stateRef.current = next;
       setState(next);
-      onStateChange(next, computeQueensProgressPercent(next, puzzle));
+      onStateChange(envelope, computeQueensProgressPercent(next, targetBoard));
 
-      if (isQueensSolved(next, puzzle)) {
+      if (isQueensSolved(next, targetBoard)) {
         if (!solvedFiredRef.current) {
           solvedFiredRef.current = true;
           setCelebrating(true);
@@ -125,7 +237,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             puzzleId: puzzle.id,
             elapsedMs: Date.now() - startedAtRef.current,
             hintsUsed: next.hintsUsed,
-            summaryLine: getQueensWitLine(puzzle.id, 'solved') ?? puzzle.flavorNote,
+            summaryLine: getQueensWitLine(targetBoard.id, 'solved') ?? targetBoard.flavorNote,
           });
         }
       } else {
@@ -133,17 +245,17 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
         setCelebrating(false);
         let placed = 0;
         for (const row of next.grid) for (const v of row) if (v === 2) placed++;
-        const halfTarget = Math.ceil(puzzle.size / 2);
+        const halfTarget = Math.ceil(targetBoard.size / 2);
         if (placed === 1 && !milestoneFlagsRef.current.first) {
           milestoneFlagsRef.current.first = true;
-          const line = getQueensWitLine(puzzle.id, 'firstCrown');
+          const line = getQueensWitLine(targetBoard.id, 'firstCrown');
           if (line) {
             setWitToast(line);
             window.setTimeout(() => setWitToast((c) => (c === line ? '' : c)), 2800);
           }
         } else if (placed >= halfTarget && !milestoneFlagsRef.current.half) {
           milestoneFlagsRef.current.half = true;
-          const line = getQueensWitLine(puzzle.id, 'halfway');
+          const line = getQueensWitLine(targetBoard.id, 'halfway');
           if (line) {
             setWitToast(line);
             window.setTimeout(() => setWitToast((c) => (c === line ? '' : c)), 2800);
@@ -151,8 +263,28 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
         }
       }
     },
-    [onPlayFoley, onSolved, onStateChange, puzzle],
+    [onPlayFoley, onSolved, onStateChange, puzzle.id],
   );
+
+  const handlePlayBonusBoard = useCallback(() => {
+    if (replayPool.length <= 1) return;
+    const nextIdx = (replayIndexRef.current + 1) % replayPool.length;
+    const nextBoard = replayPool[nextIdx] ?? puzzle;
+    solvedFiredRef.current = false;
+    milestoneFlagsRef.current = { first: false, half: false };
+    setCelebrating(false);
+    setLiveGrid(null);
+    liveGridRef.current = null;
+    setVisibleConflicts(new Set());
+    setHintPulse(null);
+    setWitToast('');
+    startedAtRef.current = Date.now();
+    setReplayIndex(nextIdx);
+    replayIndexRef.current = nextIdx;
+    activePuzzleRef.current = nextBoard;
+    onPlayFoley('page_flip');
+    persistState(createInitialQueensState(nextBoard), nextBoard, nextIdx);
+  }, [onPlayFoley, persistState, puzzle, replayPool]);
 
   // Publish Shell PaperLogicPad spec (queens)
   useEffect(() => {
@@ -180,34 +312,35 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
 
   // Crisp <= 65 char Context Strip (wired with Vol. 2 nautical archipelago wit!)
   useEffect(() => {
+    const boardTag = replayPool.length > 1 ? ` · #${replayIndex + 1}/${replayPool.length}` : '';
     if (isSolvedNow) {
       onContextStripChange({
-        label: 'QUEENS SOLVED',
-        text: getQueensWitLine(puzzle.id, 'solved') ?? 'Every region crowned with zero clashes!',
-        counter: `${puzzle.size} / ${puzzle.size} ♛`,
+        label: `QUEENS SOLVED${boardTag}`,
+        text: getQueensWitLine(activePuzzle.id, 'solved') ?? activePuzzle.flavorNote ?? 'Every region crowned with zero clashes!',
+        counter: `${activePuzzle.size} / ${activePuzzle.size} ♛`,
       });
     } else if (visibleConflicts.size > 0) {
       onContextStripChange({
         label: 'CLASH!',
         text:
-          getQueensWitLine(puzzle.id, 'touchClash') ??
+          getQueensWitLine(activePuzzle.id, 'touchClash') ??
           'Crowns cannot share a row, col, region, or corner.',
-        counter: `${crownCount} / ${puzzle.size} ♛`,
+        counter: `${crownCount} / ${activePuzzle.size} ♛`,
       });
     } else if (witToast) {
       onContextStripChange({
-        label: 'QUEENS',
+        label: `QUEENS${boardTag}`,
         text: witToast,
-        counter: `${crownCount} / ${puzzle.size} ♛`,
+        counter: `${crownCount} / ${activePuzzle.size} ♛`,
       });
     } else {
       onContextStripChange({
-        label: 'QUEENS',
+        label: `QUEENS${boardTag}`,
         text: '1 ♛ per row, col & color — never touching.',
-        counter: `${crownCount} / ${puzzle.size} ♛`,
+        counter: `${crownCount} / ${activePuzzle.size} ♛`,
       });
     }
-  }, [crownCount, isSolvedNow, onContextStripChange, puzzle.id, puzzle.size, visibleConflicts.size, witToast]);
+  }, [activePuzzle.flavorNote, activePuzzle.id, activePuzzle.size, crownCount, isSolvedNow, onContextStripChange, replayIndex, replayPool.length, visibleConflicts.size, witToast]);
 
   useEffect(() => {
     return keyboardChannel.subscribe((ev) => {
@@ -224,8 +357,9 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
   useEffect(() => {
     registerHandle({
       requestHint() {
-        if (solvedFiredRef.current) return;
-        const { state: next, cell } = applyQueensHint(stateRef.current, puzzle);
+        const puz = activePuzzleRef.current;
+        if (isQueensSolved(stateRef.current, puz)) return;
+        const { state: next, cell } = applyQueensHint(stateRef.current, puz);
         if (cell) {
           onPlayFoley('hint_rustle');
           setHintPulse(cell);
@@ -234,34 +368,35 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
         }
       },
       undo() {
-        const next = undoQueens(stateRef.current, puzzle);
+        const next = undoQueens(stateRef.current, activePuzzleRef.current);
         if (next !== stateRef.current) {
           onPlayFoley('pencil_tap');
           persistState(next);
         }
       },
       redo() {
-        const next = redoQueens(stateRef.current, puzzle);
+        const next = redoQueens(stateRef.current, activePuzzleRef.current);
         if (next !== stateRef.current) {
           onPlayFoley('pencil_tap');
           persistState(next);
         }
       },
       reset() {
+        const puz = activePuzzleRef.current;
         solvedFiredRef.current = false;
         setCelebrating(false);
         setVisibleConflicts(new Set());
         setHintPulse(null);
         startedAtRef.current = Date.now();
         onPlayFoley('page_flip');
-        persistState(createInitialQueensState(puzzle));
+        persistState(createInitialQueensState(puz), puz, replayIndexRef.current);
       },
       zoomReset() {
         // Fits natively without zoom
       },
     });
     return () => registerHandle(null);
-  }, [onPlayFoley, persistState, puzzle, registerHandle]);
+  }, [onPlayFoley, persistState, registerHandle]);
 
   const handleCellPointerDown = (
     r: number,
@@ -311,7 +446,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       if (d.moved && liveGridRef.current) {
         const committed = commitQueensGrid(
           stateRef.current,
-          puzzle,
+          activePuzzleRef.current,
           liveGridRef.current,
           d.startSnapshot,
         );
@@ -323,7 +458,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
         setLiveGrid(null);
         const { state: next, placedCrown } = tapQueensCell(
           stateRef.current,
-          puzzle,
+          activePuzzleRef.current,
           d.startRow,
           d.startCol,
         );
@@ -375,7 +510,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
 
   const bezelPadPx = isDesktop ? 7 : isTight || isLandscape ? 3 : 5;
   const maxSide = isDesktop ? 368 : isLandscape ? 244 : isTight ? 304 : 340;
-  const cellPx = Math.floor(maxSide / Math.max(1, puzzle.size));
+  const cellPx = Math.floor(maxSide / Math.max(1, activePuzzle.size));
 
   return (
     <div
@@ -403,7 +538,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            width: `${cellPx * puzzle.size + 4}px`,
+            width: `${cellPx * activePuzzle.size + 4}px`,
             gap: '8px',
           }}
         >
@@ -415,7 +550,7 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
             aria-pressed={state.autoCrossEnabled}
             onClick={() => {
               onPlayFoley('ui_click');
-              persistState(toggleQueensAutoCross(stateRef.current, puzzle));
+              persistState(toggleQueensAutoCross(stateRef.current, activePuzzleRef.current));
             }}
             style={{
               minHeight: '44px',
@@ -452,11 +587,11 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       >
       <div
         role="grid"
-        aria-label={puzzle.title}
+        aria-label={activePuzzle.title}
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${puzzle.size}, ${cellPx}px)`,
-          gridTemplateRows: `repeat(${puzzle.size}, ${cellPx}px)`,
+          gridTemplateColumns: `repeat(${activePuzzle.size}, ${cellPx}px)`,
+          gridTemplateRows: `repeat(${activePuzzle.size}, ${cellPx}px)`,
           width: 'fit-content',
           borderWidth: '2px',
           borderStyle: 'solid',
@@ -466,15 +601,22 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       >
         {activeGrid.map((rowArr, r) =>
           rowArr.map((val, c) => {
-            const reg = puzzle.regions[r][c];
-            const regionBg = puzzle.regionHexes[reg] ?? PRINT_PALETTE.paperWarm;
+            const reg = activePuzzle.regions[r][c];
+            const distinctSwatch = QUEENS_DISTINCT_PALETTE[reg % QUEENS_DISTINCT_PALETTE.length];
+            const regionBg = distinctSwatch?.bg ?? activePuzzle.regionHexes[reg] ?? PRINT_PALETTE.paperWarm;
             const isClash = visibleConflicts.has(`${r},${c}`);
             const isHint = hintPulse?.row === r && hintPulse?.col === c;
-            const wallTop = r > 0 && puzzle.regions[r - 1][c] !== reg;
-            const wallLeft = c > 0 && puzzle.regions[r][c - 1] !== reg;
-            const wallRight = c < puzzle.size - 1 && puzzle.regions[r][c + 1] !== reg;
-            const wallBottom = r < puzzle.size - 1 && puzzle.regions[r + 1][c] !== reg;
+            const wallTop = r > 0 && activePuzzle.regions[r - 1][c] !== reg;
+            const wallLeft = c > 0 && activePuzzle.regions[r][c - 1] !== reg;
+            const wallRight = c < activePuzzle.size - 1 && activePuzzle.regions[r][c + 1] !== reg;
+            const wallBottom = r < activePuzzle.size - 1 && activePuzzle.regions[r + 1][c] !== reg;
             const delayMs = celebrating ? (r + c) * 32 : 0;
+            const cellStateLabel =
+              val === 2
+                ? ', crown placed'
+                : (val === 1 || val === 3) && !isSolvedNow
+                  ? ', marked X'
+                  : ', empty';
 
             return (
               <button
@@ -482,7 +624,8 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                 type="button"
                 role="gridcell"
                 data-queens-cell={`${r}:${c}`}
-                aria-label={`Row ${r + 1} Col ${c + 1} region ${reg + 1}`}
+                data-queens-region={reg}
+                aria-label={`Row ${r + 1} Col ${c + 1} region ${reg + 1}${cellStateLabel}`}
                 onPointerDown={(e) => handleCellPointerDown(r, c, e)}
                 onPointerEnter={() => handleCellPointerEnter(r, c)}
                 style={{
@@ -494,8 +637,8 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                   margin: 0,
                   borderTopWidth: r === 0 ? '0px' : wallTop ? '2px' : '0.5px',
                   borderLeftWidth: c === 0 ? '0px' : wallLeft ? '2px' : '0.5px',
-                  borderRightWidth: c === puzzle.size - 1 ? '0px' : wallRight ? '2px' : '0.5px',
-                  borderBottomWidth: r === puzzle.size - 1 ? '0px' : wallBottom ? '2px' : '0.5px',
+                  borderRightWidth: c === activePuzzle.size - 1 ? '0px' : wallRight ? '2px' : '0.5px',
+                  borderBottomWidth: r === activePuzzle.size - 1 ? '0px' : wallBottom ? '2px' : '0.5px',
                   borderStyle: 'solid',
                   borderTopColor: wallTop ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
                   borderLeftColor: wallLeft ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
@@ -503,6 +646,8 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
                   borderBottomColor: wallBottom ? PRINT_PALETTE.ink : 'rgba(28, 27, 25, 0.22)',
                   borderRadius: 0,
                   backgroundColor: isClash ? '#F9C6BE' : regionBg,
+                  backgroundImage: isClash ? 'none' : distinctSwatch?.pattern ?? 'none',
+                  backgroundSize: !isClash && distinctSwatch?.patternSize ? distinctSwatch.patternSize : undefined,
                   boxShadow: isHint
                     ? `inset 0 0 0 3px ${PRINT_PALETTE.cobalt}`
                     : isClash
@@ -558,14 +703,54 @@ export const QueensView: React.FC<PuzzlePageProps<QueensData, QueensState>> = ({
       {isSolvedNow && (
         <div
           style={{
-            fontSize: '13px',
-            fontWeight: 600,
-            color: PRINT_PALETTE.pressGreen,
-            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px',
             maxWidth: '340px',
           }}
         >
-          {puzzle.flavorNote}
+          <div
+            style={{
+              fontSize: '13px',
+              fontWeight: 600,
+              color: PRINT_PALETTE.pressGreen,
+              textAlign: 'center',
+            }}
+          >
+            {activePuzzle.flavorNote}
+          </div>
+          {replayPool.length > 1 && (
+            <button
+              type="button"
+              data-queens-next="true"
+              onClick={handlePlayBonusBoard}
+              style={{
+                minHeight: '44px',
+                padding: '0 16px',
+                borderTopWidth: '1.5px',
+                borderBottomWidth: '2.5px',
+                borderLeftWidth: '0px',
+                borderRightWidth: '0px',
+                borderStyle: 'solid',
+                borderTopColor: '#C9A045',
+                borderBottomColor: '#735318',
+                borderLeftColor: 'transparent',
+                borderRightColor: 'transparent',
+                backgroundColor: '#EFE4CE',
+                color: PRINT_PALETTE.ink,
+                fontFamily: PRINT_TYPOGRAPHY.displayFamily,
+                fontSize: '13px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {replayIndex + 1 < replayPool.length
+                ? `Play Bonus Board (${replayIndex + 2}/${replayPool.length}) →`
+                : `Replay Board (1/${replayPool.length}) →`}
+            </button>
+          )}
         </div>
       )}
     </div>
