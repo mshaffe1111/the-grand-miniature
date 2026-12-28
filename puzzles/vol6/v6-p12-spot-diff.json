@@ -1,0 +1,76 @@
+{
+  "id": "v6-p12-spot-diff",
+  "kind": "spot-the-difference",
+  "title": "The Keeper's Spiral Reading Desk",
+  "prompt": "Spot all 8 tide-hour brass and archive changes across both sunlit reading-desk plates!",
+  "imageAUrl": "./assets/art/vol6-keeperdesk-a.webp",
+  "imageBUrl": "./assets/art/vol6-keeperdesk-b.webp",
+  "imageWidth": 1600,
+  "imageHeight": 1000,
+  "targets": [
+    {
+      "id": "v6sd-porthole-bolts",
+      "x": 0.2644,
+      "y": 0.1185,
+      "radius": 0.095,
+      "label": "Extra Porthole Rivet",
+      "caption": "Extra brass rivet appeared along the heavy porthole ring."
+    },
+    {
+      "id": "v6sd-seahorse-swim",
+      "x": 0.4378,
+      "y": 0.225,
+      "radius": 0.103,
+      "label": "Reversed Seahorse",
+      "caption": "Etched seahorse flipped direction right across the folio!"
+    },
+    {
+      "id": "v6sd-lantern-flame",
+      "x": 0.7344,
+      "y": 0.2645,
+      "radius": 0.078,
+      "label": "Twin Lamp Flames",
+      "caption": "Reading lamp split cleanly into a double golden flame."
+    },
+    {
+      "id": "v6sd-hourglass-sand",
+      "x": 0.3291,
+      "y": 0.5915,
+      "radius": 0.1191,
+      "label": "Drained Hourglass",
+      "caption": "Every last grain slipped down the brass desk hourglass."
+    },
+    {
+      "id": "v6sd-quill-notch",
+      "x": 0.486,
+      "y": 0.42,
+      "radius": 0.115,
+      "label": "Left-Leaning Quill",
+      "caption": "Feathered ink quill tilted toward the opposite margin."
+    },
+    {
+      "id": "v6sd-folio-ribbon",
+      "x": 0.688,
+      "y": 0.816,
+      "radius": 0.074,
+      "label": "Second Gold Ribbon",
+      "caption": "Bonus silk bookmark ribbon tucked into the open folio!"
+    },
+    {
+      "id": "v6sd-rope-coils",
+      "x": 0.2181,
+      "y": 0.887,
+      "radius": 0.12,
+      "label": "Four Rope Loops",
+      "caption": "Keeper neatly added a fourth loop to the hemp rope coil."
+    },
+    {
+      "id": "v6sd-shell-clasp",
+      "x": 0.788,
+      "y": 0.942,
+      "radius": 0.074,
+      "label": "Nautilus Drawer Knob",
+      "caption": "Plain desk knob morphed into a miniature nautilus shell."
+    }
+  ]
+}

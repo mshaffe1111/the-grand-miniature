@@ -1,0 +1,109 @@
+{
+  "id": "v6-p07-hangman",
+  "kind": "hangman",
+  "title": "Diving-Bell Book-Basket Rescue",
+  "subtitle": "Keep the floating archive basket steady before six bronze dive-bolts pop loose!",
+  "maxWrongGuesses": 6,
+  "stageImageUrls": [
+    "./assets/art/hangman-archivist-0.webp",
+    "./assets/art/hangman-archivist-1.webp",
+    "./assets/art/hangman-archivist-2.webp",
+    "./assets/art/hangman-archivist-3.webp",
+    "./assets/art/hangman-archivist-4.webp",
+    "./assets/art/hangman-archivist-5.webp",
+    "./assets/art/hangman-archivist-6.webp"
+  ],
+  "entries": [
+    {
+      "id": "v6-hm01-smooth-sailing",
+      "phrase": "SMOOTH SAILING",
+      "category": "Calm Passage",
+      "hint": "Effortless progress across flat water with zero snags ahead.",
+      "flavorNote": "Every keeper's favorite sign-off when the Fresnel clock runs true."
+    },
+    {
+      "id": "v6-hm02-turn-the-page",
+      "phrase": "TURN THE PAGE",
+      "category": "Fresh Chapter",
+      "hint": "Move crisply past yesterday's mishap into a bright new chapter.",
+      "flavorNote": "Sounds twice as satisfying on heavy cotton-rag library stock."
+    },
+    {
+      "id": "v6-hm03-all-hands-on-deck",
+      "phrase": "ALL HANDS ON DECK",
+      "category": "Full Crew",
+      "hint": "Every single crew member needed right now for a big push.",
+      "flavorNote": "Classic maritime whistle call borrowed by busy publishing houses."
+    },
+    {
+      "id": "v6-hm04-in-the-same-boat",
+      "phrase": "IN THE SAME BOAT",
+      "category": "Shared Fate",
+      "hint": "Facing the exact same twist or challenge side by side.",
+      "flavorNote": "Ancient Greek sailors used it long before parlor puzzle clubs."
+    },
+    {
+      "id": "v6-hm05-rock-the-boat",
+      "phrase": "ROCK THE BOAT",
+      "category": "Steady Hull",
+      "hint": "Upset a calm, well-balanced arrangement just to stir drama.",
+      "flavorNote": "Strictly discouraged while carrying hot tea down spiral stacks."
+    },
+    {
+      "id": "v6-hm06-learn-the-ropes",
+      "phrase": "LEARN THE ROPES",
+      "category": "First Watch",
+      "hint": "Master the essential knacks of a fresh craft or new desk.",
+      "flavorNote": "Born aboard tall sailing ships with hundreds of distinct rig lines."
+    },
+    {
+      "id": "v6-hm07-loose-cannon",
+      "phrase": "LOOSE CANNON",
+      "category": "Wild Card",
+      "hint": "Unpredictable rogue rolling wildly off script on deck.",
+      "flavorNote": "Originally a literal nightmare on nineteenth-century wooden decks."
+    },
+    {
+      "id": "v6-hm08-off-the-deep-end",
+      "phrase": "OFF THE DEEP END",
+      "category": "Sudden Plunge",
+      "hint": "Dive headfirst into impulsive excitement without testing water.",
+      "flavorNote": "Borrowed straight from vintage swimming-pool edge warnings."
+    },
+    {
+      "id": "v6-hm09-fish-out-of-water",
+      "phrase": "FISH OUT OF WATER",
+      "category": "Odd Setting",
+      "hint": "Comically out of place\u2014like a snorkeled angelfish in our study.",
+      "flavorNote": "First appeared in Chaucer's Canterbury Tales over six centuries ago."
+    },
+    {
+      "id": "v6-hm10-on-an-even-keel",
+      "phrase": "ON AN EVEN KEEL",
+      "category": "Calm Balance",
+      "hint": "Steady, level-headed, and sailing smooth with zero list.",
+      "flavorNote": "The maritime ideal for both mahogany schooners and sharp minds."
+    },
+    {
+      "id": "v6-hm11-an-open-book",
+      "phrase": "AN OPEN BOOK",
+      "category": "Clear Honesty",
+      "hint": "Candid and easy to read\u2014never hiding sneaky Murdle secrets.",
+      "flavorNote": "Quite the opposite of our leather-bound Back-Cover Vault!"
+    },
+    {
+      "id": "v6-hm12-by-the-book",
+      "phrase": "BY THE BOOK",
+      "category": "Strict Craft",
+      "hint": "Follow every rule and measure strictly down to the letter.",
+      "flavorNote": "How our Chief Bookbinder stitches every Royal Pocket Press spine."
+    },
+    {
+      "id": "v6-hm13-high-and-dry",
+      "phrase": "HIGH AND DRY",
+      "category": "Safe Shore",
+      "hint": "Stranded clear above the waterline\u2014or safely out of damp reach.",
+      "flavorNote": "Originally described ships resting on beaches when the tide ebbed."
+    }
+  ]
+}

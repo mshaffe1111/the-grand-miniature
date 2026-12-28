@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "volumeId": "originals",
+  "issueNumber": 13,
+  "title": "THE GRAND MINIATURE",
+  "subtitle": "Featured Originals — Only Here",
+  "editionLabel": "ORIGINALS · 512 BOARDS",
+  "coverArtUrl": "./assets/art/thumbs/orig-leap-spell@2x.webp",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "puzzleId": "o01-leap-spell",
+      "kind": "leap-spell",
+      "title": "Leap-Spell",
+      "shortTitle": "Leap-Spell",
+      "subtitle": "Jump brass letter pegs until one survivor stands, stamping an exact everyday English word on the rail.",
+      "estimatedMinutes": 4,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o01-leap-spell.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-leap-spell.webp"
+    },
+    {
+      "pageNumber": 2,
+      "puzzleId": "o02-ortho-twins",
+      "kind": "ortho-twins",
+      "title": "Ortho-Twins",
+      "shortTitle": "Ortho-Twins",
+      "subtitle": "Steer Gold and its 90° clockwise Silver twin onto matching pedestals on the very same turn.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o02-ortho-twins.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-ortho-twins.webp"
+    },
+    {
+      "pageNumber": 3,
+      "puzzleId": "o03-bit-cascade",
+      "kind": "bit-cascade",
+      "title": "Bit-Cascade",
+      "shortTitle": "Bit-Cascade",
+      "subtitle": "Plant two or three seed relays to spark a chain wave into every Gold target while shielding Red guards.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o03-bit-cascade.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-bit-cascade.webp"
+    },
+    {
+      "pageNumber": 4,
+      "puzzleId": "o04-brass-tension",
+      "kind": "brass-tension",
+      "title": "Brass Tension",
+      "shortTitle": "Brass Tension",
+      "subtitle": "Fire every Gold +1 and Copper -1 capstan pin in exact sequence using live row and column gauges.",
+      "estimatedMinutes": 4,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o04-brass-tension.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-brass-tension.webp"
+    },
+    {
+      "pageNumber": 5,
+      "puzzleId": "o05-stride-sort",
+      "kind": "stride-sort",
+      "title": "Stride-Sort",
+      "shortTitle": "Stride-Sort",
+      "subtitle": "Leap-swap numbered brass slugs by their exact printed stride distance to sort the tray on par.",
+      "estimatedMinutes": 4,
+      "difficulty": "easy",
+      "dataUrl": "./puzzles/originals/o05-stride-sort.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-stride-sort.webp"
+    },
+    {
+      "pageNumber": 6,
+      "puzzleId": "o06-self-count",
+      "kind": "self-count",
+      "title": "Self-Count",
+      "shortTitle": "Self-Count",
+      "subtitle": "Fill every square so each numeral reports its exact count across its row and column.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o06-self-count.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-self-count.webp"
+    },
+    {
+      "pageNumber": 7,
+      "puzzleId": "o07-twin-press",
+      "kind": "twin-press",
+      "title": "Twin-Press",
+      "shortTitle": "Twin-Press",
+      "subtitle": "Carve one raised stamp whose upright and turned strikes match every light and double-struck tile.",
+      "estimatedMinutes": 4,
+      "difficulty": "easy",
+      "dataUrl": "./puzzles/originals/o07-twin-press.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-twin-press.webp"
+    },
+    {
+      "pageNumber": 8,
+      "puzzleId": "o08-sum-twin",
+      "kind": "sum-twin",
+      "title": "Sum-Twin",
+      "shortTitle": "Sum-Twin",
+      "subtitle": "Match A=1..Z=26 column sums so top and bottom rows form two distinct everyday English words.",
+      "estimatedMinutes": 5,
+      "difficulty": "medium",
+      "dataUrl": "./puzzles/originals/o08-sum-twin.json",
+      "thumbnailUrl": "./assets/art/thumbs/orig-sum-twin.webp"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "o01-leap-spell",
+  "kind": "leap-spell",
+  "title": "Leap-Spell",
+  "subtitle": "Jump brass letter pegs until one survivor stands, stamping an exact everyday English word on the rail.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "leap-spell",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

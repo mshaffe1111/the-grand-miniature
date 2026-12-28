@@ -1,0 +1,14 @@
+{
+  "id": "o05-stride-sort",
+  "kind": "stride-sort",
+  "title": "Stride-Sort",
+  "subtitle": "Leap-swap numbered brass slugs by their exact printed stride distance to sort the tray on par.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "stride-sort",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

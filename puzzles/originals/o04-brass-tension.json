@@ -1,0 +1,14 @@
+{
+  "id": "o04-brass-tension",
+  "kind": "brass-tension",
+  "title": "Brass Tension",
+  "subtitle": "Fire every Gold +1 and Copper -1 capstan pin in exact sequence using live row and column gauges.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "brass-tension",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

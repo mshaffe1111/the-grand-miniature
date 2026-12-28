@@ -1,0 +1,14 @@
+{
+  "id": "o08-sum-twin",
+  "kind": "sum-twin",
+  "title": "Sum-Twin",
+  "subtitle": "Match A=1..Z=26 column sums so top and bottom rows form two distinct everyday English words.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "sum-twin",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

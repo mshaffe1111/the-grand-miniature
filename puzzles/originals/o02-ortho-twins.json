@@ -1,0 +1,14 @@
+{
+  "id": "o02-ortho-twins",
+  "kind": "ortho-twins",
+  "title": "Ortho-Twins",
+  "subtitle": "Steer Gold and its 90° clockwise Silver twin onto matching pedestals on the very same turn.",
+  "totalBoards": 64,
+  "boardPool": "originals",
+  "packSlug": "ortho-twins",
+  "difficultyBreakdown": {
+    "easy": 16,
+    "medium": 26,
+    "spicy": 22
+  }
+}

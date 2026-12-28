@@ -1,0 +1,91 @@
+{
+  "id": "v6-p02-whats-wrong",
+  "kind": "whats-wrong",
+  "title": "The Sunken Lighthouse Lens Hall",
+  "prompt": "Pinch-zoom across four flooded stories of the Fresnel Library to catch ten hilariously misplaced maritime absurdities!",
+  "imageUrl": "./assets/art/vol6-lighthouse-whats-wrong.webp",
+  "imageWidth": 1536,
+  "imageHeight": 2048,
+  "targets": [
+    {
+      "id": "v6ww-snorkel-fish",
+      "x": 0.185,
+      "y": 0.292,
+      "radius": 0.072,
+      "label": "Snorkel Angelfish",
+      "caption": "Angelfish wearing a snorkel\u2014cautious swimmer, clearly!"
+    },
+    {
+      "id": "v6ww-waffle-fresnel",
+      "x": 0.5,
+      "y": 0.165,
+      "radius": 0.095,
+      "label": "Waffle Prism Lamp",
+      "caption": "Belgian waffle swapped into the Fresnel lens\u2014syrupy beam!"
+    },
+    {
+      "id": "v6ww-umbrella-crab",
+      "x": 0.8,
+      "y": 0.555,
+      "radius": 0.088,
+      "label": "Umbrella Hermit Crab",
+      "caption": "Hermit crab hoisting a parasol thirty fathoms underwater."
+    },
+    {
+      "id": "v6ww-bookshelf-cheese",
+      "x": 0.182,
+      "y": 0.52,
+      "radius": 0.078,
+      "label": "Shelved Swiss Cheese",
+      "caption": "Cataloged Swiss wedge right under 'Holes in Maritime Law.'"
+    },
+    {
+      "id": "v6ww-submarine-teapot",
+      "x": 0.468,
+      "y": 0.468,
+      "radius": 0.088,
+      "label": "Periscope Teapot",
+      "caption": "Brass teapot raising a periscope\u2014Earl Grey at crush depth!"
+    },
+    {
+      "id": "v6ww-octopus-glasses",
+      "x": 0.815,
+      "y": 0.305,
+      "radius": 0.105,
+      "label": "Four-Spectacle Octopus",
+      "caption": "Scholarly octopus juggling four pairs of reading specs!"
+    },
+    {
+      "id": "v6ww-bowling-buoy",
+      "x": 0.22,
+      "y": 0.808,
+      "radius": 0.078,
+      "label": "Bowling-Ball Anchor",
+      "caption": "Ten-pin bowling ball anchored to the spiral reading pier."
+    },
+    {
+      "id": "v6ww-seahorse-bookmark",
+      "x": 0.458,
+      "y": 0.692,
+      "radius": 0.082,
+      "label": "Accordion Bookmark",
+      "caption": "Tiny seahorse squeezing a folded accordion between pages!"
+    },
+    {
+      "id": "v6ww-toaster-diver",
+      "x": 0.792,
+      "y": 0.708,
+      "radius": 0.082,
+      "label": "Scroll-Drying Toaster",
+      "caption": "Pop-up brass toaster drying damp sea-charts to golden brown."
+    },
+    {
+      "id": "v6ww-bathtub-rowboat",
+      "x": 0.665,
+      "y": 0.915,
+      "radius": 0.1,
+      "label": "Claw-Foot Skiff",
+      "caption": "Claw-foot porcelain tub rowing calmly past the stacks!"
+    }
+  ]
+}
